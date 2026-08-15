@@ -10,7 +10,7 @@ Timeline assumes one developer from August through November 2026. Do not advance
 - **Acceptance criteria:** Required files exist; only placeholder UI; no secrets/packages; web baseline passes.
 - **Validation commands:** Baseline commands plus `git status --short`.
 - **Risks:** Missing Git identity, incomplete specifications, Android warnings intentionally deferred.
-- **Status:** In progress.
+- **Status:** Completed.
 
 ## 1. Design system, reusable components, and app shell — August 18-24
 
@@ -20,7 +20,7 @@ Timeline assumes one developer from August through November 2026. Do not advance
 - **Acceptance criteria:** Components cover focus/hover/pressed/disabled, 320 px web width, semantics and token rules; visual comparison documented.
 - **Validation commands:** Baseline plus targeted golden/widget checks if adopted.
 - **Risks:** Missing font license/assets or reference boards; premature screen-specific styling.
-- **Status:** Not started.
+- **Status:** Completed on `feat/milestone-1-design-system`.
 
 ## 2. Onboarding screens and local navigation — August 25-31
 

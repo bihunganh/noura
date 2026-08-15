@@ -1,7 +1,7 @@
 # Project Status
 
-- Current milestone: **0 — Repository and specification foundation**
-- State: Milestone 0 is ready to close as the project baseline.
+- Current milestone: **1 — Design system, reusable components, and app shell**
+- State: Milestone 1 implementation and validation are complete on its feature branch.
 - Environment: ready for Flutter Web.
 - Android tooling: intentionally deferred; no Android build attempted.
 - Backend: no Supabase account has been created.
@@ -9,3 +9,13 @@
 - Data: no production data exists.
 - References: all three approved UI reference boards have been added to the repository.
 - Git: repository-local author identity is configured with a GitHub noreply email.
+- Design system: centralized color, spacing, radius, size, shadow, duration, and Material 3 dark-theme foundations are implemented.
+- Components: page wrapper, primary/outlined buttons, surface, section header, icon action, status chip, progress ring, metric summary, and empty state are available.
+- Navigation: GoRouter `17.5.0` provides state-preserving Today, Diary, Progress, and Profile branches plus a central Add placeholder route.
+- Initial route: `/today` is temporary until Welcome and Authentication are implemented in Milestone 2.
+- Responsive web: the mobile-first app fills narrow screens and is centered at a maximum width of 480 logical pixels on desktop.
+- Validation: formatting, analysis, seven widget tests, and Flutter Web build pass; responsive tests cover 360×800, 390×844, 412×915, and 1440×900.
+- Visual QA: direct Chrome debug and local screenshot serving could not attach in the sandbox; no pixel-perfect claim is made. Automated viewport tests provide the current overflow evidence.
+- Known warning: `flutter build web` succeeds but Flutter 3.44 reports a missing `CupertinoIcons` font while compiling Material platform support. Project source and dependency metadata contain no Cupertino icon reference; adding that package would violate this milestone's single-runtime-dependency constraint.
+- Deferred: authentication, onboarding, business data, food flows, camera, AI, diary persistence, weight logging, charts, profile settings, and backend integrations remain unimplemented.
+- Next step: review and begin Milestone 2 only after this feature branch is approved; do not treat placeholder routes as finished product screens.
