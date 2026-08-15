@@ -26,31 +26,42 @@ class WelcomePage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Spacer(),
-                      Semantics(
-                        label: 'NOURA nutrition progress illustration',
-                        image: true,
-                        child: const _WelcomeMark(),
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      Text(
-                        'N O U R A',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleLarge?.copyWith(letterSpacing: 3),
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      Text(
-                        'Fuel your\nprogress.',
-                        style: Theme.of(context).textTheme.displaySmall
-                            ?.copyWith(fontSize: 42, height: 1.08),
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      Text(
-                        'Smarter calorie tracking, built around you.',
-                        textAlign: TextAlign.left,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: AppColors.textSecondary,
+                      Center(
+                        child: ConstrainedBox(
+                          key: const Key('welcome-hero-content'),
+                          constraints: const BoxConstraints(maxWidth: 360),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Semantics(
+                                label: 'NOURA nutrition progress illustration',
+                                image: true,
+                                child: const _WelcomeMark(),
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              Text(
+                                'N O U R A',
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.titleLarge
+                                    ?.copyWith(letterSpacing: 3),
+                              ),
+                              const SizedBox(height: AppSpacing.xl),
+                              Text(
+                                'Fuel your progress.',
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.displaySmall
+                                    ?.copyWith(fontSize: 42, height: 1.08),
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              Text(
+                                'Smarter calorie tracking, built around you.',
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.bodyLarge
+                                    ?.copyWith(color: AppColors.textSecondary),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                       const Spacer(),
@@ -84,6 +95,7 @@ class _WelcomeMark extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
+        key: const Key('welcome-logo-circle'),
         width: 164,
         height: 164,
         decoration: BoxDecoration(

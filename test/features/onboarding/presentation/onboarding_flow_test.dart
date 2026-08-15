@@ -119,25 +119,29 @@ void main() {
     );
   }
 
-  testWidgets('welcome content shares one left alignment axis', (tester) async {
+  testWidgets('Welcome hero and actions share one center axis', (tester) async {
     await pumpApp(tester);
 
-    final headlineLeft = tester
-        .getTopLeft(find.text('Fuel your\nprogress.'))
-        .dx;
-    final subtitleLeft = tester
-        .getTopLeft(find.text('Smarter calorie tracking, built around you.'))
-        .dx;
-    final primaryLeft = tester
-        .getTopLeft(find.widgetWithText(FilledButton, 'Get Started'))
-        .dx;
-    final secondaryLeft = tester
-        .getTopLeft(find.widgetWithText(OutlinedButton, 'Sign In'))
+    final headline = find.text('Fuel your progress.');
+    final subtitle = find.text('Smarter calorie tracking, built around you.');
+    final getStarted = find.widgetWithText(FilledButton, 'Get Started');
+    final signIn = find.widgetWithText(OutlinedButton, 'Sign In');
+    final frameCenter = tester
+        .getCenter(find.byKey(const ValueKey('noura-responsive-frame')))
         .dx;
 
-    expect(subtitleLeft, closeTo(headlineLeft, 0.5));
-    expect(primaryLeft, closeTo(headlineLeft, 0.5));
-    expect(secondaryLeft, closeTo(headlineLeft, 0.5));
+    expect(tester.widget<Text>(headline).textAlign, TextAlign.center);
+    expect(tester.widget<Text>(subtitle).textAlign, TextAlign.center);
+    for (final element in [
+      find.byKey(const Key('welcome-logo-circle')),
+      find.text('N O U R A'),
+      headline,
+      subtitle,
+      getStarted,
+      signIn,
+    ]) {
+      expect(tester.getCenter(element).dx, closeTo(frameCenter, 0.5));
+    }
   });
 
   testWidgets('Welcome remains scrollable with increased text scale', (
