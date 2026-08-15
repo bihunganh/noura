@@ -28,15 +28,15 @@ class NouraPrimaryButton extends StatelessWidget {
                 dimension: 20,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
+            : leadingIcon == null
+            ? Text(label, textAlign: TextAlign.center)
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (leadingIcon != null) ...[
-                    Icon(leadingIcon),
-                    const SizedBox(width: 8),
-                  ],
-                  Text(label),
+                  Icon(leadingIcon),
+                  const SizedBox(width: 8),
+                  Flexible(child: Text(label, textAlign: TextAlign.center)),
                 ],
               ),
       ),

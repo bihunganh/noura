@@ -1,21 +1,19 @@
 # Project Status
 
-- Current milestone: **1 — Design system, reusable components, and app shell**
-- State: Milestone 1 implementation and validation are complete on its feature branch.
-- Environment: ready for Flutter Web.
-- Android tooling: intentionally deferred; no Android build attempted.
-- Backend: no Supabase account has been created.
-- AI: no Gemini API key has been created.
-- Data: no production data exists.
-- References: all three approved UI reference boards have been added to the repository.
-- Git: repository-local author identity is configured with a GitHub noreply email.
-- Design system: centralized color, spacing, radius, size, shadow, duration, and Material 3 dark-theme foundations are implemented.
-- Components: page wrapper, primary/outlined buttons, surface, section header, icon action, status chip, progress ring, metric summary, and empty state are available.
-- Navigation: GoRouter `17.5.0` provides state-preserving Today, Diary, Progress, and Profile branches plus a central Add placeholder route.
-- Initial route: `/today` is temporary until Welcome and Authentication are implemented in Milestone 2.
-- Responsive web: the mobile-first app fills narrow screens and is centered at a maximum width of 480 logical pixels on desktop.
-- Validation: formatting, analysis, seven widget tests, and Flutter Web build pass; responsive tests cover 360×800, 390×844, 412×915, and 1440×900.
-- Visual QA: direct Chrome debug and local screenshot serving could not attach in the sandbox; no pixel-perfect claim is made. Automated viewport tests provide the current overflow evidence.
-- Known warning: `flutter build web` succeeds but Flutter 3.44 reports a missing `CupertinoIcons` font while compiling Material platform support. Project source and dependency metadata contain no Cupertino icon reference; adding that package would violate this milestone's single-runtime-dependency constraint.
-- Deferred: authentication, onboarding, business data, food flows, camera, AI, diary persistence, weight logging, charts, profile settings, and backend integrations remain unimplemented.
-- Next step: review and begin Milestone 2 only after this feature branch is approved; do not treat placeholder routes as finished product screens.
+- Current milestone: **2 — Nutrition onboarding, Daily Plan Calculator v2, and email auth UI foundation**
+- State: Milestone 2 Product Model Review Patch is implemented on `feat/milestone-2-onboarding`; final validation and review are recorded before commit.
+- Environment: Flutter Web development ready; Android tooling intentionally deferred.
+- Backend: no Supabase project, network auth, credential transmission, account, session, or persistence is implemented.
+- Account gate: Daily Plan opens `/auth/sign-up`; Welcome Sign In opens `/auth/sign-in`. Valid forms show a development notice and never enter Today.
+- Guest mode: absent. Onboarding completion remains false until a future authenticated persistence milestone.
+- Data: typed immutable Riverpod state is in memory only and resets on refresh. Passwords remain in disposed form controllers and never enter app state/logs.
+- Goals: `NutritionFocus` is paired with exactly one `WeightGoal` or `BodyCompositionGoal`; incompatible subgoals cannot coexist.
+- Body: target weight is directional/required for Lose or Gain Weight and optional for Maintain/body-composition goals; it never changes the calorie or protein formula.
+- Activity: four TDEE factors remain. Resistance-training frequency is required body-composition context but never changes TDEE or adds calories.
+- Nutrition: `noura-daily-plan-v2` implements two calorie/macro plan families, six subgoals, lower-boundary and protein-cap flags, and final-only rounding.
+- References: all three approved UI boards remain present. Board 01–05 informs screens 1–5 while product-model decisions override illustrative values/options.
+- Responsive behavior: shared scroll/safe-area layout, long CTA wrapping, keyboard inset, mobile widths, and 480 px desktop frame are covered by widget tests.
+- Validation: `dart format`, `flutter analyze`, all 66 automated tests, `flutter build web`, Wasm dry run, and `git diff --check` pass for this patch.
+- Dependencies: no dependency was added by this review patch.
+- Deferred: real authentication/persistence, food logging/database, AI recognition, body progress, activity tracking, strength tracking, achievements, progress media, Android verification, and every later milestone.
+- Next step: review and merge this feature branch only after validation; do not begin Supabase work in this patch.

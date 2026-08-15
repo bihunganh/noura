@@ -2,7 +2,9 @@
 
 ## Vision and users
 
-NOURA is a realistic, English-language calorie and meal tracker for international users who want practical daily nutrition awareness. Vietnamese food coverage is a product differentiator, not the complete scope of the food database. It serves people who need easier meal capture, transparent targets, and progress feedback without clinical or bodybuilding language.
+NOURA is an English-language health and fitness companion for international users who want practical nutrition awareness and understandable progress feedback without clinical or extreme bodybuilding language. Vietnamese food coverage is a product differentiator, not the complete scope of the food database.
+
+The long-term product may include Nutrition, Body Progress, Activity, Strength, Achievements, Progress Media, and AI Insights. These remain separate bounded modules rather than one combined goal model.
 
 ## Problems
 
@@ -10,11 +12,13 @@ Food logging is slow; serving sizes are confusing; regional foods are underrepre
 
 ## MVP features
 
-Accounts; body profile and weight goals; deterministic BMR, TDEE, calorie, and macronutrient targets; diary; food search and serving selection; custom foods and meals; weight tracking and analytics; AI meal-image analysis with review/correction; and real online backend data.
+The current Nutrition MVP begins with nutrition onboarding, a deterministic daily calorie and macro plan, and an email-authentication foundation. Planned MVP increments add account persistence, food logging/search, weight progress, and AI food-image recognition with explicit review and correction.
 
-## Non-goals
+Nutrition onboarding distinguishes weight-management goals from muscle/body-composition nutrition goals. It may collect resistance-training frequency as context, but it does not prescribe or record workouts.
 
-Workout or exercise tracking, social networking, smartwatch support, GPS running, AI fitness coaching, iOS-specific work, diagnosis or clinical nutrition claims, and a separate admin dashboard.
+## Current Nutrition MVP non-goals
+
+Activity/workout tracking, walking/running/cycling records, strength logs, personal records, achievements, progress photos/video, social networking, smartwatch support, GPS tracking, AI fitness coaching, diagnosis or clinical nutrition claims, and a separate admin dashboard are not implemented in the current patch. Some are long-term planned modules, not current runtime scope.
 
 ## Success criteria
 

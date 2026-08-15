@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:noura/app/noura_app.dart';
@@ -19,9 +20,9 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(() => tester.view.padding = const FakeViewPadding());
 
-    final router = createAppRouter();
+    final router = createAppRouter(initialLocation: '/today');
     addTearDown(router.dispose);
-    await tester.pumpWidget(NouraApp(router: router));
+    await tester.pumpWidget(ProviderScope(child: NouraApp(router: router)));
     await tester.pumpAndSettle();
     return router;
   }

@@ -4,7 +4,7 @@ NOURA is an English-language, international calorie and meal tracker with strong
 
 ## Current state
 
-Milestone 0 establishes a compile-safe Flutter foundation and durable specifications. The app currently displays only a verification placeholder; product features and the 15 approved screens are not implemented.
+Milestones 0 and 1 establish the Flutter foundation, design system, reusable components, and responsive app shell. Milestone 2 adds two-family nutrition onboarding, Daily Plan Calculator v2, and presentation-only email auth screens. Authentication and persistence are not connected; no guest completion exists and refreshing resets onboarding state.
 
 ## Local validation
 

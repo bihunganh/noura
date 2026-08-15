@@ -7,7 +7,7 @@ Common account-owned entities include `id` (UUID, required), `userId` (UUID, req
 | Entity | Important fields (type; requirement/unit) | Validation and relationships |
 |---|---|---|
 | `UserProfile` | `userId` UUID required; `displayName` text required; `birthDate` date required; `sexForEquation` enum required; `heightCm` decimal required/cm; `currentWeightKg` decimal required/kg; `locale` text optional | Account-owned 1:1 with auth user; sensible age, height, and positive weight ranges; equation input is explicit, not identity inference. |
-| `NutritionGoal` | `goalType` enum required; `targetWeightKg` decimal optional/kg; `activityLevel` enum required; `dailyKcal`, `proteinG`, `carbohydrateG`, `fatG` decimal required; `formulaVersion` text required; `effectiveFrom` date required | Account-owned; one current plus history; positive targets, target weight required when applicable. |
+| `NutritionGoal` | `nutritionFocus` enum required; exactly one matching `weightGoal` or `bodyCompositionGoal`; `targetWeightKg` decimal optional/kg; `activityLevel` enum required; `resistanceTrainingFrequency` enum optional; `dailyKcal`, `proteinG`, `carbohydrateG`, `fatG` decimal required; `formulaVersion` text required; `effectiveFrom` date required | Account-owned; one current plus history; focus/subgoal pairing is exclusive; target required and directional only for lose/gain weight; resistance frequency applies only to body-composition nutrition context and does not alter TDEE. |
 | `Food` | `name` text required; `brand` optional; `source` enum required; `sourceRef` optional; nutrients per `100g` decimals required (`kcal`, protein/carbohydrate/fat g); `verified` bool required | Curated/system or account-owned custom record; nonnegative nutrients; uniqueness scoped by source/reference. |
 | `FoodAlias` | `foodId` UUID required; `alias` text required; `locale` text optional; `normalizedAlias` text required | Catalog/owner follows food; many aliases to one food; normalized alias indexed and nonblank. |
 | `ServingOption` | `foodId` UUID required; `label` text required; `grams` decimal required/g; `isDefault` bool required | Follows food ownership; many to one food; grams greater than zero. |
@@ -24,3 +24,15 @@ Common account-owned entities include `id` (UUID, required), `userId` (UUID, req
 | `UserCorrection` | `userId`, `analysisId`, `analysisItemId` UUID required; original/corrected food and grams fields; `reason` optional | Account-owned; immutable evaluation event; corrected grams positive; never silently changes verified catalog data. |
 
 Relationships: auth user 1:1 profile and 1:N goals, entries, weights, images, analyses, usage, corrections, custom foods, and recipes. `MealImage` 1:N `MealAnalysis`; analysis 1:N items/corrections. Foods 1:N aliases/servings and appear in recipe/meal items. Deletion policy must define cascading versus retained anonymized operational metadata before schema implementation.
+
+## Future goal architecture (documentation only)
+
+```text
+UserGoals
+├── nutrition goal
+├── body-composition goal
+├── activity goals
+└── training goal
+```
+
+Planned training focus may include general fitness, strength, hypertrophy, and muscular endurance. Training focus is distinct from nutrition focus, body-composition subgoal, TDEE activity level, and resistance-training frequency. No runtime model or database table for Activity, Strength, Achievements, Progress Media, or AI Insights is created by Milestone 2.
