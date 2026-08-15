@@ -15,5 +15,9 @@
 | Final Android application ID is TBD | Flutter's temporary default is retained; change it before release without inventing domain ownership. |
 | Android device strategy is TBD | Choose physical or cloud device before Milestone 10. |
 | Paid Gemini billing needs explicit approval | Never enable billing automatically. |
+| Riverpod holds Milestone 2 onboarding state in memory | Typed immutable state keeps widgets free of nutrition math and leaves a replaceable boundary for future persistence; refresh intentionally resets the flow. |
+| Mifflin–St Jeor-based calculation policy is versioned as v1 | REE/TDEE, activity factors, goal adjustments, boundaries, macro split, and rounding are deterministic and documented in `NUTRITION_CALCULATION.md`. |
+| Equation input is separate from identity | Milestone 2 offers female and male equation constants only; it does not infer gender identity or invent an unsupported third formula. |
+| Authentication remains an honest placeholder | Sign In shows a development notice; no fake account, session, network request, or credential handling is introduced before the backend milestone. |
 
 Private service keys, including Gemini, USDA private credentials if applicable, and Supabase server secrets, belong in managed backend secrets—not Flutter source, assets, `.env.example`, or builds.

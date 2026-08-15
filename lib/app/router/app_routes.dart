@@ -1,4 +1,19 @@
 abstract final class AppRoutes {
+  static const welcomeName = 'welcome';
+  static const welcomePath = '/welcome';
+
+  static const goalName = 'onboarding-goal';
+  static const goalPath = '/onboarding/goal';
+
+  static const bodyName = 'onboarding-body';
+  static const bodyPath = '/onboarding/body';
+
+  static const activityName = 'onboarding-activity';
+  static const activityPath = '/onboarding/activity';
+
+  static const planName = 'onboarding-plan';
+  static const planPath = '/onboarding/plan';
+
   static const todayName = 'today';
   static const todayPath = '/today';
 

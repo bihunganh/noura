@@ -1,21 +1,20 @@
 # Project Status
 
-- Current milestone: **1 — Design system, reusable components, and app shell**
-- State: Milestone 1 implementation and validation are complete on its feature branch.
+- Current milestone: **2 — Welcome, onboarding, and daily plan**
+- State: Milestone 2 implementation and validation are complete on `feat/milestone-2-onboarding`.
 - Environment: ready for Flutter Web.
 - Android tooling: intentionally deferred; no Android build attempted.
-- Backend: no Supabase account has been created.
-- AI: no Gemini API key has been created.
-- Data: no production data exists.
-- References: all three approved UI reference boards have been added to the repository.
-- Git: repository-local author identity is configured with a GitHub noreply email.
-- Design system: centralized color, spacing, radius, size, shadow, duration, and Material 3 dark-theme foundations are implemented.
-- Components: page wrapper, primary/outlined buttons, surface, section header, icon action, status chip, progress ring, metric summary, and empty state are available.
-- Navigation: GoRouter `17.5.0` provides state-preserving Today, Diary, Progress, and Profile branches plus a central Add placeholder route.
-- Initial route: `/today` is temporary until Welcome and Authentication are implemented in Milestone 2.
-- Responsive web: the mobile-first app fills narrow screens and is centered at a maximum width of 480 logical pixels on desktop.
-- Validation: formatting, analysis, seven widget tests, and Flutter Web build pass; responsive tests cover 360×800, 390×844, 412×915, and 1440×900.
-- Visual QA: direct Chrome debug and local screenshot serving could not attach in the sandbox; no pixel-perfect claim is made. Automated viewport tests provide the current overflow evidence.
-- Known warning: `flutter build web` succeeds but Flutter 3.44 reports a missing `CupertinoIcons` font while compiling Material platform support. Project source and dependency metadata contain no Cupertino icon reference; adding that package would violate this milestone's single-runtime-dependency constraint.
-- Deferred: authentication, onboarding, business data, food flows, camera, AI, diary persistence, weight logging, charts, profile settings, and backend integrations remain unimplemented.
-- Next step: review and begin Milestone 2 only after this feature branch is approved; do not treat placeholder routes as finished product screens.
+- Backend: no Supabase account has been created or connected.
+- Authentication: Sign In is an honest development notice; no account, session, or credential handling is implemented.
+- AI: no Gemini API key has been created and no AI integration exists.
+- Data: onboarding uses typed immutable Riverpod state in memory only; refresh resets the flow and no production data exists.
+- References: all three approved UI reference boards are present and screens 1–5 were compared against board 01–05.
+- Design system: the Milestone 1 dark Material 3 tokens, reusable components, safe-area navigation, and responsive frame remain in use.
+- Navigation: the initial route is `/welcome`; guarded routes connect Goal, Body, Activity, and Plan before Start Tracking opens the existing `/today` shell.
+- Nutrition: deterministic Mifflin–St Jeor-based v1 calculation, activity factors, goal adjustments, conservative lower boundaries, macro split, and rounding are documented in `NUTRITION_CALCULATION.md` and covered by pure Dart tests.
+- Responsive web: the flow scrolls safely at 360×800, 390×844, 412×915, and desktop 1440×900; keyboard inset and existing bottom safe-area behavior are covered by widget tests.
+- Validation: dependency resolution, formatting, analysis, 32 tests, Flutter Web build, and diff checks pass.
+- Visual QA: the implementation was compared with the repository board, but direct runtime screenshots were not captured in the sandbox; no pixel-perfect claim is made.
+- Known warning: `flutter build web` succeeds but Flutter 3.44 may report the existing missing `CupertinoIcons` font warning from platform support. No package was added to hide it.
+- Deferred: real authentication, persistence, Supabase, Gemini, nutrition databases, food flows, camera, diary data, weight logging, charts, profile settings, Android verification, and every Milestone 3+ feature.
+- Next step: review Milestone 2; do not start Milestone 3 until this feature branch is approved.

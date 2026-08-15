@@ -20,3 +20,11 @@
 - **Invalid AI response:** Reject malformed/untrusted fields server-side, record a safe diagnostic/request ID, and offer retry once or manual entry.
 - **Camera unavailable on web:** Offer file upload; if unavailable or denied, offer manual food search without blocking.
 - **AI unavailable:** Manual search, custom food, and custom meal flows remain fully functional.
+
+## Milestone 2 local-flow behavior
+
+- The implemented first-launch path is Welcome -> Choose Goal -> Body Details -> Activity Level -> Daily Plan -> Today.
+- Sign In displays a development notice because authentication is not connected.
+- Back navigation retains the current in-memory onboarding values, and editing a calculated input recalculates the plan.
+- A direct onboarding URL redirects to the earliest incomplete step rather than showing an invalid plan.
+- Accepting the plan marks onboarding complete only in memory. Browser refresh starts again at Welcome; account persistence remains deferred.

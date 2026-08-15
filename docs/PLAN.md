@@ -30,7 +30,7 @@ Timeline assumes one developer from August through November 2026. Do not advance
 - **Acceptance criteria:** First/return navigation paths and validation work without backend; mock display values stay outside business logic.
 - **Validation commands:** Baseline plus onboarding widget/navigation tests.
 - **Risks:** Mixing temporary local state with future backend concerns; weak keyboard behavior.
-- **Status:** Not started.
+- **Status:** Completed on `feat/milestone-2-onboarding`.
 
 ## 3. Dashboard, food search, and diary with mock repositories — September 1-10
 

@@ -10,3 +10,11 @@
 - UI follows approved tokens and implements keyboard access, semantics, focus visibility, touch targets, and contrast basics.
 - Android build and device verification are required before final submission.
 - A screen is not complete based only on visual similarity; behavior, data, validation, accessibility, responsiveness, tests, and failure handling must also pass.
+
+## Milestone 2 acceptance evidence
+
+- Welcome, Goal, Body, Activity, and Daily Plan are connected with typed local state and guarded routes.
+- Body fields reject blank, non-finite, negative, and out-of-range values without losing valid input.
+- The pure calculator and state controller are covered independently from widgets; UI code performs no calorie or macro arithmetic.
+- Widget tests cover the full flow, honest Sign In placeholder, validation, back/data retention, direct-route recovery, keyboard inset, responsive viewports, and existing shell behavior.
+- Authentication, persistence, Supabase, Gemini, food data, and production Today content remain explicitly outside this milestone.

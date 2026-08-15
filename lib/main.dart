@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/noura_app.dart';
 
 void main() {
-  runApp(NouraApp());
+  runApp(ProviderScope(child: NouraApp()));
 }
