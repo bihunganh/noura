@@ -22,5 +22,12 @@
 | Equation input is separate from identity | Milestone 2 offers female and male equation constants only; it does not infer gender identity or invent an unsupported third formula. |
 | Email auth UI is an honest account gate | Daily Plan opens Sign Up and Welcome opens Sign In; valid forms show a development notice, never fake success or open Today, and passwords remain only in disposed form controllers. |
 | NOURA v1 has no guest mode | Onboarding completion waits for real Supabase authentication and profile/plan persistence. |
+| Ordered migration SQL is the canonical schema source | Milestone 3B stores reviewable SQL under `supabase/migrations`; no CLI init, remote link, or SQL execution occurs in the design step. Applied migrations are immutable and later changes require a new migration. |
+| Public auth profile is minimal | `profiles.id` references `auth.users(id)` with cascade. A minimal security-definer trigger copies only the UUID; email, password, tokens, and user metadata remain in Supabase Auth. |
+| Nutrition persistence uses one current input and target | `nutrition_profiles` and `nutrition_targets` are one-row-per-user MVP tables. Target history is deferred to a later migration instead of being invented now. |
+| Database constraints mirror the typed onboarding contract | Approved snake-case strings, exclusive focus/subgoal pairing, resistance context, numeric ranges, and lose/gain target direction are enforced independently of the future Flutter serializer. |
+| Account ownership is enforced by grants plus RLS | `profiles` permits own-row SELECT/UPDATE; nutrition tables permit own-row CRUD. Anon/public access and client profile insert/delete are denied. Policies use `(select auth.uid())` and update policies use both `using` and `with check`. |
+| Onboarding completion is written last | Flutter integration may mark `profiles.onboarding_completed_at` only after both nutrition profile and target upserts succeed. Upserts must be retry-safe; partial rows are not completed onboarding, and three client requests must not be described as a transaction. |
+| Transactional onboarding RPC is deferred | A database transaction RPC may be added by a later migration only after the base schema and RLS have been applied and runtime-tested. |
 
 Private service keys, including Gemini, USDA private credentials if applicable, and Supabase server secrets, belong in managed backend secrets—not Flutter source, assets, `.env.example`, or builds.
