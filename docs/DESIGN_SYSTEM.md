@@ -20,6 +20,8 @@ Youthful, modern, premium dark mode with subtle fitness influence. Blue is the p
 | Secondary text | `#9AA6B2` |
 | Divider | `#1F2937` |
 
+Semantic feedback uses coral (`#FF6B5E`) for error/destructive actions and orange (`#FF9F0A`) for warnings. These accents complement text and icon labels; they never communicate status alone.
+
 ## Measurable rules
 
 - Spacing uses a 4 px base: 4, 8, 12, 16, 24, 32, 40, and 48 px.
@@ -31,5 +33,8 @@ Youthful, modern, premium dark mode with subtle fitness influence. Blue is the p
 - Focus: 2 px primary-blue outline. Hover: surface lightening without layout shift. Pressed: reduced brightness/opacity. Disabled: reduced contrast and no interaction.
 - Design initially at a 390 px mobile preview width; remain usable from 320 px and center within a constrained mobile canvas on wide web screens.
 - Text and controls target WCAG AA contrast: 4.5:1 for normal text and 3:1 for large text and UI components. Never communicate state by color alone.
+- Component heights are 48 px standard and 40 px compact. Motion durations are 120 ms quick, 200 ms standard, and 320 ms emphasized; respect future reduced-motion handling.
+- Elevation is restrained: bordered surfaces remain flat, while the desktop app frame and central Add control may use a soft shadow. Avoid glow-heavy effects.
+- On desktop web, center the application in a container no wider than 480 logical pixels. Narrow viewports use the full available width.
 
 Inter is the planned font. Do not download it in this milestone; eventually bundle font files as application assets, never load them from the network at runtime.

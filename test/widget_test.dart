@@ -1,11 +1,192 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:noura/main.dart';
+import 'package:go_router/go_router.dart';
+import 'package:noura/app/noura_app.dart';
+import 'package:noura/app/router/app_router.dart';
+import 'package:noura/core/theme/app_colors.dart';
+import 'package:noura/core/theme/app_tokens.dart';
 
 void main() {
-  testWidgets('shows the project foundation placeholder', (tester) async {
-    await tester.pumpWidget(const NouraApp());
+  Future<GoRouter> pumpNouraApp(
+    WidgetTester tester, {
+    Size viewport = const Size(390, 844),
+    double bottomSafeInset = 0,
+  }) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = viewport;
+    tester.view.padding = FakeViewPadding(bottom: bottomSafeInset);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(() => tester.view.padding = const FakeViewPadding());
 
-    expect(find.text('NOURA'), findsOneWidget);
-    expect(find.text('Project foundation ready'), findsOneWidget);
+    final router = createAppRouter();
+    addTearDown(router.dispose);
+    await tester.pumpWidget(NouraApp(router: router));
+    await tester.pumpAndSettle();
+    return router;
+  }
+
+  void expectNavigationLabelsInsideViewport(
+    WidgetTester tester, {
+    required Size viewport,
+    double bottomSafeInset = 0,
+  }) {
+    const labels = ['Today', 'Diary', 'Add', 'Progress', 'Profile'];
+    final navigationBar = find.byType(NavigationBar);
+    final labelRects = <String, Rect>{};
+
+    for (final label in labels) {
+      final finder = find.descendant(
+        of: navigationBar,
+        matching: find.text(label),
+      );
+      expect(finder, findsOneWidget);
+      final rect = tester.getRect(finder);
+      labelRects[label] = rect;
+      expect(rect.left, greaterThanOrEqualTo(0));
+      expect(rect.right, lessThanOrEqualTo(viewport.width));
+      expect(rect.top, greaterThanOrEqualTo(0));
+      expect(rect.bottom, lessThanOrEqualTo(viewport.height - bottomSafeInset));
+    }
+
+    final addRect = labelRects['Add']!;
+    for (final peer in ['Today', 'Diary']) {
+      expect(
+        (addRect.top - labelRects[peer]!.top).abs(),
+        lessThanOrEqualTo(1),
+        reason: 'Add must align with a single-line peer: $labelRects',
+      );
+    }
+  }
+
+  testWidgets('NouraApp starts with the dark theme and app shell', (
+    tester,
+  ) async {
+    await pumpNouraApp(tester);
+
+    final context = tester.element(find.byType(Scaffold).first);
+    expect(Theme.of(context).brightness, Brightness.dark);
+    expect(Theme.of(context).scaffoldBackgroundColor, AppColors.background);
+    expect(find.text('Today foundation ready'), findsOneWidget);
+  });
+
+  testWidgets('app shell shows every main navigation destination', (
+    tester,
+  ) async {
+    await pumpNouraApp(tester);
+
+    expect(find.text('Today'), findsWidgets);
+    expect(find.text('Diary'), findsOneWidget);
+    expect(find.text('Add'), findsOneWidget);
+    expect(find.text('Progress'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
+  });
+
+  testWidgets('main destinations open their placeholder pages', (tester) async {
+    await pumpNouraApp(tester);
+
+    await tester.tap(find.text('Diary'));
+    await tester.pumpAndSettle();
+    expect(find.text('Diary foundation ready'), findsOneWidget);
+
+    await tester.tap(find.text('Progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Progress foundation ready'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Profile foundation ready'), findsOneWidget);
+
+    await tester.tap(find.text('Today').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Today foundation ready'), findsOneWidget);
+  });
+
+  testWidgets('central Add opens its placeholder and back restores the shell', (
+    tester,
+  ) async {
+    await pumpNouraApp(tester);
+
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    expect(find.text('Add food foundation ready'), findsOneWidget);
+    expect(find.text('Today'), findsNothing);
+
+    await tester.tap(find.text('Back to app'));
+    await tester.pumpAndSettle();
+    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.text('Today'), findsWidgets);
+  });
+
+  testWidgets('mobile viewport renders without overflow', (tester) async {
+    const viewport = Size(360, 800);
+    await pumpNouraApp(tester, viewport: viewport);
+
+    expect(tester.takeException(), isNull);
+    expectNavigationLabelsInsideViewport(tester, viewport: viewport);
+    final frame = tester.getSize(
+      find.byKey(const ValueKey('noura-responsive-frame')),
+    );
+    expect(frame.width, 360);
+  });
+
+  testWidgets('large mobile viewport renders without overflow', (tester) async {
+    const viewport = Size(412, 915);
+    await pumpNouraApp(tester, viewport: viewport);
+
+    expect(tester.takeException(), isNull);
+    expectNavigationLabelsInsideViewport(tester, viewport: viewport);
+    final frame = tester.getSize(
+      find.byKey(const ValueKey('noura-responsive-frame')),
+    );
+    expect(frame.width, 412);
+  });
+
+  testWidgets('bottom navigation respects a gesture-navigation safe inset', (
+    tester,
+  ) async {
+    const viewport = Size(390, 844);
+    const bottomSafeInset = 34.0;
+    await pumpNouraApp(
+      tester,
+      viewport: viewport,
+      bottomSafeInset: bottomSafeInset,
+    );
+
+    expect(tester.takeException(), isNull);
+    expectNavigationLabelsInsideViewport(
+      tester,
+      viewport: viewport,
+      bottomSafeInset: bottomSafeInset,
+    );
+    expect(
+      tester.getSize(find.byType(NavigationBar)).height,
+      AppSizes.navigationHeight + bottomSafeInset,
+    );
+    final addTarget = tester.getSize(
+      find.byKey(const ValueKey('add-navigation-destination')),
+    );
+    expect(addTarget.width, greaterThanOrEqualTo(48));
+    expect(addTarget.height, greaterThanOrEqualTo(48));
+  });
+
+  testWidgets('desktop viewport keeps a centered mobile-width app', (
+    tester,
+  ) async {
+    await pumpNouraApp(tester, viewport: const Size(1440, 900));
+
+    expect(tester.takeException(), isNull);
+    expectNavigationLabelsInsideViewport(
+      tester,
+      viewport: const Size(1440, 900),
+    );
+    final frame = tester.getSize(
+      find.byKey(const ValueKey('noura-responsive-frame')),
+    );
+    expect(frame.width, 480);
+    expect(
+      tester.getCenter(find.byKey(const ValueKey('noura-responsive-frame'))).dx,
+      720,
+    );
   });
 }
