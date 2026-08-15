@@ -40,18 +40,6 @@ void main() {
     return (container, router);
   }
 
-  void seedCalculatedPlan(OnboardingController controller) {
-    controller.selectGoal(NutritionGoal.lose);
-    controller.saveBodyDetails(
-      equationSex: EquationSex.female,
-      age: 29,
-      heightCm: 164.5,
-      currentWeightKg: 67.4,
-      targetWeightKg: 60,
-    );
-    controller.selectActivity(ActivityLevel.moderate);
-  }
-
   Future<void> tapVisible(WidgetTester tester, Finder finder) async {
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
@@ -59,125 +47,462 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> reachActivity(WidgetTester tester) async {
+  Future<void> chooseWeightGoal(WidgetTester tester, String goalLabel) async {
     await tapVisible(tester, find.text('Get Started'));
-    await tapVisible(tester, find.text('Lose weight'));
+    await tapVisible(tester, find.text('Weight management'));
+    await tapVisible(tester, find.text(goalLabel));
     await tapVisible(tester, find.text('Continue'));
+  }
 
+  Future<void> chooseBodyGoal(WidgetTester tester, String goalLabel) async {
+    await tapVisible(tester, find.text('Get Started'));
+    await tapVisible(tester, find.text('Muscle & body composition'));
+    await tapVisible(tester, find.text(goalLabel));
+    await tapVisible(tester, find.text('Continue'));
+  }
+
+  Future<void> fillBody(
+    WidgetTester tester, {
+    String currentWeight = '67.4',
+    String? targetWeight,
+  }) async {
     await tapVisible(tester, find.text('Female equation'));
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), '29');
     await tester.enterText(fields.at(1), '164.5');
-    await tester.enterText(fields.at(2), '67.4');
-    await tester.enterText(fields.at(3), '60');
+    await tester.enterText(fields.at(2), currentWeight);
+    if (targetWeight != null) {
+      await tester.enterText(fields.at(3), targetWeight);
+    }
     await tapVisible(tester, find.text('Continue'));
   }
 
-  testWidgets('welcome offers onboarding and an honest sign-in notice', (
-    tester,
-  ) async {
+  void seedWeightPlan(OnboardingController controller) {
+    controller.selectWeightGoal(WeightGoal.maintainWeight);
+    controller.saveBodyDetails(
+      equationSex: EquationSex.female,
+      age: 29,
+      heightCm: 164.5,
+      currentWeightKg: 67.4,
+      targetWeightKg: null,
+    );
+    controller.selectActivity(ActivityLevel.moderate);
+  }
+
+  void seedBodyPlan(OnboardingController controller) {
+    controller.selectBodyCompositionGoal(BodyCompositionGoal.buildMuscle);
+    controller.saveBodyDetails(
+      equationSex: EquationSex.female,
+      age: 29,
+      heightCm: 164.5,
+      currentWeightKg: 67.4,
+      targetWeightKg: null,
+    );
+    controller.selectActivity(ActivityLevel.moderate);
+    controller.selectResistanceTrainingFrequency(
+      ResistanceTrainingFrequency.threeToFour,
+    );
+  }
+
+  void seedProteinCapPlan(OnboardingController controller) {
+    controller.selectBodyCompositionGoal(BodyCompositionGoal.loseFat);
+    controller.saveBodyDetails(
+      equationSex: EquationSex.female,
+      age: 100,
+      heightCm: 100,
+      currentWeightKg: 350,
+      targetWeightKg: null,
+    );
+    controller.selectActivity(ActivityLevel.sedentary);
+    controller.selectResistanceTrainingFrequency(
+      ResistanceTrainingFrequency.notCurrently,
+    );
+  }
+
+  testWidgets('welcome content shares one left alignment axis', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('Fuel your\nprogress.'), findsOneWidget);
-    await tester.tap(find.text('Sign In'));
-    await tester.pump();
-    expect(find.textContaining('Sign in is coming later'), findsOneWidget);
+    final headlineLeft = tester
+        .getTopLeft(find.text('Fuel your\nprogress.'))
+        .dx;
+    final subtitleLeft = tester
+        .getTopLeft(find.text('Smarter calorie tracking, built around you.'))
+        .dx;
+    final primaryLeft = tester
+        .getTopLeft(find.widgetWithText(FilledButton, 'Get Started'))
+        .dx;
+    final secondaryLeft = tester
+        .getTopLeft(find.widgetWithText(OutlinedButton, 'Sign In'))
+        .dx;
+
+    expect(subtitleLeft, closeTo(headlineLeft, 0.5));
+    expect(primaryLeft, closeTo(headlineLeft, 0.5));
+    expect(secondaryLeft, closeTo(headlineLeft, 0.5));
   });
 
-  testWidgets('completes the full local onboarding flow and opens Today', (
+  testWidgets('Welcome remains scrollable with increased text scale', (
     tester,
   ) async {
-    final (container, _) = await pumpApp(tester);
-    await reachActivity(tester);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpApp(tester, viewport: const Size(360, 800));
 
-    await tapVisible(tester, find.text('Moderately active'));
-    await tapVisible(tester, find.text('Calculate my plan'));
-    expect(find.text('Your daily plan'), findsOneWidget);
-    expect(find.textContaining('kcal'), findsWidgets);
-    expect(
-      find.text('Estimated starting target for adults 18+.'),
-      findsNothing,
-    );
-
-    await tapVisible(tester, find.text('Start tracking'));
-    expect(find.text('Today foundation ready'), findsOneWidget);
-    expect(container.read(onboardingControllerProvider).isCompleted, isTrue);
+    await tester.ensureVisible(find.text('Sign In'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get Started'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
-  testWidgets('body validation is inline and rejects blank input', (
+  testWidgets('goal reveals only the selected focus subgoals', (tester) async {
+    await pumpApp(tester);
+    await tapVisible(tester, find.text('Get Started'));
+
+    expect(find.text('Weight management'), findsOneWidget);
+    expect(find.text('Muscle & body composition'), findsOneWidget);
+    expect(find.text('Lose weight'), findsNothing);
+    await tapVisible(tester, find.text('Weight management'));
+    expect(find.text('Lose weight'), findsOneWidget);
+    expect(find.text('Lose fat'), findsNothing);
+
+    await tapVisible(tester, find.text('Muscle & body composition'));
+    expect(find.text('Lose fat'), findsOneWidget);
+    expect(find.text('Lose weight'), findsNothing);
+  });
+
+  testWidgets('goal Continue requires both focus and matching subgoal', (
     tester,
   ) async {
     await pumpApp(tester);
     await tapVisible(tester, find.text('Get Started'));
+    FilledButton button() =>
+        tester.widget(find.widgetWithText(FilledButton, 'Continue'));
+
+    expect(button().onPressed, isNull);
+    await tapVisible(tester, find.text('Weight management'));
+    expect(button().onPressed, isNull);
     await tapVisible(tester, find.text('Maintain weight'));
-    await tapVisible(tester, find.text('Continue'));
-
-    await tapVisible(tester, find.text('Continue'));
-
-    expect(find.text('Enter a whole number from 18 to 100.'), findsOneWidget);
-    expect(find.text('Enter a number from 100 to 250.'), findsOneWidget);
-    expect(find.text('Enter a number from 30 to 350.'), findsNWidgets(2));
-    expect(find.byKey(const Key('sex-error-hint')), findsOneWidget);
-    expect(find.text('Tell us about you'), findsOneWidget);
+    expect(button().onPressed, isNotNull);
   });
 
-  testWidgets('back navigation retains submitted body data', (tester) async {
+  testWidgets('lose weight requires a lower target weight', (tester) async {
     await pumpApp(tester);
-    await reachActivity(tester);
+    await chooseWeightGoal(tester, 'Lose weight');
+    await fillBody(tester, currentWeight: '65');
 
-    await tester.tap(find.byKey(const Key('onboarding-back')));
-    await tester.pumpAndSettle();
-
+    expect(
+      find.text('Target weight is required for this goal.'),
+      findsOneWidget,
+    );
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(3), '70');
+    await tapVisible(tester, find.text('Continue'));
+    expect(
+      find.text('Target weight must be lower than current weight.'),
+      findsOneWidget,
+    );
     expect(find.text('Tell us about you'), findsOneWidget);
-    final fields = tester.widgetList<TextFormField>(find.byType(TextFormField));
-    expect(fields.elementAt(0).controller!.text, '29');
-    expect(fields.elementAt(1).controller!.text, '164.5');
-    expect(fields.elementAt(2).controller!.text, '67.4');
-    expect(fields.elementAt(3).controller!.text, '60');
   });
 
-  testWidgets('incomplete direct route returns to earliest missing step', (
+  testWidgets('maintenance permits an empty target without inventing one', (
     tester,
   ) async {
-    await pumpApp(tester, initialLocation: '/onboarding/plan');
+    final (container, _) = await pumpApp(tester);
+    await chooseWeightGoal(tester, 'Maintain weight');
+    await fillBody(tester);
 
-    expect(find.text('What is your goal?'), findsOneWidget);
-    expect(find.text('Your daily plan'), findsNothing);
-    expect(tester.takeException(), isNull);
+    expect(find.text('How active are you?'), findsOneWidget);
+    expect(container.read(onboardingControllerProvider).targetWeightKg, isNull);
   });
 
-  testWidgets('body form remains scrollable with a software keyboard inset', (
+  testWidgets('body composition shows optional target context', (tester) async {
+    await pumpApp(tester);
+    await chooseBodyGoal(tester, 'Body recomposition');
+
+    expect(find.text('Target weight (optional)'), findsOneWidget);
+    expect(find.byKey(const Key('target-weight-helper')), findsOneWidget);
+    expect(
+      find.byKey(const Key('body-composition-weight-note')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('resistance frequency appears only for body composition', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await chooseBodyGoal(tester, 'Build muscle');
+    await fillBody(tester);
+
+    expect(
+      find.byKey(const Key('resistance-frequency-heading')),
+      findsOneWidget,
+    );
+    final calculateButton = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Calculate my plan'),
+    );
+    expect(calculateButton.onPressed, isNull);
+
+    await tapVisible(tester, find.text('Moderately active'));
+    expect(
+      tester
+          .widget<FilledButton>(
+            find.widgetWithText(FilledButton, 'Calculate my plan'),
+          )
+          .onPressed,
+      isNull,
+    );
+    await tapVisible(tester, find.text('3–4 days/week'));
+    expect(
+      tester
+          .widget<FilledButton>(
+            find.widgetWithText(FilledButton, 'Calculate my plan'),
+          )
+          .onPressed,
+      isNotNull,
+    );
+  });
+
+  testWidgets('weight management hides resistance frequency', (tester) async {
+    await pumpApp(tester);
+    await chooseWeightGoal(tester, 'Maintain weight');
+    await fillBody(tester);
+
+    expect(find.byKey(const Key('resistance-frequency-heading')), findsNothing);
+  });
+
+  testWidgets('back and forward retain body and resistance choices', (
+    tester,
+  ) async {
+    final (container, _) = await pumpApp(tester);
+    await chooseBodyGoal(tester, 'Lose fat');
+    await fillBody(tester, targetWeight: '62');
+    await tapVisible(tester, find.text('Lightly active'));
+    await tapVisible(tester, find.text('1–2 days/week'));
+
+    await tester.ensureVisible(find.byKey(const Key('onboarding-back')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('onboarding-back')));
+    await tester.pumpAndSettle();
+    expect(find.text('Tell us about you'), findsOneWidget);
+    expect(
+      tester
+          .widgetList<TextFormField>(find.byType(TextFormField))
+          .last
+          .controller!
+          .text,
+      '62',
+    );
+    await tapVisible(tester, find.text('Continue'));
+
+    final profile = container.read(onboardingControllerProvider);
+    expect(profile.activityLevel, ActivityLevel.light);
+    expect(
+      profile.resistanceTrainingFrequency,
+      ResistanceTrainingFrequency.oneToTwo,
+    );
+  });
+
+  testWidgets('weight plan uses weight hierarchy and account gate', (
+    tester,
+  ) async {
+    final (container, _) = await pumpApp(
+      tester,
+      initialLocation: '/onboarding/plan',
+      seed: seedWeightPlan,
+    );
+
+    expect(find.text('Carbs'), findsOneWidget);
+    expect(find.text('Daily protein'), findsNothing);
+    expect(find.text('Weight direction'), findsOneWidget);
+    expect(find.text('Create account & save plan'), findsOneWidget);
+    expect(find.textContaining('Skip'), findsNothing);
+    expect(find.textContaining('guest'), findsNothing);
+
+    await tapVisible(tester, find.text('Create account & save plan'));
+    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Today foundation ready'), findsNothing);
+    expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
+  });
+
+  testWidgets(
+    'body-composition plan prioritizes protein and training context',
+    (tester) async {
+      await pumpApp(
+        tester,
+        initialLocation: '/onboarding/plan',
+        seed: seedBodyPlan,
+      );
+
+      expect(find.text('Daily protein'), findsOneWidget);
+      expect(find.text('Resistance training'), findsOneWidget);
+      expect(
+        find.byKey(const Key('body-composition-plan-explanation')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Nutrition is only one part'), findsOneWidget);
+    },
+  );
+
+  testWidgets('not-currently resistance choice shows the training note', (
     tester,
   ) async {
     await pumpApp(
       tester,
-      initialLocation: '/onboarding/body',
-      viewport: const Size(360, 800),
-      keyboardInset: 300,
-      seed: (controller) => controller.selectGoal(NutritionGoal.maintain),
+      initialLocation: '/onboarding/plan',
+      seed: (controller) {
+        seedBodyPlan(controller);
+        controller.selectResistanceTrainingFrequency(
+          ResistanceTrainingFrequency.notCurrently,
+        );
+      },
     );
 
-    await tester.ensureVisible(find.text('Continue'));
+    expect(find.byKey(const Key('resistance-training-note')), findsOneWidget);
+  });
+
+  testWidgets('protein cap is explained instead of hidden', (tester) async {
+    await pumpApp(
+      tester,
+      initialLocation: '/onboarding/plan',
+      seed: seedProteinCapPlan,
+    );
+
+    expect(find.byKey(const Key('protein-cap-note')), findsOneWidget);
+  });
+
+  testWidgets('Sign Up back returns to Daily Plan with state intact', (
+    tester,
+  ) async {
+    final (container, _) = await pumpApp(
+      tester,
+      initialLocation: '/onboarding/plan',
+      seed: seedWeightPlan,
+    );
+    final target = container
+        .read(onboardingControllerProvider)
+        .dailyPlan!
+        .calorieTarget;
+
+    await tapVisible(tester, find.text('Create account & save plan'));
+    await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
-    expect(find.text('Continue'), findsOneWidget);
+
+    expect(find.text('Your daily plan'), findsOneWidget);
+    expect(
+      container.read(onboardingControllerProvider).dailyPlan!.calorieTarget,
+      target,
+    );
+  });
+
+  testWidgets('Welcome Sign In opens presentation-only email sign in', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+
+    await tester.tap(find.text('Sign In'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.byKey(const Key('auth-email')), findsOneWidget);
+    expect(find.byKey(const Key('auth-password')), findsOneWidget);
+    expect(find.text('Today foundation ready'), findsNothing);
+  });
+
+  testWidgets('auth forms validate without sending or completing auth', (
+    tester,
+  ) async {
+    final (container, _) = await pumpApp(
+      tester,
+      initialLocation: '/onboarding/plan',
+      seed: seedWeightPlan,
+    );
+    await tapVisible(tester, find.text('Create account & save plan'));
+
+    await tester.enterText(find.byKey(const Key('auth-email')), 'invalid');
+    await tester.enterText(find.byKey(const Key('auth-password')), 'short');
+    await tester.enterText(
+      find.byKey(const Key('auth-confirm-password')),
+      'different',
+    );
+    await tapVisible(tester, find.text('Create account'));
+    expect(find.text('Enter a valid email address.'), findsOneWidget);
+    expect(
+      find.text('Password must be at least 8 characters.'),
+      findsOneWidget,
+    );
+    expect(find.text('Passwords must match.'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'alex@example.com',
+    );
+    await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
+    await tester.enterText(
+      find.byKey(const Key('auth-confirm-password')),
+      'password1',
+    );
+    await tapVisible(tester, find.text('Create account'));
+    expect(find.textContaining('Nothing was sent or saved'), findsOneWidget);
+    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Today foundation ready'), findsNothing);
+    expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
+  });
+
+  testWidgets('valid Sign In remains on the auth screen', (tester) async {
+    await pumpApp(tester, initialLocation: '/auth/sign-in');
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'alex@example.com',
+    );
+    await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
+    await tapVisible(tester, find.text('Sign in'));
+
+    expect(find.textContaining('Nothing was sent or saved'), findsOneWidget);
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Today foundation ready'), findsNothing);
+  });
+
+  testWidgets('incomplete direct plan route returns to earliest missing step', (
+    tester,
+  ) async {
+    await pumpApp(tester, initialLocation: '/onboarding/plan');
+
+    expect(
+      find.text('What should your nutrition plan support?'),
+      findsOneWidget,
+    );
+    expect(find.text('Your daily plan'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  for (final viewport in const [Size(360, 800), Size(1440, 900)]) {
-    testWidgets(
-      'daily plan is overflow-free at ${viewport.width}x${viewport.height}',
-      (tester) async {
-        await pumpApp(
-          tester,
-          initialLocation: '/onboarding/plan',
-          viewport: viewport,
-          seed: seedCalculatedPlan,
-        );
+  testWidgets('auth CTA remains reachable with a keyboard inset', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      initialLocation: '/auth/sign-up',
+      viewport: const Size(360, 800),
+      keyboardInset: 300,
+    );
 
-        expect(find.text('Your daily plan'), findsOneWidget);
-        await tester.ensureVisible(find.text('Start tracking'));
-        await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Create account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Create account'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final viewport in const [
+    Size(360, 800),
+    Size(390, 844),
+    Size(412, 915),
+    Size(1440, 900),
+  ]) {
+    testWidgets(
+      'Welcome is overflow-free at ${viewport.width}x${viewport.height}',
+      (tester) async {
+        await pumpApp(tester, viewport: viewport);
         expect(tester.takeException(), isNull);
+        expect(find.text('Get Started'), findsOneWidget);
       },
     );
   }
@@ -189,16 +514,18 @@ void main() {
     Size(1440, 900),
   ]) {
     testWidgets(
-      'welcome is overflow-free at ${viewport.width}x${viewport.height}',
+      'body-composition plan is overflow-free at ${viewport.width}x${viewport.height}',
       (tester) async {
-        await pumpApp(tester, viewport: viewport);
-
-        expect(tester.takeException(), isNull);
-        expect(find.text('Get Started'), findsOneWidget);
-        final frameSize = tester.getSize(
-          find.byKey(const ValueKey('noura-responsive-frame')),
+        await pumpApp(
+          tester,
+          initialLocation: '/onboarding/plan',
+          viewport: viewport,
+          seed: seedBodyPlan,
         );
-        expect(frameSize.width, viewport.width > 480 ? 480 : viewport.width);
+        await tester.ensureVisible(find.text('Create account & save plan'));
+        await tester.pumpAndSettle();
+        expect(find.text('Your daily plan'), findsOneWidget);
+        expect(tester.takeException(), isNull);
       },
     );
   }

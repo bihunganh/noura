@@ -16,8 +16,11 @@
 | Android device strategy is TBD | Choose physical or cloud device before Milestone 10. |
 | Paid Gemini billing needs explicit approval | Never enable billing automatically. |
 | Riverpod holds Milestone 2 onboarding state in memory | Typed immutable state keeps widgets free of nutrition math and leaves a replaceable boundary for future persistence; refresh intentionally resets the flow. |
-| Mifflin–St Jeor-based calculation policy is versioned as v1 | REE/TDEE, activity factors, goal adjustments, boundaries, macro split, and rounding are deterministic and documented in `NUTRITION_CALCULATION.md`. |
+| Daily Plan Calculator v2 separates two plan families | Weight management keeps balanced 45/25/30 macros; muscle/body-composition uses goal-specific protein, 25% fat, carbohydrate remainder, and an exposed 30%-of-calories protein cap. |
+| Nutrition goal uses focus plus typed subgoal | `NutritionFocus` is paired with exactly one `WeightGoal` or `BodyCompositionGoal`; focus changes clear incompatible state instead of using a six-value mega enum. |
+| Resistance-training frequency is context, not expenditure | It is required for body-composition onboarding but never changes the TDEE multiplier or adds calories a second time. |
 | Equation input is separate from identity | Milestone 2 offers female and male equation constants only; it does not infer gender identity or invent an unsupported third formula. |
-| Authentication remains an honest placeholder | Sign In shows a development notice; no fake account, session, network request, or credential handling is introduced before the backend milestone. |
+| Email auth UI is an honest account gate | Daily Plan opens Sign Up and Welcome opens Sign In; valid forms show a development notice, never fake success or open Today, and passwords remain only in disposed form controllers. |
+| NOURA v1 has no guest mode | Onboarding completion waits for real Supabase authentication and profile/plan persistence. |
 
 Private service keys, including Gemini, USDA private credentials if applicable, and Supabase server secrets, belong in managed backend secrets—not Flutter source, assets, `.env.example`, or builds.

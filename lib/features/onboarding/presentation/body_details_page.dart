@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_profile.dart';
+import '../domain/onboarding_validators.dart';
 import 'widgets/onboarding_step_scaffold.dart';
 
 class BodyDetailsPage extends ConsumerStatefulWidget {
@@ -41,7 +42,13 @@ class _BodyDetailsPageState extends ConsumerState<BodyDetailsPage> {
     );
   }
 
-  static String _format(num? value) => value?.toString() ?? '';
+  static String _format(num? value) {
+    if (value == null) return '';
+    if (value is double && value == value.roundToDouble()) {
+      return value.toInt().toString();
+    }
+    return value.toString();
+  }
 
   @override
   void dispose() {
@@ -54,6 +61,11 @@ class _BodyDetailsPageState extends ConsumerState<BodyDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final profile = ref.watch(onboardingControllerProvider);
+    final goal = profile.goalSelection!;
+    final targetIsRequired = profile.targetWeightIsRequired;
+    final isBodyComposition =
+        profile.nutritionFocus == NutritionFocus.muscleAndBodyComposition;
     return Form(
       key: _formKey,
       child: OnboardingStepScaffold(
@@ -119,10 +131,26 @@ class _BodyDetailsPageState extends ConsumerState<BodyDetailsPage> {
           _NumberField(
             key: const Key('target-weight-field'),
             controller: _targetWeightController,
-            label: 'Target weight',
+            label: targetIsRequired
+                ? 'Target weight'
+                : 'Target weight (optional)',
             suffix: 'kg',
-            validator: (value) => _validateDouble(value, min: 30, max: 350),
+            validator: (value) => _validateTargetWeight(value, goal),
           ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            'Used for progress tracking. It does not directly change your calorie estimate.',
+            key: const Key('target-weight-helper'),
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
+          if (isBodyComposition) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              'Scale weight does not fully reflect changes in fat mass and muscle mass.',
+              key: const Key('body-composition-weight-note'),
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+          ],
           const SizedBox(height: AppSpacing.md),
           Text(
             'For adults 18+ only. Not intended for pregnancy or breastfeeding. '
@@ -155,13 +183,38 @@ class _BodyDetailsPageState extends ConsumerState<BodyDetailsPage> {
     return null;
   }
 
+  String? _validateTargetWeight(String? input, NutritionGoalSelection goal) {
+    final trimmed = input?.trim() ?? '';
+    final target = trimmed.isEmpty ? null : double.tryParse(trimmed);
+    final current = double.tryParse(_currentWeightController.text.trim());
+    if (trimmed.isNotEmpty && target == null) {
+      return 'Enter a number from 30 to 350.';
+    }
+    if (target != null && !target.isFinite) {
+      return 'Enter a number from 30 to 350.';
+    }
+    if (current == null || !current.isFinite) {
+      if (target == null &&
+          (goal.weightGoal == WeightGoal.loseWeight ||
+              goal.weightGoal == WeightGoal.gainWeight)) {
+        return 'Target weight is required for this goal.';
+      }
+      return null;
+    }
+    return OnboardingValidators.targetWeightError(
+      goal: goal,
+      currentWeightKg: current,
+      targetWeightKg: target,
+    );
+  }
+
   void _submit() {
     final formIsValid = _formKey.currentState?.validate() ?? false;
     if (!formIsValid || _equationSex == null) {
       setState(() => _showSexError = _equationSex == null);
       return;
     }
-
+    final targetText = _targetWeightController.text.trim();
     ref
         .read(onboardingControllerProvider.notifier)
         .saveBodyDetails(
@@ -169,7 +222,7 @@ class _BodyDetailsPageState extends ConsumerState<BodyDetailsPage> {
           age: int.parse(_ageController.text.trim()),
           heightCm: double.parse(_heightController.text.trim()),
           currentWeightKg: double.parse(_currentWeightController.text.trim()),
-          targetWeightKg: double.parse(_targetWeightController.text.trim()),
+          targetWeightKg: targetText.isEmpty ? null : double.parse(targetText),
         );
     context.pushNamed(AppRoutes.activityName);
   }

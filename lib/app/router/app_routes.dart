@@ -14,6 +14,12 @@ abstract final class AppRoutes {
   static const planName = 'onboarding-plan';
   static const planPath = '/onboarding/plan';
 
+  static const signUpName = 'auth-sign-up';
+  static const signUpPath = '/auth/sign-up';
+
+  static const signInName = 'auth-sign-in';
+  static const signInPath = '/auth/sign-in';
+
   static const todayName = 'today';
   static const todayPath = '/today';
 

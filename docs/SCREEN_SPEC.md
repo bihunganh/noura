@@ -2,74 +2,74 @@
 
 These are the 15 approved critical-flow screens in fixed order. Mock-display values are Alex Morgan, 1,860 kcal, protein 120 g, carbohydrate 210 g, fat 60 g, current weight 67.4 kg, and target weight 60 kg. They illustrate UI only and must never be hardcoded into business logic.
 
-## 1. Welcome and Authentication
+## 1. Welcome and Email Authentication Foundation
 
-- **Purpose:** Create or access an account.
-- **Main content:** Brand, value statement, sign-up/sign-in modes, email and password fields.
-- **Primary action:** Continue with the selected authentication mode.
-- **Secondary actions:** Switch mode, forgot password, view terms/privacy.
-- **Navigation destination:** New users go to Choose Goal; complete profiles go to Today Dashboard.
-- **Required data:** Mode, email, password, consent where required.
-- **Loading state:** Disable submit and announce authentication progress.
-- **Empty state:** Initial form with no credentials.
-- **Error state:** Generic authentication/network message with retry; never reveal account existence.
-- **Validation rules:** Trim/lowercase email for comparison, valid email shape, nonempty policy-compliant password, consent required for sign-up.
-- **Accessibility considerations:** Persistent labels, password visibility semantics, keyboard submit/order, announced errors.
+- **Purpose:** Start nutrition onboarding or open the returning-user email form.
+- **Main content:** Centered logo/wordmark; left-aligned headline and supporting copy; Get Started and Sign In. Separate Email Sign Up and Email Sign In routes are presentation-only in Milestone 2.
+- **Primary action:** Get Started opens Choose Goal. Daily Plan later opens Save Your Plan (Sign Up).
+- **Secondary actions:** Welcome Sign In opens Email Sign In; auth forms link to each other and support Back.
+- **Navigation destination:** New-user path continues through Goal, Body, Activity, Plan, then Sign Up. Returning-user Today navigation waits for real authentication.
+- **Required data:** Auth form email/password; confirm password for Sign Up. Passwords remain in disposed form controllers only.
+- **Loading state:** Deferred until a real auth request exists.
+- **Empty state:** Blank, labeled email/password fields.
+- **Error state:** Field validation and a development notice on valid submit; never fake success or reveal account existence.
+- **Validation rules:** Email required/basic valid shape; password at least eight characters; confirmation matches. No credential is sent, stored, logged, or added to Riverpod state.
+- **Accessibility considerations:** Persistent labels, password visibility semantics, keyboard submit/order, announced errors, scroll-safe CTA.
 
 ## 2. Choose Goal
 
-- **Purpose:** Select lose, maintain, or gain weight intent.
-- **Main content:** Clearly described, mutually exclusive goal cards.
+- **Purpose:** Select a nutrition-plan focus and exactly one matching outcome.
+- **Main content:** Weight Management or Muscle & Body Composition focus, followed by only its three typed subgoals.
 - **Primary action:** Continue.
 - **Secondary actions:** Back, learn how targets work.
 - **Navigation destination:** Body Details.
-- **Required data:** Selected goal type; target weight when the choice requires it (example 60 kg).
+- **Required data:** One `NutritionFocus` and exactly one corresponding `WeightGoal` or `BodyCompositionGoal`.
 - **Loading state:** Restore saved choice with a short progress indicator.
 - **Empty state:** No option selected and Continue disabled.
 - **Error state:** Inline restore/save failure with retry.
-- **Validation rules:** Exactly one goal; target is numeric, plausible, and expressed in kg.
+- **Validation rules:** Focus/subgoal pairing must match and cannot contain both families; changing focus clears incompatible subgoal, calculated plan, and completion.
 - **Accessibility considerations:** Radio semantics, text selection indicator beyond color, 44 px targets.
 
 ## 3. Body Details
 
 - **Purpose:** Gather inputs needed for evidence-based energy equations.
-- **Main content:** Birth date/age input, equation sex input, height, current weight (example 67.4 kg), unit explanation.
+- **Main content:** Age, equation input, height, current weight, conditional/optional target weight, unit and calculation-purpose explanations.
 - **Primary action:** Continue.
 - **Secondary actions:** Back, explain why data is needed.
 - **Navigation destination:** Activity Level.
-- **Required data:** Birth date, equation input, height cm, weight kg.
+- **Required data:** Age, equation input, height cm, current weight kg; target weight is required only for Lose Weight and Gain Weight.
 - **Loading state:** Restore profile values and disable submission.
 - **Empty state:** Blank labeled fields with examples.
 - **Error state:** Field-level validation or save error without losing input.
-- **Validation rules:** Numeric finite positive values within documented plausible ranges; valid past birth date; no formatted unit strings in domain values.
+- **Validation rules:** Existing numeric ranges apply. Lose target must be below current; Gain target above current; Maintain/body-composition target is optional. Optional values still validate to 30–350 kg. Target weight is progress context and never changes calculator v2.
 - **Accessibility considerations:** Correct input types, units in labels, error association, no identity assumption from equation input.
 
 ## 4. Activity Level
 
 - **Purpose:** Select the activity multiplier used for TDEE.
-- **Main content:** Ordered levels with concrete lifestyle descriptions and multiplier disclosure/help.
+- **Main content:** Four TDEE activity levels. Body-composition focus additionally requires resistance-training frequency: none, 1–2, 3–4, or 5+ days/week.
 - **Primary action:** Calculate my plan.
 - **Secondary actions:** Back, methodology details.
 - **Navigation destination:** Daily Calorie Plan.
-- **Required data:** One activity-level enum.
+- **Required data:** One activity-level enum; one resistance-frequency enum only for body-composition focus.
 - **Loading state:** Restore selection or calculate target with progress feedback.
 - **Empty state:** No level selected.
 - **Error state:** Calculation/save failure with retry.
-- **Validation rules:** Exactly one supported enum; do not infer exercise records.
+- **Validation rules:** Exactly one activity level; body-composition requires one resistance-frequency selection. Resistance frequency is profile context only and never changes TDEE or adds exercise calories.
 - **Accessibility considerations:** Radio-group semantics, readable descriptions, selection not color-only.
 
 ## 5. Daily Calorie Plan
 
 - **Purpose:** Explain and confirm calculated daily targets.
-- **Main content:** Example 1,860 kcal, protein 120 g, carbohydrate 210 g, fat 60 g; goal summary and calculation disclaimer.
-- **Primary action:** Accept plan.
+- **Main content:** Calories, family-specific macro hierarchy, focus/subgoal, activity, optional resistance/target context, calculation flags, and disclaimers.
+- **Primary action:** Create account & save plan.
 - **Secondary actions:** Back/edit inputs, view calculation details.
-- **Navigation destination:** Today Dashboard.
+- **Navigation destination:** Email Sign Up. Today remains blocked until real authentication and persistence.
 - **Required data:** Profile, goal, activity, formula version, calculated targets.
 - **Loading state:** Skeleton for target cards.
 - **Empty state:** Prompt to complete missing onboarding inputs.
 - **Error state:** Calculation error with return-to-input action.
-- **Validation rules:** Deterministic finite positive targets; macros and displayed units use consistent rounding.
+- **Validation rules:** Calculator v2 produces deterministic finite positive targets; weight management uses balanced macros while body composition uses weight-based protein with visible cap, 25% fat, and carbohydrate remainder. No guest/skip completion.
 - **Accessibility considerations:** Logical reading order, text alternatives to charts, values not distinguished by color alone.
 
 ## 6. Today Dashboard

@@ -13,8 +13,10 @@
 
 ## Milestone 2 acceptance evidence
 
-- Welcome, Goal, Body, Activity, and Daily Plan are connected with typed local state and guarded routes.
-- Body fields reject blank, non-finite, negative, and out-of-range values without losing valid input.
+- Welcome, two-level Goal, Body, Activity, Daily Plan, Email Sign Up, and Email Sign In are connected with typed local state and guarded onboarding routes.
+- Body fields enforce conditional/optional target-weight rules and reject blank-required, non-finite, negative, out-of-range, and wrong-direction values without losing valid input.
 - The pure calculator and state controller are covered independently from widgets; UI code performs no calorie or macro arithmetic.
-- Widget tests cover the full flow, honest Sign In placeholder, validation, back/data retention, direct-route recovery, keyboard inset, responsive viewports, and existing shell behavior.
+- Calculator v2 covers six subgoals, distinct plan-family adjustments/macros, lower boundaries, protein cap visibility, and final-only rounding.
+- Widget tests cover focus/subgoal disclosure, resistance context, account gate, honest auth forms, validation, back/data retention, direct-route recovery, keyboard inset, responsive viewports, and existing shell behavior.
+- Daily Plan cannot complete onboarding or enter Today until real authentication and persistence exist; guest/skip actions are absent.
 - Authentication, persistence, Supabase, Gemini, food data, and production Today content remain explicitly outside this milestone.

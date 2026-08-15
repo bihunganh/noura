@@ -1,41 +1,62 @@
-# Nutrition Calculation — Version 1
+# NOURA Daily Plan Calculator v2
 
-## Scope and safety
+## Version change
 
-NOURA produces a deterministic **estimated starting target** for adults aged
-18–100. It is not a diagnosis, prescription, or substitute for advice from a
-qualified health professional. Version 1 is not intended for people who are
-pregnant or breastfeeding. The calculation is local-only and is reset when the
-app is refreshed.
+Version 2 replaces the flat three-goal calculator from v1 with two explicit plan
+families and six typed subgoals. The Mifflin–St Jeor REE equation, four TDEE
+activity factors, adult-only scope, general lower calorie boundaries, and
+final-only rounding remain unchanged.
 
-The two equation choices describe the constant used by the energy equation;
-they do not infer or store a user's gender identity. Version 1 supports only the
-female and male constants defined below because no third calculation policy has
-been approved.
+This calculator returns a deterministic **estimated starting target**. It is not
+a diagnosis, prescription, or guarantee of weight or body-composition change.
+It is intended for adults aged 18–100 and not for pregnancy or breastfeeding.
+People with kidney disease or any medical condition requiring individualized
+nutrition care should use guidance from a qualified health professional; v2 does
+not make condition-specific recommendations.
+
+## Typed goal model
+
+```text
+NutritionFocus
+├── weightManagement
+│   ├── loseWeight
+│   ├── maintainWeight
+│   └── gainWeight
+└── muscleAndBodyComposition
+    ├── loseFat
+    ├── buildMuscle
+    └── recomposition
+```
+
+A valid selection contains one focus and exactly one matching subgoal. It can
+never contain both subgoal families. This nutrition model is separate from
+future activity goals, training focus, achievements, and progress-media models.
 
 ## Inputs and validation
 
-All domain values are typed numbers or enums. Unit strings never enter the
-calculation.
-
 | Input | Accepted value |
 |---|---|
-| Goal | lose, maintain, or gain |
+| Goal | one valid focus/subgoal pairing |
 | Equation | female or male |
 | Age | whole number from 18 through 100 |
 | Height | finite decimal from 100 through 250 cm |
 | Current weight | finite decimal from 30 through 350 kg |
-| Target weight | finite decimal from 30 through 350 kg |
+| Target weight | conditional/optional finite decimal from 30 through 350 kg |
 | Activity | sedentary, light, moderate, or very active |
+| Resistance frequency | required context for body-composition focus only |
 
-Blank, nonnumeric, negative, NaN, infinite, and out-of-range input is rejected.
-Target weight is retained for goal context and editing, but it is intentionally
-not an input to the version 1 calorie formula.
+Lose Weight requires a target below current weight; Gain Weight requires a
+target above current weight. Maintain Weight and all body-composition goals make
+target weight optional. Target weight is stored for progress context and never
+enters the calorie or protein formulas.
+
+Blank-required, nonnumeric, negative, NaN, infinite, out-of-range, and
+wrong-direction values are rejected. Domain values contain numbers/enums, not
+display unit strings.
 
 ## REE and TDEE
 
-NOURA uses the project-approved Mifflin–St Jeor form, with weight `w` in kg,
-height `h` in cm, and age `a` in years:
+With weight `w` in kg, height `h` in cm, and age `a` in years:
 
 ```text
 male REE   = 9.99w + 6.25h - 4.92a + 5
@@ -43,54 +64,103 @@ female REE = 9.99w + 6.25h - 4.92a - 161
 TDEE       = REE × activity factor
 ```
 
-Activity factors are:
-
-| Level | Factor |
+| Activity level | Factor |
 |---|---:|
 | Sedentary | 1.2 |
 | Lightly active | 1.375 |
 | Moderately active | 1.55 |
 | Very active | 1.725 |
 
-The calculation does not infer exercise sessions or add exercise calories.
+Resistance-training frequency never changes this multiplier and never adds
+calories a second time. It is retained only to explain the nutrition plan.
 
-## Goal adjustment and lower boundary
+## Goal adjustments
+
+### Weight-management family
 
 ```text
-lose     = TDEE - min(15% of TDEE, 500 kcal)
-maintain = TDEE
-gain     = TDEE + min(10% of TDEE, 300 kcal)
+lose weight     = TDEE - min(15% of TDEE, 500 kcal)
+maintain weight = TDEE
+gain weight     = TDEE + min(10% of TDEE, 300 kcal)
 ```
 
-After the adjustment, version 1 applies a product safety boundary of 1,200 kcal
-for the female equation and 1,500 kcal for the male equation. The result exposes
-a `lowerBoundaryApplied` flag so the UI can explain when this occurred. These
-boundaries and adjustment percentages are conservative NOURA v1 product policy,
-not individualized medical recommendations.
+### Muscle/body-composition family
 
-## Macro split and rounding
+```text
+lose fat      = TDEE - min(10% of TDEE, 300 kcal)
+build muscle  = TDEE + min(5% of TDEE, 200 kcal)
+recomposition = TDEE
+```
 
-The target is split into 45% carbohydrate, 25% protein, and 30% fat. Conversion
-uses 4 kcal/g for carbohydrate and protein and 9 kcal/g for fat.
+These percentages/caps are conservative NOURA product policy v2. Fat-loss
+policy does not guarantee muscle retention, Build Muscle is not a weight-gain
+goal, and Recomposition does not guarantee simultaneous fat loss and muscle
+gain.
 
-1. Calculate REE, TDEE, goal adjustment, and boundary using full precision.
-2. Round the final calorie target to the nearest 10 kcal.
-3. Calculate macro grams from that displayed calorie target.
-4. Round each macro to the nearest whole gram.
+After goal adjustment, v2 applies the general boundary of 1,200 kcal for the
+female equation or 1,500 kcal for the male equation. The result exposes
+`lowerBoundaryApplied` so the UI explains the change.
 
-No other intermediate values are rounded. Given identical valid inputs, output
-is deterministic.
+## Macro policies
+
+### Weight-management family
+
+The balanced v1 default remains:
+
+- Carbohydrate: 45% of calories
+- Protein: 25% of calories
+- Fat: 30% of calories
+
+### Muscle/body-composition family
+
+Protein uses current total body weight:
+
+| Goal | Protein factor |
+|---|---:|
+| Lose Fat | 1.8 g/kg |
+| Build Muscle | 1.6 g/kg |
+| Recomposition | 1.8 g/kg |
+
+```text
+rawProteinGrams = currentWeightKg × goalProteinFactor
+maxProteinGrams = dailyCalories × 0.30 ÷ 4
+proteinGrams    = min(rawProteinGrams, maxProteinGrams)
+fatGrams        = dailyCalories × 0.25 ÷ 9
+carbohydrateGrams =
+  (dailyCalories - proteinGrams × 4 - fatGrams × 9) ÷ 4
+```
+
+The result exposes `proteinCapApplied` whenever protein is constrained to 30%
+of daily calories; the UI must not hide it. The implementation rejects negative
+or non-finite output and tests macro calorie reconciliation after display
+rounding.
+
+Using total body weight is an intentional product simplification because v2 has
+no reliable lean-mass/body-fat measurement. It can over- or underestimate an
+individualized target and is not a medical recommendation.
+
+## Calculation and rounding order
+
+1. Calculate REE without rounding.
+2. Calculate TDEE without rounding.
+3. Apply the selected goal adjustment.
+4. Apply the general lower boundary.
+5. Round the calorie target to the nearest 10 kcal.
+6. Calculate macros from that rounded calorie budget using unrounded macro values.
+7. Round carbohydrate, protein, and fat only at final display output.
+
+No prior step is rounded. Identical valid inputs always produce identical output.
 
 ## Evidence context
 
-- [Mifflin et al., 1990, original REE equation paper](https://pubmed.ncbi.nlm.nih.gov/2305711/)
-- [NIDDK Body Weight Planner](https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner) — supports personalized calorie planning and the adult-only, pregnancy/breastfeeding, and non-medical-advice limitations.
-- [Dietary Reference Intakes reference tables](https://www.ncbi.nlm.nih.gov/books/NBK208874/) — adult acceptable energy ranges include 45–65% carbohydrate, 10–35% protein, and 20–35% fat; the v1 split falls within those ranges.
-- [NIDDK prevention game plan](https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes/game-plan) — provides general context for reduced-calorie eating, activity, tracking, and professional support; it is not the source of NOURA's exact adjustment percentages.
+- [Mifflin et al., original REE equation paper](https://pubmed.ncbi.nlm.nih.gov/2305711/)
+- [NIDDK Body Weight Planner](https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner) — adult-only, pregnancy/breastfeeding, and non-medical-advice context.
+- [Dietary Reference Intakes reference tables](https://www.ncbi.nlm.nih.gov/books/NBK208874/) — acceptable adult macronutrient energy ranges.
+- [ISSN position stand on protein and exercise](https://pubmed.ncbi.nlm.nih.gov/28642676/) — context for protein intake in healthy exercising people. NOURA's exact goal factors and 30% cap remain product policy, not copied clinical guidance.
 
 ## Automated coverage
 
-Pure Dart tests cover both equation constants, all activity factors, all three
-goals, the 500 kcal deficit cap, 300 kcal surplus cap, female and male lower
-boundaries, macro rounding, invalid/non-finite values, recalculation, completion
-invalidation, and the fact that target weight does not alter output.
+Pure Dart tests cover six subgoals, distinct calorie adjustments/caps, both
+lower boundaries, four activity factors, balanced macros, three protein-factor
+paths, the 30% protein cap/flag, 25% fat, carbohydrate remainder, calorie
+reconciliation, invalid/non-finite inputs, determinism, and state invalidation.

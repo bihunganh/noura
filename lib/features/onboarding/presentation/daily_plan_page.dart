@@ -19,42 +19,53 @@ class DailyPlanPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(onboardingControllerProvider);
     final plan = profile.dailyPlan;
-    if (plan == null || profile.goal == null || profile.activityLevel == null) {
+    final goal = profile.goalSelection;
+    if (plan == null || goal == null || profile.activityLevel == null) {
       return const SizedBox.shrink();
     }
+    final isBodyComposition =
+        goal.focus == NutritionFocus.muscleAndBodyComposition;
 
     return OnboardingStepScaffold(
       step: 4,
       stepLabel: 'Plan',
       title: 'Your daily plan',
-      subtitle:
-          'An estimated starting target based on the details you provided.',
-      actionLabel: 'Start tracking',
-      onAction: () {
-        ref.read(onboardingControllerProvider.notifier).completeOnboarding();
-        context.goNamed(AppRoutes.todayName);
-      },
+      subtitle: 'Estimated starting target based on the details you provided.',
+      actionLabel: 'Create account & save plan',
+      onAction: () => context.pushNamed(AppRoutes.signUpName),
       children: [
         Center(
           child: NouraProgressRing(
             value: 1,
-            label: 'daily target',
+            label: 'Daily calories',
             valueLabel: '${plan.calorieTarget} kcal',
             size: 144,
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
         NouraMetricSummary(
-          first: NouraMetricItem(
-            label: 'Protein',
-            value: '${plan.proteinGrams} g',
-            color: AppColors.accentViolet,
-          ),
-          second: NouraMetricItem(
-            label: 'Carbs',
-            value: '${plan.carbohydrateGrams} g',
-            color: AppColors.secondaryCyan,
-          ),
+          first: isBodyComposition
+              ? NouraMetricItem(
+                  label: 'Daily protein',
+                  value: '${plan.proteinGrams} g',
+                  color: AppColors.accentViolet,
+                )
+              : NouraMetricItem(
+                  label: 'Carbs',
+                  value: '${plan.carbohydrateGrams} g',
+                  color: AppColors.secondaryCyan,
+                ),
+          second: isBodyComposition
+              ? NouraMetricItem(
+                  label: 'Carbs',
+                  value: '${plan.carbohydrateGrams} g',
+                  color: AppColors.secondaryCyan,
+                )
+              : NouraMetricItem(
+                  label: 'Protein',
+                  value: '${plan.proteinGrams} g',
+                  color: AppColors.accentViolet,
+                ),
           third: NouraMetricItem(
             label: 'Fat',
             value: '${plan.fatGrams} g',
@@ -66,20 +77,62 @@ class DailyPlanPage extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _SummaryRow(label: 'Goal', value: profile.goal!.label),
+              _SummaryRow(label: 'Focus', value: goal.focus.label),
+              const SizedBox(height: AppSpacing.sm),
+              _SummaryRow(label: 'Goal', value: goal.label),
               const SizedBox(height: AppSpacing.sm),
               _SummaryRow(
                 label: 'Activity',
                 value: profile.activityLevel!.label,
               ),
-              const SizedBox(height: AppSpacing.sm),
-              _SummaryRow(
-                label: 'Target weight',
-                value: '${_formatNumber(profile.targetWeightKg!)} kg',
-              ),
+              if (profile.resistanceTrainingFrequency != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                _SummaryRow(
+                  label: 'Resistance training',
+                  value: profile.resistanceTrainingFrequency!.label,
+                ),
+              ],
+              if (profile.targetWeightKg != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                _SummaryRow(
+                  label: 'Target weight',
+                  value: '${_formatNumber(profile.targetWeightKg!)} kg',
+                ),
+              ],
+              if (goal.weightGoal != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                _SummaryRow(
+                  label: 'Weight direction',
+                  value: goal.weightGoal!.directionLabel,
+                ),
+              ],
             ],
           ),
         ),
+        if (isBodyComposition) ...[
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            goal.bodyCompositionGoal!.planExplanation,
+            key: const Key('body-composition-plan-explanation'),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            'Nutrition is only one part of body-composition progress. '
+            'NOURA does not provide a workout schedule in this version.',
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
+        ],
+        if (profile.resistanceTrainingFrequency ==
+            ResistanceTrainingFrequency.notCurrently) ...[
+          const SizedBox(height: AppSpacing.md),
+          const Text(
+            'Muscle-focused goals also require a consistent resistance-training '
+            'stimulus. NOURA currently supports the nutrition side of your plan.',
+            key: Key('resistance-training-note'),
+            style: TextStyle(color: AppColors.warning),
+          ),
+        ],
         if (plan.lowerBoundaryApplied) ...[
           const SizedBox(height: AppSpacing.md),
           const Text(
@@ -88,11 +141,19 @@ class DailyPlanPage extends ConsumerWidget {
             style: TextStyle(color: AppColors.warning),
           ),
         ],
+        if (plan.proteinCapApplied) ...[
+          const SizedBox(height: AppSpacing.md),
+          const Text(
+            'The protein target was capped at 30% of daily calories.',
+            key: Key('protein-cap-note'),
+            style: TextStyle(color: AppColors.warning),
+          ),
+        ],
         const SizedBox(height: AppSpacing.md),
         Text(
           'Estimated starting target for adults 18+. Not for pregnancy or '
-          'breastfeeding and not medical advice. Your target may need adjustment '
-          'with a qualified health professional.',
+          'breastfeeding and not medical advice. Individual needs and health '
+          'conditions may require guidance from a qualified professional.',
           style: Theme.of(context).textTheme.labelSmall,
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -120,11 +181,19 @@ class _SummaryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
         ),
-        Text(value, style: Theme.of(context).textTheme.labelLarge),
+        const SizedBox(width: AppSpacing.sm),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.right,
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
+        ),
       ],
     );
   }

@@ -5,6 +5,7 @@ import '../../features/onboarding/domain/onboarding_profile.dart';
 import '../../features/onboarding/presentation/activity_level_page.dart';
 import '../../features/onboarding/presentation/body_details_page.dart';
 import '../../features/onboarding/presentation/daily_plan_page.dart';
+import '../../features/onboarding/presentation/email_auth_pages.dart';
 import '../../features/onboarding/presentation/goal_page.dart';
 import '../../features/onboarding/presentation/welcome_page.dart';
 import '../../features/shell/presentation/app_shell.dart';
@@ -16,7 +17,7 @@ GoRouter createAppRouter({
   OnboardingProfile Function()? readOnboarding,
 }) {
   OnboardingProfile currentProfile() =>
-      readOnboarding?.call() ?? const OnboardingProfile();
+      readOnboarding?.call() ?? OnboardingProfile();
 
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
@@ -36,7 +37,7 @@ GoRouter createAppRouter({
         name: AppRoutes.bodyName,
         path: AppRoutes.bodyPath,
         redirect: (context, state) =>
-            currentProfile().goal == null ? AppRoutes.goalPath : null,
+            !currentProfile().hasValidGoal ? AppRoutes.goalPath : null,
         builder: (context, state) => const BodyDetailsPage(),
       ),
       GoRoute(
@@ -44,7 +45,7 @@ GoRouter createAppRouter({
         path: AppRoutes.activityPath,
         redirect: (context, state) {
           final profile = currentProfile();
-          if (profile.goal == null) return AppRoutes.goalPath;
+          if (!profile.hasValidGoal) return AppRoutes.goalPath;
           if (!profile.hasValidBodyDetails) return AppRoutes.bodyPath;
           return null;
         },
@@ -66,6 +67,16 @@ GoRouter createAppRouter({
           return null;
         },
         builder: (context, state) => const DailyPlanPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.signUpName,
+        path: AppRoutes.signUpPath,
+        builder: (context, state) => const EmailSignUpPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.signInName,
+        path: AppRoutes.signInPath,
+        builder: (context, state) => const EmailSignInPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

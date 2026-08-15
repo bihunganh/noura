@@ -48,7 +48,7 @@ class WelcomePage extends StatelessWidget {
                       const SizedBox(height: AppSpacing.md),
                       Text(
                         'Smarter calorie tracking, built around you.',
-                        textAlign: TextAlign.center,
+                        textAlign: TextAlign.left,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: AppColors.textSecondary,
                         ),
@@ -62,15 +62,8 @@ class WelcomePage extends StatelessWidget {
                       const SizedBox(height: AppSpacing.sm),
                       NouraOutlinedButton(
                         label: 'Sign In',
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Sign in is coming later. You can explore onboarding now.',
-                              ),
-                            ),
-                          );
-                        },
+                        onPressed: () =>
+                            context.pushNamed(AppRoutes.signInName),
                       ),
                     ],
                   ),
