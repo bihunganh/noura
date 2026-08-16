@@ -114,8 +114,10 @@ create table public.nutrition_targets (
   calculated_at timestamptz not null default now(),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  constraint nutrition_targets_user_id_profiles_fkey
-    foreign key (user_id) references public.profiles (id) on delete cascade,
+  constraint nutrition_targets_user_id_nutrition_profiles_fkey
+    foreign key (user_id)
+    references public.nutrition_profiles (user_id)
+    on delete cascade,
   constraint nutrition_targets_calculator_version_valid
     check (
       calculator_version = btrim(calculator_version)
@@ -228,12 +230,6 @@ to authenticated
 using ((select auth.uid()) = user_id)
 with check ((select auth.uid()) = user_id);
 
-create policy nutrition_profiles_delete_own
-on public.nutrition_profiles
-for delete
-to authenticated
-using ((select auth.uid()) = user_id);
-
 create policy nutrition_targets_select_own
 on public.nutrition_targets
 for select
@@ -253,22 +249,75 @@ to authenticated
 using ((select auth.uid()) = user_id)
 with check ((select auth.uid()) = user_id);
 
-create policy nutrition_targets_delete_own
-on public.nutrition_targets
-for delete
-to authenticated
-using ((select auth.uid()) = user_id);
-
 revoke all privileges on table public.profiles from public, anon, authenticated;
 revoke all privileges on table public.nutrition_profiles from public, anon, authenticated;
 revoke all privileges on table public.nutrition_targets from public, anon, authenticated;
 
-grant select, update on table public.profiles to authenticated;
-grant select, insert, update, delete
-  on table public.nutrition_profiles
-  to authenticated;
-grant select, insert, update, delete
-  on table public.nutrition_targets
-  to authenticated;
+grant select on table public.profiles to authenticated;
+grant update (onboarding_completed_at)
+on table public.profiles
+to authenticated;
+
+grant select on table public.nutrition_profiles to authenticated;
+grant insert (
+  user_id,
+  nutrition_focus,
+  weight_goal,
+  body_composition_goal,
+  energy_equation,
+  age,
+  height_cm,
+  current_weight_kg,
+  target_weight_kg,
+  activity_level,
+  resistance_frequency
+)
+on table public.nutrition_profiles
+to authenticated;
+grant update (
+  nutrition_focus,
+  weight_goal,
+  body_composition_goal,
+  energy_equation,
+  age,
+  height_cm,
+  current_weight_kg,
+  target_weight_kg,
+  activity_level,
+  resistance_frequency
+)
+on table public.nutrition_profiles
+to authenticated;
+
+grant select on table public.nutrition_targets to authenticated;
+grant insert (
+  user_id,
+  calculator_version,
+  resting_energy_kcal,
+  tdee_kcal,
+  daily_calories,
+  carbohydrate_grams,
+  protein_grams,
+  fat_grams,
+  lower_boundary_applied,
+  protein_cap_applied,
+  calculated_at
+)
+on table public.nutrition_targets
+to authenticated;
+grant update (
+  calculator_version,
+  resting_energy_kcal,
+  tdee_kcal,
+  daily_calories,
+  carbohydrate_grams,
+  protein_grams,
+  fat_grams,
+  lower_boundary_applied,
+  protein_cap_applied,
+  calculated_at
+)
+on table public.nutrition_targets
+to authenticated;
 
 commit;

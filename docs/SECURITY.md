@@ -32,18 +32,31 @@ All policy expressions compare the authenticated subject from
 
 | Table | SELECT | INSERT | UPDATE | DELETE | Anon/public |
 |---|---|---|---|---|---|
-| `profiles` | own row | denied to client | own row, `using` + `with check` | denied to client | no policy/grant |
-| `nutrition_profiles` | own row | own `user_id` | own row, `using` + `with check` | own row | no policy/grant |
-| `nutrition_targets` | own row | own `user_id` | own row, `using` + `with check` | own row | no policy/grant |
+| `profiles` | own row | denied | own `onboarding_completed_at`, `using` + `with check` | denied | no policy/grant |
+| `nutrition_profiles` | own `user_id` | own `user_id`, allowed input columns | own mutable input columns, `using` + `with check` | denied | no policy/grant |
+| `nutrition_targets` | own `user_id` | own `user_id`, allowed target columns | own mutable target columns, `using` + `with check` | denied | no policy/grant |
 
-RLS is enabled on all three public tables. There is no `using (true)`, public
-profile read, anon policy, or email-based ownership. Primary owner columns are
-already indexed because they are primary keys.
+RLS is enabled on all three public tables with exactly eight policies: SELECT
+and UPDATE on `profiles`, plus SELECT, INSERT, and UPDATE on each nutrition
+table. There is no DELETE policy, `using (true)`, public profile read, anon
+policy, or email-based ownership. Primary owner columns are already indexed
+because they are primary keys.
 
 ## Grants
 
-- `authenticated` receives SELECT/UPDATE on `profiles`.
-- `authenticated` receives SELECT/INSERT/UPDATE/DELETE on both nutrition tables.
+- `authenticated` receives table-level SELECT on all three tables.
+- `profiles` grants column-level UPDATE only on
+  `onboarding_completed_at`.
+- `nutrition_profiles` grants column-level INSERT for `user_id` and the ten
+  domain input columns. UPDATE covers only those ten mutable inputs, excluding
+  `user_id`.
+- `nutrition_targets` grants column-level INSERT for `user_id` and the ten
+  calculated target columns. UPDATE covers only those ten mutable target
+  columns, excluding `user_id`.
+- Neither nutrition table grants DELETE. Account deletion and onboarding reset
+  require a future controlled backend flow rather than direct client deletion.
+- No client grant includes `created_at` or `updated_at`; defaults create these
+  values and the `BEFORE UPDATE` triggers own `updated_at` maintenance.
 - `anon`, `PUBLIC`, and unnecessary authenticated privileges are revoked before
   the explicit grants.
 - No service-role privilege is granted by the migration.
@@ -96,12 +109,15 @@ Perform this only in the separately approved apply/test step:
    in SQL, source, logs, or documentation.
 2. Confirm the auth trigger created exactly one minimal profile for each user.
 3. As A, select/update A's profile; verify B's profile is invisible and cannot
-   be updated, changing A's `id` to B's ID is rejected, and direct profile
-   insert/delete is denied.
-4. As A, insert/select/update/delete A's nutrition profile and target.
-5. As A, attempt every CRUD operation against B's nutrition rows and attempt to
-   insert/update a row with B's `user_id`; every attempt must be denied or return
-   no rows as appropriate.
+   be updated, only `onboarding_completed_at` is client-writable, and direct
+   profile insert/delete is denied.
+4. As A, insert/select/update A's nutrition profile and target. Verify attempts
+   to write `created_at`, `updated_at`, or change `user_id` are denied and that
+   the server maintains both audit timestamps.
+5. As A, verify direct deletion of either own nutrition row is denied. Attempt
+   reads and writes against B's nutrition rows and attempt to insert/update a
+   row with B's `user_id`; every attempt must be denied or return no rows as
+   appropriate.
 6. Repeat ownership checks as B against A.
 7. As anon, verify all reads and writes on all three tables are denied.
 8. Attempt invalid focus/subgoal pairs, resistance combinations, numeric ranges,
@@ -109,8 +125,9 @@ Perform this only in the separately approved apply/test step:
    negative targets/macros; verify named constraints reject them.
 9. Verify updating a row changes `updated_at`, while direct calls to trigger
    functions remain unavailable to clients.
-10. In an approved disposable-user test, verify auth-user deletion cascades to
-    all three public rows without exposing unrelated users.
+10. In an approved disposable-user test using the future controlled backend
+    deletion flow, verify auth-user deletion cascades through all three public
+    rows without exposing unrelated users.
 
 Record results before claiming RLS or trigger security is runtime-verified.
 
@@ -118,5 +135,7 @@ Record results before claiming RLS or trigger security is runtime-verified.
 
 - [Supabase User Management](https://supabase.com/docs/guides/auth/managing-user-data)
 - [Supabase Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- [Supabase Column Level Security](https://supabase.com/docs/guides/database/postgres/column-level-security)
+- [PostgreSQL `GRANT`](https://www.postgresql.org/docs/current/sql-grant.html)
 - [PostgreSQL `CREATE FUNCTION`](https://www.postgresql.org/docs/current/sql-createfunction.html)
 - [PostgreSQL numeric types](https://www.postgresql.org/docs/current/datatype-numeric.html)

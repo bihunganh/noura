@@ -13,12 +13,17 @@ state across three one-row-per-user tables:
 |---|---|
 | `profiles` | `id` references `auth.users(id)` with delete cascade; stores only onboarding completion and timestamps, never email or credentials. |
 | `nutrition_profiles` | `user_id` references `profiles(id)` with delete cascade; stores the current typed focus/subgoal, equation/body inputs, activity, and resistance context. |
-| `nutrition_targets` | `user_id` references `profiles(id)` with delete cascade; stores one current versioned calorie/macro calculation and explanation flags. |
+| `nutrition_targets` | `user_id` references `nutrition_profiles(user_id)` with delete cascade; stores one current versioned calorie/macro calculation and explanation flags and cannot exist without its input profile. |
 
 The migration enforces exclusive focus/subgoal pairing, conditional resistance
 frequency, body-input ranges, lose/gain target direction, positive energy,
 bounded calories, and nonnegative macros. Exact enum strings and the full data
 dictionary are defined in `BACKEND_SCHEMA.md`.
+
+Authenticated writes use column-level least-privilege grants. Owner IDs cannot
+be updated, audit timestamps are server-controlled, and nutrition rows have no
+direct client DELETE privilege. Account deletion/reset remains a future
+controlled backend workflow.
 
 This is a current-state model, not history. Goal/plan history requires a later
 migration if product requirements justify it.

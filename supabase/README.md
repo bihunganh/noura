@@ -28,11 +28,19 @@ been applied to `noura-dev`, linked to a remote project, or runtime-tested.
 4. Verify every public table has RLS, authenticated policies are owner-scoped,
    anon has no policy or grant, and update policies use both `using` and
    `with check`.
-5. Verify foreign-key cascades and all cross-field/numeric constraints against
+5. Verify all eight policies are present and no client DELETE policy or grant
+   exists for either nutrition table.
+6. Verify the foreign-key chain runs from `auth.users` through `profiles` and
+   `nutrition_profiles` to `nutrition_targets`, with delete cascades at every
+   step.
+7. Verify write access remains column-scoped: owner and audit timestamps are
+   not client-writable, and no table-level INSERT or UPDATE grant overrides the
+   column restrictions.
+8. Verify all cross-field and numeric constraints against
    `docs/BACKEND_SCHEMA.md` and the Flutter domain contract.
-6. Obtain explicit approval before manually applying the migration in the
+9. Obtain explicit approval before manually applying the migration in the
    Supabase SQL Editor.
-7. After apply, execute the two-user manual RLS plan in `docs/SECURITY.md` before
+10. After apply, execute the two-user manual RLS plan in `docs/SECURITY.md` before
    beginning Flutter integration.
 
 Manual SQL Editor application is a separate future step. Supabase CLI is not

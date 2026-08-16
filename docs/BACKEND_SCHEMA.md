@@ -20,12 +20,16 @@ auth.users
     | id, on delete cascade
     1
 public.profiles
-    1 |------------------| 1
-      |                  |
-      | user_id          | user_id
-      | on delete cascade| on delete cascade
-      1                  1
-nutrition_profiles   nutrition_targets
+    1
+    |
+    | user_id, on delete cascade
+    1
+public.nutrition_profiles
+    1
+    |
+    | user_id, on delete cascade
+    1
+public.nutrition_targets
 ```
 
 `profiles.id`, `nutrition_profiles.user_id`, and
@@ -69,7 +73,7 @@ Auth and are not duplicated into the public schema.
 
 | Column | PostgreSQL type | Null/default | Meaning |
 |---|---|---|---|
-| `user_id` | `uuid` | primary key | Owner; references `profiles(id)` |
+| `user_id` | `uuid` | primary key | Owner; references `nutrition_profiles(user_id)` |
 | `calculator_version` | `text` | not null | Trimmed, 1–64 characters |
 | `resting_energy_kcal` | `numeric(10,2)` | not null | Positive, finite calculated REE |
 | `tdee_kcal` | `numeric(10,2)` | not null | Positive, finite calculated TDEE |
@@ -127,15 +131,31 @@ explicit mapping and must not persist Dart enum names implicitly.
 - Gain Weight requires a non-null target above current weight.
 - Maintain Weight and all body-composition subgoals allow a null target; no
   scale-direction rule is applied to body-composition goals.
-- Deleting an auth user cascades to `profiles`, then to both nutrition tables.
+- A target cannot exist without its matching nutrition profile. Deleting a
+  nutrition profile cascades to its current target.
+- Deleting an auth user through a future controlled backend account-deletion
+  flow cascades through `profiles`, `nutrition_profiles`, and then
+  `nutrition_targets`.
+
+## Client write boundary
+
+Authenticated clients receive table-level SELECT and column-level INSERT or
+UPDATE only where required. `profiles` permits UPDATE solely on
+`onboarding_completed_at`. Nutrition inserts and updates are restricted to the
+documented domain input/target columns; `user_id` is insert-only and cannot be
+changed after row creation. Neither nutrition table grants direct DELETE.
+
+`created_at` and `updated_at` are never client-writable. PostgreSQL defaults
+populate both timestamps on insert, and the `BEFORE UPDATE` triggers exclusively
+maintain `updated_at`.
 
 ## Current target and future history
 
 `nutrition_targets` is deliberately a current-target table keyed by user. It
 does not duplicate the focus or subgoal because `nutrition_profiles` is the
 current source input. If product requirements later need plan history, effective
-dates, or audit snapshots, they require a new reviewed migration rather than a
-change to this already-applied migration.
+dates, or audit snapshots, they require a new reviewed migration after this
+initial migration has been applied.
 
 Planned food logging, weight history, activity, strength, achievements,
 progress-media, AI analysis, and operational tables remain documentation-only;
