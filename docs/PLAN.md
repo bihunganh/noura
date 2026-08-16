@@ -24,8 +24,11 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
 ## 3. Supabase authentication and profile/plan persistence
 
 - **Goal:** Connect Email Sign Up/Sign In, securely persist profile and Daily Plan, and mark onboarding complete only after successful authenticated persistence.
-- **Deliverables:** Approved Supabase project, migrations, RLS tests, auth/profile repositories, session restoration, sign out/deletion foundations.
-- **Status:** Not started.
+- **3A project provisioning:** Completed outside the app; `noura-dev` exists in Singapore with Email and Confirm Email enabled. No key is stored in Git.
+- **3B schema and RLS design:** Implemented on `feat/milestone-3-supabase-schema`. The canonical migration, constraints, triggers, RLS policies, grants, and manual security plan are review artifacts only.
+- **3C review/apply/runtime RLS verification:** Not started. Review and manually apply the migration in a separately approved step, then execute the two-user test matrix.
+- **3D Flutter authentication/persistence integration:** Not started. Requires successful 3C evidence before adding packages/configuration, repositories, session handling, or onboarding completion.
+- **Boundaries:** No remote SQL execution, project link, local CLI setup, API key, RPC, or Flutter runtime change in 3B.
 
 ## 4. Food logging and nutrition database
 
