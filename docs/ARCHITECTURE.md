@@ -55,6 +55,8 @@ OTP, persistence, and restored-session path is runtime-verified. Food schema,
 account deletion/reset, production email delivery, and long-term fitness modules
 remain outside this boundary.
 
-The 2026-08-22 idempotency-hardening migration is pending manual application. It
-does not change the client/RPC boundary; it makes identical onboarding retries
-database no-ops while retaining meaningful updates for changed plan values.
+The applied 2026-08-22 idempotency-hardening migration does not change the
+client/RPC boundary. It makes identical onboarding retries database no-ops while
+retaining meaningful updates for changed plan values. Its 10/10 preflight and
+10/10 postflight checks passed, and transaction-based runtime verification proved
+the timestamp behavior before rolling back the test changes.

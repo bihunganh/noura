@@ -7,8 +7,10 @@ development Supabase database. The 3B trigger creation, 21/21 postflight checks,
 two-user RLS isolation, and cascade cleanup passed. The 3C RPC preflight passed
 9/9 and postflight passed 12/12. Development Flutter/Mailtrap verification passed
 for signup, six-digit signup OTP, transactional persistence, Today navigation,
-and session restoration. The idempotency-hardening migration dated 2026-08-22 is
-locally reviewed but unapplied. The repository remains unlinked to Supabase CLI.
+and session restoration. The 2026-08-22 idempotency-hardening migration passed
+10/10 preflight, applied successfully, and passed 10/10 postflight. Its
+transaction-based runtime idempotency verification passed and rolled back all
+test changes. The repository remains unlinked to Supabase CLI.
 
 ## Threat model and trust boundaries
 
@@ -106,8 +108,8 @@ unauthenticated rejection, primary-key upserts, completion last, and EXECUTE
 revoked from `PUBLIC`/`anon` and granted only to `authenticated`. Any failure rolls
 back the function call; database constraints remain the final integrity boundary.
 
-The unapplied hardening migration preserves the exact function signature and
-trust boundary. It adds `IS DISTINCT FROM` conflict guards over persisted
+The applied hardening migration preserves the exact function signature and trust
+boundary. It adds `IS DISTINCT FROM` conflict guards over persisted
 business values, excludes generated `calculated_at` from change detection, and
 updates completion only when it is null. It separately checks whether a profile
 row exists so an already-completed row is a successful no-op while a missing row
@@ -157,20 +159,25 @@ Perform this only in the separately approved apply/test step:
 
 Record results before claiming RLS or trigger security is runtime-verified.
 
-## Manual idempotency-hardening runtime test
+## Completed idempotency-hardening runtime verification
 
-After explicit approval and application of the 2026-08-22 migration:
+The approved 2026-08-22 runtime check executed in a transaction and ended with
+rollback. The SQL Editor reported success with no rows returned and no assertion
+or exception.
 
-1. For one authenticated disposable user, record row counts plus
-   `onboarding_completed_at`, `calculated_at`, and all three `updated_at` values.
-2. Call `complete_nutrition_onboarding` twice with the same synthetic payload.
-   Verify row counts and every recorded timestamp are unchanged by the retry.
-3. Call it once more with one genuinely changed nutrition/plan value. Verify
-   only the appropriate nutrition row values and timestamps advance, completion
-   remains unchanged, and no cross-user row can be read or written.
-4. Reconfirm direct writes are denied and anonymous/public function execution
-   is denied. Do not record account identifiers, email, OTP, IP, request IDs, or
-   credentials in the evidence.
+- The first call with values matching current persisted business data preserved
+  all three row counts, `profiles.updated_at`, `onboarding_completed_at`,
+  `nutrition_profiles.updated_at`, `nutrition_targets.updated_at`, and
+  `calculated_at`.
+- A second identical retry preserved the same timestamps again.
+- A changed payload updated only `nutrition_profiles` and `nutrition_targets`:
+  their `updated_at` timestamps and the target's `calculated_at` advanced, while
+  both profile timestamps remained unchanged.
+- Each public table retained exactly one row for the authenticated test account.
+- Rollback ensured that none of the changed-payload test values persisted.
+
+No account identifier, email, OTP, IP, request ID, key, or credential is recorded
+in this evidence.
 
 ## Primary references
 

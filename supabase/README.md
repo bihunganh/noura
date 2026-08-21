@@ -13,9 +13,11 @@ SELECT policies; direct authenticated table/column writes are removed and the
 four existing triggers remain.
 
 `20260822000100_harden_onboarding_rpc_idempotency.sql` is a separate forward-only
-migration and has not been applied. It retains the function signature and
-authenticated-only trust boundary while making identical RPC retries true
-no-ops for business rows and timestamps.
+migration that was manually applied successfully on 2026-08-22 after a 10/10
+preflight. Its 10/10 postflight and transaction-based runtime idempotency test
+passed; the test transaction rolled back. It retains the function signature and
+authenticated-only trust boundary while making identical RPC retries true no-ops
+for business rows and timestamps.
 
 ## Rules
 
@@ -39,8 +41,8 @@ no-ops for business rows and timestamps.
 3. Review the migration diff and verify that it contains no destructive `drop`,
    remote connection command, seed user, email, credential, or generated config.
 4. Verify every public table still has RLS and owner SELECT policies. Confirm the
-   applied RPC migration removed authenticated direct completion/nutrition writes
-   and the pending migration restores none of them.
+   applied RPC migrations removed authenticated direct completion/nutrition writes
+   and the hardening migration restored none of them.
 5. Verify `complete_nutrition_onboarding` has an empty search path, fully
    qualified objects, no user-id parameter, identity from `auth.uid()`, and
    EXECUTE only for `authenticated`.
@@ -52,18 +54,16 @@ no-ops for business rows and timestamps.
    write policy reopens the boundary.
 8. Verify all cross-field and numeric constraints against
    `docs/BACKEND_SCHEMA.md` and the Flutter domain contract.
-9. Confirm both upserts occur before the completion update. For the pending
-   hardening migration, verify conflict updates compare only business values,
+9. Confirm both upserts occur before the completion update. For the hardening
+   migration, verify conflict updates compare only business values,
    `calculated_at` advances only when target values change, completion updates
    only while null, and a missing profile remains distinguishable from an
    already-completed row.
-10. Obtain explicit approval before manually applying the migration in the
-   Supabase SQL Editor.
-11. After applying the pending migration, statically re-run the checks below.
-   Make one authenticated call, an identical retry, and one changed-payload call;
-   verify stable row counts/completion/calculation/audit timestamps on the retry,
-   appropriate timestamp changes on the changed call, and direct-write denial.
-   This future check is distinct from the completed 2026-08-21 development apply.
+10. Obtain explicit approval before manually applying any future migration in the
+    Supabase SQL Editor.
+11. After every future apply, statically re-run the checks below and execute the
+    migration-specific approved runtime verification without recording sensitive
+    identifiers or credentials.
 
 ## Static validation
 
@@ -82,6 +82,12 @@ persistence, Today navigation, and refresh-time session restoration. Persisted
 goal, body, activity, calorie, and macro values matched the Flutter Daily Plan,
 with one matching row in each of `profiles`, `nutrition_profiles`, and
 `nutrition_targets`.
+
+The hardening migration separately passed 10/10 preflight and 10/10 postflight.
+Its transaction-based runtime test proved that two identical calls preserved row
+counts plus all completion, calculation, and audit timestamps. A changed call
+advanced only the affected nutrition timestamps, left the profile timestamps
+unchanged, and was rolled back with the rest of the test transaction.
 
 Mailtrap Sandbox uses `sandbox.smtp.mailtrap.io` on port `2525`; username/password
 remain dashboard-only and must never be documented. Supabase Email OTP Length,

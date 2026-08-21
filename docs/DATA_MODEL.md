@@ -22,9 +22,10 @@ dictionary are defined in `BACKEND_SCHEMA.md`.
 
 The applied 3C migration replaces direct authenticated writes with one
 `SECURITY DEFINER` RPC. It derives the owner from `auth.uid()` and preserves the
-first completion timestamp. The pending 2026-08-22 hardening migration makes an
+first completion timestamp. The applied 2026-08-22 hardening migration makes an
 identical retry observably idempotent by skipping unchanged row updates and all
-associated timestamp changes. Owner reads remain protected by RLS; account
+associated timestamp changes. Runtime verification passed in a transaction and
+rolled back its test changes. Owner reads remain protected by RLS; account
 deletion/reset remains a future controlled backend workflow.
 
 This is a current-state model, not history. Goal/plan history requires a later

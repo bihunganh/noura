@@ -4,12 +4,13 @@ NOURA is an English-language, international calorie and meal tracker with strong
 
 ## Current state
 
-Milestones 0 and 1 establish the Flutter foundation and responsive app shell. Milestone 2 adds nutrition onboarding and Daily Plan Calculator v2. Milestone 3B's core schema migration was manually applied to the development Supabase project: trigger creation, all 21 postflight checks, two-user RLS isolation, and cascade cleanup passed. Milestone 3C adds real email/password authentication, six-digit signup OTP confirmation, restored sessions, guarded routing, and idempotent transactional onboarding persistence. Its RPC migration was manually applied on 2026-08-21; the 9/9 preflight and 12/12 postflight checks passed.
+Milestones 0 and 1 establish the Flutter foundation and responsive app shell. Milestone 2 adds nutrition onboarding and Daily Plan Calculator v2. Milestone 3B's core schema migration was manually applied to the development Supabase project: trigger creation, all 21 postflight checks, two-user RLS isolation, and cascade cleanup passed. Milestone 3C adds real email/password authentication, six-digit signup OTP confirmation, restored sessions, guarded routing, and observably idempotent transactional onboarding persistence. The initial RPC migration was manually applied on 2026-08-21 and passed its 9/9 preflight and 12/12 postflight checks. The 2026-08-22 idempotency-hardening migration was also applied successfully, with 10/10 preflight and 10/10 postflight checks plus a transaction-based runtime verification that passed and rolled back its test changes.
 
 ## Backend schema design
 
 Canonical ordered SQL migrations are under `supabase/migrations/`. The
-`20260821000100_complete_nutrition_onboarding_rpc.sql` migration was manually
+`20260821000100_complete_nutrition_onboarding_rpc.sql` and
+`20260822000100_harden_onboarding_rpc_idempotency.sql` migrations were manually
 applied and runtime-verified in the development project. Review
 `docs/BACKEND_SCHEMA.md`, `docs/SECURITY.md`, and `supabase/README.md` before any
 manual apply step. The repository is not linked to the Supabase CLI.
