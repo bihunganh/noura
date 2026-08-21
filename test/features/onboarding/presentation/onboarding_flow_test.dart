@@ -6,6 +6,9 @@ import 'package:noura/app/noura_app.dart';
 import 'package:noura/app/router/app_router.dart';
 import 'package:noura/features/onboarding/application/onboarding_controller.dart';
 import 'package:noura/features/onboarding/domain/onboarding_profile.dart';
+import 'package:noura/features/auth/application/auth_controller.dart';
+
+import '../../../helpers/auth_fakes.dart';
 
 void main() {
   Future<(ProviderContainer, GoRouter)> pumpApp(
@@ -22,7 +25,15 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(() => tester.view.viewInsets = const FakeViewPadding());
 
-    final container = ProviderContainer();
+    final auth = FakeAuthenticationGateway();
+    final persistence = FakeOnboardingPersistenceGateway();
+    addTearDown(auth.dispose);
+    final container = ProviderContainer(
+      overrides: [
+        authenticationGatewayProvider.overrideWithValue(auth),
+        onboardingPersistenceGatewayProvider.overrideWithValue(persistence),
+      ],
+    );
     seed?.call(container.read(onboardingControllerProvider.notifier));
     final router = createAppRouter(
       initialLocation: initialLocation,
@@ -326,6 +337,7 @@ void main() {
     expect(find.text('Save your plan'), findsOneWidget);
     expect(find.text('Today foundation ready'), findsNothing);
     expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
+    container.read(authControllerProvider.notifier).clearPendingSignup();
   });
 
   testWidgets(
@@ -398,9 +410,7 @@ void main() {
     );
   });
 
-  testWidgets('Welcome Sign In opens presentation-only email sign in', (
-    tester,
-  ) async {
+  testWidgets('Welcome Sign In opens email sign in', (tester) async {
     await pumpApp(tester);
 
     await tester.tap(find.text('Sign In'));
@@ -411,7 +421,7 @@ void main() {
     expect(find.text('Today foundation ready'), findsNothing);
   });
 
-  testWidgets('auth forms validate without sending or completing auth', (
+  testWidgets('Sign Up validates then opens OTP after a real gateway result', (
     tester,
   ) async {
     final (container, _) = await pumpApp(
@@ -445,13 +455,15 @@ void main() {
       'password1',
     );
     await tapVisible(tester, find.text('Create account'));
-    expect(find.textContaining('Nothing was sent or saved'), findsOneWidget);
-    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Check your email'), findsOneWidget);
     expect(find.text('Today foundation ready'), findsNothing);
     expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
+    container.read(authControllerProvider.notifier).clearPendingSignup();
   });
 
-  testWidgets('valid Sign In remains on the auth screen', (tester) async {
+  testWidgets('valid Sign In submits without fake success notice', (
+    tester,
+  ) async {
     await pumpApp(tester, initialLocation: '/auth/sign-in');
 
     await tester.enterText(
@@ -461,7 +473,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
     await tapVisible(tester, find.text('Sign in'));
 
-    expect(find.textContaining('Nothing was sent or saved'), findsOneWidget);
+    expect(find.textContaining('Nothing was sent or saved'), findsNothing);
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.text('Today foundation ready'), findsNothing);
   });

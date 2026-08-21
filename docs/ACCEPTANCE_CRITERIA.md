@@ -20,3 +20,12 @@
 - Widget tests cover focus/subgoal disclosure, resistance context, account gate, honest auth forms, validation, back/data retention, direct-route recovery, keyboard inset, responsive viewports, and existing shell behavior.
 - Daily Plan cannot complete onboarding or enter Today until real authentication and persistence exist; guest/skip actions are absent.
 - Authentication, persistence, Supabase, Gemini, food data, and production Today content remain explicitly outside this milestone.
+
+## Milestone 3C acceptance evidence
+
+- Real Supabase email/password gateway calls replace presentation-only notices.
+- Confirm Email remains enabled; six-digit signup OTP verify/resend uses a local 60-second cooldown and requires a real session before persistence.
+- Typed bootstrap/session state guards protected, public, onboarding, and OTP routes.
+- The existing calculator v2 result maps explicitly to one transactional RPC payload with no client user ID; Today is reached only after persistence succeeds.
+- Missing configuration renders a safe deterministic setup screen; tests use fakes and make no network calls.
+- The RPC migration remains unapplied, so real Mailtrap OTP and database persistence are pending manual verification and are not claimed as end-to-end verified.

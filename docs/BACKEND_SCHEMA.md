@@ -6,10 +6,11 @@
 - Project reference: `wuhxwgbhioooibquvbrt`
 - Region: Southeast Asia (Singapore)
 - Canonical migration: `supabase/migrations/20260816000100_create_core_profiles.sql`
-- Status: designed and statically reviewed only; not applied or runtime-tested
+- Status: core migration manually applied and runtime verified; the later RPC migration is unapplied
 
-No database password, API key, service-role key, or publishable key is recorded
-in this document. Flutter is not connected to Supabase in this milestone.
+No database password, API key, service-role key, SMTP credential, or publishable
+key is recorded here. The core migration passed trigger creation, 21/21 postflight
+checks, two-user RLS isolation, and cascade cleanup.
 
 ## Relationships
 
@@ -93,8 +94,8 @@ the deterministic Dart calculator tests.
 
 ## Flutter enum serialization contract
 
-No runtime Supabase serializer exists yet. Future integration must use this
-explicit mapping and must not persist Dart enum names implicitly.
+Milestone 3C implements this mapping explicitly in `OnboardingRpcPayload` and
+does not persist Dart enum names implicitly.
 
 | Flutter type | Flutter value | PostgreSQL value |
 |---|---|---|
@@ -139,11 +140,9 @@ explicit mapping and must not persist Dart enum names implicitly.
 
 ## Client write boundary
 
-Authenticated clients receive table-level SELECT and column-level INSERT or
-UPDATE only where required. `profiles` permits UPDATE solely on
-`onboarding_completed_at`. Nutrition inserts and updates are restricted to the
-documented domain input/target columns; `user_id` is insert-only and cannot be
-changed after row creation. Neither nutrition table grants direct DELETE.
+After the unapplied 3C migration is run, authenticated clients retain owner SELECT
+only. Direct completion and nutrition INSERT/UPDATE/DELETE privileges and write
+policies are removed; writes cross only the controlled transactional RPC boundary.
 
 `created_at` and `updated_at` are never client-writable. PostgreSQL defaults
 populate both timestamps on insert, and the `BEFORE UPDATE` triggers exclusively
@@ -166,6 +165,6 @@ none is created by this migration.
 1. `20260816000100_create_core_profiles.sql` creates the three tables,
    constraints, shared timestamp function/triggers, auth-user function/trigger,
    existing-user backfill, RLS policies, and least-privilege grants.
-2. A future migration may add a transactional onboarding-save RPC only after
-   this schema and RLS model have been applied and tested.
+2. `20260821000100_complete_nutrition_onboarding_rpc.sql` adds the transactional,
+   authenticated onboarding-save RPC and removes bypass writes. It is not applied.
 3. Every later schema change must use a new ordered migration.

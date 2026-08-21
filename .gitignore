@@ -40,6 +40,7 @@ migrate_working_dir/
 *.pem
 *.key
 secrets/
+config/dev.json
 
 # Symbolication related
 app.*.symbols

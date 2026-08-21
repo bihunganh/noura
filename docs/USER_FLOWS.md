@@ -2,8 +2,8 @@
 
 ## Primary flows
 
-1. **First launch and onboarding:** Welcome -> Choose Nutrition Focus and Subgoal -> Body Details -> Activity Level and optional resistance-frequency context -> Daily Plan -> Email Sign Up -> authenticated persistence -> Today Dashboard. Validate each step and permit back navigation without losing entered values.
-2. **Returning login:** Welcome -> Email Sign In -> restore persisted session/profile/goals -> Today Dashboard. Expired sessions return safely to sign-in.
+1. **First launch and onboarding:** Welcome -> Choose Nutrition Focus and Subgoal -> Body Details -> Activity Level and optional resistance-frequency context -> Daily Plan -> Email Sign Up -> six-digit signup OTP -> transactional persistence -> Today Dashboard. Persistence failure keeps the authenticated session and offers retry.
+2. **Returning login:** restore session -> query onboarding completion -> Today when complete or onboarding start when incomplete. Signed-out users may use Welcome -> Email Sign In. Unconfirmed users can reopen OTP and resend.
 3. **Manual food logging:** Dashboard/Diary -> Add Food Method -> Food Search -> select Food Details and Serving -> choose meal/date/quantity -> save -> refreshed Diary and totals.
 4. **AI image confirmation:** Add Food Method -> Camera Meal Capture/upload -> processing -> AI Meal Review -> edit/remove/add items and servings -> confirm -> Diary. Never save unconfirmed analysis.
 5. **Diary editing:** Daily Diary -> choose entry -> edit meal/date/item/serving or delete with confirmation -> recalculate summary.
@@ -30,3 +30,10 @@
 - A direct onboarding URL redirects to the earliest incomplete step rather than showing an invalid plan.
 - There is no guest mode. Daily Plan never marks onboarding complete or opens Today; completion waits for real authentication and persistence.
 - Browser refresh starts again at Welcome because account persistence remains deferred.
+
+## Milestone 3C runtime behavior
+
+- Session bootstrap renders loading before routing and prevents a Welcome flash.
+- Signed-out users cannot enter shell routes; completed users skip auth/onboarding; incomplete users return to onboarding. OTP requires a pending email.
+- Signup retains only pending email in memory. Passwords are cleared after submit; OTP values are cleared after verification or invalid/expired failure.
+- Sign Out clears auth and onboarding state and returns to Welcome.

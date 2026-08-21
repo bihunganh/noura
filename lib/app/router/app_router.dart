@@ -1,7 +1,11 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/onboarding/domain/onboarding_profile.dart';
+import '../../features/auth/application/auth_controller.dart';
+import '../../features/auth/domain/auth_models.dart';
+import '../../features/auth/presentation/otp_verification_page.dart';
 import '../../features/onboarding/presentation/activity_level_page.dart';
 import '../../features/onboarding/presentation/body_details_page.dart';
 import '../../features/onboarding/presentation/daily_plan_page.dart';
@@ -15,6 +19,8 @@ import 'app_routes.dart';
 GoRouter createAppRouter({
   String initialLocation = AppRoutes.welcomePath,
   OnboardingProfile Function()? readOnboarding,
+  AuthViewState Function()? readAuth,
+  Listenable? refreshListenable,
 }) {
   OnboardingProfile currentProfile() =>
       readOnboarding?.call() ?? OnboardingProfile();
@@ -22,7 +28,61 @@ GoRouter createAppRouter({
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: initialLocation,
+    refreshListenable: refreshListenable,
+    redirect: (context, routeState) {
+      final auth = readAuth?.call();
+      if (auth == null) return null;
+      final path = routeState.matchedLocation;
+      final status = auth.session.status;
+      if (status == AuthStatus.bootstrapping) {
+        return path == AppRoutes.bootstrapPath ? null : AppRoutes.bootstrapPath;
+      }
+      if (status == AuthStatus.failure) {
+        return path == AppRoutes.bootstrapPath ? null : AppRoutes.bootstrapPath;
+      }
+      final isProtected = <String>{
+        AppRoutes.todayPath,
+        AppRoutes.diaryPath,
+        AppRoutes.addPath,
+        AppRoutes.progressPath,
+        AppRoutes.profilePath,
+      }.contains(path);
+      final isPublicFlow =
+          path == AppRoutes.welcomePath ||
+          path.startsWith('/auth/') ||
+          path.startsWith('/onboarding/');
+      if (status == AuthStatus.signedOut) {
+        if (isProtected || path == AppRoutes.bootstrapPath) {
+          return AppRoutes.welcomePath;
+        }
+        if (path == AppRoutes.otpPath && auth.session.pendingEmail == null) {
+          return AppRoutes.signUpPath;
+        }
+        return null;
+      }
+      if (status == AuthStatus.signedInComplete) {
+        return isPublicFlow || path == AppRoutes.bootstrapPath
+            ? AppRoutes.todayPath
+            : null;
+      }
+      if (status == AuthStatus.signedInIncomplete) {
+        if (path == AppRoutes.otpPath && auth.session.pendingEmail != null) {
+          return null;
+        }
+        if (isProtected ||
+            path == AppRoutes.bootstrapPath ||
+            path.startsWith('/auth/')) {
+          return AppRoutes.goalPath;
+        }
+      }
+      return null;
+    },
     routes: [
+      GoRoute(
+        name: AppRoutes.bootstrapName,
+        path: AppRoutes.bootstrapPath,
+        builder: (context, state) => const _BootstrapPage(),
+      ),
       GoRoute(
         name: AppRoutes.welcomeName,
         path: AppRoutes.welcomePath,
@@ -77,6 +137,11 @@ GoRouter createAppRouter({
         name: AppRoutes.signInName,
         path: AppRoutes.signInPath,
         builder: (context, state) => const EmailSignInPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.otpName,
+        path: AppRoutes.otpPath,
+        builder: (context, state) => const OtpVerificationPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -140,3 +205,43 @@ GoRouter createAppRouter({
 }
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+class _BootstrapPage extends ConsumerWidget {
+  const _BootstrapPage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final auth = ref.watch(authControllerProvider);
+    if (auth.session.status == AuthStatus.failure) {
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.cloud_off_rounded, size: 48),
+                const SizedBox(height: 16),
+                Text(
+                  auth.session.message ?? 'Session restoration failed.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () => ref
+                      .read(authControllerProvider.notifier)
+                      .retryBootstrap(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    return const ColoredBox(
+      color: Color(0xFF08111F),
+      child: Center(child: CircularProgressIndicator()),
+    );
+  }
+}

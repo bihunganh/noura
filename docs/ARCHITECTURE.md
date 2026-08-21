@@ -1,8 +1,9 @@
 # Planned Architecture
 
-This document describes the planned system boundaries. Milestone 3B adds a
-canonical Supabase migration design, but no database is linked or modified and
-Flutter still has no Supabase data adapter.
+This document describes the system boundaries through Milestone 3C. The 3B core
+schema was manually applied and runtime verified. Flutter now uses injected auth
+and onboarding gateway interfaces with Supabase implementations; widgets never
+receive a `SupabaseClient`.
 
 ## Technology
 
@@ -45,6 +46,9 @@ DELETE access. A minimal auth trigger creates the public profile without copying
 email or metadata. See `BACKEND_SCHEMA.md` and `SECURITY.md` for the data
 contract and the manual two-user verification plan.
 
-This boundary does not include a repository implementation, Supabase package,
-runtime configuration, remote migration, food schema, account deletion flow, or
-transactional onboarding RPC. Those require later reviewed increments.
+Milestone 3C initializes `supabase_flutter` only after compile-time configuration
+validation. A typed Riverpod controller restores sessions, queries onboarding
+completion, and drives GoRouter guards. The transactional persistence adapter maps
+the existing calculator v2 draft to `complete_nutrition_onboarding`; it does not
+recalculate values. The new RPC migration remains unapplied. Food schema, account
+deletion/reset, and long-term fitness modules remain outside this boundary.

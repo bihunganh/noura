@@ -4,14 +4,30 @@ NOURA is an English-language, international calorie and meal tracker with strong
 
 ## Current state
 
-Milestones 0 and 1 establish the Flutter foundation, design system, reusable components, and responsive app shell. Milestone 2 adds two-family nutrition onboarding, Daily Plan Calculator v2, and presentation-only email auth screens. Milestone 3B designs the first Supabase schema and RLS migration, but it has not been applied or connected to Flutter. Authentication and persistence remain disconnected; no guest completion exists and refreshing resets onboarding state.
+Milestones 0 and 1 establish the Flutter foundation and responsive app shell. Milestone 2 adds nutrition onboarding and Daily Plan Calculator v2. Milestone 3B's core schema migration was manually applied to the development Supabase project: trigger creation, all 21 postflight checks, two-user RLS isolation, and cascade cleanup passed. Milestone 3C adds real email/password authentication, six-digit signup OTP confirmation, restored sessions, guarded routing, and an idempotent transactional onboarding RPC adapter.
 
 ## Backend schema design
 
-The canonical, unapplied SQL migration is under `supabase/migrations/`. Review
+Canonical ordered SQL migrations are under `supabase/migrations/`. The new
+`20260821000100_complete_nutrition_onboarding_rpc.sql` migration is intentionally
+unapplied and must be reviewed and run manually in the Supabase SQL Editor. Review
 `docs/BACKEND_SCHEMA.md`, `docs/SECURITY.md`, and `supabase/README.md` before any
-manual apply step. Never apply a migration or add Supabase configuration without
-separate approval.
+manual apply step. The repository is not linked to the Supabase CLI.
+
+## Development configuration
+
+Copy `config/dev.example.json` to the ignored `config/dev.json` and add only the
+development project URL and Supabase publishable client key. Never use a service-role
+key. Start Flutter Web with:
+
+```powershell
+flutter run -d chrome --dart-define-from-file=config/dev.json
+```
+
+Missing or malformed defines show a safe setup screen. Development confirmation
+email is delivered to Mailtrap Email Sandbox, not the recipient's real inbox. The
+Supabase Confirm Signup template must contain `{{ .Token }}`. SMTP credentials remain
+dashboard-only and must never be added to this repository.
 
 ## Local validation
 
@@ -22,9 +38,7 @@ flutter test
 flutter build web
 ```
 
-Copy `.env.example` to a locally ignored `.env` only in a separately approved
-Flutter integration step; schema design does not require local configuration.
-Never put Gemini or other private service credentials in the Flutter client;
-keep them in backend secrets.
+Tests use injected gateways and require neither Supabase credentials nor network access.
+Never put private service credentials in the Flutter client; keep them in backend secrets.
 
 See `docs/PLAN.md` and `docs/STATUS.md` before starting work.

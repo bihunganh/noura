@@ -10,10 +10,16 @@ These are the 15 approved critical-flow screens in fixed order. Mock-display val
 - **Secondary actions:** Welcome Sign In opens Email Sign In; auth forms link to each other and support Back.
 - **Navigation destination:** New-user path continues through Goal, Body, Activity, Plan, then Sign Up. Returning-user Today navigation waits for real authentication.
 - **Required data:** Auth form email/password; confirm password for Sign Up. Passwords remain in disposed form controllers only.
-- **Loading state:** Deferred until a real auth request exists.
+- **Loading state:** Submit controls disable and show progress; duplicate requests are ignored.
 - **Empty state:** Blank, labeled email/password fields.
 - **Error state:** Field validation and a development notice on valid submit; never fake success or reveal account existence.
-- **Validation rules:** Email required/basic valid shape; password at least eight characters; confirmation matches. No credential is sent, stored, logged, or added to Riverpod state.
+- **Validation rules:** Email required/basic valid shape; password at least eight characters; confirmation matches. Passwords are sent only to Supabase Auth and then cleared from disposed form controllers; they are never routed, logged, or added to Riverpod state.
+
+## Signup OTP
+
+- Shows a privacy-masked destination and accepts exactly six numeric digits with typing, paste, web keyboard, and one-time-code autofill support.
+- Verify uses Supabase signup OTP, requires a real session, then saves the existing calculator v2 draft. A persistence failure retains the session and exposes an inline retry without entering Today.
+- Resend uses the signup-email resend flow with a local 60-second cooldown. Back clears pending signup state and returns to Sign Up.
 - **Accessibility considerations:** Persistent labels, password visibility semantics, keyboard submit/order, announced errors, scroll-safe CTA.
 
 ## 2. Choose Goal

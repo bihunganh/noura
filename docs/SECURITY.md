@@ -2,9 +2,10 @@
 
 ## Status
 
-This is a design and manual test plan. The migration has not been applied to a
-Supabase database, the repository is not linked to the project, and no policy or
-trigger has been runtime-verified. Flutter still performs no Supabase request.
+The 3B core migration was manually applied to the development Supabase database.
+Trigger creation, 21/21 postflight checks, two-user RLS isolation, and cascade
+cleanup passed. The repository remains unlinked to Supabase CLI. The new 3C RPC
+migration has not been applied and Flutter/Mailtrap end-to-end verification is pending.
 
 ## Threat model and trust boundaries
 
@@ -27,6 +28,10 @@ private secrets are forbidden in Flutter, repository files, logs, and builds.
 
 ## Ownership and RLS matrix
 
+The matrix below records the applied 3B baseline. After the 3C RPC migration is
+manually applied, only the three owner SELECT policies remain; all five direct
+write policies are dropped.
+
 All policy expressions compare the authenticated subject from
 `(select auth.uid())` with the table's primary owner key.
 
@@ -43,6 +48,9 @@ policy, or email-based ownership. Primary owner columns are already indexed
 because they are primary keys.
 
 ## Grants
+
+The following records the applied 3B baseline. The unapplied 3C migration revokes
+both table- and column-level authenticated writes, then re-grants SELECT only.
 
 - `authenticated` receives table-level SELECT on all three tables.
 - `profiles` grants column-level UPDATE only on
@@ -89,17 +97,25 @@ by Supabase Auth. They are not duplicated into public tables.
   cascade is not a complete deletion workflow until product UX, reauthentication,
   storage cleanup, and runtime verification exist.
 
-## Onboarding write ordering
+## Transactional onboarding write boundary
 
-The initial design intentionally has no untested RPC. Future integration must:
+The 3C forward-only migration implements this ordering in one function call:
 
 1. upsert `nutrition_profiles` with retry-safe behavior;
 2. upsert `nutrition_targets` with retry-safe behavior;
 3. update `profiles.onboarding_completed_at` last, only after both writes succeed.
 
-Partial nutrition rows are not completed onboarding. Three client requests are
-not a transaction. A transactional RPC may be added in a later migration after
-the schema and policies are applied and tested.
+`complete_nutrition_onboarding` is `SECURITY DEFINER` because authenticated direct
+table writes are revoked. Its threat boundary is narrow: `search_path = ''`, fully
+qualified objects, identity only from `auth.uid()`, no owner parameter,
+unauthenticated rejection, primary-key upserts, completion last, and EXECUTE
+revoked from `PUBLIC`/`anon` and granted only to `authenticated`. Any failure rolls
+back the function call; database constraints remain the final integrity boundary.
+
+The client receives only a publishable key. Mailtrap SMTP credentials remain in
+the Supabase dashboard and are never requested, logged, or stored in Flutter. The
+Confirm Signup template uses `{{ .Token }}`; Mailtrap sandbox mail does not reach
+real recipient inboxes.
 
 ## Manual two-user RLS test plan
 
