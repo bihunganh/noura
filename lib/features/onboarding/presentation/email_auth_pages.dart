@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/noura_buttons.dart';
+import '../../auth/application/auth_controller.dart';
 
 class EmailSignUpPage extends StatelessWidget {
   const EmailSignUpPage({super.key});
@@ -23,16 +25,16 @@ class EmailSignInPage extends StatelessWidget {
   }
 }
 
-class _EmailAuthForm extends StatefulWidget {
+class _EmailAuthForm extends ConsumerStatefulWidget {
   const _EmailAuthForm({required this.isSignUp});
 
   final bool isSignUp;
 
   @override
-  State<_EmailAuthForm> createState() => _EmailAuthFormState();
+  ConsumerState<_EmailAuthForm> createState() => _EmailAuthFormState();
 }
 
-class _EmailAuthFormState extends State<_EmailAuthForm> {
+class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -50,6 +52,7 @@ class _EmailAuthFormState extends State<_EmailAuthForm> {
   @override
   Widget build(BuildContext context) {
     final isSignUp = widget.isSignUp;
+    final auth = ref.watch(authControllerProvider);
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     return Scaffold(
       appBar: AppBar(
@@ -149,10 +152,33 @@ class _EmailAuthFormState extends State<_EmailAuthForm> {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.lg),
+                if (auth.errorMessage != null) ...[
+                  Text(
+                    auth.errorMessage!,
+                    key: const Key('auth-error'),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
                 NouraPrimaryButton(
                   label: isSignUp ? 'Create account' : 'Sign in',
-                  onPressed: _submit,
+                  onPressed: auth.isSubmitting ? null : _submit,
                 ),
+                if (auth.isSubmitting) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  const Center(child: CircularProgressIndicator()),
+                ],
+                if (!isSignUp && auth.session.pendingEmail != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  OutlinedButton(
+                    onPressed: auth.isSubmitting
+                        ? null
+                        : () => context.goNamed(AppRoutes.otpName),
+                    child: const Text('Enter confirmation code'),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.sm),
                 TextButton(
                   onPressed: () => context.pushReplacementNamed(
@@ -188,14 +214,20 @@ class _EmailAuthFormState extends State<_EmailAuthForm> {
     return null;
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Authentication is not connected yet. Nothing was sent or saved.',
-        ),
-      ),
-    );
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    final controller = ref.read(authControllerProvider.notifier);
+    final success = widget.isSignUp
+        ? await controller.signUp(email: email, password: password)
+        : await controller.signIn(email: email, password: password);
+    _passwordController.clear();
+    _confirmPasswordController.clear();
+    if (!mounted || !success) return;
+    if (widget.isSignUp &&
+        ref.read(authControllerProvider).session.pendingEmail != null) {
+      context.goNamed(AppRoutes.otpName);
+    }
   }
 }

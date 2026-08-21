@@ -1,0 +1,287 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:noura/app/noura_app.dart';
+import 'package:noura/app/router/app_router.dart';
+import 'package:noura/features/auth/application/auth_controller.dart';
+import 'package:noura/features/auth/domain/auth_models.dart';
+
+import '../../helpers/auth_fakes.dart';
+
+void main() {
+  Future<void> pumpRoute(
+    WidgetTester tester, {
+    required String location,
+    required AuthViewState authState,
+  }) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final gateway = FakeAuthenticationGateway();
+    addTearDown(gateway.dispose);
+    final router = createAppRouter(
+      initialLocation: location,
+      readAuth: () => authState,
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authenticationGatewayProvider.overrideWithValue(gateway),
+          onboardingPersistenceGatewayProvider.overrideWithValue(
+            FakeOnboardingPersistenceGateway(),
+          ),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    if (authState.session.status == AuthStatus.bootstrapping) {
+      await tester.pump();
+    } else {
+      await tester.pumpAndSettle();
+    }
+  }
+
+  Future<void> pumpBootstrapResolution(
+    WidgetTester tester, {
+    required String location,
+    required AuthViewState resolvedState,
+    required String expectedText,
+    int? selectedIndex,
+  }) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    var authState = const AuthViewState();
+    final refresh = ValueNotifier<int>(0);
+    addTearDown(refresh.dispose);
+    final gateway = FakeAuthenticationGateway();
+    addTearDown(gateway.dispose);
+    final router = createAppRouter(
+      initialLocation: location,
+      readAuth: () => authState,
+      refreshListenable: refresh,
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authenticationGatewayProvider.overrideWithValue(gateway),
+          onboardingPersistenceGatewayProvider.overrideWithValue(
+            FakeOnboardingPersistenceGateway(),
+          ),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text(expectedText), findsNothing);
+
+    authState = resolvedState;
+    refresh.value++;
+    await tester.pumpAndSettle();
+    expect(find.text(expectedText), findsOneWidget);
+    if (selectedIndex != null) {
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        selectedIndex,
+      );
+    }
+  }
+
+  testWidgets('bootstrap shows loading without flashing Welcome', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: '/welcome',
+      authState: const AuthViewState(),
+    );
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Fuel your progress.'), findsNothing);
+  });
+
+  testWidgets('auth-stream failure shows safe retry UI without raw details', (
+    tester,
+  ) async {
+    final gateway = FakeAuthenticationGateway(
+      session: const AuthUserSession(userId: 'restored'),
+      onboardingComplete: true,
+    );
+    final delayed = gateway.delayNextOnboardingLookup();
+    addTearDown(() async {
+      if (!delayed.isCompleted) delayed.complete(false);
+      await gateway.dispose();
+    });
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authenticationGatewayProvider.overrideWithValue(gateway),
+          onboardingPersistenceGatewayProvider.overrideWithValue(
+            FakeOnboardingPersistenceGateway(),
+          ),
+        ],
+        child: const NouraApp(),
+      ),
+    );
+    await tester.pump();
+    gateway.emitError(Exception('raw network detail'));
+    await tester.pump();
+
+    expect(find.text('Retry'), findsOneWidget);
+    expect(
+      find.text(
+        "We couldn't complete your request right now. Please try again later.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('raw network detail'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('completed bootstrap preserves Diary deep link and tab', (
+    tester,
+  ) async {
+    await pumpBootstrapResolution(
+      tester,
+      location: '/diary',
+      resolvedState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInComplete,
+          userId: 'user-1',
+        ),
+      ),
+      expectedText: 'Diary foundation ready',
+      selectedIndex: 1,
+    );
+  });
+
+  testWidgets('completed bootstrap preserves Progress deep link and tab', (
+    tester,
+  ) async {
+    await pumpBootstrapResolution(
+      tester,
+      location: '/progress',
+      resolvedState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInComplete,
+          userId: 'user-1',
+        ),
+      ),
+      expectedText: 'Progress foundation ready',
+      selectedIndex: 3,
+    );
+  });
+
+  testWidgets('signed-out bootstrap discards protected deep link', (
+    tester,
+  ) async {
+    await pumpBootstrapResolution(
+      tester,
+      location: '/diary',
+      resolvedState: const AuthViewState(
+        session: AuthSessionState(status: AuthStatus.signedOut),
+      ),
+      expectedText: 'Fuel your progress.',
+    );
+  });
+
+  testWidgets('incomplete bootstrap cannot restore protected deep link', (
+    tester,
+  ) async {
+    await pumpBootstrapResolution(
+      tester,
+      location: '/profile',
+      resolvedState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInIncomplete,
+          userId: 'user-1',
+        ),
+      ),
+      expectedText: 'What should your nutrition plan support?',
+    );
+  });
+
+  testWidgets('unsafe bootstrap redirect parameter is not restored', (
+    tester,
+  ) async {
+    await pumpBootstrapResolution(
+      tester,
+      location: '/bootstrap?redirect=https://evil.example',
+      resolvedState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInComplete,
+          userId: 'user-1',
+        ),
+      ),
+      expectedText: 'Today foundation ready',
+      selectedIndex: 0,
+    );
+  });
+
+  testWidgets('signed-out protected route redirects to Welcome', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: '/today',
+      authState: const AuthViewState(
+        session: AuthSessionState(status: AuthStatus.signedOut),
+      ),
+    );
+    expect(find.text('Fuel your progress.'), findsOneWidget);
+  });
+
+  testWidgets('completed session skips public flow and opens Today', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: '/welcome',
+      authState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInComplete,
+          userId: 'user-1',
+        ),
+      ),
+    );
+    expect(find.text('Today foundation ready'), findsOneWidget);
+  });
+
+  testWidgets('incomplete session cannot enter completed shell', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: '/profile',
+      authState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInIncomplete,
+          userId: 'user-1',
+        ),
+      ),
+    );
+    expect(
+      find.text('What should your nutrition plan support?'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('OTP route without pending email redirects to Sign Up', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: '/auth/verify',
+      authState: const AuthViewState(
+        session: AuthSessionState(status: AuthStatus.signedOut),
+      ),
+    );
+    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Check your email'), findsNothing);
+  });
+}

@@ -1,8 +1,23 @@
 # Supabase schema workflow
 
 The ordered SQL files in `migrations/` are NOURA's canonical database schema
-source. The first migration is design-only in this repository state: it has not
-been applied to `noura-dev`, linked to a remote project, or runtime-tested.
+source. The first migration was manually applied to `noura-dev`; trigger creation,
+21/21 postflight checks, two-user RLS isolation, and cascade cleanup passed. The
+repository is not linked to a remote project through Supabase CLI.
+
+`20260821000100_complete_nutrition_onboarding_rpc.sql` was manually applied on
+2026-08-21. Its preflight passed 9/9 and postflight passed 12/12. The function is
+owned by `postgres`, is `SECURITY DEFINER`, has an empty `search_path`, and grants
+EXECUTE only to `authenticated`. RLS remains enabled with exactly three owner
+SELECT policies; direct authenticated table/column writes are removed and the
+four existing triggers remain.
+
+`20260822000100_harden_onboarding_rpc_idempotency.sql` is a separate forward-only
+migration that was manually applied successfully on 2026-08-22 after a 10/10
+preflight. Its 10/10 postflight and transaction-based runtime idempotency test
+passed; the test transaction rolled back. It retains the function signature and
+authenticated-only trust boundary while making identical RPC retries true no-ops
+for business rows and timestamps.
 
 ## Rules
 
@@ -25,24 +40,58 @@ been applied to `noura-dev`, linked to a remote project, or runtime-tested.
    already exists; a collision must stop review rather than be overwritten.
 3. Review the migration diff and verify that it contains no destructive `drop`,
    remote connection command, seed user, email, credential, or generated config.
-4. Verify every public table has RLS, authenticated policies are owner-scoped,
-   anon has no policy or grant, and update policies use both `using` and
-   `with check`.
-5. Verify all eight policies are present and no client DELETE policy or grant
-   exists for either nutrition table.
+4. Verify every public table still has RLS and owner SELECT policies. Confirm the
+   applied RPC migrations removed authenticated direct completion/nutrition writes
+   and the hardening migration restored none of them.
+5. Verify `complete_nutrition_onboarding` has an empty search path, fully
+   qualified objects, no user-id parameter, identity from `auth.uid()`, and
+   EXECUTE only for `authenticated`.
 6. Verify the foreign-key chain runs from `auth.users` through `profiles` and
    `nutrition_profiles` to `nutrition_targets`, with delete cascades at every
    step.
-7. Verify write access remains column-scoped: owner and audit timestamps are
-   not client-writable, and no table-level INSERT or UPDATE grant overrides the
-   column restrictions.
+7. Verify all direct client writes remain denied: owner, audit, nutrition, and
+   completion columns are not client-writable and no table-level write grant or
+   write policy reopens the boundary.
 8. Verify all cross-field and numeric constraints against
    `docs/BACKEND_SCHEMA.md` and the Flutter domain contract.
-9. Obtain explicit approval before manually applying the migration in the
-   Supabase SQL Editor.
-10. After apply, execute the two-user manual RLS plan in `docs/SECURITY.md` before
-   beginning Flutter integration.
+9. Confirm both upserts occur before the completion update. For the hardening
+   migration, verify conflict updates compare only business values,
+   `calculated_at` advances only when target values change, completion updates
+   only while null, and a missing profile remains distinguishable from an
+   already-completed row.
+10. Obtain explicit approval before manually applying any future migration in the
+    Supabase SQL Editor.
+11. After every future apply, statically re-run the checks below and execute the
+    migration-specific approved runtime verification without recording sensitive
+    identifiers or credentials.
 
-Manual SQL Editor application is a separate future step. Supabase CLI is not
-installed or initialized in the current environment, and this repository is not
-linked to the remote project.
+## Static validation
+
+Use read-only repository searches to confirm `auth.uid()`, `security definer`,
+`set search_path = ''`, revokes/grant, operation order, and absence of a user-id
+parameter or destructive statements. `git diff --check` validates patch whitespace.
+The automated test also pins the applied RPC migration's Git blob and validates
+the new function signature, conditional updates, completion guard, and grants.
+This does not prove PostgreSQL execution.
+
+## Runtime verification
+
+The development apply and runtime review completed real signup, six-digit
+`OtpType.signup` verification through Mailtrap Email Sandbox, transactional RPC
+persistence, Today navigation, and refresh-time session restoration. Persisted
+goal, body, activity, calorie, and macro values matched the Flutter Daily Plan,
+with one matching row in each of `profiles`, `nutrition_profiles`, and
+`nutrition_targets`.
+
+The hardening migration separately passed 10/10 preflight and 10/10 postflight.
+Its transaction-based runtime test proved that two identical calls preserved row
+counts plus all completion, calculation, and audit timestamps. A changed call
+advanced only the affected nutrition timestamps, left the profile timestamps
+unchanged, and was rolled back with the rest of the test transaction.
+
+Mailtrap Sandbox uses `sandbox.smtp.mailtrap.io` on port `2525`; username/password
+remain dashboard-only and must never be documented. Supabase Email OTP Length,
+template copy, Flutter validation, and tests must remain aligned to six digits.
+Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during
+setup; no raw provider error is shown by the app. Production SMTP/domain
+configuration and real-inbox delivery remain deferred.

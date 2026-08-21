@@ -4,8 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:noura/app/noura_app.dart';
 import 'package:noura/app/router/app_router.dart';
+import 'package:noura/core/errors/safe_error_mapper.dart';
+import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/onboarding/application/onboarding_controller.dart';
 import 'package:noura/features/onboarding/domain/onboarding_profile.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../helpers/auth_fakes.dart';
 
 void main() {
   Future<(ProviderContainer, GoRouter)> pumpApp(
@@ -14,6 +19,7 @@ void main() {
     Size viewport = const Size(390, 844),
     double keyboardInset = 0,
     void Function(OnboardingController controller)? seed,
+    Object? authError,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = viewport;
@@ -22,7 +28,16 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(() => tester.view.viewInsets = const FakeViewPadding());
 
-    final container = ProviderContainer();
+    final auth = FakeAuthenticationGateway();
+    auth.nextError = authError;
+    final persistence = FakeOnboardingPersistenceGateway();
+    addTearDown(auth.dispose);
+    final container = ProviderContainer(
+      overrides: [
+        authenticationGatewayProvider.overrideWithValue(auth),
+        onboardingPersistenceGatewayProvider.overrideWithValue(persistence),
+      ],
+    );
     seed?.call(container.read(onboardingControllerProvider.notifier));
     final router = createAppRouter(
       initialLocation: initialLocation,
@@ -326,6 +341,7 @@ void main() {
     expect(find.text('Save your plan'), findsOneWidget);
     expect(find.text('Today foundation ready'), findsNothing);
     expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
+    container.read(authControllerProvider.notifier).clearPendingSignup();
   });
 
   testWidgets(
@@ -398,9 +414,7 @@ void main() {
     );
   });
 
-  testWidgets('Welcome Sign In opens presentation-only email sign in', (
-    tester,
-  ) async {
+  testWidgets('Welcome Sign In opens email sign in', (tester) async {
     await pumpApp(tester);
 
     await tester.tap(find.text('Sign In'));
@@ -411,7 +425,7 @@ void main() {
     expect(find.text('Today foundation ready'), findsNothing);
   });
 
-  testWidgets('auth forms validate without sending or completing auth', (
+  testWidgets('Sign Up validates then opens OTP after a real gateway result', (
     tester,
   ) async {
     final (container, _) = await pumpApp(
@@ -445,13 +459,15 @@ void main() {
       'password1',
     );
     await tapVisible(tester, find.text('Create account'));
-    expect(find.textContaining('Nothing was sent or saved'), findsOneWidget);
-    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Check your email'), findsOneWidget);
     expect(find.text('Today foundation ready'), findsNothing);
     expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
+    container.read(authControllerProvider.notifier).clearPendingSignup();
   });
 
-  testWidgets('valid Sign In remains on the auth screen', (tester) async {
+  testWidgets('valid Sign In submits without fake success notice', (
+    tester,
+  ) async {
     await pumpApp(tester, initialLocation: '/auth/sign-in');
 
     await tester.enterText(
@@ -461,7 +477,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
     await tapVisible(tester, find.text('Sign in'));
 
-    expect(find.textContaining('Nothing was sent or saved'), findsOneWidget);
+    expect(find.textContaining('Nothing was sent or saved'), findsNothing);
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.text('Today foundation ready'), findsNothing);
   });
@@ -493,6 +509,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Create account'), findsWidgets);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('signup renders safe server copy for an Auth HTTP 500', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      initialLocation: '/auth/sign-up',
+      authError: AuthRetryableFetchException(
+        message: 'tls: first record does not look like a TLS handshake',
+        statusCode: '500',
+      ),
+    );
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'person@example.com',
+    );
+    await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
+    await tester.enterText(
+      find.byKey(const Key('auth-confirm-password')),
+      'password1',
+    );
+    await tapVisible(tester, find.text('Create account'));
+
+    expect(find.text(SafeErrorMapper.signUpServerMessage), findsOneWidget);
+    expect(find.text(SafeErrorMapper.connectionMessage), findsNothing);
+    expect(find.textContaining('TLS'), findsNothing);
   });
 
   for (final viewport in const [

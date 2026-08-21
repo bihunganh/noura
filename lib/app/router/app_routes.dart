@@ -20,6 +20,12 @@ abstract final class AppRoutes {
   static const signInName = 'auth-sign-in';
   static const signInPath = '/auth/sign-in';
 
+  static const otpName = 'auth-verify-otp';
+  static const otpPath = '/auth/verify';
+
+  static const bootstrapName = 'bootstrap';
+  static const bootstrapPath = '/bootstrap';
+
   static const todayName = 'today';
   static const todayPath = '/today';
 

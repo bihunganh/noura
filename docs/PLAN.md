@@ -26,9 +26,9 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
 - **Goal:** Connect Email Sign Up/Sign In, securely persist profile and Daily Plan, and mark onboarding complete only after successful authenticated persistence.
 - **3A project provisioning:** Completed outside the app; `noura-dev` exists in Singapore with Email and Confirm Email enabled. No key is stored in Git.
 - **3B schema and RLS design:** Implemented on `feat/milestone-3-supabase-schema`. The canonical migration, constraints, triggers, RLS policies, grants, and manual security plan are review artifacts only.
-- **3C review/apply/runtime RLS verification:** Not started. Review and manually apply the migration in a separately approved step, then execute the two-user test matrix.
-- **3D Flutter authentication/persistence integration:** Not started. Requires successful 3C evidence before adding packages/configuration, repositories, session handling, or onboarding completion.
-- **Boundaries:** No remote SQL execution, project link, local CLI setup, API key, RPC, or Flutter runtime change in 3B.
+- **3B review/apply/runtime RLS verification:** Completed manually. Trigger creation, 21/21 postflight checks, two-user isolation, and cascade cleanup passed.
+- **3C Flutter authentication/persistence integration:** Completed on `feat/milestone-3-auth-persistence`: email/password auth, signup OTP, session routing, gateway abstractions, and transactional RPC client. The initial RPC application passed 9/9 preflight and 12/12 postflight; the hardening migration passed 10/10 preflight, applied successfully, and passed 10/10 postflight. Transaction-based runtime idempotency verification passed and rolled back its test changes. The real development Flutter/Mailtrap signup, OTP, atomic persistence, Today navigation, plan/database match, and session-restoration run passed without a Welcome flash or Flutter exception.
+- **Boundaries:** No automated/CLI remote SQL execution, Supabase CLI link, account reset/deletion, password reset, social/magic-link auth, production SMTP/domain claim, or future activity modules in 3C.
 
 ## 4. Food logging and nutrition database
 

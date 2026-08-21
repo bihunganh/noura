@@ -140,6 +140,23 @@ class OnboardingController extends Notifier<OnboardingProfile> {
 
   void reset() => state = OnboardingProfile();
 
+  void markCompleted() {
+    final profile = state;
+    state = OnboardingProfile(
+      nutritionFocus: profile.nutritionFocus,
+      goalSelection: profile.goalSelection,
+      equationSex: profile.equationSex,
+      age: profile.age,
+      heightCm: profile.heightCm,
+      currentWeightKg: profile.currentWeightKg,
+      targetWeightKg: profile.targetWeightKg,
+      activityLevel: profile.activityLevel,
+      resistanceTrainingFrequency: profile.resistanceTrainingFrequency,
+      dailyPlan: profile.dailyPlan,
+      isCompleted: true,
+    );
+  }
+
   void _recalculateIfReady() {
     final profile = state;
     if (!profile.canCalculate) return;

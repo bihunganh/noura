@@ -1,0 +1,128 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:noura/core/errors/safe_error_mapper.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+void main() {
+  group('SafeErrorMapper.auth', () {
+    test('maps a pre-response transport failure to connection copy', () {
+      final failure = SafeErrorMapper.auth(
+        AuthRetryableFetchException(
+          message: 'ClientException: Failed to fetch',
+        ),
+      );
+
+      expect(failure.message, SafeErrorMapper.connectionMessage);
+    });
+
+    test('maps an Auth HTTP 500 to safe signup server copy', () {
+      final failure = SafeErrorMapper.auth(
+        AuthRetryableFetchException(
+          message: 'tls: first record does not look like a TLS handshake',
+          statusCode: '500',
+        ),
+        operation: AuthErrorOperation.signUp,
+      );
+
+      expect(failure.message, SafeErrorMapper.signUpServerMessage);
+      expect(failure.message, isNot(SafeErrorMapper.connectionMessage));
+      expect(failure.message, isNot(contains('TLS')));
+      expect(failure.message, isNot(contains('smtp')));
+    });
+
+    test('maps unexpected_failure to safe server copy before message text', () {
+      final failure = SafeErrorMapper.auth(
+        const AuthApiException(
+          '535 5.7.0 Invalid credentials',
+          statusCode: '500',
+          code: 'unexpected_failure',
+        ),
+        operation: AuthErrorOperation.signUp,
+      );
+
+      expect(failure.message, SafeErrorMapper.signUpServerMessage);
+      expect(failure.message, isNot(contains('535')));
+      expect(failure.message, isNot(contains('credentials')));
+    });
+
+    test('preserves invalid credential mapping', () {
+      final failure = SafeErrorMapper.auth(
+        const AuthApiException(
+          'Invalid login credentials',
+          statusCode: '400',
+          code: 'invalid_credentials',
+        ),
+      );
+
+      expect(failure.message, 'Email or password is incorrect.');
+    });
+
+    test('preserves unconfirmed email mapping and recovery flag', () {
+      final failure = SafeErrorMapper.auth(
+        const AuthApiException(
+          'Email not confirmed',
+          statusCode: '400',
+          code: 'email_not_confirmed',
+        ),
+      );
+
+      expect(failure.message, 'Confirm your email before signing in.');
+      expect(failure.emailUnconfirmed, isTrue);
+    });
+
+    test('preserves invalid or expired OTP mapping', () {
+      final failure = SafeErrorMapper.auth(
+        const AuthApiException(
+          'Token has expired or is invalid',
+          statusCode: '403',
+          code: 'otp_expired',
+        ),
+      );
+
+      expect(
+        failure.message,
+        'That code is invalid or expired. Request a new code.',
+      );
+    });
+
+    test('preserves rate-limit mapping', () {
+      final failure = SafeErrorMapper.auth(
+        const AuthApiException(
+          'Email rate limit exceeded',
+          statusCode: '429',
+          code: 'over_email_send_rate_limit',
+        ),
+      );
+
+      expect(failure.message, 'Too many attempts. Please wait and try again.');
+    });
+
+    test('preserves weak-password mapping', () {
+      final failure = SafeErrorMapper.auth(
+        AuthWeakPasswordException(
+          message: 'Password should contain more character classes',
+          statusCode: '422',
+          reasons: const ['characters'],
+        ),
+      );
+
+      expect(failure.message, 'Choose a stronger password and try again.');
+    });
+
+    test('keeps already-registered signup behavior non-enumerating', () {
+      final failure = SafeErrorMapper.auth(
+        const AuthApiException(
+          'A user with this email address has already been registered',
+          statusCode: '422',
+          code: 'user_already_exists',
+        ),
+        operation: AuthErrorOperation.signUp,
+      );
+
+      expect(
+        failure.message,
+        "We couldn't create your account. Check your details and try again.",
+      );
+      expect(failure.message, isNot(contains('registered')));
+    });
+  });
+}

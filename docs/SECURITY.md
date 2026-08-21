@@ -2,9 +2,15 @@
 
 ## Status
 
-This is a design and manual test plan. The migration has not been applied to a
-Supabase database, the repository is not linked to the project, and no policy or
-trigger has been runtime-verified. Flutter still performs no Supabase request.
+The 3B core migration and initial 3C RPC migration were manually applied to the
+development Supabase database. The 3B trigger creation, 21/21 postflight checks,
+two-user RLS isolation, and cascade cleanup passed. The 3C RPC preflight passed
+9/9 and postflight passed 12/12. Development Flutter/Mailtrap verification passed
+for signup, six-digit signup OTP, transactional persistence, Today navigation,
+and session restoration. The 2026-08-22 idempotency-hardening migration passed
+10/10 preflight, applied successfully, and passed 10/10 postflight. Its
+transaction-based runtime idempotency verification passed and rolled back all
+test changes. The repository remains unlinked to Supabase CLI.
 
 ## Threat model and trust boundaries
 
@@ -27,32 +33,30 @@ private secrets are forbidden in Flutter, repository files, logs, and builds.
 
 ## Ownership and RLS matrix
 
+The matrix below records the current applied 3C state. Only the three owner SELECT
+policies remain; all five direct write policies were dropped.
+
 All policy expressions compare the authenticated subject from
 `(select auth.uid())` with the table's primary owner key.
 
 | Table | SELECT | INSERT | UPDATE | DELETE | Anon/public |
 |---|---|---|---|---|---|
-| `profiles` | own row | denied | own `onboarding_completed_at`, `using` + `with check` | denied | no policy/grant |
-| `nutrition_profiles` | own `user_id` | own `user_id`, allowed input columns | own mutable input columns, `using` + `with check` | denied | no policy/grant |
-| `nutrition_targets` | own `user_id` | own `user_id`, allowed target columns | own mutable target columns, `using` + `with check` | denied | no policy/grant |
+| `profiles` | own row | denied | denied | denied | no policy/grant |
+| `nutrition_profiles` | own `user_id` | denied | denied | denied | no policy/grant |
+| `nutrition_targets` | own `user_id` | denied | denied | denied | no policy/grant |
 
-RLS is enabled on all three public tables with exactly eight policies: SELECT
-and UPDATE on `profiles`, plus SELECT, INSERT, and UPDATE on each nutrition
-table. There is no DELETE policy, `using (true)`, public profile read, anon
-policy, or email-based ownership. Primary owner columns are already indexed
-because they are primary keys.
+RLS remains enabled on all three public tables with exactly three owner SELECT
+policies. There is no direct authenticated write policy, DELETE policy,
+`using (true)`, public profile read, anon policy, or email-based ownership.
+Primary owner columns are already indexed because they are primary keys.
 
 ## Grants
 
+The following records the current applied 3C grants. The RPC migration revoked
+both table- and column-level authenticated writes, then re-granted SELECT only.
+
 - `authenticated` receives table-level SELECT on all three tables.
-- `profiles` grants column-level UPDATE only on
-  `onboarding_completed_at`.
-- `nutrition_profiles` grants column-level INSERT for `user_id` and the ten
-  domain input columns. UPDATE covers only those ten mutable inputs, excluding
-  `user_id`.
-- `nutrition_targets` grants column-level INSERT for `user_id` and the ten
-  calculated target columns. UPDATE covers only those ten mutable target
-  columns, excluding `user_id`.
+- No public table grants authenticated INSERT, UPDATE, or DELETE.
 - Neither nutrition table grants DELETE. Account deletion and onboarding reset
   require a future controlled backend flow rather than direct client deletion.
 - No client grant includes `created_at` or `updated_at`; defaults create these
@@ -72,8 +76,8 @@ password, token, or user metadata. The migration also backfills only IDs for
 existing auth users.
 
 Because an `auth.users` trigger failure can block signup, this function has no
-dependency on nutrition rows or client input. It still requires runtime testing
-in the target project before authentication integration begins.
+dependency on nutrition rows or client input. Development signup verified the
+trigger path successfully.
 
 Passwords, email confirmation, sessions, and provider credentials remain owned
 by Supabase Auth. They are not duplicated into public tables.
@@ -89,17 +93,41 @@ by Supabase Auth. They are not duplicated into public tables.
   cascade is not a complete deletion workflow until product UX, reauthentication,
   storage cleanup, and runtime verification exist.
 
-## Onboarding write ordering
+## Transactional onboarding write boundary
 
-The initial design intentionally has no untested RPC. Future integration must:
+The 3C forward-only migration implements this ordering in one function call:
 
 1. upsert `nutrition_profiles` with retry-safe behavior;
 2. upsert `nutrition_targets` with retry-safe behavior;
 3. update `profiles.onboarding_completed_at` last, only after both writes succeed.
 
-Partial nutrition rows are not completed onboarding. Three client requests are
-not a transaction. A transactional RPC may be added in a later migration after
-the schema and policies are applied and tested.
+`complete_nutrition_onboarding` is `SECURITY DEFINER` because authenticated direct
+table writes are revoked. Its threat boundary is narrow: `search_path = ''`, fully
+qualified objects, identity only from `auth.uid()`, no owner parameter,
+unauthenticated rejection, primary-key upserts, completion last, and EXECUTE
+revoked from `PUBLIC`/`anon` and granted only to `authenticated`. Any failure rolls
+back the function call; database constraints remain the final integrity boundary.
+
+The applied hardening migration preserves the exact function signature and trust
+boundary. It adds `IS DISTINCT FROM` conflict guards over persisted
+business values, excludes generated `calculated_at` from change detection, and
+updates completion only when it is null. It separately checks whether a profile
+row exists so an already-completed row is a successful no-op while a missing row
+still fails. Identical retries therefore do not fire any `updated_at` trigger.
+
+The client receives only a publishable key. Mailtrap SMTP credentials remain in
+the Supabase dashboard and are never requested, logged, or stored in Flutter. The
+Confirm Signup template uses `{{ .Token }}`; Mailtrap sandbox mail does not reach
+real recipient inboxes.
+
+Mailtrap Sandbox uses `sandbox.smtp.mailtrap.io` on port `2525`; its username and
+password must never be documented. Auth logs diagnosed a port-465 TLS mismatch and
+invalid SMTP credentials during setup. Raw provider errors remain server-side: Auth
+HTTP 5xx or `unexpected_failure` is mapped to safe app copy, while only a
+pre-response client fetch failure receives the connection message. Supabase Email
+OTP Length, template copy, Flutter validation, and tests must remain aligned to six
+digits. Production SMTP/domain configuration and real-inbox delivery are not yet
+verified.
 
 ## Manual two-user RLS test plan
 
@@ -108,12 +136,12 @@ Perform this only in the separately approved apply/test step:
 1. Create and confirm two test auth users, A and B, without placing credentials
    in SQL, source, logs, or documentation.
 2. Confirm the auth trigger created exactly one minimal profile for each user.
-3. As A, select/update A's profile; verify B's profile is invisible and cannot
-   be updated, only `onboarding_completed_at` is client-writable, and direct
-   profile insert/delete is denied.
-4. As A, insert/select/update A's nutrition profile and target. Verify attempts
-   to write `created_at`, `updated_at`, or change `user_id` are denied and that
-   the server maintains both audit timestamps.
+3. As A, select A's profile; verify B's profile is invisible and all direct
+   profile INSERT/UPDATE/DELETE attempts, including completion updates, are denied.
+4. As A, invoke the authenticated onboarding RPC and verify its own nutrition
+   profile, target, and completion state. Verify every direct nutrition
+   INSERT/UPDATE/DELETE attempt is denied, including attempts to write owner or
+   audit columns.
 5. As A, verify direct deletion of either own nutrition row is denied. Attempt
    reads and writes against B's nutrition rows and attempt to insert/update a
    row with B's `user_id`; every attempt must be denied or return no rows as
@@ -130,6 +158,26 @@ Perform this only in the separately approved apply/test step:
     rows without exposing unrelated users.
 
 Record results before claiming RLS or trigger security is runtime-verified.
+
+## Completed idempotency-hardening runtime verification
+
+The approved 2026-08-22 runtime check executed in a transaction and ended with
+rollback. The SQL Editor reported success with no rows returned and no assertion
+or exception.
+
+- The first call with values matching current persisted business data preserved
+  all three row counts, `profiles.updated_at`, `onboarding_completed_at`,
+  `nutrition_profiles.updated_at`, `nutrition_targets.updated_at`, and
+  `calculated_at`.
+- A second identical retry preserved the same timestamps again.
+- A changed payload updated only `nutrition_profiles` and `nutrition_targets`:
+  their `updated_at` timestamps and the target's `calculated_at` advanced, while
+  both profile timestamps remained unchanged.
+- Each public table retained exactly one row for the authenticated test account.
+- Rollback ensured that none of the changed-payload test values persisted.
+
+No account identifier, email, OTP, IP, request ID, key, or credential is recorded
+in this evidence.
 
 ## Primary references
 

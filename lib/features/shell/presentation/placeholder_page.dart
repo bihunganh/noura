@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/noura_empty_state.dart';
 import '../../../core/widgets/noura_page.dart';
+import '../../../app/router/app_routes.dart';
+import '../../auth/application/auth_controller.dart';
 
 enum PlaceholderDestination { today, diary, progress, profile }
 
-class PlaceholderDestinationPage extends StatelessWidget {
+class PlaceholderDestinationPage extends ConsumerWidget {
   const PlaceholderDestinationPage.today({super.key})
     : destination = PlaceholderDestination.today;
 
@@ -22,7 +25,7 @@ class PlaceholderDestinationPage extends StatelessWidget {
   final PlaceholderDestination destination;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final content = switch (destination) {
       PlaceholderDestination.today => const (
         title: 'Today',
@@ -52,6 +55,23 @@ class PlaceholderDestinationPage extends StatelessWidget {
         icon: content.icon,
         title: '${content.title} foundation ready',
         message: content.message,
+        action: destination == PlaceholderDestination.profile
+            ? OutlinedButton.icon(
+                key: const Key('profile-sign-out'),
+                onPressed: ref.watch(authControllerProvider).isSubmitting
+                    ? null
+                    : () async {
+                        final success = await ref
+                            .read(authControllerProvider.notifier)
+                            .signOut();
+                        if (context.mounted && success) {
+                          context.goNamed(AppRoutes.welcomeName);
+                        }
+                      },
+                icon: const Icon(Icons.logout_rounded),
+                label: const Text('Sign Out'),
+              )
+            : null,
       ),
     );
   }

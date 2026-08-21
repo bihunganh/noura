@@ -6,6 +6,10 @@ import 'package:noura/app/noura_app.dart';
 import 'package:noura/app/router/app_router.dart';
 import 'package:noura/core/theme/app_colors.dart';
 import 'package:noura/core/theme/app_tokens.dart';
+import 'package:noura/features/auth/application/auth_controller.dart';
+import 'package:noura/features/auth/domain/auth_models.dart';
+
+import 'helpers/auth_fakes.dart';
 
 void main() {
   Future<GoRouter> pumpNouraApp(
@@ -20,9 +24,33 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(() => tester.view.padding = const FakeViewPadding());
 
-    final router = createAppRouter(initialLocation: '/today');
+    final auth = FakeAuthenticationGateway(
+      session: const AuthUserSession(userId: 'test-user'),
+      onboardingComplete: true,
+    );
+    addTearDown(auth.dispose);
+    const completed = AuthViewState(
+      session: AuthSessionState(
+        status: AuthStatus.signedInComplete,
+        userId: 'test-user',
+      ),
+    );
+    final router = createAppRouter(
+      initialLocation: '/today',
+      readAuth: () => completed,
+    );
     addTearDown(router.dispose);
-    await tester.pumpWidget(ProviderScope(child: NouraApp(router: router)));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authenticationGatewayProvider.overrideWithValue(auth),
+          onboardingPersistenceGatewayProvider.overrideWithValue(
+            FakeOnboardingPersistenceGateway(),
+          ),
+        ],
+        child: NouraApp(router: router),
+      ),
+    );
     await tester.pumpAndSettle();
     return router;
   }

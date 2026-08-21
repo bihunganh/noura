@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/theme/noura_theme.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
+import '../features/auth/application/auth_controller.dart';
 import '../features/shell/presentation/noura_responsive_frame.dart';
 import 'router/app_router.dart';
 
@@ -18,20 +19,28 @@ class NouraApp extends ConsumerStatefulWidget {
 
 class _NouraAppState extends ConsumerState<NouraApp> {
   late final GoRouter _router;
+  late final ValueNotifier<int> _routerRefresh;
 
   @override
   void initState() {
     super.initState();
+    _routerRefresh = ValueNotifier(0);
+    ref.listenManual(authControllerProvider, (_, next) {
+      _routerRefresh.value++;
+    });
     _router =
         widget.router ??
         createAppRouter(
           readOnboarding: () => ref.read(onboardingControllerProvider),
+          readAuth: () => ref.read(authControllerProvider),
+          refreshListenable: _routerRefresh,
         );
   }
 
   @override
   void dispose() {
     if (widget.router == null) _router.dispose();
+    _routerRefresh.dispose();
     super.dispose();
   }
 

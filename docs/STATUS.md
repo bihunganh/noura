@@ -1,18 +1,16 @@
 # Project Status
 
-- Current milestone: **3B — Supabase schema and RLS design**
-- Branch: `feat/milestone-3-supabase-schema` from the merged Milestone 2 master.
-- Supabase project: `noura-dev` exists in Southeast Asia (Singapore); Email and Confirm Email are enabled. No key or credential is stored by this patch.
-- Schema: one canonical migration designs the dependency chain `auth.users` -> `profiles` -> `nutrition_profiles` -> `nutrition_targets`, with constraints/cascades, timestamp/auth triggers, existing-user ID backfill, RLS, and grants.
-- Security: eight owner-scoped policies and column-level least-privilege grants restrict authenticated writes; anon/public access and direct client DELETE are absent; profile creation and system audit timestamps remain server-owned; trigger functions are not client-callable.
-- Migration state: **not applied** to the remote project, not parser/runtime-validated, and not linked through Supabase CLI.
-- Runtime state: Flutter has no Supabase package/configuration, auth request, session, repository, network persistence, or completion write. The existing presentation-only auth notice remains unchanged.
-- Serialization: snake-case database values are documented, but no Flutter serializer has been implemented yet.
-- Atomicity: future integration must upsert nutrition profile and target before updating `onboarding_completed_at`; partial rows are not completed onboarding. No transactional RPC exists yet.
-- Validation scope: static SQL/security review plus unchanged Flutter format/analyze/test gates. Runtime PostgreSQL/RLS verification requires the separately approved two-user plan after migration application.
-- Local validation: deterministic static SQL/security assertions, Dart format,
-  Flutter analyze, all 66 tests, and `git diff --check` pass. PostgreSQL
-  parser/runtime and Supabase validation remain unavailable.
-- Dependencies: no package, CLI, generated Supabase config, `.env`, seed, or credential is added.
-- Deferred: migration review/apply, two-user RLS tests, Flutter auth/persistence, controlled account deletion/onboarding reset, food logging/database, AI recognition, later health/fitness modules, and Android verification.
-- Next step: review the migration, then approve a separate manual apply and runtime RLS test step. Do not begin Flutter integration before that evidence exists.
+- Milestone **3C — Supabase authentication and transactional onboarding persistence** is complete. The next planned milestone is **4 — Food logging and nutrition database**, which remains not started.
+- Branch: `feat/milestone-3-auth-persistence` from master `dafe378d47408e22a342e478e8efc8a3e356fe41`.
+- The 3B core migration was manually applied. Trigger creation, 21/21 postflight checks, two-user RLS isolation, and cascade cleanup passed.
+- Flutter now rejects server-side Supabase keys, safely handles auth-stream errors with retry, discards stale session-resolution results by generation and expected user, preserves allow-listed protected deep links through bootstrap, and stops OTP cooldown timers when verification is abandoned or completed.
+- Explicit snake-case serialization uses the existing calculator v2 output and never sends a user ID.
+- The forward-only `complete_nutrition_onboarding` RPC migration was manually applied on 2026-08-21. RPC preflight passed 9/9 and postflight passed 12/12; function ownership, `SECURITY DEFINER`, empty `search_path`, authenticated-only execute, RLS, three owner SELECT policies, revoked direct writes, and the four existing triggers were verified.
+- `20260822000100_harden_onboarding_rpc_idempotency.sql` was manually applied successfully to the development project. Its preflight passed 10/10, its postflight passed 10/10, and its transaction-based runtime idempotency verification passed before rolling back all test changes. Identical retries preserved row counts plus completion, calculation, and audit timestamps; a changed payload updated only the affected nutrition rows and timestamps.
+- `supabase_flutter` was resolved through Flutter tooling. `config/dev.example.json` is empty; the real `config/dev.json` is ignored.
+- Development email uses Mailtrap Email Sandbox at `sandbox.smtp.mailtrap.io:2525`. SMTP username/password are dashboard-only; Confirm Signup uses `{{ .Token }}`; Supabase Email OTP Length, template copy, Flutter validation, and tests remain aligned to six digits. Sandbox mail does not reach real recipient inboxes.
+- Real development signup, Mailtrap OTP capture, `OtpType.signup` verification, transactional persistence with matching Daily Plan values, Today navigation, and refresh-time session restoration passed without a Welcome flash or Flutter exception.
+- Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during setup. Auth HTTP 5xx/`unexpected_failure` now receives sanitized server-error copy instead of the connection message; real pre-response fetch failures retain the connection copy.
+- Final Milestone 3C repository validation passes formatting, analysis with zero issues, all 119 tests, and the Flutter Web build.
+- Production SMTP/domain configuration and real-inbox delivery remain deferred; this development verification is not a production-readiness claim.
+- Account deletion/reset, password reset, social/magic-link auth, food/AI features, long-term fitness modules, and Android runtime verification remain out of scope.

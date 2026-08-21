@@ -4,9 +4,9 @@ Canonical food/serving weight is stored in grams (`g`); body weight is stored as
 
 Common account-owned entities include `id` (UUID, required), `userId` (UUID, required owner), `createdAt`, and `updatedAt`. Enforce ownership with row-level security. Catalog records have curator/system ownership and provenance.
 
-## Milestone 3B schema design
+## Milestone 3B/3C persisted model
 
-The canonical but unapplied first migration splits current account and nutrition
+The applied first migration splits current account and nutrition
 state across three one-row-per-user tables:
 
 | Table | Ownership and purpose |
@@ -20,10 +20,13 @@ frequency, body-input ranges, lose/gain target direction, positive energy,
 bounded calories, and nonnegative macros. Exact enum strings and the full data
 dictionary are defined in `BACKEND_SCHEMA.md`.
 
-Authenticated writes use column-level least-privilege grants. Owner IDs cannot
-be updated, audit timestamps are server-controlled, and nutrition rows have no
-direct client DELETE privilege. Account deletion/reset remains a future
-controlled backend workflow.
+The applied 3C migration replaces direct authenticated writes with one
+`SECURITY DEFINER` RPC. It derives the owner from `auth.uid()` and preserves the
+first completion timestamp. The applied 2026-08-22 hardening migration makes an
+identical retry observably idempotent by skipping unchanged row updates and all
+associated timestamp changes. Runtime verification passed in a transaction and
+rolled back its test changes. Owner reads remain protected by RLS; account
+deletion/reset remains a future controlled backend workflow.
 
 This is a current-state model, not history. Goal/plan history requires a later
 migration if product requirements justify it.
