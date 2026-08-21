@@ -31,20 +31,54 @@ deletion/reset remains a future controlled backend workflow.
 This is a current-state model, not history. Goal/plan history requires a later
 migration if product requirements justify it.
 
+## Milestone 4A proposed food and diary model
+
+This section is design-only. It does not describe an applied table or migration.
+The catalog and private-food domains are deliberately separate so catalog rows
+can remain curator-controlled while owner rows use simple RLS.
+
+```text
+catalog_foods 1--N catalog_food_aliases
+              1--N catalog_food_portions
+
+user_foods    1--N user_food_aliases
+              1--N user_food_portions
+
+profiles 1--N user_foods
+profiles 1--N food_log_entries
+
+food_log_entries N--1 exactly one of:
+  catalog_foods OR user_foods
+```
+
+At creation, a log entry references exactly one catalog or user food. It also
+stores an immutable food-name, provenance, portion, per-100-g, quantity, and
+calculated nutrition snapshot. Source records are retired/archived instead of
+rewriting history. Daily totals sum entry snapshots.
+
+`food_log_entries` stores an explicit user-local `diary_date`, server logging
+time, optional explicit consumed time, `meal_kind`, and conditional
+`meal_number`. `meal_kind = meal` requires 1-8; `meal_kind = snack` requires null.
+Empty meal slots are projections and have no rows. Today and the previous 365
+local dates are the proposed write window; future consumed-food entries are
+rejected.
+
 ## Planned entities
 
 | Entity | Important fields (type; requirement/unit) | Validation and relationships |
 |---|---|---|
 | `UserProfile` | `userId` UUID required; `displayName` text required; `birthDate` date required; `sexForEquation` enum required; `heightCm` decimal required/cm; `currentWeightKg` decimal required/kg; `locale` text optional | Account-owned 1:1 with auth user; sensible age, height, and positive weight ranges; equation input is explicit, not identity inference. |
 | `NutritionGoal` | `nutritionFocus` enum required; exactly one matching `weightGoal` or `bodyCompositionGoal`; `targetWeightKg` decimal optional/kg; `activityLevel` enum required; `resistanceTrainingFrequency` enum optional; `dailyKcal`, `proteinG`, `carbohydrateG`, `fatG` decimal required; `formulaVersion` text required; `effectiveFrom` date required | Planned aggregate/history model. The current schema instead separates one current `nutrition_profiles` input row from one current `nutrition_targets` output row; focus/subgoal pairing and target direction remain exclusive. |
-| `Food` | `name` text required; `brand` optional; `source` enum required; `sourceRef` optional; nutrients per `100g` decimals required (`kcal`, protein/carbohydrate/fat g); `verified` bool required | Curated/system or account-owned custom record; nonnegative nutrients; uniqueness scoped by source/reference. |
-| `FoodAlias` | `foodId` UUID required; `alias` text required; `locale` text optional; `normalizedAlias` text required | Catalog/owner follows food; many aliases to one food; normalized alias indexed and nonblank. |
-| `ServingOption` | `foodId` UUID required; `label` text required; `grams` decimal required/g; `isDefault` bool required | Follows food ownership; many to one food; grams greater than zero. |
+| `CatalogFood` | `id`, canonical name, optional brand, per-100-g kcal/macros, source type/reference/version/date, review/estimated/active fields, audit timestamps | Shared authenticated read-only record; curator/admin writes only; finite nonnegative values and published provenance required. |
+| `CatalogFoodAlias` | Catalog food ID, language/locale, alias kind/text, normalized search text | Curator-controlled; accent/case normalization is separate from display text. |
+| `CatalogFoodPortion` | Catalog food ID, label, gram equivalent, default/estimated flags, sort order, source version | Positive finite grams; at most one active default per food. |
+| `UserFood` | `id`, immutable owner, name/brand, canonical per-100-g kcal/macros, original `per_100g`/`serving` declaration, optional declared serving, archived state, audit timestamps | Owner-only private food; never labeled verified; trusted write boundary normalizes serving declarations. |
+| `UserFoodAlias` | User food ID, private alias text/language/normalized text | Owner inherited from parent; never visible in another user's search. |
+| `UserFoodPortion` | User food ID, private portion label/grams/default flag | Owner inherited from parent; same finite gram rules. |
 | `Recipe` | `userId` UUID required; `name` text required; `yieldServings` decimal required | Account-owned; yield greater than zero; aggregates ingredients deterministically. |
 | `RecipeIngredient` | `recipeId`, `foodId` UUID required; `grams` decimal required/g; `position` integer required | Account-owned through recipe; many ingredients to recipe; grams > 0; unique position. |
-| `MealEntry` | `userId` UUID required; `mealType` enum required; `eatenAt` timestamp required; `note` optional | Account-owned; has many items; date derived in user's timezone. |
-| `MealEntryItem` | `mealEntryId` UUID required; `foodId` or `recipeId` one required; `grams` decimal required/g; nutrient snapshot decimals required | Account-owned through entry; exactly one source; positive grams; snapshot preserves historical totals. |
-| `DailyNutritionSummary` | `userId`, `localDate` required; consumed/target `kcal`, protein/carbohydrate/fat decimals | Account-owned derived/cache record; unique user/date; recomputable from entries and effective goal. |
+| `FoodLogEntry` | `id`, immutable owner, `diaryDate`, `mealKind`, conditional `mealNumber`, optional `consumedAt`, exactly one catalog/user food reference, portion context, grams, immutable per-100-g and calculated snapshot, idempotency/version fields, audit timestamps | Owner-only; meal 1-8 or Snack invariant; 0 < grams <= 5,000; trusted boundary computes finite nonnegative snapshots; source edits never rewrite history. |
+| `DailyNutritionSummary` | Selected user/date target plus summed snapshot kcal/protein/carbohydrate/fat | Derived for MVP, not a materialized source of truth. A cache/table requires measured need and must remain recomputable from entries. |
 | `WeightEntry` | `userId` UUID required; `measuredAt` timestamp required; `weightKg` decimal required/kg; `note` optional | Account-owned; positive plausible weight; deterministic ordering. |
 | `MealImage` | `userId` UUID required; `storagePath` text required; `mimeType`, `byteSize`, `imageHash` required; `retentionUntil` optional | Account-owned private storage; allowlisted MIME/size; path cannot grant public access. |
 | `MealAnalysis` | `userId`, `mealImageId` UUID required; `provider`, `modelVersion`, `promptVersion` text required; `status` enum required; `uncertaintyNotes` optional | Account-owned; many analyses per image/version; valid status transitions; raw response protected/minimized. |

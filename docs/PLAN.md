@@ -32,9 +32,25 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
 
 ## 4. Food logging and nutrition database
 
-- **Goal:** Add verified/curated food search, servings, custom foods/meals, diary CRUD, and deterministic summaries.
+- **Goal:** Add verified/curated food search, servings, user-created foods, diary CRUD, and deterministic summaries.
 - **Dependencies:** Milestone 3 ownership/security and approved data sources.
-- **Status:** Not started.
+- **4A product and data design:** Completed on
+  `feat/milestone-4-food-logging`. Defines meal/date policy, separate catalog and
+  private-food domains, immutable snapshots, search/logging flows, provenance,
+  security/write boundaries, draft contracts, and 4B-4D acceptance gates. No
+  runtime, migration, dependency, or catalog import is included.
+- **4B schema and security:** Not started. Create forward-only migrations,
+  constraints, indexes, RLS/grants, and trusted write functions; statically
+  review, then apply/runtime-test only in a separately approved step.
+- **4C curated catalog and search:** Not started. Build and review the approximate
+  100-item 40/30/30 catalog, provenance, aliases, portions, import tooling, and
+  deterministic search fixtures. Vietnamese source reuse rights are a gate.
+- **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
+  search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
+  failure states, accessibility, responsiveness, and offline-safe retry behavior.
+- **Boundaries:** AI image recognition, barcode scanning, recipes, restaurant
+  integration, activity-calorie adjustment, and production food API integration
+  remain outside Milestone 4.
 
 ## 5. AI food recognition
 

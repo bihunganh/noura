@@ -1,0 +1,166 @@
+# Food Data Strategy
+
+## Status
+
+This Milestone 4A policy defines source eligibility, provenance, review, naming,
+and licensing gates. No catalog rows, production API integration, credentials,
+or migration are added by this document.
+
+## MVP catalog target
+
+The initial catalog is approximately 100 records:
+
+- about 40 Vietnamese foods, ingredients, and familiar mixed dishes;
+- about 30 common Western foods and dishes;
+- about 30 fitness-oriented staples and basic ingredients.
+
+The split is a curation target rather than a claim of completeness. Duplicate
+regional variants do not count as breadth unless their recipes or nutrition are
+materially different. Every published record needs a useful default portion,
+grams entry, aliases where justified, and source/review metadata.
+
+## Source hierarchy
+
+### 1. NOURA-curated catalog
+
+NOURA owns the final product record and review decision, not necessarily the
+underlying measurement. Each record identifies the underlying reference and
+whether values are analytical, label-derived, recipe-derived, or estimated.
+
+Vietnamese dishes must be curated from documented food-composition references,
+published labels, or a reproducible reference recipe. The Vietnam National
+Institute of Nutrition exposes an official per-100-g nutrition lookup, and FAO
+INFOODS identifies Vietnamese food-composition tables. These are candidate
+references, not automatic reuse licenses. Copying or bulk ingestion remains
+blocked until usage rights for the selected edition are confirmed.
+
+Mixed-dish records store a recipe/portion version and an `estimated` flag. A
+regional name such as `Phở bò` remains canonical; English and unaccented terms
+are aliases, not replacements or automatic translations.
+
+### 2. USDA FoodData Central
+
+USDA FoodData Central is preferred for generic ingredients, minimally processed
+foods, and suitable Western records. Its official API documentation states that
+FDC data is public domain under CC0 and requests source attribution. FDC exposes
+distinct Foundation, FNDDS, Branded, and legacy data types with different
+origins and update schedules, so NOURA must preserve the FDC ID, data type,
+publication/release date, and retrieval date rather than treating all records as
+equivalent.
+
+Milestone 4A performs no API calls. Any future runtime ingestion or refresh runs
+server-side with caching and rate-limit handling. The data.gov API key is private
+operational configuration and must never enter Flutter, a web bundle, logs, or
+repository files.
+
+Suggested UI attribution: `Source: USDA FoodData Central`, with the stored FDC
+identifier/version available in details.
+
+### 3. Open Food Facts - deferred candidate
+
+Open Food Facts is reserved for a later barcode/packaged-food evaluation. It is
+not a Milestone 4 search-as-you-type backend and is not copied into the curated
+catalog yet.
+
+Official Open Food Facts documentation states that the database is licensed
+under ODbL, individual contents under the Database Contents License, and product
+images under CC BY-SA; it also warns that community data may be inaccurate,
+incomplete, or unreliable. Before use, NOURA needs a documented legal/technical
+review covering attribution, share-alike obligations, database combination,
+image rights, cache/redistribution behavior, and correction provenance.
+
+### 4. AI - never nutrition authority
+
+AI may later propose visible foods and portions. It cannot invent authoritative
+calories/macros or publish catalog rows. A user must confirm the match and amount,
+and the final snapshot must map to a reviewed catalog food or validated private
+food with provenance. Hidden oils, sauces, ingredients, and portion assumptions
+remain explicit uncertainty.
+
+## Required provenance fields
+
+Every catalog record should carry:
+
+- `source_type`: for example `noura_recipe`, `usda_fdc`, or `manufacturer_label`;
+- `source_reference`: stable FDC ID, publication/table citation, label reference,
+  or internal recipe identifier;
+- `source_version` and/or publication date;
+- retrieval date where external data can change;
+- review status: `draft`, `reviewed`, `published`, `retired`;
+- review date and reviewer role;
+- calculation/recipe version for derived dishes;
+- license/usage note and required attribution;
+- estimated flags for nutrients and portions;
+- free-text curator note for assumptions, without personal data.
+
+Source metadata is immutable for a published version. Material nutrition or
+recipe changes create a new version; existing diary snapshots remain unchanged.
+
+## Curation workflow
+
+1. Select a candidate against the approved 40/30/30 catalog list.
+2. Confirm source eligibility and record license/attribution requirements.
+3. Normalize energy and the three macros to edible 100-g basis without
+   intermediate rounding.
+4. Record the preparation state: raw/cooked, drained, recipe variant, brand, or
+   other material qualifier.
+5. Add canonical display name and reviewed English, Vietnamese, unaccented, and
+   common-name aliases as applicable.
+6. Add grams and reviewed common portions; mark mixed-dish portions estimated.
+7. Run numeric, duplicate, alias-collision, portion, and macro-energy plausibility
+   checks. A plausibility check is a review signal, not an automatic correction.
+8. Complete human review before publishing. Draft rows are not client-visible.
+9. Retire rather than destructively replace published records; version material
+   corrections and document the reason.
+
+## Naming and search policy
+
+- Store Unicode canonical and alias text unchanged for display.
+- Store a deterministic lowercase, accent-stripped, whitespace-normalized search
+  form separately. Normalization must be tested with Vietnamese `đ`/`Đ` as well
+  as combining and precomposed diacritics.
+- Aliases identify the language/locale and kind (`translation`, `unaccented`,
+  `common`, or `brand`). They do not imply nutrition equivalence across recipes.
+- Search can match an alias, but results always show the canonical food name and
+  source/type to prevent a translated alias from masquerading as a separate food.
+
+PostgreSQL documents `unaccent` as a trusted text-search dictionary for removing
+diacritics. Its use is a 4B implementation decision after verifying extension
+availability and Vietnamese normalization; this document does not install it.
+
+## Portion policy
+
+- Per-100-g nutrition and direct grams are always available.
+- Common portions use a label, finite positive gram equivalent, default flag,
+  estimated flag, source/review version, and deterministic sort order.
+- Only one active default portion exists per food.
+- Generic labels include bowl, serving, piece, slice, cup, tablespoon, teaspoon,
+  scoop, and egg only where their reviewed gram weight is meaningful.
+- A label without a defensible gram equivalent is not published.
+- Mixed-dish and variable household measures display `Estimated serving`.
+
+## Quality and release evidence
+
+Before the catalog is accepted, report:
+
+- exact item counts by Vietnamese, Western, and fitness/basic category;
+- percentage with reviewed aliases and default portions;
+- source-type/version distribution and missing provenance count;
+- duplicate canonical/alias collision review;
+- finite/range validation and macro-energy plausibility exceptions;
+- search fixtures for accented, unaccented, English, Vietnamese, and common names;
+- reviewer sign-off and unresolved licensing exceptions.
+
+No record with unknown reuse rights, missing required provenance, invalid
+nutrition, or unresolved identity ambiguity can be `published`.
+
+## Official references
+
+- [USDA FoodData Central API Guide](https://fdc.nal.usda.gov/api-guide/)
+- [USDA FoodData Central data-type documentation](https://fdc.nal.usda.gov/data-documentation/)
+- [USDA FoodData Central downloadable releases](https://fdc.nal.usda.gov/download-datasets/)
+- [Vietnam National Institute of Nutrition food lookup](https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham)
+- [FAO INFOODS: Vietnam food-composition tables](https://www.fao.org/infoods/infoods/tables-and-databases/vietnam/en/)
+- [Open Food Facts licensing documentation](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/tutorials/license-be-on-the-legal-side/)
+- [Open Food Facts API introduction and data-quality notice](https://openfoodfacts.github.io/openfoodfacts-server/api/)
+- [PostgreSQL `unaccent`](https://www.postgresql.org/docs/current/unaccent.html)

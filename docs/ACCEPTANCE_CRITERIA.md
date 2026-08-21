@@ -34,3 +34,58 @@
 - Auth HTTP 5xx/`unexpected_failure` renders sanitized server-error copy and cannot expose SMTP/TLS details; only a pre-response client fetch failure renders the connection message.
 - Supabase Email OTP Length, confirmation template copy, Flutter validation, and tests remain aligned to six digits.
 - Production SMTP/domain configuration and real-inbox delivery remain deferred and are not covered by this development acceptance evidence.
+
+## Milestone 4A design acceptance
+
+- Scope explicitly includes catalog/search, reviewed portions, private foods,
+  manual logging, Meal 1-8/Snack grouping, daily snapshot totals, and history;
+  excluded AI/barcode/recipe/activity/restaurant features are not implied.
+- Separate curated and private-food models, child aliases/portions, immutable log
+  snapshots, source versioning, date/meal invariants, and account-deletion
+  implications are documented without creating SQL.
+- Search covers owner recents, canonical/alias ranking, case/accent behavior,
+  stale-response protection, and safe empty/loading/error/offline states.
+- Calculation policy specifies no intermediate rounding, fixed-decimal snapshot
+  precision, finite positive grams up to 5,000 per entry, nonnegative nutrients,
+  and totals derived only from snapshots.
+- Hybrid source policy records the approximate 40 Vietnamese / 30 Western / 30
+  fitness-basic target, provenance/review requirements, USDA CC0 attribution,
+  deferred Open Food Facts licensing review, and AI's non-authoritative role.
+- Trusted write proposals derive `auth.uid()`, recalculate snapshots, prevent
+  duplicate writes, keep catalog client-read-only, and preserve owner/audit
+  immutability. No runtime security claim is made.
+- Only documentation changes; format, analyzer, all existing tests, diff checks,
+  and secret/artifact audit pass.
+
+## Milestone 4B-4D gates
+
+### 4B schema and security
+
+- Forward-only migrations implement the reviewed entities and constraints; no
+  applied Milestone 3 migration is edited.
+- Every exposed table has explicit grants/RLS. Two-user tests prove catalog
+  read-only access, private owner isolation, cross-user denial, RPC owner
+  derivation, immutable audits, and snapshot/date/meal validation.
+- Log create/update retries are idempotent and never trust client owner or
+  catalog nutrient values. Account-deletion ordering is tested separately.
+
+### 4C curated catalog and search
+
+- Approximately 100 approved records meet the documented category target, each
+  with required source/version/review data, valid per-100-g nutrition, grams,
+  reviewed aliases, and an appropriate default portion.
+- Vietnamese reuse rights and item-level references are approved before import;
+  no unknown-license record is published.
+- Deterministic fixtures verify `phở`/`pho`/`beef pho`, case/accent handling,
+  alias collisions, ranking, pagination, private recents, and no cross-user data.
+
+### 4D Flutter manual logging and diary
+
+- Catalog and custom-food add flows, portions/direct grams, date, Meal 1-8/Snack,
+  edit/move/delete, retry, duplicate prevention, refresh, empty diary, partial
+  progress, and neutral over-target states work end to end with fakes and the
+  separately verified backend.
+- UI totals match persisted snapshots and remain stable after source-food edits.
+- Responsive widget tests cover supported web viewports, text scaling,
+  accessibility semantics/focus, and estimated-serving/source labeling. Android
+  runtime verification remains required at its planned milestone.
