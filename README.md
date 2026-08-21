@@ -4,13 +4,13 @@ NOURA is an English-language, international calorie and meal tracker with strong
 
 ## Current state
 
-Milestones 0 and 1 establish the Flutter foundation and responsive app shell. Milestone 2 adds nutrition onboarding and Daily Plan Calculator v2. Milestone 3B's core schema migration was manually applied to the development Supabase project: trigger creation, all 21 postflight checks, two-user RLS isolation, and cascade cleanup passed. Milestone 3C adds real email/password authentication, six-digit signup OTP confirmation, restored sessions, guarded routing, and an idempotent transactional onboarding RPC adapter.
+Milestones 0 and 1 establish the Flutter foundation and responsive app shell. Milestone 2 adds nutrition onboarding and Daily Plan Calculator v2. Milestone 3B's core schema migration was manually applied to the development Supabase project: trigger creation, all 21 postflight checks, two-user RLS isolation, and cascade cleanup passed. Milestone 3C adds real email/password authentication, six-digit signup OTP confirmation, restored sessions, guarded routing, and idempotent transactional onboarding persistence. Its RPC migration was manually applied on 2026-08-21; the 9/9 preflight and 12/12 postflight checks passed.
 
 ## Backend schema design
 
-Canonical ordered SQL migrations are under `supabase/migrations/`. The new
-`20260821000100_complete_nutrition_onboarding_rpc.sql` migration is intentionally
-unapplied and must be reviewed and run manually in the Supabase SQL Editor. Review
+Canonical ordered SQL migrations are under `supabase/migrations/`. The
+`20260821000100_complete_nutrition_onboarding_rpc.sql` migration was manually
+applied and runtime-verified in the development project. Review
 `docs/BACKEND_SCHEMA.md`, `docs/SECURITY.md`, and `supabase/README.md` before any
 manual apply step. The repository is not linked to the Supabase CLI.
 
@@ -25,9 +25,19 @@ flutter run -d chrome --dart-define-from-file=config/dev.json
 ```
 
 Missing or malformed defines show a safe setup screen. Development confirmation
-email is delivered to Mailtrap Email Sandbox, not the recipient's real inbox. The
-Supabase Confirm Signup template must contain `{{ .Token }}`. SMTP credentials remain
-dashboard-only and must never be added to this repository.
+email is captured by Mailtrap Email Sandbox at `sandbox.smtp.mailtrap.io` on port
+`2525`, not delivered to the recipient's real inbox. SMTP username/password remain
+dashboard-only and must never be added to this repository. Supabase Email OTP Length,
+the Confirm Signup template copy using `{{ .Token }}`, Flutter validation, and tests
+must all remain aligned to six digits.
+
+Development runtime verification completed real signup, six-digit signup OTP,
+transactional RPC persistence, navigation to Today, and session restoration after a
+browser refresh without a Welcome flash or Flutter exception. Auth logs also exposed
+two corrected SMTP setup failures (TLS mode on port 465 and invalid SMTP credentials).
+The app now classifies Auth HTTP 5xx/`unexpected_failure` as a sanitized server error,
+not as an offline condition. This is development evidence only; production SMTP,
+domain configuration, and real-inbox delivery remain deferred.
 
 ## Local validation
 

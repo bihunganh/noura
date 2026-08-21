@@ -6,11 +6,12 @@
 - Project reference: `wuhxwgbhioooibquvbrt`
 - Region: Southeast Asia (Singapore)
 - Canonical migration: `supabase/migrations/20260816000100_create_core_profiles.sql`
-- Status: core migration manually applied and runtime verified; the later RPC migration is unapplied
+- Status: core and RPC migrations manually applied and runtime verified in the development project
 
 No database password, API key, service-role key, SMTP credential, or publishable
 key is recorded here. The core migration passed trigger creation, 21/21 postflight
-checks, two-user RLS isolation, and cascade cleanup.
+checks, two-user RLS isolation, and cascade cleanup. The RPC migration passed 9/9
+preflight and 12/12 postflight checks.
 
 ## Relationships
 
@@ -140,9 +141,9 @@ does not persist Dart enum names implicitly.
 
 ## Client write boundary
 
-After the unapplied 3C migration is run, authenticated clients retain owner SELECT
-only. Direct completion and nutrition INSERT/UPDATE/DELETE privileges and write
-policies are removed; writes cross only the controlled transactional RPC boundary.
+After the applied 3C migration, authenticated clients retain owner SELECT only.
+Direct completion and nutrition INSERT/UPDATE/DELETE privileges and write policies
+are removed; writes cross only the controlled transactional RPC boundary.
 
 `created_at` and `updated_at` are never client-writable. PostgreSQL defaults
 populate both timestamps on insert, and the `BEFORE UPDATE` triggers exclusively
@@ -166,5 +167,6 @@ none is created by this migration.
    constraints, shared timestamp function/triggers, auth-user function/trigger,
    existing-user backfill, RLS policies, and least-privilege grants.
 2. `20260821000100_complete_nutrition_onboarding_rpc.sql` adds the transactional,
-   authenticated onboarding-save RPC and removes bypass writes. It is not applied.
+   authenticated onboarding-save RPC and removes bypass writes. It was manually
+   applied and runtime-verified on 2026-08-21.
 3. Every later schema change must use a new ordered migration.

@@ -2,10 +2,12 @@
 
 ## Status
 
-The 3B core migration was manually applied to the development Supabase database.
-Trigger creation, 21/21 postflight checks, two-user RLS isolation, and cascade
-cleanup passed. The repository remains unlinked to Supabase CLI. The new 3C RPC
-migration has not been applied and Flutter/Mailtrap end-to-end verification is pending.
+The 3B core migration and 3C RPC migration were manually applied to the
+development Supabase database. The 3B trigger creation, 21/21 postflight checks,
+two-user RLS isolation, and cascade cleanup passed. The 3C RPC preflight passed
+9/9 and postflight passed 12/12. Development Flutter/Mailtrap verification passed
+for signup, six-digit signup OTP, transactional persistence, Today navigation,
+and session restoration. The repository remains unlinked to Supabase CLI.
 
 ## Threat model and trust boundaries
 
@@ -28,39 +30,30 @@ private secrets are forbidden in Flutter, repository files, logs, and builds.
 
 ## Ownership and RLS matrix
 
-The matrix below records the applied 3B baseline. After the 3C RPC migration is
-manually applied, only the three owner SELECT policies remain; all five direct
-write policies are dropped.
+The matrix below records the current applied 3C state. Only the three owner SELECT
+policies remain; all five direct write policies were dropped.
 
 All policy expressions compare the authenticated subject from
 `(select auth.uid())` with the table's primary owner key.
 
 | Table | SELECT | INSERT | UPDATE | DELETE | Anon/public |
 |---|---|---|---|---|---|
-| `profiles` | own row | denied | own `onboarding_completed_at`, `using` + `with check` | denied | no policy/grant |
-| `nutrition_profiles` | own `user_id` | own `user_id`, allowed input columns | own mutable input columns, `using` + `with check` | denied | no policy/grant |
-| `nutrition_targets` | own `user_id` | own `user_id`, allowed target columns | own mutable target columns, `using` + `with check` | denied | no policy/grant |
+| `profiles` | own row | denied | denied | denied | no policy/grant |
+| `nutrition_profiles` | own `user_id` | denied | denied | denied | no policy/grant |
+| `nutrition_targets` | own `user_id` | denied | denied | denied | no policy/grant |
 
-RLS is enabled on all three public tables with exactly eight policies: SELECT
-and UPDATE on `profiles`, plus SELECT, INSERT, and UPDATE on each nutrition
-table. There is no DELETE policy, `using (true)`, public profile read, anon
-policy, or email-based ownership. Primary owner columns are already indexed
-because they are primary keys.
+RLS remains enabled on all three public tables with exactly three owner SELECT
+policies. There is no direct authenticated write policy, DELETE policy,
+`using (true)`, public profile read, anon policy, or email-based ownership.
+Primary owner columns are already indexed because they are primary keys.
 
 ## Grants
 
-The following records the applied 3B baseline. The unapplied 3C migration revokes
-both table- and column-level authenticated writes, then re-grants SELECT only.
+The following records the current applied 3C grants. The RPC migration revoked
+both table- and column-level authenticated writes, then re-granted SELECT only.
 
 - `authenticated` receives table-level SELECT on all three tables.
-- `profiles` grants column-level UPDATE only on
-  `onboarding_completed_at`.
-- `nutrition_profiles` grants column-level INSERT for `user_id` and the ten
-  domain input columns. UPDATE covers only those ten mutable inputs, excluding
-  `user_id`.
-- `nutrition_targets` grants column-level INSERT for `user_id` and the ten
-  calculated target columns. UPDATE covers only those ten mutable target
-  columns, excluding `user_id`.
+- No public table grants authenticated INSERT, UPDATE, or DELETE.
 - Neither nutrition table grants DELETE. Account deletion and onboarding reset
   require a future controlled backend flow rather than direct client deletion.
 - No client grant includes `created_at` or `updated_at`; defaults create these
@@ -80,8 +73,8 @@ password, token, or user metadata. The migration also backfills only IDs for
 existing auth users.
 
 Because an `auth.users` trigger failure can block signup, this function has no
-dependency on nutrition rows or client input. It still requires runtime testing
-in the target project before authentication integration begins.
+dependency on nutrition rows or client input. Development signup verified the
+trigger path successfully.
 
 Passwords, email confirmation, sessions, and provider credentials remain owned
 by Supabase Auth. They are not duplicated into public tables.
@@ -116,6 +109,15 @@ The client receives only a publishable key. Mailtrap SMTP credentials remain in
 the Supabase dashboard and are never requested, logged, or stored in Flutter. The
 Confirm Signup template uses `{{ .Token }}`; Mailtrap sandbox mail does not reach
 real recipient inboxes.
+
+Mailtrap Sandbox uses `sandbox.smtp.mailtrap.io` on port `2525`; its username and
+password must never be documented. Auth logs diagnosed a port-465 TLS mismatch and
+invalid SMTP credentials during setup. Raw provider errors remain server-side: Auth
+HTTP 5xx or `unexpected_failure` is mapped to safe app copy, while only a
+pre-response client fetch failure receives the connection message. Supabase Email
+OTP Length, template copy, Flutter validation, and tests must remain aligned to six
+digits. Production SMTP/domain configuration and real-inbox delivery are not yet
+verified.
 
 ## Manual two-user RLS test plan
 

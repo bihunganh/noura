@@ -162,7 +162,10 @@ class AuthController extends Notifier<AuthViewState> {
     } catch (error) {
       state = state.copyWith(
         isSubmitting: false,
-        errorMessage: SafeErrorMapper.auth(error).message,
+        errorMessage: SafeErrorMapper.auth(
+          error,
+          operation: AuthErrorOperation.signUp,
+        ).message,
       );
       return false;
     }

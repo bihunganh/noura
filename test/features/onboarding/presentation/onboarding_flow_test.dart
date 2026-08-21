@@ -4,9 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:noura/app/noura_app.dart';
 import 'package:noura/app/router/app_router.dart';
+import 'package:noura/core/errors/safe_error_mapper.dart';
+import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/onboarding/application/onboarding_controller.dart';
 import 'package:noura/features/onboarding/domain/onboarding_profile.dart';
-import 'package:noura/features/auth/application/auth_controller.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../helpers/auth_fakes.dart';
 
@@ -17,6 +19,7 @@ void main() {
     Size viewport = const Size(390, 844),
     double keyboardInset = 0,
     void Function(OnboardingController controller)? seed,
+    Object? authError,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = viewport;
@@ -26,6 +29,7 @@ void main() {
     addTearDown(() => tester.view.viewInsets = const FakeViewPadding());
 
     final auth = FakeAuthenticationGateway();
+    auth.nextError = authError;
     final persistence = FakeOnboardingPersistenceGateway();
     addTearDown(auth.dispose);
     final container = ProviderContainer(
@@ -505,6 +509,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Create account'), findsWidgets);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('signup renders safe server copy for an Auth HTTP 500', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      initialLocation: '/auth/sign-up',
+      authError: AuthRetryableFetchException(
+        message: 'tls: first record does not look like a TLS handshake',
+        statusCode: '500',
+      ),
+    );
+
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'person@example.com',
+    );
+    await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
+    await tester.enterText(
+      find.byKey(const Key('auth-confirm-password')),
+      'password1',
+    );
+    await tapVisible(tester, find.text('Create account'));
+
+    expect(find.text(SafeErrorMapper.signUpServerMessage), findsOneWidget);
+    expect(find.text(SafeErrorMapper.connectionMessage), findsNothing);
+    expect(find.textContaining('TLS'), findsNothing);
   });
 
   for (final viewport in const [

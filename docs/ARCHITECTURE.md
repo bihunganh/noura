@@ -30,7 +30,7 @@ Dependencies point inward: presentation uses application; application uses domai
 
 ## Current backend schema boundary
 
-The unapplied `20260816000100_create_core_profiles.sql` migration designs three
+The applied `20260816000100_create_core_profiles.sql` migration defines three
 account-owned public tables:
 
 - `profiles`, keyed to `auth.users(id)`;
@@ -40,15 +40,17 @@ account-owned public tables:
   one current calculated target.
 
 Auth-user deletion cascades through the complete public dependency chain. Every
-public table has owner-scoped RLS and column-level least-privilege write grants;
-audit timestamps remain server-controlled and clients have no direct nutrition
-DELETE access. A minimal auth trigger creates the public profile without copying
-email or metadata. See `BACKEND_SCHEMA.md` and `SECURITY.md` for the data
-contract and the manual two-user verification plan.
+public table has owner-scoped RLS. After the applied 3C RPC migration, clients
+retain owner SELECT only and all onboarding writes cross the transactional RPC;
+audit timestamps remain server-controlled. A minimal auth trigger creates the
+public profile without copying email or metadata. See `BACKEND_SCHEMA.md` and
+`SECURITY.md` for the data contract and runtime verification evidence.
 
 Milestone 3C initializes `supabase_flutter` only after compile-time configuration
 validation. A typed Riverpod controller restores sessions, queries onboarding
 completion, and drives GoRouter guards. The transactional persistence adapter maps
 the existing calculator v2 draft to `complete_nutrition_onboarding`; it does not
-recalculate values. The new RPC migration remains unapplied. Food schema, account
-deletion/reset, and long-term fitness modules remain outside this boundary.
+recalculate values. The RPC migration is applied and the development signup,
+OTP, persistence, and restored-session path is runtime-verified. Food schema,
+account deletion/reset, production email delivery, and long-term fitness modules
+remain outside this boundary.

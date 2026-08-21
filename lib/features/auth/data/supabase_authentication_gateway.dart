@@ -33,7 +33,7 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
         session: session,
       );
     } catch (error) {
-      throw SafeErrorMapper.auth(error);
+      throw SafeErrorMapper.auth(error, operation: AuthErrorOperation.signUp);
     }
   }
 

@@ -27,8 +27,8 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
 - **3A project provisioning:** Completed outside the app; `noura-dev` exists in Singapore with Email and Confirm Email enabled. No key is stored in Git.
 - **3B schema and RLS design:** Implemented on `feat/milestone-3-supabase-schema`. The canonical migration, constraints, triggers, RLS policies, grants, and manual security plan are review artifacts only.
 - **3B review/apply/runtime RLS verification:** Completed manually. Trigger creation, 21/21 postflight checks, two-user isolation, and cascade cleanup passed.
-- **3C Flutter authentication/persistence integration:** Implemented on `feat/milestone-3-auth-persistence`: email/password auth, signup OTP, session routing, gateway abstractions, and transactional RPC client. The new RPC migration and real Flutter/Mailtrap end-to-end run remain pending manual work.
-- **Boundaries:** No remote SQL execution, Supabase CLI link, account reset/deletion, password reset, social/magic-link auth, or future activity modules in 3C.
+- **3C Flutter authentication/persistence integration:** Implemented on `feat/milestone-3-auth-persistence`: email/password auth, signup OTP, session routing, gateway abstractions, and transactional RPC client. Manual RPC application passed 9/9 preflight and 12/12 postflight; the real development Flutter/Mailtrap signup, OTP, persistence, Today navigation, and session-restoration run passed.
+- **Boundaries:** No automated/CLI remote SQL execution, Supabase CLI link, account reset/deletion, password reset, social/magic-link auth, production SMTP/domain claim, or future activity modules in 3C.
 
 ## 4. Food logging and nutrition database
 

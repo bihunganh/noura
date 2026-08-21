@@ -5,9 +5,12 @@ source. The first migration was manually applied to `noura-dev`; trigger creatio
 21/21 postflight checks, two-user RLS isolation, and cascade cleanup passed. The
 repository is not linked to a remote project through Supabase CLI.
 
-`20260821000100_complete_nutrition_onboarding_rpc.sql` is new and unapplied. It
-must be reviewed and applied manually in the Supabase SQL Editor before Flutter
-onboarding persistence can work.
+`20260821000100_complete_nutrition_onboarding_rpc.sql` was manually applied on
+2026-08-21. Its preflight passed 9/9 and postflight passed 12/12. The function is
+owned by `postgres`, is `SECURITY DEFINER`, has an empty `search_path`, and grants
+EXECUTE only to `authenticated`. RLS remains enabled with exactly three owner
+SELECT policies; direct authenticated table/column writes are removed and the
+four existing triggers remain.
 
 ## Rules
 
@@ -48,7 +51,8 @@ onboarding persistence can work.
 10. Obtain explicit approval before manually applying the migration in the
    Supabase SQL Editor.
 11. After apply, statically re-run the checks below and manually verify one
-   authenticated RPC call, retry idempotency, and direct-write denial.
+   authenticated RPC call, retry idempotency, and direct-write denial. This was
+   completed for the 2026-08-21 development apply.
 
 ## Static validation
 
@@ -57,8 +61,18 @@ Use read-only repository searches to confirm `auth.uid()`, `security definer`,
 parameter or destructive statements. `git diff --check` validates patch whitespace.
 This does not prove PostgreSQL execution.
 
-## Manual application
+## Runtime verification
 
-In the Supabase SQL Editor, select the development project, review the entire new
-migration, and run it once. Do not paste credentials into SQL or connect the CLI.
-The migration has not been applied by this implementation.
+The development apply and runtime review completed real signup, six-digit
+`OtpType.signup` verification through Mailtrap Email Sandbox, transactional RPC
+persistence, Today navigation, and refresh-time session restoration. Persisted
+goal, body, activity, calorie, and macro values matched the Flutter Daily Plan,
+with one matching row in each of `profiles`, `nutrition_profiles`, and
+`nutrition_targets`.
+
+Mailtrap Sandbox uses `sandbox.smtp.mailtrap.io` on port `2525`; username/password
+remain dashboard-only and must never be documented. Supabase Email OTP Length,
+template copy, Flutter validation, and tests must remain aligned to six digits.
+Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during
+setup; no raw provider error is shown by the app. Production SMTP/domain
+configuration and real-inbox delivery remain deferred.

@@ -20,7 +20,7 @@ frequency, body-input ranges, lose/gain target direction, positive energy,
 bounded calories, and nonnegative macros. Exact enum strings and the full data
 dictionary are defined in `BACKEND_SCHEMA.md`.
 
-The unapplied 3C migration replaces direct authenticated writes with one
+The applied 3C migration replaces direct authenticated writes with one
 `SECURITY DEFINER` RPC. It derives the owner from `auth.uid()`, performs idempotent
 upserts, and preserves the first completion timestamp. Owner reads remain protected
 by RLS; account deletion/reset remains a future controlled backend workflow.
