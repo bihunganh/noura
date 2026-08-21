@@ -22,6 +22,7 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
   int signInCalls = 0;
   int signOutCalls = 0;
   final _changes = StreamController<AuthUserSession?>.broadcast();
+  final List<Completer<bool>> _onboardingLookups = [];
 
   @override
   AuthUserSession? get currentSession => session;
@@ -31,6 +32,16 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
   void emit(AuthUserSession? value) {
     session = value;
     _changes.add(value);
+  }
+
+  void emitError(Object error, [StackTrace? stackTrace]) {
+    _changes.addError(error, stackTrace);
+  }
+
+  Completer<bool> delayNextOnboardingLookup() {
+    final completer = Completer<bool>();
+    _onboardingLookups.add(completer);
+    return completer;
   }
 
   Object? _takeError() {
@@ -83,6 +94,9 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
   Future<bool> hasCompletedOnboarding() async {
     final error = _takeError();
     if (error != null) throw error;
+    if (_onboardingLookups.isNotEmpty) {
+      return _onboardingLookups.removeAt(0).future;
+    }
     return onboardingComplete;
   }
 

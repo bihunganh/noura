@@ -69,14 +69,20 @@ class AuthController extends Notifier<AuthViewState> {
   StreamSubscription<AuthUserSession?>? _subscription;
   Timer? _cooldownTimer;
   bool _verificationInProgress = false;
+  bool _disposed = false;
+  int _sessionResolutionGeneration = 0;
+  String? _latestSessionUserId;
 
   AuthenticationGateway get _auth => ref.read(authenticationGatewayProvider);
 
   @override
   AuthViewState build() {
     ref.onDispose(() {
+      _disposed = true;
+      _invalidateSessionResolutions();
       _subscription?.cancel();
       _cooldownTimer?.cancel();
+      _cooldownTimer = null;
     });
     Future.microtask(_bootstrap);
     return const AuthViewState();
@@ -84,29 +90,39 @@ class AuthController extends Notifier<AuthViewState> {
 
   Future<void> _bootstrap() async {
     await _subscription?.cancel();
-    _subscription = _auth.sessionChanges.listen((session) {
-      if (_verificationInProgress) return;
-      if (session == null) {
+    if (_disposed) return;
+    _subscription = _auth.sessionChanges.listen(
+      (session) {
+        if (_disposed || _verificationInProgress) return;
+        if (session == null) {
+          _setSignedOut();
+        } else {
+          unawaited(_resolveSession(session));
+        }
+      },
+      onError: (Object error, StackTrace stackTrace) {
+        if (_disposed) return;
+        _invalidateSessionResolutions();
+        _stopCooldown();
         state = state.copyWith(
-          session: const AuthSessionState(status: AuthStatus.signedOut),
+          session: AuthSessionState(
+            status: AuthStatus.failure,
+            message: SafeErrorMapper.auth(error).message,
+          ),
           persistenceFailed: false,
-          clearError: true,
         );
-      } else {
-        unawaited(_resolveSession(session));
-      }
-    });
+      },
+    );
     final session = _auth.currentSession;
     if (session == null) {
-      state = state.copyWith(
-        session: const AuthSessionState(status: AuthStatus.signedOut),
-      );
+      _setSignedOut();
     } else {
       await _resolveSession(session);
     }
   }
 
   Future<void> retryBootstrap() async {
+    _invalidateSessionResolutions();
     state = state.copyWith(
       session: const AuthSessionState.bootstrapping(),
       clearError: true,
@@ -115,8 +131,11 @@ class AuthController extends Notifier<AuthViewState> {
   }
 
   Future<void> _resolveSession(AuthUserSession session) async {
+    _stopCooldown();
+    final generation = _invalidateSessionResolutions(session.userId);
     try {
       final complete = await _auth.hasCompletedOnboarding();
+      if (!_isCurrentResolution(generation, session.userId)) return;
       state = state.copyWith(
         session: AuthSessionState(
           status: complete
@@ -127,6 +146,7 @@ class AuthController extends Notifier<AuthViewState> {
         clearError: true,
       );
     } catch (error) {
+      if (!_isCurrentResolution(generation, session.userId)) return;
       state = state.copyWith(
         session: AuthSessionState(
           status: AuthStatus.failure,
@@ -143,6 +163,7 @@ class AuthController extends Notifier<AuthViewState> {
     try {
       final outcome = await _auth.signUp(email: email, password: password);
       if (outcome.requiresConfirmation) {
+        _invalidateSessionResolutions();
         state = state.copyWith(
           isSubmitting: false,
           session: AuthSessionState(
@@ -207,6 +228,8 @@ class AuthController extends Notifier<AuthViewState> {
     );
     try {
       final session = await _auth.verifySignupOtp(email: email, token: token);
+      _stopCooldown();
+      _invalidateSessionResolutions(session.userId);
       state = state.copyWith(
         session: AuthSessionState(
           status: AuthStatus.signedInIncomplete,
@@ -255,6 +278,7 @@ class AuthController extends Notifier<AuthViewState> {
         ),
         clearError: true,
       );
+      _stopCooldown();
       return true;
     } catch (error) {
       state = state.copyWith(
@@ -286,6 +310,7 @@ class AuthController extends Notifier<AuthViewState> {
   }
 
   void prepareOtpForEmail(String email) {
+    _invalidateSessionResolutions();
     state = state.copyWith(
       session: AuthSessionState(
         status: AuthStatus.signedOut,
@@ -297,7 +322,8 @@ class AuthController extends Notifier<AuthViewState> {
   }
 
   void clearPendingSignup() {
-    _cooldownTimer?.cancel();
+    _invalidateSessionResolutions();
+    _stopCooldown();
     state = state.copyWith(
       session: const AuthSessionState(status: AuthStatus.signedOut),
       resendSecondsRemaining: 0,
@@ -307,9 +333,12 @@ class AuthController extends Notifier<AuthViewState> {
 
   Future<bool> signOut() async {
     if (state.isSubmitting) return false;
+    _invalidateSessionResolutions();
     state = state.copyWith(isSubmitting: true, clearError: true);
     try {
       await _auth.signOut();
+      _invalidateSessionResolutions();
+      _stopCooldown();
       ref.read(onboardingControllerProvider.notifier).reset();
       state = const AuthViewState(
         session: AuthSessionState(status: AuthStatus.signedOut),
@@ -328,9 +357,44 @@ class AuthController extends Notifier<AuthViewState> {
     _cooldownTimer?.cancel();
     state = state.copyWith(resendSecondsRemaining: 60);
     _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_disposed || !identical(_cooldownTimer, timer)) {
+        timer.cancel();
+        return;
+      }
       final next = state.resendSecondsRemaining - 1;
       state = state.copyWith(resendSecondsRemaining: next);
-      if (next <= 0) timer.cancel();
+      if (next <= 0) {
+        timer.cancel();
+        _cooldownTimer = null;
+      }
     });
+  }
+
+  int _invalidateSessionResolutions([String? latestUserId]) {
+    _latestSessionUserId = latestUserId;
+    return ++_sessionResolutionGeneration;
+  }
+
+  bool _isCurrentResolution(int generation, String userId) =>
+      !_disposed &&
+      generation == _sessionResolutionGeneration &&
+      userId == _latestSessionUserId;
+
+  void _setSignedOut() {
+    _invalidateSessionResolutions();
+    _stopCooldown();
+    state = state.copyWith(
+      session: const AuthSessionState(status: AuthStatus.signedOut),
+      persistenceFailed: false,
+      clearError: true,
+    );
+  }
+
+  void _stopCooldown() {
+    _cooldownTimer?.cancel();
+    _cooldownTimer = null;
+    if (!_disposed && state.resendSecondsRemaining != 0) {
+      state = state.copyWith(resendSecondsRemaining: 0);
+    }
   }
 }

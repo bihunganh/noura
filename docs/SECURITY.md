@@ -2,12 +2,13 @@
 
 ## Status
 
-The 3B core migration and 3C RPC migration were manually applied to the
+The 3B core migration and initial 3C RPC migration were manually applied to the
 development Supabase database. The 3B trigger creation, 21/21 postflight checks,
 two-user RLS isolation, and cascade cleanup passed. The 3C RPC preflight passed
 9/9 and postflight passed 12/12. Development Flutter/Mailtrap verification passed
 for signup, six-digit signup OTP, transactional persistence, Today navigation,
-and session restoration. The repository remains unlinked to Supabase CLI.
+and session restoration. The idempotency-hardening migration dated 2026-08-22 is
+locally reviewed but unapplied. The repository remains unlinked to Supabase CLI.
 
 ## Threat model and trust boundaries
 
@@ -105,6 +106,13 @@ unauthenticated rejection, primary-key upserts, completion last, and EXECUTE
 revoked from `PUBLIC`/`anon` and granted only to `authenticated`. Any failure rolls
 back the function call; database constraints remain the final integrity boundary.
 
+The unapplied hardening migration preserves the exact function signature and
+trust boundary. It adds `IS DISTINCT FROM` conflict guards over persisted
+business values, excludes generated `calculated_at` from change detection, and
+updates completion only when it is null. It separately checks whether a profile
+row exists so an already-completed row is a successful no-op while a missing row
+still fails. Identical retries therefore do not fire any `updated_at` trigger.
+
 The client receives only a publishable key. Mailtrap SMTP credentials remain in
 the Supabase dashboard and are never requested, logged, or stored in Flutter. The
 Confirm Signup template uses `{{ .Token }}`; Mailtrap sandbox mail does not reach
@@ -126,12 +134,12 @@ Perform this only in the separately approved apply/test step:
 1. Create and confirm two test auth users, A and B, without placing credentials
    in SQL, source, logs, or documentation.
 2. Confirm the auth trigger created exactly one minimal profile for each user.
-3. As A, select/update A's profile; verify B's profile is invisible and cannot
-   be updated, only `onboarding_completed_at` is client-writable, and direct
-   profile insert/delete is denied.
-4. As A, insert/select/update A's nutrition profile and target. Verify attempts
-   to write `created_at`, `updated_at`, or change `user_id` are denied and that
-   the server maintains both audit timestamps.
+3. As A, select A's profile; verify B's profile is invisible and all direct
+   profile INSERT/UPDATE/DELETE attempts, including completion updates, are denied.
+4. As A, invoke the authenticated onboarding RPC and verify its own nutrition
+   profile, target, and completion state. Verify every direct nutrition
+   INSERT/UPDATE/DELETE attempt is denied, including attempts to write owner or
+   audit columns.
 5. As A, verify direct deletion of either own nutrition row is denied. Attempt
    reads and writes against B's nutrition rows and attempt to insert/update a
    row with B's `user_id`; every attempt must be denied or return no rows as
@@ -148,6 +156,21 @@ Perform this only in the separately approved apply/test step:
     rows without exposing unrelated users.
 
 Record results before claiming RLS or trigger security is runtime-verified.
+
+## Manual idempotency-hardening runtime test
+
+After explicit approval and application of the 2026-08-22 migration:
+
+1. For one authenticated disposable user, record row counts plus
+   `onboarding_completed_at`, `calculated_at`, and all three `updated_at` values.
+2. Call `complete_nutrition_onboarding` twice with the same synthetic payload.
+   Verify row counts and every recorded timestamp are unchanged by the retry.
+3. Call it once more with one genuinely changed nutrition/plan value. Verify
+   only the appropriate nutrition row values and timestamps advance, completion
+   remains unchanged, and no cross-user row can be read or written.
+4. Reconfirm direct writes are denied and anonymous/public function execution
+   is denied. Do not record account identifiers, email, OTP, IP, request IDs, or
+   credentials in the evidence.
 
 ## Primary references
 

@@ -54,3 +54,7 @@ recalculate values. The RPC migration is applied and the development signup,
 OTP, persistence, and restored-session path is runtime-verified. Food schema,
 account deletion/reset, production email delivery, and long-term fitness modules
 remain outside this boundary.
+
+The 2026-08-22 idempotency-hardening migration is pending manual application. It
+does not change the client/RPC boundary; it makes identical onboarding retries
+database no-ops while retaining meaningful updates for changed plan values.

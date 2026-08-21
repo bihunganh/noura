@@ -6,12 +6,15 @@
 - Project reference: `wuhxwgbhioooibquvbrt`
 - Region: Southeast Asia (Singapore)
 - Canonical migration: `supabase/migrations/20260816000100_create_core_profiles.sql`
-- Status: core and RPC migrations manually applied and runtime verified in the development project
+- Status: core and initial RPC migrations manually applied and runtime verified;
+  the idempotency-hardening migration is reviewed locally but unapplied
 
 No database password, API key, service-role key, SMTP credential, or publishable
 key is recorded here. The core migration passed trigger creation, 21/21 postflight
-checks, two-user RLS isolation, and cascade cleanup. The RPC migration passed 9/9
-preflight and 12/12 postflight checks.
+checks, two-user RLS isolation, and cascade cleanup. The applied RPC migration
+passed 9/9 preflight and 12/12 postflight checks. The separate
+`20260822000100_harden_onboarding_rpc_idempotency.sql` migration has not been
+applied or runtime-tested.
 
 ## Relationships
 
@@ -145,6 +148,12 @@ After the applied 3C migration, authenticated clients retain owner SELECT only.
 Direct completion and nutrition INSERT/UPDATE/DELETE privileges and write policies
 are removed; writes cross only the controlled transactional RPC boundary.
 
+The pending hardening migration keeps that boundary unchanged. It prevents an
+identical RPC retry from updating any of the three rows: nutrition conflicts are
+updated only for distinct business values, completion is set only while null,
+and `calculated_at` changes only with target/calculator values. A changed payload
+updates only the affected nutrition rows and their trigger-managed timestamps.
+
 `created_at` and `updated_at` are never client-writable. PostgreSQL defaults
 populate both timestamps on insert, and the `BEFORE UPDATE` triggers exclusively
 maintain `updated_at`.
@@ -169,4 +178,7 @@ none is created by this migration.
 2. `20260821000100_complete_nutrition_onboarding_rpc.sql` adds the transactional,
    authenticated onboarding-save RPC and removes bypass writes. It was manually
    applied and runtime-verified on 2026-08-21.
-3. Every later schema change must use a new ordered migration.
+3. `20260822000100_harden_onboarding_rpc_idempotency.sql` conditionally updates
+   business values so identical retries preserve `onboarding_completed_at`,
+   `calculated_at`, and all three `updated_at` timestamps. It is unapplied.
+4. Every later schema change must use a new ordered migration.

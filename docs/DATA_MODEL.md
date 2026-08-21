@@ -21,9 +21,11 @@ bounded calories, and nonnegative macros. Exact enum strings and the full data
 dictionary are defined in `BACKEND_SCHEMA.md`.
 
 The applied 3C migration replaces direct authenticated writes with one
-`SECURITY DEFINER` RPC. It derives the owner from `auth.uid()`, performs idempotent
-upserts, and preserves the first completion timestamp. Owner reads remain protected
-by RLS; account deletion/reset remains a future controlled backend workflow.
+`SECURITY DEFINER` RPC. It derives the owner from `auth.uid()` and preserves the
+first completion timestamp. The pending 2026-08-22 hardening migration makes an
+identical retry observably idempotent by skipping unchanged row updates and all
+associated timestamp changes. Owner reads remain protected by RLS; account
+deletion/reset remains a future controlled backend workflow.
 
 This is a current-state model, not history. Goal/plan history requires a later
 migration if product requirements justify it.

@@ -24,6 +24,14 @@ GoRouter createAppRouter({
 }) {
   OnboardingProfile currentProfile() =>
       readOnboarding?.call() ?? OnboardingProfile();
+  String? intendedProtectedLocation;
+  const protectedLocations = <String>{
+    AppRoutes.todayPath,
+    AppRoutes.diaryPath,
+    AppRoutes.addPath,
+    AppRoutes.progressPath,
+    AppRoutes.profilePath,
+  };
 
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
@@ -35,23 +43,24 @@ GoRouter createAppRouter({
       final path = routeState.matchedLocation;
       final status = auth.session.status;
       if (status == AuthStatus.bootstrapping) {
+        if (protectedLocations.contains(path)) {
+          intendedProtectedLocation = path;
+        }
         return path == AppRoutes.bootstrapPath ? null : AppRoutes.bootstrapPath;
       }
       if (status == AuthStatus.failure) {
+        if (protectedLocations.contains(path)) {
+          intendedProtectedLocation = path;
+        }
         return path == AppRoutes.bootstrapPath ? null : AppRoutes.bootstrapPath;
       }
-      final isProtected = <String>{
-        AppRoutes.todayPath,
-        AppRoutes.diaryPath,
-        AppRoutes.addPath,
-        AppRoutes.progressPath,
-        AppRoutes.profilePath,
-      }.contains(path);
+      final isProtected = protectedLocations.contains(path);
       final isPublicFlow =
           path == AppRoutes.welcomePath ||
           path.startsWith('/auth/') ||
           path.startsWith('/onboarding/');
       if (status == AuthStatus.signedOut) {
+        intendedProtectedLocation = null;
         if (isProtected || path == AppRoutes.bootstrapPath) {
           return AppRoutes.welcomePath;
         }
@@ -61,11 +70,16 @@ GoRouter createAppRouter({
         return null;
       }
       if (status == AuthStatus.signedInComplete) {
-        return isPublicFlow || path == AppRoutes.bootstrapPath
-            ? AppRoutes.todayPath
-            : null;
+        if (path == AppRoutes.bootstrapPath) {
+          final destination = intendedProtectedLocation;
+          intendedProtectedLocation = null;
+          return destination ?? AppRoutes.todayPath;
+        }
+        intendedProtectedLocation = null;
+        return isPublicFlow ? AppRoutes.todayPath : null;
       }
       if (status == AuthStatus.signedInIncomplete) {
+        intendedProtectedLocation = null;
         if (path == AppRoutes.otpPath && auth.session.pendingEmail != null) {
           return null;
         }

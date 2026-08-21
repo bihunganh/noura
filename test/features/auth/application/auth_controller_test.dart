@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noura/core/errors/safe_error_mapper.dart';
 import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/auth/domain/auth_models.dart';
 import 'package:noura/features/onboarding/application/onboarding_controller.dart';
@@ -53,6 +56,92 @@ void main() {
     );
   });
 
+  test(
+    'auth stream errors become safe recoverable bootstrap failure',
+    () async {
+      auth.session = const AuthUserSession(userId: 'restored');
+      auth.onboardingComplete = true;
+      final uncaught = <Object>[];
+
+      await runZonedGuarded(() async {
+        container.read(authControllerProvider);
+        await Future<void>.delayed(Duration.zero);
+        auth.emitError(Exception('raw provider and network detail'));
+        await Future<void>.delayed(Duration.zero);
+
+        final failed = container.read(authControllerProvider).session;
+        expect(failed.status, AuthStatus.failure);
+        expect(failed.message, SafeErrorMapper.serverMessage);
+
+        await container.read(authControllerProvider.notifier).retryBootstrap();
+        expect(
+          container.read(authControllerProvider).session.status,
+          AuthStatus.signedInComplete,
+        );
+      }, (error, stackTrace) => uncaught.add(error));
+
+      expect(uncaught, isEmpty);
+    },
+  );
+
+  test('signed out invalidates delayed session resolution', () async {
+    final delayedA = auth.delayNextOnboardingLookup();
+    container.read(authControllerProvider);
+    await Future<void>.delayed(Duration.zero);
+
+    auth.emit(const AuthUserSession(userId: 'user-a'));
+    await Future<void>.delayed(Duration.zero);
+    auth.emit(null);
+    await Future<void>.delayed(Duration.zero);
+    delayedA.complete(true);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(
+      container.read(authControllerProvider).session.status,
+      AuthStatus.signedOut,
+    );
+  });
+
+  test('new user resolution wins when older user completes last', () async {
+    final delayedA = auth.delayNextOnboardingLookup();
+    final delayedB = auth.delayNextOnboardingLookup();
+    container.read(authControllerProvider);
+    await Future<void>.delayed(Duration.zero);
+
+    auth.emit(const AuthUserSession(userId: 'user-a'));
+    await Future<void>.delayed(Duration.zero);
+    auth.emit(const AuthUserSession(userId: 'user-b'));
+    await Future<void>.delayed(Duration.zero);
+    delayedB.complete(true);
+    await Future<void>.delayed(Duration.zero);
+    delayedA.complete(false);
+    await Future<void>.delayed(Duration.zero);
+
+    final session = container.read(authControllerProvider).session;
+    expect(session.userId, 'user-b');
+    expect(session.status, AuthStatus.signedInComplete);
+  });
+
+  test('stale failure cannot replace newer successful session', () async {
+    final delayedA = auth.delayNextOnboardingLookup();
+    final delayedB = auth.delayNextOnboardingLookup();
+    container.read(authControllerProvider);
+    await Future<void>.delayed(Duration.zero);
+
+    auth.emit(const AuthUserSession(userId: 'user-a'));
+    await Future<void>.delayed(Duration.zero);
+    auth.emit(const AuthUserSession(userId: 'user-b'));
+    await Future<void>.delayed(Duration.zero);
+    delayedB.complete(true);
+    await Future<void>.delayed(Duration.zero);
+    delayedA.completeError(Exception('stale raw failure'));
+    await Future<void>.delayed(Duration.zero);
+
+    final session = container.read(authControllerProvider).session;
+    expect(session.userId, 'user-b');
+    expect(session.status, AuthStatus.signedInComplete);
+  });
+
   test('signup requiring confirmation retains only pending email', () async {
     final controller = container.read(authControllerProvider.notifier);
     await Future<void>.delayed(Duration.zero);
@@ -95,6 +184,20 @@ void main() {
       AuthStatus.signedInComplete,
     );
     expect(container.read(onboardingControllerProvider).isCompleted, isTrue);
+  });
+
+  testWidgets('successful completion cancels resend cooldown ticks', (
+    tester,
+  ) async {
+    seedPlan();
+    final controller = container.read(authControllerProvider.notifier);
+    await tester.pump();
+    controller.prepareOtpForEmail('alex@example.com');
+    expect(await controller.verifyOtp('123456'), isTrue);
+    expect(container.read(authControllerProvider).resendSecondsRemaining, 0);
+
+    await tester.pump(const Duration(seconds: 2));
+    expect(container.read(authControllerProvider).resendSecondsRemaining, 0);
   });
 
   test(
@@ -144,6 +247,7 @@ void main() {
 
   test('sign in resolves incomplete and complete profiles', () async {
     final controller = container.read(authControllerProvider.notifier);
+    await Future<void>.delayed(Duration.zero);
     auth.onboardingComplete = false;
     expect(
       await controller.signIn(email: 'alex@example.com', password: 'password1'),
@@ -190,5 +294,17 @@ void main() {
       AuthStatus.signedOut,
     );
     expect(container.read(onboardingControllerProvider).dailyPlan, isNull);
+  });
+
+  testWidgets('sign out cancels resend cooldown ticks', (tester) async {
+    final controller = container.read(authControllerProvider.notifier);
+    await tester.pump();
+    controller.prepareOtpForEmail('alex@example.com');
+    expect(container.read(authControllerProvider).resendSecondsRemaining, 60);
+
+    expect(await controller.signOut(), isTrue);
+    expect(container.read(authControllerProvider).resendSecondsRemaining, 0);
+    await tester.pump(const Duration(seconds: 2));
+    expect(container.read(authControllerProvider).resendSecondsRemaining, 0);
   });
 }

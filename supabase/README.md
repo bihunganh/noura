@@ -12,6 +12,11 @@ EXECUTE only to `authenticated`. RLS remains enabled with exactly three owner
 SELECT policies; direct authenticated table/column writes are removed and the
 four existing triggers remain.
 
+`20260822000100_harden_onboarding_rpc_idempotency.sql` is a separate forward-only
+migration and has not been applied. It retains the function signature and
+authenticated-only trust boundary while making identical RPC retries true
+no-ops for business rows and timestamps.
+
 ## Rules
 
 - Review every statement, constraint, grant, trigger, and RLS policy before
@@ -33,32 +38,40 @@ four existing triggers remain.
    already exists; a collision must stop review rather than be overwritten.
 3. Review the migration diff and verify that it contains no destructive `drop`,
    remote connection command, seed user, email, credential, or generated config.
-4. Verify every public table still has RLS and owner SELECT policies, while the
-   new migration removes all authenticated direct completion/nutrition writes.
+4. Verify every public table still has RLS and owner SELECT policies. Confirm the
+   applied RPC migration removed authenticated direct completion/nutrition writes
+   and the pending migration restores none of them.
 5. Verify `complete_nutrition_onboarding` has an empty search path, fully
    qualified objects, no user-id parameter, identity from `auth.uid()`, and
    EXECUTE only for `authenticated`.
 6. Verify the foreign-key chain runs from `auth.users` through `profiles` and
    `nutrition_profiles` to `nutrition_targets`, with delete cascades at every
    step.
-7. Verify write access remains column-scoped: owner and audit timestamps are
-   not client-writable, and no table-level INSERT or UPDATE grant overrides the
-   column restrictions.
+7. Verify all direct client writes remain denied: owner, audit, nutrition, and
+   completion columns are not client-writable and no table-level write grant or
+   write policy reopens the boundary.
 8. Verify all cross-field and numeric constraints against
    `docs/BACKEND_SCHEMA.md` and the Flutter domain contract.
-9. Confirm both upserts occur before the completion update and that
-   `coalesce(onboarding_completed_at, now())` preserves the first completion.
+9. Confirm both upserts occur before the completion update. For the pending
+   hardening migration, verify conflict updates compare only business values,
+   `calculated_at` advances only when target values change, completion updates
+   only while null, and a missing profile remains distinguishable from an
+   already-completed row.
 10. Obtain explicit approval before manually applying the migration in the
    Supabase SQL Editor.
-11. After apply, statically re-run the checks below and manually verify one
-   authenticated RPC call, retry idempotency, and direct-write denial. This was
-   completed for the 2026-08-21 development apply.
+11. After applying the pending migration, statically re-run the checks below.
+   Make one authenticated call, an identical retry, and one changed-payload call;
+   verify stable row counts/completion/calculation/audit timestamps on the retry,
+   appropriate timestamp changes on the changed call, and direct-write denial.
+   This future check is distinct from the completed 2026-08-21 development apply.
 
 ## Static validation
 
 Use read-only repository searches to confirm `auth.uid()`, `security definer`,
 `set search_path = ''`, revokes/grant, operation order, and absence of a user-id
 parameter or destructive statements. `git diff --check` validates patch whitespace.
+The automated test also pins the applied RPC migration's Git blob and validates
+the new function signature, conditional updates, completion guard, and grants.
 This does not prove PostgreSQL execution.
 
 ## Runtime verification
