@@ -40,6 +40,13 @@ The app now classifies Auth HTTP 5xx/`unexpected_failure` as a sanitized server 
 not as an offline condition. This is development evidence only; production SMTP,
 domain configuration, and real-inbox delivery remain deferred.
 
+Milestone 4A now defines the food-logging product contract before implementation:
+separate curated and private foods, per-100-g nutrition, reviewed portions and aliases,
+immutable diary snapshots, Meal 1-8 plus Snack, owner-scoped search/recents, source
+provenance, and a trusted write boundary. See `docs/FOOD_LOGGING_SPEC.md` and
+`docs/FOOD_DATA_STRATEGY.md`. No food schema, catalog rows, Flutter food UI, or
+production food API is added by 4A.
+
 ## Local validation
 
 ```powershell

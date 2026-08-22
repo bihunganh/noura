@@ -29,8 +29,8 @@ The server creates or propagates `X-Request-ID`; logs must not contain secrets o
 | Sign out `POST /auth/signout` | Auth token | Revokes current session; `204` semantics in envelope optional. |
 | User profile `GET/PUT /me/profile` | PUT `UserProfile` fields | Account-owned profile; validate dates and positive measures. |
 | Nutrition goal `GET/PUT /me/nutrition-goal` | Goal inputs/targets | Server returns formula version and numeric targets. |
-| Food search `GET /foods?q=&cursor=&locale=` | Query, filters, cursor | Ranked foods, serving options, provenance, next cursor. |
-| Diary CRUD `/me/meal-entries` | Date range or entry/item payload | List/create/update/delete only caller-owned entries. |
+| Food search `GET /foods?q=&cursor=&locale=` | Query, filters, cursor | Ranked curated/private foods, owner-only recent boost, serving preview, provenance, next cursor. |
+| Diary CRUD `/me/food-log-entries` | Date range or trusted mutation payload | Caller-owned immutable snapshots grouped by Meal 1-8/Snack; create/update recalculates server-side. |
 | Weight CRUD `/me/weight-entries` | Range or `{measuredAt,weightKg,note?}` | Sorted account-owned entries; one stable ID per entry. |
 | Image upload `POST /me/meal-images/upload-intent` | MIME type, byte size, hash | Short-lived signed upload target and image ID; validate size/type. |
 | Analysis request `POST /me/meal-analyses` | `{mealImageId}` | `202` analysis ID/status or cached result; quota enforced. |
@@ -51,3 +51,35 @@ Use `401` for absent/invalid authentication, `403` for disallowed action, `404` 
 - `rpc('complete_nutrition_onboarding', params)` accepts the documented snake-case
   nutrition/calculator fields and never accepts a user ID. One call performs both
   upserts and sets completion last.
+
+## Milestone 4A proposed Supabase contracts
+
+These are design names for 4B review, not implemented functions. Every operation
+requires an authenticated session. Owner identity is derived from `auth.uid()`
+and is never accepted as a payload field.
+
+| Operation | Proposed input | Proposed result and guarantees |
+|---|---|---|
+| `search_foods` read RPC | Normalized query, locale, cursor, limit | Ranked catalog/private results and owner-only recent boost; no cross-user history; stable pagination. |
+| Diary read | `diary_date` | Owner entries with immutable snapshots plus derived calorie/macro totals and current target context. |
+| `save_user_food` write RPC | Optional existing ID/version, name, declaration basis, nutrients, serving/portion fields | Creates or updates only the caller's private food, canonicalizes per-100-g values, and returns safe validation errors. |
+| `archive_user_food` write RPC | Food ID and expected version | Owner-only archive; logged snapshots remain intact. |
+| `log_food_entry` write RPC | Catalog or user-food ID, grams/portion context, `diary_date`, meal kind/number, optional `consumed_time`, idempotency key | Reloads an authorized source, validates 0 < grams <= 5,000, enforces the date safety envelope, calculates one immutable snapshot, and returns the created/existing entry. No owner or arbitrary nutrient snapshot input. |
+| `update_food_log_entry` write RPC | Entry ID/version, selected source/grams/context, optional `consumed_time`, optional changed `diary_date`, idempotency key | Owner-only optimistic update that atomically replaces the snapshot from trusted source values. An older entry may retain its existing date, while a move must pass the current creation/move window. |
+| `delete_food_log_entry` write RPC | Entry ID/version | Owner-derived deletion after UI confirmation; an already-absent owner entry is idempotent success for retry/reconciliation, and no direct client DELETE grant exists. |
+
+Diary dates use ISO `YYYY-MM-DD`, Meal uses `meal_number` 1-8, and Snack requires
+null. The approved UI creation/move window is local today through the previous
+365 local dates; future dates are rejected. Existing older entries remain
+readable and content-editable at their current date but cannot move outside the
+window. Because NOURA does not yet persist a verified IANA timezone, RPCs use the
+inclusive UTC safety envelope `current_date - 366` through `current_date + 1`
+without claiming exact knowledge of local today. `consumed_time` is optional
+PostgreSQL `time without time zone`, represents user-entered local wall time for
+`diary_date`, and is never inferred from `logged_at` or meal number.
+
+Mutation errors use stable safe codes such as `invalid_quantity`,
+`invalid_meal_context`, `date_out_of_range`, `food_unavailable`,
+`version_conflict`, and `duplicate_request`. Raw database details are never sent
+to Flutter. A client timeout is an unknown outcome and triggers server
+reconciliation rather than an immediate failure claim.

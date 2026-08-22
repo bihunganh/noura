@@ -17,6 +17,10 @@ Do not train a model from scratch for the MVP. Never call Gemini from Flutter or
 
 ## Food-data scope
 
+These are later AI-matching scale targets, not the Milestone 4 curated MVP.
+Milestone 4 begins with approximately 100 reviewed records under
+`FOOD_DATA_STRATEGY.md`; expansion requires the same provenance/licensing gates.
+
 - 300-500 common international ingredients.
 - 100-150 familiar international dishes.
 - 100-150 Vietnamese dishes.

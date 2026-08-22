@@ -60,3 +60,30 @@ client/RPC boundary. It makes identical onboarding retries database no-ops while
 retaining meaningful updates for changed plan values. Its 10/10 preflight and
 10/10 postflight checks passed, and transaction-based runtime verification proved
 the timestamp behavior before rolling back the test changes.
+
+## Milestone 4A proposed food boundary
+
+Milestone 4A adds design contracts only. The later implementation keeps four
+trust zones distinct:
+
+| Zone | Read boundary | Write boundary |
+|---|---|---|
+| Curated catalog, aliases, portions | Authenticated read-only tables/search RPC | Migration or controlled curator/admin process only |
+| Private foods, aliases, portions | Owner RLS | Narrow authenticated RPC derives `auth.uid()`, validates and normalizes nutrition |
+| Food log entries and snapshots | Owner RLS/date reads | Trusted RPC derives owner, reloads source nutrition, calculates immutable snapshot, and enforces idempotency |
+| Daily totals and recent foods | Owner-scoped derived queries | No independent client-writable source-of-truth table in MVP |
+
+Catalog foods and user foods use separate tables so public curation cannot be
+confused with nullable ownership. Widgets continue to depend on domain/application
+contracts rather than `SupabaseClient`. Data adapters map explicit DTO fields and
+never serialize display strings or implicit enum names.
+
+Search combines catalog rows, private foods, and recent foods derived from the
+caller's logs. Canonical Unicode display text remains separate from reviewed
+case/accent-normalized aliases. Production external-source calls are server-side
+future work; no USDA/Open Food Facts key or endpoint belongs in Flutter.
+
+The proposed `food_log_entries` row owns the immutable name, source/version,
+portion, per-100-g, consumed-grams, and calculated nutrition snapshot. Catalog or
+private-food edits cannot mutate historical daily totals. No empty meal-slot or
+materialized recent-food table is planned without measured evidence.

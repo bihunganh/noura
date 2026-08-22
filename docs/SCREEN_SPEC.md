@@ -81,7 +81,7 @@ These are the 15 approved critical-flow screens in fixed order. Mock-display val
 ## 6. Today Dashboard
 
 - **Purpose:** Show today's status and fastest logging actions.
-- **Main content:** Greeting for Alex Morgan, consumed/remaining calories against 1,860 kcal, macro progress against 120/210/60 g, meals, latest weight.
+- **Main content:** Greeting for Alex Morgan, consumed/remaining calories against 1,860 kcal, macro progress against 120/210/60 g, Meal 1-3 and Snack snapshot totals, latest weight.
 - **Primary action:** Add food.
 - **Secondary actions:** Open diary, scan meal, log weight, change date.
 - **Navigation destination:** Add Food Method or selected top-level screen.
@@ -89,41 +89,41 @@ These are the 15 approved critical-flow screens in fixed order. Mock-display val
 - **Loading state:** Stable skeleton layout.
 - **Empty state:** Zero consumption with helpful Add Food action, never fake meals.
 - **Error state:** Retryable summary error while navigation/manual logging remains available.
-- **Validation rules:** Remaining values derive from totals; allow over-target display; date respects user timezone.
+- **Validation rules:** Remaining values derive from immutable food-log snapshots; allow neutral over-target display; date is an explicit user-local diary date and future consumed-food dates are unavailable.
 - **Accessibility considerations:** Progress has semantic text, headings structure sections, cards support keyboard focus.
 
 ## 7. Add Food Method
 
-- **Purpose:** Choose manual search, image analysis, custom food, or custom meal.
-- **Main content:** Method cards with cost/AI estimate context where relevant.
+- **Purpose:** Choose manual search or private custom food in Milestone 4; show later methods only when their milestone is implemented.
+- **Main content:** Manual Food Search and Create Custom Food. Camera/AI, barcode, recipe, and custom-meal methods are outside Milestone 4 and cannot appear as working actions.
 - **Primary action:** Select a method.
 - **Secondary actions:** Close/back.
-- **Navigation destination:** Food Search, Camera Meal Capture, or future custom editor in approved scope.
-- **Required data:** Target date and meal type context.
+- **Navigation destination:** Food Search or Create Custom Food in Milestone 4; Camera Meal Capture remains a later Milestone 5 route.
+- **Required data:** Target diary date and Meal 1-8 or Snack context.
 - **Loading state:** Not normally data-dependent; quota status may load independently.
 - **Empty state:** All locally available methods remain visible.
-- **Error state:** AI unavailable/quota message leaves manual methods enabled.
-- **Validation rules:** Preserve meal/date context and prevent unsupported camera selection.
+- **Error state:** Manual methods remain available after retryable catalog/network failure; preserve any safe local draft.
+- **Validation rules:** Preserve meal/date context, reject future dates, and never infer a meal time from the meal number.
 - **Accessibility considerations:** Descriptive button names, icons paired with text, predictable focus after modal opens.
 
 ## 8. Food Search
 
 - **Purpose:** Find verified, curated, or user-created foods.
-- **Main content:** Search field, recent items, filters, paginated result list with source/brand and per-serving preview.
+- **Main content:** Search field, owner-only recent items, filters, paginated catalog/private result list with source/type, default serving, and calorie preview.
 - **Primary action:** Select a result.
 - **Secondary actions:** Clear/filter search, create custom food, back.
 - **Navigation destination:** Food Details and Serving.
-- **Required data:** Query, locale, result provenance, serving preview, pagination cursor.
+- **Required data:** Query, locale, canonical/alias normalized text, result provenance/review type, serving preview, pagination cursor, owner-scoped recent timestamp.
 - **Loading state:** Debounced search indicator/skeleton; retain query.
 - **Empty state:** No matches with spelling guidance and custom-food action.
 - **Error state:** Network/retry message with recent/local options when available.
-- **Validation rules:** Trim query, minimum useful query before remote search, prevent stale responses replacing newer results.
+- **Validation rules:** Trim/debounce query; search canonical and reviewed alias text case/accent-insensitively; `phở`, `pho`, and `beef pho` resolve together; prevent stale responses replacing newer results and never expose another user's recents/private foods.
 - **Accessibility considerations:** Search label, result count announcement, keyboard list navigation, source conveyed in text.
 
 ## 9. Food Details and Serving
 
 - **Purpose:** Choose serving/quantity and preview deterministic nutrients before logging.
-- **Main content:** Food identity/source, serving selector, quantity or grams, calorie/macronutrient preview, meal/date.
+- **Main content:** Food identity/source, Catalog or Custom trust label, serving selector, quantity or direct grams, calorie/macronutrient preview, estimated-serving copy, Meal 1-8 or Snack, and diary date.
 - **Primary action:** Add to diary.
 - **Secondary actions:** Change meal/date, edit custom food, cancel.
 - **Navigation destination:** Daily Diary or originating dashboard.
@@ -131,7 +131,7 @@ These are the 15 approved critical-flow screens in fixed order. Mock-display val
 - **Loading state:** Load full food/servings with submit disabled.
 - **Empty state:** If no named serving exists, default to grams.
 - **Error state:** Unavailable food/save failure preserves choices.
-- **Validation rules:** Quantity and grams finite and > 0; nutrients scale from verified per-100-g values with consistent rounding.
+- **Validation rules:** Quantity/grams are finite, > 0, and <= 5,000 g; future diary dates are rejected; preview scales from per-100-g values without intermediate rounding, while the backend recomputes the authoritative immutable snapshot.
 - **Accessibility considerations:** Units in labels, stepper buttons named, preview changes announced without excessive interruption.
 
 ## 10. Camera Meal Capture
@@ -165,7 +165,7 @@ These are the 15 approved critical-flow screens in fixed order. Mock-display val
 ## 12. Daily Diary
 
 - **Purpose:** Review and manage all entries for a selected day.
-- **Main content:** Date picker, daily target/total, sections by meal, item nutrients, daily macros.
+- **Main content:** Date picker, daily target/total, Meal 1-3 and Snack sections by default, user-added Meal 4-8 sections, item snapshot nutrients, and daily macros. Empty slots have no database rows.
 - **Primary action:** Add food.
 - **Secondary actions:** Edit/delete entry, change date, copy supported meal later only if specified.
 - **Navigation destination:** Add Food Method, Food Details, or Today Dashboard.
@@ -173,7 +173,7 @@ These are the 15 approved critical-flow screens in fixed order. Mock-display val
 - **Loading state:** Per-date skeleton preserving date controls.
 - **Empty state:** Zero totals and clear Add Food action.
 - **Error state:** Retry load; mutation error restores/retains prior state and avoids duplicates.
-- **Validation rules:** Group by user-local date/meal; recalculate after mutations; confirm destructive deletes.
+- **Validation rules:** Group by explicit user-local date and ordinal meal/Snack invariant; sum immutable snapshots after mutations; confirm deletes and restore UI state on failed deletion; do not treat over-target totals as errors.
 - **Accessibility considerations:** Semantic section headings, edit/delete labels include item name, totals available as text.
 
 ## 13. Log Weight

@@ -20,6 +20,23 @@ Nutrition onboarding distinguishes weight-management goals from muscle/body-comp
 
 Activity/workout tracking, walking/running/cycling records, strength logs, personal records, achievements, progress photos/video, social networking, smartwatch support, GPS tracking, AI fitness coaching, diagnosis or clinical nutrition claims, and a separate admin dashboard are not implemented in the current patch. Some are long-term planned modules, not current runtime scope.
 
+## Milestone 4 food-logging scope
+
+Food logging remains nutrition-first and includes a small international curated
+catalog with stronger Vietnamese coverage, accent/alias-aware search, reviewed
+portions, private user-created foods, Meal 1-8 plus Snack grouping, immutable
+nutrition snapshots, owner-scoped diary history, and deterministic daily totals.
+
+The initial target is approximately 100 foods: about 40 Vietnamese, 30 common
+Western, and 30 fitness-oriented staples/basic ingredients. This is a practical
+MVP set, not a comprehensive food database. Catalog values require provenance
+and review; mixed-dish nutrition and household portions are visibly estimated.
+
+Milestone 4 does not add AI recognition, barcode scanning, recipes, restaurants,
+activity-calorie adjustment, workouts, micronutrient recommendations, social
+features, or a production food API. The detailed contract is in
+`FOOD_LOGGING_SPEC.md` and `FOOD_DATA_STRATEGY.md`.
+
 ## Success criteria
 
 - The critical flows are usable end to end with account-isolated online data.
