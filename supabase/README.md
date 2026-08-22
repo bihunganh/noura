@@ -78,10 +78,15 @@ Supabase CLI.
     identifiers or credentials.
 12. For 4B1, verify exactly eight new tables, seven SELECT-only policies/grants,
     no client writes or receipt access, deferred private-source log FKs,
-    restrictive catalog log FKs, 13 explicit indexes, and 12 new triggers.
+    restrictive catalog log FKs, 14 explicit indexes, and 12 new triggers.
 13. Confirm `unaccent` can be installed in `extensions` and execute the required
     Vietnamese precomposed/combining, `đ`/`Đ`, case, and whitespace fixtures.
-    Static review does not prove this behavior.
+    Also verify the `extensions` schema exists and an already-installed extension
+    in another schema does not invalidate the qualified helper call. Static
+    review does not prove this behavior.
+14. Verify the exact catalog source allowlist, recipe/USDA provenance rules,
+    non-null log provenance snapshots, complete optional portion source pair,
+    catalog-food FK index, and 16-KiB receipt payload limit.
 
 ## Static validation
 

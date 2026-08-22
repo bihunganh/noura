@@ -65,14 +65,14 @@ make ownership, grants, provenance, moderation, and UI labeling explicit.
 
 | Entity | Proposed fields and rules |
 |---|---|
-| `catalog_foods` | System UUID; canonical display name; optional brand; per-100-g calories, carbohydrate, protein, and fat; source type/reference/version/date; review status; estimated mixed-dish flag; active/retired state; server audit fields. Authenticated read-only. |
+| `catalog_foods` | System UUID; canonical display name; optional brand; per-100-g calories, carbohydrate, protein, and fat; source type/reference/version/date; review status; estimated mixed-dish flag; active/retired state; server audit fields. Source type is exactly USDA FDC, NOURA recipe, or manufacturer label; recipe versions are exclusive to NOURA recipes, and USDA requires attribution/retrieval time. Authenticated read-only. |
 | `catalog_food_aliases` | Catalog food FK; alias text; language/locale; normalized search text; alias type. Curator-controlled and unique within a food after normalization. |
-| `catalog_food_portions` | Catalog food FK; label; gram equivalent; default flag; estimated flag; sort order. At most one active default per food. |
+| `catalog_food_portions` | Catalog food FK; label; gram equivalent; default flag; estimated flag; sort order; optional complete source reference/version pair. At most one active default per food. |
 | `user_foods` | UUID; immutable owner; display name; optional brand; canonical per-100-g nutrients; original declaration basis (`per_100g` or `serving`); optional declared serving label/grams; archived state; server audit fields. Never shown as verified catalog data. |
 | `user_food_aliases` | Owner-derived through user food; optional private aliases and normalized search text. |
 | `user_food_portions` | Owner-derived through user food; private portion labels/gram equivalents/default flag. |
 | `food_log_entries` | UUID; immutable owner; `diary_date`; meal kind/number; optional `consumed_time`; exactly one catalog-food or user-food reference at creation; selected portion context; quantity grams; immutable nutrition/name/provenance snapshot; optimistic version and server audit fields. Idempotency keys live in the server-only receipt ledger. |
-| `food_mutation_receipts` | Owner plus UUID idempotency key, operation, canonical request payload, optional result ID/version, and server creation time. Server-only/default-deny; 4B2 owns replay behavior and retention remains future operations work. |
+| `food_mutation_receipts` | Owner plus UUID idempotency key, operation, canonical request payload, optional result ID/version, and server creation time. Payload must be a JSON object no larger than 16 KiB and contain no credentials. Server-only/default-deny; 4B2 owns replay behavior and retention remains future operations work. |
 
 Catalog and user foods use grams as the canonical basis. A user may declare a
 food per serving, but the trusted write boundary validates the serving grams and
@@ -89,7 +89,7 @@ untouched.
 Every log entry stores the values used at confirmation time:
 
 - food display name and source kind;
-- source identifier plus source/review version when available;
+- source identifier plus source/review version, always present;
 - selected portion label, portion grams, and whether it was estimated;
 - consumed grams;
 - per-100-g calories, carbohydrate, protein, and fat used by the calculation;
@@ -99,6 +99,9 @@ The snapshot is mandatory. Catalog corrections, retirement, alias changes, and
 user-food edits must not rewrite diary history. Editing an entry creates a new
 validated snapshot from the then-selected food and quantity. Daily totals sum
 the stored entry snapshots and never recalculate from the current catalog.
+Catalog logs copy the catalog provenance contract. User-food logs use the stable
+user-food UUID and version as text. The trusted 4B2 RPC derives both fields from
+the selected source and does not accept arbitrary client-supplied snapshots.
 
 ## Calculation and validation policy
 

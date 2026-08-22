@@ -262,7 +262,10 @@ revoked from `PUBLIC`, `anon`, and `authenticated`; neither new helper is
 `SECURITY DEFINER`.
 
 The receipt payload is reserved for canonical mutation parameters required for
-replay comparison and must never contain credentials or identity artifacts.
+replay comparison, must be a JSON object no larger than 16 KiB, and must never
+contain credentials, tokens, passwords, OTPs, or identity artifacts. The database
+size constraint is defense-in-depth; 4B2 must still construct the smallest
+canonical payload it needs.
 4B2 must implement same-key/same-payload replay and reject same-key/different-
 payload calls. Retention cleanup remains a future operational policy.
 
@@ -271,12 +274,16 @@ portions cascade from their private food. The deferred log-to-private-food
 `NO ACTION` references permit the simultaneous profile cascade to complete while
 blocking an isolated hard delete that would orphan history. Catalog references
 are `RESTRICT`, so retirement rather than hard deletion preserves log history.
+The catalog-food FK has a dedicated partial index beginning with
+`catalog_food_id`; the owner-first recent-food index remains for its separate
+query purpose.
 
 Do not apply 4B1 to the development database before 4B2 design review unless a
 separate apply plan is explicitly approved. Runtime verification must cover
-extension availability, exact Vietnamese normalization, all constraints and
-indexes, seven-policy visibility, cross-user denial, default-deny receipts,
-function privileges, and the complete account cascade.
+the `extensions` schema, `unaccent` availability/installability and placement,
+existing-extension schema conflicts, exact Vietnamese normalization, all
+constraints and indexes, seven-policy visibility, cross-user denial,
+default-deny receipts, function privileges, and the complete account cascade.
 
 ## Primary references
 

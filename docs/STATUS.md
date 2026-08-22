@@ -16,7 +16,7 @@
 - Real development signup, Mailtrap OTP capture, `OtpType.signup` verification, transactional persistence with matching Daily Plan values, Today navigation, and refresh-time session restoration passed without a Welcome flash or Flutter exception.
 - Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during setup. Auth HTTP 5xx/`unexpected_failure` now receives sanitized server-error copy instead of the connection message; real pre-response fetch failures retain the connection copy.
 - Current repository validation passes formatting, analysis with zero issues,
-  all 133 tests (including 18 migration static tests), Flutter Web build, and the
+  all 135 tests (including 20 migration static tests), Flutter Web build, and the
   Wasm dry run.
 - Production SMTP/domain configuration and real-inbox delivery remain deferred; this development verification is not a production-readiness claim.
 - Account deletion/reset, password reset, social/magic-link auth, food/AI runtime features, long-term fitness modules, and Android runtime verification remain out of scope.
@@ -42,12 +42,16 @@
 - MVP delete requires confirmation, duplicate-submit protection, failure
   restoration/retry, timeout reconciliation, and idempotent not-found RPC
   semantics. Timed Undo/restore RPC remains a future enhancement.
-- 4B1 defines eight empty food tables, 13 explicit query/FK indexes in addition
+- 4B1 defines eight empty food tables, 14 explicit query/FK indexes in addition
   to constraint-backed indexes, two internal normalization helpers, six
   normalization triggers, six updated-at triggers, seven SELECT-only policies,
   seven authenticated SELECT grants, and zero client write grants/policies. The
   catalog remains empty and the exact manifest remains pending 4C.
-- Static migration tests now contain 18 checks and pin all four migration hashes.
+- The 4B1 review patch restricts catalog sources to `usda_fdc`, `noura_recipe`,
+  and `manufacturer_label`; makes recipe/USDA provenance consistent; requires
+  non-null log source snapshots; pairs portion provenance; adds the missing
+  catalog-food FK index; and caps receipt JSON objects at 16 KiB.
+- Static migration tests now contain 20 checks and pin all four migration hashes.
   They do not prove SQL parsing, `unaccent` availability, Vietnamese runtime
   normalization, RLS isolation, cascade execution, or constraint behavior.
 - Next step: review and implement 4B2 search/write RPCs, authoritative snapshot

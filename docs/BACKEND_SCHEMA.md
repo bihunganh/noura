@@ -190,6 +190,14 @@ The forward-only 4B1 migration defines exactly eight empty tables:
 | `food_log_entries` | Owner diary context plus immutable food, portion, provenance, per-100-g, and calculated nutrition snapshots. |
 | `food_mutation_receipts` | Server-only 4B2 idempotency ledger; no client grants or policies. |
 
+Catalog `source_type` is restricted to the MVP allowlist `usda_fdc`,
+`noura_recipe`, and `manufacturer_label`. A NOURA recipe must have a
+`recipe_version`, and no other source type may set one. USDA rows also require
+non-null attribution and retrieval timestamp; publication date remains optional.
+Catalog portion-level `source_reference` and `source_version` form an optional
+pair: both are null when provenance is inherited from the parent food/recipe, or
+both are present.
+
 Entity `id` columns use database-generated UUID defaults. The receipt ledger
 instead keys on owner plus the caller's 4B2 idempotency UUID. Food nutrition uses
 fixed `numeric` scales, not floating point. Per-100-g calories are bounded at
@@ -198,16 +206,22 @@ totals must equal the database-rounded four-decimal result of per-100-g value
 multiplied by grams and divided by 100.
 
 `food_log_entries` enforces Meal 1-8 versus Snack, exact catalog/user source XOR,
-and composite portion-to-food ownership. It intentionally has no dynamic date
-`CHECK`; the approved UTC envelope belongs in 4B2 write RPCs. `logged_at` is the
-creation timestamp, `updated_at` is trigger-maintained, and optional
-`consumed_time` is `time without time zone`.
+composite portion-to-food ownership, and non-null trimmed source reference and
+version snapshots. Catalog snapshots copy the reviewed source contract; private
+food snapshots use the stable user-food ID and version. The future trusted 4B2
+RPC derives these values and never accepts arbitrary client snapshots. The table
+intentionally has no dynamic date `CHECK`; the approved UTC envelope belongs in
+4B2 write RPCs. `logged_at` is the creation timestamp, `updated_at` is
+trigger-maintained, and optional `consumed_time` is `time without time zone`.
 
 Profile deletion cascades independently to logs, private foods, and mutation
 receipts. Log references to user foods/portions use deferred `NO ACTION`, allowing
 the complete profile cascade to finish before integrity is checked while still
 blocking an isolated hard delete of referenced private food. Catalog log
 references use `RESTRICT`; archive/retire remains the normal lifecycle.
+The explicit partial `food_log_entries_catalog_food_fkey_idx` starts with
+`catalog_food_id`, so catalog retirement/delete maintenance does not depend on
+the owner-first recents index. The migration now has 14 explicit indexes.
 
 The migration creates seven authenticated SELECT-only policies and grants SELECT
 on the three catalog, three private-food, and diary tables. It grants no client
@@ -216,6 +230,9 @@ alone would intentionally provide no food mutation path. The two 4B1 helper
 functions are internal, have client EXECUTE revoked, and maintain stored search
 normalization through triggers; availability and Vietnamese behavior of
 `extensions.unaccent` remain pending PostgreSQL runtime verification.
+The server-only receipt request must remain a JSON object no larger than 16 KiB;
+4B2 must construct a minimal canonical payload without tokens, passwords, OTPs,
+or other sensitive identity material.
 
 ## Migration order
 

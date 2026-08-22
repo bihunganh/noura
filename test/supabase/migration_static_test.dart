@@ -116,7 +116,47 @@ void main() {
     final sql = File(foodSchemaMigration).readAsStringSync(encoding: utf8);
     expect(
       _canonicalGitBlobHash(sql),
-      '6b12f3d3da10ceeeb3cdfc90b98eb066672cc74c',
+      '6e0b2db61ddfb716d286e15366bd54893d397598',
+    );
+  });
+
+  test('catalog source types and provenance are explicitly constrained', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
+    expect(
+      RegExp(
+        r"source_type in \(\s*'usda_fdc',\s*'noura_recipe',\s*"
+        r"'manufacturer_label'\s*\)",
+      ).allMatches(sql),
+      hasLength(1),
+    );
+    expect(
+      normalized,
+      contains(
+        "check ((source_type = 'noura_recipe') = "
+        '(recipe_version is not null))',
+      ),
+    );
+    expect(sql, contains('constraint catalog_foods_usda_provenance_required'));
+    expect(
+      normalized,
+      contains(
+        "source_type <> 'usda_fdc' or ( attribution_text is not null "
+        'and source_retrieved_at is not null )',
+      ),
+    );
+  });
+
+  test('catalog portion provenance is an optional complete pair', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
+    expect(
+      sql,
+      contains('constraint catalog_food_portions_source_pair_consistent'),
+    );
+    expect(
+      normalized,
+      contains('check ((source_reference is null) = (source_version is null))'),
     );
   });
 
@@ -444,6 +484,24 @@ void main() {
       sql,
       contains('constraint food_log_entries_portion_snapshot_consistent'),
     );
+    expect(sql, contains('source_reference_snapshot text not null'));
+    expect(sql, contains('source_version_snapshot text not null'));
+    expect(
+      normalized,
+      contains(
+        "catalog_food_id is not null and source_kind_snapshot = 'catalog' "
+        'and source_reference_snapshot is not null '
+        'and source_version_snapshot is not null',
+      ),
+    );
+    expect(
+      normalized,
+      contains(
+        "user_food_id is not null and source_kind_snapshot = 'user' "
+        'and source_reference_snapshot is not null '
+        'and source_version_snapshot is not null',
+      ),
+    );
   });
 
   test('nutrition uses bounded fixed decimals and deterministic snapshots', () {
@@ -472,6 +530,10 @@ void main() {
 
   test('food schema defines only query-backed indexes', () {
     final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    expect(
+      RegExp(r'^  constraint [a-z_]+', multiLine: true).allMatches(sql),
+      hasLength(89),
+    );
     final indexNames = RegExp(
       r'^create (?:unique )?index ([a-z_]+)$',
       multiLine: true,
@@ -488,6 +550,7 @@ void main() {
       'food_log_entries_owner_diary_meal_idx',
       'food_log_entries_recent_catalog_idx',
       'food_log_entries_recent_user_food_idx',
+      'food_log_entries_catalog_food_fkey_idx',
       'food_log_entries_catalog_portion_fkey_idx',
       'food_log_entries_user_food_portion_fkey_idx',
     });
@@ -499,6 +562,14 @@ void main() {
       hasLength(2),
     );
     expect(sql, isNot(contains('food_mutation_receipts_created_at_idx')));
+    expect(
+      sql,
+      contains(
+        'create index food_log_entries_catalog_food_fkey_idx\n'
+        'on public.food_log_entries (catalog_food_id)\n'
+        'where catalog_food_id is not null;',
+      ),
+    );
   });
 
   test('mutation receipts are server-only and constrained for 4B2', () {
@@ -516,6 +587,10 @@ void main() {
     expect(
       normalized,
       contains("check (pg_catalog.jsonb_typeof(request_payload) = 'object')"),
+    );
+    expect(
+      normalized,
+      contains('check (pg_catalog.pg_column_size(request_payload) <= 16384)'),
     );
     expect(
       sql,

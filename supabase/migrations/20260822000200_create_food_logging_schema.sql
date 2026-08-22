@@ -139,7 +139,11 @@ create table public.catalog_foods (
   constraint catalog_foods_source_type_valid
     check (
       source_type = pg_catalog.btrim(source_type)
-      and pg_catalog.char_length(source_type) between 1 and 64
+      and source_type in (
+        'usda_fdc',
+        'noura_recipe',
+        'manufacturer_label'
+      )
     ),
   constraint catalog_foods_source_reference_valid
     check (
@@ -173,7 +177,15 @@ create table public.catalog_foods (
       )
     ),
   constraint catalog_foods_recipe_source_consistent
-    check (source_type <> 'noura_recipe' or recipe_version is not null),
+    check ((source_type = 'noura_recipe') = (recipe_version is not null)),
+  constraint catalog_foods_usda_provenance_required
+    check (
+      source_type <> 'usda_fdc'
+      or (
+        attribution_text is not null
+        and source_retrieved_at is not null
+      )
+    ),
   constraint catalog_foods_review_status_allowed
     check (review_status in ('draft', 'reviewed', 'published', 'retired')),
   constraint catalog_foods_lifecycle_consistent
@@ -299,7 +311,9 @@ create table public.catalog_food_portions (
         source_version = pg_catalog.btrim(source_version)
         and pg_catalog.char_length(source_version) between 1 and 120
       )
-    )
+    ),
+  constraint catalog_food_portions_source_pair_consistent
+    check ((source_reference is null) = (source_version is null))
 );
 
 create table public.user_foods (
@@ -501,8 +515,8 @@ create table public.food_log_entries (
   food_name_snapshot text not null,
   brand_snapshot text null,
   source_kind_snapshot text not null,
-  source_reference_snapshot text null,
-  source_version_snapshot text null,
+  source_reference_snapshot text not null,
+  source_version_snapshot text not null,
   portion_label_snapshot text null,
   portion_grams_snapshot numeric(9, 4) null,
   portion_estimated_snapshot boolean not null default false,
@@ -568,11 +582,15 @@ create table public.food_log_entries (
       (
         catalog_food_id is not null
         and source_kind_snapshot = 'catalog'
+        and source_reference_snapshot is not null
+        and source_version_snapshot is not null
       )
       or
       (
         user_food_id is not null
         and source_kind_snapshot = 'user'
+        and source_reference_snapshot is not null
+        and source_version_snapshot is not null
       )
     ),
   constraint food_log_entries_quantity_grams_range
@@ -592,19 +610,13 @@ create table public.food_log_entries (
     ),
   constraint food_log_entries_source_reference_snapshot_valid
     check (
-      source_reference_snapshot is null
-      or (
-        source_reference_snapshot = pg_catalog.btrim(source_reference_snapshot)
-        and pg_catalog.char_length(source_reference_snapshot) between 1 and 240
-      )
+      source_reference_snapshot = pg_catalog.btrim(source_reference_snapshot)
+      and pg_catalog.char_length(source_reference_snapshot) between 1 and 240
     ),
   constraint food_log_entries_source_version_snapshot_valid
     check (
-      source_version_snapshot is null
-      or (
-        source_version_snapshot = pg_catalog.btrim(source_version_snapshot)
-        and pg_catalog.char_length(source_version_snapshot) between 1 and 120
-      )
+      source_version_snapshot = pg_catalog.btrim(source_version_snapshot)
+      and pg_catalog.char_length(source_version_snapshot) between 1 and 120
     ),
   constraint food_log_entries_portion_snapshot_consistent
     check (
@@ -706,6 +718,8 @@ create table public.food_mutation_receipts (
     ),
   constraint food_mutation_receipts_request_payload_object
     check (pg_catalog.jsonb_typeof(request_payload) = 'object'),
+  constraint food_mutation_receipts_request_payload_size
+    check (pg_catalog.pg_column_size(request_payload) <= 16384),
   constraint food_mutation_receipts_result_version_positive
     check (result_version is null or result_version >= 1)
 );
@@ -752,6 +766,10 @@ where catalog_food_id is not null;
 create index food_log_entries_recent_user_food_idx
 on public.food_log_entries (user_id, user_food_id, logged_at desc)
 where user_food_id is not null;
+
+create index food_log_entries_catalog_food_fkey_idx
+on public.food_log_entries (catalog_food_id)
+where catalog_food_id is not null;
 
 create index food_log_entries_catalog_portion_fkey_idx
 on public.food_log_entries (catalog_food_id, catalog_food_portion_id)
