@@ -2,9 +2,9 @@
 
 ## Status
 
-This Milestone 4A policy defines source eligibility, provenance, review, naming,
-and licensing gates. No catalog rows, production API integration, credentials,
-or migration are added by this document.
+This policy defines source eligibility, provenance, review, naming, and licensing
+gates. The 4B1 migration creates empty catalog tables and stored normalization
+columns, but adds no catalog row, production API integration, or credential.
 
 ## MVP catalog target
 
@@ -143,9 +143,13 @@ recipe changes create a new version; existing diary snapshots remain unchanged.
 - Search can match an alias, but results always show the canonical food name and
   source/type to prevent a translated alias from masquerading as a separate food.
 
-PostgreSQL documents `unaccent` as a trusted text-search dictionary for removing
-diacritics. Its use is a 4B implementation decision after verifying extension
-availability and Vietnamese normalization; this document does not install it.
+The unapplied 4B1 migration requests the trusted `unaccent` extension in the
+`extensions` schema and creates a `STABLE`, client-inaccessible helper plus
+trusted triggers that maintain stored normalized columns. It explicitly handles
+`đ`/`Đ`, NFC normalization, lowercasing, trim, and repeated whitespace. Static
+tests pin this composition and the required Vietnamese fixtures, but extension
+availability and actual precomposed/combining behavior require PostgreSQL runtime
+verification before apply. No `pg_trgm` dependency is added for the MVP catalog.
 
 ## Portion policy
 

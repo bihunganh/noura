@@ -4,10 +4,14 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  const coreMigration =
+      'supabase/migrations/20260816000100_create_core_profiles.sql';
   const appliedMigration =
       'supabase/migrations/20260821000100_complete_nutrition_onboarding_rpc.sql';
   const hardeningMigration =
       'supabase/migrations/20260822000100_harden_onboarding_rpc_idempotency.sql';
+  const foodSchemaMigration =
+      'supabase/migrations/20260822000200_create_food_logging_schema.sql';
 
   test('onboarding RPC migration has the controlled transaction boundary', () {
     final sql = File(appliedMigration).readAsStringSync().toLowerCase();
@@ -29,13 +33,18 @@ void main() {
   });
 
   test(
-    'previously applied RPC migration canonical content remains unchanged',
+    'all previously applied migration canonical contents remain unchanged',
     () {
-      final sql = File(appliedMigration).readAsStringSync(encoding: utf8);
-      expect(
-        _canonicalGitBlobHash(sql),
-        '2be09c9687d37eed90a8aad2e6a1f0d8e618dfad',
-      );
+      const expectedHashes = <String, String>{
+        coreMigration: '53d5b8b6ff202e59699a8ebef90d4b22439d452d',
+        appliedMigration: '2be09c9687d37eed90a8aad2e6a1f0d8e618dfad',
+        hardeningMigration: '580d12b2cf138708368889f5c85035334af47427',
+      };
+
+      for (final entry in expectedHashes.entries) {
+        final sql = File(entry.key).readAsStringSync(encoding: utf8);
+        expect(_canonicalGitBlobHash(sql), entry.value, reason: entry.key);
+      }
     },
   );
 
@@ -102,6 +111,440 @@ void main() {
     expect(completionSql, contains('from public.profiles'));
     expect(completionSql, isNot(contains('coalesce(onboarding_completed_at')));
   });
+
+  test('food schema migration canonical content is pinned', () {
+    final sql = File(foodSchemaMigration).readAsStringSync(encoding: utf8);
+    expect(
+      _canonicalGitBlobHash(sql),
+      '6b12f3d3da10ceeeb3cdfc90b98eb066672cc74c',
+    );
+  });
+
+  test('food schema creates exactly eight collision-free tables', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final tableNames = RegExp(
+      r'^create table public\.([a-z_]+) \($',
+      multiLine: true,
+    ).allMatches(sql).map((match) => match.group(1)).toSet();
+    expect(tableNames, <String>{
+      'catalog_foods',
+      'catalog_food_aliases',
+      'catalog_food_portions',
+      'user_foods',
+      'user_food_aliases',
+      'user_food_portions',
+      'food_log_entries',
+      'food_mutation_receipts',
+    });
+
+    final previousSql = <String>[
+      coreMigration,
+      appliedMigration,
+      hardeningMigration,
+    ].map((path) => File(path).readAsStringSync().toLowerCase()).join('\n');
+    for (final tableName in tableNames) {
+      expect(
+        previousSql,
+        isNot(contains('create table public.$tableName')),
+        reason: tableName,
+      );
+    }
+    for (final objectName in <String>[
+      'normalize_food_search_text',
+      'set_food_search_normalized',
+    ]) {
+      expect(
+        previousSql,
+        isNot(contains('function public.$objectName')),
+        reason: objectName,
+      );
+    }
+    final unqualifiedObjectNames = RegExp(
+      r'^create (?:unique )?(?:index|policy|trigger) ([a-z_]+)$',
+      multiLine: true,
+    ).allMatches(sql).map((match) => match.group(1)!);
+    for (final objectName in unqualifiedObjectNames) {
+      expect(previousSql, isNot(contains(objectName)), reason: objectName);
+    }
+  });
+
+  test('food schema is forward-only, transactional, and seed-free', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final trimmed = sql.trim();
+    expect(trimmed, startsWith('begin;'));
+    expect(trimmed, endsWith('commit;'));
+    expect(RegExp(r'^begin;$', multiLine: true).allMatches(sql), hasLength(1));
+    expect(RegExp(r'^commit;$', multiLine: true).allMatches(sql), hasLength(1));
+    expect(sql, isNot(contains('drop table')));
+    expect(sql, isNot(contains('drop function')));
+    expect(sql, isNot(contains('drop policy')));
+    expect(sql, isNot(contains('drop trigger')));
+    expect(sql, isNot(contains('insert into public.catalog_foods')));
+    expect(sql, isNot(contains('insert into public.catalog_food_aliases')));
+    expect(sql, isNot(contains('insert into public.catalog_food_portions')));
+    expect(sql, isNot(contains('current_date')));
+    expect(sql, isNot(contains('pg_trgm')));
+    expect(sql, isNot(contains('service_role')));
+    expect(sql, isNot(contains('supabase_url')));
+    expect(sql, isNot(contains('publishable_key')));
+    expect(sql, isNot(contains('smtp')));
+    expect(sql, isNot(contains('password')));
+    expect(sql, isNot(contains(' otp')));
+  });
+
+  test(
+    'food search normalization is stable, internal, and trigger-maintained',
+    () {
+      final original = File(
+        foodSchemaMigration,
+      ).readAsStringSync(encoding: utf8);
+      final sql = original.toLowerCase();
+      final helperStart = sql.indexOf(
+        'create function public.normalize_food_search_text',
+      );
+      final triggerFunctionStart = sql.indexOf(
+        'create function public.set_food_search_normalized',
+      );
+      expect(helperStart, greaterThan(0));
+      expect(triggerFunctionStart, greaterThan(helperStart));
+      final helperSql = sql.substring(helperStart, triggerFunctionStart);
+      expect(
+        sql,
+        contains(
+          'create extension if not exists unaccent with schema extensions',
+        ),
+      );
+      expect(helperSql, contains('stable'));
+      expect(helperSql, isNot(contains('immutable')));
+      expect(helperSql, contains('returns null on null input'));
+      expect(helperSql, contains('set search_path = pg_catalog, extensions'));
+      expect(helperSql, contains('extensions.unaccent(normalize(input, nfc))'));
+      expect(helperSql, contains('pg_catalog.lower'));
+      expect(helperSql, contains('pg_catalog.regexp_replace'));
+      expect(original, contains("'Đ'"));
+      expect(original, contains("'đ'"));
+      expect(original, contains("'Phở bò' -> 'pho bo'"));
+      expect(original, contains("'pho bo' -> 'pho bo'"));
+      expect(original, contains("'Ức gà' -> 'uc ga'"));
+      expect(original, contains("'uc ga' -> 'uc ga'"));
+      expect(original, contains("'  Phở   bò  ' -> 'pho bo'"));
+      expect(original, contains(r"U&'Pho\031B\0309 bo' -> 'pho bo'"));
+
+      final triggerFunctionSql = sql.substring(triggerFunctionStart);
+      expect(triggerFunctionSql, contains('security invoker'));
+      expect(triggerFunctionSql, contains("set search_path = ''"));
+      expect(triggerFunctionSql, contains('public.normalize_food_search_text'));
+      expect(
+        RegExp(
+          r'^create trigger normalize_[a-z_]+_search_fields$',
+          multiLine: true,
+        ).allMatches(sql),
+        hasLength(6),
+      );
+      expect(
+        sql,
+        contains(
+          'revoke execute on function public.normalize_food_search_text(text)',
+        ),
+      );
+      expect(
+        sql,
+        contains(
+          'revoke execute on function public.set_food_search_normalized()',
+        ),
+      );
+      expect(
+        RegExp(
+          r'create (?:unique )?index[^;]+normalize_food_search_text',
+        ).hasMatch(sql),
+        isFalse,
+      );
+    },
+  );
+
+  test('food schema has six updated-at and six normalization triggers', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final triggerNames = RegExp(
+      r'^create trigger ([a-z_]+)$',
+      multiLine: true,
+    ).allMatches(sql).map((match) => match.group(1)).toSet();
+    expect(triggerNames, hasLength(12));
+    expect(
+      triggerNames.where((name) => name!.startsWith('normalize_')),
+      hasLength(6),
+    );
+    expect(sql, isNot(contains('before insert or update of')));
+    expect(
+      triggerNames.where((name) => name!.startsWith('set_')),
+      hasLength(6),
+    );
+    expect(sql, contains('execute function public.set_updated_at()'));
+    expect(sql, contains('revoke execute on function public.set_updated_at()'));
+    expect(
+      RegExp(r'^create function public\.', multiLine: true).allMatches(sql),
+      hasLength(2),
+    );
+  });
+
+  test('all eight food tables use RLS with seven SELECT-only policies', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    expect(
+      RegExp(
+        r'^alter table public\.[a-z_]+ enable row level security;$',
+        multiLine: true,
+      ).allMatches(sql),
+      hasLength(8),
+    );
+    final policyNames = RegExp(
+      r'^create policy ([a-z_]+)$',
+      multiLine: true,
+    ).allMatches(sql).map((match) => match.group(1)).toSet();
+    expect(policyNames, <String>{
+      'catalog_foods_select_published',
+      'catalog_food_aliases_select_visible_parent',
+      'catalog_food_portions_select_visible_parent',
+      'user_foods_select_own',
+      'user_food_aliases_select_own',
+      'user_food_portions_select_own',
+      'food_log_entries_select_own',
+    });
+    expect(
+      RegExp(r'^for select$', multiLine: true).allMatches(sql),
+      hasLength(7),
+    );
+    expect(sql, isNot(contains('for insert')));
+    expect(sql, isNot(contains('for update')));
+    expect(sql, isNot(contains('for delete')));
+    expect(sql, isNot(contains('using (true)')));
+    expect(sql, isNot(contains('to anon')));
+    expect(sql, isNot(contains('food_mutation_receipts_select')));
+  });
+
+  test('food table grants are SELECT-only and receipts remain inaccessible', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    expect(
+      RegExp(
+        r'^revoke all privileges on table public\.[a-z_]+$',
+        multiLine: true,
+      ).allMatches(sql),
+      hasLength(8),
+    );
+    expect(
+      RegExp(
+        r'^grant select on table public\.[a-z_]+ to authenticated;$',
+        multiLine: true,
+      ).allMatches(sql),
+      hasLength(7),
+    );
+    expect(sql, isNot(contains('grant insert')));
+    expect(sql, isNot(contains('grant update')));
+    expect(sql, isNot(contains('grant delete')));
+    expect(sql, isNot(contains('grant all')));
+    expect(
+      sql,
+      isNot(
+        contains(
+          'grant select on table public.food_mutation_receipts to authenticated',
+        ),
+      ),
+    );
+    expect(sql, isNot(contains('service_role')));
+  });
+
+  test(
+    'ownership-preserving foreign keys support controlled account deletion',
+    () {
+      final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+      final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
+      expect(
+        normalized,
+        contains(
+          'foreign key (user_id) references public.profiles (id) '
+          'on delete cascade',
+        ),
+      );
+      expect(
+        normalized,
+        contains(
+          'foreign key (user_id, user_food_id) references '
+          'public.user_foods (user_id, id) on delete cascade',
+        ),
+      );
+      expect(
+        normalized,
+        contains(
+          'constraint food_log_entries_user_food_fkey foreign key '
+          '(user_id, user_food_id) references public.user_foods (user_id, id) '
+          'on delete no action deferrable initially deferred',
+        ),
+      );
+      expect(
+        normalized,
+        contains(
+          'constraint food_log_entries_user_food_portion_fkey foreign key '
+          '(user_id, user_food_id, user_food_portion_id) references '
+          'public.user_food_portions (user_id, user_food_id, id) '
+          'on delete no action deferrable initially deferred',
+        ),
+      );
+      expect(
+        normalized,
+        contains(
+          'constraint food_log_entries_catalog_food_id_fkey foreign key '
+          '(catalog_food_id) references public.catalog_foods (id) '
+          'on delete restrict',
+        ),
+      );
+      expect(
+        normalized,
+        contains(
+          'constraint catalog_food_aliases_catalog_food_id_fkey foreign key '
+          '(catalog_food_id) references public.catalog_foods (id) '
+          'on delete cascade',
+        ),
+      );
+    },
+  );
+
+  test('meal, source XOR, and selected portion integrity are constrained', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
+    expect(sql, contains('constraint food_log_entries_meal_context_valid'));
+    expect(
+      normalized,
+      contains("meal_kind = 'meal' and meal_number between 1 and 8"),
+    );
+    expect(normalized, contains("meal_kind = 'snack' and meal_number is null"));
+    expect(
+      normalized,
+      contains(
+        'check ((catalog_food_id is not null) <> '
+        '(user_food_id is not null))',
+      ),
+    );
+    expect(
+      normalized,
+      contains(
+        'foreign key (catalog_food_id, catalog_food_portion_id) references '
+        'public.catalog_food_portions (catalog_food_id, id)',
+      ),
+    );
+    expect(
+      normalized,
+      contains(
+        'foreign key (user_id, user_food_id, user_food_portion_id) references '
+        'public.user_food_portions (user_id, user_food_id, id)',
+      ),
+    );
+    expect(
+      sql,
+      contains('constraint food_log_entries_source_portion_consistent'),
+    );
+    expect(
+      sql,
+      contains('constraint food_log_entries_portion_snapshot_consistent'),
+    );
+  });
+
+  test('nutrition uses bounded fixed decimals and deterministic snapshots', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    expect(sql, isNot(contains('double precision')));
+    expect(sql, isNot(contains(' real ')));
+    expect(sql, contains('numeric(10, 4)'));
+    expect(sql, contains('numeric(9, 4)'));
+    expect(sql, contains('numeric(12, 4)'));
+    expect(sql, contains('calories_per_100g between 0 and 2000'));
+    expect(sql, contains('carbohydrate_per_100g between 0 and 100'));
+    expect(sql, contains('quantity_grams > 0 and quantity_grams <= 5000'));
+    expect(sql, contains('gram_weight > 0 and gram_weight <= 5000'));
+    expect(
+      RegExp(r'_snapshot = pg_catalog\.round\(').allMatches(sql),
+      hasLength(4),
+    );
+    expect(
+      RegExp(
+        r'_per_100g_snapshot \* quantity_grams / 100,\s+4',
+      ).allMatches(sql),
+      hasLength(4),
+    );
+    expect(sql, isNot(contains('current_date')));
+  });
+
+  test('food schema defines only query-backed indexes', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final indexNames = RegExp(
+      r'^create (?:unique )?index ([a-z_]+)$',
+      multiLine: true,
+    ).allMatches(sql).map((match) => match.group(1)).toSet();
+    expect(indexNames, <String>{
+      'catalog_foods_normalized_display_name_idx',
+      'catalog_food_aliases_normalized_alias_idx',
+      'catalog_food_portions_food_sort_idx',
+      'catalog_food_portions_one_active_default_idx',
+      'user_foods_owner_normalized_display_name_idx',
+      'user_food_aliases_owner_normalized_alias_idx',
+      'user_food_portions_owner_food_sort_idx',
+      'user_food_portions_one_active_default_idx',
+      'food_log_entries_owner_diary_meal_idx',
+      'food_log_entries_recent_catalog_idx',
+      'food_log_entries_recent_user_food_idx',
+      'food_log_entries_catalog_portion_fkey_idx',
+      'food_log_entries_user_food_portion_fkey_idx',
+    });
+    expect(
+      RegExp(
+        r'create unique index [^;]+one_active_default_idx[\s\S]+?'
+        r'where is_active and is_default;',
+      ).allMatches(sql),
+      hasLength(2),
+    );
+    expect(sql, isNot(contains('food_mutation_receipts_created_at_idx')));
+  });
+
+  test('mutation receipts are server-only and constrained for 4B2', () {
+    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
+    expect(normalized, contains('primary key (user_id, idempotency_key)'));
+    expect(
+      normalized,
+      contains(
+        "operation in ( 'save_user_food', 'archive_user_food', "
+        "'log_food_entry', 'update_food_log_entry', "
+        "'delete_food_log_entry' )",
+      ),
+    );
+    expect(
+      normalized,
+      contains("check (pg_catalog.jsonb_typeof(request_payload) = 'object')"),
+    );
+    expect(
+      sql,
+      contains(
+        'alter table public.food_mutation_receipts enable row level security',
+      ),
+    );
+    expect(sql, isNot(contains('food_mutation_receipts_select')));
+    expect(
+      sql,
+      isNot(
+        contains(
+          'grant select on table public.food_mutation_receipts to authenticated',
+        ),
+      ),
+    );
+  });
+
+  test('food schema has balanced static SQL delimiters', () {
+    final sql = File(foodSchemaMigration).readAsStringSync(encoding: utf8);
+    expect(_countOccurrences(sql, r'$function$'), 4);
+    expect(_countOccurrences(sql, '('), _countOccurrences(sql, ')'));
+    expect(_countOccurrences(sql, 'begin;'), 1);
+    expect(_countOccurrences(sql, 'commit;'), 1);
+  });
+}
+
+int _countOccurrences(String input, String pattern) {
+  return pattern.allMatches(input).length;
 }
 
 String _canonicalGitBlobHash(String content) {

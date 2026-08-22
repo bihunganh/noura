@@ -41,10 +41,16 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   product review finalizes the 365-day/timezone envelope, `consumed_time`,
   Vietnamese-source licensing, pre-4C manifest, and confirmation-only delete
   policies. No runtime, migration, dependency, or catalog import is included.
-- **4B schema and security:** Not started. Create forward-only migrations,
-  constraints, indexes, RLS/grants, and trusted write functions; statically
-  review, then apply/runtime-test only in a separately approved step. The exact
-  catalog list is not a schema prerequisite.
+- **4B1 schema foundation:** Implemented on
+  `feat/milestone-4b-food-schema` as one forward-only, unapplied migration with
+  eight empty tables, constraints, indexes, normalization/updated-at triggers,
+  SELECT-only grants/RLS, a server-only idempotency ledger, and static tests. No
+  client mutation path, catalog seed, remote apply, or runtime claim is included.
+- **4B2 trusted RPCs and runtime security:** Not started. Add search and
+  custom-food/log mutation RPCs, server-side snapshot calculation, version and
+  receipt replay behavior, then execute separately approved PostgreSQL/RLS
+  runtime verification. Review 4B2 before applying 4B1 unless a separate apply
+  plan is approved. The exact catalog list is not a schema prerequisite.
 - **4C curated catalog and search:** Not started. First build and review a
   complete item-level manifest, then prepare the approximate 100-item 40/30/30
   catalog, provenance, aliases, portions, import tooling, and deterministic

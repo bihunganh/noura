@@ -8,6 +8,10 @@
 - Canonical migration: `supabase/migrations/20260816000100_create_core_profiles.sql`
 - Status: all three Milestone 3 migrations manually applied and runtime verified
   in the development project
+- Food schema migration:
+  `supabase/migrations/20260822000200_create_food_logging_schema.sql`
+- Food schema status: created and statically reviewed for Milestone 4B1, but not
+  applied or runtime-verified; the 4B2 search/write RPC migration does not exist
 
 No database password, API key, service-role key, SMTP credential, or publishable
 key is recorded here. The core migration passed trigger creation, 21/21 postflight
@@ -167,9 +171,51 @@ current source input. If product requirements later need plan history, effective
 dates, or audit snapshots, they require a new reviewed migration after this
 initial migration has been applied.
 
-Planned food logging, weight history, activity, strength, achievements,
-progress-media, AI analysis, and operational tables remain documentation-only;
-none is created by this migration.
+Weight history, activity, strength, achievements, progress-media, and AI analysis
+remain outside the applied schema. The separate 4B1 migration now defines the
+food tables described below, but remains unapplied.
+
+## Milestone 4B1 food schema (created, unapplied)
+
+The forward-only 4B1 migration defines exactly eight empty tables:
+
+| Table | Purpose and ownership |
+|---|---|
+| `catalog_foods` | Curator-controlled names, per-100-g nutrition, provenance, review, and lifecycle. Authenticated clients may eventually read only published, non-retired rows. |
+| `catalog_food_aliases` | Reviewed catalog aliases with trigger-maintained normalized text. Visible only through a visible parent. |
+| `catalog_food_portions` | Reviewed portions, gram weights, source metadata, active state, and one-active-default enforcement. |
+| `user_foods` | Owner-only private foods with declaration basis, original values, normalized per-100-g nutrition, archive state, and optimistic version. |
+| `user_food_aliases` | Owner-preserving private aliases. |
+| `user_food_portions` | Owner-preserving private portions with active/default lifecycle. |
+| `food_log_entries` | Owner diary context plus immutable food, portion, provenance, per-100-g, and calculated nutrition snapshots. |
+| `food_mutation_receipts` | Server-only 4B2 idempotency ledger; no client grants or policies. |
+
+Entity `id` columns use database-generated UUID defaults. The receipt ledger
+instead keys on owner plus the caller's 4B2 idempotency UUID. Food nutrition uses
+fixed `numeric` scales, not floating point. Per-100-g calories are bounded at
+2,000 kcal, each macro at 100 g, and quantities/portions at 5,000 g. Snapshot
+totals must equal the database-rounded four-decimal result of per-100-g value
+multiplied by grams and divided by 100.
+
+`food_log_entries` enforces Meal 1-8 versus Snack, exact catalog/user source XOR,
+and composite portion-to-food ownership. It intentionally has no dynamic date
+`CHECK`; the approved UTC envelope belongs in 4B2 write RPCs. `logged_at` is the
+creation timestamp, `updated_at` is trigger-maintained, and optional
+`consumed_time` is `time without time zone`.
+
+Profile deletion cascades independently to logs, private foods, and mutation
+receipts. Log references to user foods/portions use deferred `NO ACTION`, allowing
+the complete profile cascade to finish before integrity is checked while still
+blocking an isolated hard delete of referenced private food. Catalog log
+references use `RESTRICT`; archive/retire remains the normal lifecycle.
+
+The migration creates seven authenticated SELECT-only policies and grants SELECT
+on the three catalog, three private-food, and diary tables. It grants no client
+write privilege and no privilege on mutation receipts. Therefore applying 4B1
+alone would intentionally provide no food mutation path. The two 4B1 helper
+functions are internal, have client EXECUTE revoked, and maintain stored search
+normalization through triggers; availability and Vietnamese behavior of
+`extensions.unaccent` remain pending PostgreSQL runtime verification.
 
 ## Migration order
 
@@ -183,4 +229,8 @@ none is created by this migration.
    business values so identical retries preserve `onboarding_completed_at`,
    `calculated_at`, and all three `updated_at` timestamps. It was manually applied
    and runtime-verified in the development project on 2026-08-22.
-4. Every later schema change must use a new ordered migration.
+4. `20260822000200_create_food_logging_schema.sql` defines the eight-table 4B1
+   food schema, constraints, indexes, normalization triggers, SELECT grants, and
+   RLS. It is created but unapplied; no catalog row or RPC is included.
+5. 4B2 must use a later migration for search/write RPCs and runtime verification.
+   Every later schema change must use a new ordered migration.

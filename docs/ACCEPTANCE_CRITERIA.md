@@ -74,10 +74,25 @@
 
 ## Milestone 4B-4D gates
 
-### 4B schema and security
+### 4B1 static schema evidence
 
-- Forward-only migrations implement the reviewed entities and constraints; no
-  applied Milestone 3 migration is edited.
+- One forward-only, unapplied migration creates exactly eight empty food tables,
+  fixed-decimal constraints, ownership-preserving FKs, targeted indexes,
+  normalization/updated-at triggers, seven SELECT-only policies, and no client
+  write path.
+- Static tests pin the canonical hash of all four migrations, remain portable
+  across Windows line endings, and verify transaction/delimiter structure,
+  object-name separation, RLS/grants, constraints, FKs, indexes, helper
+  volatility/revokes, absence of dynamic date checks, and absence of seeds or
+  credentials.
+- `unaccent` availability, PostgreSQL parsing, Vietnamese normalization fixtures,
+  actual RLS isolation, cascades, and constraint behavior are explicitly pending
+  runtime verification. No Supabase apply or connection is claimed.
+
+### 4B2 trusted RPCs and runtime security
+
+- A later forward-only migration implements search plus custom-food/log write
+  RPCs; no applied migration is edited.
 - Every exposed table has explicit grants/RLS. Two-user tests prove catalog
   read-only access, private owner isolation, cross-user denial, RPC owner
   derivation, immutable audits, and snapshot/date/meal validation.

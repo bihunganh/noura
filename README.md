@@ -15,6 +15,13 @@ applied and runtime-verified in the development project. Review
 `docs/BACKEND_SCHEMA.md`, `docs/SECURITY.md`, and `supabase/README.md` before any
 manual apply step. The repository is not linked to the Supabase CLI.
 
+Milestone 4B1 adds the unapplied
+`20260822000200_create_food_logging_schema.sql` migration with eight empty food
+schema tables, constraints, indexes, trigger-maintained normalization,
+SELECT-only RLS/grants, and no client mutation path. The 4B2 RPC migration has
+not been created. Do not apply 4B1 before 4B2 review unless a separate apply plan
+is explicitly approved.
+
 ## Development configuration
 
 Copy `config/dev.example.json` to the ignored `config/dev.json` and add only the
@@ -40,12 +47,13 @@ The app now classifies Auth HTTP 5xx/`unexpected_failure` as a sanitized server 
 not as an offline condition. This is development evidence only; production SMTP,
 domain configuration, and real-inbox delivery remain deferred.
 
-Milestone 4A now defines the food-logging product contract before implementation:
+Milestone 4A defines the food-logging product contract:
 separate curated and private foods, per-100-g nutrition, reviewed portions and aliases,
 immutable diary snapshots, Meal 1-8 plus Snack, owner-scoped search/recents, source
-provenance, and a trusted write boundary. See `docs/FOOD_LOGGING_SPEC.md` and
-`docs/FOOD_DATA_STRATEGY.md`. No food schema, catalog rows, Flutter food UI, or
-production food API is added by 4A.
+provenance, and a trusted write boundary. 4B1 now defines the unapplied schema
+foundation only. See `docs/FOOD_LOGGING_SPEC.md` and
+`docs/FOOD_DATA_STRATEGY.md`. No catalog rows, Flutter food UI, search/write RPC,
+or production food API is added.
 
 ## Local validation
 

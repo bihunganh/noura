@@ -12,6 +12,11 @@ and session restoration. The 2026-08-22 idempotency-hardening migration passed
 transaction-based runtime idempotency verification passed and rolled back all
 test changes. The repository remains unlinked to Supabase CLI.
 
+The Milestone 4B1 food-schema migration now exists in the repository but has not
+been applied or connected to Supabase. Its PostgreSQL parsing, extension setup,
+RLS behavior, cascade behavior, and normalization fixtures remain unverified at
+runtime. The catalog is empty and no 4B2 search/write RPC exists.
+
 ## Threat model and trust boundaries
 
 Protected data includes auth ownership, onboarding completion, body inputs,
@@ -232,6 +237,46 @@ normalization, and log create/update because those operations combine private
 data or calculate authoritative snapshots. Log deletion also uses a minimal
 owner-derived RPC for consistent version/idempotency handling; no authenticated
 direct DELETE grant is proposed. No reset/account-delete RPC is added by 4A.
+
+## Milestone 4B1 least-privilege matrix (unapplied)
+
+The migration enables RLS on all eight new tables, first revokes all table
+privileges from `PUBLIC`, `anon`, and `authenticated`, then grants only the reads
+below. These statements are statically reviewed SQL, not runtime evidence.
+
+| Table | Authenticated SELECT policy | Client writes | Anon/PUBLIC |
+|---|---|---|---|
+| `catalog_foods` | Published and non-retired only | None | None |
+| `catalog_food_aliases` | Visible published parent only | None | None |
+| `catalog_food_portions` | Active portion with visible published parent only | None | None |
+| `user_foods` | `(select auth.uid()) = user_id`, including archived owner rows | None | None |
+| `user_food_aliases` | Owner `user_id`; composite FK proves parent ownership | None | None |
+| `user_food_portions` | Owner `user_id`; composite FK proves parent ownership | None | None |
+| `food_log_entries` | `(select auth.uid()) = user_id` | None | None |
+| `food_mutation_receipts` | No policy or grant; default deny | None | None |
+
+There are exactly seven SELECT policies, zero write policies, and seven SELECT
+grants. No table or column INSERT/UPDATE/DELETE privilege is granted. The two new
+normalization functions and reused timestamp trigger function have EXECUTE
+revoked from `PUBLIC`, `anon`, and `authenticated`; neither new helper is
+`SECURITY DEFINER`.
+
+The receipt payload is reserved for canonical mutation parameters required for
+replay comparison and must never contain credentials or identity artifacts.
+4B2 must implement same-key/same-payload replay and reject same-key/different-
+payload calls. Retention cleanup remains a future operational policy.
+
+Profile deletion cascades to private foods, logs, and receipts. Child aliases and
+portions cascade from their private food. The deferred log-to-private-food
+`NO ACTION` references permit the simultaneous profile cascade to complete while
+blocking an isolated hard delete that would orphan history. Catalog references
+are `RESTRICT`, so retirement rather than hard deletion preserves log history.
+
+Do not apply 4B1 to the development database before 4B2 design review unless a
+separate apply plan is explicitly approved. Runtime verification must cover
+extension availability, exact Vietnamese normalization, all constraints and
+indexes, seven-policy visibility, cross-user denial, default-deny receipts,
+function privileges, and the complete account cascade.
 
 ## Primary references
 

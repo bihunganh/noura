@@ -19,6 +19,18 @@ passed; the test transaction rolled back. It retains the function signature and
 authenticated-only trust boundary while making identical RPC retries true no-ops
 for business rows and timestamps.
 
+`20260822000200_create_food_logging_schema.sql` is the Milestone 4B1
+forward-only schema foundation. It creates eight empty food/log/receipt tables,
+fixed-decimal constraints, ownership-preserving FKs, targeted indexes, stored
+search normalization, updated-at triggers, RLS, and SELECT-only grants. It has
+not been applied or runtime-verified. It creates no catalog rows, search/write
+RPC, client write policy, or client write grant.
+
+4B1 intentionally leaves the application without a food mutation path. Review
+the later 4B2 RPC design before applying 4B1 to development unless a separate
+apply/runtime plan is explicitly approved. The repository remains unlinked to
+Supabase CLI.
+
 ## Rules
 
 - Review every statement, constraint, grant, trigger, and RLS policy before
@@ -64,15 +76,22 @@ for business rows and timestamps.
 11. After every future apply, statically re-run the checks below and execute the
     migration-specific approved runtime verification without recording sensitive
     identifiers or credentials.
+12. For 4B1, verify exactly eight new tables, seven SELECT-only policies/grants,
+    no client writes or receipt access, deferred private-source log FKs,
+    restrictive catalog log FKs, 13 explicit indexes, and 12 new triggers.
+13. Confirm `unaccent` can be installed in `extensions` and execute the required
+    Vietnamese precomposed/combining, `đ`/`Đ`, case, and whitespace fixtures.
+    Static review does not prove this behavior.
 
 ## Static validation
 
 Use read-only repository searches to confirm `auth.uid()`, `security definer`,
 `set search_path = ''`, revokes/grant, operation order, and absence of a user-id
 parameter or destructive statements. `git diff --check` validates patch whitespace.
-The automated test also pins the applied RPC migration's Git blob and validates
-the new function signature, conditional updates, completion guard, and grants.
-This does not prove PostgreSQL execution.
+The automated test pins all four migration Git blobs using line-ending-safe
+canonical hashing. It also validates the onboarding RPC plus 4B1 table, policy,
+grant, FK, constraint, index, normalization, trigger, transaction, no-seed, and
+no-credential contracts. This does not prove PostgreSQL parsing or execution.
 
 ## Runtime verification
 
