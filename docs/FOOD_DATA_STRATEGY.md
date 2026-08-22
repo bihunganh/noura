@@ -14,10 +14,21 @@ The initial catalog is approximately 100 records:
 - about 30 common Western foods and dishes;
 - about 30 fitness-oriented staples and basic ingredients.
 
-The split is a curation target rather than a claim of completeness. Duplicate
-regional variants do not count as breadth unless their recipes or nutrition are
-materially different. Every published record needs a useful default portion,
-grams entry, aliases where justified, and source/review metadata.
+The split is a curation target rather than a claim of completeness or a rigid
+quota. Final counts may vary when duplicates are removed or a candidate lacks an
+eligible source. Schema/security work in 4B is not blocked by the exact list.
+Before 4C seed/import, NOURA must create and review a complete catalog manifest.
+Every published record needs a useful default portion, grams entry, aliases
+where justified, and source/review metadata.
+
+Each manifest item must include:
+
+- a stable internal slug/key and canonical display name;
+- category, aliases, and preparation state;
+- nutrition per 100 g and a default portion;
+- source type, reference, and version;
+- license/usage note, estimated flag, and review status;
+- curator rationale for a mixed dish.
 
 ## Source hierarchy
 
@@ -27,12 +38,20 @@ NOURA owns the final product record and review decision, not necessarily the
 underlying measurement. Each record identifies the underlying reference and
 whether values are analytical, label-derived, recipe-derived, or estimated.
 
-Vietnamese dishes must be curated from documented food-composition references,
-published labels, or a reproducible reference recipe. The Vietnam National
-Institute of Nutrition exposes an official per-100-g nutrition lookup, and FAO
-INFOODS identifies Vietnamese food-composition tables. These are candidate
-references, not automatic reuse licenses. Copying or bulk ingestion remains
-blocked until usage rights for the selected edition are confirmed.
+Publicly viewable data is not automatically licensed for redistribution. NOURA
+must not copy, scrape, or bulk-ingest nutrition values from the Vietnam National
+Institute of Nutrition (NIN) or FAO INFOODS without explicit reuse permission
+that covers the intended use. They may be candidate or cross-check references,
+but are not currently approved ingested sources. Catalog provenance must never
+attribute a value to NIN/FAO unless that value is actually permitted for use.
+
+Vietnamese mixed dishes in the MVP use a versioned NOURA reference recipe. Each
+recipe records reproducible ingredients and weights, derives nutrition from
+eligible ingredient records (preferably USDA FoodData Central CC0 records or a
+verified manufacturer label), and preserves recipe version and estimated flags.
+Regional and household variation is presented as an estimate. AI cannot create
+or invent calories/macros, and copyrighted recipe expression or instructions
+must not be copied verbatim. This is a product/data policy, not legal advice.
 
 Mixed-dish records store a recipe/portion version and an `estimated` flag. A
 regional name such as `Phở bò` remains canonical; English and unaccented terms
@@ -98,7 +117,7 @@ recipe changes create a new version; existing diary snapshots remain unchanged.
 
 ## Curation workflow
 
-1. Select a candidate against the approved 40/30/30 catalog list.
+1. Select a candidate from the reviewed 4C manifest and record its category.
 2. Confirm source eligibility and record license/attribution requirements.
 3. Normalize energy and the three macros to edible 100-g basis without
    intermediate rounding.

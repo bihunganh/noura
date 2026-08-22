@@ -3,7 +3,8 @@
 - Milestone **4A - Food Logging Product and Data Design** is complete on
   `feat/milestone-4-food-logging` from master
   `e8ad6386a99c5070d3ee7befd08681a98376d149`. Milestone 4B runtime/schema work
-  has not started.
+  has not started. The product review patch finalizes the remaining MVP policy
+  decisions before 4B contract implementation.
 - The 3B core migration was manually applied. Trigger creation, 21/21 postflight checks, two-user RLS isolation, and cascade cleanup passed.
 - Flutter now rejects server-side Supabase keys, safely handles auth-stream errors with retry, discards stale session-resolution results by generation and expected user, preserves allow-listed protected deep links through bootstrap, and stops OTP cooldown timers when verification is abandoned or completed.
 - Explicit snake-case serialization uses the existing calculator v2 output and never sends a user ID.
@@ -23,10 +24,24 @@
   documentation: no Flutter source/test/dependency, SQL migration, Supabase
   connection, or catalog record is added.
 - Food-data strategy targets approximately 40 Vietnamese, 30 Western, and 30
-  fitness/basic records with source/version/review metadata. USDA FDC is a future
+  fitness/basic records with source/version/review metadata. Exact counts may
+  vary after duplicate/source review and do not block 4B; a complete manifest and
+  item-level source review are required before 4C import. USDA FDC is a future
   server-side CC0 source; Open Food Facts/barcode use and its ODbL review are
-  deferred. Vietnamese table reuse rights and the exact curated list remain
-  approval gates before import.
-- Next step: approve the genuine 4A TBDs, then begin 4B schema/security design as
-  a separate forward-only migration task. Do not begin catalog import or Flutter
-  food UI before the corresponding acceptance gates pass.
+  deferred. NIN/FAO are candidate/cross-check references only until explicit
+  reuse permission exists; mixed dishes use reproducible versioned NOURA recipes
+  derived from eligible ingredient records.
+- The approved diary contract permits local today and the previous 365 dates for
+  creation/moves, retains and allows in-place content edits to older entries,
+  rejects future dates, and has no bulk historical import. Without a verified
+  IANA timezone, RPCs use a UTC one-day safety envelope rather than claiming
+  exact local-date enforcement. Optional `consumed_time` is local wall-clock
+  input independent of server `logged_at`.
+- MVP delete requires confirmation, duplicate-submit protection, failure
+  restoration/retry, timeout reconciliation, and idempotent not-found RPC
+  semantics. Timed Undo/restore RPC remains a future enhancement.
+- Next step: begin 4B schema/security design as a separate forward-only migration
+  task. Genuine remaining reviews are exact schema/RPC implementation details,
+  the complete pre-4C manifest and per-item source outcome, and production
+  barcode/API integration outside the MVP. Do not begin catalog import or
+  Flutter food UI before the corresponding acceptance gates pass.

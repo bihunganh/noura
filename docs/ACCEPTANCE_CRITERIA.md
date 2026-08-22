@@ -48,12 +48,27 @@
 - Calculation policy specifies no intermediate rounding, fixed-decimal snapshot
   precision, finite positive grams up to 5,000 per entry, nonnegative nutrients,
   and totals derived only from snapshots.
+- The approved date contract distinguishes the exact client-enforced local
+  today/previous-365-day creation/move window from the RPC UTC one-day safety
+  envelope. Future creation/moves and bulk import are excluded; older entries
+  remain visible and editable in place without becoming movable out of range.
+- Optional `consumed_time` is consistently specified as user-entered local
+  `time without time zone` for `diary_date`, independent from meal inference and
+  server-generated `logged_at`/audit timestamps.
 - Hybrid source policy records the approximate 40 Vietnamese / 30 Western / 30
-  fitness-basic target, provenance/review requirements, USDA CC0 attribution,
-  deferred Open Food Facts licensing review, and AI's non-authoritative role.
+  fitness-basic target, the required pre-4C item manifest, provenance/review
+  requirements, USDA CC0 attribution, deferred Open Food Facts licensing review,
+  and AI's non-authoritative role. Exact catalog contents do not block 4B.
+- NIN/FAO values are not copied, scraped, or bulk-ingested without explicit
+  reuse permission. Vietnamese mixed dishes use reproducible, versioned NOURA
+  reference recipes from eligible ingredient sources and remain labeled as
+  estimates where variability exists.
 - Trusted write proposals derive `auth.uid()`, recalculate snapshots, prevent
   duplicate writes, keep catalog client-read-only, and preserve owner/audit
   immutability. No runtime security claim is made.
+- MVP delete requires confirmation and duplicate-submit protection, preserves or
+  restores UI state on confirmed failure, reconciles ambiguous timeouts, and has
+  idempotent not-found retry semantics. Timed Undo and soft delete are absent.
 - Only documentation changes; format, analyzer, all existing tests, diff checks,
   and secret/artifact audit pass.
 
@@ -66,16 +81,24 @@
 - Every exposed table has explicit grants/RLS. Two-user tests prove catalog
   read-only access, private owner isolation, cross-user denial, RPC owner
   derivation, immutable audits, and snapshot/date/meal validation.
+- Date tests distinguish unchanged edits to retained older rows from prohibited
+  moves, exercise both UTC safety-envelope edges, and do not claim exact local
+  enforcement without a persisted verified IANA timezone. Time tests preserve
+  `consumed_time` independently from `logged_at` and meal number.
 - Log create/update retries are idempotent and never trust client owner or
-  catalog nutrient values. Account-deletion ordering is tested separately.
+  catalog nutrient values. Delete retries and already-absent owner rows are
+  idempotent without exposing another user's existence. Account-deletion
+  ordering is tested separately.
 
 ### 4C curated catalog and search
 
-- Approximately 100 approved records meet the documented category target, each
-  with required source/version/review data, valid per-100-g nutrition, grams,
-  reviewed aliases, and an appropriate default portion.
-- Vietnamese reuse rights and item-level references are approved before import;
-  no unknown-license record is published.
+- A complete manifest is reviewed before seed/import. Approximately 100 approved
+  records target the documented category mix without requiring exact counts when
+  duplicates or ineligible sources are removed; each item has its stable key,
+  name/category/aliases/preparation, per-100-g nutrition, default portion,
+  source/version/license note, estimated/review status, and mixed-dish rationale.
+- Item-level source/review outcomes are approved before import. No unknown-license
+  NIN/FAO value or other record is published.
 - Deterministic fixtures verify `phở`/`pho`/`beef pho`, case/accent handling,
   alias collisions, ranking, pagination, private recents, and no cross-user data.
 
@@ -85,6 +108,9 @@
   edit/move/delete, retry, duplicate prevention, refresh, empty diary, partial
   progress, and neutral over-target states work end to end with fakes and the
   separately verified backend.
+- Delete confirmation prevents duplicate submit; confirmed failure preserves or
+  restores the row with retry, and an ambiguous timeout reconciles with the
+  server. No timed Undo is presented in the MVP.
 - UI totals match persisted snapshots and remain stable after source-food edits.
 - Responsive widget tests cover supported web viewports, text scaling,
   accessibility semantics/focus, and estimated-serving/source labeling. Android

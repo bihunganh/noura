@@ -37,14 +37,19 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
 - **4A product and data design:** Completed on
   `feat/milestone-4-food-logging`. Defines meal/date policy, separate catalog and
   private-food domains, immutable snapshots, search/logging flows, provenance,
-  security/write boundaries, draft contracts, and 4B-4D acceptance gates. No
-  runtime, migration, dependency, or catalog import is included.
+  security/write boundaries, draft contracts, and 4B-4D acceptance gates. The
+  product review finalizes the 365-day/timezone envelope, `consumed_time`,
+  Vietnamese-source licensing, pre-4C manifest, and confirmation-only delete
+  policies. No runtime, migration, dependency, or catalog import is included.
 - **4B schema and security:** Not started. Create forward-only migrations,
   constraints, indexes, RLS/grants, and trusted write functions; statically
-  review, then apply/runtime-test only in a separately approved step.
-- **4C curated catalog and search:** Not started. Build and review the approximate
-  100-item 40/30/30 catalog, provenance, aliases, portions, import tooling, and
-  deterministic search fixtures. Vietnamese source reuse rights are a gate.
+  review, then apply/runtime-test only in a separately approved step. The exact
+  catalog list is not a schema prerequisite.
+- **4C curated catalog and search:** Not started. First build and review a
+  complete item-level manifest, then prepare the approximate 100-item 40/30/30
+  catalog, provenance, aliases, portions, import tooling, and deterministic
+  search fixtures. Each source/review outcome is an import gate; NIN/FAO remain
+  cross-check candidates unless explicit reuse permission is confirmed.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.

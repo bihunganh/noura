@@ -64,13 +64,22 @@ and is never accepted as a payload field.
 | Diary read | `diary_date` | Owner entries with immutable snapshots plus derived calorie/macro totals and current target context. |
 | `save_user_food` write RPC | Optional existing ID/version, name, declaration basis, nutrients, serving/portion fields | Creates or updates only the caller's private food, canonicalizes per-100-g values, and returns safe validation errors. |
 | `archive_user_food` write RPC | Food ID and expected version | Owner-only archive; logged snapshots remain intact. |
-| `log_food_entry` write RPC | Catalog or user-food ID, grams/portion context, diary date, meal kind/number, optional consumed time, idempotency key | Reloads an authorized source, validates 0 < grams <= 5,000, calculates one immutable snapshot, and returns the created/existing entry. No owner or arbitrary nutrient snapshot input. |
-| `update_food_log_entry` write RPC | Entry ID/version, selected source/grams/context, idempotency key | Owner-only optimistic update that atomically replaces the snapshot from trusted source values. |
-| `delete_food_log_entry` write RPC | Entry ID/version | Owner-derived deletion after UI confirmation with idempotent retry semantics; no direct client DELETE grant. |
+| `log_food_entry` write RPC | Catalog or user-food ID, grams/portion context, `diary_date`, meal kind/number, optional `consumed_time`, idempotency key | Reloads an authorized source, validates 0 < grams <= 5,000, enforces the date safety envelope, calculates one immutable snapshot, and returns the created/existing entry. No owner or arbitrary nutrient snapshot input. |
+| `update_food_log_entry` write RPC | Entry ID/version, selected source/grams/context, optional `consumed_time`, optional changed `diary_date`, idempotency key | Owner-only optimistic update that atomically replaces the snapshot from trusted source values. An older entry may retain its existing date, while a move must pass the current creation/move window. |
+| `delete_food_log_entry` write RPC | Entry ID/version | Owner-derived deletion after UI confirmation; an already-absent owner entry is idempotent success for retry/reconciliation, and no direct client DELETE grant exists. |
 
 Diary dates use ISO `YYYY-MM-DD`, Meal uses `meal_number` 1-8, and Snack requires
-null. Future dates are rejected; the proposed write lookback is 365 local dates.
+null. The approved UI creation/move window is local today through the previous
+365 local dates; future dates are rejected. Existing older entries remain
+readable and content-editable at their current date but cannot move outside the
+window. Because NOURA does not yet persist a verified IANA timezone, RPCs use the
+inclusive UTC safety envelope `current_date - 366` through `current_date + 1`
+without claiming exact knowledge of local today. `consumed_time` is optional
+PostgreSQL `time without time zone`, represents user-entered local wall time for
+`diary_date`, and is never inferred from `logged_at` or meal number.
+
 Mutation errors use stable safe codes such as `invalid_quantity`,
 `invalid_meal_context`, `date_out_of_range`, `food_unavailable`,
 `version_conflict`, and `duplicate_request`. Raw database details are never sent
-to Flutter.
+to Flutter. A client timeout is an unknown outcome and triggers server
+reconciliation rather than an immediate failure claim.

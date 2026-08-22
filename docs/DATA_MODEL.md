@@ -56,12 +56,22 @@ stores an immutable food-name, provenance, portion, per-100-g, quantity, and
 calculated nutrition snapshot. Source records are retired/archived instead of
 rewriting history. Daily totals sum entry snapshots.
 
-`food_log_entries` stores an explicit user-local `diary_date`, server logging
-time, optional explicit consumed time, `meal_kind`, and conditional
-`meal_number`. `meal_kind = meal` requires 1-8; `meal_kind = snack` requires null.
-Empty meal slots are projections and have no rows. Today and the previous 365
-local dates are the proposed write window; future consumed-food entries are
-rejected.
+`food_log_entries` stores an explicit user-local `diary_date`, server-generated
+`logged_at` (`timestamptz`), optional user-entered `consumed_time` (proposed as
+`time without time zone`), `meal_kind`, and conditional `meal_number`.
+`created_at` and `updated_at` remain server-controlled. `consumed_time` is a
+local wall-clock value for `diary_date`: it is not inferred from `logged_at`,
+does not infer a meal number, and is not converted after a timezone change.
+`meal_kind = meal` requires 1-8; `meal_kind = snack` requires null. Empty meal
+slots are projections and have no rows.
+
+The approved creation/move window is local today through the previous 365 local
+dates; future consumed-food entries are rejected. Existing older entries remain
+visible and may be edited at their existing date but cannot move outside the
+current window. Until NOURA persists a verified IANA timezone, the client owns
+the exact local check and the database/RPC uses only the inclusive UTC safety
+envelope `current_date - 366` through `current_date + 1`. The envelope prevents
+false rejection near timezone boundaries and is not exact local-date enforcement.
 
 ## Planned entities
 
@@ -77,7 +87,7 @@ rejected.
 | `UserFoodPortion` | User food ID, private portion label/grams/default flag | Owner inherited from parent; same finite gram rules. |
 | `Recipe` | `userId` UUID required; `name` text required; `yieldServings` decimal required | Account-owned; yield greater than zero; aggregates ingredients deterministically. |
 | `RecipeIngredient` | `recipeId`, `foodId` UUID required; `grams` decimal required/g; `position` integer required | Account-owned through recipe; many ingredients to recipe; grams > 0; unique position. |
-| `FoodLogEntry` | `id`, immutable owner, `diaryDate`, `mealKind`, conditional `mealNumber`, optional `consumedAt`, exactly one catalog/user food reference, portion context, grams, immutable per-100-g and calculated snapshot, idempotency/version fields, audit timestamps | Owner-only; meal 1-8 or Snack invariant; 0 < grams <= 5,000; trusted boundary computes finite nonnegative snapshots; source edits never rewrite history. |
+| `FoodLogEntry` | `id`, immutable owner, `diary_date`, `meal_kind`, conditional `meal_number`, optional `consumed_time`, exactly one catalog/user food reference, portion context, grams, immutable per-100-g and calculated snapshot, idempotency/version fields, server audit timestamps | Owner-only; meal 1-8 or Snack invariant; 0 < grams <= 5,000; trusted boundary computes finite nonnegative snapshots; source edits never rewrite history. |
 | `DailyNutritionSummary` | Selected user/date target plus summed snapshot kcal/protein/carbohydrate/fat | Derived for MVP, not a materialized source of truth. A cache/table requires measured need and must remain recomputable from entries. |
 | `WeightEntry` | `userId` UUID required; `measuredAt` timestamp required; `weightKg` decimal required/kg; `note` optional | Account-owned; positive plausible weight; deterministic ordering. |
 | `MealImage` | `userId` UUID required; `storagePath` text required; `mimeType`, `byteSize`, `imageHash` required; `retentionUntil` optional | Account-owned private storage; allowlisted MIME/size; path cannot grant public access. |

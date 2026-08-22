@@ -195,6 +195,16 @@ and allowing clients to modify audit/ownership fields.
   custom and cannot acquire catalog verification through client input.
 - Food logs and snapshots are owner-only. Owner/audit fields are immutable and
   absent from client write contracts.
+- The client enforces the exact local-today through local-today-minus-365
+  creation/move window. Until a verified IANA timezone is persisted, trusted
+  functions apply only the inclusive UTC safety envelope
+  `current_date - 366` through `current_date + 1`; this is defense against
+  clearly invalid dates, not a claim of exact server-side local-date knowledge.
+  An entry older than the product window may retain its date during an in-place
+  content edit but may not be moved outside the current window.
+- Optional `consumed_time` is a user-entered local `time without time zone` for
+  `diary_date`. It is not inferred from server `logged_at`, does not authorize or
+  infer a meal group, and is not converted after a later timezone change.
 - Search and recent-food queries derive identity from `auth.uid()` and cannot
   accept an owner filter. Recently logged foods are derived from the caller's
   entries, not shared analytics.
@@ -208,6 +218,10 @@ and allowing clients to modify audit/ownership fields.
 - Idempotency keys plus version checks prevent duplicate creation and lost edits.
   Raw conflicts, SQL details, source records, and another user's existence are not
   exposed in errors.
+- Delete requires client confirmation and duplicate-submit protection. The
+  owner-derived RPC gives an already-absent owner row idempotent success so an
+  ambiguous timeout can be reconciled safely; the client must not treat timeout
+  alone as proof of failure. MVP adds neither timed Undo nor soft delete.
 - Food source records are retired/archived while referenced. Diary snapshots stay
   immutable. A controlled account-deletion flow must delete owner logs and private
   foods in dependency order while preserving shared catalog rows.

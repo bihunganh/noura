@@ -15,16 +15,30 @@ recommendations, social features, and production food APIs remain out of scope.
 
 - `diary_date` is an explicit user-local calendar date and is the authoritative
   grouping key. It is not re-derived later when the user's timezone changes.
-- Milestone 4 permits today and the previous 365 local dates. Future dates are
-  rejected because entries represent consumed food, not meal plans. The
-  lookback limits new entries and date moves, not retention: accepted entries
-  stay visible and may be corrected in place after they age beyond 365 days.
-- Each entry has a server-controlled `logged_at`. An optional `consumed_at` may
-  record a time the user explicitly knows; no meal number implies a time of day.
+- The approved MVP creation/move window is local today through the previous 365
+  local dates. The UI rejects future diary dates because entries represent
+  consumed food, not meal plans. Bulk historical import is not part of the MVP.
+- The window limits new entries and date moves, not retention. An accepted entry
+  remains visible after it ages beyond 365 days and its content may be corrected
+  at its existing `diary_date`; it cannot be moved to a date outside the current
+  creation/move window.
+- Each entry has a server-generated `logged_at` (`timestamptz`). Optional
+  `consumed_time` is a user-entered local wall-clock time for `diary_date`, with
+  proposed PostgreSQL type `time without time zone`. It does not infer a meal
+  number, is not inferred from `logged_at`, and is not converted if the user's
+  timezone later changes. `created_at` and `updated_at` remain server-controlled.
 - Every date projects Meal 1, Meal 2, Meal 3, and Snack even when empty. Empty
   slots are UI state and never database rows.
 - Users may add Meal 4 through Meal 8. Custom labels and persistent default meal
   counts are deferred.
+
+NOURA does not yet persist a verified IANA timezone. The client therefore owns
+the exact local 365-day product check. The proposed database/RPC check uses the
+UTC safety envelope `current_date - 366` through `current_date + 1`, inclusive,
+only to avoid false rejection near timezone boundaries. This one-day expansion
+does not replace or weaken the UI policy and does not claim that the database
+knows the user's exact local today. Persisted IANA timezone and exact server-side
+local-date enforcement are deferred.
 
 The proposed invariant is accepted:
 
@@ -55,7 +69,7 @@ make ownership, grants, provenance, moderation, and UI labeling explicit.
 | `user_foods` | UUID; immutable owner; display name; optional brand; canonical per-100-g nutrients; original declaration basis (`per_100g` or `serving`); optional declared serving label/grams; archived state; server audit fields. Never shown as verified catalog data. |
 | `user_food_aliases` | Owner-derived through user food; optional private aliases and normalized search text. |
 | `user_food_portions` | Owner-derived through user food; private portion labels/gram equivalents/default flag. |
-| `food_log_entries` | UUID; immutable owner; diary date; meal kind/number; optional consumed time; exactly one catalog-food or user-food reference at creation; selected portion context; quantity grams; immutable nutrition/name/provenance snapshot; idempotency key; server audit fields. |
+| `food_log_entries` | UUID; immutable owner; `diary_date`; meal kind/number; optional `consumed_time`; exactly one catalog-food or user-food reference at creation; selected portion context; quantity grams; immutable nutrition/name/provenance snapshot; idempotency key; server audit fields. |
 
 Catalog and user foods use grams as the canonical basis. A user may declare a
 food per serving, but the trusted write boundary validates the serving grams and
@@ -160,9 +174,17 @@ locale-sensitive client behavior alone.
 
 - Editing quantity, portion, food, meal, or date validates the latest entry
   version and atomically replaces its snapshot. Moving between Meal 1-8 and
-  Snack applies the meal invariant.
-- Delete always asks for confirmation. A failed request restores the item and
-  explains retry; a successful hard delete has no MVP undo window.
+  Snack applies the meal invariant. Content on an entry older than 365 days may
+  be edited only while retaining its current `diary_date`; any date move must
+  land within the current local creation/move window.
+- Delete always asks for confirmation and disables duplicate submit while the
+  request is pending. On a confirmed server failure, the entry remains visible
+  or is restored in UI and retry is offered. A timeout is ambiguous, so the
+  client reconciles with the server before declaring success or failure.
+- The delete RPC treats an already-missing owner entry as idempotent success for
+  safe retry. Successful deletion has no timed Undo in the MVP, and no
+  soft-delete mechanism is added merely to simulate one. Timed Undo plus a
+  restore RPC is a future enhancement.
 - Mutations disable duplicate submit and use stable idempotency or optimistic
   version checks. A timeout is not treated as proof that a write failed; retry
   must safely return the existing result.
@@ -182,9 +204,9 @@ These names are contracts for 4B review, not implemented functions:
 | Search foods | Read RPC | Normalized query, cursor, locale; derives owner from `auth.uid()` and combines catalog, private foods, and private recents. |
 | Read food/portions | RLS read | Authenticated catalog rows or owner-created rows only. |
 | Create/update/archive custom food | Write RPC | No owner parameter; validates basis and nutrients, derives owner, normalizes search values. |
-| Create food log | Write RPC | Source ID, grams/portion context, meal/date, optional consumed time, idempotency key; derives owner and computes snapshot. |
-| Update food log | Write RPC | Entry ID, expected version, changed selection/context, idempotency key; derives owner and replaces snapshot atomically. |
-| Delete food log | `delete_food_log_entry` write RPC | Entry ID plus expected version; derives owner and provides idempotent not-found semantics for retries. |
+| Create food log | Write RPC | Source ID, grams/portion context, meal/date, optional `consumed_time`, idempotency key; derives owner, enforces the safety envelope, and computes the snapshot. |
+| Update food log | Write RPC | Entry ID, expected version, changed selection/context, optional `consumed_time`, idempotency key; derives owner, distinguishes an unchanged historical date from a move, and replaces the snapshot atomically. |
+| Delete food log | `delete_food_log_entry` write RPC | Entry ID plus expected version; derives owner and returns idempotent success when the caller's entry is already absent so timeout retries can reconcile safely. |
 
 Catalog writes are migration/admin-controlled and never client-accessible. RPCs
 must not accept owner identity or arbitrary catalog nutrition snapshots. RLS is
@@ -200,12 +222,15 @@ still required on every exposed table as defense in depth.
   controlled search path, expose only required execution, and are retry-safe.
 - Static checks and separately approved two-user runtime tests cover catalog
   read-only behavior, private foods/logs, cross-user denial, snapshot integrity,
-  date/meal bounds, audit immutability, and account deletion ordering.
+  the approved date/meal/time contract, UTC date safety envelope, audit
+  immutability, retry-safe deletion, and account deletion ordering.
 
 ### 4C - curated catalog and search
 
-- Approximately 100 reviewed foods meet the 40 Vietnamese / 30 Western / 30
-  fitness-basic target without claiming completeness.
+- A complete manifest is reviewed before seed/import. Approximately 100 reviewed
+  foods target 40 Vietnamese / 30 Western / 30 fitness-basic records without
+  requiring exact category counts when duplicates or ineligible sources are
+  removed and without claiming completeness.
 - Every published item has provenance, review status, aliases, per-100-g values,
   and at least grams plus one reviewed default portion where appropriate.
 - Accent/case/alias search, ranking, private recents, pagination, and source
@@ -221,12 +246,11 @@ still required on every exposed table as defense in depth.
   and over-target behavior meet screen acceptance criteria on web and planned
   Android verification.
 
-## Decisions requiring approval before 4B/4C
+## Remaining implementation and catalog review work
 
-- Confirm the proposed 365-day backfill guardrail; future dates remain rejected.
-- Approve the final 100-item catalog and the exact reference used for every
-  Vietnamese mixed dish.
-- Confirm reuse/licensing permission before copying any Vietnamese food-table
-  content; public availability alone is not permission to ingest.
-- Decide whether successful deletion needs a timed Undo experience after MVP;
-  4D currently specifies confirmation plus failure recovery only.
+- 4B must review exact table types, constraints, indexes, RPC signatures, error
+  mapping, grants, and tests without reopening the approved product policies.
+- Before 4C, approve the exact catalog manifest and the item-level source/review
+  outcome, including the reproducible reference recipe for every mixed dish.
+- Production barcode/API integration remains outside the MVP and requires its
+  own later product, licensing, reliability, and privacy review.
