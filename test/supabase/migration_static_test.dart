@@ -14,7 +14,7 @@ void main() {
       'supabase/migrations/20260822000200_create_food_logging_schema.sql';
 
   test('onboarding RPC migration has the controlled transaction boundary', () {
-    final sql = File(appliedMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(appliedMigration).toLowerCase();
     expect(sql, contains('security definer'));
     expect(sql, contains("set search_path = ''"));
     expect(sql, contains('auth.uid()'));
@@ -42,17 +42,41 @@ void main() {
       };
 
       for (final entry in expectedHashes.entries) {
-        final sql = File(entry.key).readAsStringSync(encoding: utf8);
+        final sql = _readCanonicalMigration(entry.key);
         expect(_canonicalGitBlobHash(sql), entry.value, reason: entry.key);
       }
     },
   );
 
-  test('canonical Git blob hash is portable across line endings', () {
+  test('migration text canonicalization is structurally portable', () {
     const lfSql = 'begin;\nselect 1;\ncommit;\n';
     const crlfSql = 'begin;\r\nselect 1;\r\ncommit;\r\n';
     const crSql = 'begin;\rselect 1;\rcommit;\r';
     const changedSql = 'begin;\nselect 2;\ncommit;\n';
+    const indexSql =
+        'create index food_log_entries_catalog_food_fkey_idx\n'
+        'on public.food_log_entries (catalog_food_id)\n'
+        'where catalog_food_id is not null;';
+    const spacedSql = 'select  catalog_food_id,\tlogged_at\nfrom entries;\n';
+
+    expect(_canonicalizeLineEndings(lfSql), lfSql);
+    expect(_canonicalizeLineEndings(crlfSql), lfSql);
+    expect(_canonicalizeLineEndings(crSql), lfSql);
+    expect(
+      _canonicalizeLineEndings(indexSql.replaceAll('\n', '\r\n')),
+      contains(indexSql),
+    );
+    expect(
+      _canonicalizeLineEndings(indexSql.replaceAll('\n', '\r')),
+      contains(indexSql),
+    );
+    expect(_canonicalizeLineEndings(spacedSql), spacedSql);
+    expect(
+      _canonicalizeLineEndings(
+        indexSql.replaceFirst('(catalog_food_id)', '(user_id)'),
+      ),
+      isNot(contains(indexSql)),
+    );
 
     final canonicalHash = _canonicalGitBlobHash(lfSql);
     expect(_canonicalGitBlobHash(crlfSql), canonicalHash);
@@ -61,7 +85,7 @@ void main() {
   });
 
   test('hardening migration preserves the exact secure RPC contract', () {
-    final sql = File(hardeningMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(hardeningMigration).toLowerCase();
     final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
     const signature =
         'create or replace function '
@@ -87,7 +111,7 @@ void main() {
   });
 
   test('hardening migration skips timestamp-only identical updates', () {
-    final sql = File(hardeningMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(hardeningMigration).toLowerCase();
     final profileUpsert = sql.indexOf('insert into public.nutrition_profiles');
     final targetUpsert = sql.indexOf('insert into public.nutrition_targets');
     final completion = sql.indexOf('update public.profiles');
@@ -113,7 +137,7 @@ void main() {
   });
 
   test('food schema migration canonical content is pinned', () {
-    final sql = File(foodSchemaMigration).readAsStringSync(encoding: utf8);
+    final sql = _readCanonicalMigration(foodSchemaMigration);
     expect(
       _canonicalGitBlobHash(sql),
       '6e0b2db61ddfb716d286e15366bd54893d397598',
@@ -121,7 +145,7 @@ void main() {
   });
 
   test('catalog source types and provenance are explicitly constrained', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
     expect(
       RegExp(
@@ -148,7 +172,7 @@ void main() {
   });
 
   test('catalog portion provenance is an optional complete pair', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
     expect(
       sql,
@@ -161,7 +185,7 @@ void main() {
   });
 
   test('food schema creates exactly eight collision-free tables', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     final tableNames = RegExp(
       r'^create table public\.([a-z_]+) \($',
       multiLine: true,
@@ -181,7 +205,7 @@ void main() {
       coreMigration,
       appliedMigration,
       hardeningMigration,
-    ].map((path) => File(path).readAsStringSync().toLowerCase()).join('\n');
+    ].map((path) => _readCanonicalMigration(path).toLowerCase()).join('\n');
     for (final tableName in tableNames) {
       expect(
         previousSql,
@@ -209,7 +233,7 @@ void main() {
   });
 
   test('food schema is forward-only, transactional, and seed-free', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     final trimmed = sql.trim();
     expect(trimmed, startsWith('begin;'));
     expect(trimmed, endsWith('commit;'));
@@ -235,9 +259,7 @@ void main() {
   test(
     'food search normalization is stable, internal, and trigger-maintained',
     () {
-      final original = File(
-        foodSchemaMigration,
-      ).readAsStringSync(encoding: utf8);
+      final original = _readCanonicalMigration(foodSchemaMigration);
       final sql = original.toLowerCase();
       final helperStart = sql.indexOf(
         'create function public.normalize_food_search_text',
@@ -303,7 +325,7 @@ void main() {
   );
 
   test('food schema has six updated-at and six normalization triggers', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     final triggerNames = RegExp(
       r'^create trigger ([a-z_]+)$',
       multiLine: true,
@@ -327,7 +349,7 @@ void main() {
   });
 
   test('all eight food tables use RLS with seven SELECT-only policies', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     expect(
       RegExp(
         r'^alter table public\.[a-z_]+ enable row level security;$',
@@ -361,7 +383,7 @@ void main() {
   });
 
   test('food table grants are SELECT-only and receipts remain inaccessible', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     expect(
       RegExp(
         r'^revoke all privileges on table public\.[a-z_]+$',
@@ -394,7 +416,7 @@ void main() {
   test(
     'ownership-preserving foreign keys support controlled account deletion',
     () {
-      final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+      final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
       final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
       expect(
         normalized,
@@ -447,7 +469,7 @@ void main() {
   );
 
   test('meal, source XOR, and selected portion integrity are constrained', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
     expect(sql, contains('constraint food_log_entries_meal_context_valid'));
     expect(
@@ -505,7 +527,7 @@ void main() {
   });
 
   test('nutrition uses bounded fixed decimals and deterministic snapshots', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     expect(sql, isNot(contains('double precision')));
     expect(sql, isNot(contains(' real ')));
     expect(sql, contains('numeric(10, 4)'));
@@ -529,7 +551,7 @@ void main() {
   });
 
   test('food schema defines only query-backed indexes', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     expect(
       RegExp(r'^  constraint [a-z_]+', multiLine: true).allMatches(sql),
       hasLength(89),
@@ -573,7 +595,7 @@ void main() {
   });
 
   test('mutation receipts are server-only and constrained for 4B2', () {
-    final sql = File(foodSchemaMigration).readAsStringSync().toLowerCase();
+    final sql = _readCanonicalMigration(foodSchemaMigration).toLowerCase();
     final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
     expect(normalized, contains('primary key (user_id, idempotency_key)'));
     expect(
@@ -610,7 +632,7 @@ void main() {
   });
 
   test('food schema has balanced static SQL delimiters', () {
-    final sql = File(foodSchemaMigration).readAsStringSync(encoding: utf8);
+    final sql = _readCanonicalMigration(foodSchemaMigration);
     expect(_countOccurrences(sql, r'$function$'), 4);
     expect(_countOccurrences(sql, '('), _countOccurrences(sql, ')'));
     expect(_countOccurrences(sql, 'begin;'), 1);
@@ -623,12 +645,18 @@ int _countOccurrences(String input, String pattern) {
 }
 
 String _canonicalGitBlobHash(String content) {
-  final canonicalContent = content
-      .replaceAll('\r\n', '\n')
-      .replaceAll('\r', '\n');
+  final canonicalContent = _canonicalizeLineEndings(content);
   final contentBytes = utf8.encode(canonicalContent);
   final headerBytes = utf8.encode('blob ${contentBytes.length}\u0000');
   return _sha1Hex(<int>[...headerBytes, ...contentBytes]);
+}
+
+String _readCanonicalMigration(String path) {
+  return _canonicalizeLineEndings(File(path).readAsStringSync(encoding: utf8));
+}
+
+String _canonicalizeLineEndings(String value) {
+  return value.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
 }
 
 String _sha1Hex(List<int> input) {
