@@ -26,10 +26,18 @@ search normalization, updated-at triggers, RLS, and SELECT-only grants. It has
 not been applied or runtime-verified. It creates no catalog rows, search/write
 RPC, client write policy, or client write grant.
 
-4B1 intentionally leaves the application without a food mutation path. Review
-the later 4B2 RPC design before applying 4B1 to development unless a separate
-apply/runtime plan is explicitly approved. The repository remains unlinked to
-Supabase CLI.
+`20260823000100_create_food_search_and_user_food_rpcs.sql` is the Milestone 4B2a
+forward-only migration. It adds exactly three authenticated security-definer
+RPCs for bounded food search and owner-scoped custom-food save/archive. It adds
+no table, seed, direct write grant, or RLS policy. Receipt-backed mutations use
+expected versions and return only resource ID/version/replay state. This
+migration is also unapplied and runtime-unverified; the catalog remains empty
+and food-log mutations remain 4B2b.
+
+Applying 4B1 alone still leaves the application without a mutation path, while
+applying neither migration means no new food path is usable. Review both SQL
+files and the 4B2a manual transaction test plan before any separately approved
+apply/runtime step. The repository remains unlinked to Supabase CLI.
 
 ## Rules
 
@@ -87,6 +95,13 @@ Supabase CLI.
 14. Verify the exact catalog source allowlist, recipe/USDA provenance rules,
     non-null log provenance snapshots, complete optional portion source pair,
     catalog-food FK index, and 16-KiB receipt payload limit.
+15. For 4B2a, verify exactly three public functions, empty search paths,
+    auth-derived owners, repeated catalog/private visibility filters, exact
+    authenticated-only EXECUTE signatures, bounded deterministic search, and no
+    direct table privilege/policy change.
+16. Execute the separate 18-group two-user transaction plan only after approval;
+    verify replay/concurrency, semantic no-ops, version conflicts, portion
+    history, archive behavior, direct-write denial, and full rollback.
 
 ## Static validation
 

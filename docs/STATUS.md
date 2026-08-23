@@ -1,11 +1,11 @@
 # Project Status
 
-- Milestone **4B1 - Food Logging Schema Foundation** is implemented on
-  `feat/milestone-4b-food-schema` from squash-merged master
-  `9b98eba8722a93ab0964e208913e5e23808783ef`. The new
-  `20260822000200_create_food_logging_schema.sql` migration is created but
-  unapplied; PostgreSQL/Supabase runtime verification and all 4B2 RPCs remain
-  pending.
+- Milestone **4B2a - Food Search and Custom-Food RPCs** is implemented on
+  `feat/milestone-4b-food-rpcs` from master
+  `f94df8bcafa2b4954cd9db2b05c53faaa6b50ab2`. The 4B1 schema migration and new
+  `20260823000100_create_food_search_and_user_food_rpcs.sql` migration are both
+  created but unapplied. PostgreSQL/Supabase runtime verification and 4B2b
+  food-log mutation RPCs remain pending.
 - The 3B core migration was manually applied. Trigger creation, 21/21 postflight checks, two-user RLS isolation, and cascade cleanup passed.
 - Flutter now rejects server-side Supabase keys, safely handles auth-stream errors with retry, discards stale session-resolution results by generation and expected user, preserves allow-listed protected deep links through bootstrap, and stops OTP cooldown timers when verification is abandoned or completed.
 - Explicit snake-case serialization uses the existing calculator v2 output and never sends a user ID.
@@ -16,7 +16,7 @@
 - Real development signup, Mailtrap OTP capture, `OtpType.signup` verification, transactional persistence with matching Daily Plan values, Today navigation, and refresh-time session restoration passed without a Welcome flash or Flutter exception.
 - Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during setup. Auth HTTP 5xx/`unexpected_failure` now receives sanitized server-error copy instead of the connection message; real pre-response fetch failures retain the connection copy.
 - Current repository validation passes formatting, analysis with zero issues,
-  all 135 tests (including 20 migration static tests), Flutter Web build, and the
+  all 147 tests (including 32 migration static tests), Flutter Web build, and the
   Wasm dry run.
 - Production SMTP/domain configuration and real-inbox delivery remain deferred; this development verification is not a production-readiness claim.
 - Account deletion/reset, password reset, social/magic-link auth, food/AI runtime features, long-term fitness modules, and Android runtime verification remain out of scope.
@@ -51,10 +51,12 @@
   and `manufacturer_label`; makes recipe/USDA provenance consistent; requires
   non-null log source snapshots; pairs portion provenance; adds the missing
   catalog-food FK index; and caps receipt JSON objects at 16 KiB.
-- Static migration tests now contain 20 checks and pin all four migration hashes.
-  They do not prove SQL parsing, `unaccent` availability, Vietnamese runtime
-  normalization, RLS isolation, cascade execution, or constraint behavior.
-- Next step: review and implement 4B2 search/write RPCs, authoritative snapshot
-  calculation, optimistic versions, idempotency replay behavior, and approved
-  runtime tests. Do not apply 4B1 alone without a separate approval plan, and do
-  not begin catalog import or Flutter food UI before their gates pass.
+- Static migration tests now contain 32 checks and pin all five migration hashes.
+  They verify the 4B2a RPC structure, manual filters, grants, ranking, mutation
+  receipt/version/no-op contracts, and preservation of the 4B1 canonical hash.
+  They do not prove SQL parsing, advisory-lock concurrency, `unaccent` behavior,
+  RLS isolation, or runtime constraint behavior.
+- Next step: review 4B2a and execute its separately approved transactional
+  two-user runtime plan, then implement 4B2b food-log mutation/snapshot RPCs in a
+  later migration. Do not apply either food migration without explicit approval,
+  and do not begin catalog import or Flutter food UI before their gates pass.

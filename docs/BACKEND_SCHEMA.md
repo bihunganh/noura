@@ -11,7 +11,11 @@
 - Food schema migration:
   `supabase/migrations/20260822000200_create_food_logging_schema.sql`
 - Food schema status: created and statically reviewed for Milestone 4B1, but not
-  applied or runtime-verified; the 4B2 search/write RPC migration does not exist
+  applied or runtime-verified
+- Food RPC migration:
+  `supabase/migrations/20260823000100_create_food_search_and_user_food_rpcs.sql`
+- Food RPC status: created and statically reviewed for Milestone 4B2a, but not
+  applied or runtime-verified; food-log mutation RPCs remain for 4B2b
 
 No database password, API key, service-role key, SMTP credential, or publishable
 key is recorded here. The core migration passed trigger creation, 21/21 postflight
@@ -230,9 +234,19 @@ alone would intentionally provide no food mutation path. The two 4B1 helper
 functions are internal, have client EXECUTE revoked, and maintain stored search
 normalization through triggers; availability and Vietnamese behavior of
 `extensions.unaccent` remain pending PostgreSQL runtime verification.
-The server-only receipt request must remain a JSON object no larger than 16 KiB;
-4B2 must construct a minimal canonical payload without tokens, passwords, OTPs,
-or other sensitive identity material.
+The 4B2a migration adds exactly three client RPCs: `search_foods(text, integer,
+integer)`, `save_user_food(uuid, integer, text, text, text, numeric, numeric,
+numeric, numeric, text, numeric, text, numeric, text[], uuid)`, and
+`archive_user_food(uuid, integer, uuid)`. All derive identity from `auth.uid()`,
+use `SECURITY DEFINER` with an empty search path, manually repeat catalog/owner
+filters, revoke execution from all client roles, and grant only their exact
+signatures to `authenticated`. No table grant or RLS policy changes.
+
+Search uses deterministic bounded offset pagination for the approximately
+100-record MVP catalog. Custom-food mutations serialize by owner/idempotency key,
+store a minimal canonical receipt JSON object no larger than 16 KiB, and return
+only resource ID, version, and replay state. Receipt payloads exclude tokens,
+passwords, OTPs, email, arbitrary snapshots, and other sensitive identity data.
 
 ## Migration order
 
@@ -249,5 +263,8 @@ or other sensitive identity material.
 4. `20260822000200_create_food_logging_schema.sql` defines the eight-table 4B1
    food schema, constraints, indexes, normalization triggers, SELECT grants, and
    RLS. It is created but unapplied; no catalog row or RPC is included.
-5. 4B2 must use a later migration for search/write RPCs and runtime verification.
-   Every later schema change must use a new ordered migration.
+5. `20260823000100_create_food_search_and_user_food_rpcs.sql` adds the three
+   authenticated 4B2a search/custom-food lifecycle RPCs. It is created but
+   unapplied and has no catalog seed or table/RLS change.
+6. 4B2b must use a later migration for food-log mutations and runtime
+   verification. Every later schema change must use a new ordered migration.

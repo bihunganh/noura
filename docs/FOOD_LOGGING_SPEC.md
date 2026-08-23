@@ -4,9 +4,10 @@
 
 This began as the Milestone 4A design contract. Milestone 4B1 now has one
 forward-only schema migration implementing the tables, constraints, indexes,
-normalization foundation, read grants, and SELECT RLS described here. That
-migration is not applied or runtime-verified. No Flutter UI, catalog import, or
-search/write RPC is implemented.
+normalization foundation, read grants, and SELECT RLS described here. A second
+unapplied 4B2a migration implements authenticated food search and owner-scoped
+custom-food save/archive RPCs. Neither migration is applied or runtime-verified.
+No Flutter food UI, catalog import, or food-log mutation RPC is implemented.
 
 Milestone 4 covers curated food search, portions, user-created foods, logging,
 meal grouping, daily totals, and diary history. AI recognition, barcode scans,
@@ -150,6 +151,11 @@ where applicable and must not present the value as a medical measurement.
   calories for that serving or 100 g. Empty results offer `Create custom food`.
 - Loading, offline, error, empty, and retry states preserve the query and never
   expose another user's recents or private foods.
+- For the bounded MVP catalog of approximately 100 foods, `search_foods` uses
+  deterministic offset pagination: trimmed query up to 120 characters, limit
+  1-50 (default 20), and offset 0-500 (default 0). This supersedes the earlier
+  cursor proposal for the MVP only. Keyset/cursor pagination must be reconsidered
+  when measured catalog/search scale makes bounded offset unsuitable.
 
 The database design may use PostgreSQL's trusted `unaccent` extension or an
 equivalent reviewed normalization function. The later migration must pin one
@@ -202,15 +208,16 @@ locale-sensitive client behavior alone.
 
 ## Proposed API and write boundary
 
-These names are 4B2 contracts, not implemented functions. 4B1 grants no client
-mutation path:
+The search and custom-food lifecycle names are implemented by the unapplied 4B2a
+migration. Food-log mutation names remain future 4B2b contracts. 4B1 itself
+grants no client mutation path:
 
 | Operation | Boundary | Contract |
 |---|---|---|
 | List diary | Direct owner RLS read | Selected date and entries; domain code sums snapshots against the current target, with paginated history outside the selected day. |
-| Search foods | Read RPC | Normalized query, cursor, locale; derives owner from `auth.uid()` and combines catalog, private foods, and private recents. |
+| Search foods | `search_foods` read RPC | Normalized query plus bounded limit/offset; derives owner from `auth.uid()` and combines published catalog, caller-private foods, and caller-private recents with deterministic ranking. |
 | Read food/portions | RLS read | Authenticated catalog rows or owner-created rows only. |
-| Create/update/archive custom food | Write RPC | No owner parameter; validates basis and nutrients, derives owner, normalizes search values. |
+| Create/update/archive custom food | `save_user_food` / `archive_user_food` write RPCs | No owner parameter; validates basis and nutrients, derives owner, normalizes aliases, preserves portion/log history, uses expected versions and receipt-backed idempotency, and returns only ID/version/replay state. |
 | Create food log | Write RPC | Source ID, grams/portion context, meal/date, optional `consumed_time`, idempotency key; derives owner, enforces the safety envelope, and computes the snapshot. |
 | Update food log | Write RPC | Entry ID, expected version, changed selection/context, optional `consumed_time`, idempotency key; derives owner, distinguishes an unchanged historical date from a move, and replaces the snapshot atomically. |
 | Delete food log | `delete_food_log_entry` write RPC | Entry ID plus expected version; derives owner and returns idempotent success when the caller's entry is already absent so timeout retries can reconcile safely. |
@@ -230,9 +237,26 @@ still required on every exposed table as defense in depth.
   PostgreSQL parsing, extension availability, normalization fixtures, and RLS
   behavior remain pending runtime verification.
 
-### 4B2 - trusted RPCs and runtime security
+### 4B2a - search and custom-food lifecycle (migration created, unapplied)
 
-- Trusted write functions derive `auth.uid()`, calculate snapshots, use a
+- `search_foods` exposes published/non-retired catalog rows, caller-owned
+  non-archived foods, deterministic aliases/default portions, and deduplicated
+  caller recents. It never returns an owner ID.
+- `save_user_food` creates version 1 server-side or updates the locked owner row.
+  Per-100-g declarations may have one optional default portion; serving-basis
+  declarations automatically use the declared serving as the default. Aliases
+  are capped at 20 and compared as a normalized set. Semantic no-ops leave the
+  food, aliases, portion, version, and update timestamp unchanged.
+- `archive_user_food` soft-archives the current owner version and never removes
+  aliases, portions, or history. Both mutations use canonical receipts and
+  transaction advisory locks and return ID/version/replay state only.
+- The migration is statically verified. PostgreSQL parsing, concurrency,
+  grants/RLS behavior, normalization fixtures, and two-user isolation remain in
+  the separate manual runtime plan and are not claimed as passed.
+
+### 4B2b - food-log mutations and runtime security
+
+- Future trusted log functions derive `auth.uid()`, calculate snapshots, use a
   controlled search path, expose only required execution, and are retry-safe.
 - Static checks and separately approved two-user runtime tests cover catalog
   read-only behavior, private foods/logs, cross-user denial, snapshot integrity,

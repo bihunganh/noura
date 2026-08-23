@@ -93,7 +93,7 @@ false rejection near timezone boundaries and is not exact local-date enforcement
 | `Recipe` | `userId` UUID required; `name` text required; `yieldServings` decimal required | Account-owned; yield greater than zero; aggregates ingredients deterministically. |
 | `RecipeIngredient` | `recipeId`, `foodId` UUID required; `grams` decimal required/g; `position` integer required | Account-owned through recipe; many ingredients to recipe; grams > 0; unique position. |
 | `FoodLogEntry` | `id`, immutable owner, `diary_date`, `meal_kind`, conditional `meal_number`, optional `consumed_time`, exactly one catalog/user food reference, portion context, grams, immutable per-100-g and calculated snapshot, version and server audit timestamps | Owner-only; meal 1-8 or Snack invariant; 0 < grams <= 5,000; trusted boundary computes finite nonnegative snapshots; source edits never rewrite history. Idempotency is recorded separately. |
-| `FoodMutationReceipt` | `user_id`, UUID `idempotency_key`, operation, canonical request JSON, optional result ID/version, server `created_at` | Server-only/default-deny ledger reserved for 4B2 replay checks; request JSON is an object capped at 16 KiB and must exclude credentials; no client policy/grant and no scheduled cleanup in 4B1. |
+| `FoodMutationReceipt` | `user_id`, UUID `idempotency_key`, operation, canonical request JSON, optional result ID/version, server `created_at` | Server-only/default-deny ledger used by 4B2a custom-food mutations; request JSON is an object capped at 16 KiB and excludes credentials/identity data. Same owner/key/operation/payload replays the stored ID/version; mismatched reuse is rejected. No client policy/grant or scheduled cleanup. |
 | `DailyNutritionSummary` | Selected user/date target plus summed snapshot kcal/protein/carbohydrate/fat | Derived for MVP, not a materialized source of truth. A cache/table requires measured need and must remain recomputable from entries. |
 | `WeightEntry` | `userId` UUID required; `measuredAt` timestamp required; `weightKg` decimal required/kg; `note` optional | Account-owned; positive plausible weight; deterministic ordering. |
 | `MealImage` | `userId` UUID required; `storagePath` text required; `mimeType`, `byteSize`, `imageHash` required; `retentionUntil` optional | Account-owned private storage; allowlisted MIME/size; path cannot grant public access. |
@@ -108,6 +108,8 @@ analysis 1:N items/corrections. Foods 1:N aliases/servings and appear in
 recipe/meal items. These future tables are not created by Milestone 3B, and
 their deletion/retention policy must be decided before implementation. The eight
 4B1 food tables above are the exception: their SQL exists but remains unapplied.
+The 4B2a search/custom-food functions also exist only as an unapplied migration;
+they add no entity or direct table privilege.
 
 ## Future goal architecture (documentation only)
 

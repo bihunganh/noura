@@ -92,5 +92,9 @@ materialized recent-food table is planned without measured evidence.
 Search normalization is stored in dedicated columns maintained by an internal
 trigger. The helper is `STABLE` because `unaccent` is `STABLE`; it is not used in
 an expression index or falsely marked `IMMUTABLE`. 4B1 intentionally creates no
-search/write RPC and no client write policy or grant. 4B2 remains the reviewed
-mutation boundary, while the catalog and its manifest remain empty until 4C.
+search/write RPC and no client write policy or grant. The unapplied 4B2a
+migration supplies the reviewed search/custom-food boundary as three
+authenticated security-definer functions. Search manually combines visible
+catalog rows with owner-scoped private rows/recents; mutations use owner/version
+checks and a server-only receipt ledger. Food-log mutations remain 4B2b, while
+the catalog and its manifest remain empty until 4C.

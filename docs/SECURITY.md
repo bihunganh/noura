@@ -264,10 +264,10 @@ revoked from `PUBLIC`, `anon`, and `authenticated`; neither new helper is
 The receipt payload is reserved for canonical mutation parameters required for
 replay comparison, must be a JSON object no larger than 16 KiB, and must never
 contain credentials, tokens, passwords, OTPs, or identity artifacts. The database
-size constraint is defense-in-depth; 4B2 must still construct the smallest
-canonical payload it needs.
-4B2 must implement same-key/same-payload replay and reject same-key/different-
-payload calls. Retention cleanup remains a future operational policy.
+size constraint is defense-in-depth. The unapplied 4B2a mutation RPCs construct
+only normalized mutation parameters, enforce the bound before insert, replay a
+same-operation/same-payload receipt, and reject different reuse. Retention
+cleanup remains a future operational policy.
 
 Profile deletion cascades to private foods, logs, and receipts. Child aliases and
 portions cascade from their private food. The deferred log-to-private-food
@@ -278,12 +278,35 @@ The catalog-food FK has a dedicated partial index beginning with
 `catalog_food_id`; the owner-first recent-food index remains for its separate
 query purpose.
 
-Do not apply 4B1 to the development database before 4B2 design review unless a
-separate apply plan is explicitly approved. Runtime verification must cover
+## Milestone 4B2a function boundary (unapplied)
+
+`search_foods`, `save_user_food`, and `archive_user_food` are the only public
+functions in the migration. Each derives identity exclusively from `auth.uid()`,
+rejects a null identity, uses `SECURITY DEFINER` plus `SET search_path = ''`, and
+fully qualifies critical objects. Search explicitly requires published,
+non-retired catalog foods and caller-owned, non-archived private foods; alias,
+portion, and recent-log reads repeat corresponding parent/owner filters.
+
+Both mutations use a transaction-scoped advisory lock derived from caller UUID
+and idempotency UUID only for serialization. Authorization is independently
+checked on every owner row. The receipt and mutation share the outer transaction,
+so failure rolls both back. All exact signatures revoke EXECUTE from `PUBLIC`,
+`anon`, and `authenticated` before granting only to `authenticated`; direct
+table grants and all 4B1 RLS policies remain unchanged.
+
+Sanitized SQLSTATE categories are `28000` authentication, `22023` validation,
+`P0002` unavailable resource, `40001` stale version, `23505` idempotency-key
+conflict, and `55000` archived resource. Cross-user and missing resources use the
+same unavailable response. Flutter mapping is intentionally deferred.
+
+Do not apply 4B1 or 4B2a to the development database without a separately
+approved apply plan. Runtime verification must cover
 the `extensions` schema, `unaccent` availability/installability and placement,
 existing-extension schema conflicts, exact Vietnamese normalization, all
 constraints and indexes, seven-policy visibility, cross-user denial,
 default-deny receipts, function privileges, and the complete account cascade.
+It must also execute the documented 4B2a two-user, search-ranking, pagination,
+version/no-op, archive, advisory-lock/replay, and rollback transaction plan.
 
 ## Primary references
 
@@ -292,4 +315,5 @@ default-deny receipts, function privileges, and the complete account cascade.
 - [Supabase Column Level Security](https://supabase.com/docs/guides/database/postgres/column-level-security)
 - [PostgreSQL `GRANT`](https://www.postgresql.org/docs/current/sql-grant.html)
 - [PostgreSQL `CREATE FUNCTION`](https://www.postgresql.org/docs/current/sql-createfunction.html)
+- [PostgreSQL advisory locks](https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS)
 - [PostgreSQL numeric types](https://www.postgresql.org/docs/current/datatype-numeric.html)
