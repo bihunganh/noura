@@ -94,14 +94,16 @@
 - The forward-only, unapplied 4B2a migration implements exactly authenticated
   `search_foods`, `save_user_food`, and `archive_user_food`; no applied migration
   is edited, no table/RLS/grant foundation changes, and no catalog seed is added.
-- Static tests pin the fifth canonical migration hash and verify empty search
-  paths, auth-derived identity, manual catalog/owner filters, bounded offset
-  pagination, deterministic ranking/recents/default portions, exact EXECUTE
-  grants, server-derived nutrition, version/no-op/portion/alias behavior, receipt
-  replay locks, soft archive, outer transaction, and absence of credentials.
-- The separate manual plan covers two-user fixtures and 18 transaction groups.
-  PostgreSQL parsing/execution, concurrency, RLS/grants, and normalization are
-  still pending; no runtime pass or Supabase apply is claimed.
+- Supporting static tests pin the fifth canonical migration hash and isolate
+  each function to check empty search paths, auth-derived identity, exact EXECUTE
+  ACLs, branch-local catalog/owner filters, deterministic ordering, normalized
+  input guards, owner/version checks, and receipt boundaries. These checks do not
+  prove PostgreSQL behavior.
+- The separate manual plan covers two-user fixtures, 18 transaction groups,
+  explicit two-session races, stable tie-heavy pagination, normalized-empty
+  inputs, and representative query plans. PostgreSQL parsing/execution,
+  concurrency, RLS/grants, and normalization are still pending; no runtime pass
+  or Supabase apply is claimed.
 - A later 4B2b migration implements custom-food log create/update/delete and
   authoritative snapshots; it is not included in 4B2a.
 - Every exposed table has explicit grants/RLS. Two-user tests prove catalog

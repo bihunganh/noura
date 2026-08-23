@@ -15,6 +15,7 @@ void main() {
   const foodRpcMigration =
       'supabase/migrations/'
       '20260823000100_create_food_search_and_user_food_rpcs.sql';
+  const foodRpcRuntimePlan = 'docs/SUPABASE_4B2A_RUNTIME_TEST_PLAN.md';
 
   test('onboarding RPC migration has the controlled transaction boundary', () {
     final sql = _readCanonicalMigration(appliedMigration).toLowerCase();
@@ -646,7 +647,7 @@ void main() {
     final sql = _readCanonicalMigration(foodRpcMigration);
     expect(
       _canonicalGitBlobHash(sql),
-      '1846b49fc9281cfc620c60e4df34b5c6f66307a5',
+      'e4adf8c82380af59eeda35b4aa9e68254abe8d21',
     );
     expect(
       _canonicalGitBlobHash(_readCanonicalMigration(foodSchemaMigration)),
@@ -665,23 +666,24 @@ void main() {
       'save_user_food',
       'archive_user_food',
     ]);
-    expect(
-      RegExp(r'^security definer$', multiLine: true).allMatches(sql),
-      hasLength(3),
+    _expectControlledFoodRpc(
+      sql,
+      name: 'search_foods',
+      signature: 'text, integer, integer',
     );
-    expect(
-      RegExp(r"^set search_path = ''$", multiLine: true).allMatches(sql),
-      hasLength(3),
+    _expectControlledFoodRpc(
+      sql,
+      name: 'save_user_food',
+      signature:
+          'uuid, integer, text, text, text, numeric, numeric, numeric, '
+          'numeric, text, numeric, text, numeric, text[], uuid',
     );
-    expect(
-      RegExp(r'v_user_id uuid := auth\.uid\(\);').allMatches(sql),
-      hasLength(3),
+    _expectControlledFoodRpc(
+      sql,
+      name: 'archive_user_food',
+      signature: 'uuid, integer, uuid',
     );
     expect(sql, isNot(contains('p_user_id')));
-    expect(sql, contains('from public.catalog_foods as food'));
-    expect(sql, contains('from public.user_foods as food'));
-    expect(sql, contains('from public.food_mutation_receipts as receipt'));
-    expect(sql, contains('pg_catalog.pg_advisory_xact_lock'));
   });
 
   test('food RPC execute privileges are exact and authenticated-only', () {
@@ -721,10 +723,7 @@ void main() {
 
   test('food search is bounded, normalized, and manually scoped', () {
     final sql = _readCanonicalMigration(foodRpcMigration).toLowerCase();
-    final searchSql = sql.substring(
-      0,
-      sql.indexOf('create function public.save_user_food'),
-    );
+    final searchSql = _extractFoodRpcFunction(sql, 'search_foods');
     expect(searchSql, contains("p_query text default ''"));
     expect(searchSql, contains('p_limit integer default 20'));
     expect(searchSql, contains('p_offset integer default 0'));
@@ -738,16 +737,19 @@ void main() {
     expect(searchSql, contains('food.retired_at is null'));
     expect(searchSql, contains('food.user_id = v_user_id'));
     expect(searchSql, contains('food.archived_at is null'));
+    expect(
+      RegExp(r'entry\.user_id = v_user_id').allMatches(searchSql),
+      hasLength(2),
+    );
+    expect(searchSql, contains("recent.recent_source_kind = 'catalog'"));
+    expect(searchSql, contains("recent.recent_source_kind = 'user'"));
     expect(searchSql, isNot(contains('execute ')));
     expect(searchSql, isNot(contains('pg_trgm')));
   });
 
   test('food search deduplicates recents and ranks deterministically', () {
     final sql = _readCanonicalMigration(foodRpcMigration).toLowerCase();
-    final searchSql = sql.substring(
-      0,
-      sql.indexOf('create function public.save_user_food'),
-    );
+    final searchSql = _extractFoodRpcFunction(sql, 'search_foods');
     expect(searchSql, contains('group by entry.catalog_food_id'));
     expect(searchSql, contains('group by entry.user_food_id'));
     expect(
@@ -766,16 +768,24 @@ void main() {
     );
     expect(searchSql, contains('ranked.candidate_source_kind'));
     expect(searchSql, contains('ranked.candidate_food_id'));
+    expect(
+      _normalizeSqlWhitespace(searchSql),
+      contains(
+        'order by ranked.candidate_match_rank, '
+        '(ranked.recent_logged_at is not null) desc, '
+        'ranked.recent_logged_at desc nulls last, '
+        'public.normalize_food_search_text('
+        'ranked.candidate_display_name), '
+        'ranked.candidate_source_kind, ranked.candidate_food_id',
+      ),
+    );
     expect(searchSql, contains('limit p_limit'));
     expect(searchSql, contains('offset p_offset'));
   });
 
   test('food search uses one deterministic active default portion', () {
     final sql = _readCanonicalMigration(foodRpcMigration).toLowerCase();
-    final searchSql = sql.substring(
-      0,
-      sql.indexOf('create function public.save_user_food'),
-    );
+    final searchSql = _extractFoodRpcFunction(sql, 'search_foods');
     expect(
       RegExp(r'and food_portion\.is_active').allMatches(searchSql),
       hasLength(2),
@@ -845,10 +855,7 @@ void main() {
 
   test('save user food derives nutrition and canonicalizes aliases', () {
     final sql = _readCanonicalMigration(foodRpcMigration).toLowerCase();
-    final saveSql = sql.substring(
-      sql.indexOf('create function public.save_user_food'),
-      sql.indexOf('create function public.archive_user_food'),
-    );
+    final saveSql = _extractFoodRpcFunction(sql, 'save_user_food');
     expect(saveSql, contains("v_basis not in ('per_100g', 'serving')"));
     expect(saveSql, contains('v_declared_calories * 100 / v_serving_grams'));
     expect(saveSql, contains('v_calories_per_100g > 2000'));
@@ -856,6 +863,36 @@ void main() {
     expect(saveSql, contains('pg_catalog.cardinality(p_aliases), 0) > 20'));
     expect(saveSql, contains('group by public.normalize_food_search_text'));
     expect(saveSql, contains('order by alias_value.normalized_alias'));
+    expect(saveSql, contains('v_normalized_display_name'));
+    expect(saveSql, contains('v_normalized_brand'));
+    expect(saveSql, contains('v_default_normalized_label'));
+    expect(saveSql, contains('v_normalized_alias'));
+    expect(
+      saveSql,
+      contains(
+        'pg_catalog.char_length(v_normalized_display_name) '
+        'not between 1 and 320',
+      ),
+    );
+    expect(
+      saveSql,
+      contains(
+        'pg_catalog.char_length(v_normalized_brand) not between 1 and 240',
+      ),
+    );
+    expect(
+      saveSql,
+      contains(
+        'pg_catalog.char_length(v_default_normalized_label) '
+        'not between 1 and 160',
+      ),
+    );
+    expect(
+      saveSql,
+      contains(
+        'pg_catalog.char_length(v_normalized_alias) not between 1 and 320',
+      ),
+    );
     expect(
       saveSql,
       contains("'aliases', pg_catalog.to_jsonb(v_normalized_aliases)"),
@@ -863,14 +900,51 @@ void main() {
     expect(saveSql, contains("'alternate'"));
     expect(saveSql, isNot(contains('p_calories_per_100g')));
     expect(saveSql, isNot(contains('p_normalized')));
+    final normalizedGuard = saveSql.indexOf(
+      'pg_catalog.char_length(v_normalized_display_name)',
+    );
+    final advisoryLock = saveSql.indexOf('pg_catalog.pg_advisory_xact_lock(');
+    final firstDomainWrite = saveSql.indexOf('insert into public.user_foods');
+    expect(normalizedGuard, greaterThan(0));
+    expect(advisoryLock, greaterThan(normalizedGuard));
+    expect(firstDomainWrite, greaterThan(advisoryLock));
+  });
+
+  test('food RPC runtime plan covers review regression fixtures', () {
+    final plan = _normalizeSqlWhitespace(
+      _readCanonicalMigration(foodRpcRuntimePlan).toLowerCase(),
+    );
+    for (final whitespaceFixture in <String>[
+      r"e'\t'",
+      r"e'\n'",
+      r"e'\r\n'",
+      'mixed tabs/spaces/newlines',
+      'unicode whitespace',
+    ]) {
+      expect(plan, contains(whitespaceFixture));
+    }
+    for (final concurrencyCase in <String>[
+      'concurrent identical creates',
+      'different save payloads',
+      'save and archive',
+      'two different keys',
+      'save versus archive',
+    ]) {
+      expect(plan, contains(concurrencyCase));
+    }
+    expect(plan, contains('function-acl denial `42501`'));
+    expect(plan, contains('private exact `apple`'));
+    expect(plan, contains('catalog contains `pineapple`'));
+    expect(plan, contains('no duplicates'));
+    expect(plan, contains('no missing rows'));
+    expect(plan, contains('explain (analyze, buffers)'));
+    expect(plan, contains('no receipt'));
+    expect(plan, contains('same idempotency uuid'));
   });
 
   test('save user food is owner/version scoped and preserves no-ops', () {
     final sql = _readCanonicalMigration(foodRpcMigration).toLowerCase();
-    final saveSql = sql.substring(
-      sql.indexOf('create function public.save_user_food'),
-      sql.indexOf('create function public.archive_user_food'),
-    );
+    final saveSql = _extractFoodRpcFunction(sql, 'save_user_food');
     expect(saveSql, contains('food.user_id = v_user_id'));
     expect(saveSql, contains('for update;'));
     expect(saveSql, contains("message = 'resource unavailable'"));
@@ -884,14 +958,12 @@ void main() {
     expect(saveSql, contains('else\n      result_version := v_food.version;'));
     expect(saveSql, contains('if v_aliases_changed then'));
     expect(saveSql, contains('if v_portion_changed then'));
+    _expectReceiptMutationBoundary(saveSql, 'save_user_food');
   });
 
   test('default portions are deactivated or reused without hard deletion', () {
     final sql = _readCanonicalMigration(foodRpcMigration).toLowerCase();
-    final saveSql = sql.substring(
-      sql.indexOf('create function public.save_user_food'),
-      sql.indexOf('create function public.archive_user_food'),
-    );
+    final saveSql = _extractFoodRpcFunction(sql, 'save_user_food');
     expect(saveSql, contains('is_default = false'));
     expect(saveSql, contains('is_active = false'));
     expect(
@@ -906,9 +978,7 @@ void main() {
 
   test('archive is owner/version scoped, soft, and repeatable', () {
     final sql = _readCanonicalMigration(foodRpcMigration).toLowerCase();
-    final archiveSql = sql.substring(
-      sql.indexOf('create function public.archive_user_food'),
-    );
+    final archiveSql = _extractFoodRpcFunction(sql, 'archive_user_food');
     expect(archiveSql, contains('food.user_id = v_user_id'));
     expect(archiveSql, contains('v_food.version <> p_expected_version'));
     expect(archiveSql, contains('if v_food.archived_at is null then'));
@@ -922,6 +992,7 @@ void main() {
       isNot(contains('delete from public.user_food_portions')),
     );
     expect(archiveSql, isNot(contains('update public.food_log_entries')));
+    _expectReceiptMutationBoundary(archiveSql, 'archive_user_food');
   });
 
   test('food RPC migration is transactional, seed-free, and balanced', () {
@@ -949,6 +1020,65 @@ void main() {
     expect(lowerSql, isNot(contains('pg_catalog.coalesce')));
     expect(lowerSql, isNot(contains('pg_catalog.nullif')));
   });
+}
+
+String _extractFoodRpcFunction(String sql, String name) {
+  final startMarker = 'create function public.$name(';
+  final start = sql.indexOf(startMarker);
+  expect(start, greaterThanOrEqualTo(0), reason: name);
+  final end = sql.indexOf(r'$function$;', start);
+  expect(end, greaterThan(start), reason: name);
+  return sql.substring(start, end + r'$function$;'.length);
+}
+
+void _expectControlledFoodRpc(
+  String sql, {
+  required String name,
+  required String signature,
+}) {
+  final functionSql = _extractFoodRpcFunction(sql, name);
+  expect(functionSql, contains('security definer'), reason: name);
+  expect(functionSql, contains("set search_path = ''"), reason: name);
+  expect(functionSql, contains('v_user_id uuid := auth.uid();'), reason: name);
+  expect(functionSql, contains('if v_user_id is null then'), reason: name);
+  expect(functionSql, contains("errcode = '28000'"), reason: name);
+
+  final normalizedSql = _normalizeSqlWhitespace(sql);
+  final exactSignature = 'public.$name($signature)';
+  expect(
+    normalizedSql,
+    contains(
+      'revoke execute on function $exactSignature '
+      'from public, anon, authenticated;',
+    ),
+    reason: name,
+  );
+  expect(
+    normalizedSql,
+    contains('grant execute on function $exactSignature to authenticated;'),
+    reason: name,
+  );
+}
+
+void _expectReceiptMutationBoundary(String functionSql, String operation) {
+  expect(functionSql, contains('pg_catalog.pg_advisory_xact_lock('));
+  expect(functionSql, contains('pg_catalog.hashtext(v_user_id::text)'));
+  expect(functionSql, contains('pg_catalog.hashtext(p_idempotency_key::text)'));
+  expect(functionSql, contains('receipt.user_id = v_user_id'));
+  expect(functionSql, contains('receipt.idempotency_key = p_idempotency_key'));
+  expect(functionSql, contains("v_receipt.operation = '$operation'"));
+  expect(functionSql, contains('v_receipt.request_payload = v_payload'));
+  expect(functionSql, contains("errcode = '23505'"));
+  expect(functionSql, contains('insert into public.food_mutation_receipts'));
+  expect(functionSql, contains("'$operation'"));
+}
+
+String _normalizeSqlWhitespace(String sql) {
+  return sql
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceAll(RegExp(r'\(\s+'), '(')
+      .replaceAll(RegExp(r'\s+\)'), ')')
+      .trim();
 }
 
 int _countOccurrences(String input, String pattern) {

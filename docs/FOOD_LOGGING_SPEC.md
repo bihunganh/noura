@@ -141,9 +141,22 @@ where applicable and must not present the value as a medical measurement.
   `phở`, `pho`, and `beef pho` must resolve to the same curated record.
 - Canonical text remains human-readable; normalized text is a separate indexed
   search field. Vietnamese names are not replaced with guessed translations.
-- Empty query shows owner-scoped recently logged foods. Non-empty ranking is:
-  recent exact match, canonical/localized exact match, alias exact/prefix match,
-  other curated matches, then owner-created foods.
+- Empty query shows owner-scoped recently logged foods. Non-empty search uses
+  source-neutral match strength: a stronger match ranks ahead of a weaker match
+  whether the food is catalog or owner-created. The seven tiers are, in order:
+
+    1. a recent canonical-name or alias exact match;
+    2. a non-recent canonical-name exact match;
+    3. a non-recent alias exact match;
+    4. a canonical-name prefix match;
+    5. an alias prefix match;
+    6. a brand exact or prefix match;
+    7. any canonical-name, alias, or brand substring match.
+- After match tier, ties are ordered by recent status, latest owner-scoped
+  `logged_at`, normalized canonical display name, source kind (`catalog` before
+  `user` by ascending text order), and stable food UUID. Thus recency cannot
+  promote a prefix/substring above an exact tier, and unchanged data produces
+  identical ordering.
 - Recently logged foods are derived from `food_log_entries` using the latest
   owner entry per food. No materialized recent-food table is justified for the
   MVP; revisit only with measured performance evidence.
@@ -156,6 +169,12 @@ where applicable and must not present the value as a medical measurement.
   1-50 (default 20), and offset 0-500 (default 0). This supersedes the earlier
   cursor proposal for the MVP only. Keyset/cursor pagination must be reconsidered
   when measured catalog/search scale makes bounded offset unsuitable.
+- The current `left`/`strpos` prefix and substring expressions are intentionally
+  accepted only for the small MVP catalog and bounded per-user private data.
+  Existing B-tree indexes do not efficiently serve every substring predicate.
+  Runtime review must capture `EXPLAIN (ANALYZE, BUFFERS)` at representative
+  sizes; trigram/full-text redesign remains deferred until measurements justify
+  the added schema and operational cost.
 
 The database design may use PostgreSQL's trusted `unaccent` extension or an
 equivalent reviewed normalization function. The later migration must pin one
@@ -247,12 +266,18 @@ still required on every exposed table as defense in depth.
   declarations automatically use the declared serving as the default. Aliases
   are capped at 20 and compared as a normalized set. Semantic no-ops leave the
   food, aliases, portion, version, and update timestamp unchanged.
+- Searchable display name, supplied brand, aliases, and default/declared-serving
+  portion labels are trimmed and validated with the same 4B1 normalization
+  helper before locking or writing. Supplied normalized-empty text and normalized
+  values outside the 4B1 bounds fail with `22023`, create no receipt, and cannot
+  partially mutate domain rows.
 - `archive_user_food` soft-archives the current owner version and never removes
   aliases, portions, or history. Both mutations use canonical receipts and
   transaction advisory locks and return ID/version/replay state only.
-- The migration is statically verified. PostgreSQL parsing, concurrency,
-  grants/RLS behavior, normalization fixtures, and two-user isolation remain in
-  the separate manual runtime plan and are not claimed as passed.
+- Supporting static checks cover migration structure and scoped invariants.
+  PostgreSQL parsing, concurrency, grants/RLS behavior, normalization fixtures,
+  query plans, and two-user isolation remain in the separate manual runtime plan
+  and are not claimed as passed.
 
 ### 4B2b - food-log mutations and runtime security
 

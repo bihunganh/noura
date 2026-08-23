@@ -243,10 +243,18 @@ filters, revoke execution from all client roles, and grant only their exact
 signatures to `authenticated`. No table grant or RLS policy changes.
 
 Search uses deterministic bounded offset pagination for the approximately
-100-record MVP catalog. Custom-food mutations serialize by owner/idempotency key,
-store a minimal canonical receipt JSON object no larger than 16 KiB, and return
-only resource ID, version, and replay state. Receipt payloads exclude tokens,
+100-record MVP catalog. Its seven source-neutral match tiers include the explicit
+recent-exact tier; remaining ties use recent status/time, normalized name,
+source kind, and stable ID as detailed in `FOOD_LOGGING_SPEC.md`.
+Prefix/substring expressions do not fully use the B-tree
+indexes, so the approved runtime plan captures representative query plans rather
+than claiming indefinite scale. Custom-food mutations validate normalized
+searchable text before locking, serialize by owner/idempotency key, store a
+minimal canonical receipt JSON object no larger than 16 KiB, and return only
+resource ID, version, and replay state. Receipt payloads exclude tokens,
 passwords, OTPs, email, arbitrary snapshots, and other sensitive identity data.
+Anon/PUBLIC invocation is denied by function ACL with `42501`; `28000` remains
+the executable-context null-identity defense inside each body.
 
 ## Migration order
 

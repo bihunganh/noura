@@ -16,7 +16,7 @@
 - Real development signup, Mailtrap OTP capture, `OtpType.signup` verification, transactional persistence with matching Daily Plan values, Today navigation, and refresh-time session restoration passed without a Welcome flash or Flutter exception.
 - Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during setup. Auth HTTP 5xx/`unexpected_failure` now receives sanitized server-error copy instead of the connection message; real pre-response fetch failures retain the connection copy.
 - Current repository validation passes formatting, analysis with zero issues,
-  all 147 tests (including 32 migration static tests), Flutter Web build, and the
+  all 148 tests (including 33 migration static tests), Flutter Web build, and the
   Wasm dry run.
 - Production SMTP/domain configuration and real-inbox delivery remain deferred; this development verification is not a production-readiness claim.
 - Account deletion/reset, password reset, social/magic-link auth, food/AI runtime features, long-term fitness modules, and Android runtime verification remain out of scope.
@@ -51,12 +51,16 @@
   and `manufacturer_label`; makes recipe/USDA provenance consistent; requires
   non-null log source snapshots; pairs portion provenance; adds the missing
   catalog-food FK index; and caps receipt JSON objects at 16 KiB.
-- Static migration tests now contain 32 checks and pin all five migration hashes.
-  They verify the 4B2a RPC structure, manual filters, grants, ranking, mutation
-  receipt/version/no-op contracts, and preservation of the 4B1 canonical hash.
-  They do not prove SQL parsing, advisory-lock concurrency, `unaccent` behavior,
-  RLS isolation, or runtime constraint behavior.
-- Next step: review 4B2a and execute its separately approved transactional
-  two-user runtime plan, then implement 4B2b food-log mutation/snapshot RPCs in a
+- Static migration tests now contain 33 checks and pin all five migration hashes.
+  The 4B2a checks now isolate each function and assert its security/ACL boundary,
+  branch-local owner filters, ordering, normalized-input guards, version checks,
+  and receipt behavior while preserving the 4B1 canonical hash. They remain
+  supporting evidence and do not prove SQL parsing, advisory-lock concurrency,
+  `unaccent` behavior, RLS isolation, or runtime constraint behavior.
+- The 4B2a review patch aligns source-neutral ranking, rejects normalized-empty
+  searchable mutation text before locking, documents anon `42501` versus the
+  body-only `28000` defense, and expands two-session race, pagination, and query-
+  plan coverage. Next step is the separately approved transactional two-user
+  runtime plan, then 4B2b food-log mutation/snapshot RPCs in a
   later migration. Do not apply either food migration without explicit approval,
   and do not begin catalog import or Flutter food UI before their gates pass.

@@ -29,7 +29,7 @@ The server creates or propagates `X-Request-ID`; logs must not contain secrets o
 | Sign out `POST /auth/signout` | Auth token | Revokes current session; `204` semantics in envelope optional. |
 | User profile `GET/PUT /me/profile` | PUT `UserProfile` fields | Account-owned profile; validate dates and positive measures. |
 | Nutrition goal `GET/PUT /me/nutrition-goal` | Goal inputs/targets | Server returns formula version and numeric targets. |
-| Food search `GET /foods?q=&cursor=&locale=` | Query, filters, cursor | Ranked curated/private foods, owner-only recent boost, serving preview, provenance, next cursor. |
+| Food search `GET /foods?q=&limit=&offset=` | Query plus bounded limit/offset | Source-neutral ranked catalog/private foods, owner-only recent boost, serving preview, and deterministic offset pages. |
 | Diary CRUD `/me/food-log-entries` | Date range or trusted mutation payload | Caller-owned immutable snapshots grouped by Meal 1-8/Snack; create/update recalculates server-side. |
 | Weight CRUD `/me/weight-entries` | Range or `{measuredAt,weightKg,note?}` | Sorted account-owned entries; one stable ID per entry. |
 | Image upload `POST /me/meal-images/upload-intent` | MIME type, byte size, hash | Short-lived signed upload target and image ID; validate size/type. |
@@ -63,7 +63,7 @@ so no client food mutation path is currently usable.
 
 | Operation | Proposed input | Proposed result and guarantees |
 |---|---|---|
-| `search_foods` read RPC | `p_query` (default empty), `p_limit` (default 20), `p_offset` (default 0) | Published catalog and caller-owned private results, one row per source/food, owner-only recents, deterministic ranks and bounded offset pagination. Limit is 1-50, offset 0-500, and query length at most 120. |
+| `search_foods` read RPC | `p_query` (default empty), `p_limit` (default 20), `p_offset` (default 0) | Published catalog and caller-owned private results, one row per source/food, owner-only recents, source-neutral match tiers, deterministic tie-breakers, and bounded offset pagination. Limit is 1-50, offset 0-500, and query length at most 120. The authoritative seven tiers and exact tie-break order are in `FOOD_LOGGING_SPEC.md`. |
 | Diary read | `diary_date` | Owner entries with immutable snapshots plus derived calorie/macro totals and current target context. |
 | `save_user_food` write RPC | Optional existing ID/version, name/brand, declaration basis and declared nutrients, serving/default portion fields, aliases, idempotency UUID | Creates or semantically updates only the caller's private food, derives per-100-g values, reconciles aliases/default portion, and never rewrites log snapshots. |
 | `archive_user_food` write RPC | Food ID, expected version, idempotency UUID | Owner-only soft archive; an already-archived current version is a no-op and logged snapshots remain intact. |
@@ -94,9 +94,16 @@ the stored result; key reuse with another operation or payload is rejected.
 Serving-basis foods derive their declared serving as the default portion and
 therefore require the optional default fields to be null. Aliases are trimmed,
 normalized, deduplicated, sorted for receipt comparison, and capped at 20.
+Display name, any supplied brand, aliases, and portion labels must also normalize
+to non-empty values within the corresponding 4B1 normalized-column bounds;
+invalid normalized text fails with `22023` before locking, mutation, or receipt
+creation. A null brand remains valid, but a supplied blank/whitespace-only brand
+is invalid rather than silently converted to null.
 
-Database SQLSTATE mapping proposed for the later Flutter adapter is: `28000`
-authentication required, `22023` invalid input, `P0002` resource unavailable,
-`40001` stale version, `23505` idempotency-key conflict, and `55000` archived
-food unavailable. Messages are sanitized; adapters must map categories rather
-than expose raw database details.
+Database SQLSTATE mapping proposed for the later Flutter adapter is: `42501` for
+anon/PUBLIC function-ACL denial, `28000` for the function-body null-identity
+defense in an otherwise executable context, `22023` invalid input, `P0002`
+resource unavailable, `40001` stale version, `23505` idempotency-key conflict,
+and `55000` archived food unavailable. An anon call cannot reach the body because
+EXECUTE remains revoked. Messages are sanitized; adapters must map categories
+rather than expose raw database details.

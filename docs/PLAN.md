@@ -49,8 +49,10 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
 - **4B2a search and custom-food lifecycle:** Implemented on
   `feat/milestone-4b-food-rpcs` as one unapplied migration with authenticated
   bounded search, owner-only custom-food save/archive, optimistic versions,
-  semantic no-ops, and receipt-backed replay. Static tests and a future manual
-  runtime plan are included; no Supabase apply/runtime pass is claimed.
+  semantic no-ops, pre-lock normalized-text validation, source-neutral ranking,
+  and receipt-backed replay. Structural static checks and a future manual
+  concurrency/pagination/query-plan runtime plan are included; no Supabase
+  apply/runtime pass is claimed.
 - **4B2b food-log mutations and runtime security:** Not started. Add trusted log
   create/update/delete RPCs with authoritative snapshots/date/meal validation,
   then execute separately approved PostgreSQL/RLS runtime verification for the

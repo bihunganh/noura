@@ -347,21 +347,16 @@ declare
   v_user_id uuid := auth.uid();
   v_display_name text := pg_catalog.btrim(p_display_name);
   v_normalized_display_name text;
-  v_brand text := nullif(pg_catalog.btrim(p_brand), '');
+  v_brand text := pg_catalog.btrim(p_brand);
+  v_normalized_brand text;
   v_basis text := pg_catalog.btrim(p_declaration_basis);
   v_declared_calories numeric(12, 4);
   v_declared_carbohydrate numeric(12, 4);
   v_declared_protein numeric(12, 4);
   v_declared_fat numeric(12, 4);
-  v_serving_label text := nullif(
-    pg_catalog.btrim(p_declared_serving_label),
-    ''
-  );
+  v_serving_label text := pg_catalog.btrim(p_declared_serving_label);
   v_serving_grams numeric(9, 4);
-  v_default_label text := nullif(
-    pg_catalog.btrim(p_default_portion_label),
-    ''
-  );
+  v_default_label text := pg_catalog.btrim(p_default_portion_label);
   v_default_normalized_label text;
   v_default_grams numeric(9, 4);
   v_calories_per_100g numeric;
@@ -369,6 +364,7 @@ declare
   v_protein_per_100g numeric;
   v_fat_per_100g numeric;
   v_alias text;
+  v_normalized_alias text;
   v_alias_texts text[] := array[]::text[];
   v_normalized_aliases text[] := array[]::text[];
   v_current_aliases text[] := array[]::text[];
@@ -398,7 +394,10 @@ begin
     )
     or v_display_name is null
     or pg_catalog.char_length(v_display_name) not between 1 and 160
-    or (v_brand is not null and pg_catalog.char_length(v_brand) > 120)
+    or (
+      p_brand is not null
+      and pg_catalog.char_length(v_brand) not between 1 and 120
+    )
     or v_basis is null
     or v_basis not in ('per_100g', 'serving')
     or p_declared_calories is null
@@ -418,8 +417,24 @@ begin
     raise exception using errcode = '22023', message = 'invalid food input';
   end if;
 
+  v_normalized_display_name := public.normalize_food_search_text(
+    v_display_name
+  );
+  if p_brand is not null then
+    v_normalized_brand := public.normalize_food_search_text(v_brand);
+  end if;
+
+  if pg_catalog.char_length(v_normalized_display_name) not between 1 and 320
+    or (
+      p_brand is not null
+      and pg_catalog.char_length(v_normalized_brand) not between 1 and 240
+    )
+  then
+    raise exception using errcode = '22023', message = 'invalid food input';
+  end if;
+
   if v_basis = 'per_100g' then
-    if v_serving_label is not null
+    if p_declared_serving_label is not null
       or p_declared_serving_grams is not null
       or ((v_default_label is null) <> (p_default_portion_grams is null))
       or (
@@ -457,7 +472,7 @@ begin
     v_fat_per_100g := v_declared_fat;
   else
     if v_serving_label is null
-      or pg_catalog.char_length(v_serving_label) > 80
+      or pg_catalog.char_length(v_serving_label) not between 1 and 80
       or p_declared_serving_grams is null
       or p_declared_serving_grams::text in ('NaN', 'Infinity', '-Infinity')
       or p_declared_serving_grams <= 0
@@ -510,19 +525,23 @@ begin
     raise exception using errcode = '22023', message = 'invalid nutrition input';
   end if;
 
-  v_normalized_display_name := public.normalize_food_search_text(
-    v_display_name
-  );
   if v_default_label is not null then
     v_default_normalized_label := public.normalize_food_search_text(
       v_default_label
     );
+    if pg_catalog.char_length(v_default_normalized_label) not between 1 and 160
+    then
+      raise exception using errcode = '22023', message = 'invalid portion input';
+    end if;
   end if;
 
   foreach v_alias in array coalesce(p_aliases, array[]::text[])
   loop
+    v_alias := pg_catalog.btrim(v_alias);
+    v_normalized_alias := public.normalize_food_search_text(v_alias);
     if v_alias is null
-      or pg_catalog.char_length(pg_catalog.btrim(v_alias)) not between 1 and 160
+      or pg_catalog.char_length(v_alias) not between 1 and 160
+      or pg_catalog.char_length(v_normalized_alias) not between 1 and 320
     then
       raise exception using errcode = '22023', message = 'invalid alias input';
     end if;

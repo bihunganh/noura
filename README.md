@@ -21,6 +21,8 @@ schema tables, constraints, indexes, trigger-maintained normalization,
 SELECT-only RLS/grants, and no client mutation path. Milestone 4B2a adds the
 unapplied `20260823000100_create_food_search_and_user_food_rpcs.sql` migration
 with authenticated bounded search and owner-scoped custom-food save/archive.
+Search ranks source-neutral match strength before deterministic tie-breakers,
+and custom-food writes reject normalized-empty searchable text before locking.
 Neither food migration has been applied or runtime-verified; 4B2b log mutations
 and the empty 4C catalog remain pending. Do not apply them without a separate
 approved apply/runtime plan.

@@ -12,10 +12,12 @@ and session restoration. The 2026-08-22 idempotency-hardening migration passed
 transaction-based runtime idempotency verification passed and rolled back all
 test changes. The repository remains unlinked to Supabase CLI.
 
-The Milestone 4B1 food-schema migration now exists in the repository but has not
-been applied or connected to Supabase. Its PostgreSQL parsing, extension setup,
-RLS behavior, cascade behavior, and normalization fixtures remain unverified at
-runtime. The catalog is empty and no 4B2 search/write RPC exists.
+The Milestone 4B1 food-schema migration and 4B2a search/custom-food RPC migration
+exist in the repository, but neither has been applied or connected to Supabase.
+Their PostgreSQL parsing, extension setup, RLS behavior, cascade behavior,
+normalization fixtures, and function behavior remain unverified at runtime. The
+catalog is empty, client direct writes remain denied, and committed SQL must
+never be treated as evidence that a migration was applied.
 
 ## Threat model and trust boundaries
 
@@ -294,10 +296,21 @@ so failure rolls both back. All exact signatures revoke EXECUTE from `PUBLIC`,
 `anon`, and `authenticated` before granting only to `authenticated`; direct
 table grants and all 4B1 RLS policies remain unchanged.
 
-Sanitized SQLSTATE categories are `28000` authentication, `22023` validation,
-`P0002` unavailable resource, `40001` stale version, `23505` idempotency-key
-conflict, and `55000` archived resource. Cross-user and missing resources use the
-same unavailable response. Flutter mapping is intentionally deferred.
+Anon and `PUBLIC` have no EXECUTE privilege, so PostgreSQL rejects their calls at
+the function ACL with `42501` before a body runs. `28000` remains a
+defense-in-depth body branch for an otherwise executable context whose
+`auth.uid()` is null; it is not the expected anon client result. Other sanitized
+categories are `22023` validation, `P0002` unavailable resource, `40001` stale
+version, `23505` idempotency-key conflict, and `55000` archived resource.
+Cross-user and missing resources use the same unavailable response. Flutter
+mapping is intentionally deferred.
+
+Search match strength is source-neutral. The seven tiers and tie-breakers are
+defined in `FOOD_LOGGING_SPEC.md`; catalog/private source kind is only a late
+same-tier tie-breaker and cannot globally override a stronger textual match.
+Current prefix/substring expressions target the bounded MVP dataset and cannot
+fully exploit B-tree indexes. Runtime evidence must include representative
+`EXPLAIN (ANALYZE, BUFFERS)` plans before scale claims are made.
 
 Do not apply 4B1 or 4B2a to the development database without a separately
 approved apply plan. Runtime verification must cover

@@ -25,6 +25,15 @@ counts, booleans, SQLSTATE categories, and generated fixture labels.
   alias and active default portion.
 - Owner-scoped log fixtures sufficient to make one catalog food and each owner's
   own private food recent. Use only transaction-local generated identifiers.
+- A tie-heavy mixed ranking fixture: private exact-name `Apple`, catalog
+  contains-name `Pineapple`, catalog and private exact-name peers, canonical
+  prefix and alias exact/prefix peers, recent and non-recent peers, and accented,
+  unaccented, `Đ`/`đ` variants. Give deterministic generated UUIDs where the
+  setup permits so the final stable-ID tie-break can be asserted.
+- Performance fixtures totaling approximately 100 catalog foods with
+  representative aliases/default portions and 100 private foods for user A.
+  Record these counts with the plan evidence; they are representative inputs,
+  not a production volume promise.
 
 Create catalog fixtures through the privileged test setup role before switching
 to authenticated contexts. Create private resources through `save_user_food`
@@ -32,8 +41,14 @@ where the group permits. Do not weaken grants or RLS to make a test pass.
 
 ## Test groups
 
-1. **Unauthenticated RPC denial.** Call all three exact signatures with no auth
-   context. Expect SQLSTATE `28000`, no rows, receipts, or mutations.
+1. **Authentication and function ACL boundary.** As anon, call all three exact
+   signatures and expect PostgreSQL function-ACL denial `42501`; the body must
+   not execute and no row, receipt, or mutation may result. As each authenticated
+   user, confirm normal execution reaches input/owner behavior. `28000` is the
+   body defense for an otherwise executable context with null `auth.uid()`. Test
+   that branch only if the approved database harness can safely set such a
+   context without weakening grants; it is not a required Supabase client E2E
+   case and anon must never receive EXECUTE merely to make it reachable.
 2. **Cross-user isolation.** As user A, search for private food B and attempt to
    save/archive its ID. Search returns nothing and mutations return the same
    `P0002` unavailable category as a synthetic nonexistent ID.
@@ -42,15 +57,31 @@ where the group permits. Do not weaken grants or RLS to make a test pass.
    calories; no owner identifier is present.
 4. **Draft/retired exclusion.** Search exact names and aliases and confirm both
    hidden catalog fixtures remain absent, including from empty-query recents.
-5. **Accent/alias search.** Verify `phở`, `pho`, `beef pho`, `Ức gà`, `uc ga`,
-   `chicken breast`, mixed case, and repeated whitespace against transaction
-   fixtures. Confirm rank ordering and one row per food despite multiple aliases.
+5. **Source-neutral accent/alias ranking.** Verify `phở`, `pho`, `beef pho`,
+   `Ức gà`, `uc ga`, `chicken breast`, mixed case, repeated whitespace, and
+   `Đ`/`đ` variants. Assert all seven tiers from `FOOD_LOGGING_SPEC.md`: private
+   exact `Apple` precedes catalog contains `Pineapple`; catalog/private exact
+   names share a tier; alias exact precedes name prefix; same-tier ties follow
+   recent status, latest owner log, normalized name, `catalog` before `user`, and
+   stable UUID. Confirm one row per food despite multiple aliases and prove a
+   weaker prefix/substring is never promoted above an exact tier by recency.
 6. **Empty-query private recents.** For each user, verify latest `logged_at` per
    `(source_kind, food_id)`, descending ordering, no other owner's private food,
    and exclusion after archive/retirement.
-7. **Deterministic pagination.** Repeat equal query/limit/offset calls, compare
-   ordered IDs/ranks, test limit 1 and 50 plus offset 0 and 500, and verify
-   out-of-range/query-length inputs return `22023`.
+7. **Deterministic pagination and representative plans.** Repeat equal
+   query/limit/offset calls, compare ordered IDs/ranks, test limit 1 and 50 plus
+   offset 0 and 500, and verify null/invalid limit/offset plus 120/121-character
+   query boundaries return the documented result or `22023`. Traverse the stable
+   tie-heavy fixture over multiple pages: assert no duplicates, no missing rows,
+   and that concatenated pages exactly equal one equivalent ordered result set.
+   This guarantee assumes unchanged data during traversal; the MVP does not
+   promise snapshot-stable offset pages if inserts/updates occur between calls.
+   Against the approximately 100 catalog/100 private fixture, capture warm and,
+   where practical, cold-ish `EXPLAIN (ANALYZE, BUFFERS)` plans for exact, prefix,
+   substring, alias, empty-recent, and high-offset searches. Record plans and
+   fixture counts without deriving a universal latency threshold from one
+   development environment. B-tree limitations are expected; `pg_trgm` and
+   full-text redesign remain deferred pending measured need.
 8. **Create user food.** Create a per-100-g food with a new idempotency UUID.
    Confirm server owner, generated ID, version 1, normalized fields, aliases,
    optional default portion, one receipt, and the minimal return shape.
@@ -63,11 +94,21 @@ where the group permits. Do not weaken grants or RLS to make a test pass.
     existing log snapshot fixtures remain byte-for-byte unchanged.
 11. **Stale expected version.** Submit a lower version and expect SQLSTATE
     `40001`; verify no receipt, resource, alias, portion, timestamp, or log change.
-12. **Alias normalization/dedup.** Submit null aliases, reordered aliases,
-    duplicate case/accent/whitespace forms, and an alias equal to display name.
-    Confirm null becomes empty, normalized duplicates/display alias are omitted,
-    order does not change canonical receipt semantics, and the 20/length bounds
-    return `22023` before partial mutation.
+12. **Searchable-text normalization and alias dedup.** Submit null aliases,
+    reordered aliases, duplicate case/accent/whitespace forms, and an alias equal
+    to display name. Independently exercise `E'\t'`, `E'\n'`, `E'\r\n'`, ordinary
+    repeated spaces, mixed tabs/spaces/newlines, and PostgreSQL-regex-supported
+    Unicode whitespace as display name, supplied brand, alias, and default or
+    serving portion label. Test raw and normalized length boundaries for display
+    (160/320), brand (120/240), alias (160/320), and portion label (80/160).
+    Required or supplied searchable values that normalize empty/out of bounds
+    must return `22023`. For every invalid request assert no food/alias/portion
+    create or change, no version/timestamp/log change, and no receipt. Retry a
+    corrected payload with the same idempotency UUID and confirm success, proving
+    the invalid attempt did not consume the key. Confirm null aliases become
+    empty, normalized duplicates/display aliases are omitted, order does not
+    change canonical receipt semantics, and the 20/raw-length bounds also fail
+    before partial mutation.
 13. **Serving-basis calculation.** Save a serving declaration with null optional
     default fields. Confirm `round(declared * 100 / serving grams, 4)` for all
     nutrients and an active default equal to the declared serving. Conflicting
@@ -92,6 +133,34 @@ where the group permits. Do not weaken grants or RLS to make a test pass.
 18. **Rollback restores all fixtures.** Before rollback, compare expected fixture
     deltas and constraint health. Execute `rollback;`, then verify every synthetic
     catalog/private/log/receipt fixture and all mutation side effects are absent.
+
+## Required two-session concurrency schedules
+
+Use two independent database sessions (or an equivalent harness with explicit
+barriers) inside coordinated transactions. Sequential calls do not satisfy these
+cases. Give each schedule a bounded observation window and record that no
+deadlock occurred.
+
+1. Run concurrent identical creates with one owner/key/payload. Expect one food,
+   canonical alias/portion set, one receipt, the same ID/version from both calls,
+   and exactly one `replayed = false` plus one `replayed = true` result.
+2. Reuse one owner/key concurrently with different save payloads. Exactly one
+   payload may win; the loser must return sanitized `23505`. Verify the final food,
+   version, aliases, portion, single receipt, stored operation/payload/result, and
+   absence of loser side effects.
+3. Reuse one owner/key concurrently for save and archive. Exactly one operation
+   may claim the receipt; the loser must return `23505`. Verify operation-specific
+   final food/archive state, version, aliases/portions, one receipt, and no partial
+   loser mutation.
+4. Update one food concurrently using two different keys and the same expected
+   version. One update wins and increments once; after the row lock releases, the
+   loser returns `40001`, creates no receipt, and leaves no scalar/alias/portion
+   fragment. Verify the winner receipt matches committed state.
+5. Run save versus archive concurrently on the same current food with different
+   keys. Record both legal lock orders: save-first makes archive stale (`40001`),
+   while archive-first makes save see the archived resource (`55000`). In each
+   order verify final archived state, exact version increments, alias/portion/log
+   preservation, winner-only receipt state, no deadlock, and no partial write.
 
 ## Evidence checklist
 
