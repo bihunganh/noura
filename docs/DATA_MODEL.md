@@ -31,11 +31,12 @@ deletion/reset remains a future controlled backend workflow.
 This is a current-state model, not history. Goal/plan history requires a later
 migration if product requirements justify it.
 
-## Milestone 4A proposed food and diary model
+## Milestone 4B1 food and diary model (migration created, unapplied)
 
-This section is design-only. It does not describe an applied table or migration.
 The catalog and private-food domains are deliberately separate so catalog rows
-can remain curator-controlled while owner rows use simple RLS.
+remain curator-controlled while owner rows use simple RLS. The 4B1 migration now
+defines this model, but has not been applied or runtime-verified. It creates no
+catalog data and no search/write RPC.
 
 ```text
 catalog_foods 1--N catalog_food_aliases
@@ -46,6 +47,7 @@ user_foods    1--N user_food_aliases
 
 profiles 1--N user_foods
 profiles 1--N food_log_entries
+profiles 1--N food_mutation_receipts
 
 food_log_entries N--1 exactly one of:
   catalog_foods OR user_foods
@@ -53,8 +55,11 @@ food_log_entries N--1 exactly one of:
 
 At creation, a log entry references exactly one catalog or user food. It also
 stores an immutable food-name, provenance, portion, per-100-g, quantity, and
-calculated nutrition snapshot. Source records are retired/archived instead of
-rewriting history. Daily totals sum entry snapshots.
+calculated nutrition snapshot. Source reference and version are always present:
+catalog entries copy the reviewed catalog provenance contract, while private
+entries use the stable user-food ID and user-food version as text. Source records
+are retired/archived instead of rewriting history. Daily totals sum entry
+snapshots.
 
 `food_log_entries` stores an explicit user-local `diary_date`, server-generated
 `logged_at` (`timestamptz`), optional user-entered `consumed_time` (proposed as
@@ -79,15 +84,16 @@ false rejection near timezone boundaries and is not exact local-date enforcement
 |---|---|---|
 | `UserProfile` | `userId` UUID required; `displayName` text required; `birthDate` date required; `sexForEquation` enum required; `heightCm` decimal required/cm; `currentWeightKg` decimal required/kg; `locale` text optional | Account-owned 1:1 with auth user; sensible age, height, and positive weight ranges; equation input is explicit, not identity inference. |
 | `NutritionGoal` | `nutritionFocus` enum required; exactly one matching `weightGoal` or `bodyCompositionGoal`; `targetWeightKg` decimal optional/kg; `activityLevel` enum required; `resistanceTrainingFrequency` enum optional; `dailyKcal`, `proteinG`, `carbohydrateG`, `fatG` decimal required; `formulaVersion` text required; `effectiveFrom` date required | Planned aggregate/history model. The current schema instead separates one current `nutrition_profiles` input row from one current `nutrition_targets` output row; focus/subgoal pairing and target direction remain exclusive. |
-| `CatalogFood` | `id`, canonical name, optional brand, per-100-g kcal/macros, source type/reference/version/date, review/estimated/active fields, audit timestamps | Shared authenticated read-only record; curator/admin writes only; finite nonnegative values and published provenance required. |
+| `CatalogFood` | `id`, stable catalog key, canonical/normalized name, optional brand, preparation state, per-100-g kcal/macros, source type/reference/version/date/license, review/estimated/lifecycle fields, audit timestamps | Shared authenticated read-only record; source type is exactly `usda_fdc`, `noura_recipe`, or `manufacturer_label`; recipe version is exclusive to NOURA recipes; USDA requires attribution and retrieval time. |
 | `CatalogFoodAlias` | Catalog food ID, language/locale, alias kind/text, normalized search text | Curator-controlled; accent/case normalization is separate from display text. |
-| `CatalogFoodPortion` | Catalog food ID, label, gram equivalent, default/estimated flags, sort order, source version | Positive finite grams; at most one active default per food. |
+| `CatalogFoodPortion` | Catalog food ID, label, gram equivalent, default/estimated flags, sort order, optional source reference/version pair | Positive finite grams; at most one active default per food; portion provenance is either inherited (both source fields null) or complete (both present). |
 | `UserFood` | `id`, immutable owner, name/brand, canonical per-100-g kcal/macros, original `per_100g`/`serving` declaration, optional declared serving, archived state, audit timestamps | Owner-only private food; never labeled verified; trusted write boundary normalizes serving declarations. |
 | `UserFoodAlias` | User food ID, private alias text/language/normalized text | Owner inherited from parent; never visible in another user's search. |
 | `UserFoodPortion` | User food ID, private portion label/grams/default flag | Owner inherited from parent; same finite gram rules. |
 | `Recipe` | `userId` UUID required; `name` text required; `yieldServings` decimal required | Account-owned; yield greater than zero; aggregates ingredients deterministically. |
 | `RecipeIngredient` | `recipeId`, `foodId` UUID required; `grams` decimal required/g; `position` integer required | Account-owned through recipe; many ingredients to recipe; grams > 0; unique position. |
-| `FoodLogEntry` | `id`, immutable owner, `diary_date`, `meal_kind`, conditional `meal_number`, optional `consumed_time`, exactly one catalog/user food reference, portion context, grams, immutable per-100-g and calculated snapshot, idempotency/version fields, server audit timestamps | Owner-only; meal 1-8 or Snack invariant; 0 < grams <= 5,000; trusted boundary computes finite nonnegative snapshots; source edits never rewrite history. |
+| `FoodLogEntry` | `id`, immutable owner, `diary_date`, `meal_kind`, conditional `meal_number`, optional `consumed_time`, exactly one catalog/user food reference, portion context, grams, immutable per-100-g and calculated snapshot, version and server audit timestamps | Owner-only; meal 1-8 or Snack invariant; 0 < grams <= 5,000; trusted boundary computes finite nonnegative snapshots; source edits never rewrite history. Idempotency is recorded separately. |
+| `FoodMutationReceipt` | `user_id`, UUID `idempotency_key`, operation, canonical request JSON, optional result ID/version, server `created_at` | Server-only/default-deny ledger reserved for 4B2 replay checks; request JSON is an object capped at 16 KiB and must exclude credentials; no client policy/grant and no scheduled cleanup in 4B1. |
 | `DailyNutritionSummary` | Selected user/date target plus summed snapshot kcal/protein/carbohydrate/fat | Derived for MVP, not a materialized source of truth. A cache/table requires measured need and must remain recomputable from entries. |
 | `WeightEntry` | `userId` UUID required; `measuredAt` timestamp required; `weightKg` decimal required/kg; `note` optional | Account-owned; positive plausible weight; deterministic ordering. |
 | `MealImage` | `userId` UUID required; `storagePath` text required; `mimeType`, `byteSize`, `imageHash` required; `retentionUntil` optional | Account-owned private storage; allowlisted MIME/size; path cannot grant public access. |
@@ -97,10 +103,11 @@ false rejection near timezone boundaries and is not exact local-date enforcement
 | `UserCorrection` | `userId`, `analysisId`, `analysisItemId` UUID required; original/corrected food and grams fields; `reason` optional | Account-owned; immutable evaluation event; corrected grams positive; never silently changes verified catalog data. |
 
 Planned relationships: auth user 1:N entries, weights, images, analyses, usage,
-corrections, custom foods, and recipes. `MealImage` 1:N `MealAnalysis`;
+corrections, custom foods, mutation receipts, and recipes. `MealImage` 1:N `MealAnalysis`;
 analysis 1:N items/corrections. Foods 1:N aliases/servings and appear in
 recipe/meal items. These future tables are not created by Milestone 3B, and
-their deletion/retention policy must be decided before implementation.
+their deletion/retention policy must be decided before implementation. The eight
+4B1 food tables above are the exception: their SQL exists but remains unapplied.
 
 ## Future goal architecture (documentation only)
 

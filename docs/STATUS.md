@@ -1,10 +1,11 @@
 # Project Status
 
-- Milestone **4A - Food Logging Product and Data Design** is complete on
-  `feat/milestone-4-food-logging` from master
-  `e8ad6386a99c5070d3ee7befd08681a98376d149`. Milestone 4B runtime/schema work
-  has not started. The product review patch finalizes the remaining MVP policy
-  decisions before 4B contract implementation.
+- Milestone **4B1 - Food Logging Schema Foundation** is implemented on
+  `feat/milestone-4b-food-schema` from squash-merged master
+  `9b98eba8722a93ab0964e208913e5e23808783ef`. The new
+  `20260822000200_create_food_logging_schema.sql` migration is created but
+  unapplied; PostgreSQL/Supabase runtime verification and all 4B2 RPCs remain
+  pending.
 - The 3B core migration was manually applied. Trigger creation, 21/21 postflight checks, two-user RLS isolation, and cascade cleanup passed.
 - Flutter now rejects server-side Supabase keys, safely handles auth-stream errors with retry, discards stale session-resolution results by generation and expected user, preserves allow-listed protected deep links through bootstrap, and stops OTP cooldown timers when verification is abandoned or completed.
 - Explicit snake-case serialization uses the existing calculator v2 output and never sends a user ID.
@@ -15,7 +16,8 @@
 - Real development signup, Mailtrap OTP capture, `OtpType.signup` verification, transactional persistence with matching Daily Plan values, Today navigation, and refresh-time session restoration passed without a Welcome flash or Flutter exception.
 - Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during setup. Auth HTTP 5xx/`unexpected_failure` now receives sanitized server-error copy instead of the connection message; real pre-response fetch failures retain the connection copy.
 - Current repository validation passes formatting, analysis with zero issues,
-  all 120 tests, and the existing Milestone 3C Flutter Web build evidence.
+  all 135 tests (including 20 migration static tests), Flutter Web build, and the
+  Wasm dry run.
 - Production SMTP/domain configuration and real-inbox delivery remain deferred; this development verification is not a production-readiness claim.
 - Account deletion/reset, password reset, social/magic-link auth, food/AI runtime features, long-term fitness modules, and Android runtime verification remain out of scope.
 - Milestone 4A selects separate curated and private-food domains, Meal 1-8 plus
@@ -40,8 +42,19 @@
 - MVP delete requires confirmation, duplicate-submit protection, failure
   restoration/retry, timeout reconciliation, and idempotent not-found RPC
   semantics. Timed Undo/restore RPC remains a future enhancement.
-- Next step: begin 4B schema/security design as a separate forward-only migration
-  task. Genuine remaining reviews are exact schema/RPC implementation details,
-  the complete pre-4C manifest and per-item source outcome, and production
-  barcode/API integration outside the MVP. Do not begin catalog import or
-  Flutter food UI before the corresponding acceptance gates pass.
+- 4B1 defines eight empty food tables, 14 explicit query/FK indexes in addition
+  to constraint-backed indexes, two internal normalization helpers, six
+  normalization triggers, six updated-at triggers, seven SELECT-only policies,
+  seven authenticated SELECT grants, and zero client write grants/policies. The
+  catalog remains empty and the exact manifest remains pending 4C.
+- The 4B1 review patch restricts catalog sources to `usda_fdc`, `noura_recipe`,
+  and `manufacturer_label`; makes recipe/USDA provenance consistent; requires
+  non-null log source snapshots; pairs portion provenance; adds the missing
+  catalog-food FK index; and caps receipt JSON objects at 16 KiB.
+- Static migration tests now contain 20 checks and pin all four migration hashes.
+  They do not prove SQL parsing, `unaccent` availability, Vietnamese runtime
+  normalization, RLS isolation, cascade execution, or constraint behavior.
+- Next step: review and implement 4B2 search/write RPCs, authoritative snapshot
+  calculation, optimistic versions, idempotency replay behavior, and approved
+  runtime tests. Do not apply 4B1 alone without a separate approval plan, and do
+  not begin catalog import or Flutter food UI before their gates pass.

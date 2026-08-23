@@ -2,9 +2,11 @@
 
 ## Status and scope
 
-This is the Milestone 4A design contract. It defines the product behavior and
-proposed data boundary for manual food logging before any Flutter UI, database
-migration, catalog import, or Supabase integration is implemented.
+This began as the Milestone 4A design contract. Milestone 4B1 now has one
+forward-only schema migration implementing the tables, constraints, indexes,
+normalization foundation, read grants, and SELECT RLS described here. That
+migration is not applied or runtime-verified. No Flutter UI, catalog import, or
+search/write RPC is implemented.
 
 Milestone 4 covers curated food search, portions, user-created foods, logging,
 meal grouping, daily totals, and diary history. AI recognition, barcode scans,
@@ -59,17 +61,18 @@ requires more complex RLS predicates, and makes accidental publication of a
 private food easier. Separate tables duplicate a small amount of structure but
 make ownership, grants, provenance, moderation, and UI labeling explicit.
 
-### Proposed entities
+### 4B1 schema entities (migration created, unapplied)
 
 | Entity | Proposed fields and rules |
 |---|---|
-| `catalog_foods` | System UUID; canonical display name; optional brand; per-100-g calories, carbohydrate, protein, and fat; source type/reference/version/date; review status; estimated mixed-dish flag; active/retired state; server audit fields. Authenticated read-only. |
+| `catalog_foods` | System UUID; canonical display name; optional brand; per-100-g calories, carbohydrate, protein, and fat; source type/reference/version/date; review status; estimated mixed-dish flag; active/retired state; server audit fields. Source type is exactly USDA FDC, NOURA recipe, or manufacturer label; recipe versions are exclusive to NOURA recipes, and USDA requires attribution/retrieval time. Authenticated read-only. |
 | `catalog_food_aliases` | Catalog food FK; alias text; language/locale; normalized search text; alias type. Curator-controlled and unique within a food after normalization. |
-| `catalog_food_portions` | Catalog food FK; label; gram equivalent; default flag; estimated flag; sort order. At most one active default per food. |
+| `catalog_food_portions` | Catalog food FK; label; gram equivalent; default flag; estimated flag; sort order; optional complete source reference/version pair. At most one active default per food. |
 | `user_foods` | UUID; immutable owner; display name; optional brand; canonical per-100-g nutrients; original declaration basis (`per_100g` or `serving`); optional declared serving label/grams; archived state; server audit fields. Never shown as verified catalog data. |
 | `user_food_aliases` | Owner-derived through user food; optional private aliases and normalized search text. |
 | `user_food_portions` | Owner-derived through user food; private portion labels/gram equivalents/default flag. |
-| `food_log_entries` | UUID; immutable owner; `diary_date`; meal kind/number; optional `consumed_time`; exactly one catalog-food or user-food reference at creation; selected portion context; quantity grams; immutable nutrition/name/provenance snapshot; idempotency key; server audit fields. |
+| `food_log_entries` | UUID; immutable owner; `diary_date`; meal kind/number; optional `consumed_time`; exactly one catalog-food or user-food reference at creation; selected portion context; quantity grams; immutable nutrition/name/provenance snapshot; optimistic version and server audit fields. Idempotency keys live in the server-only receipt ledger. |
+| `food_mutation_receipts` | Owner plus UUID idempotency key, operation, canonical request payload, optional result ID/version, and server creation time. Payload must be a JSON object no larger than 16 KiB and contain no credentials. Server-only/default-deny; 4B2 owns replay behavior and retention remains future operations work. |
 
 Catalog and user foods use grams as the canonical basis. A user may declare a
 food per serving, but the trusted write boundary validates the serving grams and
@@ -86,7 +89,7 @@ untouched.
 Every log entry stores the values used at confirmation time:
 
 - food display name and source kind;
-- source identifier plus source/review version when available;
+- source identifier plus source/review version, always present;
 - selected portion label, portion grams, and whether it was estimated;
 - consumed grams;
 - per-100-g calories, carbohydrate, protein, and fat used by the calculation;
@@ -96,6 +99,9 @@ The snapshot is mandatory. Catalog corrections, retirement, alias changes, and
 user-food edits must not rewrite diary history. Editing an entry creates a new
 validated snapshot from the then-selected food and quantity. Daily totals sum
 the stored entry snapshots and never recalculate from the current catalog.
+Catalog logs copy the catalog provenance contract. User-food logs use the stable
+user-food UUID and version as text. The trusted 4B2 RPC derives both fields from
+the selected source and does not accept arbitrary client-supplied snapshots.
 
 ## Calculation and validation policy
 
@@ -196,7 +202,8 @@ locale-sensitive client behavior alone.
 
 ## Proposed API and write boundary
 
-These names are contracts for 4B review, not implemented functions:
+These names are 4B2 contracts, not implemented functions. 4B1 grants no client
+mutation path:
 
 | Operation | Boundary | Contract |
 |---|---|---|
@@ -214,10 +221,17 @@ still required on every exposed table as defense in depth.
 
 ## Milestone acceptance split
 
-### 4B - schema and security
+### 4B1 - schema foundation
 
-- Forward-only migration implements the reviewed entities, meal/XOR/range
-  constraints, indexes, cascades/archive behavior, grants, and RLS.
+- One unapplied forward-only migration implements the eight reviewed entities,
+  meal/XOR/range/snapshot constraints, indexes, cascade/archive behavior,
+  normalization triggers, SELECT-only grants, and RLS.
+- Static tests pin all migration hashes and verify least privilege and structure;
+  PostgreSQL parsing, extension availability, normalization fixtures, and RLS
+  behavior remain pending runtime verification.
+
+### 4B2 - trusted RPCs and runtime security
+
 - Trusted write functions derive `auth.uid()`, calculate snapshots, use a
   controlled search path, expose only required execution, and are retry-safe.
 - Static checks and separately approved two-user runtime tests cover catalog

@@ -52,11 +52,13 @@ Use `401` for absent/invalid authentication, `403` for disallowed action, `404` 
   nutrition/calculator fields and never accepts a user ID. One call performs both
   upserts and sets completion last.
 
-## Milestone 4A proposed Supabase contracts
+## Milestone 4B2 proposed Supabase contracts
 
-These are design names for 4B review, not implemented functions. Every operation
-requires an authenticated session. Owner identity is derived from `auth.uid()`
-and is never accepted as a payload field.
+These remain design names and are not implemented functions. The unapplied 4B1
+migration creates only tables, constraints, indexes, normalization triggers,
+SELECT grants, and RLS; it intentionally exposes no client mutation path. Every
+future operation requires an authenticated session. Owner identity is derived
+from `auth.uid()` and is never accepted as a payload field.
 
 | Operation | Proposed input | Proposed result and guarantees |
 |---|---|---|

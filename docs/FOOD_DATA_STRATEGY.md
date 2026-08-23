@@ -2,9 +2,9 @@
 
 ## Status
 
-This Milestone 4A policy defines source eligibility, provenance, review, naming,
-and licensing gates. No catalog rows, production API integration, credentials,
-or migration are added by this document.
+This policy defines source eligibility, provenance, review, naming, and licensing
+gates. The 4B1 migration creates empty catalog tables and stored normalization
+columns, but adds no catalog row, production API integration, or credential.
 
 ## MVP catalog target
 
@@ -98,9 +98,10 @@ remain explicit uncertainty.
 
 ## Required provenance fields
 
-Every catalog record should carry:
+Every catalog record must carry:
 
-- `source_type`: for example `noura_recipe`, `usda_fdc`, or `manufacturer_label`;
+- `source_type`: exactly one of `usda_fdc`, `noura_recipe`, or
+  `manufacturer_label` for the MVP;
 - `source_reference`: stable FDC ID, publication/table citation, label reference,
   or internal recipe identifier;
 - `source_version` and/or publication date;
@@ -111,6 +112,13 @@ Every catalog record should carry:
 - license/usage note and required attribution;
 - estimated flags for nutrients and portions;
 - free-text curator note for assumptions, without personal data.
+
+`noura_recipe` requires a non-null recipe version, and other source types must
+leave `recipe_version` null. USDA FDC requires attribution and retrieval time;
+publication date remains optional where the record/release has no suitable date.
+NIN, FAO, Open Food Facts, AI, `unknown`, and generic `other` are not permitted
+catalog source types. A catalog portion may inherit its provenance from the
+parent food/recipe; otherwise its source reference and version must both be set.
 
 Source metadata is immutable for a published version. Material nutrition or
 recipe changes create a new version; existing diary snapshots remain unchanged.
@@ -143,9 +151,16 @@ recipe changes create a new version; existing diary snapshots remain unchanged.
 - Search can match an alias, but results always show the canonical food name and
   source/type to prevent a translated alias from masquerading as a separate food.
 
-PostgreSQL documents `unaccent` as a trusted text-search dictionary for removing
-diacritics. Its use is a 4B implementation decision after verifying extension
-availability and Vietnamese normalization; this document does not install it.
+The unapplied 4B1 migration requests the trusted `unaccent` extension in the
+`extensions` schema and creates a `STABLE`, client-inaccessible helper plus
+trusted triggers that maintain stored normalized columns. It explicitly handles
+`đ`/`Đ`, NFC normalization, lowercasing, trim, and repeated whitespace. Static
+tests pin this composition and the required Vietnamese fixtures, but extension
+availability and actual precomposed/combining behavior require PostgreSQL runtime
+verification before apply. Preflight must also confirm the `extensions` schema,
+that `unaccent` is available/installable there, and that an existing extension in
+another schema does not break the qualified helper call. No `pg_trgm` dependency
+is added for the MVP catalog.
 
 ## Portion policy
 
