@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../app/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/noura_buttons.dart';
+import '../../../auth/application/auth_controller.dart';
+import '../../../auth/domain/auth_models.dart';
 
-class OnboardingStepScaffold extends StatelessWidget {
+class OnboardingStepScaffold extends ConsumerWidget {
   const OnboardingStepScaffold({
     required this.step,
     required this.stepLabel,
@@ -14,6 +19,7 @@ class OnboardingStepScaffold extends StatelessWidget {
     required this.actionLabel,
     required this.onAction,
     this.onBack,
+    this.actionIsLoading = false,
     super.key,
   });
 
@@ -25,78 +31,155 @@ class OnboardingStepScaffold extends StatelessWidget {
   final String actionLabel;
   final VoidCallback? onAction;
   final VoidCallback? onBack;
+  final bool actionIsLoading;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSpacing.lg + bottomInset,
-              ),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight - AppSpacing.lg,
+    final auth = ref.watch(authControllerProvider);
+    final canSignOut = auth.session.status == AuthStatus.signedInIncomplete;
+    final blockGoalBack = step == 1 && canSignOut;
+    return PopScope<void>(
+      canPop: context.canPop() && !blockGoalBack,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (context.mounted) {
+              _handleBack(context, auth.session.status);
+            }
+          });
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSpacing.lg + bottomInset,
                 ),
-                child: IntrinsicHeight(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          SizedBox.square(
-                            dimension: AppSizes.touchTarget,
-                            child: IconButton(
-                              key: const Key('onboarding-back'),
-                              onPressed:
-                                  onBack ??
-                                  () => Navigator.of(context).maybePop(),
-                              tooltip: 'Back',
-                              icon: const Icon(Icons.arrow_back_rounded),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight - AppSpacing.lg,
+                  ),
+                  child: IntrinsicHeight(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            SizedBox.square(
+                              dimension: AppSizes.touchTarget,
+                              child: IconButton(
+                                key: const Key('onboarding-back'),
+                                onPressed: blockGoalBack
+                                    ? null
+                                    : () => _handleBack(
+                                        context,
+                                        auth.session.status,
+                                      ),
+                                tooltip: 'Back',
+                                icon: const Icon(Icons.arrow_back_rounded),
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(
-                            child: _StepProgress(
-                              step: step,
-                              stepLabel: stepLabel,
+                            const SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              child: _StepProgress(
+                                step: step,
+                                stepLabel: stepLabel,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      Text(
-                        title,
-                        style: Theme.of(context).textTheme.displaySmall,
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        subtitle,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      ...children,
-                      const Spacer(),
-                      const SizedBox(height: AppSpacing.lg),
-                      NouraPrimaryButton(
-                        label: actionLabel,
-                        onPressed: onAction,
-                      ),
-                    ],
+                            if (canSignOut) ...[
+                              const SizedBox(width: AppSpacing.sm),
+                              TextButton(
+                                key: const Key(
+                                  'incomplete-onboarding-sign-out',
+                                ),
+                                onPressed: auth.isSubmitting
+                                    ? null
+                                    : () => _confirmSignOut(context, ref),
+                                child: const Text('Sign out'),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        Text(
+                          title,
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          subtitle,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        ...children,
+                        const Spacer(),
+                        const SizedBox(height: AppSpacing.lg),
+                        NouraPrimaryButton(
+                          label: actionLabel,
+                          onPressed: onAction,
+                          isLoading: actionIsLoading,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
+  }
+
+  void _handleBack(BuildContext context, AuthStatus status) {
+    if (step == 1 && status == AuthStatus.signedInIncomplete) return;
+    if (onBack != null) {
+      onBack!();
+      return;
+    }
+    if (context.canPop()) {
+      context.pop();
+      return;
+    }
+    context.go(_fallbackPath());
+  }
+
+  String _fallbackPath() => switch (step) {
+    <= 1 => AppRoutes.welcomePath,
+    2 => AppRoutes.goalPath,
+    3 => AppRoutes.bodyPath,
+    _ => AppRoutes.activityPath,
+  };
+
+  Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Sign out?'),
+        content: const Text('Your unsaved onboarding details will be cleared.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Keep editing'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Sign out'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final success = await ref.read(authControllerProvider.notifier).signOut();
+    if (context.mounted && success) {
+      context.goNamed(AppRoutes.welcomeName);
+    }
   }
 }
 

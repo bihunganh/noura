@@ -478,7 +478,11 @@ void main() {
     await tapVisible(tester, find.text('Sign in'));
 
     expect(find.textContaining('Nothing was sent or saved'), findsNothing);
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Welcome back'), findsNothing);
+    expect(
+      find.text('What should your nutrition plan support?'),
+      findsOneWidget,
+    );
     expect(find.text('Today foundation ready'), findsNothing);
   });
 

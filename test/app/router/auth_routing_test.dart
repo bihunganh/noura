@@ -271,7 +271,7 @@ void main() {
     );
   });
 
-  testWidgets('OTP route without pending email redirects to Sign Up', (
+  testWidgets('OTP route without pending email resumes onboarding safely', (
     tester,
   ) async {
     await pumpRoute(
@@ -281,7 +281,11 @@ void main() {
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
     );
-    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Save your plan'), findsNothing);
+    expect(
+      find.text('What should your nutrition plan support?'),
+      findsOneWidget,
+    );
     expect(find.text('Check your email'), findsNothing);
   });
 }

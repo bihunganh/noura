@@ -96,6 +96,14 @@ void main() {
       expect(failure.message, 'Too many attempts. Please wait and try again.');
     });
 
+    test('maps HTTP 429 structurally without relying on raw message text', () {
+      final failure = SafeErrorMapper.auth(
+        const AuthApiException('Request rejected', statusCode: '429'),
+      );
+
+      expect(failure.message, 'Too many attempts. Please wait and try again.');
+    });
+
     test('preserves weak-password mapping', () {
       final failure = SafeErrorMapper.auth(
         AuthWeakPasswordException(

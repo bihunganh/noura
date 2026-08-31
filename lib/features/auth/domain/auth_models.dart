@@ -6,6 +6,8 @@ enum AuthStatus {
   failure,
 }
 
+enum OnboardingProfileStatus { missing, incomplete, complete }
+
 class AuthSessionState {
   const AuthSessionState({
     required this.status,

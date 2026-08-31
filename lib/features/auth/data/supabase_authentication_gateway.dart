@@ -90,13 +90,16 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
   }
 
   @override
-  Future<bool> hasCompletedOnboarding() async {
+  Future<OnboardingProfileStatus> getOnboardingProfileStatus() async {
     try {
       final row = await _client
           .from('profiles')
           .select('onboarding_completed_at')
           .maybeSingle();
-      return row?['onboarding_completed_at'] != null;
+      if (row == null) return OnboardingProfileStatus.missing;
+      return row['onboarding_completed_at'] == null
+          ? OnboardingProfileStatus.incomplete
+          : OnboardingProfileStatus.complete;
     } catch (error) {
       throw SafeErrorMapper.auth(error);
     }

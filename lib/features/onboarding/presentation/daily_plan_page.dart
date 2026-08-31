@@ -8,16 +8,44 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/noura_metric_summary.dart';
 import '../../../core/widgets/noura_progress_ring.dart';
 import '../../../core/widgets/noura_surface.dart';
+import '../../auth/application/auth_controller.dart';
+import '../../auth/domain/auth_models.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_profile.dart';
 import 'widgets/onboarding_step_scaffold.dart';
 
-class DailyPlanPage extends ConsumerWidget {
+class DailyPlanPage extends ConsumerStatefulWidget {
   const DailyPlanPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DailyPlanPage> createState() => _DailyPlanPageState();
+}
+
+class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
+  late final AuthController _authController;
+  late final int _operationOwner;
+
+  @override
+  void initState() {
+    super.initState();
+    _authController = ref.read(authControllerProvider.notifier);
+    _operationOwner = _authController.openTransientScope(
+      AuthTransientScope.onboarding,
+    );
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _authController.closeTransientScope(_operationOwner),
+    );
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final profile = ref.watch(onboardingControllerProvider);
+    final auth = ref.watch(authControllerProvider);
     final plan = profile.dailyPlan;
     final goal = profile.goalSelection;
     if (plan == null || goal == null || profile.activityLevel == null) {
@@ -25,15 +53,34 @@ class DailyPlanPage extends ConsumerWidget {
     }
     final isBodyComposition =
         goal.focus == NutritionFocus.muscleAndBodyComposition;
+    final isSignedInIncomplete =
+        auth.session.status == AuthStatus.signedInIncomplete;
+    final pageError = auth.errorFor(
+      AuthTransientScope.onboarding,
+      _operationOwner,
+    );
 
     return OnboardingStepScaffold(
       step: 4,
       stepLabel: 'Plan',
       title: 'Your daily plan',
       subtitle: 'Estimated starting target based on the details you provided.',
-      actionLabel: 'Create account & save plan',
-      onAction: () => context.pushNamed(AppRoutes.signUpName),
+      actionLabel: isSignedInIncomplete
+          ? 'Save plan'
+          : 'Create account & save plan',
+      actionIsLoading: isSignedInIncomplete && auth.isSubmitting,
+      onAction: auth.isSubmitting
+          ? null
+          : () => _complete(context, ref, auth.session.status),
       children: [
+        if (isSignedInIncomplete && pageError != null) ...[
+          Text(
+            pageError,
+            key: const Key('onboarding-persistence-error'),
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
         Center(
           child: NouraProgressRing(
             value: 1,
@@ -165,6 +212,27 @@ class DailyPlanPage extends ConsumerWidget {
         ),
       ],
     );
+  }
+
+  Future<void> _complete(
+    BuildContext context,
+    WidgetRef ref,
+    AuthStatus status,
+  ) async {
+    if (status == AuthStatus.signedInComplete) {
+      context.goNamed(AppRoutes.todayName);
+      return;
+    }
+    if (status == AuthStatus.signedInIncomplete) {
+      final success = await ref
+          .read(authControllerProvider.notifier)
+          .completeSignedInOnboarding(operationOwner: _operationOwner);
+      if (context.mounted && success) {
+        context.goNamed(AppRoutes.todayName);
+      }
+      return;
+    }
+    context.pushNamed(AppRoutes.signUpName);
   }
 }
 

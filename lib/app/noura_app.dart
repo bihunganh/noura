@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../core/theme/noura_theme.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/auth/application/auth_controller.dart';
+import '../features/auth/domain/auth_models.dart';
 import '../features/shell/presentation/noura_responsive_frame.dart';
 import 'router/app_router.dart';
 
@@ -25,8 +26,10 @@ class _NouraAppState extends ConsumerState<NouraApp> {
   void initState() {
     super.initState();
     _routerRefresh = ValueNotifier(0);
-    ref.listenManual(authControllerProvider, (_, next) {
-      _routerRefresh.value++;
+    ref.listenManual(authControllerProvider, (previous, next) {
+      if (_navigationStateChanged(previous?.session, next.session)) {
+        _routerRefresh.value++;
+      }
     });
     _router =
         widget.router ??
@@ -57,3 +60,12 @@ class _NouraAppState extends ConsumerState<NouraApp> {
     );
   }
 }
+
+bool _navigationStateChanged(
+  AuthSessionState? previous,
+  AuthSessionState next,
+) =>
+    previous == null ||
+    previous.status != next.status ||
+    previous.userId != next.userId ||
+    previous.pendingEmail != next.pendingEmail;

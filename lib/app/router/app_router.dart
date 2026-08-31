@@ -22,6 +22,7 @@ GoRouter createAppRouter({
   AuthViewState Function()? readAuth,
   Listenable? refreshListenable,
 }) {
+  GoRouter.optionURLReflectsImperativeAPIs = true;
   OnboardingProfile currentProfile() =>
       readOnboarding?.call() ?? OnboardingProfile();
   String? intendedProtectedLocation;
@@ -40,7 +41,7 @@ GoRouter createAppRouter({
     redirect: (context, routeState) {
       final auth = readAuth?.call();
       if (auth == null) return null;
-      final path = routeState.matchedLocation;
+      final path = routeState.uri.path;
       final status = auth.session.status;
       if (status == AuthStatus.bootstrapping) {
         if (protectedLocations.contains(path)) {
@@ -66,6 +67,10 @@ GoRouter createAppRouter({
         }
         if (path == AppRoutes.otpPath && auth.session.pendingEmail == null) {
           return AppRoutes.signUpPath;
+        }
+        if (path == AppRoutes.signUpPath &&
+            currentProfile().dailyPlan == null) {
+          return _onboardingResumePath(currentProfile());
         }
         return null;
       }
@@ -220,6 +225,15 @@ GoRouter createAppRouter({
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
+String _onboardingResumePath(OnboardingProfile profile) {
+  if (profile.dailyPlan != null) return AppRoutes.planPath;
+  return switch (profile.earliestIncompleteStep) {
+    OnboardingStep.goal => AppRoutes.goalPath,
+    OnboardingStep.body => AppRoutes.bodyPath,
+    OnboardingStep.activity || OnboardingStep.plan => AppRoutes.activityPath,
+  };
+}
+
 class _BootstrapPage extends ConsumerWidget {
   const _BootstrapPage();
 
@@ -247,6 +261,22 @@ class _BootstrapPage extends ConsumerWidget {
                       .retryBootstrap(),
                   child: const Text('Retry'),
                 ),
+                if (auth.session.userId != null) ...[
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: auth.isSubmitting
+                        ? null
+                        : () async {
+                            final success = await ref
+                                .read(authControllerProvider.notifier)
+                                .signOut();
+                            if (context.mounted && success) {
+                              context.goNamed(AppRoutes.welcomeName);
+                            }
+                          },
+                    child: const Text('Sign out'),
+                  ),
+                ],
               ],
             ),
           ),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../features/auth/domain/auth_models.dart';
@@ -11,12 +13,17 @@ abstract final class SafeErrorMapper {
       "We couldn't complete your request right now. Please try again later.";
   static const signUpServerMessage =
       "We couldn't create your account right now. Please try again later.";
+  static const signInTimeoutMessage =
+      'Sign in timed out. Check your connection and try again.';
 
   static AuthFailure auth(
     Object error, {
     AuthErrorOperation operation = AuthErrorOperation.general,
   }) {
     if (error is AuthFailure) return error;
+    if (error is TimeoutException) {
+      return const AuthFailure(signInTimeoutMessage);
+    }
     if (error is AuthException) {
       final statusCode = int.tryParse(error.statusCode ?? '');
       final code = error.code?.toLowerCase();
@@ -51,7 +58,8 @@ abstract final class SafeErrorMapper {
           'That code is invalid or expired. Request a new code.',
         );
       }
-      if (code == 'over_request_rate_limit' ||
+      if (statusCode == 429 ||
+          code == 'over_request_rate_limit' ||
           code == 'over_email_send_rate_limit' ||
           code == 'over_sms_send_rate_limit' ||
           lower.contains('rate') ||
