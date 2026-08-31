@@ -15,6 +15,9 @@ void main() {
   const foodRpcMigration =
       'supabase/migrations/'
       '20260823000100_create_food_search_and_user_food_rpcs.sql';
+  const foodRpcConflictMigration =
+      'supabase/migrations/'
+      '20260830000100_use_nonretryable_food_stale_conflicts.sql';
   const foodRpcRuntimePlan = 'docs/SUPABASE_4B2A_RUNTIME_TEST_PLAN.md';
 
   test('onboarding RPC migration has the controlled transaction boundary', () {
@@ -655,6 +658,79 @@ void main() {
     );
   });
 
+  test('food stale conflicts use a non-retryable HTTP 409 contract', () {
+    final sql = _readCanonicalMigration(foodRpcConflictMigration);
+    final lowerSql = sql.toLowerCase();
+    final replacedFunctions = RegExp(
+      r'^create or replace function public\.([a-z_]+)\($',
+      multiLine: true,
+    ).allMatches(lowerSql).map((match) => match.group(1)).toList();
+
+    expect(replacedFunctions, <String>['save_user_food', 'archive_user_food']);
+    expect(
+      RegExp(
+        r"errcode = 'pt409', message = 'stale version'",
+      ).allMatches(lowerSql),
+      hasLength(2),
+    );
+    expect(
+      RegExp(r"errcode\s*=\s*'40[0-9a-z]{3}'").hasMatch(lowerSql),
+      isFalse,
+    );
+    expect(lowerSql.trim(), startsWith('begin;'));
+    expect(lowerSql.trim(), endsWith('commit;'));
+    expect(lowerSql, isNot(contains('create table')));
+    expect(lowerSql, isNot(contains('alter table')));
+    expect(lowerSql, isNot(contains('drop function')));
+    expect(lowerSql, isNot(contains('grant execute')));
+    expect(lowerSql, isNot(contains('revoke execute')));
+    expect(lowerSql, isNot(contains('alter function')));
+  });
+
+  test('corrective migration preserves both exact food RPC definitions', () {
+    final original = _readCanonicalMigration(foodRpcMigration).toLowerCase();
+    final corrective = _readCanonicalMigration(
+      foodRpcConflictMigration,
+    ).toLowerCase();
+
+    for (final name in <String>['save_user_food', 'archive_user_food']) {
+      final originalFunction = _extractFoodRpcFunction(original, name);
+      final expected = originalFunction
+          .replaceFirst(
+            'create function public.',
+            'create or replace function public.',
+          )
+          .replaceAll(
+            "errcode = '40001', message = 'stale version'",
+            "errcode = 'pt409', message = 'stale version'",
+          );
+      final actual = _extractCorrectiveFoodRpcFunction(corrective, name);
+
+      expect(actual, expected, reason: name);
+      expect(actual, contains('returns table ('));
+      expect(actual, contains('language plpgsql'));
+      expect(actual, contains('volatile'));
+      expect(actual, contains('security definer'));
+      expect(actual, contains("set search_path = ''"));
+      expect(actual, isNot(contains("errcode = '40001'")));
+      expect(actual, isNot(contains("errcode = '40p01'")));
+
+      final staleFailure = actual.indexOf(
+        "errcode = 'pt409', message = 'stale version'",
+      );
+      final receiptInsert = actual.indexOf(
+        'insert into public.food_mutation_receipts',
+      );
+      expect(staleFailure, greaterThan(0), reason: name);
+      expect(receiptInsert, greaterThan(staleFailure), reason: name);
+      expect(
+        actual.indexOf('update public.user_foods as food'),
+        greaterThan(staleFailure),
+        reason: name,
+      );
+    }
+  });
+
   test('food RPC migration exposes exactly three controlled functions', () {
     final sql = _readCanonicalMigration(foodRpcMigration).toLowerCase();
     final functions = RegExp(
@@ -1024,6 +1100,15 @@ void main() {
 
 String _extractFoodRpcFunction(String sql, String name) {
   final startMarker = 'create function public.$name(';
+  final start = sql.indexOf(startMarker);
+  expect(start, greaterThanOrEqualTo(0), reason: name);
+  final end = sql.indexOf(r'$function$;', start);
+  expect(end, greaterThan(start), reason: name);
+  return sql.substring(start, end + r'$function$;'.length);
+}
+
+String _extractCorrectiveFoodRpcFunction(String sql, String name) {
+  final startMarker = 'create or replace function public.$name(';
   final start = sql.indexOf(startMarker);
   expect(start, greaterThanOrEqualTo(0), reason: name);
   final end = sql.indexOf(r'$function$;', start);

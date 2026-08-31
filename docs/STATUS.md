@@ -1,11 +1,19 @@
 # Project Status
 
 - Milestone **4B2a - Food Search and Custom-Food RPCs** is implemented on
-  `feat/milestone-4b-food-rpcs` from master
-  `f94df8bcafa2b4954cd9db2b05c53faaa6b50ab2`. The 4B1 schema migration and new
-  `20260823000100_create_food_search_and_user_food_rpcs.sql` migration are both
-  created but unapplied. PostgreSQL/Supabase runtime verification and 4B2b
-  food-log mutation RPCs remain pending.
+  `feat/milestone-4b-food-rpcs`. The 4B1 schema and original 4B2a
+  search/custom-food RPC migrations were applied and VERIFIED. The corrective
+  migration `20260830000100_use_nonretryable_food_stale_conflicts.sql` was
+  applied successfully exactly once, and its postflight was VERIFIED.
+  `save_user_food` and `archive_user_food` now use `PT409` for deterministic
+  stale-version conflicts; the stale-version `40001` contract is absent.
+  Sequential executable cases 1-35 PASS. Cases 36-37 remain DEFERRED, not
+  PASS: catalog ranking requires approved deterministic catalog fixtures,
+  and recent-log ranking requires an approved log mutation or fixture route.
+  Concurrency cases 38-42 PASS. Case 43 cleanup was VERIFIED, removing all
+  49 runtime artifacts, and post-cleanup verification passed 17/17 checks. The
+  two test auth users and profiles were intentionally preserved, no active food
+  RPC backend remains, and 4B2b remains unapplied and absent.
 - The 3B core migration was manually applied. Trigger creation, 21/21 postflight checks, two-user RLS isolation, and cascade cleanup passed.
 - Flutter now rejects server-side Supabase keys, safely handles auth-stream errors with retry, discards stale session-resolution results by generation and expected user, preserves allow-listed protected deep links through bootstrap, and stops OTP cooldown timers when verification is abandoned or completed.
 - Explicit snake-case serialization uses the existing calculator v2 output and never sends a user ID.
@@ -16,7 +24,7 @@
 - Real development signup, Mailtrap OTP capture, `OtpType.signup` verification, transactional persistence with matching Daily Plan values, Today navigation, and refresh-time session restoration passed without a Welcome flash or Flutter exception.
 - Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during setup. Auth HTTP 5xx/`unexpected_failure` now receives sanitized server-error copy instead of the connection message; real pre-response fetch failures retain the connection copy.
 - Current repository validation passes formatting, analysis with zero issues,
-  all 148 tests (including 33 migration static tests), Flutter Web build, and the
+  all 222 tests (including 35 migration static tests), Flutter Web build, and the
   Wasm dry run.
 - Production SMTP/domain configuration and real-inbox delivery remain deferred; this development verification is not a production-readiness claim.
 - Account deletion/reset, password reset, social/magic-link auth, food/AI runtime features, long-term fitness modules, and Android runtime verification remain out of scope.
@@ -51,7 +59,9 @@
   and `manufacturer_label`; makes recipe/USDA provenance consistent; requires
   non-null log source snapshots; pairs portion provenance; adds the missing
   catalog-food FK index; and caps receipt JSON objects at 16 KiB.
-- Static migration tests now contain 33 checks and pin all five migration hashes.
+- Static migration tests now contain 35 checks, preserve the five pre-correction
+  canonical migration hashes, and mechanically compare both corrective function
+  bodies against applied 4B2a.
   The 4B2a checks now isolate each function and assert its security/ACL boundary,
   branch-local owner filters, ordering, normalized-input guards, version checks,
   and receipt behavior while preserving the 4B1 canonical hash. They remain
@@ -60,7 +70,7 @@
 - The 4B2a review patch aligns source-neutral ranking, rejects normalized-empty
   searchable mutation text before locking, documents anon `42501` versus the
   body-only `28000` defense, and expands two-session race, pagination, and query-
-  plan coverage. Next step is the separately approved transactional two-user
-  runtime plan, then 4B2b food-log mutation/snapshot RPCs in a
-  later migration. Do not apply either food migration without explicit approval,
-  and do not begin catalog import or Flutter food UI before their gates pass.
+  plan coverage. The approved transactional two-user runtime scope and cleanup
+  are complete except for deferred cases 36-37. A separately reviewed future
+  migration is still required for 4B2b food-log mutation/snapshot RPCs. Do not
+  begin 4B2b, catalog import, or Flutter food UI before their own gates pass.
