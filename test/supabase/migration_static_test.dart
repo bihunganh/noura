@@ -18,7 +18,11 @@ void main() {
   const foodRpcConflictMigration =
       'supabase/migrations/'
       '20260830000100_use_nonretryable_food_stale_conflicts.sql';
+  const foodLogRpcMigration =
+      'supabase/migrations/'
+      '20260901000100_create_food_log_mutation_rpcs.sql';
   const foodRpcRuntimePlan = 'docs/SUPABASE_4B2A_RUNTIME_TEST_PLAN.md';
+  const foodLogRpcRuntimePlan = 'docs/SUPABASE_4B2B_RUNTIME_TEST_PLAN.md';
 
   test('onboarding RPC migration has the controlled transaction boundary', () {
     final sql = _readCanonicalMigration(appliedMigration).toLowerCase();
@@ -656,6 +660,10 @@ void main() {
       _canonicalGitBlobHash(_readCanonicalMigration(foodSchemaMigration)),
       '6e0b2db61ddfb716d286e15366bd54893d397598',
     );
+    expect(
+      _canonicalGitBlobHash(_readCanonicalMigration(foodRpcConflictMigration)),
+      'fe9d7d64483906366d2462b0171a0239766ea1d8',
+    );
   });
 
   test('food stale conflicts use a non-retryable HTTP 409 contract', () {
@@ -1071,6 +1079,556 @@ void main() {
     _expectReceiptMutationBoundary(archiveSql, 'archive_user_food');
   });
 
+  test('food log RPC migration canonical content is pinned', () {
+    final sql = _readCanonicalMigration(foodLogRpcMigration);
+    expect(
+      _canonicalGitBlobHash(sql),
+      '89dc13c35fd0f9ef369e1beea264d393d5f5e91d',
+    );
+  });
+
+  test('food log RPC migration exposes exactly three controlled functions', () {
+    final sql = _readCanonicalMigration(foodLogRpcMigration).toLowerCase();
+    final functions = RegExp(
+      r'^create function public\.([a-z_]+)\($',
+      multiLine: true,
+    ).allMatches(sql).map((match) => match.group(1)).toList();
+    expect(functions, <String>[
+      'log_food_entry',
+      'update_food_log_entry',
+      'delete_food_log_entry',
+    ]);
+
+    final expectedSignatures = <String, String>{
+      'log_food_entry':
+          'p_catalog_food_id uuid, p_catalog_food_portion_id uuid, '
+          'p_user_food_id uuid, p_user_food_portion_id uuid, '
+          'p_quantity_grams numeric, p_diary_date date, p_meal_kind text, '
+          'p_meal_number integer, '
+          'p_consumed_time time without time zone, p_idempotency_key uuid',
+      'update_food_log_entry':
+          'p_food_log_entry_id uuid, p_expected_version integer, '
+          'p_catalog_food_id uuid, p_catalog_food_portion_id uuid, '
+          'p_user_food_id uuid, p_user_food_portion_id uuid, '
+          'p_quantity_grams numeric, p_diary_date date, p_meal_kind text, '
+          'p_meal_number integer, '
+          'p_consumed_time time without time zone, p_idempotency_key uuid',
+      'delete_food_log_entry':
+          'p_food_log_entry_id uuid, p_expected_version integer, '
+          'p_idempotency_key uuid',
+    };
+
+    for (final entry in expectedSignatures.entries) {
+      final functionSql = _extractFoodRpcFunction(sql, entry.key);
+      final normalized = _normalizeSqlWhitespace(functionSql);
+      expect(
+        normalized,
+        contains('create function public.${entry.key}(${entry.value})'),
+        reason: entry.key,
+      );
+      expect(
+        normalized,
+        contains(
+          'returns table (resource_id uuid, result_version integer, '
+          'replayed boolean)',
+        ),
+        reason: entry.key,
+      );
+      for (final clause in <String>[
+        'language plpgsql',
+        'volatile',
+        'parallel unsafe',
+        'called on null input',
+        'security definer',
+        'not leakproof',
+        "set search_path = ''",
+      ]) {
+        expect(functionSql, contains(clause), reason: entry.key);
+      }
+      expect(functionSql, isNot(contains(' default ')), reason: entry.key);
+      expect(functionSql, contains('v_user_id uuid := auth.uid();'));
+      expect(functionSql, isNot(contains('p_user_id')));
+    }
+    expect(
+      RegExp(r'^alter function public\.', multiLine: true).allMatches(sql),
+      hasLength(3),
+    );
+    expect(
+      RegExp(
+        r'^\) owner to postgres;|^owner to postgres;',
+        multiLine: true,
+      ).allMatches(sql),
+      hasLength(3),
+    );
+  });
+
+  test('food log payloads are canonical before replay and domain access', () {
+    final sql = _readCanonicalMigration(foodLogRpcMigration).toLowerCase();
+    final logSql = _extractFoodRpcFunction(sql, 'log_food_entry');
+    final updateSql = _extractFoodRpcFunction(sql, 'update_food_log_entry');
+    final deleteSql = _extractFoodRpcFunction(sql, 'delete_food_log_entry');
+
+    for (final functionSql in <String>[logSql, updateSql]) {
+      expect(functionSql, contains('p_quantity_grams is null'));
+      expect(
+        functionSql,
+        contains("p_quantity_grams::text in ('nan', 'infinity', '-infinity')"),
+      );
+      expect(
+        functionSql,
+        contains('v_quantity_grams := pg_catalog.round(p_quantity_grams, 4)'),
+      );
+      expect(
+        functionSql,
+        contains('v_meal_kind := pg_catalog.btrim(p_meal_kind)'),
+      );
+      expect(
+        functionSql,
+        contains('cast(p_diary_date as timestamp without time zone)'),
+      );
+      expect(functionSql, contains("date '2000-01-01' + p_consumed_time"));
+      expect(functionSql, contains("'yyyy-mm-dd'"));
+      expect(functionSql, contains("'hh24:mi:ss.us'"));
+      expect(functionSql, isNot(contains('to_json(p_diary_date')));
+      expect(functionSql, isNot(contains('to_json(p_consumed_time')));
+      expect(
+        functionSql,
+        contains('pg_catalog.pg_column_size(v_payload) > 16384'),
+      );
+
+      final payload = functionSql.indexOf(
+        'v_payload := pg_catalog.jsonb_build_object(',
+      );
+      final receiptLookup = functionSql.indexOf(
+        'from public.food_mutation_receipts as receipt',
+      );
+      final sourceLookup = functionSql.indexOf('from public.catalog_foods');
+      expect(payload, greaterThan(0));
+      expect(receiptLookup, greaterThan(payload));
+      expect(sourceLookup, greaterThan(receiptLookup));
+    }
+
+    for (final key in <String>[
+      'catalog_food_id',
+      'catalog_food_portion_id',
+      'user_food_id',
+      'user_food_portion_id',
+      'quantity_grams',
+      'diary_date',
+      'meal_kind',
+      'meal_number',
+      'consumed_time',
+    ]) {
+      expect(logSql, contains("'$key'"));
+      expect(updateSql, contains("'$key'"));
+    }
+    expect(updateSql, contains("'food_log_entry_id'"));
+    expect(updateSql, contains("'expected_version'"));
+    expect(deleteSql, contains("'food_log_entry_id'"));
+    expect(deleteSql, contains("'expected_version'"));
+    expect(deleteSql, isNot(contains("'quantity_grams'")));
+    expect(_extractPayloadKeys(logSql), <String>[
+      'catalog_food_id',
+      'catalog_food_portion_id',
+      'user_food_id',
+      'user_food_portion_id',
+      'quantity_grams',
+      'diary_date',
+      'meal_kind',
+      'meal_number',
+      'consumed_time',
+    ]);
+    expect(_extractPayloadKeys(updateSql), <String>[
+      'food_log_entry_id',
+      'expected_version',
+      'catalog_food_id',
+      'catalog_food_portion_id',
+      'user_food_id',
+      'user_food_portion_id',
+      'quantity_grams',
+      'diary_date',
+      'meal_kind',
+      'meal_number',
+      'consumed_time',
+    ]);
+    expect(_extractPayloadKeys(deleteSql), <String>[
+      'food_log_entry_id',
+      'expected_version',
+    ]);
+    for (final payloadKeys in <List<String>>[
+      _extractPayloadKeys(logSql),
+      _extractPayloadKeys(updateSql),
+      _extractPayloadKeys(deleteSql),
+    ]) {
+      expect(payloadKeys, isNot(contains('idempotency_key')));
+      expect(payloadKeys, isNot(contains('user_id')));
+      expect(payloadKeys, isNot(contains('request_payload')));
+      expect(payloadKeys, isNot(contains('food_name_snapshot')));
+    }
+    expect(
+      updateSql.indexOf('from public.food_log_entries as entry'),
+      greaterThan(
+        updateSql.indexOf('from public.food_mutation_receipts as receipt'),
+      ),
+    );
+    expect(
+      deleteSql.indexOf('from public.food_log_entries as entry'),
+      greaterThan(
+        deleteSql.indexOf('from public.food_mutation_receipts as receipt'),
+      ),
+    );
+  });
+
+  test(
+    'food log date envelope and source locks are explicit and compatible',
+    () {
+      final sql = _readCanonicalMigration(foodLogRpcMigration).toLowerCase();
+      final functionBodies = <String>[
+        _extractFoodRpcFunction(sql, 'log_food_entry'),
+        _extractFoodRpcFunction(sql, 'update_food_log_entry'),
+        _extractFoodRpcFunction(sql, 'delete_food_log_entry'),
+      ].join('\n');
+      expect(sql, isNot(contains('current_date')));
+      expect(
+        RegExp(r"pg_catalog\.timezone\(\s*'utc'").allMatches(sql),
+        hasLength(2),
+      );
+      expect(
+        RegExp(r'pg_catalog\.transaction_timestamp\(\)').allMatches(sql),
+        hasLength(2),
+      );
+      expect(RegExp(r'v_utc_today - 366').allMatches(sql), hasLength(2));
+      expect(RegExp(r'v_utc_today \+ 1').allMatches(sql), hasLength(2));
+      expect(sql, contains('p_diary_date is distinct from v_entry.diary_date'));
+      expect(functionBodies, isNot(contains('left join')));
+      expect(
+        RegExp(r'for share of food, portion;').allMatches(sql),
+        hasLength(4),
+      );
+      expect(RegExp(r'for share of food;').allMatches(sql), hasLength(4));
+      expect(
+        RegExp(
+          r'join public\.catalog_food_portions as portion',
+        ).allMatches(sql),
+        hasLength(2),
+      );
+      expect(
+        RegExp(r'join public\.user_food_portions as portion').allMatches(sql),
+        hasLength(2),
+      );
+      expect(sql, contains('for update of entry;'));
+    },
+  );
+
+  test('food log snapshots and semantic no-op cover all persisted fields', () {
+    final sql = _readCanonicalMigration(foodLogRpcMigration).toLowerCase();
+    final logSql = _extractFoodRpcFunction(sql, 'log_food_entry');
+    final updateSql = _extractFoodRpcFunction(sql, 'update_food_log_entry');
+    const comparedFields = <String>[
+      'diary_date',
+      'meal_kind',
+      'meal_number',
+      'consumed_time',
+      'catalog_food_id',
+      'catalog_food_portion_id',
+      'user_food_id',
+      'user_food_portion_id',
+      'quantity_grams',
+      'food_name_snapshot',
+      'brand_snapshot',
+      'source_kind_snapshot',
+      'source_reference_snapshot',
+      'source_version_snapshot',
+      'portion_label_snapshot',
+      'portion_grams_snapshot',
+      'portion_estimated_snapshot',
+      'nutrition_estimated_snapshot',
+      'calories_per_100g_snapshot',
+      'carbohydrate_per_100g_snapshot',
+      'protein_per_100g_snapshot',
+      'fat_per_100g_snapshot',
+      'calories_snapshot',
+      'carbohydrate_snapshot',
+      'protein_snapshot',
+      'fat_snapshot',
+    ];
+    for (final field in comparedFields) {
+      expect(
+        updateSql,
+        contains('v_entry.$field is not distinct from'),
+        reason: field,
+      );
+    }
+    expect(
+      RegExp(r' is not distinct from').allMatches(updateSql),
+      hasLength(26),
+    );
+    expect(updateSql, contains('if v_is_noop then'));
+    expect(updateSql, contains('result_version := v_entry.version'));
+    expect(updateSql, contains('version = entry.version + 1'));
+    expect(
+      RegExp(r'version = entry\.version \+ 1').allMatches(sql),
+      hasLength(1),
+    );
+    for (final functionSql in <String>[logSql, updateSql]) {
+      for (final nutrient in <String>[
+        'v_calories',
+        'v_carbohydrate',
+        'v_protein',
+        'v_fat',
+      ]) {
+        expect(
+          functionSql,
+          contains('$nutrient := pg_catalog.round('),
+          reason: nutrient,
+        );
+      }
+      expect(
+        RegExp(
+          r'v_(?:calories|carbohydrate|protein|fat)\s*:=\s*'
+          r'pg_catalog\.round\(',
+        ).allMatches(functionSql),
+        hasLength(4),
+      );
+    }
+  });
+
+  test('food log receipts, stale errors, and delete privacy are exact', () {
+    final sql = _readCanonicalMigration(foodLogRpcMigration).toLowerCase();
+    final logSql = _extractFoodRpcFunction(sql, 'log_food_entry');
+    final updateSql = _extractFoodRpcFunction(sql, 'update_food_log_entry');
+    final deleteSql = _extractFoodRpcFunction(sql, 'delete_food_log_entry');
+    expect(
+      RegExp(r'pg_catalog\.pg_advisory_xact_lock\(').allMatches(sql),
+      hasLength(3),
+    );
+    expect(
+      RegExp(r"message = 'incomplete mutation receipt'").allMatches(sql),
+      hasLength(3),
+    );
+    expect(
+      RegExp(r"message = 'idempotency key conflict'").allMatches(sql),
+      hasLength(3),
+    );
+    expect(logSql, contains('v_receipt.result_version < 1'));
+    expect(updateSql, contains('v_receipt.result_version < 1'));
+    expect(deleteSql, contains('v_receipt.result_version is not null'));
+    expect(
+      RegExp(r"errcode = 'pt409', message = 'stale version'").allMatches(sql),
+      hasLength(2),
+    );
+    expect(RegExp(r"errcode\s*=\s*'40[0-9a-z]{3}'").hasMatch(sql), isFalse);
+    expect(deleteSql, isNot(contains("errcode = 'p0002'")));
+    expect(
+      _normalizeSqlWhitespace(deleteSql),
+      contains('entry.id = p_food_log_entry_id and entry.user_id = v_user_id'),
+    );
+    expect(deleteSql, isNot(contains('where entry.id = p_food_log_entry_id;')));
+    expect(deleteSql, contains('result_version := null'));
+    expect(deleteSql, contains("'delete_food_log_entry'"));
+  });
+
+  test('food log function ACLs are exact for clients and trusted service', () {
+    final sql = _readCanonicalMigration(foodLogRpcMigration).toLowerCase();
+    expect(
+      RegExp(
+        r'^revoke all privileges on function public\.',
+        multiLine: true,
+      ).allMatches(sql),
+      hasLength(12),
+    );
+    expect(
+      RegExp(
+        r'^grant execute on function public\.',
+        multiLine: true,
+      ).allMatches(sql),
+      hasLength(6),
+    );
+    for (final role in <String>[
+      'public',
+      'anon',
+      'authenticated',
+      'service_role',
+    ]) {
+      expect(
+        RegExp('^\\) from $role;', multiLine: true).allMatches(sql),
+        hasLength(3),
+      );
+    }
+    expect(
+      RegExp(r'^\) to authenticated;', multiLine: true).allMatches(sql),
+      hasLength(3),
+    );
+    expect(
+      RegExp(r'^\) to service_role;', multiLine: true).allMatches(sql),
+      hasLength(3),
+    );
+    expect(sql, isNot(contains('with grant option')));
+    expect(sql, isNot(contains('grant insert')));
+    expect(sql, isNot(contains('grant update')));
+    expect(sql, isNot(contains('grant delete')));
+
+    final normalized = _normalizeSqlWhitespace(sql);
+    const signatures = <String, String>{
+      'log_food_entry':
+          'uuid, uuid, uuid, uuid, numeric, date, text, integer, '
+          'time without time zone, uuid',
+      'update_food_log_entry':
+          'uuid, integer, uuid, uuid, uuid, uuid, numeric, date, text, '
+          'integer, time without time zone, uuid',
+      'delete_food_log_entry': 'uuid, integer, uuid',
+    };
+    for (final entry in signatures.entries) {
+      final identity = 'public.${entry.key}(${entry.value})';
+      _expectInOrder(normalized, <String>[
+        'create function public.${entry.key}(',
+        'alter function $identity owner to postgres;',
+        'revoke all privileges on function $identity from public;',
+        'revoke all privileges on function $identity from anon;',
+        'revoke all privileges on function $identity from authenticated;',
+        'revoke all privileges on function $identity from service_role;',
+        'grant execute on function $identity to authenticated;',
+        'grant execute on function $identity to service_role;',
+      ]);
+    }
+  });
+
+  test(
+    'food log migration is atomic, drift-guarded, and schema preserving',
+    () {
+      final sql = _readCanonicalMigration(foodLogRpcMigration);
+      final lowerSql = sql.toLowerCase();
+      expect(lowerSql.trim(), startsWith('begin;'));
+      expect(lowerSql.trim(), endsWith('commit;'));
+      expect(_countOccurrences(lowerSql, 'begin;'), 1);
+      expect(_countOccurrences(lowerSql, 'commit;'), 1);
+      expect(_countOccurrences(sql, r'$function$'), 6);
+      expect(_countOccurrences(sql, r'$migration$'), 2);
+      expect(_countOccurrences(sql, '('), _countOccurrences(sql, ')'));
+      expect(lowerSql, isNot(contains('create or replace function')));
+      expect(lowerSql, isNot(contains('create table')));
+      expect(lowerSql, isNot(contains('alter table')));
+      expect(lowerSql, isNot(contains('create policy')));
+      expect(lowerSql, isNot(contains('drop table')));
+      expect(lowerSql, isNot(contains('drop function')));
+      final functionBodies = <String>[
+        _extractFoodRpcFunction(lowerSql, 'log_food_entry'),
+        _extractFoodRpcFunction(lowerSql, 'update_food_log_entry'),
+        _extractFoodRpcFunction(lowerSql, 'delete_food_log_entry'),
+      ].join('\n');
+      expect(functionBodies, isNot(contains('left join')));
+      expect(lowerSql, isNot(contains('select *')));
+      expect(lowerSql, isNot(contains('insert into public.catalog_foods')));
+      expect(lowerSql, contains('function_row.proname in ('));
+      expect(
+        lowerSql,
+        contains("message = '4b2b food function already exists'"),
+      );
+      expect(lowerSql, contains('activity.pid <> pg_catalog.pg_backend_pid()'));
+      expect(lowerSql, contains('with required_columns('));
+      expect(lowerSql, contains('attribute.attnotnull = expected.is_not_null'));
+      expect(lowerSql, contains('constraint_row.convalidated'));
+      expect(lowerSql, contains("trigger_row.tgenabled = 'o'"));
+      expect(lowerSql, contains('trigger_row.tgtype = 19'));
+      expect(lowerSql, contains("'public.set_updated_at()'"));
+      expect(
+        RegExp(
+          r'^\s*(?:select|returning|where|and|set)\s+'
+          r'(?:resource_id|result_version|replayed)\b',
+          multiLine: true,
+        ).hasMatch(lowerSql),
+        isFalse,
+      );
+      expect(lowerSql, isNot(contains('pg_catalog.coalesce')));
+      expect(lowerSql, isNot(contains('pg_catalog.nullif')));
+    },
+  );
+
+  test('food log runtime plan keeps phases and cleanup separately gated', () {
+    final plan = _readCanonicalMigration(foodLogRpcRuntimePlan).toLowerCase();
+    for (final heading in <String>[
+      'a. static local validation',
+      'b. safe sequential two-user runtime',
+      'c. separately approved concurrency',
+      'd. deferred, elevated, and destructive',
+      'manual preflight',
+      'manual postflight',
+      'cleanup preview',
+      'guarded cleanup design',
+      'post-cleanup verification',
+    ]) {
+      expect(plan, contains(heading), reason: heading);
+    }
+    expect(plan, contains('<approved-run-id>'));
+    expect(plan, contains('non-runnable template'));
+    expect(plan, contains("current_user = 'postgres'"));
+    expect(plan, contains("pg_catalog.to_regprocedure('auth.uid()')"));
+    expect(plan, contains('pg_catalog.query_to_xml('));
+    expect(plan, contains('pg_catalog.array_to_string('));
+    expect(plan, isNot(contains(')[1]::text::integer')));
+    expect(plan, contains('pg_catalog.generate_subscripts('));
+    expect(_normalizeSqlWhitespace(plan), contains(r'$query$, false, false,'));
+    expect(plan, contains('trigger_row.tgenabled'));
+    expect(plan, contains('table_security_state'));
+    expect(plan, contains('client_acl_ok'));
+    expect(plan, contains('invalid_acl_array_count'));
+    expect(plan, contains('pg_catalog.array_ndims(relation.relacl)'));
+    expect(plan, contains('safe_acl as ('));
+    expect(plan, contains('acl_for_inspection'));
+    expect(plan, contains('invalid_proacl_array'));
+    expect(plan, isNot(contains("coalesce(typed.proacl, '{}'::aclitem[])")));
+    expect(
+      _normalizeSqlWhitespace(plan),
+      contains(
+        'and case when typed.invalid_proacl_array then false else '
+        'coalesce(pg_catalog.has_function_privilege(',
+      ),
+    );
+    expect(
+      RegExp(
+        r"when relation\.relacl is not null\s+and coalesce\("
+        r"pg_catalog\.array_ndims\(relation\.relacl\), 0\) <> 1\s+"
+        r"then false\s+else\s+not pg_catalog\.has_table_privilege\(",
+      ).allMatches(plan),
+      hasLength(2),
+    );
+    final preflight = _extractMarkdownSqlBlock(plan, 'manual preflight');
+    final postflight = _extractMarkdownSqlBlock(plan, 'manual postflight');
+    expect(_countOccurrences(preflight, 'union all'), 6);
+    expect(_countOccurrences(postflight, 'union all'), 3);
+    expect(postflight, contains('count(*) = 3 and pg_catalog.bool_and(ok)'));
+    expect(
+      _countOccurrences(preflight, '('),
+      _countOccurrences(preflight, ')'),
+    );
+    expect(
+      _countOccurrences(postflight, '('),
+      _countOccurrences(postflight, ')'),
+    );
+    expect(_countOccurrences(preflight, r'$query$'), 2);
+    expect(
+      preflight,
+      isNot(contains('from public.food_mutation_receipts as receipt')),
+    );
+    for (final diagnostic in <String>[preflight, postflight]) {
+      expect(
+        RegExp(
+          r'^\s*(?:insert|update|delete|grant|revoke|alter|create|drop)\b',
+          multiLine: true,
+        ).hasMatch(diagnostic),
+        isFalse,
+      );
+    }
+    expect(plan, isNot(contains('noura-4b2b-20')));
+    expect(
+      RegExp(
+        r'\b[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-'
+        r'[89ab][0-9a-f]{3}-[0-9a-f]{12}\b',
+      ).hasMatch(plan),
+      isFalse,
+    );
+  });
+
   test('food RPC migration is transactional, seed-free, and balanced', () {
     final sql = _readCanonicalMigration(foodRpcMigration);
     final lowerSql = sql.toLowerCase();
@@ -1164,6 +1722,48 @@ String _normalizeSqlWhitespace(String sql) {
       .replaceAll(RegExp(r'\(\s+'), '(')
       .replaceAll(RegExp(r'\s+\)'), ')')
       .trim();
+}
+
+List<String> _extractPayloadKeys(String functionSql) {
+  const marker = 'v_payload := pg_catalog.jsonb_build_object(';
+  final start = functionSql.indexOf(marker);
+  if (start < 0) {
+    return const <String>[];
+  }
+  final end = functionSql.indexOf(');', start + marker.length);
+  if (end < 0) {
+    return const <String>[];
+  }
+  final payload = functionSql.substring(start + marker.length, end);
+  return RegExp(
+    r"'([a-z_]+)'\s*,",
+  ).allMatches(payload).map((match) => match.group(1)!).toList();
+}
+
+String _extractMarkdownSqlBlock(String document, String heading) {
+  final headingStart = document.indexOf(heading);
+  if (headingStart < 0) {
+    return '';
+  }
+  final fenceStart = document.indexOf('```sql', headingStart);
+  if (fenceStart < 0) {
+    return '';
+  }
+  final sqlStart = document.indexOf('\n', fenceStart);
+  final fenceEnd = document.indexOf('```', sqlStart + 1);
+  if (sqlStart < 0 || fenceEnd < 0) {
+    return '';
+  }
+  return document.substring(sqlStart + 1, fenceEnd);
+}
+
+void _expectInOrder(String input, List<String> fragments) {
+  var previous = -1;
+  for (final fragment in fragments) {
+    final current = input.indexOf(fragment, previous + 1);
+    expect(current, greaterThan(previous), reason: fragment);
+    previous = current;
+  }
 }
 
 int _countOccurrences(String input, String pattern) {

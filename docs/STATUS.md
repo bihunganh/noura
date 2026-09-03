@@ -13,7 +13,18 @@
   Concurrency cases 38-42 PASS. Case 43 cleanup was VERIFIED, removing all
   49 runtime artifacts, and post-cleanup verification passed 17/17 checks. The
   two test auth users and profiles were intentionally preserved, no active food
-  RPC backend remains, and 4B2b remains unapplied and absent.
+  RPC backend remains. The forward-only 4B2b migration
+  `20260901000100_create_food_log_mutation_rpcs.sql` was applied successfully
+  exactly once and its manual postflight was VERIFIED. Sequential cases 1-43
+  and their observation PASS; concurrency cases 44-52 and their observation
+  PASS. Case 53 cleanup was VERIFIED, removing all 72 test artifacts (18 log
+  entries, 42 mutation receipts, two aliases, six portions, and four foods),
+  and post-cleanup verification passed 7/7 checks. Both test users and profiles
+  were intentionally preserved (4/4); all three 4B2b RPC definitions and ACLs
+  (3/3), and both stale `PT409` contracts (2/2), remain verified. No active food
+  RPC backend remains. The migration and cleanup must not be rerun. Catalog,
+  timezone/session-manipulation, historical-fixture, and account-deletion
+  cascade coverage remains DEFERRED or ELEVATED as documented, not PASS.
 - The 3B core migration was manually applied. Trigger creation, 21/21 postflight checks, two-user RLS isolation, and cascade cleanup passed.
 - Flutter now rejects server-side Supabase keys, safely handles auth-stream errors with retry, discards stale session-resolution results by generation and expected user, preserves allow-listed protected deep links through bootstrap, and stops OTP cooldown timers when verification is abandoned or completed.
 - Explicit snake-case serialization uses the existing calculator v2 output and never sends a user ID.
@@ -23,9 +34,9 @@
 - Development email uses Mailtrap Email Sandbox at `sandbox.smtp.mailtrap.io:2525`. SMTP username/password are dashboard-only; Confirm Signup uses `{{ .Token }}`; Supabase Email OTP Length, template copy, Flutter validation, and tests remain aligned to six digits. Sandbox mail does not reach real recipient inboxes.
 - Real development signup, Mailtrap OTP capture, `OtpType.signup` verification, transactional persistence with matching Daily Plan values, Today navigation, and refresh-time session restoration passed without a Welcome flash or Flutter exception.
 - Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during setup. Auth HTTP 5xx/`unexpected_failure` now receives sanitized server-error copy instead of the connection message; real pre-response fetch failures retain the connection copy.
-- Current repository validation passes formatting, analysis with zero issues,
-  all 222 tests (including 35 migration static tests), Flutter Web build, and the
-  Wasm dry run.
+- Current local 4B2b validation passes formatting, analysis with zero issues,
+  all 231 tests (including 44 migration static tests), and `git diff --check`.
+  This local validation makes no new build, browser, database, or runtime claim.
 - Production SMTP/domain configuration and real-inbox delivery remain deferred; this development verification is not a production-readiness claim.
 - Account deletion/reset, password reset, social/magic-link auth, food/AI runtime features, long-term fitness modules, and Android runtime verification remain out of scope.
 - Milestone 4A selects separate curated and private-food domains, Meal 1-8 plus
@@ -70,7 +81,10 @@
 - The 4B2a review patch aligns source-neutral ranking, rejects normalized-empty
   searchable mutation text before locking, documents anon `42501` versus the
   body-only `28000` defense, and expands two-session race, pagination, and query-
-  plan coverage. The approved transactional two-user runtime scope and cleanup
-  are complete except for deferred cases 36-37. A separately reviewed future
-  migration is still required for 4B2b food-log mutation/snapshot RPCs. Do not
-  begin 4B2b, catalog import, or Flutter food UI before their own gates pass.
+  plan coverage. The approved 4B2a transactional two-user runtime scope and
+  cleanup are complete except for deferred cases 36-37. The 4B2b migration,
+  sequential and concurrency runtime scope, observations, and cleanup are now
+  VERIFIED within the documented boundaries. The remaining catalog,
+  timezone/session, historical-fixture, and account-deletion cascade cases stay
+  DEFERRED or ELEVATED. Do not begin 4C catalog import or 4D Flutter food UI
+  before their own gates pass.
