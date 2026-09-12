@@ -4,18 +4,27 @@ import 'package:noura/features/auth/domain/auth_models.dart';
 import 'package:noura/features/auth/domain/authentication_gateway.dart';
 import 'package:noura/features/onboarding/domain/onboarding_persistence_gateway.dart';
 import 'package:noura/features/onboarding/domain/onboarding_profile.dart';
+import 'package:noura/features/profile/domain/profile_gateway.dart';
 
 class FakeAuthenticationGateway implements AuthenticationGateway {
   FakeAuthenticationGateway({
     this.session,
     this.onboardingComplete = false,
+    this.profileStatus,
     this.signUpOutcome = const SignUpOutcome(requiresConfirmation: true),
   });
 
   AuthUserSession? session;
   bool onboardingComplete;
+  OnboardingProfileStatus? profileStatus;
+  String? nickname = 'Noura user';
   SignUpOutcome signUpOutcome;
   Object? nextError;
+  Object? nextSynchronousSignInError;
+  Completer<SignUpOutcome>? nextSignUpCompletion;
+  Completer<AuthUserSession>? nextSignInCompletion;
+  Completer<AuthUserSession>? nextVerifyCompletion;
+  Completer<void>? nextResendCompletion;
   int signUpCalls = 0;
   int verifyCalls = 0;
   int resendCalls = 0;
@@ -44,6 +53,17 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
     return completer;
   }
 
+  Completer<AuthUserSession> delayNextSignIn() =>
+      nextSignInCompletion = Completer<AuthUserSession>();
+
+  Completer<SignUpOutcome> delayNextSignUp() =>
+      nextSignUpCompletion = Completer<SignUpOutcome>();
+
+  Completer<AuthUserSession> delayNextVerify() =>
+      nextVerifyCompletion = Completer<AuthUserSession>();
+
+  Completer<void> delayNextResend() => nextResendCompletion = Completer<void>();
+
   Object? _takeError() {
     final error = nextError;
     nextError = null;
@@ -56,6 +76,9 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
     required String password,
   }) async {
     signUpCalls++;
+    final completion = nextSignUpCompletion;
+    nextSignUpCompletion = null;
+    if (completion != null) return completion.future;
     final error = _takeError();
     if (error != null) throw error;
     return signUpOutcome;
@@ -67,6 +90,9 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
     required String token,
   }) async {
     verifyCalls++;
+    final completion = nextVerifyCompletion;
+    nextVerifyCompletion = null;
+    if (completion != null) return completion.future;
     final error = _takeError();
     if (error != null) throw error;
     return session = const AuthUserSession(userId: 'user-1');
@@ -75,6 +101,9 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
   @override
   Future<void> resendSignupOtp({required String email}) async {
     resendCalls++;
+    final completion = nextResendCompletion;
+    nextResendCompletion = null;
+    if (completion != null) await completion.future;
     final error = _takeError();
     if (error != null) throw error;
   }
@@ -83,21 +112,43 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
   Future<AuthUserSession> signIn({
     required String email,
     required String password,
-  }) async {
+  }) {
     signInCalls++;
+    final synchronousError = nextSynchronousSignInError;
+    nextSynchronousSignInError = null;
+    if (synchronousError != null) throw synchronousError;
+    final completion = nextSignInCompletion;
+    nextSignInCompletion = null;
+    if (completion != null) return completion.future;
     final error = _takeError();
-    if (error != null) throw error;
-    return session = const AuthUserSession(userId: 'user-1');
+    if (error != null) return Future<AuthUserSession>.error(error);
+    session = const AuthUserSession(userId: 'user-1');
+    return Future<AuthUserSession>.value(session);
   }
 
   @override
-  Future<bool> hasCompletedOnboarding() async {
+  Future<ProfileAccessState> getProfileAccessState() async {
     final error = _takeError();
     if (error != null) throw error;
     if (_onboardingLookups.isNotEmpty) {
-      return _onboardingLookups.removeAt(0).future;
+      final status = (await _onboardingLookups.removeAt(0).future)
+          ? OnboardingProfileStatus.complete
+          : OnboardingProfileStatus.incomplete;
+      return ProfileAccessState(status: status, nickname: nickname);
     }
-    return onboardingComplete;
+    final status =
+        profileStatus ??
+        (onboardingComplete
+            ? OnboardingProfileStatus.complete
+            : OnboardingProfileStatus.incomplete);
+    return ProfileAccessState(
+      status: status,
+      nickname:
+          status == OnboardingProfileStatus.missing ||
+              status == OnboardingProfileStatus.nicknameRequired
+          ? null
+          : nickname,
+    );
   }
 
   @override
@@ -112,15 +163,44 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
   Future<void> dispose() => _changes.close();
 }
 
+class FakeProfileGateway implements ProfileGateway {
+  int calls = 0;
+  String? submittedNickname;
+  Object? nextError;
+  Completer<String>? nextCompletion;
+
+  Completer<String> delayNextCompletion() =>
+      nextCompletion = Completer<String>();
+
+  @override
+  Future<String> updateNickname(String nickname) async {
+    calls++;
+    submittedNickname = nickname;
+    final completion = nextCompletion;
+    nextCompletion = null;
+    if (completion != null) return completion.future;
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+    return nickname.trim();
+  }
+}
+
 class FakeOnboardingPersistenceGateway implements OnboardingPersistenceGateway {
   int calls = 0;
   OnboardingProfile? payload;
   Object? nextError;
+  Completer<void>? nextCompletion;
+
+  Completer<void> delayNextCompletion() => nextCompletion = Completer<void>();
 
   @override
   Future<void> completeOnboarding(OnboardingProfile profile) async {
     calls++;
     payload = profile;
+    final completion = nextCompletion;
+    nextCompletion = null;
+    if (completion != null) await completion.future;
     final error = nextError;
     nextError = null;
     if (error != null) throw error;

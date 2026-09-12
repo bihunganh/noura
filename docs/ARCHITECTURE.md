@@ -83,6 +83,11 @@ Search combines catalog rows, private foods, and recent foods derived from the
 caller's logs. Canonical Unicode display text remains separate from reviewed
 case/accent-normalized aliases. Production external-source calls are server-side
 future work; no USDA/Open Food Facts key or endpoint belongs in Flutter.
+Match strength is source-neutral: the authoritative seven tiers are defined in
+`FOOD_LOGGING_SPEC.md`, and catalog/private source kind is only a late
+deterministic tie-breaker. Current prefix/substring scans are accepted for the
+small MVP dataset; representative runtime query plans are required before any
+scale claim or trigram/full-text redesign.
 
 The 4B1 `food_log_entries` row owns the immutable name, source/version,
 portion, per-100-g, consumed-grams, and calculated nutrition snapshot. Catalog or
@@ -92,5 +97,11 @@ materialized recent-food table is planned without measured evidence.
 Search normalization is stored in dedicated columns maintained by an internal
 trigger. The helper is `STABLE` because `unaccent` is `STABLE`; it is not used in
 an expression index or falsely marked `IMMUTABLE`. 4B1 intentionally creates no
-search/write RPC and no client write policy or grant. 4B2 remains the reviewed
-mutation boundary, while the catalog and its manifest remain empty until 4C.
+search/write RPC and no client write policy or grant. The unapplied 4B2a
+migration supplies the reviewed search/custom-food boundary as three
+authenticated security-definer functions. Search manually combines visible
+catalog rows with owner-scoped private rows/recents; mutations use owner/version
+checks, pre-lock normalized-text validation, and a server-only receipt ledger.
+Anon/PUBLIC calls stop at the function ACL with `42501`; `28000` is the
+defense-in-depth null-identity body branch. Food-log mutations remain 4B2b, while
+the catalog and its manifest remain empty until 4C.

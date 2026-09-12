@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
+import 'noura_scene_background.dart';
 
 class NouraPage extends StatelessWidget {
   const NouraPage({
@@ -22,10 +23,10 @@ class NouraPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final content = Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
+        AppSpacing.ml,
         AppSpacing.sm,
-        AppSpacing.md,
-        AppSpacing.lg,
+        AppSpacing.ml,
+        AppSpacing.xl,
       ),
       child: child,
     );
@@ -43,9 +44,26 @@ class NouraPage extends StatelessWidget {
         title: Text(title),
         actions: actions,
       ),
-      body: SafeArea(
-        top: false,
-        child: scrollable ? SingleChildScrollView(child: content) : content,
+      body: Stack(
+        children: [
+          const Positioned.fill(
+            child: NouraSceneBackground(variant: NouraSceneVariant.application),
+          ),
+          SafeArea(
+            top: false,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppSizes.readableContentWidth,
+                ),
+                child: scrollable
+                    ? SingleChildScrollView(child: content)
+                    : content,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

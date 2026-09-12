@@ -113,7 +113,7 @@ These are the 15 approved critical-flow screens in fixed order. Mock-display val
 - **Primary action:** Select a result.
 - **Secondary actions:** Clear/filter search, create custom food, back.
 - **Navigation destination:** Food Details and Serving.
-- **Required data:** Query, locale, canonical/alias normalized text, result provenance/review type, serving preview, pagination cursor, owner-scoped recent timestamp.
+- **Required data:** Query, canonical/alias normalized text, result provenance/review type, serving preview, bounded limit/offset pagination, owner-scoped recent timestamp.
 - **Loading state:** Debounced search indicator/skeleton; retain query.
 - **Empty state:** No matches with spelling guidance and custom-food action.
 - **Error state:** Network/retry message with recent/local options when available.

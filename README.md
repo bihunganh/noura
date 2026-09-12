@@ -18,9 +18,14 @@ manual apply step. The repository is not linked to the Supabase CLI.
 Milestone 4B1 adds the unapplied
 `20260822000200_create_food_logging_schema.sql` migration with eight empty food
 schema tables, constraints, indexes, trigger-maintained normalization,
-SELECT-only RLS/grants, and no client mutation path. The 4B2 RPC migration has
-not been created. Do not apply 4B1 before 4B2 review unless a separate apply plan
-is explicitly approved.
+SELECT-only RLS/grants, and no client mutation path. Milestone 4B2a adds the
+unapplied `20260823000100_create_food_search_and_user_food_rpcs.sql` migration
+with authenticated bounded search and owner-scoped custom-food save/archive.
+Search ranks source-neutral match strength before deterministic tie-breakers,
+and custom-food writes reject normalized-empty searchable text before locking.
+Neither food migration has been applied or runtime-verified; 4B2b log mutations
+and the empty 4C catalog remain pending. Do not apply them without a separate
+approved apply/runtime plan.
 
 ## Development configuration
 
@@ -50,10 +55,10 @@ domain configuration, and real-inbox delivery remain deferred.
 Milestone 4A defines the food-logging product contract:
 separate curated and private foods, per-100-g nutrition, reviewed portions and aliases,
 immutable diary snapshots, Meal 1-8 plus Snack, owner-scoped search/recents, source
-provenance, and a trusted write boundary. 4B1 now defines the unapplied schema
-foundation only. See `docs/FOOD_LOGGING_SPEC.md` and
-`docs/FOOD_DATA_STRATEGY.md`. No catalog rows, Flutter food UI, search/write RPC,
-or production food API is added.
+provenance, and a trusted write boundary. 4B1 defines the unapplied schema
+foundation and 4B2a defines unapplied search/custom-food lifecycle RPCs. See
+`docs/FOOD_LOGGING_SPEC.md` and `docs/FOOD_DATA_STRATEGY.md`. No catalog rows,
+Flutter food UI, food-log mutation RPC, or production food API is added.
 
 ## Local validation
 

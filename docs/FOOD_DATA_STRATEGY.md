@@ -160,7 +160,12 @@ availability and actual precomposed/combining behavior require PostgreSQL runtim
 verification before apply. Preflight must also confirm the `extensions` schema,
 that `unaccent` is available/installable there, and that an existing extension in
 another schema does not break the qualified helper call. No `pg_trgm` dependency
-is added for the MVP catalog.
+is added for the MVP catalog. Current prefix/substring expressions are accepted
+for approximately 100 catalog foods and bounded representative private-food
+data, even though B-tree indexes do not efficiently serve every substring.
+The approved 4B2a runtime plan captures representative warm and cold-ish
+`EXPLAIN (ANALYZE, BUFFERS)` evidence; trigram/full-text redesign is deferred
+until measured performance warrants it.
 
 ## Portion policy
 

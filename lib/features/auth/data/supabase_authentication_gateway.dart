@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/safe_error_mapper.dart';
+import '../../profile/domain/nickname_validator.dart';
 import '../domain/auth_models.dart';
 import '../domain/authentication_gateway.dart';
 
@@ -90,13 +91,36 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
   }
 
   @override
-  Future<bool> hasCompletedOnboarding() async {
+  Future<ProfileAccessState> getProfileAccessState() async {
     try {
       final row = await _client
           .from('profiles')
-          .select('onboarding_completed_at')
+          .select('onboarding_completed_at,nickname')
           .maybeSingle();
-      return row?['onboarding_completed_at'] != null;
+      if (row == null) {
+        return const ProfileAccessState(
+          status: OnboardingProfileStatus.missing,
+        );
+      }
+      final rawNickname = row['nickname'];
+      final nickname = rawNickname is String
+          ? NicknameValidator.normalize(rawNickname)
+          : null;
+      if (row['onboarding_completed_at'] == null) {
+        return ProfileAccessState(
+          status: OnboardingProfileStatus.incomplete,
+          nickname: NicknameValidator.isValid(nickname) ? nickname : null,
+        );
+      }
+      if (!NicknameValidator.isValid(nickname)) {
+        return const ProfileAccessState(
+          status: OnboardingProfileStatus.nicknameRequired,
+        );
+      }
+      return ProfileAccessState(
+        status: OnboardingProfileStatus.complete,
+        nickname: nickname,
+      );
     } catch (error) {
       throw SafeErrorMapper.auth(error);
     }

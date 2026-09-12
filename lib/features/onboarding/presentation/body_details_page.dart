@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_routes.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/noura_inline_message.dart';
+import '../../../core/widgets/noura_mascot_stage.dart';
+import '../../../core/widgets/noura_scene_background.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_profile.dart';
 import '../domain/onboarding_validators.dart';
@@ -75,6 +77,16 @@ class _BodyDetailsPageState extends ConsumerState<BodyDetailsPage> {
         subtitle:
             'These inputs are used only for the local energy estimate in this version.',
         actionLabel: 'Continue',
+        mascotAsset: NouraMascotAssets.curious,
+        mascotLabel: 'NOURA considers your body details',
+        mascotPlacement: NouraMascotPlacement.bottomCrop,
+        // Mascot: x (-1 left, 0 center, 1 right), y (-1 top, 1 bottom).
+        mascotAlignment: const Alignment(-1, 1),
+        mascotHeight: 184,
+        compactMascotHeight: 112,
+        mascotMaxWidth: 260,
+        cardOverlap: 10,
+        backgroundAsset: NouraBackgroundAssets.bodyDetails,
         onAction: _submit,
         children: [
           Text('Equation input', style: Theme.of(context).textTheme.labelLarge),
@@ -90,16 +102,25 @@ class _BodyDetailsPageState extends ConsumerState<BodyDetailsPage> {
                 _equationSex = sex;
                 _showSexError = false;
               }),
+              icon: sex == EquationSex.female
+                  ? Icons.female_rounded
+                  : Icons.male_rounded,
+              iconColor: sex == EquationSex.female
+                  ? const Color(0xFFE78AAC)
+                  : const Color(0xFF65A9D9),
+              iconBackgroundColor: sex == EquationSex.female
+                  ? const Color(0xFFFCE5EE)
+                  : const Color(0xFFE1F2FC),
             ),
             if (sex != EquationSex.values.last)
               const SizedBox(height: AppSpacing.xs),
           ],
           if (_showSexError && _equationSex == null) ...[
             const SizedBox(height: AppSpacing.xs),
-            const Text(
-              'Select the equation that applies to this calculation.',
+            const NouraInlineMessage(
+              message: 'Select the equation that applies to this calculation.',
               key: Key('sex-error-hint'),
-              style: TextStyle(color: AppColors.destructive),
+              tone: NouraMessageTone.error,
             ),
           ],
           const SizedBox(height: AppSpacing.md),
@@ -248,7 +269,15 @@ class _NumberField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
-      decoration: InputDecoration(labelText: label, suffixText: suffix),
+      decoration: InputDecoration(
+        labelText: label,
+        suffixText: suffix,
+        prefixIcon: Icon(switch (label) {
+          'Age' => Icons.cake_outlined,
+          'Height' => Icons.height_rounded,
+          _ => Icons.monitor_weight_outlined,
+        }),
+      ),
       keyboardType: TextInputType.numberWithOptions(decimal: decimal),
       inputFormatters: [
         FilteringTextInputFormatter.allow(

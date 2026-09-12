@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:noura/app/noura_app.dart';
 import 'package:noura/app/router/app_router.dart';
 import 'package:noura/core/errors/safe_error_mapper.dart';
+import 'package:noura/core/widgets/noura_mascot_stage.dart';
 import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/onboarding/application/onboarding_controller.dart';
 import 'package:noura/features/onboarding/domain/onboarding_profile.dart';
+import 'package:noura/features/profile/application/nickname_draft_controller.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../helpers/auth_fakes.dart';
@@ -20,6 +22,7 @@ void main() {
     double keyboardInset = 0,
     void Function(OnboardingController controller)? seed,
     Object? authError,
+    FakeProfileGateway? profile,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = viewport;
@@ -31,11 +34,13 @@ void main() {
     final auth = FakeAuthenticationGateway();
     auth.nextError = authError;
     final persistence = FakeOnboardingPersistenceGateway();
+    final profileGateway = profile ?? FakeProfileGateway();
     addTearDown(auth.dispose);
     final container = ProviderContainer(
       overrides: [
         authenticationGatewayProvider.overrideWithValue(auth),
         onboardingPersistenceGatewayProvider.overrideWithValue(persistence),
+        profileGatewayProvider.overrideWithValue(profileGateway),
       ],
     );
     seed?.call(container.read(onboardingControllerProvider.notifier));
@@ -62,15 +67,31 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> chooseWeightGoal(WidgetTester tester, String goalLabel) async {
+  Future<void> enterNicknameAndContinue(
+    WidgetTester tester, {
+    String nickname = 'Alex',
+  }) async {
+    await tester.enterText(find.byKey(const Key('nickname-input')), nickname);
+    await tapVisible(tester, find.byKey(const Key('nickname-continue')));
+  }
+
+  Future<void> startOnboardingDetails(
+    WidgetTester tester, {
+    String nickname = 'Alex',
+  }) async {
     await tapVisible(tester, find.text('Get Started'));
+    await enterNicknameAndContinue(tester, nickname: nickname);
+  }
+
+  Future<void> chooseWeightGoal(WidgetTester tester, String goalLabel) async {
+    await startOnboardingDetails(tester);
     await tapVisible(tester, find.text('Weight management'));
     await tapVisible(tester, find.text(goalLabel));
     await tapVisible(tester, find.text('Continue'));
   }
 
   Future<void> chooseBodyGoal(WidgetTester tester, String goalLabel) async {
-    await tapVisible(tester, find.text('Get Started'));
+    await startOnboardingDetails(tester);
     await tapVisible(tester, find.text('Muscle & body composition'));
     await tapVisible(tester, find.text(goalLabel));
     await tapVisible(tester, find.text('Continue'));
@@ -134,7 +155,9 @@ void main() {
     );
   }
 
-  testWidgets('Welcome hero and actions share one center axis', (tester) async {
+  testWidgets('Welcome uses a large layered hero and centered content', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     final headline = find.text('Fuel your progress.');
@@ -147,9 +170,17 @@ void main() {
 
     expect(tester.widget<Text>(headline).textAlign, TextAlign.center);
     expect(tester.widget<Text>(subtitle).textAlign, TextAlign.center);
+    expect(find.byKey(const Key('intro-mascot-getStarted')), findsOneWidget);
+    expect(
+      tester.getSize(find.byKey(const Key('intro-mascot-getStarted'))).width,
+      greaterThan(350),
+    );
+    expect(
+      tester.getCenter(find.byKey(const Key('intro-bubble-getStarted'))).dx,
+      greaterThan(frameCenter),
+    );
     for (final element in [
-      find.byKey(const Key('welcome-logo-circle')),
-      find.text('N O U R A'),
+      find.byKey(const Key('noura-wordmark')),
       headline,
       subtitle,
       getStarted,
@@ -157,6 +188,9 @@ void main() {
     ]) {
       expect(tester.getCenter(element).dx, closeTo(frameCenter, 0.5));
     }
+    expect(find.byKey(const Key('get-started')), findsOneWidget);
+    expect(find.byKey(const Key('welcome-sign-in')), findsOneWidget);
+    expect(find.bySemanticsLabel('Ready when you are!'), findsOneWidget);
   });
 
   testWidgets('Welcome remains scrollable with increased text scale', (
@@ -172,9 +206,87 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('goal reveals only the selected focus subgoals', (tester) async {
+  testWidgets('Get Started opens nickname before onboarding details', (
+    tester,
+  ) async {
+    final profile = FakeProfileGateway();
+    await pumpApp(tester, profile: profile);
+
+    await tapVisible(tester, find.text('Get Started'));
+
+    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('What should your nutrition plan support?'), findsNothing);
+    final backButton = find.byKey(const Key('nickname-back'));
+    final backSurface = find
+        .ancestor(of: backButton, matching: find.byType(DecoratedBox))
+        .first;
+    final decoration =
+        tester.widget<DecoratedBox>(backSurface).decoration as BoxDecoration;
+    expect(tester.getTopLeft(backButton).dx, lessThan(48));
+    expect(decoration.shape, BoxShape.circle);
+    expect(decoration.color, const Color(0xD9FFFFFF));
+    expect(profile.calls, 0);
+  });
+
+  testWidgets('nickname draft survives Next and Back without an RPC', (
+    tester,
+  ) async {
+    final profile = FakeProfileGateway();
+    final (container, _) = await pumpApp(tester, profile: profile);
+    await tapVisible(tester, find.text('Get Started'));
+    await enterNicknameAndContinue(tester, nickname: '  Nguyễn An  ');
+
+    expect(
+      find.text('What should your nutrition plan support?'),
+      findsOneWidget,
+    );
+    expect(container.read(nicknameDraftControllerProvider), 'Nguyễn An');
+    expect(profile.calls, 0);
+
+    await tapVisible(tester, find.byKey(const Key('onboarding-back')));
+
+    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(
+      tester
+          .widget<TextFormField>(find.byKey(const Key('nickname-input')))
+          .controller
+          ?.text,
+      '  Nguyễn An  ',
+    );
+    expect(profile.calls, 0);
+  });
+
+  testWidgets('double Continue does not duplicate nickname navigation', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await tapVisible(tester, find.text('Get Started'));
+    await tester.enterText(find.byKey(const Key('nickname-input')), 'Alex');
+    final continueButton = find.byKey(const Key('nickname-continue'));
+    await tester.tap(continueButton);
+    await tester.tap(continueButton);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('What should your nutrition plan support?'),
+      findsOneWidget,
+    );
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await tester.pumpAndSettle();
+    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await tester.pumpAndSettle();
+    expect(find.text('Fuel your progress.'), findsOneWidget);
+  });
+
+  testWidgets('goal reveals only the selected focus subgoals', (tester) async {
+    await pumpApp(tester);
+    await startOnboardingDetails(tester);
+
+    expect(
+      find.byKey(const ValueKey(NouraMascotAssets.pointingUp)),
+      findsOneWidget,
+    );
 
     expect(find.text('Weight management'), findsOneWidget);
     expect(find.text('Muscle & body composition'), findsOneWidget);
@@ -186,13 +298,17 @@ void main() {
     await tapVisible(tester, find.text('Muscle & body composition'));
     expect(find.text('Lose fat'), findsOneWidget);
     expect(find.text('Lose weight'), findsNothing);
+    expect(
+      find.byKey(const ValueKey(NouraMascotAssets.holdingDumbbell)),
+      findsOneWidget,
+    );
   });
 
   testWidgets('goal Continue requires both focus and matching subgoal', (
     tester,
   ) async {
     await pumpApp(tester);
-    await tapVisible(tester, find.text('Get Started'));
+    await startOnboardingDetails(tester);
     FilledButton button() =>
         tester.widget(find.widgetWithText(FilledButton, 'Continue'));
 
@@ -417,8 +533,7 @@ void main() {
   testWidgets('Welcome Sign In opens email sign in', (tester) async {
     await pumpApp(tester);
 
-    await tester.tap(find.text('Sign In'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Sign In'));
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.byKey(const Key('auth-email')), findsOneWidget);
     expect(find.byKey(const Key('auth-password')), findsOneWidget);
@@ -478,7 +593,11 @@ void main() {
     await tapVisible(tester, find.text('Sign in'));
 
     expect(find.textContaining('Nothing was sent or saved'), findsNothing);
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Welcome back'), findsNothing);
+    expect(
+      find.text('What should your nutrition plan support?'),
+      findsOneWidget,
+    );
     expect(find.text('Today foundation ready'), findsNothing);
   });
 
@@ -508,8 +627,34 @@ void main() {
     await tester.ensureVisible(find.text('Create account'));
     await tester.pumpAndSettle();
     expect(find.text('Create account'), findsWidgets);
+    expect(
+      find.byKey(const ValueKey(NouraMascotAssets.encouraging)),
+      findsNothing,
+    );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'rapid branded-route changes settle without duplicate navigation',
+    (tester) async {
+      final (_, router) = await pumpApp(tester, seed: seedBodyPlan);
+
+      router.go('/onboarding/goal');
+      await tester.pump(const Duration(milliseconds: 24));
+      router.go('/onboarding/body');
+      await tester.pump(const Duration(milliseconds: 24));
+      router.go('/onboarding/plan');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Your daily plan'), findsOneWidget);
+      expect(find.text('Tell us about you'), findsNothing);
+      expect(
+        router.routeInformationProvider.value.uri.path,
+        '/onboarding/plan',
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('signup renders safe server copy for an Auth HTTP 500', (
     tester,
@@ -540,6 +685,7 @@ void main() {
   });
 
   for (final viewport in const [
+    Size(360, 640),
     Size(360, 800),
     Size(390, 844),
     Size(412, 915),
@@ -556,6 +702,7 @@ void main() {
   }
 
   for (final viewport in const [
+    Size(360, 640),
     Size(360, 800),
     Size(390, 844),
     Size(412, 915),

@@ -26,10 +26,24 @@ search normalization, updated-at triggers, RLS, and SELECT-only grants. It has
 not been applied or runtime-verified. It creates no catalog rows, search/write
 RPC, client write policy, or client write grant.
 
-4B1 intentionally leaves the application without a food mutation path. Review
-the later 4B2 RPC design before applying 4B1 to development unless a separate
-apply/runtime plan is explicitly approved. The repository remains unlinked to
-Supabase CLI.
+`20260823000100_create_food_search_and_user_food_rpcs.sql` is the Milestone 4B2a
+forward-only migration. It adds exactly three authenticated security-definer
+RPCs for bounded food search and owner-scoped custom-food save/archive. It adds
+no table, seed, direct write grant, or RLS policy. Receipt-backed mutations use
+expected versions and return only resource ID/version/replay state. This
+migration is also unapplied and runtime-unverified; the catalog remains empty
+and food-log mutations remain 4B2b.
+
+Search uses the source-neutral seven-tier contract in `FOOD_LOGGING_SPEC.md` and
+the small-MVP prefix/substring strategy pending representative runtime plans.
+Mutations reject normalized-empty/out-of-bound searchable text before locking.
+Anon/PUBLIC calls are denied by ACL with `42501`; `28000` is the executable but
+null-identity defense inside each function body.
+
+Applying 4B1 alone still leaves the application without a mutation path, while
+applying neither migration means no new food path is usable. Review both SQL
+files and the 4B2a manual transaction test plan before any separately approved
+apply/runtime step. The repository remains unlinked to Supabase CLI.
 
 ## Rules
 
@@ -87,13 +101,22 @@ Supabase CLI.
 14. Verify the exact catalog source allowlist, recipe/USDA provenance rules,
     non-null log provenance snapshots, complete optional portion source pair,
     catalog-food FK index, and 16-KiB receipt payload limit.
+15. For 4B2a, verify exactly three public functions, empty search paths,
+    auth-derived owners, repeated catalog/private visibility filters, exact
+    authenticated-only EXECUTE signatures, bounded deterministic search, and no
+    direct table privilege/policy change.
+16. Execute the separate 18-group two-user transaction plan only after approval;
+    verify normalized-empty rejection, source-neutral ranking, stable pagination,
+    explicit two-session replay/save/archive races, representative query plans,
+    semantic no-ops, version conflicts, portion history, direct-write denial, and
+    full rollback.
 
 ## Static validation
 
 Use read-only repository searches to confirm `auth.uid()`, `security definer`,
 `set search_path = ''`, revokes/grant, operation order, and absence of a user-id
 parameter or destructive statements. `git diff --check` validates patch whitespace.
-The automated test pins all four migration Git blobs using line-ending-safe
+The automated test pins all five migration Git blobs using line-ending-safe
 canonical hashing. It also validates the onboarding RPC plus 4B1 table, policy,
 grant, FK, constraint, index, normalization, trigger, transaction, no-seed, and
 no-credential contracts. This does not prove PostgreSQL parsing or execution.

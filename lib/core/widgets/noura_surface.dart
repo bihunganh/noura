@@ -9,6 +9,9 @@ class NouraSurface extends StatelessWidget {
     this.padding = const EdgeInsets.all(AppSpacing.md),
     this.onTap,
     this.semanticLabel,
+    this.elevated = false,
+    this.color,
+    this.borderColor,
     super.key,
   });
 
@@ -16,24 +19,33 @@ class NouraSurface extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
   final String? semanticLabel;
+  final bool elevated;
+  final Color? color;
+  final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: onTap != null,
       label: semanticLabel,
-      child: Material(
-        color: AppColors.surfacePrimary,
-        shape: RoundedRectangleBorder(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadii.card),
-          side: const BorderSide(color: AppColors.divider),
+          boxShadow: elevated ? AppShadows.surface : null,
         ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          focusColor: AppColors.primary.withValues(alpha: 0.14),
-          hoverColor: AppColors.surfaceInteractive,
-          child: Padding(padding: padding, child: child),
+        child: Material(
+          color: color ?? AppColors.surfacePrimary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.card),
+            side: BorderSide(color: borderColor ?? AppColors.divider),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            focusColor: AppColors.primary.withValues(alpha: 0.12),
+            hoverColor: AppColors.surfaceInteractive,
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       ),
     );

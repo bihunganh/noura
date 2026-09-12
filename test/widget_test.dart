@@ -88,13 +88,13 @@ void main() {
     }
   }
 
-  testWidgets('NouraApp starts with the dark theme and app shell', (
+  testWidgets('NouraApp starts with the light theme and app shell', (
     tester,
   ) async {
     await pumpNouraApp(tester);
 
     final context = tester.element(find.byType(Scaffold).first);
-    expect(Theme.of(context).brightness, Brightness.dark);
+    expect(Theme.of(context).brightness, Brightness.light);
     expect(Theme.of(context).scaffoldBackgroundColor, AppColors.background);
     expect(find.text('Today foundation ready'), findsOneWidget);
   });
@@ -104,11 +104,22 @@ void main() {
   ) async {
     await pumpNouraApp(tester);
 
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      0,
+    );
     expect(find.text('Today'), findsWidgets);
     expect(find.text('Diary'), findsOneWidget);
     expect(find.text('Add'), findsOneWidget);
     expect(find.text('Progress'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
+
+    await tester.tap(find.text('Progress'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      3,
+    );
   });
 
   testWidgets('main destinations open their placeholder pages', (tester) async {
@@ -129,6 +140,98 @@ void main() {
     await tester.tap(find.text('Today').last);
     await tester.pumpAndSettle();
     expect(find.text('Today foundation ready'), findsOneWidget);
+  });
+
+  testWidgets('tab body and selected indicator use the shared motion system', (
+    tester,
+  ) async {
+    await pumpNouraApp(tester);
+
+    final context = tester.element(find.byKey(const Key('app-navigation-bar')));
+    expect(
+      NavigationBarTheme.of(context).indicatorColor,
+      AppColors.secondaryContainer,
+    );
+    expect(find.byKey(const Key('tab-body-transition')), findsOneWidget);
+
+    await tester.tap(find.text('Diary'));
+    await tester.pump(const Duration(milliseconds: 40));
+    final opacity = tester.widget<Opacity>(
+      find.descendant(
+        of: find.byKey(const Key('tab-body-transition')),
+        matching: find.byType(Opacity),
+      ),
+    );
+    expect(opacity.opacity, inInclusiveRange(0.88, 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Diary foundation ready'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'rapid tab switching settles on the latest branch without blanks',
+    (tester) async {
+      final router = await pumpNouraApp(tester);
+
+      await tester.tap(find.text('Diary'));
+      await tester.pump(const Duration(milliseconds: 24));
+      await tester.tap(find.text('Progress'));
+      await tester.pump(const Duration(milliseconds: 24));
+      await tester.tap(find.text('Profile'));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        4,
+      );
+      expect(find.text('Profile foundation ready'), findsOneWidget);
+      expect(router.routeInformationProvider.value.uri.path, '/profile');
+      expect(find.byKey(const Key('tab-body-transition')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('indexed tab body preserves its element when revisited', (
+    tester,
+  ) async {
+    await pumpNouraApp(tester);
+
+    final todayText = find.text('Today foundation ready');
+    final originalElement = tester.element(todayText);
+    await tester.tap(find.text('Diary'));
+    await tester.pumpAndSettle();
+    final offstageToday = find.text(
+      'Today foundation ready',
+      skipOffstage: false,
+    );
+    expect(offstageToday, findsOneWidget);
+    expect(tester.element(offstageToday), same(originalElement));
+
+    await tester.tap(find.text('Today').last);
+    await tester.pumpAndSettle();
+    expect(tester.element(todayText), same(originalElement));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Add and Back preserve the selected tab after switching', (
+    tester,
+  ) async {
+    await pumpNouraApp(tester);
+
+    await tester.tap(find.text('Progress'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    expect(find.text('Add food foundation ready'), findsOneWidget);
+
+    await tester.tap(find.text('Back to app'));
+    await tester.pumpAndSettle();
+    expect(find.text('Progress foundation ready'), findsOneWidget);
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      3,
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('central Add opens its placeholder and back restores the shell', (
