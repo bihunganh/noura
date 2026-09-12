@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "catalog_version": "TEST_ONLY-v1",
+  "catalog_status": "curation",
+  "fixture_id": "TEST_ONLY_VALID_MANIFEST",
+  "soft_targets": {
+    "vietnamese": 1,
+    "western": 0,
+    "fitness_basic": 1
+  },
+  "waivers": [],
+  "items": [
+    {
+      "catalog_key": "test-only-rice",
+      "item_version": "TEST_ONLY_ITEM_V1",
+      "nutrition_digest": "d3c31ea938645ceb984d1a828a827d32e28b6fc382cbcd3356612b56d8cfaf1f",
+      "display_name": "Gạo thử nghiệm",
+      "brand": null,
+      "preparation_state": "dry, uncooked",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:1001",
+        "version": "TEST_ONLY_RELEASE",
+        "retrieved_on": "2026-09-01",
+        "publication_date": "2026-08-01",
+        "license_classification": "public_domain",
+        "license_note": "TEST_ONLY public-domain fixture evidence.",
+        "attribution": "TEST_ONLY USDA fixture attribution.",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "TEST_ONLY/evidence/rice",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "catalog_reviewer",
+          "reviewed_at": "2026-09-01T00:00:00Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 360,
+        "carbohydrate_per_100g": 79,
+        "protein_per_100g": 7,
+        "fat_per_100g": 1.7778,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 360,
+          "carbohydrate": 79,
+          "protein": 7,
+          "fat": 1.7778,
+          "serving_grams": null
+        }
+      },
+      "aliases": [
+        { "text": "gao thu nghiem", "locale": "vi", "type": "unaccented" }
+      ],
+      "default_portion_applicable": true,
+      "portions": [
+        {
+          "label": "100 g",
+          "grams": 100,
+          "active": true,
+          "default": true,
+          "estimated": false,
+          "sort_order": 0,
+          "source_reference": null,
+          "source_version": null,
+          "source_inheritance": "item",
+          "rationale": "TEST_ONLY direct gram reference."
+        }
+      ],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-09-01T00:00:00Z",
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": "catalog_reviewer",
+        "curator_note": "TEST_ONLY ingredient fixture."
+      }
+    },
+    {
+      "catalog_key": "test-only-rice-bowl",
+      "item_version": "TEST_ONLY_ITEM_V1",
+      "nutrition_digest": "ad3a7cde5c3127f3c26b93f6699af1e6f14a4bc2c67078bac0d48b2b101d4c0f",
+      "display_name": "Tô cơm thử nghiệm",
+      "brand": null,
+      "preparation_state": "cooked reference recipe",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "noura_recipe",
+        "reference": "recipe:test-only-rice-bowl",
+        "version": "TEST_ONLY_RECIPE_V1",
+        "retrieved_on": "2026-09-01",
+        "publication_date": "2026-09-01",
+        "license_classification": "internal_recipe",
+        "license_note": "TEST_ONLY internal recipe fixture.",
+        "attribution": null,
+        "dataset_type": null,
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "TEST_ONLY/evidence/rice-bowl",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "license_review": {
+          "decision": "internal_recipe_approved",
+          "reviewer_role": "catalog_reviewer",
+          "reviewed_at": "2026-09-01T00:00:00Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 360,
+        "carbohydrate_per_100g": 79,
+        "protein_per_100g": 7,
+        "fat_per_100g": 1.7778,
+        "nutrition_estimated": true,
+        "raw_source_values": null
+      },
+      "aliases": [
+        { "text": "to com thu nghiem", "locale": "vi", "type": "unaccented" }
+      ],
+      "default_portion_applicable": true,
+      "portions": [
+        {
+          "label": "1 tô",
+          "grams": 180,
+          "active": true,
+          "default": true,
+          "estimated": true,
+          "sort_order": 0,
+          "source_reference": null,
+          "source_version": null,
+          "source_inheritance": "item",
+          "rationale": "TEST_ONLY estimated household serving."
+        }
+      ],
+      "mixed_dish": true,
+      "recipe": {
+        "id": "recipe:test-only-rice-bowl",
+        "version": "TEST_ONLY_RECIPE_V1",
+        "rationale": "TEST_ONLY mixed-dish rationale.",
+        "calculation_method": "mass_weighted_no_retention",
+        "final_yield_grams": 100,
+        "ingredients": [
+          {
+            "catalog_key": "test-only-rice",
+            "item_version": "TEST_ONLY_ITEM_V1",
+            "nutrition_digest": "d3c31ea938645ceb984d1a828a827d32e28b6fc382cbcd3356612b56d8cfaf1f",
+            "grams": 100
+          }
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-09-01T00:00:00Z",
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": "catalog_reviewer",
+        "curator_note": "TEST_ONLY recipe fixture."
+      }
+    }
+  ]
+}

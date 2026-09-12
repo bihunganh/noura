@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "catalog_version": "TEST_ONLY-invalid-v1",
+  "catalog_status": "approved",
+  "fixture_id": "TEST_ONLY_INVALID_MANIFEST",
+  "soft_targets": {
+    "vietnamese": 0,
+    "western": 0,
+    "fitness_basic": 0
+  },
+  "items": [],
+  "waivers": [],
+  "unexpected": true
+}
