@@ -76,7 +76,7 @@
 
 ### 4B1 static schema evidence
 
-- One forward-only, unapplied migration creates exactly eight empty food tables,
+- One forward-only, applied and verified migration creates exactly eight empty food tables,
   fixed-decimal constraints, ownership-preserving FKs, targeted indexes,
   normalization/updated-at triggers, seven SELECT-only policies, and no client
   write path.
@@ -85,27 +85,25 @@
   object-name separation, RLS/grants, constraints, FKs, indexes, helper
   volatility/revokes, absence of dynamic date checks, and absence of seeds or
   credentials.
-- `unaccent` availability, PostgreSQL parsing, Vietnamese normalization fixtures,
-  actual RLS isolation, cascades, and constraint behavior are explicitly pending
-  runtime verification. No Supabase apply or connection is claimed.
+- The approved 4B PostgreSQL/runtime scope verified parsing, normalization,
+  isolation, cascades, and constraint behavior; catalog-dependent search fixtures
+  remain outside the verified scope.
 
 ### 4B2 trusted RPCs and runtime security
 
-- The forward-only, unapplied 4B2a migration implements exactly authenticated
-  `search_foods`, `save_user_food`, and `archive_user_food`; no applied migration
-  is edited, no table/RLS/grant foundation changes, and no catalog seed is added.
-- Supporting static tests pin the fifth canonical migration hash and isolate
+- The forward-only, applied and verified 4B2a migration implements exactly
+  authenticated `search_foods`, `save_user_food`, and `archive_user_food`; no
+  earlier migration is edited, no table/RLS/grant foundation changes, and no
+  catalog seed is added.
+- Supporting static tests pin the canonical migration hash and isolate
   each function to check empty search paths, auth-derived identity, exact EXECUTE
   ACLs, branch-local catalog/owner filters, deterministic ordering, normalized
-  input guards, owner/version checks, and receipt boundaries. These checks do not
-  prove PostgreSQL behavior.
-- The separate manual plan covers two-user fixtures, 18 transaction groups,
-  explicit two-session races, stable tie-heavy pagination, normalized-empty
-  inputs, and representative query plans. PostgreSQL parsing/execution,
-  concurrency, RLS/grants, and normalization are still pending; no runtime pass
-  or Supabase apply is claimed.
-- A later 4B2b migration implements custom-food log create/update/delete and
-  authoritative snapshots; it is not included in 4B2a.
+  input guards, owner/version checks, and receipt boundaries.
+- The separately approved manual plans and runtime harnesses verified the
+  executable 4B2a/4B2b sequential and concurrency scope, followed by verified
+  cleanup. Catalog-dependent ranking remains deferred.
+- The applied and verified 4B2b migration implements food-log create/update/delete
+  and authoritative snapshots; it remains separate from 4B2a.
 - Every exposed table has explicit grants/RLS. Two-user tests prove catalog
   read-only access, private owner isolation, cross-user denial, RPC owner
   derivation, immutable audits, and snapshot/date/meal validation.

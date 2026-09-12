@@ -3,11 +3,12 @@
 ## Status and scope
 
 This began as the Milestone 4A design contract. Milestone 4B1 now has one
-forward-only schema migration implementing the tables, constraints, indexes,
-normalization foundation, read grants, and SELECT RLS described here. A second
-unapplied 4B2a migration implements authenticated food search and owner-scoped
-custom-food save/archive RPCs. Neither migration is applied or runtime-verified.
-No Flutter food UI, catalog import, or food-log mutation RPC is implemented.
+applied and verified forward-only schema migration implementing the tables,
+constraints, indexes, normalization foundation, read grants, and SELECT RLS
+described here. Applied and verified 4B2a/4B2b migrations implement authenticated
+food search, owner-scoped custom-food lifecycle, and food-log mutation RPCs.
+Their reviewed runtime and cleanup scopes passed. No Flutter food UI or catalog
+import is implemented; Flutter consumption remains Milestone 4D.
 
 Milestone 4 covers curated food search, portions, user-created foods, logging,
 meal grouping, daily totals, and diary history. AI recognition, barcode scans,
@@ -62,7 +63,7 @@ requires more complex RLS predicates, and makes accidental publication of a
 private food easier. Separate tables duplicate a small amount of structure but
 make ownership, grants, provenance, moderation, and UI labeling explicit.
 
-### 4B1 schema entities (migration created, unapplied)
+### 4B1 schema entities (applied and verified)
 
 | Entity | Proposed fields and rules |
 |---|---|
@@ -227,9 +228,9 @@ locale-sensitive client behavior alone.
 
 ## Proposed API and write boundary
 
-The search and custom-food lifecycle names are implemented by the unapplied 4B2a
-migration. Food-log mutation names remain future 4B2b contracts. 4B1 itself
-grants no client mutation path:
+The search and custom-food lifecycle names are implemented by the applied and
+verified 4B2a migration. Food-log mutation names are implemented by the applied
+and verified 4B2b migration. 4B1 itself grants no client mutation path:
 
 | Operation | Boundary | Contract |
 |---|---|---|
@@ -249,14 +250,13 @@ still required on every exposed table as defense in depth.
 
 ### 4B1 - schema foundation
 
-- One unapplied forward-only migration implements the eight reviewed entities,
-  meal/XOR/range/snapshot constraints, indexes, cascade/archive behavior,
-  normalization triggers, SELECT-only grants, and RLS.
+- One applied and verified forward-only migration implements the eight reviewed
+  entities, meal/XOR/range/snapshot constraints, indexes, cascade/archive
+  behavior, normalization triggers, SELECT-only grants, and RLS.
 - Static tests pin all migration hashes and verify least privilege and structure;
-  PostgreSQL parsing, extension availability, normalization fixtures, and RLS
-  behavior remain pending runtime verification.
+  the approved PostgreSQL/runtime scope and cleanup have been verified.
 
-### 4B2a - search and custom-food lifecycle (migration created, unapplied)
+### 4B2a - search and custom-food lifecycle (applied and verified)
 
 - `search_foods` exposes published/non-retired catalog rows, caller-owned
   non-archived foods, deterministic aliases/default portions, and deduplicated
@@ -274,19 +274,18 @@ still required on every exposed table as defense in depth.
 - `archive_user_food` soft-archives the current owner version and never removes
   aliases, portions, or history. Both mutations use canonical receipts and
   transaction advisory locks and return ID/version/replay state only.
-- Supporting static checks cover migration structure and scoped invariants.
-  PostgreSQL parsing, concurrency, grants/RLS behavior, normalization fixtures,
-  query plans, and two-user isolation remain in the separate manual runtime plan
-  and are not claimed as passed.
+- Supporting static checks and the approved runtime scope cover migration
+  structure, concurrency, grants/RLS behavior, normalization, pagination, query
+  plans, and two-user isolation. Catalog-dependent cases remain deferred.
 
-### 4B2b - food-log mutations and runtime security
+### 4B2b - food-log mutations and runtime security (applied and verified)
 
-- Future trusted log functions derive `auth.uid()`, calculate snapshots, use a
+- Trusted log functions derive `auth.uid()`, calculate snapshots, use a
   controlled search path, expose only required execution, and are retry-safe.
-- Static checks and separately approved two-user runtime tests cover catalog
-  read-only behavior, private foods/logs, cross-user denial, snapshot integrity,
-  the approved date/meal/time contract, UTC date safety envelope, audit
-  immutability, retry-safe deletion, and account deletion ordering.
+- Static checks and completed, separately approved two-user runtime tests cover
+  catalog read-only behavior, private foods/logs, cross-user denial, snapshot
+  integrity, the approved date/meal/time contract, UTC date safety envelope,
+  audit immutability, retry-safe deletion, and account deletion ordering.
 
 ### 4C - curated catalog and search
 
@@ -311,8 +310,7 @@ still required on every exposed table as defense in depth.
 
 ## Remaining implementation and catalog review work
 
-- 4B must review exact table types, constraints, indexes, RPC signatures, error
-  mapping, grants, and tests without reopening the approved product policies.
+- 4B implementation, approved runtime verification, and cleanup are complete.
 - Before 4C, approve the exact catalog manifest and the item-level source/review
   outcome, including the reproducible reference recipe for every mixed dish.
 - Production barcode/API integration remains outside the MVP and requires its

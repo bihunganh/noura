@@ -12,12 +12,10 @@ and session restoration. The 2026-08-22 idempotency-hardening migration passed
 transaction-based runtime idempotency verification passed and rolled back all
 test changes. The repository remains unlinked to Supabase CLI.
 
-The Milestone 4B1 food-schema migration and 4B2a search/custom-food RPC migration
-exist in the repository, but neither has been applied or connected to Supabase.
-Their PostgreSQL parsing, extension setup, RLS behavior, cascade behavior,
-normalization fixtures, and function behavior remain unverified at runtime. The
-catalog is empty, client direct writes remain denied, and committed SQL must
-never be treated as evidence that a migration was applied.
+The Milestone 4B1 food schema and 4B2a/4B2b trusted RPC migrations were applied
+and verified through separately approved postflight, sequential, concurrency,
+and cleanup scopes. The catalog remains empty and client direct writes remain
+denied. Committed SQL alone must still never be treated as apply evidence.
 
 ## Threat model and trust boundaries
 
@@ -240,11 +238,11 @@ data or calculate authoritative snapshots. Log deletion also uses a minimal
 owner-derived RPC for consistent version/idempotency handling; no authenticated
 direct DELETE grant is proposed. No reset/account-delete RPC is added by 4A.
 
-## Milestone 4B1 least-privilege matrix (unapplied)
+## Milestone 4B1 least-privilege matrix (applied and verified)
 
 The migration enables RLS on all eight new tables, first revokes all table
 privileges from `PUBLIC`, `anon`, and `authenticated`, then grants only the reads
-below. These statements are statically reviewed SQL, not runtime evidence.
+below. Static assertions and the approved runtime scope verify this boundary.
 
 | Table | Authenticated SELECT policy | Client writes | Anon/PUBLIC |
 |---|---|---|---|
@@ -266,7 +264,7 @@ revoked from `PUBLIC`, `anon`, and `authenticated`; neither new helper is
 The receipt payload is reserved for canonical mutation parameters required for
 replay comparison, must be a JSON object no larger than 16 KiB, and must never
 contain credentials, tokens, passwords, OTPs, or identity artifacts. The database
-size constraint is defense-in-depth. The unapplied 4B2a mutation RPCs construct
+size constraint is defense-in-depth. The applied 4B2a mutation RPCs construct
 only normalized mutation parameters, enforce the bound before insert, replay a
 same-operation/same-payload receipt, and reject different reuse. Retention
 cleanup remains a future operational policy.
@@ -280,7 +278,7 @@ The catalog-food FK has a dedicated partial index beginning with
 `catalog_food_id`; the owner-first recent-food index remains for its separate
 query purpose.
 
-## Milestone 4B2a function boundary (unapplied)
+## Milestone 4B2a function boundary (applied and verified)
 
 `search_foods`, `save_user_food`, and `archive_user_food` are the only public
 functions in the migration. Each derives identity exclusively from `auth.uid()`,

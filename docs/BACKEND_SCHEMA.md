@@ -10,12 +10,11 @@
   in the development project
 - Food schema migration:
   `supabase/migrations/20260822000200_create_food_logging_schema.sql`
-- Food schema status: created and statically reviewed for Milestone 4B1, but not
-  applied or runtime-verified
+- Food schema status: Milestone 4B1 applied and verified
 - Food RPC migration:
   `supabase/migrations/20260823000100_create_food_search_and_user_food_rpcs.sql`
-- Food RPC status: created and statically reviewed for Milestone 4B2a, but not
-  applied or runtime-verified; food-log mutation RPCs remain for 4B2b
+- Food RPC status: Milestone 4B2a and 4B2b migrations applied and verified;
+  their approved runtime and cleanup scopes passed
 
 No database password, API key, service-role key, SMTP credential, or publishable
 key is recorded here. The core migration passed trigger creation, 21/21 postflight
@@ -176,10 +175,10 @@ dates, or audit snapshots, they require a new reviewed migration after this
 initial migration has been applied.
 
 Weight history, activity, strength, achievements, progress-media, and AI analysis
-remain outside the applied schema. The separate 4B1 migration now defines the
-food tables described below, but remains unapplied.
+remain outside the applied schema. The applied 4B1 migration defines the food
+tables described below.
 
-## Milestone 4B1 food schema (created, unapplied)
+## Milestone 4B1 food schema (applied and verified)
 
 The forward-only 4B1 migration defines exactly eight empty tables:
 
@@ -212,8 +211,8 @@ multiplied by grams and divided by 100.
 `food_log_entries` enforces Meal 1-8 versus Snack, exact catalog/user source XOR,
 composite portion-to-food ownership, and non-null trimmed source reference and
 version snapshots. Catalog snapshots copy the reviewed source contract; private
-food snapshots use the stable user-food ID and version. The future trusted 4B2
-RPC derives these values and never accepts arbitrary client snapshots. The table
+food snapshots use the stable user-food ID and version. The applied trusted 4B2b
+RPCs derive these values and never accept arbitrary client snapshots. The table
 intentionally has no dynamic date `CHECK`; the approved UTC envelope belongs in
 4B2 write RPCs. `logged_at` is the creation timestamp, `updated_at` is
 trigger-maintained, and optional `consumed_time` is `time without time zone`.
@@ -232,8 +231,8 @@ on the three catalog, three private-food, and diary tables. It grants no client
 write privilege and no privilege on mutation receipts. Therefore applying 4B1
 alone would intentionally provide no food mutation path. The two 4B1 helper
 functions are internal, have client EXECUTE revoked, and maintain stored search
-normalization through triggers; availability and Vietnamese behavior of
-`extensions.unaccent` remain pending PostgreSQL runtime verification.
+normalization through triggers; the approved runtime scope verified extension
+availability and Vietnamese behavior.
 The 4B2a migration adds exactly three client RPCs: `search_foods(text, integer,
 integer)`, `save_user_food(uuid, integer, text, text, text, numeric, numeric,
 numeric, numeric, text, numeric, text, numeric, text[], uuid)`, and
@@ -268,11 +267,14 @@ the executable-context null-identity defense inside each body.
    business values so identical retries preserve `onboarding_completed_at`,
    `calculated_at`, and all three `updated_at` timestamps. It was manually applied
    and runtime-verified in the development project on 2026-08-22.
-4. `20260822000200_create_food_logging_schema.sql` defines the eight-table 4B1
-   food schema, constraints, indexes, normalization triggers, SELECT grants, and
-   RLS. It is created but unapplied; no catalog row or RPC is included.
+4. `20260822000200_create_food_logging_schema.sql` defines the applied and
+   verified eight-table 4B1 food schema, constraints, indexes, normalization
+   triggers, SELECT grants, and RLS. No catalog row or RPC is included.
 5. `20260823000100_create_food_search_and_user_food_rpcs.sql` adds the three
-   authenticated 4B2a search/custom-food lifecycle RPCs. It is created but
-   unapplied and has no catalog seed or table/RLS change.
-6. 4B2b must use a later migration for food-log mutations and runtime
-   verification. Every later schema change must use a new ordered migration.
+   authenticated 4B2a search/custom-food lifecycle RPCs. It is applied and
+   verified and has no catalog seed or table/RLS change.
+6. `20260830000100_use_nonretryable_food_stale_conflicts.sql` applies the
+   verified PT409 stale-conflict correction for save/archive.
+7. `20260901000100_create_food_log_mutation_rpcs.sql` adds the applied and
+   verified 4B2b food-log mutations. Every later schema or data change must use a
+   new ordered migration.

@@ -61,17 +61,18 @@ retaining meaningful updates for changed plan values. Its 10/10 preflight and
 10/10 postflight checks passed, and transaction-based runtime verification proved
 the timestamp behavior before rolling back the test changes.
 
-## Milestone 4B1 food boundary (migration created, unapplied)
+## Milestone 4B food boundary (applied and verified)
 
-Milestone 4A established the contract. The new 4B1 migration defines its eight
-tables, constraints, indexes, normalization foundation, read grants, and RLS,
-but has not been applied or runtime-verified. It keeps four trust zones distinct:
+Milestone 4A established the contract. The applied and verified 4B1 migration
+defines its eight tables, constraints, indexes, normalization foundation, read
+grants, and RLS. Applied and verified 4B2a/4B2b migrations add the narrow trusted
+RPC boundary. The design keeps four trust zones distinct:
 
 | Zone | Read boundary | Write boundary |
 |---|---|---|
-| Curated catalog, aliases, portions | Authenticated read-only tables; future search RPC | Migration or controlled curator/admin process only |
-| Private foods, aliases, portions | Owner SELECT RLS | Future narrow authenticated RPC derives `auth.uid()`, validates and normalizes nutrition |
-| Food log entries and snapshots | Owner SELECT RLS/date reads | Future trusted RPC derives owner, reloads source nutrition, calculates immutable snapshot, and enforces idempotency |
+| Curated catalog, aliases, portions | Authenticated read-only tables and `search_foods` | Migration or controlled curator/admin process only |
+| Private foods, aliases, portions | Owner SELECT RLS | Narrow authenticated RPC derives `auth.uid()`, validates and normalizes nutrition |
+| Food log entries and snapshots | Owner SELECT RLS/date reads | Trusted RPC derives owner, reloads source nutrition, calculates immutable snapshot, and enforces idempotency |
 | Daily totals and recent foods | Owner-scoped derived queries | No independent client-writable source-of-truth table in MVP |
 
 Catalog foods and user foods use separate tables so public curation cannot be
@@ -97,11 +98,11 @@ materialized recent-food table is planned without measured evidence.
 Search normalization is stored in dedicated columns maintained by an internal
 trigger. The helper is `STABLE` because `unaccent` is `STABLE`; it is not used in
 an expression index or falsely marked `IMMUTABLE`. 4B1 intentionally creates no
-search/write RPC and no client write policy or grant. The unapplied 4B2a
+search/write RPC and no client write policy or grant. The applied 4B2a
 migration supplies the reviewed search/custom-food boundary as three
 authenticated security-definer functions. Search manually combines visible
 catalog rows with owner-scoped private rows/recents; mutations use owner/version
 checks, pre-lock normalized-text validation, and a server-only receipt ledger.
 Anon/PUBLIC calls stop at the function ACL with `42501`; `28000` is the
-defense-in-depth null-identity body branch. Food-log mutations remain 4B2b, while
-the catalog and its manifest remain empty until 4C.
+defense-in-depth null-identity body branch. Applied 4B2b RPCs provide food-log
+mutations.
