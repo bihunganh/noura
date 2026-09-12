@@ -276,7 +276,7 @@ still required on every exposed table as defense in depth.
   transaction advisory locks and return ID/version/replay state only.
 - Supporting static checks and the approved runtime scope cover migration
   structure, concurrency, grants/RLS behavior, normalization, pagination, query
-  plans, and two-user isolation. Catalog-dependent cases remain deferred.
+  plans, and two-user isolation. Catalog-dependent cases remain deferred to 4C.
 
 ### 4B2b - food-log mutations and runtime security (applied and verified)
 
@@ -289,6 +289,21 @@ still required on every exposed table as defense in depth.
 
 ### 4C - curated catalog and search
 
+- The LOCAL SAFE manifest-foundation phase defines a versioned Git manifest as
+  the authoritative curation/audit record. Category, reviewer role, curator note,
+  and mixed-dish rationale remain in that manifest; no database columns are added
+  for them in this phase. The production manifest starts empty and is neither
+  approved nor import-ready. No renderer, seed migration, or catalog import is
+  included.
+- An isolated Dart package under `tools/food_catalog` performs actual JSON
+  Schema Draft 2020-12 validation plus fail-closed semantic validation. It pins
+  PostgreSQL 17 unaccent rules, preserves exact numeric lexemes, distinguishes
+  structural validity from release readiness, and does not enter the Flutter
+  dependency graph.
+- Approved/import-ready manifests require complete source/license/review
+  evidence, database-compatible text and four-decimal numerics, reproducible
+  recipe yield/version/digest graphs, and zero unwaived release-blocking
+  findings. Only the explicitly audited macro-plausibility warning is waivable.
 - A complete manifest is reviewed before seed/import. Approximately 100 reviewed
   foods target 40 Vietnamese / 30 Western / 30 fitness-basic records without
   requiring exact category counts when duplicates or ineligible sources are
@@ -311,7 +326,8 @@ still required on every exposed table as defense in depth.
 ## Remaining implementation and catalog review work
 
 - 4B implementation, approved runtime verification, and cleanup are complete.
-- Before 4C, approve the exact catalog manifest and the item-level source/review
-  outcome, including the reproducible reference recipe for every mixed dish.
+- Before 4C source acquisition or import, approve the exact catalog items and
+  item-level source/review outcome, including the reproducible reference recipe
+  for every mixed dish.
 - Production barcode/API integration remains outside the MVP and requires its
   own later product, licensing, reliability, and privacy review.

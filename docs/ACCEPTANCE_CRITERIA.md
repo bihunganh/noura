@@ -87,7 +87,7 @@
   credentials.
 - The approved 4B PostgreSQL/runtime scope verified parsing, normalization,
   isolation, cascades, and constraint behavior; catalog-dependent search fixtures
-  remain outside the verified scope.
+  remain deferred to 4C.
 
 ### 4B2 trusted RPCs and runtime security
 
@@ -101,7 +101,7 @@
   input guards, owner/version checks, and receipt boundaries.
 - The separately approved manual plans and runtime harnesses verified the
   executable 4B2a/4B2b sequential and concurrency scope, followed by verified
-  cleanup. Catalog-dependent ranking remains deferred.
+  cleanup. Catalog-dependent ranking remains deferred to 4C.
 - The applied and verified 4B2b migration implements food-log create/update/delete
   and authoritative snapshots; it remains separate from 4B2a.
 - Every exposed table has explicit grants/RLS. Two-user tests prove catalog
@@ -118,6 +118,17 @@
 
 ### 4C curated catalog and search
 
+- The versioned Git manifest is the authoritative curation/audit record. Its
+  LOCAL SAFE foundation may contain zero production items and is not approval or
+  import evidence. Test-only fixtures are explicitly marked and rejected by
+  production validation. No seed renderer or migration is part of that phase.
+- The isolated `tools/food_catalog` package runs actual Draft 2020-12 structural
+  validation and a separate semantic gate. Production remains `foundation`
+  with zero items; structural validity is not release readiness.
+- Release validation pins the PostgreSQL 17 unaccent mapping, rejects unproven
+  identity Unicode, preserves exact decimal lexemes, mirrors 4B1 storage bounds,
+  requires structured source/license evidence and reproducible recipe yield and
+  ingredient digests, and emits value-free diagnostics.
 - A complete manifest is reviewed before seed/import. Approximately 100 approved
   records target the documented category mix without requiring exact counts when
   duplicates or ineligible sources are removed; each item has its stable key,
