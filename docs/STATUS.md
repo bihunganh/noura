@@ -34,9 +34,9 @@
 - Development email uses Mailtrap Email Sandbox at `sandbox.smtp.mailtrap.io:2525`. SMTP username/password are dashboard-only; Confirm Signup uses `{{ .Token }}`; Supabase Email OTP Length, template copy, Flutter validation, and tests remain aligned to six digits. Sandbox mail does not reach real recipient inboxes.
 - Real development signup, Mailtrap OTP capture, `OtpType.signup` verification, transactional persistence with matching Daily Plan values, Today navigation, and refresh-time session restoration passed without a Welcome flash or Flutter exception.
 - Auth logs diagnosed a port-465 TLS mismatch and invalid SMTP credentials during setup. Auth HTTP 5xx/`unexpected_failure` now receives sanitized server-error copy instead of the connection message; real pre-response fetch failures retain the connection copy.
-- Current local 4B2b validation passes formatting, analysis with zero issues,
-  all 231 tests (including 44 migration static tests), and `git diff --check`.
-  This local validation makes no new build, browser, database, or runtime claim.
+- At the recorded 4B2b closure gate, local validation passed formatting,
+  analysis, 231 tests including 44 migration static tests, and `git diff --check`.
+  That historical count is not a repository-wide test-count invariant.
 - Production SMTP/domain configuration and real-inbox delivery remain deferred; this development verification is not a production-readiness claim.
 - Account deletion/reset, password reset, social/magic-link auth, food/AI runtime features, long-term fitness modules, and Android runtime verification remain out of scope.
 - Milestone 4A selects separate curated and private-food domains, Meal 1-8 plus

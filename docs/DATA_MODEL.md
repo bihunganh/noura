@@ -31,12 +31,12 @@ deletion/reset remains a future controlled backend workflow.
 This is a current-state model, not history. Goal/plan history requires a later
 migration if product requirements justify it.
 
-## Milestone 4B1 food and diary model (migration created, unapplied)
+## Milestone 4B food and diary model (applied and verified)
 
 The catalog and private-food domains are deliberately separate so catalog rows
-remain curator-controlled while owner rows use simple RLS. The 4B1 migration now
-defines this model, but has not been applied or runtime-verified. It creates no
-catalog data and no search/write RPC.
+remain curator-controlled while owner rows use simple RLS. Applied and verified
+4B1 defines this model; applied and verified 4B2a/4B2b migrations provide its
+search and trusted write RPCs. The production catalog remains empty.
 
 ```text
 catalog_foods 1--N catalog_food_aliases
@@ -107,9 +107,8 @@ corrections, custom foods, mutation receipts, and recipes. `MealImage` 1:N `Meal
 analysis 1:N items/corrections. Foods 1:N aliases/servings and appear in
 recipe/meal items. These future tables are not created by Milestone 3B, and
 their deletion/retention policy must be decided before implementation. The eight
-4B1 food tables above are the exception: their SQL exists but remains unapplied.
-The 4B2a search/custom-food functions also exist only as an unapplied migration;
-they add no entity or direct table privilege. Search applies the same seven
+4B1 food tables and 4B2a/4B2b functions above are applied and verified; the RPCs
+add no entity or direct table privilege. Search applies the same seven
 source-neutral match tiers to catalog and private candidates before deterministic
 recency/name/source/UUID tie-breakers.
 

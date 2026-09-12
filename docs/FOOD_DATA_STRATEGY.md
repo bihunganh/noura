@@ -151,13 +151,15 @@ recipe changes create a new version; existing diary snapshots remain unchanged.
 - Search can match an alias, but results always show the canonical food name and
   source/type to prevent a translated alias from masquerading as a separate food.
 
-The unapplied 4B1 migration requests the trusted `unaccent` extension in the
+The applied and verified 4B1 migration requests the trusted `unaccent` extension
+in the
 `extensions` schema and creates a `STABLE`, client-inaccessible helper plus
 trusted triggers that maintain stored normalized columns. It explicitly handles
 `đ`/`Đ`, NFC normalization, lowercasing, trim, and repeated whitespace. Static
 tests pin this composition and the required Vietnamese fixtures, but extension
 availability and actual precomposed/combining behavior require PostgreSQL runtime
-verification before apply. Preflight must also confirm the `extensions` schema,
+verification evidence is retained with 4B. Future preflight must continue to
+confirm the `extensions` schema,
 that `unaccent` is available/installable there, and that an existing extension in
 another schema does not break the qualified helper call. No `pg_trgm` dependency
 is added for the MVP catalog. Current prefix/substring expressions are accepted
