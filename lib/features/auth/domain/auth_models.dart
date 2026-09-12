@@ -2,11 +2,12 @@ enum AuthStatus {
   bootstrapping,
   signedOut,
   signedInIncomplete,
+  signedInNeedsNickname,
   signedInComplete,
   failure,
 }
 
-enum OnboardingProfileStatus { missing, incomplete, complete }
+enum OnboardingProfileStatus { missing, incomplete, nicknameRequired, complete }
 
 class AuthSessionState {
   const AuthSessionState({
@@ -14,6 +15,7 @@ class AuthSessionState {
     this.userId,
     this.pendingEmail,
     this.message,
+    this.nickname,
   });
 
   const AuthSessionState.bootstrapping()
@@ -23,9 +25,11 @@ class AuthSessionState {
   final String? userId;
   final String? pendingEmail;
   final String? message;
+  final String? nickname;
 
   bool get isSignedIn =>
       status == AuthStatus.signedInIncomplete ||
+      status == AuthStatus.signedInNeedsNickname ||
       status == AuthStatus.signedInComplete;
   bool get onboardingComplete => status == AuthStatus.signedInComplete;
 
@@ -35,12 +39,21 @@ class AuthSessionState {
     String? pendingEmail,
     bool clearPendingEmail = false,
     String? message,
+    String? nickname,
   }) => AuthSessionState(
     status: status ?? this.status,
     userId: userId ?? this.userId,
     pendingEmail: clearPendingEmail ? null : pendingEmail ?? this.pendingEmail,
     message: message,
+    nickname: nickname ?? this.nickname,
   );
+}
+
+class ProfileAccessState {
+  const ProfileAccessState({required this.status, this.nickname});
+
+  final OnboardingProfileStatus status;
+  final String? nickname;
 }
 
 class AuthUserSession {

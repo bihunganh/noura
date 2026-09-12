@@ -21,6 +21,8 @@ void main() {
   const foodLogRpcMigration =
       'supabase/migrations/'
       '20260901000100_create_food_log_mutation_rpcs.sql';
+  const nicknameMigration =
+      'supabase/migrations/20260912000100_add_profile_nickname.sql';
   const foodRpcRuntimePlan = 'docs/SUPABASE_4B2A_RUNTIME_TEST_PLAN.md';
   const foodLogRpcRuntimePlan = 'docs/SUPABASE_4B2B_RUNTIME_TEST_PLAN.md';
 
@@ -93,6 +95,71 @@ void main() {
     expect(_canonicalGitBlobHash(crlfSql), canonicalHash);
     expect(_canonicalGitBlobHash(crSql), canonicalHash);
     expect(_canonicalGitBlobHash(changedSql), isNot(canonicalHash));
+  });
+
+  test('nickname migration is additive, nullable, and non-unique', () {
+    final sql = _readCanonicalMigration(nicknameMigration).toLowerCase();
+    final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
+
+    expect(
+      normalized,
+      contains('alter table public.profiles add column nickname text null'),
+    );
+    expect(sql, contains('constraint profiles_nickname_valid'));
+    expect(sql, contains('nickname is null'));
+    expect(sql, contains('pg_catalog.char_length'));
+    expect(sql, contains(r"'^[[:space:]]+|[[:space:]]+$'"));
+    expect(normalized, contains('between 2 and 24'));
+    expect(sql, isNot(contains('unique')));
+    expect(sql, isNot(contains('not null')));
+    expect(sql, isNot(contains('insert into public.profiles')));
+    expect(sql, isNot(contains('delete from public.profiles')));
+  });
+
+  test('nickname write RPC preserves the owner-only profile boundary', () {
+    final sql = _readCanonicalMigration(nicknameMigration).toLowerCase();
+    final normalized = sql.replaceAll(RegExp(r'\s+'), ' ');
+
+    expect(sql, contains('create function public.set_profile_nickname'));
+    expect(sql, contains('security definer'));
+    expect(sql, contains("set search_path = ''"));
+    expect(sql, contains('v_user_id uuid := auth.uid()'));
+    expect(sql, isNot(contains('p_user_id')));
+    expect(normalized, contains('where profile.id = v_user_id'));
+    expect(
+      sql,
+      contains(
+        'alter function public.set_profile_nickname(text) owner to postgres',
+      ),
+    );
+    for (final role in ['public', 'anon', 'authenticated', 'service_role']) {
+      expect(
+        normalized,
+        contains(
+          'revoke all privileges on function '
+          'public.set_profile_nickname(text) from $role;',
+        ),
+      );
+    }
+    expect(
+      normalized,
+      contains(
+        'grant execute on function public.set_profile_nickname(text) '
+        'to authenticated;',
+      ),
+    );
+    expect(sql, isNot(contains('create policy')));
+    expect(sql, isNot(contains('drop policy')));
+    expect(sql, isNot(contains('grant update on table')));
+    expect(sql, isNot(contains('grant all')));
+  });
+
+  test('nickname migration canonical content is pinned', () {
+    final sql = _readCanonicalMigration(nicknameMigration);
+    expect(
+      _canonicalGitBlobHash(sql),
+      '1f39b323eabd600330afe5d3616efc724257bb9c',
+    );
   });
 
   test('hardening migration preserves the exact secure RPC contract', () {

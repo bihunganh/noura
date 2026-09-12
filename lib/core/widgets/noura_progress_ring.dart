@@ -36,7 +36,8 @@ class NouraProgressRing extends StatelessWidget {
               child: CircularProgressIndicator(
                 value: normalizedValue,
                 color: color,
-                strokeWidth: 10,
+                backgroundColor: AppColors.progressTrack,
+                strokeWidth: 9,
                 strokeCap: StrokeCap.round,
               ),
             ),
@@ -46,7 +47,7 @@ class NouraProgressRing extends StatelessWidget {
                 children: [
                   Text(
                     semanticValue,
-                    style: Theme.of(context).textTheme.titleLarge,
+                    style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   Text(label, style: Theme.of(context).textTheme.labelSmall),
                 ],

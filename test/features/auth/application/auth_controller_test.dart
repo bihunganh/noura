@@ -7,21 +7,25 @@ import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/auth/domain/auth_models.dart';
 import 'package:noura/features/onboarding/application/onboarding_controller.dart';
 import 'package:noura/features/onboarding/domain/onboarding_profile.dart';
+import 'package:noura/features/profile/application/nickname_draft_controller.dart';
 
 import '../../../helpers/auth_fakes.dart';
 
 void main() {
   late FakeAuthenticationGateway auth;
   late FakeOnboardingPersistenceGateway persistence;
+  late FakeProfileGateway profile;
   late ProviderContainer container;
 
   setUp(() {
     auth = FakeAuthenticationGateway();
     persistence = FakeOnboardingPersistenceGateway();
+    profile = FakeProfileGateway();
     container = ProviderContainer(
       overrides: [
         authenticationGatewayProvider.overrideWithValue(auth),
         onboardingPersistenceGatewayProvider.overrideWithValue(persistence),
+        profileGatewayProvider.overrideWithValue(profile),
       ],
     );
   });
@@ -32,6 +36,7 @@ void main() {
   });
 
   void seedPlan() {
+    container.read(nicknameDraftControllerProvider.notifier).update('Alex');
     final onboarding = container.read(onboardingControllerProvider.notifier);
     onboarding.selectWeightGoal(WeightGoal.maintainWeight);
     onboarding.saveBodyDetails(
@@ -177,6 +182,8 @@ void main() {
     expect(auth.verifyCalls, 0);
     expect(await controller.verifyOtp('123456'), isTrue);
     expect(auth.verifyCalls, 1);
+    expect(profile.calls, 1);
+    expect(profile.submittedNickname, 'Alex');
     expect(persistence.calls, 1);
     expect(persistence.payload?.dailyPlan, isNotNull);
     expect(
@@ -217,6 +224,7 @@ void main() {
       expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
       expect(await controller.retryPersistence(), isTrue);
       expect(persistence.calls, 2);
+      expect(profile.calls, 1);
       expect(
         container.read(authControllerProvider).session.status,
         AuthStatus.signedInComplete,
@@ -279,6 +287,29 @@ void main() {
     expect(state.session.status, AuthStatus.failure);
     expect(state.session.userId, 'missing-profile-user');
     expect(state.session.message, AuthController.missingProfileMessage);
+  });
+
+  test('completed legacy profile without nickname requires setup', () async {
+    auth.profileStatus = OnboardingProfileStatus.nicknameRequired;
+    final controller = container.read(authControllerProvider.notifier);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(
+      await controller.signIn(email: 'alex@example.com', password: 'password1'),
+      isTrue,
+    );
+    expect(
+      container.read(authControllerProvider).session.status,
+      AuthStatus.signedInNeedsNickname,
+    );
+    expect(await controller.submitNickname('  Nguyễn An  '), isTrue);
+    expect(profile.calls, 1);
+    expect(profile.submittedNickname, 'Nguyễn An');
+    expect(persistence.calls, 0);
+    expect(
+      container.read(authControllerProvider).session.status,
+      AuthStatus.signedInComplete,
+    );
   });
 
   test('complete user completion action never persists again', () async {
@@ -448,6 +479,7 @@ void main() {
       AuthStatus.signedOut,
     );
     expect(container.read(onboardingControllerProvider).dailyPlan, isNull);
+    expect(container.read(nicknameDraftControllerProvider), isEmpty);
   });
 
   test('sign out clears pending signup after failed OTP persistence', () async {

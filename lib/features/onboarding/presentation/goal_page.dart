@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/noura_mascot_stage.dart';
+import '../../../core/widgets/noura_scene_background.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_profile.dart';
 import 'widgets/onboarding_step_scaffold.dart';
@@ -22,6 +24,19 @@ class GoalPage extends ConsumerWidget {
       subtitle:
           'Choose a focus, then select the outcome that matters most to you.',
       actionLabel: 'Continue',
+      mascotAsset:
+          profile.nutritionFocus == NutritionFocus.muscleAndBodyComposition
+          ? NouraMascotAssets.holdingDumbbell
+          : NouraMascotAssets.pointingUp,
+      mascotLabel: 'NOURA helps you choose a nutrition goal',
+      mascotPlacement: NouraMascotPlacement.fullBodyTrailing,
+      // Mascot: x (-1 left, 0 center, 1 right), y (-1 top, 1 bottom).
+      mascotAlignment: const Alignment(1, 1),
+      mascotHeight: 380,
+      compactMascotHeight: 172,
+      mascotMaxWidth: 420,
+      cardOverlap: 350,
+      backgroundAsset: NouraBackgroundAssets.goal,
       onAction: profile.hasValidGoal
           ? () => context.pushNamed(AppRoutes.bodyName)
           : null,

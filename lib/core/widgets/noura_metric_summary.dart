@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
 
 class NouraMetricItem {
@@ -8,11 +7,15 @@ class NouraMetricItem {
     required this.label,
     required this.value,
     required this.color,
+    this.icon,
+    this.iconWidget,
   });
 
   final String label;
   final String value;
   final Color color;
+  final IconData? icon;
+  final Widget? iconWidget;
 }
 
 class NouraMetricSummary extends StatelessWidget {
@@ -29,55 +32,134 @@ class NouraMetricSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surfacePrimary,
-        borderRadius: BorderRadius.circular(AppRadii.card),
-        border: Border.all(color: AppColors.divider),
-      ),
-      child: IntrinsicHeight(
-        child: Row(
-          children: [
-            Expanded(child: _Metric(item: first)),
-            const VerticalDivider(),
-            Expanded(child: _Metric(item: second)),
-            const VerticalDivider(),
-            Expanded(child: _Metric(item: third)),
-          ],
+    final stack =
+        MediaQuery.sizeOf(context).width < 370 ||
+        MediaQuery.textScalerOf(context).scale(1) > 1.35;
+    final metrics = [first, second, third];
+    return stack
+        ? Column(
+            children: [
+              for (final item in metrics) ...[
+                _MetricBox(item: item, horizontal: true),
+                if (item != metrics.last) const SizedBox(height: AppSpacing.xs),
+              ],
+            ],
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final item in metrics) ...[
+                Expanded(child: _MetricBox(item: item)),
+                if (item != metrics.last) const SizedBox(width: AppSpacing.xs),
+              ],
+            ],
+          );
+  }
+}
+
+class _MetricBox extends StatelessWidget {
+  const _MetricBox({required this.item, this.horizontal = false});
+
+  final NouraMetricItem item;
+  final bool horizontal;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: '${item.label}: ${item.value}',
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: item.color.withValues(alpha: 0.11),
+          borderRadius: BorderRadius.circular(AppRadii.card),
+          border: Border.all(color: item.color.withValues(alpha: 0.28)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: horizontal
+              ? Row(
+                  children: [
+                    _MetricIcon(
+                      color: item.color,
+                      icon: item.icon,
+                      iconWidget: item.iconWidget,
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        item.label,
+                        style: Theme.of(context).textTheme.labelMedium,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Text(
+                      item.value,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ],
+                )
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _MetricIcon(
+                      color: item.color,
+                      icon: item.icon,
+                      iconWidget: item.iconWidget,
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        item.label,
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                    ),
+                  ),
+                    const SizedBox(height: AppSpacing.xxs),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        item.value,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                  ],
+                ),
         ),
       ),
     );
   }
 }
 
-class _Metric extends StatelessWidget {
-  const _Metric({required this.item});
+class _MetricIcon extends StatelessWidget {
+  const _MetricIcon({required this.color, required this.icon, this.iconWidget});
 
-  final NouraMetricItem item;
+  final Color color;
+  final IconData? icon;
+  final Widget? iconWidget;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: '${item.label}: ${item.value}',
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.sm),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: AppSizes.iconSmall,
-              height: AppSizes.iconSmall,
-              decoration: BoxDecoration(
-                color: item.color,
-                shape: BoxShape.circle,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(item.label, style: Theme.of(context).textTheme.labelSmall),
-            Text(item.value, style: Theme.of(context).textTheme.titleLarge),
-          ],
+    if (icon == null && iconWidget == null) {
+      return Container(
+        width: AppSpacing.lg,
+        height: AppSpacing.xxs,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(AppRadii.pill),
         ),
+      );
+    }
+    return Container(
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(AppRadii.small),
       ),
+      child: iconWidget ?? Icon(icon, color: color, size: AppSizes.iconMedium),
     );
   }
 }

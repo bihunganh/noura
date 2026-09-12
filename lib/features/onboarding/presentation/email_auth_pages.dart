@@ -4,9 +4,15 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/noura_branded_page.dart';
 import '../../../core/widgets/noura_buttons.dart';
+import '../../../core/widgets/noura_inline_message.dart';
+import '../../../core/widgets/noura_mascot_stage.dart';
+import '../../../core/widgets/noura_scene_background.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/auth_models.dart';
+import '../../profile/application/nickname_draft_controller.dart';
+import '../../profile/domain/nickname_validator.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_profile.dart';
 
@@ -74,7 +80,6 @@ class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
     final isSignUp = widget.isSignUp;
     final auth = ref.watch(authControllerProvider);
     final pageError = auth.errorFor(_errorScope, _operationOwner);
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     return PopScope<void>(
       canPop: context.canPop(),
       onPopInvokedWithResult: (didPop, result) {
@@ -84,150 +89,158 @@ class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
           _scheduleFallbackBack();
         }
       },
-      child: Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          leading: IconButton(
+      child: NouraBrandedPage(
+        header: Align(
+          alignment: Alignment.centerLeft,
+          child: IconButton(
             key: const Key('auth-back'),
             onPressed: _goBack,
             tooltip: 'Back',
             icon: const Icon(Icons.arrow_back_rounded),
           ),
         ),
-        body: SafeArea(
-          top: false,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.lg,
-              AppSpacing.md,
-              AppSpacing.lg + bottomInset,
-            ),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    isSignUp ? 'Save your plan' : 'Welcome back',
-                    style: Theme.of(context).textTheme.displaySmall,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    isSignUp
-                        ? 'Create an account to keep your plan and progress synced.'
-                        : 'Sign in with your email to access your saved plan.',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  TextFormField(
-                    key: const Key('auth-email'),
-                    controller: _emailController,
-                    enabled: !auth.isSubmitting,
-                    decoration: const InputDecoration(labelText: 'Email'),
-                    keyboardType: TextInputType.emailAddress,
-                    textInputAction: TextInputAction.next,
-                    autofillHints: const [AutofillHints.email],
-                    validator: _validateEmail,
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  TextFormField(
-                    key: const Key('auth-password'),
-                    controller: _passwordController,
-                    focusNode: _passwordFocusNode,
-                    enabled: !auth.isSubmitting,
-                    decoration: InputDecoration(
-                      labelText: 'Password',
-                      suffixIcon: IconButton(
-                        onPressed: auth.isSubmitting
-                            ? null
-                            : () => setState(
-                                () => _passwordIsVisible = !_passwordIsVisible,
-                              ),
-                        tooltip: _passwordIsVisible
-                            ? 'Hide password'
-                            : 'Show password',
-                        icon: Icon(
-                          _passwordIsVisible
-                              ? Icons.visibility_off_rounded
-                              : Icons.visibility_rounded,
-                        ),
-                      ),
-                    ),
-                    obscureText: !_passwordIsVisible,
-                    textInputAction: isSignUp
-                        ? TextInputAction.next
-                        : TextInputAction.done,
-                    autofillHints: [
-                      isSignUp
-                          ? AutofillHints.newPassword
-                          : AutofillHints.password,
-                    ],
-                    validator: _validatePassword,
-                    onFieldSubmitted: isSignUp ? null : (_) => _submit(),
-                  ),
-                  if (isSignUp) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    TextFormField(
-                      key: const Key('auth-confirm-password'),
-                      controller: _confirmPasswordController,
-                      enabled: !auth.isSubmitting,
-                      decoration: const InputDecoration(
-                        labelText: 'Confirm password',
-                      ),
-                      obscureText: !_passwordIsVisible,
-                      textInputAction: TextInputAction.done,
-                      autofillHints: const [AutofillHints.newPassword],
-                      validator: (value) {
-                        if (value != _passwordController.text) {
-                          return 'Passwords must match.';
-                        }
-                        return null;
-                      },
-                      onFieldSubmitted: (_) => _submit(),
-                    ),
-                  ],
-                  const SizedBox(height: AppSpacing.lg),
-                  if (pageError != null) ...[
-                    Text(
-                      pageError,
-                      key: const Key('auth-error'),
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                  ],
-                  NouraPrimaryButton(
-                    label: isSignUp ? 'Create account' : 'Sign in',
-                    onPressed: auth.isSubmitting ? null : _submit,
-                  ),
-                  if (auth.isSubmitting) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    const Center(child: CircularProgressIndicator()),
-                  ],
-                  if (!isSignUp && auth.session.pendingEmail != null) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    OutlinedButton(
-                      onPressed: auth.isSubmitting
-                          ? null
-                          : () => context.goNamed(AppRoutes.otpName),
-                      child: const Text('Enter confirmation code'),
-                    ),
-                  ],
-                  const SizedBox(height: AppSpacing.sm),
-                  TextButton(
-                    onPressed: () =>
-                        isSignUp ? _openSignIn() : _startAccountCreation(),
-                    child: Text(
-                      isSignUp
-                          ? 'Already have an account? Sign in'
-                          : 'Create an account',
-                    ),
-                  ),
-                ],
+        mascotAsset: NouraMascotAssets.encouraging,
+        mascotLabel: isSignUp
+            ? 'NOURA encourages you to save your fitness plan'
+            : 'NOURA welcomes you back',
+        mascotHeight: 276,
+        compactMascotHeight: 104,
+        mascotPlacement: isSignUp
+            ? NouraMascotPlacement.bustTrailing
+            : NouraMascotPlacement.bustLeading,
+        mascotAlignment: isSignUp
+            ? const Alignment(1, -0.45)
+            : const Alignment(-1, -0.45),
+        sceneVariant: NouraSceneVariant.auth,
+        backgroundAsset: isSignUp
+            ? NouraBackgroundAssets.signUp
+            : NouraBackgroundAssets.signIn,
+        cardOverlap: 58,
+        collapseMascotForKeyboard: true,
+        cardKey: Key(
+          isSignUp ? 'sign-up-content-card' : 'sign-in-content-card',
+        ),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                isSignUp ? 'Save your plan' : 'Welcome back',
+                style: Theme.of(context).textTheme.displaySmall,
               ),
-            ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                isSignUp
+                    ? 'Create an account to keep your plan and progress synced.'
+                    : 'Sign in with your email to access your saved plan.',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              TextFormField(
+                key: const Key('auth-email'),
+                controller: _emailController,
+                enabled: !auth.isSubmitting,
+                decoration: const InputDecoration(
+                  labelText: 'Email',
+                  prefixIcon: Icon(Icons.mail_outline_rounded),
+                ),
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.email],
+                validator: _validateEmail,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              TextFormField(
+                key: const Key('auth-password'),
+                controller: _passwordController,
+                focusNode: _passwordFocusNode,
+                enabled: !auth.isSubmitting,
+                decoration: InputDecoration(
+                  labelText: 'Password',
+                  prefixIcon: const Icon(Icons.lock_outline_rounded),
+                  suffixIcon: IconButton(
+                    onPressed: auth.isSubmitting
+                        ? null
+                        : () => setState(
+                            () => _passwordIsVisible = !_passwordIsVisible,
+                          ),
+                    tooltip: _passwordIsVisible
+                        ? 'Hide password'
+                        : 'Show password',
+                    icon: Icon(
+                      _passwordIsVisible
+                          ? Icons.visibility_off_rounded
+                          : Icons.visibility_rounded,
+                    ),
+                  ),
+                ),
+                obscureText: !_passwordIsVisible,
+                textInputAction: isSignUp
+                    ? TextInputAction.next
+                    : TextInputAction.done,
+                autofillHints: [
+                  isSignUp ? AutofillHints.newPassword : AutofillHints.password,
+                ],
+                validator: _validatePassword,
+                onFieldSubmitted: isSignUp ? null : (_) => _submit(),
+              ),
+              if (isSignUp) ...[
+                const SizedBox(height: AppSpacing.sm),
+                TextFormField(
+                  key: const Key('auth-confirm-password'),
+                  controller: _confirmPasswordController,
+                  enabled: !auth.isSubmitting,
+                  decoration: const InputDecoration(
+                    labelText: 'Confirm password',
+                    prefixIcon: Icon(Icons.verified_user_outlined),
+                  ),
+                  obscureText: !_passwordIsVisible,
+                  textInputAction: TextInputAction.done,
+                  autofillHints: const [AutofillHints.newPassword],
+                  validator: (value) {
+                    if (value != _passwordController.text) {
+                      return 'Passwords must match.';
+                    }
+                    return null;
+                  },
+                  onFieldSubmitted: (_) => _submit(),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.lg),
+              if (pageError != null) ...[
+                NouraInlineMessage(
+                  key: const Key('auth-error'),
+                  message: pageError,
+                  tone: NouraMessageTone.error,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
+              NouraPrimaryButton(
+                label: isSignUp ? 'Create account' : 'Sign in',
+                onPressed: auth.isSubmitting ? null : _submit,
+                isLoading: auth.isSubmitting,
+              ),
+              if (!isSignUp && auth.session.pendingEmail != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                OutlinedButton(
+                  onPressed: auth.isSubmitting
+                      ? null
+                      : () => context.goNamed(AppRoutes.otpName),
+                  child: const Text('Enter confirmation code'),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.sm),
+              TextButton(
+                onPressed: () =>
+                    isSignUp ? _openSignIn() : _startAccountCreation(),
+                child: Text(
+                  isSignUp
+                      ? 'Already have an account? Sign in'
+                      : 'Create an account',
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -281,7 +294,16 @@ class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
     if (!widget.isSignUp) {
       final status = ref.read(authControllerProvider).session.status;
       if (status == AuthStatus.signedInIncomplete) {
-        context.goNamed(AppRoutes.goalName);
+        final nickname = ref.read(authControllerProvider).session.nickname;
+        final draft = ref.read(nicknameDraftControllerProvider);
+        context.goNamed(
+          NicknameValidator.isValid(nickname) ||
+                  NicknameValidator.isValid(draft)
+              ? AppRoutes.goalName
+              : AppRoutes.onboardingNicknameName,
+        );
+      } else if (status == AuthStatus.signedInNeedsNickname) {
+        context.goNamed(AppRoutes.nicknameName);
       } else if (status == AuthStatus.signedInComplete) {
         context.goNamed(AppRoutes.todayName);
       }
@@ -295,11 +317,12 @@ class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
 
   void _startAccountCreation() {
     ref.read(onboardingControllerProvider.notifier).reset();
+    ref.read(nicknameDraftControllerProvider.notifier).reset();
     ref
         .read(authControllerProvider.notifier)
         .clearTransientScope(_operationOwner);
     ref.read(authControllerProvider.notifier).clearPendingSignup();
-    context.pushNamed(AppRoutes.goalName);
+    context.pushNamed(AppRoutes.onboardingNicknameName);
   }
 
   void _openSignIn() {
@@ -338,6 +361,9 @@ class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
   }
 
   String _onboardingResumePath(OnboardingProfile profile) {
+    if (!NicknameValidator.isValid(ref.read(nicknameDraftControllerProvider))) {
+      return AppRoutes.onboardingNicknamePath;
+    }
     if (profile.dailyPlan != null) return AppRoutes.planPath;
     return switch (profile.earliestIncompleteStep) {
       OnboardingStep.goal => AppRoutes.goalPath,

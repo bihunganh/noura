@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noura/app/noura_app.dart';
 import 'package:noura/app/router/app_router.dart';
+import 'package:noura/app/router/app_routes.dart';
 import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/auth/domain/auth_models.dart';
 
@@ -13,6 +14,7 @@ void main() {
     WidgetTester tester, {
     required String location,
     required AuthViewState authState,
+    String nicknameDraft = 'Noura user',
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
@@ -23,6 +25,7 @@ void main() {
     final router = createAppRouter(
       initialLocation: location,
       readAuth: () => authState,
+      readNicknameDraft: () => nicknameDraft,
     );
     addTearDown(router.dispose);
     await tester.pumpWidget(
@@ -49,6 +52,7 @@ void main() {
     required AuthViewState resolvedState,
     required String expectedText,
     int? selectedIndex,
+    String nicknameDraft = 'Noura user',
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
@@ -62,6 +66,7 @@ void main() {
     final router = createAppRouter(
       initialLocation: location,
       readAuth: () => authState,
+      readNicknameDraft: () => nicknameDraft,
       refreshListenable: refresh,
     );
     addTearDown(router.dispose);
@@ -77,7 +82,7 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byKey(const Key('splash-brand')), findsOneWidget);
     expect(find.text(expectedText), findsNothing);
 
     authState = resolvedState;
@@ -100,7 +105,7 @@ void main() {
       location: '/welcome',
       authState: const AuthViewState(),
     );
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byKey(const Key('splash-brand')), findsOneWidget);
     expect(find.text('Fuel your progress.'), findsNothing);
   });
 
@@ -131,6 +136,7 @@ void main() {
     await tester.pump();
     gateway.emitError(Exception('raw network detail'));
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 800));
 
     expect(find.text('Retry'), findsOneWidget);
     expect(
@@ -236,6 +242,100 @@ void main() {
     expect(find.text('Fuel your progress.'), findsOneWidget);
   });
 
+  testWidgets('signed-out session may enter the public intro route', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: '/intro',
+      authState: const AuthViewState(
+        session: AuthSessionState(status: AuthStatus.signedOut),
+      ),
+    );
+    expect(find.text('Welcome to NOURA'), findsOneWidget);
+  });
+
+  testWidgets('logged-out launch never redirects Intro to nickname', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: AppRoutes.introPath,
+      authState: const AuthViewState(
+        session: AuthSessionState(status: AuthStatus.signedOut),
+      ),
+      nicknameDraft: '',
+    );
+
+    expect(find.text('Welcome to NOURA'), findsOneWidget);
+    expect(find.text('What should we call you?'), findsNothing);
+  });
+
+  testWidgets('completed session skips the intro and opens Today', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: '/intro',
+      authState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInComplete,
+          userId: 'user-1',
+        ),
+      ),
+    );
+    expect(find.text('Today foundation ready'), findsOneWidget);
+  });
+
+  testWidgets('intro launch intent does not survive a completed session', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    var authState = const AuthViewState();
+    final refresh = ValueNotifier<int>(0);
+    final gateway = FakeAuthenticationGateway();
+    addTearDown(refresh.dispose);
+    addTearDown(gateway.dispose);
+    final router = createAppRouter(
+      readAuth: () => authState,
+      refreshListenable: refresh,
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authenticationGatewayProvider.overrideWithValue(gateway),
+          onboardingPersistenceGatewayProvider.overrideWithValue(
+            FakeOnboardingPersistenceGateway(),
+          ),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pump();
+
+    authState = const AuthViewState(
+      session: AuthSessionState(
+        status: AuthStatus.signedInComplete,
+        userId: 'user-1',
+      ),
+    );
+    refresh.value++;
+    await tester.pumpAndSettle();
+    expect(find.text('Today foundation ready'), findsOneWidget);
+
+    authState = const AuthViewState(
+      session: AuthSessionState(status: AuthStatus.signedOut),
+    );
+    refresh.value++;
+    await tester.pumpAndSettle();
+    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Welcome to NOURA'), findsNothing);
+  });
+
   testWidgets('completed session skips public flow and opens Today', (
     tester,
   ) async {
@@ -269,6 +369,41 @@ void main() {
       find.text('What should your nutrition plan support?'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('completed legacy profile is gated before Today', (tester) async {
+    await pumpRoute(
+      tester,
+      location: AppRoutes.todayPath,
+      authState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInNeedsNickname,
+          userId: 'legacy-user',
+        ),
+      ),
+      nicknameDraft: '',
+    );
+
+    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Today foundation ready'), findsNothing);
+  });
+
+  testWidgets('saved nickname bypasses both nickname routes', (tester) async {
+    await pumpRoute(
+      tester,
+      location: AppRoutes.onboardingNicknamePath,
+      authState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInComplete,
+          userId: 'user-1',
+          nickname: 'Alex',
+        ),
+      ),
+      nicknameDraft: '',
+    );
+
+    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.text('What should we call you?'), findsNothing);
   });
 
   testWidgets('OTP route without pending email resumes onboarding safely', (

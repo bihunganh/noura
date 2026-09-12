@@ -6,8 +6,11 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/noura_metric_summary.dart';
+import '../../../core/widgets/noura_inline_message.dart';
+import '../../../core/widgets/noura_mascot_stage.dart';
 import '../../../core/widgets/noura_progress_ring.dart';
 import '../../../core/widgets/noura_surface.dart';
+import '../../../core/widgets/noura_scene_background.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/auth_models.dart';
 import '../application/onboarding_controller.dart';
@@ -68,16 +71,26 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
       actionLabel: isSignedInIncomplete
           ? 'Save plan'
           : 'Create account & save plan',
+      mascotAsset: NouraMascotAssets.holdingShaker,
+      mascotLabel: 'NOURA presents your daily nutrition plan',
+      mascotPlacement: NouraMascotPlacement.fullBodyLeading,
+      // Mascot: x (-1 left, 0 center, 1 right), y (-1 top, 1 bottom).
+      mascotAlignment: const Alignment(1.5, 1),
+      mascotHeight: 284,
+      compactMascotHeight: 112,
+      mascotMaxWidth: 260,
+      cardOverlap: 144,
+      backgroundAsset: NouraBackgroundAssets.dailyPlan,
       actionIsLoading: isSignedInIncomplete && auth.isSubmitting,
       onAction: auth.isSubmitting
           ? null
           : () => _complete(context, ref, auth.session.status),
       children: [
         if (isSignedInIncomplete && pageError != null) ...[
-          Text(
-            pageError,
+          NouraInlineMessage(
             key: const Key('onboarding-persistence-error'),
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
+            message: pageError,
+            tone: NouraMessageTone.error,
           ),
           const SizedBox(height: AppSpacing.md),
         ],
@@ -86,6 +99,7 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
             value: 1,
             label: 'Daily calories',
             valueLabel: '${plan.calorieTarget} kcal',
+            color: const Color.fromARGB(255, 255, 117, 48),
             size: 144,
           ),
         ),
@@ -95,32 +109,43 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
               ? NouraMetricItem(
                   label: 'Daily protein',
                   value: '${plan.proteinGrams} g',
-                  color: AppColors.accentViolet,
+                  color: AppColors.metricProtein,
+                  iconWidget: const _ChickenDrumstickIcon(
+                    color: AppColors.metricProtein,
+                  ),
                 )
               : NouraMetricItem(
                   label: 'Carbs',
                   value: '${plan.carbohydrateGrams} g',
-                  color: AppColors.secondaryCyan,
+                  color: AppColors.metricCarbohydrate,
+                  icon: Icons.bolt_rounded,
                 ),
           second: isBodyComposition
               ? NouraMetricItem(
                   label: 'Carbs',
                   value: '${plan.carbohydrateGrams} g',
-                  color: AppColors.secondaryCyan,
+                  color: AppColors.metricCarbohydrate,
+                  icon: Icons.bolt_rounded,
                 )
               : NouraMetricItem(
                   label: 'Protein',
                   value: '${plan.proteinGrams} g',
-                  color: AppColors.accentViolet,
+                  color: AppColors.metricProtein,
+                  iconWidget: const _ChickenDrumstickIcon(
+                    color: AppColors.metricProtein,
+                  ),
                 ),
           third: NouraMetricItem(
             label: 'Fat',
             value: '${plan.fatGrams} g',
-            color: AppColors.accentOrange,
+            color: AppColors.metricFat,
+            icon: Icons.water_drop_outlined,
           ),
         ),
         const SizedBox(height: AppSpacing.md),
         NouraSurface(
+          color: const Color(0xFFE7F3FC),
+          borderColor: const Color(0xFFB9D9EF),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -173,27 +198,29 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
         if (profile.resistanceTrainingFrequency ==
             ResistanceTrainingFrequency.notCurrently) ...[
           const SizedBox(height: AppSpacing.md),
-          const Text(
-            'Muscle-focused goals also require a consistent resistance-training '
-            'stimulus. NOURA currently supports the nutrition side of your plan.',
+          const NouraInlineMessage(
+            message:
+                'Muscle-focused goals also require a consistent resistance-training '
+                'stimulus. NOURA currently supports the nutrition side of your plan.',
             key: Key('resistance-training-note'),
-            style: TextStyle(color: AppColors.warning),
+            tone: NouraMessageTone.warning,
           ),
         ],
         if (plan.lowerBoundaryApplied) ...[
           const SizedBox(height: AppSpacing.md),
-          const Text(
-            'A conservative lower calorie boundary was applied to this estimate.',
+          const NouraInlineMessage(
+            message:
+                'A conservative lower calorie boundary was applied to this estimate.',
             key: Key('lower-boundary-note'),
-            style: TextStyle(color: AppColors.warning),
+            tone: NouraMessageTone.warning,
           ),
         ],
         if (plan.proteinCapApplied) ...[
           const SizedBox(height: AppSpacing.md),
-          const Text(
-            'The protein target was capped at 30% of daily calories.',
+          const NouraInlineMessage(
+            message: 'The protein target was capped at 30% of daily calories.',
             key: Key('protein-cap-note'),
-            style: TextStyle(color: AppColors.warning),
+            tone: NouraMessageTone.warning,
           ),
         ],
         const SizedBox(height: AppSpacing.md),
@@ -251,18 +278,71 @@ class _SummaryRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
+        SizedBox(
+          width: 150,
           child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
         ),
         const SizedBox(width: AppSpacing.sm),
-        Flexible(
+        Expanded(
           child: Text(
             value,
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.left,
             style: Theme.of(context).textTheme.labelLarge,
           ),
         ),
       ],
     );
   }
+}
+
+class _ChickenDrumstickIcon extends StatelessWidget {
+  const _ChickenDrumstickIcon({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: CustomPaint(
+      size: const Size(24, 24),
+      painter: _ChickenDrumstickPainter(color),
+    ),
+  );
+}
+
+class _ChickenDrumstickPainter extends CustomPainter {
+  const _ChickenDrumstickPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.width / 24;
+    canvas.scale(scale);
+    final meat = Path()
+      ..moveTo(3.2, 14.4)
+      ..cubicTo(3.2, 9.8, 6.5, 6.5, 10.4, 6.5)
+      ..cubicTo(14.7, 6.5, 17.4, 9.3, 17.4, 13.0)
+      ..cubicTo(17.4, 17.3, 13.7, 20.1, 9.5, 20.1)
+      ..cubicTo(5.8, 20.1, 3.2, 17.8, 3.2, 14.4)
+      ..close();
+    canvas.drawPath(meat, Paint()..color = color);
+
+    final bone = Paint()
+      ..color = color
+      ..strokeWidth = 3.4
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(14.8, 9.3), const Offset(20.2, 4.1), bone);
+    canvas.drawCircle(const Offset(20.8, 3.5), 2.0, Paint()..color = color);
+    canvas.drawCircle(const Offset(18.9, 5.2), 1.7, Paint()..color = color);
+
+    final shine = Paint()..color = Colors.white.withValues(alpha: 0.55);
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(8.3, 11.3), width: 3.1, height: 5.2),
+      shine,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _ChickenDrumstickPainter oldDelegate) =>
+      oldDelegate.color != color;
 }

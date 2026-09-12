@@ -1,6 +1,12 @@
 abstract final class AppRoutes {
+  static const introName = 'intro';
+  static const introPath = '/intro';
+
   static const welcomeName = 'welcome';
   static const welcomePath = '/welcome';
+
+  static const onboardingNicknameName = 'onboarding-nickname';
+  static const onboardingNicknamePath = '/onboarding/nickname';
 
   static const goalName = 'onboarding-goal';
   static const goalPath = '/onboarding/goal';
@@ -25,6 +31,9 @@ abstract final class AppRoutes {
 
   static const bootstrapName = 'bootstrap';
   static const bootstrapPath = '/bootstrap';
+
+  static const nicknameName = 'nickname-setup';
+  static const nicknamePath = '/nickname';
 
   static const todayName = 'today';
   static const todayPath = '/today';

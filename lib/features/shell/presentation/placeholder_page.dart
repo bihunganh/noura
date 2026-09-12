@@ -6,6 +6,7 @@ import '../../../core/widgets/noura_empty_state.dart';
 import '../../../core/widgets/noura_page.dart';
 import '../../../app/router/app_routes.dart';
 import '../../auth/application/auth_controller.dart';
+import '../../today/domain/day_greeting.dart';
 
 enum PlaceholderDestination { today, diary, progress, profile }
 
@@ -49,8 +50,16 @@ class PlaceholderDestinationPage extends ConsumerWidget {
       ),
     };
 
+    final auth = ref.watch(authControllerProvider);
+    final pageTitle = destination == PlaceholderDestination.today
+        ? dayGreeting(
+            localTime: DateTime.now(),
+            nickname: auth.session.nickname,
+          )
+        : content.title;
+
     return NouraPage(
-      title: content.title,
+      title: pageTitle,
       child: NouraEmptyState(
         icon: content.icon,
         title: '${content.title} foundation ready',
@@ -58,7 +67,7 @@ class PlaceholderDestinationPage extends ConsumerWidget {
         action: destination == PlaceholderDestination.profile
             ? OutlinedButton.icon(
                 key: const Key('profile-sign-out'),
-                onPressed: ref.watch(authControllerProvider).isSubmitting
+                onPressed: auth.isSubmitting
                     ? null
                     : () async {
                         final success = await ref

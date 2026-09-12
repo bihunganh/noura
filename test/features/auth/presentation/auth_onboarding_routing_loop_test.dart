@@ -7,10 +7,12 @@ import 'package:noura/app/noura_app.dart';
 import 'package:noura/app/router/app_router.dart';
 import 'package:noura/app/router/app_routes.dart';
 import 'package:noura/core/errors/safe_error_mapper.dart';
+import 'package:noura/core/widgets/noura_mascot_stage.dart';
 import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/auth/domain/auth_models.dart';
 import 'package:noura/features/onboarding/application/onboarding_controller.dart';
 import 'package:noura/features/onboarding/domain/onboarding_profile.dart';
+import 'package:noura/features/profile/application/nickname_draft_controller.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../helpers/auth_fakes.dart';
@@ -18,15 +20,18 @@ import '../../../helpers/auth_fakes.dart';
 void main() {
   late FakeAuthenticationGateway authentication;
   late FakeOnboardingPersistenceGateway persistence;
+  late FakeProfileGateway profile;
   late ProviderContainer container;
 
   setUp(() {
     authentication = FakeAuthenticationGateway();
     persistence = FakeOnboardingPersistenceGateway();
+    profile = FakeProfileGateway();
     container = ProviderContainer(
       overrides: [
         authenticationGatewayProvider.overrideWithValue(authentication),
         onboardingPersistenceGatewayProvider.overrideWithValue(persistence),
+        profileGatewayProvider.overrideWithValue(profile),
         authSignInTimeoutProvider.overrideWithValue(
           const Duration(milliseconds: 100),
         ),
@@ -48,9 +53,17 @@ void main() {
       UncontrolledProviderScope(container: container, child: const NouraApp()),
     );
     await tester.pumpAndSettle();
+    // These tests exercise the existing gateway/auth lifecycle. The intro has
+    // its own routing suite, so enter the gateway deterministically here.
+    if (find.byKey(const Key('intro-skip')).evaluate().isNotEmpty) {
+      final context = tester.element(find.byType(Scaffold).first);
+      GoRouter.of(context).go(AppRoutes.welcomePath);
+      await tester.pumpAndSettle();
+    }
   }
 
   void seedPlan() {
+    container.read(nicknameDraftControllerProvider.notifier).update('Alex');
     final onboarding = container.read(onboardingControllerProvider.notifier);
     onboarding.selectWeightGoal(WeightGoal.maintainWeight);
     onboarding.saveBodyDetails(
@@ -85,11 +98,18 @@ void main() {
   Future<void> openSignIn(WidgetTester tester) async {
     await tapVisible(tester, find.text('Sign In'));
     expect(find.text('Welcome back'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey(NouraMascotAssets.encouraging)),
+      findsOneWidget,
+    );
   }
 
   Future<void> openGoalFromSignIn(WidgetTester tester) async {
     await openSignIn(tester);
     await tapVisible(tester, find.text('Create an account'));
+    expect(find.text('What should we call you?'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('nickname-input')), 'Alex');
+    await tapVisible(tester, find.byKey(const Key('nickname-continue')));
     expect(
       find.text('What should your nutrition plan support?'),
       findsOneWidget,
@@ -261,7 +281,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('deep-linked Sign Up without a draft resumes onboarding', (
+  testWidgets('deep-linked Sign Up without a draft resumes at nickname', (
     tester,
   ) async {
     await pumpApp(tester);
@@ -269,10 +289,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Save your plan'), findsNothing);
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('What should we call you?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -372,24 +389,23 @@ void main() {
     expect(find.text('Today foundation ready'), findsOneWidget);
   });
 
-  testWidgets('Create an account from Sign In resets draft and starts Goal', (
-    tester,
-  ) async {
-    seedPlan();
-    await pumpApp(tester);
-    await openSignIn(tester);
+  testWidgets(
+    'Create an account from Sign In resets draft and starts nickname',
+    (tester) async {
+      seedPlan();
+      await pumpApp(tester);
+      await openSignIn(tester);
 
-    await tapVisible(tester, find.text('Create an account'));
+      await tapVisible(tester, find.text('Create an account'));
 
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
-    expect(find.text('Save your plan'), findsNothing);
-    expect(container.read(onboardingControllerProvider).dailyPlan, isNull);
-  });
+      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(find.text('Save your plan'), findsNothing);
+      expect(container.read(onboardingControllerProvider).dailyPlan, isNull);
+      expect(container.read(nicknameDraftControllerProvider), isEmpty);
+    },
+  );
 
-  testWidgets('Sign In Create account Goal onscreen Back restores Sign In', (
+  testWidgets('Sign In account flow walks Goal Nickname Sign In on Back', (
     tester,
   ) async {
     seedPlan();
@@ -402,6 +418,9 @@ void main() {
     expect(container.read(onboardingControllerProvider).dailyPlan, isNull);
     await tapVisible(tester, find.byKey(const Key('onboarding-back')));
 
+    expect(find.text('What should we call you?'), findsOneWidget);
+    await tapVisible(tester, find.byKey(const Key('nickname-back')));
+
     expect(find.text('Welcome back'), findsOneWidget);
     expect(
       router.routeInformationProvider.value.uri.path,
@@ -413,12 +432,16 @@ void main() {
     );
   });
 
-  testWidgets('Sign In Create account Goal browser Back restores Sign In', (
+  testWidgets('Sign In account flow browser Back walks through Nickname', (
     tester,
   ) async {
     await pumpApp(tester);
     await openGoalFromSignIn(tester);
 
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await tester.pumpAndSettle();
+
+    expect(find.text('What should we call you?'), findsOneWidget);
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
@@ -431,13 +454,13 @@ void main() {
     );
   });
 
-  testWidgets('Welcome Get Started Goal onscreen Back restores Welcome', (
+  testWidgets('Welcome Get Started Nickname onscreen Back restores Welcome', (
     tester,
   ) async {
     await pumpApp(tester);
     await tapVisible(tester, find.text('Get Started'));
 
-    await tapVisible(tester, find.byKey(const Key('onboarding-back')));
+    await tapVisible(tester, find.byKey(const Key('nickname-back')));
 
     expect(find.text('Fuel your progress.'), findsOneWidget);
     expect(
@@ -448,7 +471,7 @@ void main() {
     );
   });
 
-  testWidgets('Welcome Get Started Goal browser Back restores Welcome', (
+  testWidgets('Welcome Get Started Nickname browser Back restores Welcome', (
     tester,
   ) async {
     await pumpApp(tester);
@@ -461,7 +484,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Sign In internal Back walks Body Goal Sign In with draft', (
+  testWidgets('Sign In internal Back walks Body Goal Nickname Sign In', (
     tester,
   ) async {
     await pumpApp(tester);
@@ -480,6 +503,10 @@ void main() {
     );
 
     await tapVisible(tester, find.byKey(const Key('onboarding-back')));
+    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(container.read(nicknameDraftControllerProvider), 'Alex');
+
+    await tapVisible(tester, find.byKey(const Key('nickname-back')));
     expect(find.text('Welcome back'), findsOneWidget);
     expect(
       container.read(onboardingControllerProvider).goalSelection,
@@ -492,6 +519,8 @@ void main() {
   ) async {
     await pumpApp(tester);
     await tapVisible(tester, find.text('Get Started'));
+    await tester.enterText(find.byKey(const Key('nickname-input')), 'Alex');
+    await tapVisible(tester, find.byKey(const Key('nickname-continue')));
     await selectGoalAndContinue(tester);
     final selected = container.read(onboardingControllerProvider).goalSelection;
 
@@ -506,14 +535,17 @@ void main() {
     );
 
     await tapVisible(tester, find.byKey(const Key('onboarding-back')));
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('What should we call you?'), findsOneWidget);
     expect(
       container.read(onboardingControllerProvider).goalSelection,
       selected,
     );
+
+    await tapVisible(tester, find.byKey(const Key('nickname-back')));
+    expect(find.text('Fuel your progress.'), findsOneWidget);
   });
 
-  testWidgets('direct signed-out Goal Back falls back to Welcome', (
+  testWidgets('direct signed-out Goal Back falls back to nickname', (
     tester,
   ) async {
     await pumpApp(tester);
@@ -529,11 +561,11 @@ void main() {
     await tester.tap(find.byKey(const Key('onboarding-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('What should we call you?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('reloaded signed-out Goal Back uses Welcome fallback', (
+  testWidgets('reloaded signed-out Goal Back uses nickname fallback', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
@@ -561,10 +593,10 @@ void main() {
     await tester.tap(find.byKey(const Key('onboarding-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('What should we call you?'), findsOneWidget);
     expect(
       router.routeInformationProvider.value.uri.path,
-      AppRoutes.welcomePath,
+      AppRoutes.onboardingNicknamePath,
     );
   });
 
@@ -1146,7 +1178,7 @@ void main() {
 
     await tapVisible(tester, find.text('Create an account'));
     expect(find.byKey(const Key('auth-error')), findsNothing);
-    await tapVisible(tester, find.byKey(const Key('onboarding-back')));
+    await tapVisible(tester, find.byKey(const Key('nickname-back')));
 
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.byKey(const Key('auth-error')), findsNothing);
@@ -1450,6 +1482,10 @@ void main() {
 
     expectLocation(tester, AppRoutes.otpPath);
     expect(find.text('Check your email'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey(NouraMascotAssets.curious)),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
     await tester.tap(find.byTooltip('Back to Sign Up'));
     await tester.pumpAndSettle();
@@ -1706,6 +1742,8 @@ void main() {
     await tapVisible(tester, find.text('Verify'));
 
     expect(persistence.calls, 1);
+    expect(profile.calls, 1);
+    expect(profile.submittedNickname, 'Alex');
     expect(find.text('Today foundation ready'), findsOneWidget);
   });
 }

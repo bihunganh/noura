@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,13 +8,19 @@ import '../core/theme/noura_theme.dart';
 import '../features/onboarding/application/onboarding_controller.dart';
 import '../features/auth/application/auth_controller.dart';
 import '../features/auth/domain/auth_models.dart';
+import '../features/profile/application/nickname_draft_controller.dart';
 import '../features/shell/presentation/noura_responsive_frame.dart';
 import 'router/app_router.dart';
 
 class NouraApp extends ConsumerStatefulWidget {
-  const NouraApp({super.key, this.router});
+  const NouraApp({
+    super.key,
+    this.router,
+    this.minimumSplashDuration = const Duration(milliseconds: 800),
+  });
 
   final GoRouter? router;
+  final Duration minimumSplashDuration;
 
   @override
   ConsumerState<NouraApp> createState() => _NouraAppState();
@@ -21,11 +29,14 @@ class NouraApp extends ConsumerStatefulWidget {
 class _NouraAppState extends ConsumerState<NouraApp> {
   late final GoRouter _router;
   late final ValueNotifier<int> _routerRefresh;
+  late final ValueNotifier<bool> _splashMinimumElapsed;
+  Timer? _splashTimer;
 
   @override
   void initState() {
     super.initState();
     _routerRefresh = ValueNotifier(0);
+    _splashMinimumElapsed = ValueNotifier(widget.router != null);
     ref.listenManual(authControllerProvider, (previous, next) {
       if (_navigationStateChanged(previous?.session, next.session)) {
         _routerRefresh.value++;
@@ -35,14 +46,29 @@ class _NouraAppState extends ConsumerState<NouraApp> {
         widget.router ??
         createAppRouter(
           readOnboarding: () => ref.read(onboardingControllerProvider),
-          readAuth: () => ref.read(authControllerProvider),
+          readNicknameDraft: () => ref.read(nicknameDraftControllerProvider),
+          readAuth: _readAuthForNavigation,
           refreshListenable: _routerRefresh,
+          splashMinimumElapsed: _splashMinimumElapsed,
         );
+    if (widget.router == null) {
+      _splashTimer = Timer(widget.minimumSplashDuration, () {
+        if (!mounted) return;
+        _splashMinimumElapsed.value = true;
+        _routerRefresh.value++;
+      });
+    }
   }
+
+  AuthViewState _readAuthForNavigation() => _splashMinimumElapsed.value
+      ? ref.read(authControllerProvider)
+      : const AuthViewState();
 
   @override
   void dispose() {
     if (widget.router == null) _router.dispose();
+    _splashTimer?.cancel();
+    _splashMinimumElapsed.dispose();
     _routerRefresh.dispose();
     super.dispose();
   }
@@ -52,8 +78,8 @@ class _NouraAppState extends ConsumerState<NouraApp> {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'NOURA',
-      theme: NouraTheme.dark,
-      themeMode: ThemeMode.dark,
+      theme: NouraTheme.light,
+      themeMode: ThemeMode.light,
       routerConfig: _router,
       builder: (context, child) =>
           NouraResponsiveFrame(child: child ?? const SizedBox.shrink()),
@@ -68,4 +94,5 @@ bool _navigationStateChanged(
     previous == null ||
     previous.status != next.status ||
     previous.userId != next.userId ||
-    previous.pendingEmail != next.pendingEmail;
+    previous.pendingEmail != next.pendingEmail ||
+    previous.nickname != next.nickname;

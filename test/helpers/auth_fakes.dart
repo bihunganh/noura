@@ -4,6 +4,7 @@ import 'package:noura/features/auth/domain/auth_models.dart';
 import 'package:noura/features/auth/domain/authentication_gateway.dart';
 import 'package:noura/features/onboarding/domain/onboarding_persistence_gateway.dart';
 import 'package:noura/features/onboarding/domain/onboarding_profile.dart';
+import 'package:noura/features/profile/domain/profile_gateway.dart';
 
 class FakeAuthenticationGateway implements AuthenticationGateway {
   FakeAuthenticationGateway({
@@ -16,6 +17,7 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
   AuthUserSession? session;
   bool onboardingComplete;
   OnboardingProfileStatus? profileStatus;
+  String? nickname = 'Noura user';
   SignUpOutcome signUpOutcome;
   Object? nextError;
   Object? nextSynchronousSignInError;
@@ -125,18 +127,28 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
   }
 
   @override
-  Future<OnboardingProfileStatus> getOnboardingProfileStatus() async {
+  Future<ProfileAccessState> getProfileAccessState() async {
     final error = _takeError();
     if (error != null) throw error;
     if (_onboardingLookups.isNotEmpty) {
-      return (await _onboardingLookups.removeAt(0).future)
+      final status = (await _onboardingLookups.removeAt(0).future)
           ? OnboardingProfileStatus.complete
           : OnboardingProfileStatus.incomplete;
+      return ProfileAccessState(status: status, nickname: nickname);
     }
-    return profileStatus ??
+    final status =
+        profileStatus ??
         (onboardingComplete
             ? OnboardingProfileStatus.complete
             : OnboardingProfileStatus.incomplete);
+    return ProfileAccessState(
+      status: status,
+      nickname:
+          status == OnboardingProfileStatus.missing ||
+              status == OnboardingProfileStatus.nicknameRequired
+          ? null
+          : nickname,
+    );
   }
 
   @override
@@ -149,6 +161,29 @@ class FakeAuthenticationGateway implements AuthenticationGateway {
   }
 
   Future<void> dispose() => _changes.close();
+}
+
+class FakeProfileGateway implements ProfileGateway {
+  int calls = 0;
+  String? submittedNickname;
+  Object? nextError;
+  Completer<String>? nextCompletion;
+
+  Completer<String> delayNextCompletion() =>
+      nextCompletion = Completer<String>();
+
+  @override
+  Future<String> updateNickname(String nickname) async {
+    calls++;
+    submittedNickname = nickname;
+    final completion = nextCompletion;
+    nextCompletion = null;
+    if (completion != null) return completion.future;
+    final error = nextError;
+    nextError = null;
+    if (error != null) throw error;
+    return nickname.trim();
+  }
 }
 
 class FakeOnboardingPersistenceGateway implements OnboardingPersistenceGateway {

@@ -16,6 +16,6 @@ abstract interface class AuthenticationGateway {
     required String email,
     required String password,
   });
-  Future<OnboardingProfileStatus> getOnboardingProfileStatus();
+  Future<ProfileAccessState> getProfileAccessState();
   Future<void> signOut();
 }
