@@ -18,10 +18,9 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-.vscode/
+# Keep shared launch configuration while ignoring other local VS Code state.
+.vscode/*
+!.vscode/launch.json
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -41,6 +40,7 @@ migrate_working_dir/
 *.key
 secrets/
 config/dev.json
+/supabase/.temp/
 
 # Symbolication related
 app.*.symbols
