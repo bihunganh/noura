@@ -4,7 +4,21 @@ NOURA is an English-language, international calorie and meal tracker with strong
 
 ## Current state
 
-Milestones 0 and 1 establish the Flutter foundation and responsive app shell. Milestone 2 adds nutrition onboarding and Daily Plan Calculator v2. Milestone 3B's core schema migration was manually applied to the development Supabase project: trigger creation, all 21 postflight checks, two-user RLS isolation, and cascade cleanup passed. Milestone 3C adds real email/password authentication, six-digit signup OTP confirmation, restored sessions, guarded routing, and observably idempotent transactional onboarding persistence. The initial RPC migration was manually applied on 2026-08-21 and passed its 9/9 preflight and 12/12 postflight checks. The 2026-08-22 idempotency-hardening migration was also applied successfully, with 10/10 preflight and 10/10 postflight checks plus a transaction-based runtime verification that passed and rolled back its test changes.
+Milestones 0-3 establish the Flutter foundation, responsive app shell, nutrition
+onboarding, Daily Plan Calculator v2, and authenticated profile/plan persistence.
+The merged UI foundation and nickname setup are part of the current Flutter app.
+The core schema and onboarding RPC migrations were manually applied to the
+development project and passed their documented postflight, isolation, and
+runtime checks.
+
+Milestone 4B implements the food schema, authenticated search and custom-food
+lifecycle RPCs, and trusted food-log mutation RPCs. The migrations were applied
+to the development project and their approved runtime and cleanup scopes were
+verified. This is development evidence only and is not a production deployment
+or production-readiness claim. Milestone 4C now has a local manifest and
+validation foundation, but the manifest intentionally contains zero foods and
+is not release-ready; catalog curation, import, Supabase deployment, and Flutter
+food UI remain future gated work.
 
 ## Backend schema design
 
@@ -15,17 +29,15 @@ applied and runtime-verified in the development project. Review
 `docs/BACKEND_SCHEMA.md`, `docs/SECURITY.md`, and `supabase/README.md` before any
 manual apply step. The repository is not linked to the Supabase CLI.
 
-Milestone 4B1 adds the unapplied
-`20260822000200_create_food_logging_schema.sql` migration with eight empty food
-schema tables, constraints, indexes, trigger-maintained normalization,
-SELECT-only RLS/grants, and no client mutation path. Milestone 4B2a adds the
-unapplied `20260823000100_create_food_search_and_user_food_rpcs.sql` migration
-with authenticated bounded search and owner-scoped custom-food save/archive.
-Search ranks source-neutral match strength before deterministic tie-breakers,
-and custom-food writes reject normalized-empty searchable text before locking.
-Neither food migration has been applied or runtime-verified; 4B2b log mutations
-and the empty 4C catalog remain pending. Do not apply them without a separate
-approved apply/runtime plan.
+Milestone 4B is implemented through ordered migrations for the eight-table food
+schema, authenticated search and custom-food lifecycle, stale-conflict handling,
+and trusted food-log mutations. The tracked operator evidence records successful
+development application and verification for 4B1, 4B2a, and 4B2b within their
+documented boundaries, including runtime and cleanup scopes. Catalog-dependent,
+timezone/session-manipulation, historical-fixture, and account-deletion cascade
+cases remain deferred or elevated as documented. No production application is
+claimed, and every future schema or data change still requires a separately
+reviewed forward migration and apply plan.
 
 ## Development configuration
 
@@ -36,6 +48,13 @@ key. Start Flutter Web with:
 ```powershell
 flutter run -d chrome --dart-define-from-file=config/dev.json
 ```
+
+In VS Code, open **Run and Debug**, select **NOURA Web (noura-dev)**, and press
+F5. The shared launch target passes
+`--dart-define-from-file=config/dev.json`. Create that ignored local file from
+`config/dev.example.json`; do not commit real configuration values. After
+changing a compile-time Dart define, stop and restart Flutter because hot reload
+and browser refresh do not replace compile-time configuration.
 
 Missing or malformed defines show a safe setup screen. Development confirmation
 email is captured by Mailtrap Email Sandbox at `sandbox.smtp.mailtrap.io` on port
@@ -52,13 +71,14 @@ The app now classifies Auth HTTP 5xx/`unexpected_failure` as a sanitized server 
 not as an offline condition. This is development evidence only; production SMTP,
 domain configuration, and real-inbox delivery remain deferred.
 
-Milestone 4A defines the food-logging product contract:
-separate curated and private foods, per-100-g nutrition, reviewed portions and aliases,
-immutable diary snapshots, Meal 1-8 plus Snack, owner-scoped search/recents, source
-provenance, and a trusted write boundary. 4B1 defines the unapplied schema
-foundation and 4B2a defines unapplied search/custom-food lifecycle RPCs. See
-`docs/FOOD_LOGGING_SPEC.md` and `docs/FOOD_DATA_STRATEGY.md`. No catalog rows,
-Flutter food UI, food-log mutation RPC, or production food API is added.
+Milestone 4A defines the food-logging product contract, and Milestone 4B
+implements its backend schema and trusted RPC boundary. Milestone 4C adds the
+versioned Git manifest/schema under `data/food_catalog` and isolated local
+validation tooling under `tools/food_catalog`. The current foundation manifest
+has zero foods, is not approved or import-ready, and produces no seed migration
+or SQL import. No catalog population, catalog Supabase operation, Flutter food
+UI, or production food API is included. See `docs/FOOD_LOGGING_SPEC.md` and
+`docs/FOOD_DATA_STRATEGY.md` for the remaining curation and release gates.
 
 ## Local validation
 
