@@ -95,6 +95,12 @@ portion, per-100-g, consumed-grams, and calculated nutrition snapshot. Catalog o
 private-food edits cannot mutate historical daily totals. No empty meal-slot or
 materialized recent-food table is planned without measured evidence.
 
+Milestone 4C validation is a separate Dart package under `tools/food_catalog`.
+Its dependency lock is intentionally disconnected from the Flutter app. JSON
+Schema Draft 2020-12 validates structure; exact-decimal, PostgreSQL-normalization,
+source/review, recipe-graph, database-compatibility and readiness rules remain a
+deterministic semantic layer. It produces no SQL and performs no network import.
+
 Search normalization is stored in dedicated columns maintained by an internal
 trigger. The helper is `STABLE` because `unaccent` is `STABLE`; it is not used in
 an expression index or falsely marked `IMMUTABLE`. 4B1 intentionally creates no
@@ -105,4 +111,5 @@ catalog rows with owner-scoped private rows/recents; mutations use owner/version
 checks, pre-lock normalized-text validation, and a server-only receipt ledger.
 Anon/PUBLIC calls stop at the function ACL with `42501`; `28000` is the
 defense-in-depth null-identity body branch. Applied 4B2b RPCs provide food-log
-mutations.
+mutations. The 4C production catalog remains empty while its Git-authoritative
+manifest contract and local validation foundation are established.

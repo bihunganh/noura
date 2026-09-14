@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "catalog_version": "4c-foundation-v1",
+  "catalog_status": "foundation",
+  "soft_targets": {
+    "vietnamese": 40,
+    "western": 30,
+    "fitness_basic": 30
+  },
+  "items": [],
+  "waivers": []
+}

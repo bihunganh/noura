@@ -58,11 +58,15 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   verified. The trusted create/update/delete RPCs enforce authoritative snapshots,
   date/meal validation, owner isolation, idempotency, and optimistic versions.
   Sequential and concurrency runtime scopes passed and cleanup was verified.
-- **4C curated catalog and search:** Not started. First build and review a
+- **4C curated catalog and search:** Hardened manifest foundation in progress. The
+  versioned Git manifest is the authoritative curation/audit record and currently
+  contains no approved production item. First build and review a
   complete item-level manifest, then prepare the approximate 100-item 40/30/30
   catalog, provenance, aliases, portions, import tooling, and deterministic
   search fixtures. Each source/review outcome is an import gate; NIN/FAO remain
   cross-check candidates unless explicit reuse permission is confirmed.
+  The isolated tooling package must report both structural validity and release
+  readiness; only release-ready manifests may reach a future reviewed renderer.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.

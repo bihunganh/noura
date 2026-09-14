@@ -1,0 +1,2 @@
+tools/food_catalog/vendor/postgresql/unaccent.rules -text
+tools/food_catalog/vendor/postgresql/POSTGRESQL_COPYRIGHT -text

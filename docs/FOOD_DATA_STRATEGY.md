@@ -5,6 +5,10 @@
 This policy defines source eligibility, provenance, review, naming, and licensing
 gates. The 4B1 migration creates empty catalog tables and stored normalization
 columns, but adds no catalog row, production API integration, or credential.
+The 4C LOCAL SAFE foundation keeps the versioned Git manifest as the authoritative
+curation/audit record. Category, reviewer role, curator note, and mixed-dish
+rationale stay in that manifest; the database receives only existing 4B1
+operational fields unless a later runtime contract approves a forward migration.
 
 ## MVP catalog target
 
@@ -21,6 +25,11 @@ Before 4C seed/import, NOURA must create and review a complete catalog manifest.
 Every published record needs a useful default portion, grams entry, aliases
 where justified, and source/review metadata.
 
+The isolated validator preserves the original numeric lexemes, rejects exponent
+notation and database-incompatible scale, and applies NFC plus the exact pinned
+PostgreSQL 17 `unaccent.rules` contract for identity checks. It never rewrites
+manifest text. Unproven Unicode identity behavior blocks release.
+
 Each manifest item must include:
 
 - a stable internal slug/key and canonical display name;
@@ -29,6 +38,11 @@ Each manifest item must include:
 - source type, reference, and version;
 - license/usage note, estimated flag, and review status;
 - curator rationale for a mixed dish.
+- structured evidence locator/digest, source-specific identity, publication and
+  retrieval chronology, and an explicit role-based license-review decision;
+- for recipes, final edible yield, the single approved
+  `mass_weighted_no_retention` method, and pinned ingredient item versions and
+  nutrition digests.
 
 ## Source hierarchy
 

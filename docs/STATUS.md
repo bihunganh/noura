@@ -25,6 +25,17 @@
   RPC backend remains. The migration and cleanup must not be rerun. Catalog,
   timezone/session-manipulation, historical-fixture, and account-deletion
   cascade coverage remains DEFERRED or ELEVATED as documented, not PASS.
+- Milestone **4C - Curated Catalog and Search** is now in its LOCAL SAFE
+  manifest-foundation phase. The versioned manifest in Git is the authoritative
+  curation/audit record for category, reviewer role, curator notes, and mixed-dish
+  rationale. Its production item list is intentionally empty and is not approved
+  or import-ready. This phase adds no catalog data, renderer, migration, database
+  column, Supabase operation, or Flutter food UI; Flutter integration remains 4D.
+- The 4C foundation validator is isolated under `tools/food_catalog`; its pinned
+  dependencies do not alter the Flutter app. It performs actual Draft 2020-12
+  validation, PostgreSQL-17-pinned normalization, exact-decimal and 4B1 storage
+  checks, structured source/license review, reproducible no-retention recipe
+  calculations, audited readiness waivers, and value-free diagnostics.
 - The 3B core migration was manually applied. Trigger creation, 21/21 postflight checks, two-user RLS isolation, and cascade cleanup passed.
 - Flutter now rejects server-side Supabase keys, safely handles auth-stream errors with retry, discards stale session-resolution results by generation and expected user, preserves allow-listed protected deep links through bootstrap, and stops OTP cooldown timers when verification is abandoned or completed.
 - Explicit snake-case serialization uses the existing calculator v2 output and never sends a user ID.
@@ -65,7 +76,8 @@
   to constraint-backed indexes, two internal normalization helpers, six
   normalization triggers, six updated-at triggers, seven SELECT-only policies,
   seven authenticated SELECT grants, and zero client write grants/policies. The
-  catalog remains empty and the exact manifest remains pending 4C.
+  catalog remains empty; the versioned 4C manifest contract now exists, while
+  item-level curation, review, approval, and import remain pending.
 - The 4B1 review patch restricts catalog sources to `usda_fdc`, `noura_recipe`,
   and `manufacturer_label`; makes recipe/USDA provenance consistent; requires
   non-null log source snapshots; pairs portion provenance; adds the missing
