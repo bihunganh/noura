@@ -1,11 +1,21 @@
-# USDA source-selection pilot: starter catalog batch 01
+# USDA source-selection research: starter catalog
+
+## Research index
+
+- Batch 01: candidates 1-5 (`source_selection.batch_01.json`)
+- Batch 02: candidates 6-15 (`source_selection.batch_02.json`)
+
+Source-selection evidence now covers exactly 15 of the 40 starter candidates.
+This coverage is research evidence only and does not approve or populate any
+canonical manifest item.
 
 ## Status and scope
 
-These files are source-selection research records for NOURA starter candidates
-1-5. They are not approved catalog foods, do not populate the canonical
-manifest, and do not authorize publication or import. No nutrient quantity from
-this research has entered `data/food_catalog/manifest.v1.json`.
+Batch 01 is the source-selection pilot for NOURA starter candidates 1-5, and
+batch 02 extends the same research structure to candidates 6-15. These files
+are not approved catalog foods, do not populate the canonical manifest, and do
+not authorize publication or import. No nutrient quantity from this research
+has entered `data/food_catalog/manifest.v1.json`.
 
 The pilot used only these official USDA FoodData Central JSON releases from the
 [downloadable datasets page](https://fdc.nal.usda.gov/download-datasets/):

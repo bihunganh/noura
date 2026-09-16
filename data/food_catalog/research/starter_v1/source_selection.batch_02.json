@@ -1,0 +1,1005 @@
+{
+  "format": "noura.usda_source_selection",
+  "format_version": 1,
+  "batch_id": "starter_v1_batch_02",
+  "scope": {
+    "candidate_numbers": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    "record_type": "source_selection_research_only",
+    "canonical_manifest_populated": false,
+    "nutrient_quantities_included": false
+  },
+  "datasets": [
+    {
+      "dataset_key": "foundation_foods_2026_04",
+      "dataset_type": "Foundation Foods",
+      "stated_release": "April 2026",
+      "stated_release_date": "2026-04",
+      "retrieved_on_utc": "2026-09-16",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_bytes": 469303,
+      "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "archive_integrity": "valid_zip",
+      "json_root": "FoundationFoods",
+      "record_count": 395,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    },
+    {
+      "dataset_key": "sr_legacy_2018_04",
+      "dataset_type": "SR Legacy",
+      "stated_release": "April 2018",
+      "stated_release_date": "2018-04",
+      "retrieved_on_utc": "2026-09-16",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_bytes": 13456312,
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "archive_integrity": "valid_zip",
+      "json_root": "SRLegacyFoods",
+      "record_count": 7793,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    }
+  ],
+  "selections": [
+    {
+      "candidate_number": 6,
+      "vietnamese_canonical_candidate_name": "Thăn bò trên, chỉ phần nạc, nướng chín",
+      "english_lookup_identity": "Beef top sirloin, separable lean only, cooked, grilled",
+      "selected_fdc_id": "174693",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Beef, loin, top sirloin filet, boneless, separable lean only, trimmed to 0\" fat, all grades, cooked, grilled",
+      "food_category": "Beef Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies beef loin top sirloin filet and explicitly states boneless.",
+        "material_qualifiers": "The exact source is separable lean only, trimmed to 0 inches external fat, and represents all grades; all qualifiers must be retained in later curation.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "grilled",
+        "edible_material": "boneless top sirloin filet, separable lean only, trimmed to 0 inches fat",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible separable lean identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one cooked lean-only record without grade averaging, trim conversion, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2727574",
+          "data_type": "Foundation Foods",
+          "description": "Beef, top sirloin steak, raw",
+          "reason": "Raw and does not state separable lean-only, grade, or trim treatment."
+        },
+        {
+          "fdc_id": "172170",
+          "data_type": "SR Legacy",
+          "description": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, all grades, cooked, grilled",
+          "reason": "A different cap-steak subcut with 1/8-inch trim; the selected all-grades filet has the closer zero-fat trim for the lean-only candidate."
+        },
+        {
+          "fdc_id": "172171",
+          "data_type": "SR Legacy",
+          "description": "Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8\" fat, choice, cooked, grilled",
+          "reason": "Different cap-steak subcut and trim and introduces an unsupported Choice-grade narrowing."
+        },
+        {
+          "fdc_id": "173050",
+          "data_type": "SR Legacy",
+          "description": "Beef, loin, top sirloin filet, boneless, separable lean only, trimmed to 0\" fat, select, cooked, grilled",
+          "reason": "Exact cut and state but narrows to Select grade; the all-grades record avoids an arbitrary grade restriction."
+        },
+        {
+          "fdc_id": "173061",
+          "data_type": "SR Legacy",
+          "description": "Beef, loin, top sirloin cap steak, boneless, separable lean and fat, trimmed to 1/8\" fat, all grades, cooked, grilled",
+          "reason": "Includes separable fat and uses a different subcut and trim."
+        },
+        {
+          "fdc_id": "174694",
+          "data_type": "SR Legacy",
+          "description": "Beef, loin, top sirloin filet, boneless, separable lean only, trimmed to 0\" fat, choice, cooked, grilled",
+          "reason": "Exact cut and state but narrows to Choice grade; the all-grades record avoids an arbitrary grade restriction."
+        }
+      ],
+      "unresolved_risks": [
+        "The selected source narrows generic top sirloin to a boneless loin top-sirloin filet with 0-inch trim and all grades. A later canonical name and curator note must retain those source-distinguishing qualifiers."
+      ]
+    },
+    {
+      "candidate_number": 7,
+      "vietnamese_canonical_candidate_name": "Cá hồi Đại Tây Dương nuôi, nấu chín bằng nhiệt khô",
+      "english_lookup_identity": "Salmon, Atlantic, farmed, cooked, dry heat",
+      "selected_fdc_id": "175168",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "food_category": "Finfish and Shellfish Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description explicitly identifies Atlantic salmon and farmed origin.",
+        "material_qualifiers": "The selected record is farmed rather than wild and represents edible fish flesh.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "dry heat",
+        "edible_material": "edible Atlantic salmon flesh; the selected record supplies a fillet portion descriptor",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible fish identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The exact cooked record directly contains all required nutrients without raw-to-cooked conversion."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2684441",
+          "data_type": "Foundation Foods",
+          "description": "Fish, salmon, Atlantic, farm raised, raw",
+          "reason": "Raw rather than cooked by dry heat."
+        },
+        {
+          "fdc_id": "175167",
+          "data_type": "SR Legacy",
+          "description": "Fish, salmon, Atlantic, farmed, raw",
+          "reason": "Raw rather than cooked by dry heat."
+        },
+        {
+          "fdc_id": "171998",
+          "data_type": "SR Legacy",
+          "description": "Fish, salmon, Atlantic, wild, cooked, dry heat",
+          "reason": "Wild rather than farmed."
+        },
+        {
+          "fdc_id": "173686",
+          "data_type": "SR Legacy",
+          "description": "Fish, salmon, Atlantic, wild, raw",
+          "reason": "Wild and raw."
+        }
+      ],
+      "unresolved_risks": []
+    },
+    {
+      "candidate_number": 8,
+      "vietnamese_canonical_candidate_name": "Cá ngừ light đóng hộp ngâm nước, phần cái để ráo",
+      "english_lookup_identity": "Tuna, light, canned in water, drained solids",
+      "selected_fdc_id": "334194",
+      "selected_data_type": "Foundation Foods",
+      "exact_usda_description": "Fish, tuna, light, canned in water, drained solids",
+      "food_category": "Finfish and Shellfish Products",
+      "source_release": "Foundation Foods, April 2026",
+      "available_source_dates": {
+        "archive_release": "2026-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description explicitly identifies the light tuna class.",
+        "material_qualifiers": "The exact source states canned in water and drained solids; light is retained as a tuna class, not a calorie claim.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "canned",
+        "cooking_method": "commercially canned in water",
+        "edible_material": "drained tuna solids with packing water excluded",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "drained edible solids identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The Foundation record directly contains all required nutrients for drained solids without packing-liquid conversion."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "171986",
+          "data_type": "SR Legacy",
+          "description": "Fish, tuna, light, canned in water, without salt, drained solids",
+          "reason": "Adds a without-salt qualifier not requested by the candidate, and an exact Foundation record has priority."
+        },
+        {
+          "fdc_id": "173709",
+          "data_type": "SR Legacy",
+          "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Food-distribution-program scope is an extra qualifier, and the exact generic Foundation record has priority."
+        },
+        {
+          "fdc_id": "173708",
+          "data_type": "SR Legacy",
+          "description": "Fish, tuna, light, canned in oil, drained solids",
+          "reason": "Packed in oil rather than water."
+        },
+        {
+          "fdc_id": "174227",
+          "data_type": "SR Legacy",
+          "description": "Fish, tuna, light, canned in oil, without salt, drained solids",
+          "reason": "Packed in oil rather than water and adds a without-salt qualifier."
+        }
+      ],
+      "unresolved_risks": [
+        "The selected description does not claim without-salt status. Later curation must not add a no-salt qualifier or substitute the separate without-salt record."
+      ]
+    },
+    {
+      "candidate_number": 9,
+      "vietnamese_canonical_candidate_name": "Tôm luộc bóc vỏ, nhiều loài",
+      "english_lookup_identity": "Shrimp, mixed species, cooked, moist heat, edible meat",
+      "selected_fdc_id": "171971",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",
+      "food_category": "Finfish and Shellfish Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description explicitly identifies shrimp of mixed species.",
+        "material_qualifiers": "The source warns that the shrimp may contain additives to retain moisture; that qualifier must remain visible in later curation.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "moist heat",
+        "edible_material": "edible cooked shrimp on the FoodData Central per-100-g edible-food basis; no shell-on portion is selected or inferred",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible cooked shrimp identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The cooked mixed-species record directly contains all required nutrients without raw-to-cooked or shell-weight conversion."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "171970",
+          "data_type": "SR Legacy",
+          "description": "Crustaceans, shrimp, mixed species, cooked, breaded and fried",
+          "reason": "Breaded and fried rather than cooked by moist heat."
+        },
+        {
+          "fdc_id": "171972",
+          "data_type": "SR Legacy",
+          "description": "Crustaceans, shrimp, mixed species, canned",
+          "reason": "Canned rather than cooked by moist heat."
+        },
+        {
+          "fdc_id": "171973",
+          "data_type": "SR Legacy",
+          "description": "Crustaceans, shrimp, mixed species, imitation, made from surimi",
+          "reason": "Imitation surimi rather than shrimp meat."
+        },
+        {
+          "fdc_id": "174210",
+          "data_type": "SR Legacy",
+          "description": "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)",
+          "reason": "Raw rather than cooked by moist heat."
+        }
+      ],
+      "unresolved_risks": [
+        "The selected record may contain moisture-retention additives. A later canonical name and curator note must retain this qualifier and must not present the record as additive-free.",
+        "No household shrimp portion or shell yield is approved by this source-selection batch."
+      ]
+    },
+    {
+      "candidate_number": 10,
+      "vietnamese_canonical_candidate_name": "Cá rô phi, nấu chín bằng nhiệt khô",
+      "english_lookup_identity": "Tilapia, cooked, dry heat",
+      "selected_fdc_id": "175177",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Fish, tilapia, cooked, dry heat",
+      "food_category": "Finfish and Shellfish Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description explicitly identifies tilapia.",
+        "material_qualifiers": "The selected record is generic tilapia rather than another fish species or a breaded product.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "dry heat",
+        "edible_material": "edible tilapia flesh; the selected record supplies a fillet portion descriptor",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible fish identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The exact cooked record directly contains all required nutrients without raw-to-cooked conversion."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2684442",
+          "data_type": "Foundation Foods",
+          "description": "Fish, tilapia, farm raised, raw",
+          "reason": "Raw rather than cooked by dry heat and adds a farm-raised qualifier."
+        },
+        {
+          "fdc_id": "175176",
+          "data_type": "SR Legacy",
+          "description": "Fish, tilapia, raw",
+          "reason": "Raw rather than cooked by dry heat."
+        }
+      ],
+      "unresolved_risks": []
+    },
+    {
+      "candidate_number": 11,
+      "vietnamese_canonical_candidate_name": "Đậu phụ cứng làm với canxi sulfat, chưa nấu",
+      "english_lookup_identity": "Tofu, firm, prepared with calcium sulfate, unheated",
+      "selected_fdc_id": "172475",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Tofu, raw, firm, prepared with calcium sulfate",
+      "food_category": "Legumes and Legume Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description explicitly identifies firm tofu.",
+        "material_qualifiers": "The selected record explicitly names calcium sulfate as the coagulant and does not add a second coagulant.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw/unheated",
+        "cooking_method": "none_unheated",
+        "edible_material": "firm tofu as the edible food; no packing-liquid or household-portion value is selected",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible firm tofu identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The exact firm calcium-sulfate record directly contains all required nutrients without firmness or coagulant substitution."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "172448",
+          "data_type": "SR Legacy",
+          "description": "Tofu, firm, prepared with calcium sulfate and magnesium chloride (nigari)",
+          "reason": "Uses a second coagulant, magnesium chloride, and does not explicitly state raw/unheated."
+        },
+        {
+          "fdc_id": "172476",
+          "data_type": "SR Legacy",
+          "description": "Tofu, raw, regular, prepared with calcium sulfate",
+          "reason": "Regular rather than firm."
+        },
+        {
+          "fdc_id": "174290",
+          "data_type": "SR Legacy",
+          "description": "Tofu, extra firm, prepared with nigari",
+          "reason": "Extra firm and uses nigari rather than calcium sulfate."
+        },
+        {
+          "fdc_id": "174303",
+          "data_type": "SR Legacy",
+          "description": "Tofu, dried-frozen (koyadofu), prepared with calcium sulfate",
+          "reason": "Dried-frozen rather than unheated firm tofu."
+        },
+        {
+          "fdc_id": "174304",
+          "data_type": "SR Legacy",
+          "description": "Tofu, fried, prepared with calcium sulfate",
+          "reason": "Fried rather than unheated."
+        }
+      ],
+      "unresolved_risks": [
+        "The source selection approves no default block or cup portion and does not assign packing-liquid weight."
+      ]
+    },
+    {
+      "candidate_number": 12,
+      "vietnamese_canonical_candidate_name": "Đậu nành hạt khô, luộc chín, không muối",
+      "english_lookup_identity": "Soybeans, mature seeds, cooked, boiled, without salt",
+      "selected_fdc_id": "174271",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Soybeans, mature cooked, boiled, without salt",
+      "food_category": "Legumes and Legume Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies mature soybeans; green soybeans and sprouts are separate records.",
+        "material_qualifiers": "The exact source states cooked, boiled, and without salt.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "boiled",
+        "edible_material": "mature cooked soybean seed with no added salt; cooking liquid is not included as a separate material",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible cooked mature soybeans identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The exact cooked unsalted record directly contains all required nutrients without dry-to-cooked conversion."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "174270",
+          "data_type": "SR Legacy",
+          "description": "Soybeans, mature seeds, raw",
+          "reason": "Raw rather than cooked and boiled."
+        },
+        {
+          "fdc_id": "174299",
+          "data_type": "SR Legacy",
+          "description": "Soybeans, mature seeds, cooked, boiled, with salt",
+          "reason": "Contains added salt."
+        },
+        {
+          "fdc_id": "172441",
+          "data_type": "SR Legacy",
+          "description": "Soybeans, mature seeds, dry roasted",
+          "reason": "Dry roasted rather than boiled."
+        },
+        {
+          "fdc_id": "169283",
+          "data_type": "SR Legacy",
+          "description": "Soybeans, green, cooked, boiled, drained, without salt",
+          "reason": "Green soybeans rather than mature seeds."
+        },
+        {
+          "fdc_id": "169369",
+          "data_type": "SR Legacy",
+          "description": "Soybeans, mature seeds, sprouted, cooked, steamed, with salt",
+          "reason": "Sprouted, steamed, and salted rather than unsprouted, boiled, and unsalted."
+        }
+      ],
+      "unresolved_risks": []
+    },
+    {
+      "candidate_number": 13,
+      "vietnamese_canonical_candidate_name": "Đậu xanh nguyên hạt, luộc chín, không muối",
+      "english_lookup_identity": "Mung beans, mature seeds, cooked, boiled, without salt",
+      "selected_fdc_id": "174257",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Mung beans, mature seeds, cooked, boiled, without salt",
+      "food_category": "Legumes and Legume Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description explicitly identifies mung beans and mature seeds.",
+        "material_qualifiers": "The selected food is neither a sprout, noodle, starch, nor split/dehulled product.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "boiled",
+        "edible_material": "whole mature mung beans without added salt; cooking liquid is not included as a separate material",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible cooked mature mung beans identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The exact cooked unsalted record directly contains all required nutrients without dry-to-cooked conversion."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "174256",
+          "data_type": "SR Legacy",
+          "description": "Mung beans, mature seeds, raw",
+          "reason": "Raw rather than cooked and boiled."
+        },
+        {
+          "fdc_id": "175255",
+          "data_type": "SR Legacy",
+          "description": "Mung beans, mature seeds, cooked, boiled, with salt",
+          "reason": "Contains added salt."
+        },
+        {
+          "fdc_id": "169137",
+          "data_type": "SR Legacy",
+          "description": "Mung beans, mature seeds, sprouted, cooked, boiled, drained, without salt",
+          "reason": "Sprouted rather than whole unsprouted mature beans."
+        },
+        {
+          "fdc_id": "168499",
+          "data_type": "SR Legacy",
+          "description": "Mung beans, mature seeds, sprouted, cooked, boiled, drained, with salt",
+          "reason": "Sprouted and salted."
+        },
+        {
+          "fdc_id": "174258",
+          "data_type": "SR Legacy",
+          "description": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
+          "reason": "Processed dehydrated noodles rather than whole cooked beans."
+        }
+      ],
+      "unresolved_risks": []
+    },
+    {
+      "candidate_number": 14,
+      "vietnamese_canonical_candidate_name": "Sữa bò nguyên kem, 3,25% chất béo, nguyên vị",
+      "english_lookup_identity": "Whole cow's milk, 3.25% milkfat, unflavored",
+      "selected_fdc_id": "746782",
+      "selected_data_type": "Foundation Foods",
+      "exact_usda_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "food_category": "Dairy and Egg Products",
+      "source_release": "Foundation Foods, April 2026",
+      "available_source_dates": {
+        "archive_release": "2026-04",
+        "record_publication_date": "2019-12-16"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description explicitly identifies whole milk with 3.25% milkfat; its input description is whole milk and does not identify a flavor.",
+        "material_qualifiers": "The exact source is fortified with added vitamin D. No homogenization or pasteurization qualifier appears in the selected record, so none is claimed.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "fluid_as_sold",
+        "cooking_method": "none_as_sold",
+        "edible_material": "whole fluid milk with 3.25% milkfat and added vitamin D",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "fluid milk measured by mass, not volume",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The Foundation record directly contains all required mass-based nutrients without density or volume conversion."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "171265",
+          "data_type": "SR Legacy",
+          "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+          "reason": "Exact fallback identity, but the equally exact Foundation record has selection priority."
+        },
+        {
+          "fdc_id": "172217",
+          "data_type": "SR Legacy",
+          "description": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+          "reason": "A different fortification state from the selected Foundation record."
+        }
+      ],
+      "unresolved_risks": [
+        "The later canonical identity must retain the added-vitamin-D qualifier.",
+        "The selected record does not state homogenization or pasteurization status; later curation must not invent either qualifier."
+      ]
+    },
+    {
+      "candidate_number": 15,
+      "vietnamese_canonical_candidate_name": "Sữa chua Hy Lạp không béo, nguyên vị, không thêm đường",
+      "english_lookup_identity": "Greek yogurt, plain, nonfat, no added sugar",
+      "selected_fdc_id": "330137",
+      "selected_data_type": "Foundation Foods",
+      "exact_usda_description": "Yogurt, Greek, plain, nonfat",
+      "food_category": "Dairy and Egg Products",
+      "source_release": "Foundation Foods, April 2026",
+      "available_source_dates": {
+        "archive_release": "2026-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description explicitly identifies Greek yogurt.",
+        "material_qualifiers": "Plain in the exact description and every listed analytical input supports the unflavored/unsweetened identity independently of the separate nonfat qualifier.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "as_sold",
+        "cooking_method": "none_as_sold",
+        "edible_material": "plain nonfat Greek yogurt",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "plain nonfat Greek yogurt identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The exact plain nonfat Foundation record directly contains all required nutrients without branded-label substitution or recipe derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "170894",
+          "data_type": "SR Legacy",
+          "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Food-distribution-program scope is an extra qualifier, and the exact generic Foundation record has priority."
+        },
+        {
+          "fdc_id": "2259794",
+          "data_type": "Foundation Foods",
+          "description": "Yogurt, Greek, plain, whole milk",
+          "reason": "Whole-milk rather than nonfat."
+        },
+        {
+          "fdc_id": "330415",
+          "data_type": "Foundation Foods",
+          "description": "Yogurt, Greek, strawberry, nonfat",
+          "reason": "Strawberry-flavored rather than plain."
+        },
+        {
+          "fdc_id": "170903",
+          "data_type": "SR Legacy",
+          "description": "Yogurt, Greek, plain, lowfat",
+          "reason": "Lowfat rather than nonfat."
+        },
+        {
+          "fdc_id": "170901",
+          "data_type": "SR Legacy",
+          "description": "Yogurt, Greek, strawberry, nonfat",
+          "reason": "Strawberry-flavored rather than plain."
+        }
+      ],
+      "unresolved_risks": [
+        "Plain is the source descriptor supporting the unsweetened identity; the archive does not provide a product ingredient list, so later curation must not turn this into a claim about intrinsic milk sugars or a quantified sugar value."
+      ]
+    }
+  ]
+}
