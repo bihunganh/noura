@@ -1,0 +1,559 @@
+{
+  "format": "noura.usda_source_selection",
+  "format_version": 1,
+  "batch_id": "starter_v1_batch_01",
+  "scope": {
+    "candidate_numbers": [1, 2, 3, 4, 5],
+    "record_type": "source_selection_research_only",
+    "canonical_manifest_populated": false,
+    "nutrient_quantities_included": false
+  },
+  "datasets": [
+    {
+      "dataset_key": "foundation_foods_2026_04",
+      "dataset_type": "Foundation Foods",
+      "stated_release": "April 2026",
+      "stated_release_date": "2026-04",
+      "retrieved_on_utc": "2026-09-16",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_bytes": 469303,
+      "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "archive_integrity": "valid_zip",
+      "json_root": "FoundationFoods",
+      "record_count": 395,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    },
+    {
+      "dataset_key": "sr_legacy_2018_04",
+      "dataset_type": "SR Legacy",
+      "stated_release": "April 2018",
+      "stated_release_date": "2018-04",
+      "retrieved_on_utc": "2026-09-16",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_bytes": 13456312,
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "archive_integrity": "valid_zip",
+      "json_root": "SRLegacyFoods",
+      "record_count": 7793,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    }
+  ],
+  "selections": [
+    {
+      "candidate_number": 1,
+      "vietnamese_canonical_candidate_name": "Ức gà bỏ da, không xương, sống",
+      "english_lookup_identity": "Chicken breast, meat only, boneless, skinless, raw",
+      "selected_fdc_id": "2646170",
+      "selected_data_type": "Foundation Foods",
+      "exact_usda_description": "Chicken, breast, boneless, skinless, raw",
+      "food_category": "Poultry Products",
+      "source_release": "Foundation Foods, April 2026",
+      "available_source_dates": {
+        "archive_release": "2026-04",
+        "record_publication_date": "2023-10-26"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies chicken breast.",
+        "material_qualifiers": "The USDA description explicitly states boneless and skinless.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "breast meat with bone and skin excluded by the exact description",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {"id": "2047", "number": "957", "name": "Energy (Atwater General Factors)"},
+            {"id": "2048", "number": "958", "name": "Energy (Atwater Specific Factors)"}
+          ],
+          "identifier_unambiguous": false
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible material identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in one record; no interpolation, averaging, cooking conversion, or cross-record derivation is needed."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "171077",
+          "data_type": "SR Legacy",
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+          "reason": "Identity is an exact fallback, but the exact Foundation Foods record has selection priority."
+        },
+        {
+          "fdc_id": "2727569",
+          "data_type": "Foundation Foods",
+          "description": "Chicken, breast, meat and skin, raw",
+          "reason": "Includes skin, contrary to the candidate."
+        },
+        {
+          "fdc_id": "171509",
+          "data_type": "SR Legacy",
+          "description": "Chicken, broilers or fryers, breast, skinless, boneless, meat only, with added solution, raw",
+          "reason": "Added solution changes the requested generic raw identity."
+        },
+        {
+          "fdc_id": "331960",
+          "data_type": "Foundation Foods",
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, braised",
+          "reason": "Cooked and braised rather than raw."
+        }
+      ],
+      "unresolved_risks": [
+        "The Foundation record contains two kcal energy identifiers. A later manifest curation step must adopt and document one consistent energy-field rule before copying any quantity."
+      ]
+    },
+    {
+      "candidate_number": 2,
+      "vietnamese_canonical_candidate_name": "Ức gà bỏ da, không xương, nướng chín",
+      "english_lookup_identity": "Chicken breast, meat only, boneless, skinless, cooked, roasted",
+      "selected_fdc_id": "171477",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "food_category": "Poultry Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies broiler or fryer chicken breast.",
+        "material_qualifiers": "Meat only excludes skin and bone; the record also supplies a breast portion described as bone and skin removed.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "roasted",
+        "edible_material": "breast meat only; selected-record portion text explicitly says bone and skin removed",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible meat identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The cooked record directly contains all required nutrients; no raw-to-cooked or cross-record derivation is needed."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "331960",
+          "data_type": "Foundation Foods",
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, braised",
+          "reason": "Braised rather than roasted."
+        },
+        {
+          "fdc_id": "171075",
+          "data_type": "SR Legacy",
+          "description": "Chicken, broilers or fryers, breast, meat and skin, cooked, roasted",
+          "reason": "Includes skin."
+        },
+        {
+          "fdc_id": "171140",
+          "data_type": "SR Legacy",
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, braised",
+          "reason": "Braised rather than roasted."
+        },
+        {
+          "fdc_id": "171478",
+          "data_type": "SR Legacy",
+          "description": "Chicken, broilers or fryers, breast, meat only, cooked, stewed",
+          "reason": "Stewed rather than roasted."
+        },
+        {
+          "fdc_id": "171534",
+          "data_type": "SR Legacy",
+          "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+          "reason": "Grilled rather than roasted."
+        }
+      ],
+      "unresolved_risks": []
+    },
+    {
+      "candidate_number": 3,
+      "vietnamese_canonical_candidate_name": "Thịt đùi gà, chỉ phần thịt, bỏ da, nướng chín",
+      "english_lookup_identity": "Chicken thigh, meat only, cooked, roasted",
+      "selected_fdc_id": "172388",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
+      "food_category": "Poultry Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies chicken thigh rather than whole leg or generic dark meat.",
+        "material_qualifiers": "The exact description states meat only, and a selected-record portion is described as thigh without skin.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "roasted",
+        "edible_material": "thigh meat only with skin excluded",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible thigh meat identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The selected cooked meat-only record directly contains all required nutrients without derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2646171",
+          "data_type": "Foundation Foods",
+          "description": "Chicken, thigh, boneless, skinless, raw",
+          "reason": "Raw rather than cooked and roasted."
+        },
+        {
+          "fdc_id": "2727567",
+          "data_type": "Foundation Foods",
+          "description": "Chicken, thigh, meat and skin, raw",
+          "reason": "Raw and includes skin."
+        },
+        {
+          "fdc_id": "172387",
+          "data_type": "SR Legacy",
+          "description": "Chicken, broilers or fryers, thigh, meat only, cooked, fried",
+          "reason": "Fried rather than roasted."
+        },
+        {
+          "fdc_id": "172389",
+          "data_type": "SR Legacy",
+          "description": "Chicken, broilers or fryers, thigh, meat only, cooked, stewed",
+          "reason": "Stewed rather than roasted."
+        },
+        {
+          "fdc_id": "173625",
+          "data_type": "SR Legacy",
+          "description": "Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted",
+          "reason": "Includes skin."
+        },
+        {
+          "fdc_id": "174500",
+          "data_type": "SR Legacy",
+          "description": "Chicken, dark meat, thigh, meat only, with added solution, cooked, roasted",
+          "reason": "Added solution changes the requested generic thigh identity."
+        }
+      ],
+      "unresolved_risks": [
+        "The record also lists a portion labelled thigh with skin. That portion must not be inherited as a future skinless default without separate portion review; the selected nutrient identity remains meat only."
+      ]
+    },
+    {
+      "candidate_number": 4,
+      "vietnamese_canonical_candidate_name": "Trứng gà nguyên quả, luộc chín",
+      "english_lookup_identity": "Egg, chicken, whole, cooked, hard-boiled",
+      "selected_fdc_id": "173424",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Egg, whole, cooked, hard-boiled",
+      "food_category": "Dairy and Egg Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies whole egg rather than white or yolk.",
+        "material_qualifiers": "The whole hard-boiled egg record is an edible-food record, not a shell or egg-component record.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "hard-boiled",
+        "edible_material": "whole cooked egg on the FoodData Central edible 100 g basis; shell is not part of the described food",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible whole hard-boiled egg identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The exact hard-boiled record directly contains all required nutrients without recipe or preparation conversion."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "748967",
+          "data_type": "Foundation Foods",
+          "description": "Eggs, Grade A, Large, egg whole",
+          "reason": "Does not identify a hard-boiled preparation."
+        },
+        {
+          "fdc_id": "171287",
+          "data_type": "SR Legacy",
+          "description": "Egg, whole, raw, fresh",
+          "reason": "Raw rather than hard-boiled."
+        },
+        {
+          "fdc_id": "172186",
+          "data_type": "SR Legacy",
+          "description": "Egg, whole, cooked, poached",
+          "reason": "Poached rather than hard-boiled."
+        },
+        {
+          "fdc_id": "172187",
+          "data_type": "SR Legacy",
+          "description": "Egg, whole, cooked, scrambled",
+          "reason": "Scrambled rather than hard-boiled."
+        },
+        {
+          "fdc_id": "173423",
+          "data_type": "SR Legacy",
+          "description": "Egg, whole, cooked, fried",
+          "reason": "Fried rather than hard-boiled."
+        }
+      ],
+      "unresolved_risks": [
+        "Any future one-egg default portion requires separate review; this pilot approves only the source identity and per-100-g basis."
+      ]
+    },
+    {
+      "candidate_number": 5,
+      "vietnamese_canonical_candidate_name": "Thăn nội heo nạc, nướng chín",
+      "english_lookup_identity": "Pork tenderloin, separable lean only, cooked, roasted",
+      "selected_fdc_id": "168250",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
+      "food_category": "Pork Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies fresh pork loin tenderloin rather than generic loin.",
+        "material_qualifiers": "The exact description states separable lean only.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "roasted",
+        "edible_material": "separable lean only",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [{"id": "1008", "number": "208", "name": "Energy"}],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1003", "number": "203", "name": "Protein"}],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1005", "number": "205", "name": "Carbohydrate, by difference"}],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [{"id": "1004", "number": "204", "name": "Total lipid (fat)"}],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "edible separable lean identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The exact cooked lean-only record directly contains all required nutrients without trim or cooking derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2646169",
+          "data_type": "Foundation Foods",
+          "description": "Pork, loin, tenderloin, boneless, raw",
+          "reason": "Raw rather than cooked and does not state separable lean only."
+        },
+        {
+          "fdc_id": "167905",
+          "data_type": "SR Legacy",
+          "description": "Pork, fresh, loin, tenderloin, separable lean and fat, cooked, roasted",
+          "reason": "Includes separable fat."
+        },
+        {
+          "fdc_id": "168249",
+          "data_type": "SR Legacy",
+          "description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+          "reason": "Raw rather than cooked and roasted."
+        },
+        {
+          "fdc_id": "168313",
+          "data_type": "SR Legacy",
+          "description": "Pork, fresh, loin, tenderloin, separable lean only, cooked, broiled",
+          "reason": "Broiled rather than roasted."
+        },
+        {
+          "fdc_id": "169180",
+          "data_type": "SR Legacy",
+          "description": "Pork, fresh, loin, tenderloin, separable lean only, with added solution, cooked, roasted",
+          "reason": "Added solution changes the requested generic tenderloin identity."
+        },
+        {
+          "fdc_id": "169185",
+          "data_type": "SR Legacy",
+          "description": "Pork, fresh, loin, tenderloin, separable lean and fat, with added solution, cooked, roasted",
+          "reason": "Includes separable fat and added solution."
+        }
+      ],
+      "unresolved_risks": []
+    }
+  ]
+}
