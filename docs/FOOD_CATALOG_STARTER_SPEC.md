@@ -70,7 +70,7 @@ Every starter item is a generic, non-composite food and therefore must set
 | 27 | Táo còn vỏ, sống | Apple with skin, raw | Fruit | Raw apple; skin included; core, stem, and seeds excluded | Solid | USDA FDC / Foundation | Use a generic apple record only; do not imply a named cultivar. |
 | 28 | Cam, sống, phần thịt | Orange, raw, edible portion | Fruit | Raw orange; peel and seeds excluded; edible sections only | Solid | USDA FDC / Foundation | Match whole edible fruit, not juice or a named cultivar unless the name is retained. |
 | 29 | Xoài, sống, phần thịt | Mango, raw, edible portion | Fruit | Raw mango; skin and stone excluded; edible flesh only | Solid | USDA FDC / Foundation | Cultivar and ripeness vary; do not claim a Vietnam-specific variety from a generic record. |
-| 30 | Đu đủ, sống, phần thịt | Papaya, raw, edible portion | Fruit | Raw ripe papaya; skin and seeds excluded; edible flesh only | Solid | USDA FDC / SR Legacy | Confirm ripe fruit rather than green papaya used as a vegetable. |
+| 30 | Đu đủ tươi, phần thịt quả | Papaya, raw | Fruit | Raw/uncooked papaya; edible fruit portion; ripeness unspecified; skin and seeds excluded only to the extent supported by USDA edible-basis evidence; no cultivar claim | Solid | USDA FDC / SR Legacy | Preferred source candidate FDC 169926, exact USDA description `Papayas, raw`, is source-selection guidance only and is not an approved or imported manifest record. No food attribute, input-food record, or portion metadata establishes ripeness. Neither ripe nor green papaya may be used as a canonical name or alias, and the record's household portions remain unapproved. |
 | 31 | Dưa hấu, sống, phần thịt | Watermelon, raw, edible portion | Fruit | Raw watermelon; rind excluded; edible flesh; seeds excluded where separable | Solid | USDA FDC / Foundation | Use a generic raw record; seeded/seedless detail must not be invented. |
 | 32 | Quả bơ, sống, phần thịt | Avocado, raw, edible portion | Fruit | Raw avocado; skin and stone excluded; edible flesh only | Solid | USDA FDC / Foundation | USDA records may specify cultivar group; retain that qualifier if no generic record is suitable. |
 | 33 | Bông cải xanh, luộc, để ráo, không muối | Broccoli, boiled, drained, without salt | Vegetable | Stems and florets; boiled; drained; no added salt or fat | Solid | USDA FDC / SR Legacy | Match cooked/drained edible portion and do not substitute raw broccoli. |
@@ -123,6 +123,9 @@ Count check:
 - Items 17 and 25 have unspecified salt status, so neither a salted nor an
   unsalted name or alias may be added. Item 21 is generic pasta, so a
   shape-specific name or alias may not be added.
+- For item 30, `đu đủ sống`, `ripe papaya`, and `green papaya` are not approved
+  canonical names or aliases because the preferred source candidate does not
+  establish ripe or green state.
 - Alias locale uses `en` for English and `vi` for Vietnamese. Allowed alias
   types remain `translation`, `unaccented`, `common`, `alternate`, and `brand`,
   but only the first four could be relevant here.
@@ -143,6 +146,10 @@ identical names that punctuation leaves distinct.
 - Use a cooked source record for a cooked candidate. Never derive cooked values
   from a raw record, apply an assumed yield factor, or reverse-convert a cooked
   record to raw.
+- For item 30, English `raw` means uncooked and unprocessed; it must not be
+  translated as Vietnamese `sống` where that wording would imply unripe fruit.
+  Ripeness is unspecified, not a mixture of ripe and unripe data, and the
+  missing qualifier is not evidence that the two states have identical nutrients.
 - Item 1 and item 2 intentionally form a raw/cooked chicken-breast pair because
   water and cooking yield materially change the per-100-g values. They require
   two exact source records and remain separate identities.
