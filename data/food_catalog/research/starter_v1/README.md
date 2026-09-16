@@ -4,9 +4,12 @@
 
 - Batch 01: candidates 1-5 (`source_selection.batch_01.json`)
 - Batch 02: candidates 6-15 (`source_selection.batch_02.json`)
+- Batch 03: candidates 16-25 (`source_selection.batch_03.json`)
 
-Source-selection evidence now covers exactly 15 of the 40 starter candidates.
-This coverage is research evidence only and does not approve or populate any
+Source-selection evidence across batches 01-03 now covers exactly 25 of the 40
+starter candidates. All unresolved warnings recorded in batches 01 and 02
+remain active. No nutrient quantities or portion weights are approved by this
+coverage, which is research evidence only and does not approve or populate any
 canonical manifest item.
 
 ## Status and scope
