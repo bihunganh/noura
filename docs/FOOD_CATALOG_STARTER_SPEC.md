@@ -71,7 +71,7 @@ Every starter item is a generic, non-composite food and therefore must set
 | 28 | Cam, sống, phần thịt | Orange, raw, edible portion | Fruit | Raw orange; peel and seeds excluded; edible sections only | Solid | USDA FDC / Foundation | Match whole edible fruit, not juice or a named cultivar unless the name is retained. |
 | 29 | Xoài, sống, phần thịt | Mango, raw, edible portion | Fruit | Raw mango; skin and stone excluded; edible flesh only | Solid | USDA FDC / Foundation | Cultivar and ripeness vary; do not claim a Vietnam-specific variety from a generic record. |
 | 30 | Đu đủ tươi, phần thịt quả | Papaya, raw | Fruit | Raw/uncooked papaya; edible fruit portion; ripeness unspecified; skin and seeds excluded only to the extent supported by USDA edible-basis evidence; no cultivar claim | Solid | USDA FDC / SR Legacy | Preferred source candidate FDC 169926, exact USDA description `Papayas, raw`, is source-selection guidance only and is not an approved or imported manifest record. No food attribute, input-food record, or portion metadata establishes ripeness. Neither ripe nor green papaya may be used as a canonical name or alias, and the record's household portions remain unapproved. |
-| 31 | Dưa hấu, sống, phần thịt | Watermelon, raw, edible portion | Fruit | Raw watermelon; rind excluded; edible flesh; seeds excluded where separable | Solid | USDA FDC / Foundation | Use a generic raw record; seeded/seedless detail must not be invented. |
+| 31 | Dưa hấu tươi | Watermelon, raw | Fruit | Fresh/raw watermelon; raw means uncooked and unprocessed; seed status unspecified; cultivar unspecified; edible-material detail unspecified beyond the selected source; no flesh-only or rind-inclusion/exclusion claim | Solid | USDA FDC / SR Legacy | Preferred source candidate FDC 167765, exact USDA description `Watermelon, raw`; see the candidate-specific source-selection guidance below. No household portion is approved. |
 | 32 | Quả bơ, sống, phần thịt | Avocado, raw, edible portion | Fruit | Raw avocado; skin and stone excluded; edible flesh only | Solid | USDA FDC / Foundation | USDA records may specify cultivar group; retain that qualifier if no generic record is suitable. |
 | 33 | Bông cải xanh, luộc, để ráo, không muối | Broccoli, boiled, drained, without salt | Vegetable | Stems and florets; boiled; drained; no added salt or fat | Solid | USDA FDC / SR Legacy | Match cooked/drained edible portion and do not substitute raw broccoli. |
 | 34 | Cải bó xôi, luộc, để ráo, không muối | Spinach, boiled, drained, without salt | Vegetable | Leaves; boiled; drained; no added salt or fat | Solid | USDA FDC / SR Legacy | Retain `rau bina` only as a proposed Vietnamese alias; never broaden it to water spinach/rau muống. |
@@ -93,6 +93,29 @@ Count check:
 | Vegetable | 6 | 6 |
 | Fat or calorie-dense basic | 2 | 2 |
 | **Total** | **40** | **40** |
+
+### Candidate 31 source-selection guidance
+
+- FDC `167765`, `Watermelon, raw`, from SR Legacy is the preferred source
+  candidate. This is source-selection guidance only and is not an approved or
+  imported manifest record.
+- The record contains all four required nutrient identifiers: energy `1008`,
+  protein `1003`, carbohydrate by difference `1005`, and total fat `1004`.
+  This presence statement records no nutrient quantity.
+- FDC `2747675`, `Watermelon, seedless, flesh only, raw`, is rejected. Although
+  its identity is more specific, it lacks required energy,
+  carbohydrate-by-difference, and total-fat identifiers and therefore cannot
+  satisfy the catalog nutrient-presence gate.
+- FDC `2747676`, `Watermelon, seedless, rind only, raw`, is rejected because it
+  represents rind rather than the intended generic edible food.
+- Records `2747675` and `2747676` must not be combined, and nutrients missing
+  from one record must not be derived from another record.
+- USDA household portions do not establish seed, cultivar, flesh, or rind
+  qualifiers, and no fruit count, cup, ball, wedge, melon, or other household
+  portion is approved.
+- The generic source is preferred because it is nutritionally complete and
+  makes fewer unsupported claims, not because it is assumed equivalent to every
+  watermelon variety.
 
 ## Naming and alias rules
 
@@ -126,6 +149,9 @@ Count check:
 - For item 30, `đu đủ sống`, `ripe papaya`, and `green papaya` are not approved
   canonical names or aliases because the preferred source candidate does not
   establish ripe or green state.
+- For item 31, `dưa hấu sống`, `seedless`, `seeded`, `flesh only`, `rind
+  excluded`, and `rind included` are not approved canonical-name qualifiers or
+  aliases because the preferred source does not establish those states.
 - Alias locale uses `en` for English and `vi` for Vietnamese. Allowed alias
   types remain `translation`, `unaccented`, `common`, `alternate`, and `brand`,
   but only the first four could be relevant here.
@@ -150,6 +176,10 @@ identical names that punctuation leaves distinct.
   translated as Vietnamese `sống` where that wording would imply unripe fruit.
   Ripeness is unspecified, not a mixture of ripe and unripe data, and the
   missing qualifier is not evidence that the two states have identical nutrients.
+- For item 31, English `raw` likewise means uncooked and unprocessed. Seed and
+  cultivar status remain unspecified, and edible-material detail must not be
+  inferred beyond the selected record. The generic source is not evidence that
+  all watermelon varieties have identical nutrients.
 - Item 1 and item 2 intentionally form a raw/cooked chicken-breast pair because
   water and cooking yield materially change the per-100-g values. They require
   two exact source records and remain separate identities.
