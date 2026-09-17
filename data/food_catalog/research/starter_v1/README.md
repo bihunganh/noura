@@ -5,12 +5,15 @@
 - Batch 01: candidates 1-5 (`source_selection.batch_01.json`)
 - Batch 02: candidates 6-15 (`source_selection.batch_02.json`)
 - Batch 03: candidates 16-25 (`source_selection.batch_03.json`)
+- Batch 04: candidates 26-35 (`source_selection.batch_04.json`)
 
-Source-selection evidence across batches 01-03 now covers exactly 25 of the 40
-starter candidates. All unresolved warnings recorded in batches 01 and 02
-remain active. No nutrient quantities or portion weights are approved by this
-coverage, which is research evidence only and does not approve or populate any
-canonical manifest item.
+Source-selection evidence across batches 01-04 now covers exactly 35 of the 40
+starter candidates. All earlier mapping and qualifier gates remain active.
+No nutrients, aliases, or household portions are approved by this coverage,
+which is research evidence only and does not approve or populate any canonical
+manifest item. Before manifest population, later curation must reconcile the
+ripe-and-slightly-ripe scope for candidate 26, the mature-carrot scope for
+candidate 35, and every other recorded material qualifier.
 
 ## Status and scope
 
