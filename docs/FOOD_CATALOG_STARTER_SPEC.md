@@ -41,31 +41,31 @@ Every starter item is a generic, non-composite food and therefore must set
 
 | # | Vietnamese primary name | English lookup name | Food-type category | Exact preparation/state | Basis | Intended authoritative source | Ambiguity or sourcing note |
 |---:|---|---|---|---|---|---|---|
-| 1 | Ức gà bỏ da, không xương, sống | Chicken breast, boneless, skinless, raw | Protein-rich animal | Raw; meat only; skin and bone excluded | Solid | USDA FDC / Foundation | Match the meat-only boneless/skinless record; do not substitute a retained-skin or enhanced product. |
-| 2 | Ức gà bỏ da, không xương, nướng chín | Chicken breast, boneless, skinless, roasted | Protein-rich animal | Cooked by roasting/dry heat; meat only; skin and bone excluded | Solid | USDA FDC / SR Legacy | Must be a directly measured cooked record, not item 1 converted by yield. |
+| 1 | Ức gà bỏ da, không xương, sống | Chicken breast, meat only, boneless, skinless, raw | Protein-rich animal | Raw; meat only; skin and bone excluded | Solid | USDA FDC / Foundation | Match the meat-only boneless/skinless record; do not substitute a retained-skin or enhanced product. |
+| 2 | Ức gà bỏ da, không xương, nướng chín | Chicken breast, meat only, boneless, skinless, cooked, roasted | Protein-rich animal | Cooked by roasting/dry heat; meat only; skin and bone excluded | Solid | USDA FDC / SR Legacy | Must be a directly measured cooked record, not item 1 converted by yield. |
 | 3 | Thịt đùi gà, chỉ phần thịt, bỏ da, nướng chín | Chicken thigh, meat only, cooked, roasted | Protein-rich animal | Cooked by roasting/dry heat; meat only; skin and bone excluded | Solid | USDA FDC / SR Legacy | Confirm thigh rather than whole leg and exclude skin and bone from the edible portion. |
-| 4 | Trứng gà nguyên quả, luộc chín | Whole chicken egg, hard-boiled | Protein-rich animal | Whole egg; hard-boiled; shell excluded; no added fat | Solid | USDA FDC / SR Legacy | Do not substitute raw, fried, egg-white-only, or egg-yolk-only records. |
-| 5 | Thăn nội heo nạc, nướng chín | Pork tenderloin, lean only, roasted | Protein-rich animal | Tenderloin; separable lean only; cooked by roasting; no added fat | Solid | USDA FDC / SR Legacy | Match cut, lean-only trim, and cooked method; avoid generic pork loin. |
+| 4 | Trứng gà nguyên quả, luộc chín | Egg, chicken, whole, cooked, hard-boiled | Protein-rich animal | Whole egg; hard-boiled; shell excluded; no added fat | Solid | USDA FDC / SR Legacy | Do not substitute raw, fried, egg-white-only, or egg-yolk-only records. |
+| 5 | Thăn nội heo nạc, nướng chín | Pork tenderloin, separable lean only, cooked, roasted | Protein-rich animal | Tenderloin; separable lean only; cooked by roasting; no added fat | Solid | USDA FDC / SR Legacy | Match cut, lean-only trim, and cooked method; avoid generic pork loin. |
 | 6 | Thăn bò trên, chỉ phần nạc, nướng chín | Beef top sirloin, separable lean only, cooked, grilled | Protein-rich animal | Top sirloin; separable lean only; cooked by grilling/dry heat; no added fat | Solid | USDA FDC / SR Legacy | Append the exact USDA grade and trim qualifier during 4D2 when the selected record contains one; never hide or generalize it. |
 | 7 | Cá hồi Đại Tây Dương nuôi, nấu chín bằng nhiệt khô | Salmon, Atlantic, farmed, cooked, dry heat | Protein-rich animal | Farmed Atlantic salmon; cooked by dry heat; edible flesh | Solid | USDA FDC / SR Legacy | Species and farmed/wild status are material and must match the exact record. |
 | 8 | Cá ngừ light đóng hộp ngâm nước, phần cái để ráo | Tuna, light, canned in water, drained solids | Protein-rich animal | Canned light tuna packed in water; drained solids; no oil pack | Solid | USDA FDC / SR Legacy | Confirm whether the record includes added salt and use only its stated drained-solids basis. |
 | 9 | Tôm luộc bóc vỏ, nhiều loài | Shrimp, mixed species, cooked, moist heat, edible meat | Protein-rich animal | Mixed-species shrimp; cooked by moist heat; shell removed; edible meat; no added fat | Solid | USDA FDC / SR Legacy | Use only an explicitly mixed-species generic record; do not imply a particular Vietnamese species. |
 | 10 | Cá rô phi, nấu chín bằng nhiệt khô | Tilapia, cooked, dry heat | Protein-rich animal | Tilapia; cooked by dry heat; edible fillet; no added fat | Solid | USDA FDC / SR Legacy | Match species and cooked state; do not substitute pangasius/basa or a breaded product. |
-| 11 | Đậu phụ cứng làm với canxi sulfat, chưa nấu | Firm tofu prepared with calcium sulfate, unheated | Plant-protein or dairy | Firm tofu as sold; calcium-sulfate coagulant; drained edible portion; unheated | Solid | USDA FDC / Foundation | Coagulant and firmness materially affect nutrients; reject records whose preparation is not explicit. |
+| 11 | Đậu phụ cứng làm với canxi sulfat, chưa nấu | Tofu, firm, prepared with calcium sulfate, unheated | Plant-protein or dairy | Firm tofu as sold; calcium-sulfate coagulant; drained edible portion; unheated | Solid | USDA FDC / Foundation | Coagulant and firmness materially affect nutrients; reject records whose preparation is not explicit. |
 | 12 | Đậu nành hạt khô, luộc chín, không muối | Soybeans, mature seeds, cooked, boiled, without salt | Plant-protein or dairy | Mature seeds; cooked by boiling; drained; no added salt | Solid | USDA FDC / SR Legacy | Do not substitute green soybeans/edamame or dry uncooked seed values. |
-| 13 | Đậu xanh nguyên hạt, luộc chín, không muối | Mung beans, mature seeds, boiled, without salt | Plant-protein or dairy | Mature whole seeds; cooked by boiling; drained; no added salt | Solid | USDA FDC / SR Legacy | Distinguish whole mung beans from split/dehulled beans, sprouts, and mung-bean starch. |
+| 13 | Đậu xanh nguyên hạt, luộc chín, không muối | Mung beans, mature seeds, cooked, boiled, without salt | Plant-protein or dairy | Mature whole seeds; cooked by boiling; drained; no added salt | Solid | USDA FDC / SR Legacy | Distinguish whole mung beans from split/dehulled beans, sprouts, and mung-bean starch. |
 | 14 | Sữa bò nguyên kem, 3,25% chất béo, nguyên vị | Whole cow's milk, 3.25% milkfat, unflavored | Plant-protein or dairy | Fluid whole cow's milk; 3.25% milkfat; unflavored; as sold | Liquid | USDA FDC / Foundation | Nutrition remains mass-based per 100 g; do not convert from 100 ml without an authoritative density. Fortification and processing qualifiers must match the exact selected USDA record before approval. |
 | 15 | Sữa chua Hy Lạp không béo, nguyên vị, không thêm đường | Greek yogurt, plain, nonfat, no added sugar | Plant-protein or dairy | Greek-style strained yogurt; nonfat; plain/unflavored; no added sugar; as sold | Solid | USDA FDC / Foundation | Confirm all stated qualifiers and avoid sweetened, flavored, or branded formulations. |
 | 16 | Cơm gạo trắng hạt dài, không tăng cường vi chất, nấu chín, không muối | Rice, white, long-grain, cooked, unenriched, without salt | Carbohydrate staple | Long-grain white rice; cooked in water; unenriched; no added salt; edible cooked grain | Solid | USDA FDC / SR Legacy | Match the unenriched cooked record and do not use enriched or dry-rice values. |
-| 17 | Cơm gạo lứt hạt dài, nấu chín | Rice, brown, long-grain, cooked | Carbohydrate staple | Long-grain brown rice; cooked in water; salt status unspecified; edible cooked grain | Solid | USDA FDC / SR Legacy | FDC 169704 supports brown long-grain rice and cooked state but does not state salt status; do not present it as salted or unsalted, and do not derive it from dry rice. |
-| 18 | Yến mạch cán dẹt, khô, chưa nấu | Rolled oats, dry, uncooked | Carbohydrate staple | Plain rolled oats; dry; uncooked; unenriched; no flavoring | Solid | USDA FDC / Foundation | Match rolled oats, not instant flavored oatmeal or cooked porridge. |
+| 17 | Cơm gạo lứt hạt dài, nấu chín | Rice, brown, long-grain, cooked | Carbohydrate staple | Long-grain brown rice; cooked; cooking method and liquid unspecified; salt status unspecified; edible cooked grain | Solid | USDA FDC / SR Legacy | FDC 169704 supports brown long-grain rice, cooked state, and Food Distribution Program scope but does not state cooking method, cooking liquid, or salt status; do not present it as boiled, drained, salted, or unsalted, and do not derive it from dry rice. |
+| 18 | Yến mạch cán dẹt, khô, chưa nấu | Oats, rolled, plain, dry, uncooked | Carbohydrate staple | Plain rolled oats; dry; uncooked; unenriched; no flavoring | Solid | USDA FDC / Foundation | Match rolled oats, not instant flavored oatmeal or cooked porridge. |
 | 19 | Bánh mì nguyên cám sản xuất thương mại | Bread, whole-wheat, commercially prepared | Carbohydrate staple | Generic commercially prepared whole-wheat bread; ready to eat; no brand | Solid | USDA FDC / Foundation | Formulation and slice weights vary; any default slice must come from the chosen record. |
 | 20 | Mì gạo, nấu chín | Rice noodles, cooked | Carbohydrate staple | Plain rice noodles; cooked in water; drained; no sauce or added fat | Solid | USDA FDC / SR Legacy | Do not use `bún` as the canonical name. Add `bún gạo` only as a future reviewed alias if the selected USDA record supports that noodle form. |
 | 21 | Mì pasta không tăng cường vi chất, nấu chín, không thêm muối | Pasta, cooked, unenriched, without added salt | Carbohydrate staple | Plain unenriched wheat pasta; cooked in water; no added salt, sauce, or fat | Solid | USDA FDC / SR Legacy | FDC 168928 supports generic pasta, cooked, unenriched, and without added salt but does not establish a specific pasta shape; do not add a shape-specific name or alias, or substitute an enriched or dry-pasta record. |
 | 22 | Khoai tây nướng nguyên vỏ, không muối | Potato, baked, flesh and skin, without salt | Carbohydrate staple | Baked; flesh and skin included; no added salt or fat; eyes/inedible waste excluded | Solid | USDA FDC / SR Legacy | Do not substitute boiled, peeled, fried, or flesh-only potato. |
 | 23 | Khoai lang nướng trong vỏ, chỉ phần thịt, không muối | Sweet potato, baked in skin, flesh only, without salt | Carbohydrate staple | Baked in skin; edible flesh only; skin excluded after cooking; no added salt or fat | Solid | USDA FDC / SR Legacy | Flesh color/cultivar may be source-specific; record it when the selected record does. |
-| 24 | Ngô ngọt vàng, luộc, để ráo, không muối | Yellow sweet corn, boiled, drained, without salt | Carbohydrate staple | Yellow sweet-corn kernels; boiled; drained; cob excluded; no added salt | Solid | USDA FDC / SR Legacy | Do not substitute field corn, canned corn, or cornmeal. |
-| 25 | Hạt diêm mạch (quinoa), nấu chín | Quinoa, cooked | Carbohydrate staple | Plain quinoa seed; cooked in water; edible cooked grain; salt status unspecified; no added fat | Solid | USDA FDC / SR Legacy | FDC 168917 supports cooked quinoa but does not state salt status; do not present it as salted or unsalted. |
+| 24 | Ngô ngọt vàng, luộc, để ráo, không muối | Corn, sweet, yellow, cooked, boiled, drained, without salt | Carbohydrate staple | Yellow sweet-corn kernels; boiled; drained; cob excluded; no added salt | Solid | USDA FDC / SR Legacy | Do not substitute field corn, canned corn, or cornmeal. |
+| 25 | Hạt diêm mạch (quinoa), nấu chín | Quinoa, cooked | Carbohydrate staple | Plain quinoa seed; cooked; cooking method, cooking liquid, and salt status unspecified; edible cooked grain | Solid | USDA FDC / SR Legacy | FDC 168917 supports cooked quinoa but does not state cooking method, cooking liquid, or salt status; do not present it as boiled, drained, salted, or unsalted. |
 | 26 | Chuối, sống, phần thịt | Banana, raw, edible portion | Fruit | Raw ripe banana; peel excluded; edible flesh only | Solid | USDA FDC / Foundation | Cultivar/ripeness varies; use a generic raw record and do not imply a local cultivar. |
 | 27 | Táo còn vỏ, sống | Apple with skin, raw | Fruit | Raw apple; skin included; core, stem, and seeds excluded | Solid | USDA FDC / Foundation | Use a generic apple record only; do not imply a named cultivar. |
 | 28 | Cam, sống, phần thịt | Orange, raw, edible portion | Fruit | Raw orange; peel and seeds excluded; edible sections only | Solid | USDA FDC / Foundation | Match whole edible fruit, not juice or a named cultivar unless the name is retained. |
@@ -146,6 +146,63 @@ Count check:
   and salt state while making no unsupported subtype claim. Generic `bắp cải`
   does not mean that all cabbage subtypes share identical nutrients.
 - No household portion or portion weight is approved for candidate 38.
+
+## Pre-manifest source reconciliation gates
+
+Selection coverage of 40/40 candidates completes research only. It does not
+authorize a manifest entry, approve a nutrient value or household portion, or
+make the catalog import- or release-ready. Before manifest population, every
+applicable gate must be explicitly resolved and evidenced, and every
+source-distinguishing qualifier must either enter the eventual canonical
+identity or receive an explicit reviewed disposition. A qualifier absent from
+the selected record must remain unspecified rather than being inferred.
+
+The following candidate-specific gates remain active:
+
+- Candidate 1 has two energy identifiers, `2047` and `2048`; the energy-field
+  policy must be resolved before nutrient curation.
+- Candidate 3 has an unrelated thigh-with-skin household portion that must not
+  become the default portion for the meat-only candidate.
+- Candidate 6 is top-sirloin filet, boneless, separable lean only, trimmed to
+  zero-inch fat, all grades, cooked/grilled; those material qualifiers require
+  explicit identity or reviewed disposition.
+- Candidate 8 is water-packed light tuna, drained solids; the selected source
+  does not support a without-salt claim.
+- Candidate 9 has possible moisture-retention additives that must remain
+  visible; no shell yield or household portion is approved.
+- Candidate 14 has added vitamin D; pasteurization and homogenization are
+  unspecified.
+- Candidate 15 is plain nonfat Greek yogurt. The source provides no ingredient
+  list, so no unsupported sweetener, formula, ingredient, intrinsic-sugar, or
+  quantified-sugar claim may be made, including an added-sugar claim.
+- Candidate 17 retains Food Distribution Program scope. Cooking method,
+  cooking liquid, and salt status are unspecified.
+- Candidate 18 is whole-grain rolled old-fashioned oats and has energy
+  identifiers `2047` and `2048`; the energy selection policy remains
+  unresolved.
+- Candidate 19 is commercially prepared whole-wheat bread. Formulation and
+  fortification are unspecified, and no slice portion is approved.
+- Candidate 27 retains Food Distribution Program scope.
+- Candidates 28 and 32 retain the all-commercial-varieties qualifier.
+- Candidate 30 has unspecified ripeness.
+- Candidate 31 has unspecified seed status, cultivar, and flesh/rind detail.
+- Candidate 35 is mature carrot; peel state is unspecified, and energy
+  identifiers `2047` and `2048` leave the energy selection policy unresolved.
+- Candidate 36 is cucumber with peel and has energy identifiers `2047` and
+  `2048`; the energy selection policy remains unresolved.
+- Candidate 37 is red, ripe, raw tomato with a year-round-average qualifier.
+- Candidate 38 has unspecified cabbage subtype and color.
+- Candidate 39 is generic salad-or-cooking olive oil; refining method and grade
+  are unspecified, so no extra-virgin or other grade claim may be added.
+- Candidate 40 is smooth peanut butter without salt; added sugar, stabilizer,
+  and added-oil formulation remain unspecified.
+
+Cross-record derivation is prohibited: no record may be combined with another
+record to fill an identity, nutrient, or portion gap. Household portions remain
+unapproved unless separately reviewed. Energy identifier selection remains
+unresolved wherever multiple eligible identifiers are present. No waiver may
+silently erase an identity mismatch. A waiver also cannot make an unsupported
+qualifier acceptable.
 
 ## Naming and alias rules
 

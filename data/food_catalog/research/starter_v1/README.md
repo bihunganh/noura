@@ -17,6 +17,32 @@ aliases, or household portions are approved. All identity, energy-mapping,
 provenance, and portion gates remain active, including every earlier unresolved
 mapping or material-qualifier warning.
 
+## Pre-manifest gates and next steps
+
+The 40/40 selections remain research evidence, not approved manifest entries.
+Source-distinguishing qualifiers remain binding and must enter the canonical
+identity or receive an explicit reviewed disposition; absent qualifiers remain
+unspecified. Identity reconciliation is required before manifest population.
+Records must not be combined, default portions remain unapproved, and energy
+mapping remains unresolved. A waiver cannot erase an identity mismatch.
+
+Future work must proceed in this order:
+
+1. Final identity and qualifier disposition.
+2. Energy-field mapping policy.
+3. Nutrient-value curation.
+4. Provenance/evidence binding.
+5. Default-portion review.
+6. Manifest population.
+7. Repository validator execution.
+8. Release-readiness validation.
+9. Import tooling.
+10. Development import/runtime verification.
+11. Supabase deployment only in a separately authorized scope.
+
+The repository validator already exists; step 7 means running it against the
+populated manifest, not creating replacement validation tooling.
+
 ## Status and scope
 
 Batch 01 is the source-selection pilot for NOURA starter candidates 1-5, and
