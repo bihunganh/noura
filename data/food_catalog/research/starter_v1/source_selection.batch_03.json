@@ -1,0 +1,1331 @@
+{
+  "format": "noura.usda_source_selection",
+  "format_version": 1,
+  "batch_id": "starter_v1_batch_03",
+  "scope": {
+    "candidate_numbers": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "record_type": "source_selection_research_only",
+    "canonical_manifest_populated": false,
+    "nutrient_quantities_included": false
+  },
+  "datasets": [
+    {
+      "dataset_key": "foundation_foods_2026_04",
+      "dataset_type": "Foundation Foods",
+      "stated_release": "April 2026",
+      "stated_release_date": "2026-04",
+      "retrieved_on_utc": "2026-09-16",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_bytes": 469303,
+      "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "archive_integrity": "valid_zip",
+      "json_root": "FoundationFoods",
+      "record_count": 395,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    },
+    {
+      "dataset_key": "sr_legacy_2018_04",
+      "dataset_type": "SR Legacy",
+      "stated_release": "April 2018",
+      "stated_release_date": "2018-04",
+      "retrieved_on_utc": "2026-09-16",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_bytes": 13456312,
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "archive_integrity": "valid_zip",
+      "json_root": "SRLegacyFoods",
+      "record_count": 7793,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    }
+  ],
+  "selections": [
+    {
+      "candidate_number": 16,
+      "vietnamese_canonical_candidate_name": "Cơm gạo trắng hạt dài, không tăng cường vi chất, nấu chín, không muối",
+      "english_lookup_identity": "Rice, white, long-grain, cooked, unenriched, without salt",
+      "selected_fdc_id": "169757",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+      "food_category": "Cereal Grains and Pasta",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies regular long-grain white rice.",
+        "material_qualifiers": "The exact description explicitly states unenriched, cooked, and without salt.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+      "cooking_method": "cooked_method_unspecified",
+        "edible_material": "edible cooked regular long-grain white rice",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "cooked unenriched long-grain white rice identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact cooked record without dry-to-cooked conversion, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2512381",
+          "data_type": "Foundation Foods",
+          "description": "Rice, white, long grain, unenriched, raw",
+          "reason": "Raw rather than cooked."
+        },
+        {
+          "fdc_id": "168935",
+          "data_type": "SR Legacy",
+          "description": "Rice, white, long-grain, regular, cooked, unenriched, with salt",
+          "reason": "Cooked with salt rather than without salt."
+        },
+        {
+          "fdc_id": "168878",
+          "data_type": "SR Legacy",
+          "description": "Rice, white, long-grain, regular, enriched, cooked",
+          "reason": "Enriched and does not state the required without-salt status."
+        },
+        {
+          "fdc_id": "169756",
+          "data_type": "SR Legacy",
+          "description": "Rice, white, long-grain, regular, raw, unenriched",
+          "reason": "Raw rather than cooked."
+        },
+        {
+          "fdc_id": "169759",
+          "data_type": "SR Legacy",
+          "description": "Rice, white, long-grain, parboiled, unenriched, cooked",
+          "reason": "Parboiled rather than regular, and salt status is unspecified."
+        }
+      ],
+      "unresolved_risks": [
+        "The archive includes a household portion for this record, but source selection does not approve any portion weight."
+      ]
+    },
+    {
+      "candidate_number": 17,
+      "vietnamese_canonical_candidate_name": "Cơm gạo lứt hạt dài, nấu chín",
+      "english_lookup_identity": "Rice, brown, long-grain, cooked",
+      "selected_fdc_id": "169704",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "food_category": "Cereal Grains and Pasta",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies brown long-grain rice.",
+        "material_qualifiers": "The exact description explicitly states cooked and carries the Food Distribution Program scope; it does not state salt status.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "cooked_method_unspecified",
+        "edible_material": "edible cooked long-grain brown rice",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "cooked long-grain brown rice identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one cooked record without dry-to-cooked conversion, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2512380",
+          "data_type": "Foundation Foods",
+          "description": "Rice, brown, long grain, unenriched, raw",
+          "reason": "Raw rather than cooked."
+        },
+        {
+          "fdc_id": "169703",
+          "data_type": "SR Legacy",
+          "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Raw rather than cooked."
+        },
+        {
+          "fdc_id": "168875",
+          "data_type": "SR Legacy",
+          "description": "Rice, brown, medium-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Medium-grain rather than long-grain."
+        },
+        {
+          "fdc_id": "173263",
+          "data_type": "SR Legacy",
+          "description": "Rice, brown, parboiled, cooked, UNCLE BENS",
+          "reason": "Parboiled branded product rather than generic long-grain brown rice."
+        }
+      ],
+      "unresolved_risks": [
+        "Salt status is unspecified by the selected source; later curation must not describe the item as salted or unsalted.",
+        "The Food Distribution Program scope in the exact description must not be hidden if the record is later curated.",
+        "The archive includes a household portion for this record, but source selection does not approve any portion weight."
+      ]
+    },
+    {
+      "candidate_number": 18,
+      "vietnamese_canonical_candidate_name": "Yến mạch cán dẹt, khô, chưa nấu",
+      "english_lookup_identity": "Oats, rolled, plain, dry, uncooked",
+      "selected_fdc_id": "2346396",
+      "selected_data_type": "Foundation Foods",
+      "exact_usda_description": "Oats, whole grain, rolled, old fashioned",
+      "food_category": "Cereal Grains and Pasta",
+      "source_release": "Foundation Foods, April 2026",
+      "available_source_dates": {
+        "archive_release": "2026-04",
+        "record_publication_date": "2022-10-28"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies whole-grain rolled oats.",
+        "material_qualifiers": "The old-fashioned qualifier distinguishes this dry as-sold rolled-oat form from steel-cut, instant, flavored, fortified, and prepared oatmeal records.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "dry_uncooked",
+        "cooking_method": "none_dry_as_sold",
+        "edible_material": "whole-grain rolled old-fashioned oats",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "2047",
+              "number": "957",
+              "name": "Energy (Atwater General Factors)"
+            },
+            {
+              "id": "2048",
+              "number": "958",
+              "name": "Energy (Atwater Specific Factors)"
+            }
+          ],
+          "identifier_unambiguous": false
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "dry old-fashioned rolled oats identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "The one Foundation record directly contains all required nutrients without preparation, rehydration, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2346397",
+          "data_type": "Foundation Foods",
+          "description": "Oats, whole grain, steel cut",
+          "reason": "Steel-cut rather than rolled old-fashioned oats."
+        },
+        {
+          "fdc_id": "169705",
+          "data_type": "SR Legacy",
+          "description": "Oats (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Does not state rolled form, dry state, or fortification status."
+        },
+        {
+          "fdc_id": "171661",
+          "data_type": "SR Legacy",
+          "description": "Cereals, oats, instant, fortified, plain, dry",
+          "reason": "Instant and fortified rather than old-fashioned rolled oats."
+        },
+        {
+          "fdc_id": "171662",
+          "data_type": "SR Legacy",
+          "description": "Cereals, oats, instant, fortified, plain, prepared with water (boiling water added or microwaved)",
+          "reason": "Prepared with water, instant, and fortified rather than dry uncooked rolled oats."
+        },
+        {
+          "fdc_id": "171675",
+          "data_type": "SR Legacy",
+          "description": "Cereals, oats, regular and quick and instant, unenriched, cooked with water (includes boiling and microwaving), with salt",
+          "reason": "Cooked with water and salt rather than dry and uncooked."
+        },
+        {
+          "fdc_id": "173904",
+          "data_type": "SR Legacy",
+          "description": "Cereals, oats, regular and quick, not fortified, dry",
+          "reason": "Dry and not fortified, but combines regular and quick forms and is less exact than the Foundation rolled old-fashioned record."
+        },
+        {
+          "fdc_id": "173905",
+          "data_type": "SR Legacy",
+          "description": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+          "reason": "Cooked with water rather than dry and uncooked."
+        },
+        {
+          "fdc_id": "172989",
+          "data_type": "SR Legacy",
+          "description": "Cereals, QUAKER, Quick Oats, Dry",
+          "reason": "Branded quick oats rather than generic old-fashioned rolled oats."
+        }
+      ],
+      "unresolved_risks": [
+        "The Foundation record contains two kcal energy identifiers, 2047 and 2048. A later manifest curation step must adopt and document one consistent energy-field rule before copying any quantity.",
+        "The source-distinguishing whole-grain and old-fashioned qualifiers must be retained during later curation.",
+        "The archive includes a RACC portion, but source selection does not approve that or any other portion weight."
+      ]
+    },
+    {
+      "candidate_number": 19,
+      "vietnamese_canonical_candidate_name": "Bánh mì nguyên cám sản xuất thương mại",
+      "english_lookup_identity": "Bread, whole-wheat, commercially prepared",
+      "selected_fdc_id": "172688",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Bread, whole-wheat, commercially prepared",
+      "food_category": "Baked Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies commercially prepared whole-wheat bread.",
+        "material_qualifiers": "Commercially prepared distinguishes the record from recipe bread; the description does not state a separate fortification formulation.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "ready_to_eat",
+        "cooking_method": "commercially_prepared",
+        "edible_material": "commercially prepared whole-wheat bread",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "commercially prepared whole-wheat bread identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one commercially prepared record without recipe substitution, serving conversion, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "172689",
+          "data_type": "SR Legacy",
+          "description": "Bread, whole-wheat, commercially prepared, toasted",
+          "reason": "Toasted rather than the requested commercially prepared bread as sold."
+        },
+        {
+          "fdc_id": "172690",
+          "data_type": "SR Legacy",
+          "description": "Bread, whole-wheat, prepared from recipe",
+          "reason": "Prepared from a recipe rather than commercially prepared."
+        },
+        {
+          "fdc_id": "172691",
+          "data_type": "SR Legacy",
+          "description": "Bread, whole-wheat, prepared from recipe, toasted",
+          "reason": "Recipe-prepared and toasted rather than commercially prepared as sold."
+        },
+        {
+          "fdc_id": "174091",
+          "data_type": "SR Legacy",
+          "description": "Bread, french or vienna, whole wheat",
+          "reason": "French or Vienna bread is a different bread identity."
+        },
+        {
+          "fdc_id": "174916",
+          "data_type": "SR Legacy",
+          "description": "Bread, pita, whole-wheat",
+          "reason": "Pita is a different bread form."
+        }
+      ],
+      "unresolved_risks": [
+        "The exact source description does not state fortification details; later curation must not invent them.",
+        "The archive includes slice portions, but no slice weight or other household portion is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 20,
+      "vietnamese_canonical_candidate_name": "Mì gạo, nấu chín",
+      "english_lookup_identity": "Rice noodles, cooked",
+      "selected_fdc_id": "168914",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Rice noodles, cooked",
+      "food_category": "Cereal Grains and Pasta",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies rice noodles.",
+        "material_qualifiers": "The exact description explicitly states cooked but does not identify a Vietnamese noodle form.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "cooked_method_unspecified",
+        "edible_material": "edible cooked rice noodles",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "cooked rice noodles identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one cooked rice-noodle record without dry-to-cooked conversion, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "169742",
+          "data_type": "SR Legacy",
+          "description": "Rice noodles, dry",
+          "reason": "Dry rather than cooked."
+        },
+        {
+          "fdc_id": "174258",
+          "data_type": "SR Legacy",
+          "description": "Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
+          "reason": "Mung-bean cellophane noodles rather than cooked rice noodles."
+        },
+        {
+          "fdc_id": "168907",
+          "data_type": "SR Legacy",
+          "description": "Noodles, japanese, soba, cooked",
+          "reason": "Cooked soba rather than rice noodles."
+        },
+        {
+          "fdc_id": "168909",
+          "data_type": "SR Legacy",
+          "description": "Noodles, japanese, somen, cooked",
+          "reason": "Cooked somen rather than rice noodles."
+        }
+      ],
+      "unresolved_risks": [
+        "The selected source does not establish Vietnamese bún or bún gạo; neither is approved as an alias.",
+        "The archive includes a household portion, but source selection does not approve any portion weight."
+      ]
+    },
+    {
+      "candidate_number": 21,
+      "vietnamese_canonical_candidate_name": "Mì pasta không tăng cường vi chất, nấu chín, không thêm muối",
+      "english_lookup_identity": "Pasta, cooked, unenriched, without added salt",
+      "selected_fdc_id": "168928",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Pasta, cooked, unenriched, without added salt",
+      "food_category": "Cereal Grains and Pasta",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies generic pasta.",
+        "material_qualifiers": "The exact description explicitly states cooked, unenriched, and without added salt; it does not establish any pasta shape.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "cooked_method_unspecified",
+        "edible_material": "edible cooked unenriched pasta without added salt",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "cooked unenriched pasta without added salt identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact cooked record without shape inference, enrichment adjustment, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "168927",
+          "data_type": "SR Legacy",
+          "description": "Pasta, dry, unenriched",
+          "reason": "Dry rather than cooked and does not state salt status."
+        },
+        {
+          "fdc_id": "172014",
+          "data_type": "SR Legacy",
+          "description": "Pasta, cooked, unenriched, with added salt",
+          "reason": "Contains added salt."
+        },
+        {
+          "fdc_id": "169737",
+          "data_type": "SR Legacy",
+          "description": "Pasta, cooked, enriched, without added salt",
+          "reason": "Enriched rather than unenriched."
+        },
+        {
+          "fdc_id": "169751",
+          "data_type": "SR Legacy",
+          "description": "Pasta, cooked, enriched, with added salt",
+          "reason": "Enriched and contains added salt."
+        },
+        {
+          "fdc_id": "168910",
+          "data_type": "SR Legacy",
+          "description": "Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Whole-wheat and does not state the required enrichment or salt status."
+        },
+        {
+          "fdc_id": "168900",
+          "data_type": "SR Legacy",
+          "description": "Pasta, gluten-free, corn, cooked",
+          "reason": "Gluten-free corn pasta rather than generic wheat pasta."
+        },
+        {
+          "fdc_id": "168934",
+          "data_type": "SR Legacy",
+          "description": "Spaghetti, protein-fortified, cooked, enriched (n x 6.25)",
+          "reason": "Shape-specific, protein-fortified, and enriched."
+        },
+        {
+          "fdc_id": "168926",
+          "data_type": "SR Legacy",
+          "description": "Noodles, egg, unenriched, cooked, without added salt",
+          "reason": "Egg noodles rather than generic pasta."
+        }
+      ],
+      "unresolved_risks": [
+        "The selected source does not establish spaghetti or any other pasta shape; no shape-specific alias is approved.",
+        "The archive includes household portions, but source selection does not approve any portion weight."
+      ]
+    },
+    {
+      "candidate_number": 22,
+      "vietnamese_canonical_candidate_name": "Khoai tây nướng nguyên vỏ, không muối",
+      "english_lookup_identity": "Potato, baked, flesh and skin, without salt",
+      "selected_fdc_id": "170093",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Potatoes, baked, flesh and skin, without salt",
+      "food_category": "Vegetables and Vegetable Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies baked potatoes.",
+        "material_qualifiers": "The exact description explicitly includes both flesh and skin and states without salt.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "baked",
+        "cooking_method": "baked",
+        "edible_material": "edible potato flesh and skin",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "baked potato flesh and skin identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact flesh-and-skin baked record without combining flesh and skin records, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "170033",
+          "data_type": "SR Legacy",
+          "description": "Potatoes, baked, flesh, without salt",
+          "reason": "Flesh only; skin is excluded."
+        },
+        {
+          "fdc_id": "170034",
+          "data_type": "SR Legacy",
+          "description": "Potatoes, baked, skin, without salt",
+          "reason": "Skin only; flesh is excluded."
+        },
+        {
+          "fdc_id": "170111",
+          "data_type": "SR Legacy",
+          "description": "Potatoes, baked, flesh and skin, with salt",
+          "reason": "Contains salt."
+        },
+        {
+          "fdc_id": "170030",
+          "data_type": "SR Legacy",
+          "description": "Potatoes, Russet, flesh and skin, baked",
+          "reason": "Cultivar-specific and salt status is unspecified."
+        },
+        {
+          "fdc_id": "170434",
+          "data_type": "SR Legacy",
+          "description": "Potatoes, white, flesh and skin, baked",
+          "reason": "Color-specific and salt status is unspecified."
+        }
+      ],
+      "unresolved_risks": [
+        "The archive includes whole-potato household portions, but no potato count or other portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 23,
+      "vietnamese_canonical_candidate_name": "Khoai lang nướng trong vỏ, chỉ phần thịt, không muối",
+      "english_lookup_identity": "Sweet potato, baked in skin, flesh only, without salt",
+      "selected_fdc_id": "168483",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+      "food_category": "Vegetables and Vegetable Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies sweet potato.",
+        "material_qualifiers": "The exact description states cooked, baked in skin, flesh, and without salt; the measured edible material is flesh rather than skin.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked_baked",
+        "cooking_method": "baked_in_skin",
+        "edible_material": "sweet-potato flesh after baking in skin, with skin excluded from the edible material",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "sweet-potato flesh baked in skin and identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact flesh record without skin inclusion, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "170134",
+          "data_type": "SR Legacy",
+          "description": "Sweet potato, cooked, baked in skin, flesh, with salt",
+          "reason": "Contains salt."
+        },
+        {
+          "fdc_id": "169307",
+          "data_type": "SR Legacy",
+          "description": "Sweet potato, frozen, cooked, baked, without salt",
+          "reason": "Frozen and does not establish baked-in-skin flesh as the edible material."
+        },
+        {
+          "fdc_id": "170542",
+          "data_type": "SR Legacy",
+          "description": "Sweet potato, frozen, cooked, baked, with salt",
+          "reason": "Frozen, salted, and does not establish baked-in-skin flesh as the edible material."
+        }
+      ],
+      "unresolved_risks": [
+        "Cultivar and flesh color are not stated; later curation must not invent either qualifier.",
+        "The archive includes household portions, but source selection does not approve any portion weight."
+      ]
+    },
+    {
+      "candidate_number": 24,
+      "vietnamese_canonical_candidate_name": "Ngô ngọt vàng, luộc, để ráo, không muối",
+      "english_lookup_identity": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
+      "selected_fdc_id": "169999",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
+      "food_category": "Vegetables and Vegetable Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies yellow sweet corn.",
+        "material_qualifiers": "The exact description explicitly states cooked, boiled, drained, and without salt.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "boiled_and_drained",
+        "edible_material": "edible yellow sweet corn",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "boiled and drained yellow sweet corn identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact boiled and drained record without raw-to-cooked conversion, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "168525",
+          "data_type": "SR Legacy",
+          "description": "Corn, sweet, yellow, cooked, boiled, drained, with salt",
+          "reason": "Contains salt."
+        },
+        {
+          "fdc_id": "169998",
+          "data_type": "SR Legacy",
+          "description": "Corn, sweet, yellow, raw",
+          "reason": "Raw rather than cooked, boiled, and drained."
+        },
+        {
+          "fdc_id": "168399",
+          "data_type": "SR Legacy",
+          "description": "Corn, sweet, yellow, frozen, kernels cut off cob, boiled, drained, without salt",
+          "reason": "Frozen rather than the generic non-frozen record."
+        },
+        {
+          "fdc_id": "168401",
+          "data_type": "SR Legacy",
+          "description": "Corn, sweet, yellow, frozen, kernels on cob, cooked, boiled, drained, without salt",
+          "reason": "Frozen and on-cob rather than the generic record."
+        },
+        {
+          "fdc_id": "168397",
+          "data_type": "SR Legacy",
+          "description": "Corn, sweet, yellow, canned, drained solids, rinsed with tap water",
+          "reason": "Canned and rinsed rather than boiled and drained."
+        },
+        {
+          "fdc_id": "169345",
+          "data_type": "SR Legacy",
+          "description": "Corn, sweet, yellow, canned, no salt added, solids and liquids (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Canned solids and liquids rather than boiled and drained."
+        }
+      ],
+      "unresolved_risks": [
+        "The archive includes household measures, but no ear, cup, or other portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 25,
+      "vietnamese_canonical_candidate_name": "Hạt diêm mạch (quinoa), nấu chín",
+      "english_lookup_identity": "Quinoa, cooked",
+      "selected_fdc_id": "168917",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Quinoa, cooked",
+      "food_category": "Cereal Grains and Pasta",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies quinoa.",
+        "material_qualifiers": "The exact description explicitly states cooked but does not state salt status or a more specific cooking method.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "cooked_method_unspecified",
+        "edible_material": "edible cooked quinoa seed",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "cooked quinoa identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one cooked record without dry-to-cooked conversion, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "168874",
+          "data_type": "SR Legacy",
+          "description": "Quinoa, uncooked",
+          "reason": "Uncooked rather than cooked."
+        },
+        {
+          "fdc_id": "2512372",
+          "data_type": "Foundation Foods",
+          "description": "Flour, quinoa",
+          "reason": "Quinoa flour rather than cooked quinoa seed."
+        },
+        {
+          "fdc_id": "172027",
+          "data_type": "SR Legacy",
+          "description": "Pasta, gluten-free, corn flour and quinoa flour, cooked, ANCIENT HARVEST",
+          "reason": "Branded composite pasta rather than cooked quinoa seed."
+        }
+      ],
+      "unresolved_risks": [
+        "Salt status is unspecified by the selected source; later curation must not describe the item as salted or unsalted.",
+        "The cooking method and cooking liquid are not stated beyond cooked; later curation must not invent them.",
+        "The archive includes a household portion, but source selection does not approve any portion weight."
+      ]
+    }
+  ]
+}

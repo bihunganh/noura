@@ -1,11 +1,55 @@
-# USDA source-selection pilot: starter catalog batch 01
+# USDA source-selection research: starter catalog
+
+## Research index
+
+- Batch 01: candidates 1-5 (`source_selection.batch_01.json`)
+- Batch 02: candidates 6-15 (`source_selection.batch_02.json`)
+- Batch 03: candidates 16-25 (`source_selection.batch_03.json`)
+- Batch 04: candidates 26-35 (`source_selection.batch_04.json`)
+- Batch 05: candidates 36-40 (`source_selection.batch_05.json`)
+
+Source-selection evidence across batches 01-05 now covers exactly 40/40 starter
+candidates. This completes source-selection research only; the
+canonical manifest still intentionally contains zero foods. Completion does
+not mean nutrient curation, portion approval, manifest population, import
+readiness, Supabase deployment, or release readiness. No nutrient quantities,
+aliases, or household portions are approved. All identity, energy-mapping,
+provenance, and portion gates remain active, including every earlier unresolved
+mapping or material-qualifier warning.
+
+## Pre-manifest gates and next steps
+
+The 40/40 selections remain research evidence, not approved manifest entries.
+Source-distinguishing qualifiers remain binding and must enter the canonical
+identity or receive an explicit reviewed disposition; absent qualifiers remain
+unspecified. Identity reconciliation is required before manifest population.
+Records must not be combined, default portions remain unapproved, and energy
+mapping remains unresolved. A waiver cannot erase an identity mismatch.
+
+Future work must proceed in this order:
+
+1. Final identity and qualifier disposition.
+2. Energy-field mapping policy.
+3. Nutrient-value curation.
+4. Provenance/evidence binding.
+5. Default-portion review.
+6. Manifest population.
+7. Repository validator execution.
+8. Release-readiness validation.
+9. Import tooling.
+10. Development import/runtime verification.
+11. Supabase deployment only in a separately authorized scope.
+
+The repository validator already exists; step 7 means running it against the
+populated manifest, not creating replacement validation tooling.
 
 ## Status and scope
 
-These files are source-selection research records for NOURA starter candidates
-1-5. They are not approved catalog foods, do not populate the canonical
-manifest, and do not authorize publication or import. No nutrient quantity from
-this research has entered `data/food_catalog/manifest.v1.json`.
+Batch 01 is the source-selection pilot for NOURA starter candidates 1-5, and
+batch 02 extends the same research structure to candidates 6-15. These files
+are not approved catalog foods, do not populate the canonical manifest, and do
+not authorize publication or import. No nutrient quantity from this research
+has entered `data/food_catalog/manifest.v1.json`.
 
 The pilot used only these official USDA FoodData Central JSON releases from the
 [downloadable datasets page](https://fdc.nal.usda.gov/download-datasets/):

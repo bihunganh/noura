@@ -1,0 +1,823 @@
+{
+  "format": "noura.usda_source_selection",
+  "format_version": 1,
+  "batch_id": "starter_v1_batch_05",
+  "scope": {
+    "candidate_numbers": [
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "record_type": "source_selection_research_only",
+    "canonical_manifest_populated": false,
+    "nutrient_quantities_included": false
+  },
+  "datasets": [
+    {
+      "dataset_key": "foundation_foods_2026_04",
+      "dataset_type": "Foundation Foods",
+      "stated_release": "April 2026",
+      "stated_release_date": "2026-04",
+      "retrieved_on_utc": "2026-09-18",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_bytes": 469303,
+      "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "archive_integrity": "valid_zip",
+      "json_root": "FoundationFoods",
+      "record_count": 395,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    },
+    {
+      "dataset_key": "sr_legacy_2018_04",
+      "dataset_type": "SR Legacy",
+      "stated_release": "April 2018",
+      "stated_release_date": "2018-04",
+      "retrieved_on_utc": "2026-09-18",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_bytes": 13456312,
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "archive_integrity": "valid_zip",
+      "json_root": "SRLegacyFoods",
+      "record_count": 7793,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    }
+  ],
+  "selections": [
+    {
+      "candidate_number": 36,
+      "vietnamese_canonical_candidate_name": "Dưa leo còn vỏ, sống",
+      "english_lookup_identity": "Cucumber with peel, raw",
+      "selected_fdc_id": "2346406",
+      "selected_data_type": "Foundation Foods",
+      "exact_usda_description": "Cucumber, with peel, raw",
+      "food_category": "Vegetables and Vegetable Products",
+      "source_release": "Foundation Foods, April 2026",
+      "available_source_dates": {
+        "archive_release": "2026-04",
+        "record_publication_date": "2022-10-28"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies generic raw cucumber with peel.",
+        "material_qualifiers": "The exact description states with peel and raw; Foundation input-food descriptions repeat cucumber with skin, raw. No cultivar is stated.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "raw cucumber with peel as represented by the selected record",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "2047",
+              "number": "957",
+              "name": "Energy (Atwater General Factors)"
+            },
+            {
+              "id": "2048",
+              "number": "958",
+              "name": "Energy (Atwater Specific Factors)"
+            }
+          ],
+          "identifier_unambiguous": false
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "raw cucumber with peel identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required macronutrient identifiers and two energy identifiers are present in the one exact raw with-peel record without peeling adjustment, averaging, or cross-record derivation; later mapping must resolve which energy identifier the manifest uses."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "168409",
+          "data_type": "SR Legacy",
+          "description": "Cucumber, with peel, raw",
+          "reason": "An exact older SR Legacy identity, but the Foundation record is equally exact and preferred; the records must not be combined."
+        },
+        {
+          "fdc_id": "169225",
+          "data_type": "SR Legacy",
+          "description": "Cucumber, peeled, raw",
+          "reason": "Peeled rather than with peel."
+        },
+        {
+          "fdc_id": "324653",
+          "data_type": "Foundation Foods",
+          "description": "Pickles, cucumber, dill or kosher dill",
+          "reason": "Pickled rather than raw cucumber."
+        },
+        {
+          "fdc_id": "168558",
+          "data_type": "SR Legacy",
+          "description": "Pickles, cucumber, dill or kosher dill",
+          "reason": "Pickled rather than raw cucumber."
+        },
+        {
+          "fdc_id": "168562",
+          "data_type": "SR Legacy",
+          "description": "Pickles, cucumber, sour, low sodium",
+          "reason": "Pickled rather than raw cucumber."
+        },
+        {
+          "fdc_id": "168563",
+          "data_type": "SR Legacy",
+          "description": "Pickles, cucumber, dill, reduced sodium",
+          "reason": "Pickled rather than raw cucumber."
+        },
+        {
+          "fdc_id": "169378",
+          "data_type": "SR Legacy",
+          "description": "Pickles, cucumber, sweet (includes bread and butter pickles)",
+          "reason": "Sweet pickles rather than raw cucumber."
+        },
+        {
+          "fdc_id": "169379",
+          "data_type": "SR Legacy",
+          "description": "Pickles, cucumber, sour",
+          "reason": "Sour pickles rather than raw cucumber."
+        },
+        {
+          "fdc_id": "169380",
+          "data_type": "SR Legacy",
+          "description": "Pickles, cucumber, sweet, low sodium (includes bread and butter pickles)",
+          "reason": "Sweet low-sodium pickles rather than raw cucumber."
+        }
+      ],
+      "unresolved_risks": [
+        "Energy identifiers 2047 and 2048 are both present; their later manifest mapping remains unresolved and no energy quantity is approved here.",
+        "Cultivar is unspecified and must not be invented.",
+        "No cup, slice, stick, whole-cucumber, or other household portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 37,
+      "vietnamese_canonical_candidate_name": "Cà chua đỏ chín, sống",
+      "english_lookup_identity": "Red ripe tomato, raw",
+      "selected_fdc_id": "170457",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Tomatoes, red, ripe, raw, year round average",
+      "food_category": "Vegetables and Vegetable Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies red, ripe, raw tomatoes.",
+        "material_qualifiers": "The year round average qualifier is explicit and must be retained. No named cultivar is selected.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "red ripe raw tomato represented by the year-round-average record",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "red ripe raw tomato in the selected year-round-average scope",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact red ripe raw record without cultivar substitution, seasonal adjustment, averaging across records, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "321360",
+          "data_type": "Foundation Foods",
+          "description": "Tomatoes, grape, raw",
+          "reason": "Grape tomato rather than the generic year-round-average record."
+        },
+        {
+          "fdc_id": "1999634",
+          "data_type": "Foundation Foods",
+          "description": "Tomato, roma",
+          "reason": "Roma-specific and does not explicitly state the required red, ripe, raw, and year-round-average scope."
+        },
+        {
+          "fdc_id": "170456",
+          "data_type": "SR Legacy",
+          "description": "Tomatoes, green, raw",
+          "reason": "Green rather than red and ripe."
+        },
+        {
+          "fdc_id": "170096",
+          "data_type": "SR Legacy",
+          "description": "Tomatoes, yellow, raw",
+          "reason": "Yellow rather than red."
+        },
+        {
+          "fdc_id": "170502",
+          "data_type": "SR Legacy",
+          "description": "Tomatoes, orange, raw",
+          "reason": "Orange rather than red."
+        },
+        {
+          "fdc_id": "170050",
+          "data_type": "SR Legacy",
+          "description": "Tomatoes, red, ripe, cooked",
+          "reason": "Cooked rather than raw."
+        },
+        {
+          "fdc_id": "170051",
+          "data_type": "SR Legacy",
+          "description": "Tomatoes, red, ripe, canned, packed in tomato juice",
+          "reason": "Canned rather than raw."
+        },
+        {
+          "fdc_id": "333281",
+          "data_type": "Foundation Foods",
+          "description": "Tomatoes, canned, red, ripe, diced",
+          "reason": "Canned and diced rather than raw."
+        },
+        {
+          "fdc_id": "2685578",
+          "data_type": "Foundation Foods",
+          "description": "Tomatoes, whole, canned, solids and liquids, with salt added",
+          "reason": "Canned with added salt rather than raw."
+        },
+        {
+          "fdc_id": "170458",
+          "data_type": "SR Legacy",
+          "description": "Tomato juice, canned, with salt added",
+          "reason": "Canned salted juice rather than raw tomato."
+        },
+        {
+          "fdc_id": "170545",
+          "data_type": "SR Legacy",
+          "description": "Tomato juice, canned, without salt added",
+          "reason": "Canned juice rather than raw tomato."
+        },
+        {
+          "fdc_id": "2003596",
+          "data_type": "Foundation Foods",
+          "description": "Tomato juice, with added ingredients, from concentrate, shelf stable",
+          "reason": "Processed juice with added ingredients rather than raw tomato."
+        },
+        {
+          "fdc_id": "169074",
+          "data_type": "SR Legacy",
+          "description": "Tomato sauce, canned, no salt added",
+          "reason": "Canned sauce rather than raw tomato."
+        },
+        {
+          "fdc_id": "2685579",
+          "data_type": "Foundation Foods",
+          "description": "Tomato, sauce, canned, with salt added",
+          "reason": "Canned salted sauce rather than raw tomato."
+        },
+        {
+          "fdc_id": "170054",
+          "data_type": "SR Legacy",
+          "description": "Tomato products, canned, sauce",
+          "reason": "Canned sauce rather than raw tomato."
+        }
+      ],
+      "unresolved_risks": [
+        "The year round average qualifier is part of the selected source identity and must not be silently removed.",
+        "The archive lists multiple household measures and tomato forms, but none is an approved portion or cultivar claim.",
+        "No household portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 38,
+      "vietnamese_canonical_candidate_name": "Bắp cải, luộc, để ráo, không muối",
+      "english_lookup_identity": "Cabbage, cooked, boiled, drained, without salt",
+      "selected_fdc_id": "169976",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Cabbage, cooked, boiled, drained, without salt",
+      "food_category": "Vegetables and Vegetable Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies generic cabbage.",
+        "material_qualifiers": "The description explicitly states cooked, boiled, drained, and without salt. It makes no subtype or color claim.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "boiled_and_drained",
+        "edible_material": "generic cooked cabbage with subtype and color unspecified",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "generic cabbage cooked, boiled, drained, and without salt as identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact generic cooked record without combining a raw green-cabbage record, subtype substitution, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2346407",
+          "data_type": "Foundation Foods",
+          "description": "Cabbage, green, raw",
+          "reason": "Establishes green cabbage but is raw rather than cooked, boiled, and drained; it must not be combined with FDC 169976 or used to derive cooked green-cabbage nutrients."
+        },
+        {
+          "fdc_id": "169978",
+          "data_type": "SR Legacy",
+          "description": "Cabbage, red, cooked, boiled, drained, without salt",
+          "reason": "Red cabbage rather than generic subtype-unspecified cabbage."
+        },
+        {
+          "fdc_id": "170389",
+          "data_type": "SR Legacy",
+          "description": "Cabbage, savoy, cooked, boiled, drained, without salt",
+          "reason": "Savoy cabbage rather than generic subtype-unspecified cabbage."
+        },
+        {
+          "fdc_id": "169980",
+          "data_type": "SR Legacy",
+          "description": "Cabbage, chinese (pe-tsai), cooked, boiled, drained, without salt",
+          "reason": "Chinese pe-tsai cabbage rather than generic subtype-unspecified cabbage."
+        },
+        {
+          "fdc_id": "170391",
+          "data_type": "SR Legacy",
+          "description": "Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",
+          "reason": "Chinese pak-choi cabbage rather than generic subtype-unspecified cabbage."
+        },
+        {
+          "fdc_id": "168572",
+          "data_type": "SR Legacy",
+          "description": "Cabbage, napa, cooked",
+          "reason": "Napa cabbage and does not establish the required boiled, drained, and without-salt state."
+        },
+        {
+          "fdc_id": "168514",
+          "data_type": "SR Legacy",
+          "description": "Cabbage, common, cooked, boiled, drained, with salt",
+          "reason": "Contains salt rather than without salt."
+        },
+        {
+          "fdc_id": "169975",
+          "data_type": "SR Legacy",
+          "description": "Cabbage, raw",
+          "reason": "Raw rather than cooked, boiled, and drained."
+        }
+      ],
+      "unresolved_risks": [
+        "Subtype and color are unspecified; green, red, savoy, napa, Chinese, pe-tsai, and pak-choi must not be added as canonical-name or alias qualifiers.",
+        "Bắp cải xanh is not stored or approved as an alias.",
+        "Generic cabbage does not establish nutrient equivalence across cabbage subtypes.",
+        "No cup, shredded-cabbage, head, or other household portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 39,
+      "vietnamese_canonical_candidate_name": "Dầu ô liu",
+      "english_lookup_identity": "Olive oil, salad or cooking",
+      "selected_fdc_id": "171413",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Oil, olive, salad or cooking",
+      "food_category": "Fats and Oils",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies generic olive oil for salad or cooking.",
+        "material_qualifiers": "No extra-virgin, virgin, refined, light, pomace, flavored, spray, blend, or brand qualifier is stated or inferred.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "liquid_as_sold",
+        "cooking_method": "none_as_sold",
+        "edible_material": "generic olive oil for salad or cooking",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "generic olive oil for salad or cooking identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All four required nutrient identifiers are present in the one exact generic oil record without grade substitution, volume conversion, blending, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "748608",
+          "data_type": "Foundation Foods",
+          "description": "Oil, olive, extra virgin",
+          "reason": "Extra-virgin grade is more specific than the generic candidate identity."
+        },
+        {
+          "fdc_id": "1750351",
+          "data_type": "Foundation Foods",
+          "description": "Oil, olive, extra light",
+          "reason": "Extra-light grade is more specific than the generic candidate identity."
+        },
+        {
+          "fdc_id": "171443",
+          "data_type": "SR Legacy",
+          "description": "Mayonnaise, reduced fat, with olive oil",
+          "reason": "Composite mayonnaise rather than olive oil."
+        }
+      ],
+      "unresolved_risks": [
+        "Oil grade and refining method are unspecified and must not be invented.",
+        "Protein and carbohydrate identifiers are present even though source selection records no nutrient quantities.",
+        "Nutrition remains mass-based per 100 g; no volume conversion is approved.",
+        "No tablespoon, teaspoon, cup, or other household portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 40,
+      "vietnamese_canonical_candidate_name": "Bơ đậu phộng mịn, không muối",
+      "english_lookup_identity": "Smooth peanut butter, without salt",
+      "selected_fdc_id": "172470",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Peanut butter, smooth style, without salt",
+      "food_category": "Legumes and Legume Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies peanut butter.",
+        "material_qualifiers": "The exact description explicitly states smooth style and without salt. Added sugar, stabilizer, and added-oil formulation are not stated.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "ready_to_eat_as_sold",
+        "cooking_method": "none_as_sold",
+        "edible_material": "smooth-style peanut butter without salt",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "smooth-style peanut butter without salt identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact smooth without-salt record without texture substitution, salt adjustment, formulation inference, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2262072",
+          "data_type": "Foundation Foods",
+          "description": "Peanut butter, creamy",
+          "reason": "Creamy but salt status and the required without-salt qualifier are unspecified."
+        },
+        {
+          "fdc_id": "172469",
+          "data_type": "SR Legacy",
+          "description": "Peanut butter, chunk style, without salt",
+          "reason": "Chunk style rather than smooth style."
+        },
+        {
+          "fdc_id": "174266",
+          "data_type": "SR Legacy",
+          "description": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Smooth style but contains salt."
+        },
+        {
+          "fdc_id": "172458",
+          "data_type": "SR Legacy",
+          "description": "Peanut butter, smooth, reduced fat",
+          "reason": "Reduced-fat formulation and salt status is unspecified."
+        },
+        {
+          "fdc_id": "172459",
+          "data_type": "SR Legacy",
+          "description": "Peanut butter, smooth, vitamin and mineral fortified",
+          "reason": "Vitamin- and mineral-fortified formulation and salt status is unspecified."
+        },
+        {
+          "fdc_id": "174294",
+          "data_type": "SR Legacy",
+          "description": "Peanut Butter, smooth (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Smooth but does not state without salt and carries Food Distribution Program scope."
+        },
+        {
+          "fdc_id": "169869",
+          "data_type": "SR Legacy",
+          "description": "Peanut butter, reduced sodium",
+          "reason": "Reduced sodium is not without salt, and smooth texture is not established."
+        },
+        {
+          "fdc_id": "172471",
+          "data_type": "SR Legacy",
+          "description": "Peanut butter with omega-3, creamy",
+          "reason": "Omega-3-specific formulation and does not state without salt."
+        },
+        {
+          "fdc_id": "172435",
+          "data_type": "SR Legacy",
+          "description": "Peanut flour, low fat",
+          "reason": "Peanut flour rather than peanut butter."
+        },
+        {
+          "fdc_id": "172457",
+          "data_type": "SR Legacy",
+          "description": "Peanut spread, reduced sugar",
+          "reason": "Reduced-sugar peanut spread rather than smooth peanut butter without salt."
+        },
+        {
+          "fdc_id": "174267",
+          "data_type": "SR Legacy",
+          "description": "Peanut flour, defatted",
+          "reason": "Defatted peanut flour rather than peanut butter."
+        }
+      ],
+      "unresolved_risks": [
+        "Added sugar, stabilizer, and added-oil formulation are unspecified and must not be inferred as absent.",
+        "No brand or formulation qualifier beyond smooth style and without salt is approved.",
+        "No tablespoon, cup, serving, or other household portion or portion weight is approved by source selection."
+      ]
+    }
+  ]
+}

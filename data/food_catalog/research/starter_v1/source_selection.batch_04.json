@@ -1,0 +1,1354 @@
+{
+  "format": "noura.usda_source_selection",
+  "format_version": 1,
+  "batch_id": "starter_v1_batch_04",
+  "scope": {
+    "candidate_numbers": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "record_type": "source_selection_research_only",
+    "canonical_manifest_populated": false,
+    "nutrient_quantities_included": false
+  },
+  "datasets": [
+    {
+      "dataset_key": "foundation_foods_2026_04",
+      "dataset_type": "Foundation Foods",
+      "stated_release": "April 2026",
+      "stated_release_date": "2026-04",
+      "retrieved_on_utc": "2026-09-16",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "archive_bytes": 469303,
+      "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "archive_integrity": "valid_zip",
+      "json_root": "FoundationFoods",
+      "record_count": 395,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    },
+    {
+      "dataset_key": "sr_legacy_2018_04",
+      "dataset_type": "SR Legacy",
+      "stated_release": "April 2018",
+      "stated_release_date": "2018-04",
+      "retrieved_on_utc": "2026-09-16",
+      "source_page_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "official_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "archive_bytes": 13456312,
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "archive_integrity": "valid_zip",
+      "json_root": "SRLegacyFoods",
+      "record_count": 7793,
+      "license_classification": "CC0/public_domain",
+      "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central"
+    }
+  ],
+  "selections": [
+    {
+      "candidate_number": 26,
+      "vietnamese_canonical_candidate_name": "Chuối, sống, phần thịt",
+      "english_lookup_identity": "Banana, raw, edible portion",
+      "selected_fdc_id": "1105314",
+      "selected_data_type": "Foundation Foods",
+      "exact_usda_description": "Bananas, ripe and slightly ripe, raw",
+      "food_category": "Fruits and Fruit Juices",
+      "source_release": "Foundation Foods, April 2026",
+      "available_source_dates": {
+        "archive_release": "2026-04",
+        "record_publication_date": "2020-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies bananas in ripe and slightly ripe raw states.",
+        "material_qualifiers": "The exact description retains the ripe-and-slightly-ripe scope. Foundation input-food descriptions repeat ripe and slightly ripe banana, and a portion modifier states Peeled; together these support peel-excluded edible banana without approving a portion weight.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "peeled edible banana in the selected ripe-and-slightly-ripe scope",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "peeled edible ripe and slightly ripe raw banana identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one selected raw record without ripeness conversion, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "1105073",
+          "data_type": "Foundation Foods",
+          "description": "Bananas, overripe, raw",
+          "reason": "Overripe rather than the selected ripe-and-slightly-ripe scope."
+        },
+        {
+          "fdc_id": "173944",
+          "data_type": "SR Legacy",
+          "description": "Bananas, raw",
+          "reason": "Does not establish the selected ripe-and-slightly-ripe scope or peel basis as precisely as the Foundation record."
+        },
+        {
+          "fdc_id": "2710817",
+          "data_type": "Foundation Foods",
+          "description": "Plantains, ripe, raw",
+          "reason": "Plantain rather than banana."
+        },
+        {
+          "fdc_id": "2710818",
+          "data_type": "Foundation Foods",
+          "description": "Plantains, underripe, raw",
+          "reason": "Plantain rather than banana, and underripe."
+        },
+        {
+          "fdc_id": "2710843",
+          "data_type": "Foundation Foods",
+          "description": "Plantains, overripe, raw",
+          "reason": "Plantain rather than banana, and overripe."
+        },
+        {
+          "fdc_id": "169130",
+          "data_type": "SR Legacy",
+          "description": "Plantains, yellow, raw",
+          "reason": "Plantain rather than banana."
+        },
+        {
+          "fdc_id": "173945",
+          "data_type": "SR Legacy",
+          "description": "Bananas, dehydrated, or banana powder",
+          "reason": "Dehydrated banana or banana powder rather than raw fruit."
+        }
+      ],
+      "unresolved_risks": [
+        "The selected identity is specifically ripe and slightly ripe; it must not be broadened to green banana, overripe banana, or plantain.",
+        "Cultivar is unspecified and must not be invented.",
+        "The archive portion modifier supports peeled material, but no household portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 27,
+      "vietnamese_canonical_candidate_name": "Táo còn vỏ, sống",
+      "english_lookup_identity": "Apple with skin, raw",
+      "selected_fdc_id": "171688",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "food_category": "Fruits and Fruit Juices",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies raw apples with skin.",
+        "material_qualifiers": "The exact description includes Food Distribution Program scope and explicitly retains skin; it does not identify a named cultivar.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "raw apple with skin in the selected Food Distribution Program scope",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "raw apple with skin identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one selected raw with-skin record without cultivar substitution, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "1750339",
+          "data_type": "Foundation Foods",
+          "description": "Apples, red delicious, with skin, raw",
+          "reason": "Named Red Delicious cultivar rather than generic apple."
+        },
+        {
+          "fdc_id": "1750340",
+          "data_type": "Foundation Foods",
+          "description": "Apples, fuji, with skin, raw",
+          "reason": "Named Fuji cultivar rather than generic apple."
+        },
+        {
+          "fdc_id": "1750341",
+          "data_type": "Foundation Foods",
+          "description": "Apples, gala, with skin, raw",
+          "reason": "Named Gala cultivar rather than generic apple."
+        },
+        {
+          "fdc_id": "1750342",
+          "data_type": "Foundation Foods",
+          "description": "Apples, granny smith, with skin, raw",
+          "reason": "Named Granny Smith cultivar rather than generic apple."
+        },
+        {
+          "fdc_id": "1750343",
+          "data_type": "Foundation Foods",
+          "description": "Apples, honeycrisp, with skin, raw",
+          "reason": "Named Honeycrisp cultivar rather than generic apple."
+        },
+        {
+          "fdc_id": "171689",
+          "data_type": "SR Legacy",
+          "description": "Apples, raw, without skin",
+          "reason": "Skin is excluded rather than included."
+        },
+        {
+          "fdc_id": "167793",
+          "data_type": "SR Legacy",
+          "description": "Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Named Fuji cultivar rather than generic apple."
+        }
+      ],
+      "unresolved_risks": [
+        "The Food Distribution Program scope in the exact description must be retained during later curation.",
+        "Core, stem, and seed disposition must not be inferred beyond the selected record's edible basis.",
+        "The archive includes household portions, but no portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 28,
+      "vietnamese_canonical_candidate_name": "Cam, sống, phần thịt",
+      "english_lookup_identity": "Orange, raw, edible portion",
+      "selected_fdc_id": "169097",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Oranges, raw, all commercial varieties",
+      "food_category": "Fruits and Fruit Juices",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies raw oranges across all commercial varieties.",
+        "material_qualifiers": "The all-commercial-varieties qualifier is retained. Household measures include orange sections but do not approve a portion or establish a cultivar.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "edible raw orange represented by the all-commercial-varieties record",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "raw orange in the selected all-commercial-varieties scope",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one selected raw record without cultivar substitution, juice conversion, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "746771",
+          "data_type": "Foundation Foods",
+          "description": "Oranges, raw, navels",
+          "reason": "Navel-specific rather than all commercial varieties."
+        },
+        {
+          "fdc_id": "169916",
+          "data_type": "SR Legacy",
+          "description": "Oranges, raw, California, valencias",
+          "reason": "Geography- and variety-specific rather than all commercial varieties."
+        },
+        {
+          "fdc_id": "169917",
+          "data_type": "SR Legacy",
+          "description": "Oranges, raw, navels (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Navel-specific and Food Distribution Program scoped rather than all commercial varieties."
+        },
+        {
+          "fdc_id": "169918",
+          "data_type": "SR Legacy",
+          "description": "Oranges, raw, Florida",
+          "reason": "Geography-specific rather than all commercial varieties."
+        },
+        {
+          "fdc_id": "169919",
+          "data_type": "SR Legacy",
+          "description": "Oranges, raw, with peel",
+          "reason": "Includes peel rather than the intended edible fruit material."
+        },
+        {
+          "fdc_id": "169098",
+          "data_type": "SR Legacy",
+          "description": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+          "reason": "Juice rather than whole edible fruit."
+        }
+      ],
+      "unresolved_risks": [
+        "The all-commercial-varieties scope must be retained and must not be narrowed to a named cultivar or geography.",
+        "Peel and seed details must not be stated more specifically than supported by the selected edible basis.",
+        "Household measures include sections and whole-fruit descriptions, but no portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 29,
+      "vietnamese_canonical_candidate_name": "Xoài, sống, phần thịt",
+      "english_lookup_identity": "Mango, raw, edible portion",
+      "selected_fdc_id": "169910",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Mangos, raw",
+      "food_category": "Fruits and Fruit Juices",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies generic raw mango.",
+        "material_qualifiers": "A household measure states fruit without refuse and another states cup pieces, supporting edible mango material without establishing cultivar, ripeness, or an approved portion.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "raw edible mango material without refuse",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "raw edible mango identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one selected raw record without cultivar or ripeness substitution, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2710833",
+          "data_type": "Foundation Foods",
+          "description": "Mango, Tommy Atkins, peeled, raw",
+          "reason": "Named Tommy Atkins cultivar rather than generic mango."
+        },
+        {
+          "fdc_id": "2710834",
+          "data_type": "Foundation Foods",
+          "description": "Mango, Ataulfo, peeled, raw",
+          "reason": "Named Ataulfo cultivar rather than generic mango."
+        },
+        {
+          "fdc_id": "169091",
+          "data_type": "SR Legacy",
+          "description": "Mango, dried, sweetened",
+          "reason": "Dried and sweetened rather than raw fruit."
+        },
+        {
+          "fdc_id": "167785",
+          "data_type": "SR Legacy",
+          "description": "Mango nectar, canned",
+          "reason": "Canned nectar rather than raw fruit."
+        }
+      ],
+      "unresolved_risks": [
+        "Cultivar and ripeness are unspecified and must not be invented.",
+        "The fruit-without-refuse measure supports edible material but does not authorize a named peel or stone removal process.",
+        "No household portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 30,
+      "vietnamese_canonical_candidate_name": "Đu đủ tươi, phần thịt quả",
+      "english_lookup_identity": "Papaya, raw",
+      "selected_fdc_id": "169926",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Papayas, raw",
+      "food_category": "Fruits and Fruit Juices",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies generic raw papaya.",
+        "material_qualifiers": "Raw means uncooked and unprocessed. The record does not establish ripe or green state, cultivar, or a more specific edible-material claim.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "edible raw papaya with ripeness and detailed skin-and-seed disposition unspecified beyond the source",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "raw papaya identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one selected raw record without ripeness inference, processing conversion, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "167764",
+          "data_type": "SR Legacy",
+          "description": "Fruit salad, (pineapple and papaya and banana and guava), tropical, canned, heavy syrup, solids and liquids",
+          "reason": "Canned mixed-fruit salad in heavy syrup rather than raw papaya."
+        },
+        {
+          "fdc_id": "169107",
+          "data_type": "SR Legacy",
+          "description": "Papaya nectar, canned",
+          "reason": "Canned nectar rather than raw papaya."
+        },
+        {
+          "fdc_id": "169927",
+          "data_type": "SR Legacy",
+          "description": "Papaya, canned, heavy syrup, drained",
+          "reason": "Canned syrup-packed papaya rather than raw papaya."
+        },
+        {
+          "fdc_id": "171348",
+          "data_type": "SR Legacy",
+          "description": "Babyfood, fruit, guava and papaya with tapioca, strained",
+          "reason": "Composite strained baby food rather than raw papaya."
+        },
+        {
+          "fdc_id": "171350",
+          "data_type": "SR Legacy",
+          "description": "Babyfood, fruit, papaya and applesauce with tapioca, strained",
+          "reason": "Composite strained baby food rather than raw papaya."
+        }
+      ],
+      "unresolved_risks": [
+        "Ripeness is unspecified; neither ripe papaya nor green papaya is approved as a canonical name or alias.",
+        "The absence of a ripeness qualifier does not establish nutrient equivalence between ripe and unripe fruit.",
+        "Skin and seed exclusion must not be claimed beyond the selected record's edible basis.",
+        "The archive includes household portions, but no portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 31,
+      "vietnamese_canonical_candidate_name": "Dưa hấu tươi",
+      "english_lookup_identity": "Watermelon, raw",
+      "selected_fdc_id": "167765",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Watermelon, raw",
+      "food_category": "Fruits and Fruit Juices",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies generic raw watermelon.",
+        "material_qualifiers": "Raw means uncooked and unprocessed. Seed status, cultivar, and flesh-versus-rind detail are unspecified; the generic record is complete and makes fewer unsupported claims than the more specific alternatives.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "raw watermelon with seed, cultivar, flesh, and rind states unspecified beyond the source",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "generic raw watermelon identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one selected generic record without combining flesh and rind records, deriving missing nutrients, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2747675",
+          "data_type": "Foundation Foods",
+          "description": "Watermelon, seedless, flesh only, raw",
+          "reason": "More identity-specific, but required energy, carbohydrate-by-difference, and total-fat identifiers are absent, so it fails the catalog nutrient-presence gate."
+        },
+        {
+          "fdc_id": "2747676",
+          "data_type": "Foundation Foods",
+          "description": "Watermelon, seedless, rind only, raw",
+          "reason": "Represents rind rather than the intended generic edible food."
+        }
+      ],
+      "unresolved_risks": [
+        "Records 2747675 and 2747676 must not be combined, and missing nutrients must not be derived from another record.",
+        "Seedless, seeded, flesh only, rind excluded, and rind included are not approved canonical-name or alias qualifiers.",
+        "The generic record is selected because it is complete and makes fewer unsupported claims, not because it is assumed equivalent to every watermelon variety.",
+        "USDA household portions do not establish edible-material qualifiers, and no household portion or portion weight is approved."
+      ]
+    },
+    {
+      "candidate_number": 32,
+      "vietnamese_canonical_candidate_name": "Quả bơ, sống, phần thịt",
+      "english_lookup_identity": "Avocado, raw, edible portion",
+      "selected_fdc_id": "171705",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Avocados, raw, all commercial varieties",
+      "food_category": "Fruits and Fruit Juices",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies raw avocados across all commercial varieties.",
+        "material_qualifiers": "The all-commercial-varieties qualifier is retained; the record does not authorize a named cultivar or geography.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "edible raw avocado represented by the all-commercial-varieties record",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "raw avocado in the selected all-commercial-varieties scope",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one selected raw record without cultivar or geographic substitution, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2710824",
+          "data_type": "Foundation Foods",
+          "description": "Avocado, Hass, peeled, raw",
+          "reason": "Named Hass cultivar rather than all commercial varieties."
+        },
+        {
+          "fdc_id": "171706",
+          "data_type": "SR Legacy",
+          "description": "Avocados, raw, California",
+          "reason": "Geography-specific rather than all commercial varieties."
+        },
+        {
+          "fdc_id": "171707",
+          "data_type": "SR Legacy",
+          "description": "Avocados, raw, Florida",
+          "reason": "Geography-specific rather than all commercial varieties."
+        }
+      ],
+      "unresolved_risks": [
+        "The all-commercial-varieties scope must be retained and must not be narrowed to Hass, California, Florida, or another cultivar or geography.",
+        "Skin and stone disposition must not be claimed beyond the selected record's edible basis.",
+        "The archive includes household portions, but no portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 33,
+      "vietnamese_canonical_candidate_name": "Bông cải xanh, luộc, để ráo, không muối",
+      "english_lookup_identity": "Broccoli, boiled, drained, without salt",
+      "selected_fdc_id": "169967",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Broccoli, cooked, boiled, drained, without salt",
+      "food_category": "Vegetables and Vegetable Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies broccoli.",
+        "material_qualifiers": "The exact description explicitly states cooked, boiled, drained, and without salt.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "boiled_and_drained",
+        "edible_material": "cooked broccoli represented by the selected record",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "boiled and drained broccoli without salt identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact cooked record without raw-to-cooked conversion, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "747447",
+          "data_type": "Foundation Foods",
+          "description": "Broccoli, raw",
+          "reason": "Raw rather than cooked, boiled, and drained."
+        },
+        {
+          "fdc_id": "168510",
+          "data_type": "SR Legacy",
+          "description": "Broccoli, cooked, boiled, drained, with salt",
+          "reason": "Contains salt."
+        },
+        {
+          "fdc_id": "169969",
+          "data_type": "SR Legacy",
+          "description": "Broccoli, frozen, chopped, cooked, boiled, drained, without salt",
+          "reason": "Frozen and chopped rather than the generic record."
+        },
+        {
+          "fdc_id": "170380",
+          "data_type": "SR Legacy",
+          "description": "Broccoli, frozen, spears, cooked, boiled, drained, without salt",
+          "reason": "Frozen spears rather than the generic record."
+        },
+        {
+          "fdc_id": "169329",
+          "data_type": "SR Legacy",
+          "description": "Broccoli, leaves, raw",
+          "reason": "Raw leaves only rather than cooked generic broccoli."
+        },
+        {
+          "fdc_id": "169330",
+          "data_type": "SR Legacy",
+          "description": "Broccoli, flower clusters, raw",
+          "reason": "Raw flower clusters only rather than cooked generic broccoli."
+        },
+        {
+          "fdc_id": "169331",
+          "data_type": "SR Legacy",
+          "description": "Broccoli, stalks, raw",
+          "reason": "Raw stalks only rather than cooked generic broccoli."
+        }
+      ],
+      "unresolved_risks": [
+        "Household measures name stalks, spears, and chopped broccoli but do not establish a component ratio or approve any portion.",
+        "No household portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 34,
+      "vietnamese_canonical_candidate_name": "Cải bó xôi, luộc, để ráo, không muối",
+      "english_lookup_identity": "Spinach, boiled, drained, without salt",
+      "selected_fdc_id": "168463",
+      "selected_data_type": "SR Legacy",
+      "exact_usda_description": "Spinach, cooked, boiled, drained, without salt",
+      "food_category": "Vegetables and Vegetable Products",
+      "source_release": "SR Legacy, April 2018",
+      "available_source_dates": {
+        "archive_release": "2018-04",
+        "record_publication_date": "2019-04-01"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description exactly identifies spinach.",
+        "material_qualifiers": "The exact description explicitly states cooked, boiled, drained, and without salt.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "cooked",
+        "cooking_method": "boiled_and_drained",
+        "edible_material": "cooked spinach represented by the selected record",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "1008",
+              "number": "208",
+              "name": "Energy"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "boiled and drained spinach without salt identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required nutrients are present in the one exact cooked record without raw-to-cooked conversion, salt adjustment, averaging, or cross-record derivation."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "1999632",
+          "data_type": "Foundation Foods",
+          "description": "Spinach, baby",
+          "reason": "Baby spinach and no cooked, boiled, drained, or salt-state qualifier."
+        },
+        {
+          "fdc_id": "1999633",
+          "data_type": "Foundation Foods",
+          "description": "Spinach, mature",
+          "reason": "Mature spinach and no cooked, boiled, drained, or salt-state qualifier."
+        },
+        {
+          "fdc_id": "168462",
+          "data_type": "SR Legacy",
+          "description": "Spinach, raw",
+          "reason": "Raw rather than cooked, boiled, and drained."
+        },
+        {
+          "fdc_id": "169288",
+          "data_type": "SR Legacy",
+          "description": "Spinach, frozen, chopped or leaf, cooked, boiled, drained, without salt",
+          "reason": "Frozen rather than the generic non-frozen record."
+        },
+        {
+          "fdc_id": "170531",
+          "data_type": "SR Legacy",
+          "description": "Spinach, cooked, boiled, drained, with salt",
+          "reason": "Contains salt."
+        },
+        {
+          "fdc_id": "170124",
+          "data_type": "SR Legacy",
+          "description": "Spinach, frozen, chopped or leaf, cooked, boiled, drained, with salt",
+          "reason": "Frozen and contains salt."
+        },
+        {
+          "fdc_id": "169286",
+          "data_type": "SR Legacy",
+          "description": "Spinach, canned, regular pack, drained solids",
+          "reason": "Canned rather than boiled and drained."
+        }
+      ],
+      "unresolved_risks": [
+        "The proposed Vietnamese alias rau bina is not stored or approved by source selection.",
+        "The archive includes a household cup measure, but no portion or portion weight is approved by source selection."
+      ]
+    },
+    {
+      "candidate_number": 35,
+      "vietnamese_canonical_candidate_name": "Cà rốt, sống",
+      "english_lookup_identity": "Carrot, raw",
+      "selected_fdc_id": "2258586",
+      "selected_data_type": "Foundation Foods",
+      "exact_usda_description": "Carrots, mature, raw",
+      "food_category": "Vegetables and Vegetable Products",
+      "source_release": "Foundation Foods, April 2026",
+      "available_source_dates": {
+        "archive_release": "2026-04",
+        "record_publication_date": "2022-04-28"
+      },
+      "selection_status": "selected_exact_match",
+      "identity_match_evidence": {
+        "food_identity": "The USDA description identifies mature raw carrots.",
+        "material_qualifiers": "The mature qualifier is retained. Foundation input-food descriptions repeat mature raw carrots; peel state is not established.",
+        "generic_non_branded_record": true,
+        "food_class": "FinalFood"
+      },
+      "preparation_and_edible_portion_evidence": {
+        "state": "raw",
+        "cooking_method": "none_raw",
+        "edible_material": "mature raw carrot root with peel state unspecified",
+        "cross_record_derivation_required": false
+      },
+      "required_nutrient_presence": {
+        "result": "all_required_present",
+        "quantities_recorded": false,
+        "energy": {
+          "present": true,
+          "unit": "kcal",
+          "identifiers": [
+            {
+              "id": "2047",
+              "number": "957",
+              "name": "Energy (Atwater General Factors)"
+            },
+            {
+              "id": "2048",
+              "number": "958",
+              "name": "Energy (Atwater Specific Factors)"
+            }
+          ],
+          "identifier_unambiguous": false
+        },
+        "protein": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1003",
+              "number": "203",
+              "name": "Protein"
+            }
+          ],
+          "identifier_unambiguous": true
+        },
+        "carbohydrate": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1005",
+              "number": "205",
+              "name": "Carbohydrate, by difference"
+            }
+          ],
+          "identifier_unambiguous": true,
+          "definition_matches_manifest_requirement": true
+        },
+        "total_fat": {
+          "present": true,
+          "unit": "g",
+          "identifiers": [
+            {
+              "id": "1004",
+              "number": "204",
+              "name": "Total lipid (fat)"
+            }
+          ],
+          "identifier_unambiguous": true
+        }
+      },
+      "nutrition_basis": {
+        "basis": "per_100g",
+        "material": "mature raw carrot identified by the selected record",
+        "serving_conversion_required": false
+      },
+      "nutrition_estimated_disposition": {
+        "manifest_value_if_directly_transcribed": false,
+        "reason": "All required macronutrient identifiers and two energy identifiers are present in the one selected raw record without cooking conversion, averaging, or cross-record derivation; later mapping must resolve which energy identifier the manifest uses."
+      },
+      "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "rejected_alternatives": [
+        {
+          "fdc_id": "2258587",
+          "data_type": "Foundation Foods",
+          "description": "Carrots, baby, raw",
+          "reason": "Baby carrots rather than mature carrots."
+        },
+        {
+          "fdc_id": "170393",
+          "data_type": "SR Legacy",
+          "description": "Carrots, raw",
+          "reason": "Does not retain the selected mature-carrot scope."
+        },
+        {
+          "fdc_id": "168568",
+          "data_type": "SR Legacy",
+          "description": "Carrots, baby, raw",
+          "reason": "Baby carrots rather than mature carrots."
+        },
+        {
+          "fdc_id": "170394",
+          "data_type": "SR Legacy",
+          "description": "Carrots, cooked, boiled, drained, without salt",
+          "reason": "Cooked, boiled, and drained rather than raw."
+        },
+        {
+          "fdc_id": "169339",
+          "data_type": "SR Legacy",
+          "description": "Carrots, cooked, boiled, drained, with salt",
+          "reason": "Cooked, boiled, drained, and salted rather than raw."
+        }
+      ],
+      "unresolved_risks": [
+        "The selected identity is specifically mature carrot and must not be broadened to baby carrot.",
+        "Peel state is unspecified and must not be invented.",
+        "Energy identifiers 2047 and 2048 are both present; their later manifest mapping remains unresolved and no energy quantity is approved here.",
+        "No household portion or portion weight is approved by source selection."
+      ]
+    }
+  ]
+}
