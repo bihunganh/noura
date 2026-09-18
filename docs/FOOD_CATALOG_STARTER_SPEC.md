@@ -78,7 +78,7 @@ Every starter item is a generic, non-composite food and therefore must set
 | 35 | Cà rốt, sống | Carrot, raw | Vegetable | Raw carrot root; trimmed; edible portion; no peel-state claim beyond the source | Solid | USDA FDC / Foundation | Do not add a peeled/unpeeled qualifier unless the exact record supports it. |
 | 36 | Dưa leo còn vỏ, sống | Cucumber with peel, raw | Vegetable | Raw cucumber; peel included; stem ends excluded | Solid | USDA FDC / SR Legacy | Confirm generic cucumber rather than pickled cucumber or a named variety. |
 | 37 | Cà chua đỏ chín, sống | Red ripe tomato, raw | Vegetable | Raw red ripe tomato; stem excluded; edible flesh, skin, and seeds included | Solid | USDA FDC / Foundation | Keep red/ripe state; do not substitute green tomato or canned tomato. |
-| 38 | Bắp cải xanh, luộc, để ráo, không muối | Green cabbage, boiled, drained, without salt | Vegetable | Green cabbage; boiled; drained; no added salt or fat | Solid | USDA FDC / SR Legacy | Confirm green cabbage; do not substitute red, napa, or fermented cabbage. |
+| 38 | Bắp cải, luộc, để ráo, không muối | Cabbage, cooked, boiled, drained, without salt | Vegetable | Generic cabbage; cooked; boiled; drained; without salt; cabbage subtype and color unspecified; no household portion approved | Solid | USDA FDC / SR Legacy | Preferred source candidate FDC 169976, exact USDA description `Cabbage, cooked, boiled, drained, without salt`, is source-selection guidance only and is not an approved or imported manifest record. The source completely matches preparation and salt state without making an unsupported subtype claim. |
 | 39 | Dầu ô liu | Olive oil, salad or cooking | Fat or calorie-dense basic | Generic olive oil for salad or cooking; liquid as sold; no infused flavor | Liquid | USDA FDC / SR Legacy | Nutrition is per 100 g, not per 100 ml. Do not add an extra-virgin claim unless the selected authoritative record explicitly supports it. |
 | 40 | Bơ đậu phộng mịn, không muối | Smooth peanut butter, without salt | Fat or calorie-dense basic | Generic smooth peanut butter; no added salt; ready to eat; no brand | Solid | USDA FDC / SR Legacy | Stabilizers and added sugar vary; reject a record whose formulation is not explicit enough for the name. |
 
@@ -117,6 +117,36 @@ Count check:
   makes fewer unsupported claims, not because it is assumed equivalent to every
   watermelon variety.
 
+### Candidate 38 source-selection guidance
+
+- FDC `169976`, `Cabbage, cooked, boiled, drained, without salt`, from SR
+  Legacy is the preferred source candidate. This is source-selection guidance
+  only and is not an approved or imported manifest record.
+- The source explicitly matches cooked preparation, boiling, drained state,
+  and without-salt state. Candidate 38 is therefore generic cabbage with
+  subtype and color unspecified; the identity makes no green or other subtype
+  claim.
+- FDC `2346407`, `Cabbage, green, raw`, from Foundation Foods is rejected. It
+  establishes green cabbage but is raw rather than cooked, boiled, and drained.
+  It must not be combined with FDC `169976` or used to derive cooked
+  green-cabbage nutrients.
+- FDC `169978`, `Cabbage, red, cooked, boiled, drained, without salt`, is
+  rejected because it is red cabbage. FDC `170389`, `Cabbage, savoy, cooked,
+  boiled, drained, without salt`, is rejected because it is savoy cabbage.
+- FDC `169980`, `Cabbage, chinese (pe-tsai), cooked, boiled, drained, without
+  salt`, and FDC `170391`, `Cabbage, chinese (pak-choi), cooked, boiled,
+  drained, without salt`, are rejected because they are subtype-specific
+  Chinese cabbages. FDC `168572`, `Cabbage, napa, cooked`, is rejected because
+  it is napa cabbage and does not establish the required boiling, drainage, or
+  without-salt state.
+- FDC `168514`, `Cabbage, common, cooked, boiled, drained, with salt`, is
+  rejected because it contains salt. FDC `169975`, `Cabbage, raw`, is rejected
+  because it is raw rather than cooked, boiled, and drained.
+- The generic source is preferred because it completely matches the preparation
+  and salt state while making no unsupported subtype claim. Generic `bắp cải`
+  does not mean that all cabbage subtypes share identical nutrients.
+- No household portion or portion weight is approved for candidate 38.
+
 ## Naming and alias rules
 
 - `display_name` uses the Vietnamese primary name in the table, in Unicode NFC,
@@ -152,6 +182,10 @@ Count check:
 - For item 31, `dưa hấu sống`, `seedless`, `seeded`, `flesh only`, `rind
   excluded`, and `rind included` are not approved canonical-name qualifiers or
   aliases because the preferred source does not establish those states.
+- For item 38, `bắp cải xanh`, `green`, `red`, `savoy`, `napa`, `Chinese`,
+  `pe-tsai`, and `pak-choi` are not approved canonical-name qualifiers or
+  aliases because the preferred source does not establish a cabbage subtype or
+  color. In particular, `bắp cải xanh` must not remain as a proposed alias.
 - Alias locale uses `en` for English and `vi` for Vietnamese. Allowed alias
   types remain `translation`, `unaccented`, `common`, `alternate`, and `brand`,
   but only the first four could be relevant here.
@@ -180,6 +214,10 @@ identical names that punctuation leaves distinct.
   cultivar status remain unspecified, and edible-material detail must not be
   inferred beyond the selected record. The generic source is not evidence that
   all watermelon varieties have identical nutrients.
+- Item 38 requires one generic cooked cabbage record that explicitly matches
+  boiled, drained, and without-salt state. A raw green-cabbage record must not
+  be combined with the generic cooked record or used to derive cooked values;
+  unspecified subtype does not assert nutrient equivalence across subtypes.
 - Item 1 and item 2 intentionally form a raw/cooked chicken-breast pair because
   water and cooking yield materially change the per-100-g values. They require
   two exact source records and remain separate identities.
@@ -339,6 +377,10 @@ following are true:
 - Every salt-state claim has exact source support: item 16 remains without salt,
   item 21 remains without added salt, and items 17 and 25 remain unspecified
   rather than being represented as salted or unsalted.
+- Item 38 remains generic cabbage with subtype and color unspecified. Its
+  preferred FDC `169976` source guidance must not be broadened through a
+  subtype-specific canonical name or alias, and does not itself grant manifest
+  approval.
 - Every item has the required four per-100-g values, raw-source evidence,
   database-compatible exact decimals, a valid nutrition digest, and no
   raw/cooked derivation.
