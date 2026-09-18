@@ -6,14 +6,16 @@
 - Batch 02: candidates 6-15 (`source_selection.batch_02.json`)
 - Batch 03: candidates 16-25 (`source_selection.batch_03.json`)
 - Batch 04: candidates 26-35 (`source_selection.batch_04.json`)
+- Batch 05: candidates 36-40 (`source_selection.batch_05.json`)
 
-Source-selection evidence across batches 01-04 now covers exactly 35 of the 40
-starter candidates. All earlier mapping and qualifier gates remain active.
-No nutrients, aliases, or household portions are approved by this coverage,
-which is research evidence only and does not approve or populate any canonical
-manifest item. Before manifest population, later curation must reconcile the
-ripe-and-slightly-ripe scope for candidate 26, the mature-carrot scope for
-candidate 35, and every other recorded material qualifier.
+Source-selection evidence across batches 01-05 now covers exactly 40/40 starter
+candidates. This completes source-selection research only; the
+canonical manifest still intentionally contains zero foods. Completion does
+not mean nutrient curation, portion approval, manifest population, import
+readiness, Supabase deployment, or release readiness. No nutrient quantities,
+aliases, or household portions are approved. All identity, energy-mapping,
+provenance, and portion gates remain active, including every earlier unresolved
+mapping or material-qualifier warning.
 
 ## Status and scope
 
