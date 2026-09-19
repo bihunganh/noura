@@ -1,0 +1,35 @@
+{
+  "fixture_id": "TEST_ONLY_INVALID",
+  "schema_version": 1,
+  "policy_version": "4D3a.v1",
+  "batch_id": "TEST_ONLY_invalid",
+  "candidate_numbers": [1],
+  "created_on": "2026-09-19",
+  "record_type": "nutrient_curation_pre_manifest",
+  "review": {
+    "status": "draft",
+    "disposition": "pending",
+    "reviewer_role": null,
+    "reviewed_at": null,
+    "rationale": "Intentionally invalid synthetic CLI fixture."
+  },
+  "source_selection_ledger": {
+    "path": "data/food_catalog/research/starter_v1/source_selection.batch_01.json",
+    "batch_id": "starter_v1_batch_01"
+  },
+  "archives": [
+    {
+      "dataset": "Foundation Foods",
+      "official_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "release": "April 2026",
+      "bytes": 1,
+      "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "retrieved_on": "2026-09-19",
+      "json_root": "FoundationFoods",
+      "record_type": "FinalFood"
+    }
+  ],
+  "entries": [],
+  "unexpected": true
+}

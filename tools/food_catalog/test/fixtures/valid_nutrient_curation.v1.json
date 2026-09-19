@@ -1,0 +1,209 @@
+{
+  "fixture_id": "TEST_ONLY_SYNTHETIC_NUTRIENTS",
+  "schema_version": 1,
+  "policy_version": "4D3a.v1",
+  "batch_id": "TEST_ONLY_batch_01",
+  "candidate_numbers": [1, 2],
+  "created_on": "2026-09-19",
+  "record_type": "nutrient_curation_pre_manifest",
+  "review": {
+    "status": "draft",
+    "disposition": "pending",
+    "reviewer_role": null,
+    "reviewed_at": null,
+    "rationale": "Synthetic fixture for local policy tests; no production nutrient quantity."
+  },
+  "source_selection_ledger": {
+    "path": "data/food_catalog/research/starter_v1/source_selection.batch_01.json",
+    "batch_id": "starter_v1_batch_01"
+  },
+  "archives": [
+    {
+      "dataset": "Foundation Foods",
+      "official_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "release": "April 2026",
+      "bytes": 469303,
+      "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "retrieved_on": "2026-09-19",
+      "json_root": "FoundationFoods",
+      "record_type": "FinalFood"
+    },
+    {
+      "dataset": "SR Legacy",
+      "official_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "release": "April 2018",
+      "bytes": 13456312,
+      "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "retrieved_on": "2026-09-19",
+      "json_root": "SRLegacyFoods",
+      "record_type": "FinalFood"
+    }
+  ],
+  "entries": [
+    {
+      "candidate_number": 1,
+      "source_selection_candidate_number": 1,
+      "selected_fdc_id": "2646170",
+      "dataset": "Foundation Foods",
+      "exact_usda_description": "Chicken, breast, boneless, skinless, raw",
+      "food_publication_date": "2023-10-26",
+      "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Synthetic direct transcription fixture only."
+      },
+      "canonical_values": {"energy": 110, "protein": 20, "carbohydrate": 0, "fat": 2},
+      "energy_decision": {
+        "selected_id": 2048,
+        "exposed_ids": [2047, 2048],
+        "policy_rule": "dual_specific_2048",
+        "selection_rationale": "Approved NOURA food-specific-factor policy; retain 2047 as alternative.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein", "source_fdc_id": "2646170", "food_nutrient_id": 900001,
+          "nutrient_id": 1003, "nutrient_number": "203", "nutrient_name": "Protein", "unit": "g",
+          "amount_lexeme": "20", "canonical_amount": 20, "basis": "per_100g",
+          "data_points": {"presence": "absent_from_pinned_record"},
+          "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
+          "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
+          "derivation": {"presence": "present", "code": "NC", "description": "Calculated"},
+          "nutrient_source": {"presence": "present", "id": 2, "code": "4", "description": "Calculated or imputed"},
+          "zero_classification": "not_zero", "selected": true, "rationale": "Direct synthetic row."
+        },
+        {
+          "role": "carbohydrate", "source_fdc_id": "2646170", "food_nutrient_id": 900002,
+          "nutrient_id": 1005, "nutrient_number": "205", "nutrient_name": "Carbohydrate, by difference", "unit": "g",
+          "amount_lexeme": "0", "canonical_amount": 0, "basis": "per_100g",
+          "data_points": {"presence": "absent_from_pinned_record"},
+          "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
+          "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
+          "derivation": {"presence": "present", "code": "NC", "description": "Calculated"},
+          "nutrient_source": {"presence": "present", "id": 2, "code": "4", "description": "Calculated or imputed"},
+          "zero_classification": "published_zero_cause_unknown", "selected": true,
+          "rationale": "Synthetic zero; no true-zero claim."
+        },
+        {
+          "role": "fat", "source_fdc_id": "2646170", "food_nutrient_id": 900003,
+          "nutrient_id": 1004, "nutrient_number": "204", "nutrient_name": "Total lipid (fat)", "unit": "g",
+          "amount_lexeme": "2", "canonical_amount": 2, "basis": "per_100g",
+          "data_points": {"presence": "present", "value": 8},
+          "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
+          "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
+          "derivation": {"presence": "present", "code": "A", "description": "Analytical"},
+          "nutrient_source": {"presence": "present", "id": 1, "code": "1", "description": "Analytical or derived from analytical"},
+          "zero_classification": "not_zero", "selected": true, "rationale": "Synthetic row with omitted optional method."
+        },
+        {
+          "role": "energy", "source_fdc_id": "2646170", "food_nutrient_id": 900004,
+          "nutrient_id": 2047, "nutrient_number": "957", "nutrient_name": "Energy (Atwater General Factors)", "unit": "kcal",
+          "amount_lexeme": "100", "canonical_amount": 100, "basis": "per_100g",
+          "data_points": {"presence": "not_applicable"},
+          "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
+          "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
+          "derivation": {"presence": "present", "code": "NC", "description": "Calculated"},
+          "nutrient_source": {"presence": "present", "id": 2, "code": "4", "description": "Calculated or imputed"},
+          "zero_classification": "not_zero", "selected": false,
+          "rationale": "Retained alternative; 2048 selected by approved NOURA policy."
+        },
+        {
+          "role": "energy", "source_fdc_id": "2646170", "food_nutrient_id": 900005,
+          "nutrient_id": 2048, "nutrient_number": "958", "nutrient_name": "Energy (Atwater Specific Factors)", "unit": "kcal",
+          "amount_lexeme": "110", "canonical_amount": 110, "basis": "per_100g",
+          "data_points": {"presence": "not_applicable"},
+          "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
+          "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
+          "derivation": {"presence": "present", "code": "NC", "description": "Calculated"},
+          "nutrient_source": {"presence": "present", "id": 2, "code": "4", "description": "Calculated or imputed"},
+          "zero_classification": "not_zero", "selected": true,
+          "rationale": "Selected by approved NOURA food-specific-factor policy."
+        }
+      ]
+    },
+    {
+      "candidate_number": 2,
+      "source_selection_candidate_number": 2,
+      "selected_fdc_id": "171477",
+      "dataset": "SR Legacy",
+      "exact_usda_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft", "disposition": "pending", "reviewer_role": null,
+        "reviewed_at": null, "rationale": "Synthetic sole-1008 fixture only."
+      },
+      "canonical_values": {"energy": 150, "protein": 25, "carbohydrate": 0, "fat": 5},
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [1008],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal row.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein", "source_fdc_id": "171477", "food_nutrient_id": 900006,
+          "nutrient_id": 1003, "nutrient_number": "203", "nutrient_name": "Protein", "unit": "g",
+          "amount_lexeme": "25", "canonical_amount": 25, "basis": "per_100g",
+          "data_points": {"presence": "present", "value": 16},
+          "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
+          "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
+          "derivation": {"presence": "absent_from_pinned_record"},
+          "nutrient_source": {"presence": "absent_from_pinned_record"},
+          "zero_classification": "not_zero", "selected": true,
+          "rationale": "Synthetic direct row with optional method omitted."
+        },
+        {
+          "role": "carbohydrate", "source_fdc_id": "171477", "food_nutrient_id": 900007,
+          "nutrient_id": 1005, "nutrient_number": "205", "nutrient_name": "Carbohydrate, by difference", "unit": "g",
+          "amount_lexeme": "0", "canonical_amount": 0, "basis": "per_100g",
+          "data_points": {"presence": "present", "value": 0},
+          "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
+          "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
+          "derivation": {"presence": "present", "code": "Z", "description": "Assumed zero"},
+          "nutrient_source": {"presence": "present", "id": 5, "code": "7", "description": "Assumed zero"},
+          "zero_classification": "assumed_zero", "selected": true,
+          "rationale": "Synthetic explicit assumed-zero evidence."
+        },
+        {
+          "role": "fat", "source_fdc_id": "171477", "food_nutrient_id": 900008,
+          "nutrient_id": 1004, "nutrient_number": "204", "nutrient_name": "Total lipid (fat)", "unit": "g",
+          "amount_lexeme": "5", "canonical_amount": 5, "basis": "per_100g",
+          "data_points": {"presence": "present", "value": 16},
+          "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
+          "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
+          "derivation": {"presence": "absent_from_pinned_record"},
+          "nutrient_source": {"presence": "absent_from_pinned_record"},
+          "zero_classification": "not_zero", "selected": true,
+          "rationale": "Synthetic direct row."
+        },
+        {
+          "role": "energy", "source_fdc_id": "171477", "food_nutrient_id": 900009,
+          "nutrient_id": 1008, "nutrient_number": "208", "nutrient_name": "Energy", "unit": "kcal",
+          "amount_lexeme": "150", "canonical_amount": 150, "basis": "per_100g",
+          "data_points": {"presence": "present", "value": 0},
+          "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
+          "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
+          "derivation": {"presence": "present", "code": "NC", "description": "Calculated"},
+          "nutrient_source": {"presence": "present", "id": 2, "code": "4", "description": "Calculated or imputed"},
+          "zero_classification": "not_zero", "selected": true,
+          "rationale": "Sole eligible synthetic energy row."
+        }
+      ]
+    }
+  ]
+}
