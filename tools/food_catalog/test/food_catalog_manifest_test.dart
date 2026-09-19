@@ -35,7 +35,7 @@ void main() {
         normalizer: normalizer,
         allowTestFixtures: true,
         validationDate: DateTime.utc(2026, 9, 4),
-      ).validateDocument(document);
+      ).validateJson(jsonEncode(document));
 
   Set<String> errorCodes(CatalogValidationReport report) => report.diagnostics
       .where(
@@ -71,6 +71,53 @@ void main() {
       'vietnamese': 1,
       'western': 0,
     });
+  });
+
+  test('public manifest API cannot accept an independent lexeme map', () {
+    final source = File(fixturePath).readAsStringSync().replaceFirst(
+      '"fat_per_100g": 1.7778',
+      '"fat_per_100g": 1.23456',
+    );
+    expect(source, contains('"fat_per_100g": 1.23456'));
+    final parsed = jsonDecode(source);
+    final spoofedLexemes = scanJsonNumberLexemes(source, parsed);
+    spoofedLexemes[r'$.items[0].nutrition.fat_per_100g'] = '1.2345';
+    final dynamic validator = FoodCatalogValidator(
+      schema: schema,
+      normalizer: normalizer,
+      allowTestFixtures: true,
+      validationDate: DateTime.utc(2026, 9, 4),
+    );
+    expect(
+      () => validator.validateDocument(parsed, numericLexemes: spoofedLexemes),
+      throwsNoSuchMethodError,
+    );
+  });
+
+  test('manifest exact numbers come from the submitted JSON tokens', () {
+    final source = File(fixturePath).readAsStringSync();
+    final validator = FoodCatalogValidator(
+      schema: schema,
+      normalizer: normalizer,
+      allowTestFixtures: true,
+      validationDate: DateTime.utc(2026, 9, 4),
+    );
+    for (final (token, expected) in const [
+      ('1.23456', 'number.scale_exceeded'),
+      ('1.2345e0', 'number.exponent_forbidden'),
+      ('-0.0000', 'number.negative_zero'),
+    ]) {
+      final submitted = source.replaceFirst(
+        '"fat_per_100g": 1.7778',
+        '"fat_per_100g": $token',
+      );
+      expect(submitted, isNot(source));
+      expect(
+        errorCodes(validator.validateJson(submitted)),
+        contains(expected),
+        reason: 'submitted token: $token',
+      );
+    }
   });
 
   test('versioned JSON schema is strict and matches validator version', () {
@@ -186,7 +233,7 @@ void main() {
       schema: schema,
       normalizer: normalizer,
       validationDate: DateTime.utc(2026, 9, 4),
-    ).validateDocument(fixture());
+    ).validateJson(File(fixturePath).readAsStringSync());
 
     expect(errorCodes(report), contains('fixture.production_forbidden'));
     expect(errorCodes(report), contains('fixture.production_marker_forbidden'));
@@ -269,18 +316,30 @@ void main() {
   });
 
   test('non-finite and string nutrition values are rejected', () {
-    for (final invalid in <Object>[double.nan, double.infinity, '360']) {
-      final document = fixture();
-      final nutrition = (items(document)[0]['nutrition'] as Map)
-          .cast<String, Object?>();
-      nutrition['calories_per_100g'] = invalid;
-
+    final source = File(fixturePath).readAsStringSync();
+    for (final (token, expected) in const [
+      ('NaN', 'number.non_finite'),
+      ('Infinity', 'number.non_finite'),
+      ('-Infinity', 'number.non_finite'),
+      ('"NaN"', 'type.number_required'),
+      ('"360"', 'type.number_required'),
+    ]) {
+      final invalid = source.replaceFirst(
+        '"calories_per_100g": 360',
+        '"calories_per_100g": $token',
+      );
+      expect(invalid, isNot(source));
       expect(
-        errorCodes(validate(document)),
-        contains(
-          invalid is String ? 'type.number_required' : 'number.non_finite',
+        errorCodes(
+          FoodCatalogValidator(
+            schema: schema,
+            normalizer: normalizer,
+            allowTestFixtures: true,
+            validationDate: DateTime.utc(2026, 9, 4),
+          ).validateJson(invalid),
         ),
-        reason: 'invalid value: $invalid',
+        contains(expected),
+        reason: 'invalid value: $token',
       );
     }
   });
@@ -666,7 +725,7 @@ void main() {
         normalizer: normalizer,
         allowTestFixtures: true,
         validationDate: DateTime.utc(2026, 9, 4),
-      ).validateDocument(fixture());
+      ).validateJson(File(fixturePath).readAsStringSync());
       expect(errorCodes(report), contains('schema.keyword_unsupported'));
     });
 
@@ -1145,7 +1204,7 @@ void main() {
         schema: schema,
         normalizer: normalizer,
         validationDate: DateTime.utc(2026, 9, 4),
-      ).validateDocument(marker);
+      ).validateJson(jsonEncode(marker));
       expect(
         errorCodes(production),
         contains('fixture.production_marker_forbidden'),
