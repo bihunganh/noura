@@ -360,10 +360,10 @@
             "presence": "absent_from_pinned_record"
           },
           "derivation": {
-            "presence": "absent_from_pinned_record"
+            "presence": "present_without_details"
           },
           "nutrient_source": {
-            "presence": "absent_from_pinned_record"
+            "presence": "present_empty"
           },
           "zero_classification": "not_zero",
           "selected": true,
@@ -439,10 +439,10 @@
             "presence": "absent_from_pinned_record"
           },
           "derivation": {
-            "presence": "absent_from_pinned_record"
+            "presence": "present_without_details"
           },
           "nutrient_source": {
-            "presence": "absent_from_pinned_record"
+            "presence": "present_empty"
           },
           "zero_classification": "not_zero",
           "selected": true,
@@ -764,10 +764,10 @@
             "presence": "absent_from_pinned_record"
           },
           "derivation": {
-            "presence": "absent_from_pinned_record"
+            "presence": "present_without_details"
           },
           "nutrient_source": {
-            "presence": "absent_from_pinned_record"
+            "presence": "present_empty"
           },
           "zero_classification": "not_zero",
           "selected": true,
@@ -843,10 +843,10 @@
             "presence": "absent_from_pinned_record"
           },
           "derivation": {
-            "presence": "absent_from_pinned_record"
+            "presence": "present_without_details"
           },
           "nutrient_source": {
-            "presence": "absent_from_pinned_record"
+            "presence": "present_empty"
           },
           "zero_classification": "not_zero",
           "selected": true,

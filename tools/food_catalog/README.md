@@ -27,6 +27,23 @@ write a ledger, fetch USDA data, generate SQL, or touch Supabase. It verifies
 ledger/source-selection internal consistency, not the truth of claimed USDA
 amounts, which 4D3b must review against the pinned archives.
 
+Nested USDA metadata has explicit object-presence states. Derivation uses
+`absent_from_pinned_record`, `present_empty`, `present_without_details` (no own
+method fields, but a nested source object exists), or `present` with code and
+description. Nutrient source uses `absent_from_pinned_record`, `not_applicable`
+when the outer object is absent, `present_empty`, or `present` with ID, code,
+and description. The schema and semantic validator reject conflicting states
+and unexpected fields. `metadata.optional_absent` warns about genuinely absent
+optional metadata; `metadata.derivation_empty` and
+`metadata.derivation_details_absent` distinguish empty and detail-free outer
+objects; `metadata.nutrient_source_empty` identifies a present empty source.
+Malformed shapes use `metadata.derivation_shape_invalid` or
+`metadata.source_shape_invalid`; conflicting outer/source states use
+`metadata.source_state_inconsistent`; unknown states use
+`metadata.presence_invalid`. Diagnostics point to the affected object or
+presence field. Local validation checks the ledger's internal claims; 4D3b
+archive review verifies those claims against USDA JSON.
+
 JSON Schema Draft 2020-12 owns structural validation. The Dart semantic layer
 owns database compatibility, exact-decimal conversion, PostgreSQL-equivalent
 identity normalization, provenance, recipe graph, release readiness, waivers,
