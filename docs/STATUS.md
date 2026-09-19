@@ -1,5 +1,14 @@
 # Project Status
 
+- Milestone **4D3a - USDA nutrient-curation policy and local validation** has
+  an approved NOURA 2048-first dual-energy rule and explicit published-zero
+  classification. The schema, CLI, fixtures, and tests are local infrastructure
+  only. Production nutrient curation remains **0/40** and the canonical
+  foundation manifest remains **0 foods**. No food is approved, imported,
+  deployed, or release-ready. 4D3b must verify the pinned USDA archives and
+  curate reviewed batches; 4D3c may then populate the manifest from approved
+  evidence. Supabase work needs separate authorization.
+
 - Milestone **4B2a - Food Search and Custom-Food RPCs** is implemented on
   `feat/milestone-4b-food-rpcs`. The 4B1 schema and original 4B2a
   search/custom-food RPC migrations were applied and VERIFIED. The corrective

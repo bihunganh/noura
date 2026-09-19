@@ -336,10 +336,10 @@ rule is therefore a required manual 4D2 review gate, not a claim about current
 validator enforcement.
 
 The chosen FDC record may expose more than one energy calculation or nutrient
-method. 4D2 must document a consistent field-selection rule and retain the exact
-FDC nutrient identifiers used in auditable research evidence; it must not
-silently choose whichever value is most convenient. `nutrition_digest` must then
-match the repository's canonical key/version/four-nutrient digest.
+method. The approved 4D3a rule below governs selection and retains the exact
+FDC nutrient identifiers in auditable evidence; it must not silently choose
+whichever value is most convenient. `nutrition_digest` must then match the
+repository's canonical key/version/four-nutrient digest.
 
 The validator calculates macro energy as carbohydrate grams multiplied by
 4 kcal/g, plus protein grams multiplied by 4 kcal/g, plus fat grams multiplied
@@ -357,6 +357,68 @@ sensitive-data, or otherwise prohibited derivation errors.
 
 This starter catalog is for consumer food logging and does not claim medical,
 diagnostic, laboratory, or clinical-diet suitability.
+
+## Milestone 4D3a: approved USDA nutrient-curation policy
+
+4D3a creates policy and local validation infrastructure only. It does not approve
+any nutrient quantity or change the zero-food canonical manifest. For the
+starter USDA batch, the earlier per-serving conversion allowance above is not
+used in 4D3b: only direct transcription of one selected USDA record, already on
+an edible per-100-g basis, is eligible. Cross-record substitution, recipe or
+raw-to-cooked derivation, interpolation, and macro-derived canonical energy
+remain prohibited. Later expansion needs a separately reviewed policy.
+
+USDA-explicit facts: nutrient 2047 is calculated with Atwater general factors
+(protein 4, fat 9, carbohydrate 4 kcal/g); 2048 uses food-specific Atwater
+factors; legacy 1008 is Energy and may have record-specific derivation. USDA
+describes both new energy measures and leaves the choice to the data user. Its
+October 2020 Foundation display change did not erase historical 1008 rows from
+the pinned Foundation JSON. The source `foodNutrient.amount` is per 100 g and
+uses the nested nutrient unit. A missing nutrient is not a reported zero.
+USDA's Foundation LOQ documentation also explains why a published zero need
+not prove chemical absence. Sources: [Foundation Foods documentation](https://fdc.nal.usda.gov/Foundation_Foods_Documentation/),
+[energy FAQ](https://fdc.nal.usda.gov/faq/), [SR Legacy documentation](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Legacy_Doc.pdf),
+[Download Field Descriptions](https://fdc.nal.usda.gov/docs/Download_Field_Descriptions_Oct2020.pdf),
+and [USDA Handbook 74](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/Classics/ah74.pdf).
+
+Approved NOURA decisions, not USDA requirements:
+
+- Use 1008 when it is the sole eligible kcal row, including historical
+  Foundation foods; use sole 2047 or sole 2048 when those are the only eligible
+  rows. When 2047 and 2048 coexist without 1008, select 2048 for its
+  food-specific factors and retain the full 2047 row and its exclusion reason.
+  Any 1008/newer-ID mixture, duplicate required nutrient ID, missing energy, or
+  other combination blocks curation. Never choose by closeness to 4/4/9.
+- Accept published numeric zero exactly. Use `assumed_zero` only with explicit
+  supporting USDA derivation/source evidence; otherwise a zero is
+  `published_zero_cause_unknown`. Neither means proven chemical absence. A
+  missing required amount blocks curation. Accepted unknown-cause zeros remain
+  visible and emit a warning, without per-row policy approval.
+- Preserve the exact *published JSON* numeric lexeme as evidence; it is not
+  hidden laboratory precision. Use exact-decimal arithmetic, no exponent or
+  negative zero, no binary-float calculation, and no silent rounding above four
+  fractional places for manifest-bound values. Display rounding cannot alter
+  the ledger or canonical value. The 4/4/9 comparison remains a warning when
+  it exceeds `max(35% of selected energy, 50 kcal)`.
+- Direct transcription of all four selected nutrients from one food keeps
+  `nutrition_estimated: false`. USDA's per-nutrient calculated, estimated,
+  imputed, or analytical classification belongs in nutrient evidence and does
+  not automatically turn this NOURA item flag on.
+
+The individual food `publicationDate`, the downloadable dataset release, and
+NOURA's actual retrieval date are distinct. Map them respectively to
+`source.publication_date`, `source.version`, and `source.retrieved_on` at the
+later manifest step; bind the exact archive filename, size, and SHA-256 in the
+curation ledger. USDA references: [downloads](https://fdc.nal.usda.gov/download-datasets/),
+[Help: Dates](https://fdc.nal.usda.gov/help/), and
+[Update Log](https://fdc.nal.usda.gov/log/).
+
+The pinned JSON may omit optional derivation/statistical fields, and its
+absence does not justify inventing them. No general USDA duplicate-row
+tie-break or zero/LOQ reconstruction rule is established for these files;
+duplicates block and an unexplained published zero retains its explicit
+unknown-cause class. The 4D3a schema and validator document and enforce these
+boundaries before 4D3b reopens the pinned archives for real nutrient curation.
 
 ## Source provenance and portions
 
