@@ -10,6 +10,23 @@ dart run bin/validate_food_catalog.dart ../../data/food_catalog/manifest.v1.json
 dart test
 ```
 
+Milestone 4D3a adds a separate read-only pre-manifest nutrient-curation
+validator. Run it with **explicit** local paths, from this package directory:
+
+```text
+dart run bin/validate_nutrient_curation.dart --schema ../../data/food_catalog/research/starter_v1/nutrient_curation.v1.schema.json --ledger <nutrient-ledger.json> --source-selection ../../data/food_catalog/research/starter_v1/source_selection.batch_01.json
+```
+
+For the clearly marked synthetic fixture only, add `--allow-test-fixtures` and
+use `test/fixtures/valid_nutrient_curation.v1.json` as `--ledger`. The fixture
+uses synthetic nutrient amounts bound to the existing batch-01 source-selection
+identity evidence; no production nutrient amount is implied. The invalid
+fixture exits nonzero. The command prints only severity, stable code, and JSON
+pointer, never nutrient values or submitted text; it reads files but does not
+write a ledger, fetch USDA data, generate SQL, or touch Supabase. It verifies
+ledger/source-selection internal consistency, not the truth of claimed USDA
+amounts, which 4D3b must review against the pinned archives.
+
 JSON Schema Draft 2020-12 owns structural validation. The Dart semantic layer
 owns database compatibility, exact-decimal conversion, PostgreSQL-equivalent
 identity normalization, provenance, recipe graph, release readiness, waivers,

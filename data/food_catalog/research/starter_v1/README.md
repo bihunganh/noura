@@ -23,13 +23,15 @@ The 40/40 selections remain research evidence, not approved manifest entries.
 Source-distinguishing qualifiers remain binding and must enter the canonical
 identity or receive an explicit reviewed disposition; absent qualifiers remain
 unspecified. Identity reconciliation is required before manifest population.
-Records must not be combined, default portions remain unapproved, and energy
-mapping remains unresolved. A waiver cannot erase an identity mismatch.
+Records must not be combined and default portions remain unapproved. Milestone
+4D3a approves a NOURA energy-selection rule and published-zero policy, but no
+production nutrient row has been curated or approved. A waiver cannot erase an
+identity mismatch.
 
 Future work must proceed in this order:
 
 1. Final identity and qualifier disposition.
-2. Energy-field mapping policy.
+2. Energy-field mapping policy (approved in 4D3a; enforce before curation).
 3. Nutrient-value curation.
 4. Provenance/evidence binding.
 5. Default-portion review.
@@ -97,6 +99,15 @@ amounts.
 
 This process needs no API key and makes no network request other than obtaining
 the two public archives from the official USDA host.
+
+## 4D3a boundary
+
+The closed `nutrient_curation.v1.schema.json` and local validator are 4D3a
+infrastructure, not nutrient evidence. Production nutrient curation remains
+0/40. In 4D3b, re-open only the two pinned official archives, verify their
+identities, and prepare reviewed batches. In 4D3c, populate the canonical
+manifest only from approved 4D3b evidence. No item is approved, imported,
+deployed, or release-ready. Supabase remains separately authorized.
 
 ## Relationship to the manifest contract
 

@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:noura:food-catalog:nutrient-curation:v1",
+  "title": "NOURA USDA starter nutrient curation ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_version",
+    "batch_id",
+    "candidate_numbers",
+    "created_on",
+    "record_type",
+    "review",
+    "source_selection_ledger",
+    "archives",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "policy_version": { "const": "4D3a.v1" },
+    "batch_id": { "$ref": "#/$defs/nonEmptyString" },
+    "candidate_numbers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "uniqueItems": true,
+      "items": { "type": "integer", "minimum": 1, "maximum": 40 }
+    },
+    "created_on": { "$ref": "#/$defs/date" },
+    "record_type": { "const": "nutrient_curation_pre_manifest" },
+    "review": { "$ref": "#/$defs/review" },
+    "source_selection_ledger": { "$ref": "#/$defs/selectionLedger" },
+    "archives": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/archive" }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "fixture_id": { "type": "string", "pattern": "^TEST_ONLY[A-Za-z0-9_-]*$" }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "disposition", "reviewer_role", "reviewed_at", "rationale"],
+      "properties": {
+        "status": { "enum": ["draft", "reviewed"] },
+        "disposition": { "enum": ["pending", "accepted", "changes_required"] },
+        "reviewer_role": { "type": ["string", "null"], "maxLength": 80 },
+        "reviewed_at": { "type": ["string", "null"], "maxLength": 40 },
+        "rationale": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "selectionLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "batch_id"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^data/food_catalog/research/starter_v1/source_selection\\.batch_0[1-5]\\.json$"
+        },
+        "batch_id": { "type": "string", "pattern": "^starter_v1_batch_0[1-5]$" }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset",
+        "official_url",
+        "filename",
+        "release",
+        "bytes",
+        "sha256",
+        "retrieved_on",
+        "json_root",
+        "record_type"
+      ],
+      "properties": {
+        "dataset": { "enum": ["Foundation Foods", "SR Legacy"] },
+        "official_url": { "type": "string", "pattern": "^https://fdc\\.nal\\.usda\\.gov/fdc-datasets/" },
+        "filename": { "$ref": "#/$defs/nonEmptyString" },
+        "release": { "enum": ["April 2026", "April 2018"] },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "retrieved_on": { "$ref": "#/$defs/date" },
+        "json_root": { "enum": ["FoundationFoods", "SRLegacyFoods"] },
+        "record_type": { "const": "FinalFood" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_number",
+        "source_selection_candidate_number",
+        "selected_fdc_id",
+        "dataset",
+        "exact_usda_description",
+        "food_publication_date",
+        "archive_sha256",
+        "basis",
+        "transformation_mode",
+        "nutrition_estimated",
+        "curation_status",
+        "review",
+        "canonical_values",
+        "energy_decision",
+        "nutrients"
+      ],
+      "properties": {
+        "candidate_number": { "type": "integer", "minimum": 1, "maximum": 40 },
+        "source_selection_candidate_number": { "type": "integer", "minimum": 1, "maximum": 40 },
+        "selected_fdc_id": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+        "dataset": { "enum": ["Foundation Foods", "SR Legacy"] },
+        "exact_usda_description": { "$ref": "#/$defs/nonEmptyString" },
+        "food_publication_date": { "$ref": "#/$defs/date" },
+        "archive_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "basis": { "const": "per_100g" },
+        "transformation_mode": { "const": "direct_transcription" },
+        "nutrition_estimated": { "const": false },
+        "curation_status": { "enum": ["draft", "reviewed"] },
+        "review": { "$ref": "#/$defs/review" },
+        "canonical_values": { "$ref": "#/$defs/canonicalValues" },
+        "energy_decision": { "$ref": "#/$defs/energyDecision" },
+        "nutrients": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/nutrientRow" }
+        }
+      }
+    },
+    "canonicalValues": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["energy", "protein", "carbohydrate", "fat"],
+      "properties": {
+        "energy": { "type": "number", "minimum": 0, "maximum": 2000 },
+        "protein": { "type": "number", "minimum": 0, "maximum": 100 },
+        "carbohydrate": { "type": "number", "minimum": 0, "maximum": 100 },
+        "fat": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "energyDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selected_id", "exposed_ids", "policy_rule", "selection_rationale", "manual_review_required"],
+      "properties": {
+        "selected_id": { "enum": [1008, 2047, 2048] },
+        "exposed_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "enum": [1008, 2047, 2048] }
+        },
+        "policy_rule": { "enum": ["sole_1008", "sole_2047", "sole_2048", "dual_specific_2048"] },
+        "selection_rationale": { "$ref": "#/$defs/nonEmptyString" },
+        "manual_review_required": { "type": "boolean" }
+      }
+    },
+    "nutrientRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "source_fdc_id",
+        "food_nutrient_id",
+        "nutrient_id",
+        "nutrient_number",
+        "nutrient_name",
+        "unit",
+        "amount_lexeme",
+        "canonical_amount",
+        "basis",
+        "data_points",
+        "min",
+        "max",
+        "median",
+        "footnote",
+        "derivation",
+        "nutrient_source",
+        "zero_classification",
+        "selected",
+        "rationale"
+      ],
+      "properties": {
+        "role": { "enum": ["energy", "protein", "carbohydrate", "fat"] },
+        "source_fdc_id": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+        "food_nutrient_id": { "type": "integer", "minimum": 1 },
+        "nutrient_id": { "enum": [1003, 1004, 1005, 1008, 2047, 2048] },
+        "nutrient_number": { "type": "string", "pattern": "^[0-9]+$" },
+        "nutrient_name": { "$ref": "#/$defs/nonEmptyString" },
+        "unit": { "enum": ["g", "kcal"] },
+        "amount_lexeme": { "type": "string", "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$" },
+        "canonical_amount": { "type": "number", "minimum": 0 },
+        "basis": { "const": "per_100g" },
+        "data_points": { "$ref": "#/$defs/optionalCount" },
+        "min": { "$ref": "#/$defs/optionalAmount" },
+        "max": { "$ref": "#/$defs/optionalAmount" },
+        "median": { "$ref": "#/$defs/optionalAmount" },
+        "footnote": { "$ref": "#/$defs/optionalText" },
+        "derivation": { "$ref": "#/$defs/derivation" },
+        "nutrient_source": { "$ref": "#/$defs/nutrientSource" },
+        "zero_classification": { "enum": ["not_zero", "assumed_zero", "published_zero_cause_unknown"] },
+        "selected": { "type": "boolean" },
+        "rationale": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "optionalCount": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence", "value"],
+          "properties": {
+            "presence": { "const": "present" },
+            "value": { "type": "integer", "minimum": 0 }
+          }
+        }
+      ]
+    },
+    "optionalAmount": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence", "value_lexeme"],
+          "properties": {
+            "presence": { "const": "present" },
+            "value_lexeme": { "type": "string", "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$" }
+          }
+        }
+      ]
+    },
+    "optionalText": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence", "value"],
+          "properties": {
+            "presence": { "const": "present" },
+            "value": { "$ref": "#/$defs/nonEmptyString" }
+          }
+        }
+      ]
+    },
+    "absentMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["presence"],
+      "properties": {
+        "presence": { "enum": ["absent_from_pinned_record", "not_applicable"] }
+      }
+    },
+    "derivation": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence", "code", "description"],
+          "properties": {
+            "presence": { "const": "present" },
+            "code": { "$ref": "#/$defs/nonEmptyString" },
+            "description": { "$ref": "#/$defs/nonEmptyString" }
+          }
+        }
+      ]
+    },
+    "nutrientSource": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence", "id", "code", "description"],
+          "properties": {
+            "presence": { "const": "present" },
+            "id": { "type": "integer", "minimum": 1 },
+            "code": { "$ref": "#/$defs/nonEmptyString" },
+            "description": { "$ref": "#/$defs/nonEmptyString" }
+          }
+        }
+      ]
+    }
+  }
+}

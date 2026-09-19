@@ -93,6 +93,9 @@ final class FoodCatalogValidator {
   final DateTime validationDate;
 
   CatalogValidationReport validateJson(String source) {
+    final (sourceNumberTokens, hasNonFiniteToken) = _scanSourceNumberTokens(
+      source,
+    );
     Object? document;
     try {
       document = jsonDecode(source);
@@ -101,7 +104,7 @@ final class FoodCatalogValidator {
         diagnostics: [
           CatalogDiagnostic(
             severity: CatalogDiagnosticSeverity.error,
-            code: 'json.invalid',
+            code: hasNonFiniteToken ? 'number.non_finite' : 'json.invalid',
             path: r'$',
           ),
         ],
@@ -113,6 +116,13 @@ final class FoodCatalogValidator {
     final lexemes = <String, String>{};
     try {
       lexemes.addAll(scanJsonNumberLexemes(source, document));
+      final mappedTokens = lexemes.values.toList();
+      if (mappedTokens.length != sourceNumberTokens.length ||
+          Iterable<int>.generate(
+            mappedTokens.length,
+          ).any((index) => mappedTokens[index] != sourceNumberTokens[index])) {
+        throw const FormatException('JSON numeric lexeme traversal mismatch.');
+      }
     } on FormatException {
       return CatalogValidationReport(
         diagnostics: const [
@@ -127,12 +137,12 @@ final class FoodCatalogValidator {
         releaseReady: false,
       );
     }
-    return validateDocument(document, numericLexemes: lexemes);
+    return _validateDocument(document, numericLexemes: lexemes);
   }
 
-  CatalogValidationReport validateDocument(
+  CatalogValidationReport _validateDocument(
     Object? document, {
-    Map<String, String> numericLexemes = const {},
+    required Map<String, String> numericLexemes,
   }) {
     final state = _ValidationState(
       numericLexemes: numericLexemes,
@@ -1970,6 +1980,67 @@ bool? _boolean(Object? value, String path, _ValidationState state) {
   return null;
 }
 
+(List<String>, bool) _scanSourceNumberTokens(String source) {
+  final tokens = <String>[];
+  var hasNonFiniteToken = false;
+  var index = 0;
+  while (index < source.length) {
+    final unit = source.codeUnitAt(index);
+    if (unit == 0x22) {
+      index += 1;
+      while (index < source.length) {
+        final current = source.codeUnitAt(index++);
+        if (current == 0x5c) {
+          index += 1;
+        } else if (current == 0x22) {
+          break;
+        }
+      }
+      continue;
+    }
+    final before =
+        index == 0 || _jsonTokenBoundary(source.codeUnitAt(index - 1));
+    var matchedNonFinite = false;
+    if (before) {
+      for (final literal in const ['-Infinity', 'Infinity', 'NaN']) {
+        final afterIndex = index + literal.length;
+        if (source.startsWith(literal, index) &&
+            (afterIndex == source.length ||
+                _jsonTokenBoundary(source.codeUnitAt(afterIndex)))) {
+          hasNonFiniteToken = true;
+          matchedNonFinite = true;
+          index = afterIndex;
+          break;
+        }
+      }
+      if (matchedNonFinite) continue;
+    }
+    if (unit != 0x2d && (unit < 0x30 || unit > 0x39)) {
+      index += 1;
+      continue;
+    }
+    final start = index++;
+    while (index < source.length &&
+        RegExp(r'[0-9.eE+\-]').hasMatch(source[index])) {
+      index += 1;
+    }
+    tokens.add(source.substring(start, index));
+  }
+  return (tokens, hasNonFiniteToken);
+}
+
+bool _jsonTokenBoundary(int code) =>
+    code == 0x20 ||
+    code == 0x09 ||
+    code == 0x0a ||
+    code == 0x0d ||
+    code == 0x3a ||
+    code == 0x2c ||
+    code == 0x5b ||
+    code == 0x5d ||
+    code == 0x7b ||
+    code == 0x7d;
+
 ExactDecimal? _exactNumber(
   Object? value,
   String path,
@@ -1982,7 +2053,15 @@ ExactDecimal? _exactNumber(
     }
     return null;
   }
-  final lexeme = state.numericLexemes[path] ?? value.toString();
+  final lexeme = state.numericLexemes[path];
+  if (lexeme == null) {
+    state.error(
+      'json.numeric_lexeme_invalid',
+      path,
+      'JSON number has no matching source lexeme.',
+    );
+    return null;
+  }
   if (lexeme.length > 80) {
     state.error(
       'number.precision_overflow',

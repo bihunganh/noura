@@ -70,6 +70,12 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.
+- **4D3a USDA nutrient-curation foundation:** Approved policy, closed ledger
+  schema, and local read-only validation only. Production nutrient curation is
+  0/40 and the canonical manifest remains empty. 4D3b will verify the two
+  pinned USDA archives and prepare reviewed nutrient batches; 4D3c may
+  populate the manifest only from approved evidence. Import and Supabase work
+  remain separately gated.
 - **Boundaries:** AI image recognition, barcode scanning, recipes, restaurant
   integration, activity-calorie adjustment, and production food API integration
   remain outside Milestone 4.

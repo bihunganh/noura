@@ -4,6 +4,11 @@
 Milestone 4C. It intentionally contains zero production items during the local
 manifest-foundation phase. It is not approved or import-ready.
 
+Milestone 4D3a adds a separate closed, pre-manifest USDA nutrient-curation
+ledger contract under `research/starter_v1`. It establishes policy and local
+validation only: production nutrient curation remains 0/40, manifest foods
+remain 0, and no item is approved, imported, deployed, or release-ready.
+
 The contract is defined by `manifest.v1.schema.json` and enforced more strictly
 by the isolated package command
 `cd tools/food_catalog && dart run bin/validate_food_catalog.dart`. The validator is fail-closed:
