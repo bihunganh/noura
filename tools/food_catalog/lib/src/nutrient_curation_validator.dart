@@ -98,6 +98,9 @@ final class NutrientCurationValidator {
     required String sourceSelectionPath,
   }) {
     final state = _State();
+    // Capture number tokens from the submitted source before decoding it. The
+    // decoded tree is used only to attach paths to these exact source tokens.
+    final sourceNumberTokens = _scanSourceNumberTokens(ledgerSource);
     Object? ledger;
     Object? sourceSelection;
     try {
@@ -106,6 +109,7 @@ final class NutrientCurationValidator {
       state.error('json.invalid', '/');
       return NutrientCurationReport(state.diagnostics);
     }
+    state.document = ledger;
     try {
       sourceSelection = jsonDecode(sourceSelectionSource);
     } on FormatException {
@@ -115,6 +119,13 @@ final class NutrientCurationValidator {
     Map<String, String> lexemes;
     try {
       lexemes = scanJsonNumberLexemes(ledgerSource, ledger);
+      final mappedTokens = lexemes.values.toList();
+      if (mappedTokens.length != sourceNumberTokens.length ||
+          Iterable<int>.generate(
+            mappedTokens.length,
+          ).any((index) => mappedTokens[index] != sourceNumberTokens[index])) {
+        throw const FormatException('JSON numeric lexeme traversal mismatch.');
+      }
     } on FormatException {
       state.error('json.numeric_lexeme_invalid', '/');
       return NutrientCurationReport(state.diagnostics);
@@ -131,7 +142,7 @@ final class NutrientCurationValidator {
         state.error('decimal.negative_amount', pointer);
       }
     }
-    return validateDocument(
+    return _validateDocument(
       ledger,
       sourceSelection: sourceSelection,
       sourceSelectionPath: sourceSelectionPath,
@@ -140,14 +151,15 @@ final class NutrientCurationValidator {
     );
   }
 
-  NutrientCurationReport validateDocument(
+  NutrientCurationReport _validateDocument(
     Object? ledger, {
     required Object? sourceSelection,
     required String sourceSelectionPath,
     required Map<String, String> numericLexemes,
     List<NutrientCurationDiagnostic> initialDiagnostics = const [],
   }) {
-    final state = _State()..diagnostics.addAll(initialDiagnostics);
+    final state = _State(document: ledger)
+      ..diagnostics.addAll(initialDiagnostics);
     try {
       JsonSchema.fromJson(schema).validate(ledger);
     } on JsonSchemaValidationException catch (error) {
@@ -182,8 +194,10 @@ final class NutrientCurationValidator {
       'entries',
       'fixture_id',
     }, state);
-    if (root['schema_version'] != schemaVersion ||
-        root['policy_version'] != policyVersion) {
+    if (root['schema_version'] != schemaVersion) {
+      state.error('policy.version_invalid', '/schema_version');
+    }
+    if (root['policy_version'] != policyVersion) {
       state.error('policy.version_invalid', '/policy_version');
     }
     if (root.containsKey('fixture_id')) {
@@ -365,13 +379,18 @@ final class NutrientCurationValidator {
     _State state,
   ) {
     final number = entry['candidate_number'];
-    if (selection == null ||
-        entry['source_selection_candidate_number'] != number) {
+    if (selection == null) {
       state.error(
         'source_selection.candidate_mismatch',
         '$path/candidate_number',
       );
     } else {
+      if (entry['source_selection_candidate_number'] != number) {
+        state.error(
+          'source_selection.candidate_mismatch',
+          '$path/source_selection_candidate_number',
+        );
+      }
       if (entry['selected_fdc_id'] != selection['selected_fdc_id']) {
         state.error('source_selection.fdc_mismatch', '$path/selected_fdc_id');
         final alternatives = selection['rejected_alternatives'];
@@ -464,7 +483,7 @@ final class NutrientCurationValidator {
     for (final role in const ['protein', 'carbohydrate', 'fat']) {
       final roleRows = byRole[role] ?? const <Map<String, Object?>>[];
       if (roleRows.length != 1 || roleRows.singleOrNull?['selected'] != true) {
-        state.error('nutrient.required_missing', '$path/nutrients/$role');
+        state.error('nutrient.required_missing', '$path/nutrients');
       }
     }
     final decision = _map(entry['energy_decision']);
@@ -741,9 +760,12 @@ final class NutrientCurationValidator {
     } else if (expected == null || ids.length != set.length) {
       state.error('energy.combination_invalid', '$path/nutrients');
     }
-    if (decision['selected_id'] != expected ||
-        decision['policy_rule'] != rule) {
+    if (decision['selected_id'] != expected) {
       state.error('energy.selected_id_incorrect', '$decisionPath/selected_id');
+    }
+    if (decision['policy_rule'] != rule) {
+      // Retain the established decision-mismatch code; report the actual field.
+      state.error('energy.selected_id_incorrect', '$decisionPath/policy_rule');
     }
     final exposed = decision['exposed_ids'];
     if (exposed is! List ||
@@ -810,6 +832,37 @@ final class NutrientCurationValidator {
   static Map<String, Object?>? _map(Object? value) => value is Map
       ? value.map((key, value) => MapEntry(key.toString(), value))
       : null;
+
+  static List<String> _scanSourceNumberTokens(String source) {
+    final tokens = <String>[];
+    var index = 0;
+    while (index < source.length) {
+      final unit = source.codeUnitAt(index);
+      if (unit == 0x22) {
+        index += 1;
+        while (index < source.length) {
+          final current = source.codeUnitAt(index++);
+          if (current == 0x5c) {
+            index += 1;
+          } else if (current == 0x22) {
+            break;
+          }
+        }
+        continue;
+      }
+      if (unit != 0x2d && (unit < 0x30 || unit > 0x39)) {
+        index += 1;
+        continue;
+      }
+      final start = index++;
+      while (index < source.length &&
+          RegExp(r'[0-9.eE+\-]').hasMatch(source[index])) {
+        index += 1;
+      }
+      tokens.add(source.substring(start, index));
+    }
+    return tokens;
+  }
 
   static ExactDecimal? _decimal(String lexeme) {
     try {
@@ -1002,13 +1055,52 @@ final class _NutrientIdentity {
 }
 
 final class _State {
+  _State({this.document});
+
+  Object? document;
   final diagnostics = <NutrientCurationDiagnostic>[];
 
   void error(String code, String path) => diagnostics.add(
-    NutrientCurationDiagnostic(NutrientCurationSeverity.error, code, path),
+    NutrientCurationDiagnostic(
+      NutrientCurationSeverity.error,
+      code,
+      _existingPointer(path),
+    ),
   );
 
   void warning(String code, String path) => diagnostics.add(
-    NutrientCurationDiagnostic(NutrientCurationSeverity.warning, code, path),
+    NutrientCurationDiagnostic(
+      NutrientCurationSeverity.warning,
+      code,
+      _existingPointer(path),
+    ),
   );
+
+  String _existingPointer(String path) {
+    if (path == '/' || !path.startsWith('/')) return '/';
+    Object? node = document;
+    final existing = <String>[];
+    for (final encoded in path.substring(1).split('/')) {
+      // Redacted unknown-property placeholders must resolve to their parent.
+      if (encoded == '<field>' || RegExp(r'~(?![01])').hasMatch(encoded)) break;
+      final token = encoded.replaceAll('~1', '/').replaceAll('~0', '~');
+      if (node is Map) {
+        if (!node.containsKey(token)) break;
+        node = node[token];
+      } else if (node is List) {
+        final index = int.tryParse(token);
+        if (index == null ||
+            index < 0 ||
+            index >= node.length ||
+            index.toString() != token) {
+          break;
+        }
+        node = node[index];
+      } else {
+        break;
+      }
+      existing.add(token.replaceAll('~', '~0').replaceAll('/', '~1'));
+    }
+    return existing.isEmpty ? '/' : '/${existing.join('/')}';
+  }
 }

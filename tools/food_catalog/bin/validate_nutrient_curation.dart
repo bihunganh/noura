@@ -9,6 +9,10 @@ void main(List<String> arguments) {
   for (var i = 0; i < arguments.length; i++) {
     final arg = arguments[i];
     if (arg == '--allow-test-fixtures') {
+      if (allowTestFixtures) {
+        _usage();
+        return;
+      }
       allowTestFixtures = true;
       continue;
     }
@@ -63,6 +67,7 @@ void main(List<String> arguments) {
 }
 
 void _usage() {
+  stderr.writeln('ERROR arguments.invalid /');
   stderr.writeln(
     'Usage: dart run bin/validate_nutrient_curation.dart '
     '--schema <schema.json> --ledger <ledger.json> '

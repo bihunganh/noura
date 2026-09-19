@@ -19,6 +19,12 @@ void main() {
   Map<String, dynamic> document() => jsonDecode(valid) as Map<String, dynamic>;
   Map<String, dynamic> selectionDocument() =>
       jsonDecode(selection) as Map<String, dynamic>;
+  String proteinAmountJson(String sourceLexeme, String canonicalLexeme) => valid
+      .replaceFirst('"protein": 20,', '"protein": $canonicalLexeme,')
+      .replaceFirst(
+        '"amount_lexeme": "20", "canonical_amount": 20,',
+        '"amount_lexeme": "$sourceLexeme", "canonical_amount": $canonicalLexeme,',
+      );
   Map<String, dynamic> entry(Map<String, dynamic> root, int index) =>
       (root['entries'] as List)[index] as Map<String, dynamic>;
   List<dynamic> rows(Map<String, dynamic> item) => item['nutrients'] as List;
@@ -188,6 +194,23 @@ void main() {
     });
   });
 
+  test('energy policy-rule diagnostic points to the policy rule', () {
+    final root = document();
+    (entry(root, 0)['energy_decision'] as Map<String, dynamic>)['policy_rule'] =
+        'sole_2048';
+    final report = check(root);
+    expect(
+      report.diagnostics,
+      contains(
+        predicate<NutrientCurationDiagnostic>(
+          (d) =>
+              d.code == 'energy.selected_id_incorrect' &&
+              d.path == '/entries/0/energy_decision/policy_rule',
+        ),
+      ),
+    );
+  });
+
   test('omitting the dual alternative blocks', () {
     expectError('energy.alternative_missing', (root, _) {
       rows(
@@ -210,6 +233,29 @@ void main() {
       rows(item).add(mixed);
     });
   });
+
+  for (final keep2048 in [false, true]) {
+    test(
+      keep2048 ? '1008 plus 2047 plus 2048 blocks' : '1008 plus 2047 blocks',
+      () {
+        final root = document();
+        final item = entry(root, 0);
+        final legacy =
+            jsonDecode(jsonEncode(row(entry(root, 1), 1008)))
+                as Map<String, dynamic>;
+        legacy['source_fdc_id'] = item['selected_fdc_id'];
+        legacy['food_nutrient_id'] = 900010;
+        legacy['selected'] = false;
+        if (!keep2048) {
+          rows(item).removeWhere(
+            (r) => (r as Map<String, dynamic>)['nutrient_id'] == 2048,
+          );
+        }
+        rows(item).add(legacy);
+        expect(errors(check(root)), contains('energy.legacy_mixed'));
+      },
+    );
+  }
 
   test('no eligible energy blocks', () {
     expectError('energy.combination_invalid', (root, _) {
@@ -260,6 +306,23 @@ void main() {
     });
   });
 
+  test('missing nutrient reports the array parent, not a fictitious index', () {
+    final root = document();
+    rows(
+      entry(root, 1),
+    ).removeWhere((r) => (r as Map<String, dynamic>)['nutrient_id'] == 1004);
+    expect(
+      check(root).diagnostics,
+      contains(
+        predicate<NutrientCurationDiagnostic>(
+          (d) =>
+              d.code == 'nutrient.required_missing' &&
+              d.path == '/entries/1/nutrients',
+        ),
+      ),
+    );
+  });
+
   test('missing amount is not converted to zero', () {
     expectError('nutrient.amount_missing', (root, _) {
       row(entry(root, 1), 1005).remove('amount_lexeme');
@@ -290,6 +353,21 @@ void main() {
     });
   }
 
+  test('row-specific diagnostics retain numeric array indexes', () {
+    final root = document();
+    row(entry(root, 0), 1003)['unit'] = 'kcal';
+    expect(
+      check(root).diagnostics,
+      contains(
+        predicate<NutrientCurationDiagnostic>(
+          (d) =>
+              d.code == 'nutrient.unit_invalid' &&
+              d.path == '/entries/0/nutrients/0/unit',
+        ),
+      ),
+    );
+  });
+
   test('macro-derived canonical energy blocks', () {
     expectError('energy.macro_derived', (root, _) {
       (entry(root, 0)['canonical_values'] as Map<String, dynamic>)['energy'] =
@@ -310,6 +388,21 @@ void main() {
     expectError('source_selection.fdc_mismatch', (root, _) {
       entry(root, 0)['selected_fdc_id'] = '171077';
     });
+  });
+
+  test('selection-candidate mismatch points to its actual field', () {
+    final root = document();
+    entry(root, 0)['source_selection_candidate_number'] = 2;
+    expect(
+      check(root).diagnostics,
+      contains(
+        predicate<NutrientCurationDiagnostic>(
+          (d) =>
+              d.code == 'source_selection.candidate_mismatch' &&
+              d.path == '/entries/0/source_selection_candidate_number',
+        ),
+      ),
+    );
   });
 
   test('a rejected source alternative cannot be promoted as selected', () {
@@ -363,6 +456,64 @@ void main() {
     expect(check(root).isValid, isTrue);
     row(entry(root, 0), 1003)['amount_lexeme'] = '20.1';
     expect(errors(check(root)), contains('decimal.source_canonical_mismatch'));
+  });
+
+  test('0.1 and 0.10 source lexemes are exactly equivalent', () {
+    final oneDigit = proteinAmountJson('0.1', '0.1');
+    final twoDigits = proteinAmountJson('0.10', '0.1');
+    expect(oneDigit, contains('"amount_lexeme": "0.1"'));
+    expect(twoDigits, contains('"amount_lexeme": "0.10"'));
+    expect(checkRaw(oneDigit).isValid, isTrue);
+    expect(checkRaw(twoDigits).isValid, isTrue);
+  });
+
+  test('four fractional places pass, while five fail without rounding', () {
+    expect(checkRaw(proteinAmountJson('0.1234', '0.1234')).isValid, isTrue);
+    expect(
+      errors(checkRaw(proteinAmountJson('0.12345', '0.12345'))),
+      contains('decimal.scale_exceeded'),
+    );
+  });
+
+  for (final lexeme in ['+20', 'NaN', 'Infinity']) {
+    test('invalid textual source lexeme $lexeme blocks', () {
+      expectError('decimal.source_invalid', (root, _) {
+        row(entry(root, 0), 1003)['amount_lexeme'] = lexeme;
+      });
+    });
+  }
+
+  test('submitted JSON number cannot hide a source-lexeme mismatch', () {
+    final raw = valid.replaceFirst(
+      '"canonical_amount": 20',
+      '"canonical_amount": 20.1',
+    );
+    expect(raw, isNot(valid));
+    expect(
+      errors(checkRaw(raw)),
+      contains('decimal.source_canonical_mismatch'),
+    );
+  });
+
+  test('exported validator has no document-plus-lexeme entry point', () {
+    final root = document();
+    row(entry(root, 0), 1003)['canonical_amount'] = 20.1;
+    final encoded = jsonEncode(root);
+    final spoofedLexemes = scanJsonNumberLexemes(encoded, root);
+    spoofedLexemes[r'$.entries[0].nutrients[0].canonical_amount'] = '20';
+    final dynamic validator = NutrientCurationValidator(
+      schema: schema,
+      allowTestFixtures: true,
+    );
+    expect(
+      () => validator.validateDocument(
+        root,
+        sourceSelection: selectionDocument(),
+        sourceSelectionPath: selectionPath,
+        numericLexemes: spoofedLexemes,
+      ),
+      throwsNoSuchMethodError,
+    );
   });
 
   test('exponent notation blocks even when decoded number is equal', () {
@@ -463,7 +614,53 @@ void main() {
       a.map((d) => '${d.severity}:${d.code}:${d.path}').toList(),
       b.map((d) => '${d.severity}:${d.code}:${d.path}').toList(),
     );
+    final sorted = [...a]
+      ..sort((left, right) {
+        final severity = left.severity.index.compareTo(right.severity.index);
+        if (severity != 0) return severity;
+        final path = left.path.compareTo(right.path);
+        return path != 0 ? path : left.code.compareTo(right.code);
+      });
+    expect(a, orderedEquals(sorted));
+    expect(a.any((d) => d.severity == NutrientCurationSeverity.error), isTrue);
+    expect(
+      a.any((d) => d.severity == NutrientCurationSeverity.warning),
+      isTrue,
+    );
     expect(a.every((d) => d.path.startsWith('/')), isTrue);
+  });
+
+  test('all diagnostics point to existing RFC 6901 locations', () {
+    final root = document();
+    root['SENSITIVE/~unknown'] = 1;
+    entry(root, 0).remove('basis');
+    row(entry(root, 0), 1003).remove('amount_lexeme');
+    (entry(root, 0)['canonical_values'] as Map<String, dynamic>).remove(
+      'protein',
+    );
+    final report = check(root);
+    expect(report.isValid, isFalse);
+    for (final diagnostic in report.diagnostics) {
+      final pointer = diagnostic.path;
+      expect(pointer, isNot(contains('SENSITIVE')));
+      if (pointer == '/') continue;
+      Object? node = root;
+      for (final encoded in pointer.substring(1).split('/')) {
+        expect(RegExp(r'~(?![01])').hasMatch(encoded), isFalse);
+        final token = encoded.replaceAll('~1', '/').replaceAll('~0', '~');
+        if (node is Map) {
+          expect(node.containsKey(token), isTrue, reason: pointer);
+          node = node[token];
+        } else if (node is List) {
+          final index = int.tryParse(token);
+          expect(index, isNotNull, reason: pointer);
+          expect(index, inInclusiveRange(0, node.length - 1));
+          node = node[index!];
+        } else {
+          fail('Diagnostic points through a scalar: $pointer');
+        }
+      }
+    }
   });
 
   test('unknown submitted property text is never echoed', () {
@@ -514,6 +711,38 @@ void main() {
     ]);
     expect(result.exitCode, 0);
     expect(result.stdout.toString(), contains('CURATION VALID'));
+    expect(File(validPath).readAsBytesSync(), ledgerBefore);
+    expect(File(selectionPath).readAsBytesSync(), sourceBefore);
+    expect(manifest.readAsBytesSync(), manifestBefore);
+  });
+
+  test('CLI rejects a repeated test-fixture flag', () async {
+    final schemaBefore = File(schemaPath).readAsBytesSync();
+    final ledgerBefore = File(validPath).readAsBytesSync();
+    final sourceBefore = File(selectionPath).readAsBytesSync();
+    final manifest = File('../../data/food_catalog/manifest.v1.json');
+    final manifestBefore = manifest.readAsBytesSync();
+    final result = await Process.run(Platform.resolvedExecutable, [
+      '--suppress-analytics',
+      'run',
+      'bin/validate_nutrient_curation.dart',
+      '--schema',
+      schemaPath,
+      '--ledger',
+      validPath,
+      '--source-selection',
+      selectionPath,
+      '--allow-test-fixtures',
+      '--allow-test-fixtures',
+    ]);
+    expect(result.exitCode, 64);
+    expect(result.stderr.toString(), contains('ERROR arguments.invalid /'));
+    expect(result.stderr.toString(), contains('Usage:'));
+    expect(result.stdout.toString(), isEmpty);
+    expect(result.stderr.toString(), isNot(contains('Chicken')));
+    expect(result.stderr.toString(), isNot(contains('TEST_ONLY')));
+    expect(result.stderr.toString(), isNot(contains(validPath)));
+    expect(File(schemaPath).readAsBytesSync(), schemaBefore);
     expect(File(validPath).readAsBytesSync(), ledgerBefore);
     expect(File(selectionPath).readAsBytesSync(), sourceBefore);
     expect(manifest.readAsBytesSync(), manifestBefore);
