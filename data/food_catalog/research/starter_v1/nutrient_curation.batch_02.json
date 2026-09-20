@@ -1,0 +1,2075 @@
+{
+  "schema_version": 1,
+  "policy_version": "4D3a.v1",
+  "batch_id": "starter_v1_nutrient_batch_02",
+  "candidate_numbers": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "created_on": "2026-09-20",
+  "record_type": "nutrient_curation_pre_manifest",
+  "review": {
+    "status": "draft",
+    "disposition": "pending",
+    "reviewer_role": null,
+    "reviewed_at": null,
+    "rationale": "Second production nutrient-curation batch; local validation only. Independent post-commit evidence audit is pending."
+  },
+  "source_selection_ledger": {
+    "path": "data/food_catalog/research/starter_v1/source_selection.batch_02.json",
+    "batch_id": "starter_v1_batch_02"
+  },
+  "archives": [
+    {
+      "dataset": "Foundation Foods",
+      "official_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "release": "April 2026",
+      "bytes": 469303,
+      "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "retrieved_on": "2026-09-20",
+      "json_root": "FoundationFoods",
+      "record_type": "FinalFood"
+    },
+    {
+      "dataset": "SR Legacy",
+      "official_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "release": "April 2018",
+      "bytes": 13456312,
+      "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "retrieved_on": "2026-09-20",
+      "json_root": "SRLegacyFoods",
+      "record_type": "FinalFood"
+    }
+  ],
+  "entries": [
+    {
+      "candidate_number": 6,
+      "source_selection_candidate_number": 6,
+      "selected_fdc_id": "174693",
+      "dataset": "SR Legacy",
+      "exact_usda_description": "Beef, loin, top sirloin filet, boneless, separable lean only, trimmed to 0\" fat, all grades, cooked, grilled",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 171,
+        "protein": 30.6,
+        "carbohydrate": 0.000,
+        "fat": 5.37
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "174693",
+          "food_nutrient_id": 1878586,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "30.6",
+          "canonical_amount": 30.6,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 24
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "AR",
+            "description": "Analytical data; derived by linear regression"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "174693",
+          "food_nutrient_id": 1878514,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "0.000",
+          "canonical_amount": 0.000,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "published_zero_cause_unknown",
+          "selected": true,
+          "rationale": "Directly transcribed published zero; this row has no USDA assumed-zero code, so its cause remains unknown."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "174693",
+          "food_nutrient_id": 1878569,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "5.37",
+          "canonical_amount": 5.37,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 24
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "AR",
+            "description": "Analytical data; derived by linear regression"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "174693",
+          "food_nutrient_id": 1878570,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "171",
+          "canonical_amount": 171,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    },
+    {
+      "candidate_number": 7,
+      "source_selection_candidate_number": 7,
+      "selected_fdc_id": "175168",
+      "dataset": "SR Legacy",
+      "exact_usda_description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 206,
+        "protein": 22.1,
+        "carbohydrate": 0.000,
+        "fat": 12.4
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "175168",
+          "food_nutrient_id": 1918224,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "22.1",
+          "canonical_amount": 22.1,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 2
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "175168",
+          "food_nutrient_id": 1918223,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "0.000",
+          "canonical_amount": 0.000,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "Z",
+            "description": "Assumed zero (Insignificant amount or not naturally occurring in a food, such as fiber in meat)"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 5,
+            "code": "7",
+            "description": "Assumed zero"
+          },
+          "zero_classification": "assumed_zero",
+          "selected": true,
+          "rationale": "Directly transcribed published zero; row-specific USDA derivation Z or nutrient-source 7 explicitly identifies an assumed zero."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "175168",
+          "food_nutrient_id": 1918222,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "12.4",
+          "canonical_amount": 12.4,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 2
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "175168",
+          "food_nutrient_id": 1918253,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "206",
+          "canonical_amount": 206,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    },
+    {
+      "candidate_number": 8,
+      "source_selection_candidate_number": 8,
+      "selected_fdc_id": "334194",
+      "dataset": "Foundation Foods",
+      "exact_usda_description": "Fish, tuna, light, canned in water, drained solids",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 90.0,
+        "protein": 19.0,
+        "carbohydrate": 0.080,
+        "fat": 0.940
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "334194",
+          "food_nutrient_id": 2268170,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "19.0",
+          "canonical_amount": 19.0,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "16.0"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "21.0"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "18.9"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "334194",
+          "food_nutrient_id": 2268179,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "0.080",
+          "canonical_amount": 0.080,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "334194",
+          "food_nutrient_id": 2268126,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "0.940",
+          "canonical_amount": 0.940,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 42
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "0.600"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "1.27"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "0.900"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "334194",
+          "food_nutrient_id": 2268127,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "90.0",
+          "canonical_amount": 90.0,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    },
+    {
+      "candidate_number": 9,
+      "source_selection_candidate_number": 9,
+      "selected_fdc_id": "171971",
+      "dataset": "SR Legacy",
+      "exact_usda_description": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 119,
+        "protein": 22.8,
+        "carbohydrate": 1.52,
+        "fat": 1.70
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "171971",
+          "food_nutrient_id": 1654670,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "22.8",
+          "canonical_amount": 22.8,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "RA",
+            "description": "Recipe; Approximate ingredient proportions (ex. combination of several recipes)"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "171971",
+          "food_nutrient_id": 1654751,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "1.52",
+          "canonical_amount": 1.52,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "RA",
+            "description": "Recipe; Approximate ingredient proportions (ex. combination of several recipes)"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "171971",
+          "food_nutrient_id": 1654750,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "1.70",
+          "canonical_amount": 1.70,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "RA",
+            "description": "Recipe; Approximate ingredient proportions (ex. combination of several recipes)"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "171971",
+          "food_nutrient_id": 1654752,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "119",
+          "canonical_amount": 119,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    },
+    {
+      "candidate_number": 10,
+      "source_selection_candidate_number": 10,
+      "selected_fdc_id": "175177",
+      "dataset": "SR Legacy",
+      "exact_usda_description": "Fish, tilapia, cooked, dry heat",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 128,
+        "protein": 26.2,
+        "carbohydrate": 0.000,
+        "fat": 2.65
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "175177",
+          "food_nutrient_id": 1919008,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "26.2",
+          "canonical_amount": 26.2,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 2
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "175177",
+          "food_nutrient_id": 1919047,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "0.000",
+          "canonical_amount": 0.000,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "published_zero_cause_unknown",
+          "selected": true,
+          "rationale": "Directly transcribed published zero; this row has no USDA assumed-zero code, so its cause remains unknown."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "175177",
+          "food_nutrient_id": 1919046,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "2.65",
+          "canonical_amount": 2.65,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 2
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "175177",
+          "food_nutrient_id": 1919048,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "128",
+          "canonical_amount": 128,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    },
+    {
+      "candidate_number": 11,
+      "source_selection_candidate_number": 11,
+      "selected_fdc_id": "172475",
+      "dataset": "SR Legacy",
+      "exact_usda_description": "Tofu, raw, firm, prepared with calcium sulfate",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 144,
+        "protein": 17.3,
+        "carbohydrate": 2.78,
+        "fat": 8.72
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "172475",
+          "food_nutrient_id": 1698062,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "17.3",
+          "canonical_amount": 17.3,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 6
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "172475",
+          "food_nutrient_id": 1698050,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "2.78",
+          "canonical_amount": 2.78,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "172475",
+          "food_nutrient_id": 1698091,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "8.72",
+          "canonical_amount": 8.72,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 6
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "172475",
+          "food_nutrient_id": 1698051,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "144",
+          "canonical_amount": 144,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    },
+    {
+      "candidate_number": 12,
+      "source_selection_candidate_number": 12,
+      "selected_fdc_id": "174271",
+      "dataset": "SR Legacy",
+      "exact_usda_description": "Soybeans, mature cooked, boiled, without salt",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 172,
+        "protein": 18.2,
+        "carbohydrate": 8.36,
+        "fat": 8.97
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "174271",
+          "food_nutrient_id": 1845243,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "18.2",
+          "canonical_amount": 18.2,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "174271",
+          "food_nutrient_id": 1845241,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "8.36",
+          "canonical_amount": 8.36,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "174271",
+          "food_nutrient_id": 1845259,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "8.97",
+          "canonical_amount": 8.97,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 69
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "174271",
+          "food_nutrient_id": 1845242,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "172",
+          "canonical_amount": 172,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    },
+    {
+      "candidate_number": 13,
+      "source_selection_candidate_number": 13,
+      "selected_fdc_id": "174257",
+      "dataset": "SR Legacy",
+      "exact_usda_description": "Mung beans, mature seeds, cooked, boiled, without salt",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 105,
+        "protein": 7.02,
+        "carbohydrate": 19.2,
+        "fat": 0.380
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "174257",
+          "food_nutrient_id": 1843986,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "7.02",
+          "canonical_amount": 7.02,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 9
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "174257",
+          "food_nutrient_id": 1843953,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "19.2",
+          "canonical_amount": 19.2,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "174257",
+          "food_nutrient_id": 1843962,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "0.380",
+          "canonical_amount": 0.380,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 9
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "174257",
+          "food_nutrient_id": 1843954,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "105",
+          "canonical_amount": 105,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    },
+    {
+      "candidate_number": 14,
+      "source_selection_candidate_number": 14,
+      "selected_fdc_id": "746782",
+      "dataset": "Foundation Foods",
+      "exact_usda_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "food_publication_date": "2019-12-16",
+      "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 60.0,
+        "protein": 3.27,
+        "carbohydrate": 4.63,
+        "fat": 3.20
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "746782",
+          "food_nutrient_id": 8516234,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "3.27",
+          "canonical_amount": 3.27,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "2.93"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "3.51"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "3.25"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "746782",
+          "food_nutrient_id": 8516211,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "4.63",
+          "canonical_amount": 4.63,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "746782",
+          "food_nutrient_id": 8516189,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "3.20",
+          "canonical_amount": 3.20,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 24
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "2.59"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "3.41"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "3.21"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "746782",
+          "food_nutrient_id": 8516212,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "60.0",
+          "canonical_amount": 60.0,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    },
+    {
+      "candidate_number": 15,
+      "source_selection_candidate_number": 15,
+      "selected_fdc_id": "330137",
+      "dataset": "Foundation Foods",
+      "exact_usda_description": "Yogurt, Greek, plain, nonfat",
+      "food_publication_date": "2019-04-01",
+      "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "draft",
+      "review": {
+        "status": "draft",
+        "disposition": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+      },
+      "canonical_values": {
+        "energy": 61.0,
+        "protein": 10.3,
+        "carbohydrate": 3.64,
+        "fat": 0.370
+      },
+      "energy_decision": {
+        "selected_id": 1008,
+        "exposed_ids": [
+          1008
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "1008 is the sole eligible kcal field in the selected record, so the approved NOURA sole-1008 rule applies.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "330137",
+          "food_nutrient_id": 2253784,
+          "nutrient_id": 1003,
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "amount_lexeme": "10.3",
+          "canonical_amount": 10.3,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "6.89"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "12.2"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "10.4"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "330137",
+          "food_nutrient_id": 2253846,
+          "nutrient_id": 1005,
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "amount_lexeme": "3.64",
+          "canonical_amount": 3.64,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "330137",
+          "food_nutrient_id": 2253845,
+          "nutrient_id": 1004,
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "amount_lexeme": "0.370",
+          "canonical_amount": 0.370,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 18
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "0.230"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "0.610"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "0.340"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Directly transcribed from the selected USDA record without conversion or rounding."
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "330137",
+          "food_nutrient_id": 2253847,
+          "nutrient_id": 1008,
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "amount_lexeme": "61.0",
+          "canonical_amount": 61.0,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected as the sole eligible kcal row in this exact USDA record."
+        }
+      ]
+    }
+  ]
+}
