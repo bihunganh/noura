@@ -577,11 +577,39 @@ void main() {
     final root = document();
     final protein = row(entry(root, 1), 1003);
     protein['derivation'] = {'presence': 'absent_from_pinned_record'};
-    protein['nutrient_source'] = {'presence': 'not_applicable'};
+    protein['nutrient_source'] = {'presence': 'absent_from_pinned_record'};
     final report = check(root);
     expect(report.isValid, isTrue);
     expect(warnings(report), contains('metadata.optional_absent'));
   });
+
+  test(
+    'parent v1 not-applicable pair remains valid without metadata warnings',
+    () {
+      final root = document();
+      // Restore the two fixture rows changed in 4f6bb3b to their parent shapes.
+      for (final id in [1003, 1004]) {
+        final nutrient = row(entry(root, 1), id);
+        nutrient['derivation'] = {'presence': 'absent_from_pinned_record'};
+        nutrient['nutrient_source'] = {'presence': 'absent_from_pinned_record'};
+      }
+      // The parent schema's absentMetadata branch accepted this exact pair.
+      final protein = row(entry(root, 1), 1003);
+      protein['derivation'] = {'presence': 'not_applicable'};
+      protein['nutrient_source'] = {'presence': 'not_applicable'};
+      final report = check(root);
+      expect(report.isValid, isTrue);
+      expect(errors(report), isEmpty);
+      expect(
+        report.diagnostics.where(
+          (d) =>
+              d.severity == NutrientCurationSeverity.warning &&
+              d.path.startsWith('/entries/1/nutrients/0'),
+        ),
+        isEmpty,
+      );
+    },
+  );
 
   test('fixture preserves the SR Legacy present-object empty-source shape', () {
     final root = document();
@@ -762,6 +790,51 @@ void main() {
       'metadata.source_state_inconsistent',
       '/entries/1/nutrients/0/nutrient_source/presence',
     ),
+    for (final source in [
+      {'presence': 'absent_from_pinned_record'},
+      {'presence': 'present_empty'},
+      {
+        'presence': 'present',
+        'id': 2,
+        'code': '4',
+        'description': 'Calculated or imputed',
+      },
+    ])
+      (
+        'inapplicable outer with ${source['presence']} source',
+        {'presence': 'not_applicable'},
+        source,
+        'metadata.source_state_inconsistent',
+        '/entries/1/nutrients/0/nutrient_source/presence',
+      ),
+    for (final derivation in [
+      {'presence': 'absent_from_pinned_record'},
+      {'presence': 'present_empty'},
+      {'presence': 'present_without_details'},
+    ])
+      (
+        '${derivation['presence']} outer with inapplicable source',
+        derivation,
+        {'presence': 'not_applicable'},
+        'metadata.source_state_inconsistent',
+        '/entries/1/nutrients/0/nutrient_source/presence',
+      ),
+    for (final field in ['id', 'code', 'description'])
+      (
+        'inapplicable outer with $field detail',
+        {'presence': 'not_applicable', field: field == 'id' ? 1 : 'invented'},
+        {'presence': 'not_applicable'},
+        'metadata.derivation_shape_invalid',
+        '/entries/1/nutrients/0/derivation',
+      ),
+    for (final field in ['id', 'code', 'description'])
+      (
+        'inapplicable source with $field detail',
+        {'presence': 'not_applicable'},
+        {'presence': 'not_applicable', field: field == 'id' ? 1 : 'invented'},
+        'metadata.source_shape_invalid',
+        '/entries/1/nutrients/0/nutrient_source',
+      ),
   ]) {
     test('invalid metadata shape: ${invalid.$1}', () {
       final root = document();
@@ -778,6 +851,105 @@ void main() {
                 d.severity == NutrientCurationSeverity.error &&
                 d.code == invalid.$4 &&
                 d.path == invalid.$5,
+          ),
+        ),
+      );
+    });
+  }
+
+  test(
+    'every derivation and source presence pairing matches the v1 matrix',
+    () {
+      final derivations = <String, Map<String, dynamic>>{
+        'absent_from_pinned_record': {'presence': 'absent_from_pinned_record'},
+        'not_applicable': {'presence': 'not_applicable'},
+        'present_empty': {'presence': 'present_empty'},
+        'present_without_details': {'presence': 'present_without_details'},
+        'present': {
+          'presence': 'present',
+          'code': 'NC',
+          'description': 'Calculated',
+        },
+      };
+      final sources = <String, Map<String, dynamic>>{
+        'absent_from_pinned_record': {'presence': 'absent_from_pinned_record'},
+        'not_applicable': {'presence': 'not_applicable'},
+        'present_empty': {'presence': 'present_empty'},
+        'present': {
+          'presence': 'present',
+          'id': 2,
+          'code': '4',
+          'description': 'Calculated or imputed',
+        },
+      };
+      const allowed = <String, Set<String>>{
+        'absent_from_pinned_record': {'absent_from_pinned_record'},
+        'not_applicable': {'not_applicable'},
+        'present_empty': {'absent_from_pinned_record'},
+        'present_without_details': {'present_empty', 'present'},
+        'present': {'absent_from_pinned_record', 'present_empty', 'present'},
+      };
+      for (final derivation in derivations.entries) {
+        for (final source in sources.entries) {
+          final root = document();
+          final protein = row(entry(root, 1), 1003);
+          protein['derivation'] = derivation.value;
+          protein['nutrient_source'] = source.value;
+          final report = check(root);
+          final pair = '${derivation.key}/${source.key}';
+          if (allowed[derivation.key]!.contains(source.key)) {
+            expect(report.isValid, isTrue, reason: pair);
+          } else {
+            expect(
+              errors(report),
+              containsAll({
+                'schema.invalid',
+                'metadata.source_state_inconsistent',
+              }),
+              reason: pair,
+            );
+            expect(
+              report.diagnostics,
+              contains(
+                predicate<NutrientCurationDiagnostic>(
+                  (d) =>
+                      d.severity == NutrientCurationSeverity.error &&
+                      d.code == 'metadata.source_state_inconsistent' &&
+                      d.path ==
+                          '/entries/1/nutrients/0/nutrient_source/presence',
+                ),
+              ),
+              reason: pair,
+            );
+          }
+        }
+      }
+    },
+  );
+
+  for (final field in ['derivation', 'nutrient_source']) {
+    test('not-applicable $field rejects unknown properties', () {
+      final root = document();
+      final protein = row(entry(root, 1), 1003);
+      protein['derivation'] = {'presence': 'not_applicable'};
+      protein['nutrient_source'] = {'presence': 'not_applicable'};
+      protein[field] = <String, dynamic>{
+        'presence': 'not_applicable',
+        'unexpected': true,
+      };
+      final report = check(root);
+      expect(
+        errors(report),
+        containsAll({'schema.invalid', 'schema.unknown_property'}),
+      );
+      expect(
+        report.diagnostics,
+        contains(
+          predicate<NutrientCurationDiagnostic>(
+            (d) =>
+                d.severity == NutrientCurationSeverity.error &&
+                d.code == 'schema.unknown_property' &&
+                d.path == '/entries/1/nutrients/0/$field',
           ),
         ),
       );

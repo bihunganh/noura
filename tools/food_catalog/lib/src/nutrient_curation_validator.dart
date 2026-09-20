@@ -731,6 +731,7 @@ final class NutrientCurationValidator {
 
     if (!const {
       'absent_from_pinned_record',
+      'not_applicable',
       'present_empty',
       'present_without_details',
       'present',
@@ -771,9 +772,8 @@ final class NutrientCurationValidator {
     }
 
     final consistent = switch (derivationState) {
-      'absent_from_pinned_record' =>
-        sourceState == 'absent_from_pinned_record' ||
-            sourceState == 'not_applicable',
+      'absent_from_pinned_record' => sourceState == 'absent_from_pinned_record',
+      'not_applicable' => sourceState == 'not_applicable',
       'present_empty' => sourceState == 'absent_from_pinned_record',
       'present_without_details' =>
         sourceState == 'present_empty' || sourceState == 'present',

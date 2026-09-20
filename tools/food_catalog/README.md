@@ -29,12 +29,15 @@ amounts, which 4D3b must review against the pinned archives.
 
 Nested USDA metadata has explicit object-presence states. Derivation uses
 `absent_from_pinned_record`, `present_empty`, `present_without_details` (no own
-method fields, but a nested source object exists), or `present` with code and
-description. Nutrient source uses `absent_from_pinned_record`, `not_applicable`
-when the outer object is absent, `present_empty`, or `present` with ID, code,
-and description. The schema and semantic validator reject conflicting states
-and unexpected fields. `metadata.optional_absent` warns about genuinely absent
-optional metadata; `metadata.derivation_empty` and
+method fields, but a nested source object exists), `present` with code and
+description, or `not_applicable` when derivation methodology does not apply to
+the row. Nutrient source uses `absent_from_pinned_record`, `present_empty`,
+`present` with ID, code, and description, or `not_applicable`. The latter state
+is valid only when both derivation and nutrient source are `not_applicable`;
+neither object has detail fields. It does not assert USDA object presence or
+stand in for an absent or empty USDA object. The schema and semantic validator
+reject conflicting states and unexpected fields. `metadata.optional_absent`
+warns about genuinely absent optional metadata; `metadata.derivation_empty` and
 `metadata.derivation_details_absent` distinguish empty and detail-free outer
 objects; `metadata.nutrient_source_empty` identifies a present empty source.
 Malformed shapes use `metadata.derivation_shape_invalid` or

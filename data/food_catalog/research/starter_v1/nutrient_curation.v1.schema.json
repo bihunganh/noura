@@ -220,7 +220,11 @@
       "allOf": [
         {
           "if": { "properties": { "derivation": { "properties": { "presence": { "const": "absent_from_pinned_record" } } } } },
-          "then": { "properties": { "nutrient_source": { "properties": { "presence": { "enum": ["absent_from_pinned_record", "not_applicable"] } } } } }
+          "then": { "properties": { "nutrient_source": { "properties": { "presence": { "const": "absent_from_pinned_record" } } } } }
+        },
+        {
+          "if": { "properties": { "derivation": { "properties": { "presence": { "const": "not_applicable" } } } } },
+          "then": { "properties": { "nutrient_source": { "properties": { "presence": { "const": "not_applicable" } } } } }
         },
         {
           "if": { "properties": { "derivation": { "properties": { "presence": { "const": "present_empty" } } } } },
@@ -293,6 +297,12 @@
           "additionalProperties": false,
           "required": ["presence"],
           "properties": { "presence": { "const": "absent_from_pinned_record" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence"],
+          "properties": { "presence": { "const": "not_applicable" } }
         },
         {
           "type": "object",
