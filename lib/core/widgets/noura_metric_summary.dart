@@ -106,17 +106,17 @@ class _MetricBox extends StatelessWidget {
                       iconWidget: item.iconWidget,
                     ),
                     const SizedBox(height: AppSpacing.xs),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        item.label,
-                        maxLines: 1,
-                        style: Theme.of(context).textTheme.labelSmall,
+                    SizedBox(
+                      width: double.infinity,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          item.label,
+                          maxLines: 1,
+                          style: Theme.of(context).textTheme.labelSmall,
+                        ),
                       ),
                     ),
-                  ),
                     const SizedBox(height: AppSpacing.xxs),
                     FittedBox(
                       fit: BoxFit.scaleDown,
