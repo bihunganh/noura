@@ -15,14 +15,19 @@
   (`nutrient_curation.batch_03.json`)
 - Nutrient-curation batch 04: candidates 26-35
   (`nutrient_curation.batch_04.json`)
+- Nutrient-curation batch 05: candidates 36-40
+  (`nutrient_curation.batch_05.json`)
 
 Source-selection evidence across batches 01-05 now covers exactly 40/40 starter
-candidates. Production nutrient curation covers 35/40 candidates in draft
-batches 01-04. The canonical manifest still intentionally contains zero
-foods. These draft entries do not approve nutrient quantities, aliases, or
-household portions. They do not authorize manifest population, import, Supabase
-deployment, or release. All identity, provenance, and portion gates remain active, including
-every earlier unresolved mapping or material-qualifier warning.
+candidates. Production nutrient curation covers 40/40 candidates in draft
+batches 01-05, and all five nutrient-curation ledgers now exist. Curation
+remains pending final cross-batch review, and its nutrient values are not yet
+approved for canonical-manifest population. The canonical manifest still
+intentionally contains zero foods. No aliases or household portions are
+approved. No manifest import or Supabase deployment has occurred, and the
+catalog remains not release-ready. All identity, provenance, and portion gates
+remain active, including every earlier unresolved mapping or
+material-qualifier warning.
 
 ## Pre-manifest gates and next steps
 
@@ -32,16 +37,16 @@ identity or receive an explicit reviewed disposition; absent qualifiers remain
 unspecified. Identity reconciliation is required before manifest population.
 Records must not be combined and default portions remain unapproved. Milestone
 4D3a approves a NOURA energy-selection rule and published-zero policy. Batches
-01-04 directly transcribe candidate 1-35 nutrient evidence under those rules,
-with draft review status. Batches 01-03 passed independent archive audits;
-batch 04 requires an independent audit before later manifest population. A
-waiver cannot erase an identity mismatch.
+01-05 directly transcribe candidate 1-40 nutrient evidence under those rules,
+with draft review status. All five ledgers now exist; curation remains pending
+final cross-batch review before later manifest population. A waiver cannot
+erase an identity mismatch.
 
 Before later manifest population and import, the remaining gates are:
 
 1. Final identity and qualifier disposition.
-2. Independent audit of draft nutrient batch 04 and nutrient curation of the
-   remaining candidates under the approved 4D3a energy and zero policies.
+2. Final cross-batch review of draft nutrient curation under the approved 4D3a
+   energy and zero policies.
 3. Provenance/evidence binding.
 4. Alias and default-portion review.
 5. Manifest population.
@@ -59,8 +64,8 @@ populated manifest, not creating replacement validation tooling.
 Source-selection batches 01-05 cover all 40 NOURA starter candidates.
 Nutrient-curation batch 01 holds exact USDA nutrient evidence for candidates
 1-5, batch 02 covers candidates 6-15, batch 03 covers candidates 16-25, and
-batch 04 covers candidates 26-35. All remain draft and pending review; batch 04
-also awaits an independent post-commit audit. None of these files are approved
+batch 04 covers candidates 26-35; batch 05 covers candidates 36-40. All remain
+draft and pending final cross-batch review. None of these files are approved
 catalog foods or authorize publication or import.
 No nutrient quantity from this research has entered
 `data/food_catalog/manifest.v1.json`; no import or Supabase work occurred.
@@ -91,7 +96,7 @@ The source-selection pilot does not combine or average records, derive cooked
 nutrition from raw nutrition, weaken a candidate identity, or fill a missing
 qualifier by inference. Its required nutrient checks are presence-only; the
 source-selection ledgers contain no nutrient amounts. The separate draft
-nutrient-curation ledgers hold batch 01-04 quantities and row metadata.
+nutrient-curation ledgers hold batch 01-05 quantities and row metadata.
 
 ## Reproduction
 
@@ -117,12 +122,13 @@ the two public archives from the official USDA host.
 The closed `nutrient_curation.v1.schema.json` and local validator are 4D3a
 infrastructure. Draft `nutrient_curation.batch_01.json` covers candidates 1-5,
 batch 02 covers candidates 6-15, batch 03 covers candidates 16-25, and batch 04
-covers candidates 26-35: 35/40 direct USDA transcriptions from the two pinned
-official archives. All four passed local validation; batches 01-03 also passed
-independent archive audits, while batch 04 remains pending that audit. The
-canonical manifest remains at zero foods; aliases and household portions remain
-unapproved. No import, deployment, or Supabase work occurred. No item is
-approved, published, or release-ready.
+covers candidates 26-35; batch 05 covers candidates 36-40: 40/40 direct USDA
+transcriptions from the two pinned official archives. All five ledgers now
+exist and remain draft pending final cross-batch review. Their nutrient values
+are not yet approved for canonical-manifest population. The canonical manifest
+remains at zero foods; aliases and household portions remain unapproved. No
+import, deployment, or Supabase work occurred. No item is approved, published,
+or release-ready.
 
 ## Relationship to the manifest contract
 
