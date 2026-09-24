@@ -574,9 +574,406 @@ void main() {
   });
 
   test('missing optional derivation metadata warns without fabrication', () {
-    final report = check(document());
+    final root = document();
+    final protein = row(entry(root, 1), 1003);
+    protein['derivation'] = {'presence': 'absent_from_pinned_record'};
+    protein['nutrient_source'] = {'presence': 'absent_from_pinned_record'};
+    final report = check(root);
     expect(report.isValid, isTrue);
     expect(warnings(report), contains('metadata.optional_absent'));
+  });
+
+  test(
+    'parent v1 not-applicable pair remains valid without metadata warnings',
+    () {
+      final root = document();
+      // Restore the two fixture rows changed in 4f6bb3b to their parent shapes.
+      for (final id in [1003, 1004]) {
+        final nutrient = row(entry(root, 1), id);
+        nutrient['derivation'] = {'presence': 'absent_from_pinned_record'};
+        nutrient['nutrient_source'] = {'presence': 'absent_from_pinned_record'};
+      }
+      // The parent schema's absentMetadata branch accepted this exact pair.
+      final protein = row(entry(root, 1), 1003);
+      protein['derivation'] = {'presence': 'not_applicable'};
+      protein['nutrient_source'] = {'presence': 'not_applicable'};
+      final report = check(root);
+      expect(report.isValid, isTrue);
+      expect(errors(report), isEmpty);
+      expect(
+        report.diagnostics.where(
+          (d) =>
+              d.severity == NutrientCurationSeverity.warning &&
+              d.path.startsWith('/entries/1/nutrients/0'),
+        ),
+        isEmpty,
+      );
+    },
+  );
+
+  test('fixture preserves the SR Legacy present-object empty-source shape', () {
+    final root = document();
+    final report = check(root);
+    expect(report.isValid, isTrue);
+    for (final id in [1003, 1004]) {
+      final nutrient = row(entry(root, 1), id);
+      expect(nutrient['derivation'], {'presence': 'present_without_details'});
+      expect(nutrient['nutrient_source'], {'presence': 'present_empty'});
+      final index = rows(entry(root, 1)).indexOf(nutrient);
+      expect(
+        report.diagnostics,
+        contains(
+          predicate<NutrientCurationDiagnostic>(
+            (d) =>
+                d.code == 'metadata.derivation_details_absent' &&
+                d.path == '/entries/1/nutrients/$index/derivation',
+          ),
+        ),
+      );
+      expect(
+        report.diagnostics,
+        contains(
+          predicate<NutrientCurationDiagnostic>(
+            (d) =>
+                d.code == 'metadata.nutrient_source_empty' &&
+                d.path == '/entries/1/nutrients/$index/nutrient_source',
+          ),
+        ),
+      );
+    }
+  });
+
+  for (final shape in [
+    (
+      'absent outer and absent source',
+      {'presence': 'absent_from_pinned_record'},
+      {'presence': 'absent_from_pinned_record'},
+      'metadata.optional_absent',
+    ),
+    (
+      'empty outer and absent source',
+      {'presence': 'present_empty'},
+      {'presence': 'absent_from_pinned_record'},
+      'metadata.derivation_empty',
+    ),
+    (
+      'detail-free outer and populated source',
+      {'presence': 'present_without_details'},
+      {
+        'presence': 'present',
+        'id': 2,
+        'code': '4',
+        'description': 'Calculated or imputed',
+      },
+      'metadata.derivation_details_absent',
+    ),
+    (
+      'populated outer and absent source',
+      {'presence': 'present', 'code': 'NC', 'description': 'Calculated'},
+      {'presence': 'absent_from_pinned_record'},
+      'metadata.optional_absent',
+    ),
+    (
+      'populated outer and empty source',
+      {'presence': 'present', 'code': 'NC', 'description': 'Calculated'},
+      {'presence': 'present_empty'},
+      'metadata.nutrient_source_empty',
+    ),
+  ]) {
+    test('valid metadata shape: ${shape.$1}', () {
+      final root = document();
+      final protein = row(entry(root, 1), 1003);
+      protein['derivation'] = shape.$2;
+      protein['nutrient_source'] = shape.$3;
+      final report = check(root);
+      expect(report.isValid, isTrue);
+      expect(warnings(report), contains(shape.$4));
+    });
+  }
+
+  for (final invalid in [
+    (
+      'absent outer with details',
+      {'presence': 'absent_from_pinned_record', 'code': 'A'},
+      {'presence': 'absent_from_pinned_record'},
+      'metadata.derivation_shape_invalid',
+      '/entries/1/nutrients/0/derivation',
+    ),
+    (
+      'absent outer with nested source',
+      {'presence': 'absent_from_pinned_record'},
+      {'presence': 'present_empty'},
+      'metadata.source_state_inconsistent',
+      '/entries/1/nutrients/0/nutrient_source/presence',
+    ),
+    (
+      'empty outer with fabricated details',
+      {'presence': 'present_empty', 'code': 'A'},
+      {'presence': 'absent_from_pinned_record'},
+      'metadata.derivation_shape_invalid',
+      '/entries/1/nutrients/0/derivation',
+    ),
+    (
+      'detail-free outer with fabricated details',
+      {'presence': 'present_without_details', 'description': 'Invented'},
+      {'presence': 'present_empty'},
+      'metadata.derivation_shape_invalid',
+      '/entries/1/nutrients/0/derivation',
+    ),
+    (
+      'detail-free outer with fabricated ID',
+      {'presence': 'present_without_details', 'id': 1},
+      {'presence': 'present_empty'},
+      'metadata.derivation_shape_invalid',
+      '/entries/1/nutrients/0/derivation',
+    ),
+    (
+      'absent source with details',
+      {'presence': 'present', 'code': 'NC', 'description': 'Calculated'},
+      {'presence': 'absent_from_pinned_record', 'code': '4'},
+      'metadata.source_shape_invalid',
+      '/entries/1/nutrients/0/nutrient_source',
+    ),
+    (
+      'empty source with details',
+      {'presence': 'present_without_details'},
+      {'presence': 'present_empty', 'id': 2},
+      'metadata.source_shape_invalid',
+      '/entries/1/nutrients/0/nutrient_source',
+    ),
+    (
+      'populated outer missing details',
+      {'presence': 'present', 'code': 'NC'},
+      {'presence': 'absent_from_pinned_record'},
+      'metadata.derivation_shape_invalid',
+      '/entries/1/nutrients/0/derivation',
+    ),
+    (
+      'populated source missing details',
+      {'presence': 'present_without_details'},
+      {'presence': 'present', 'id': 2},
+      'metadata.source_shape_invalid',
+      '/entries/1/nutrients/0/nutrient_source',
+    ),
+    (
+      'unknown outer state',
+      {'presence': 'invented'},
+      {'presence': 'absent_from_pinned_record'},
+      'metadata.presence_invalid',
+      '/entries/1/nutrients/0/derivation/presence',
+    ),
+    (
+      'unknown source state',
+      {'presence': 'present_without_details'},
+      {'presence': 'invented'},
+      'metadata.presence_invalid',
+      '/entries/1/nutrients/0/nutrient_source/presence',
+    ),
+    (
+      'detail-free outer without nested source',
+      {'presence': 'present_without_details'},
+      {'presence': 'absent_from_pinned_record'},
+      'metadata.source_state_inconsistent',
+      '/entries/1/nutrients/0/nutrient_source/presence',
+    ),
+    (
+      'empty outer with nested source',
+      {'presence': 'present_empty'},
+      {'presence': 'present_empty'},
+      'metadata.source_state_inconsistent',
+      '/entries/1/nutrients/0/nutrient_source/presence',
+    ),
+    (
+      'populated outer with inapplicable source',
+      {'presence': 'present', 'code': 'NC', 'description': 'Calculated'},
+      {'presence': 'not_applicable'},
+      'metadata.source_state_inconsistent',
+      '/entries/1/nutrients/0/nutrient_source/presence',
+    ),
+    for (final source in [
+      {'presence': 'absent_from_pinned_record'},
+      {'presence': 'present_empty'},
+      {
+        'presence': 'present',
+        'id': 2,
+        'code': '4',
+        'description': 'Calculated or imputed',
+      },
+    ])
+      (
+        'inapplicable outer with ${source['presence']} source',
+        {'presence': 'not_applicable'},
+        source,
+        'metadata.source_state_inconsistent',
+        '/entries/1/nutrients/0/nutrient_source/presence',
+      ),
+    for (final derivation in [
+      {'presence': 'absent_from_pinned_record'},
+      {'presence': 'present_empty'},
+      {'presence': 'present_without_details'},
+    ])
+      (
+        '${derivation['presence']} outer with inapplicable source',
+        derivation,
+        {'presence': 'not_applicable'},
+        'metadata.source_state_inconsistent',
+        '/entries/1/nutrients/0/nutrient_source/presence',
+      ),
+    for (final field in ['id', 'code', 'description'])
+      (
+        'inapplicable outer with $field detail',
+        {'presence': 'not_applicable', field: field == 'id' ? 1 : 'invented'},
+        {'presence': 'not_applicable'},
+        'metadata.derivation_shape_invalid',
+        '/entries/1/nutrients/0/derivation',
+      ),
+    for (final field in ['id', 'code', 'description'])
+      (
+        'inapplicable source with $field detail',
+        {'presence': 'not_applicable'},
+        {'presence': 'not_applicable', field: field == 'id' ? 1 : 'invented'},
+        'metadata.source_shape_invalid',
+        '/entries/1/nutrients/0/nutrient_source',
+      ),
+  ]) {
+    test('invalid metadata shape: ${invalid.$1}', () {
+      final root = document();
+      final protein = row(entry(root, 1), 1003);
+      protein['derivation'] = invalid.$2;
+      protein['nutrient_source'] = invalid.$3;
+      final report = check(root);
+      expect(errors(report), containsAll({'schema.invalid', invalid.$4}));
+      expect(
+        report.diagnostics,
+        contains(
+          predicate<NutrientCurationDiagnostic>(
+            (d) =>
+                d.severity == NutrientCurationSeverity.error &&
+                d.code == invalid.$4 &&
+                d.path == invalid.$5,
+          ),
+        ),
+      );
+    });
+  }
+
+  test(
+    'every derivation and source presence pairing matches the v1 matrix',
+    () {
+      final derivations = <String, Map<String, dynamic>>{
+        'absent_from_pinned_record': {'presence': 'absent_from_pinned_record'},
+        'not_applicable': {'presence': 'not_applicable'},
+        'present_empty': {'presence': 'present_empty'},
+        'present_without_details': {'presence': 'present_without_details'},
+        'present': {
+          'presence': 'present',
+          'code': 'NC',
+          'description': 'Calculated',
+        },
+      };
+      final sources = <String, Map<String, dynamic>>{
+        'absent_from_pinned_record': {'presence': 'absent_from_pinned_record'},
+        'not_applicable': {'presence': 'not_applicable'},
+        'present_empty': {'presence': 'present_empty'},
+        'present': {
+          'presence': 'present',
+          'id': 2,
+          'code': '4',
+          'description': 'Calculated or imputed',
+        },
+      };
+      const allowed = <String, Set<String>>{
+        'absent_from_pinned_record': {'absent_from_pinned_record'},
+        'not_applicable': {'not_applicable'},
+        'present_empty': {'absent_from_pinned_record'},
+        'present_without_details': {'present_empty', 'present'},
+        'present': {'absent_from_pinned_record', 'present_empty', 'present'},
+      };
+      for (final derivation in derivations.entries) {
+        for (final source in sources.entries) {
+          final root = document();
+          final protein = row(entry(root, 1), 1003);
+          protein['derivation'] = derivation.value;
+          protein['nutrient_source'] = source.value;
+          final report = check(root);
+          final pair = '${derivation.key}/${source.key}';
+          if (allowed[derivation.key]!.contains(source.key)) {
+            expect(report.isValid, isTrue, reason: pair);
+          } else {
+            expect(
+              errors(report),
+              containsAll({
+                'schema.invalid',
+                'metadata.source_state_inconsistent',
+              }),
+              reason: pair,
+            );
+            expect(
+              report.diagnostics,
+              contains(
+                predicate<NutrientCurationDiagnostic>(
+                  (d) =>
+                      d.severity == NutrientCurationSeverity.error &&
+                      d.code == 'metadata.source_state_inconsistent' &&
+                      d.path ==
+                          '/entries/1/nutrients/0/nutrient_source/presence',
+                ),
+              ),
+              reason: pair,
+            );
+          }
+        }
+      }
+    },
+  );
+
+  for (final field in ['derivation', 'nutrient_source']) {
+    test('not-applicable $field rejects unknown properties', () {
+      final root = document();
+      final protein = row(entry(root, 1), 1003);
+      protein['derivation'] = {'presence': 'not_applicable'};
+      protein['nutrient_source'] = {'presence': 'not_applicable'};
+      protein[field] = <String, dynamic>{
+        'presence': 'not_applicable',
+        'unexpected': true,
+      };
+      final report = check(root);
+      expect(
+        errors(report),
+        containsAll({'schema.invalid', 'schema.unknown_property'}),
+      );
+      expect(
+        report.diagnostics,
+        contains(
+          predicate<NutrientCurationDiagnostic>(
+            (d) =>
+                d.severity == NutrientCurationSeverity.error &&
+                d.code == 'schema.unknown_property' &&
+                d.path == '/entries/1/nutrients/0/$field',
+          ),
+        ),
+      );
+    });
+  }
+
+  test('unknown method metadata property is rejected at its object', () {
+    final root = document();
+    row(entry(root, 1), 1003)['derivation']['unexpected'] = true;
+    final report = check(root);
+    expect(
+      errors(report),
+      containsAll({'schema.invalid', 'schema.unknown_property'}),
+    );
+    expect(
+      report.diagnostics,
+      contains(
+        predicate<NutrientCurationDiagnostic>(
+          (d) =>
+              d.code == 'schema.unknown_property' &&
+              d.path == '/entries/1/nutrients/0/derivation',
+        ),
+      ),
+    );
   });
 
   test('direct transcription keeps nutrition_estimated false', () {

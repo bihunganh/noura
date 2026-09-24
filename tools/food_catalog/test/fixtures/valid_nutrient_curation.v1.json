@@ -162,8 +162,8 @@
           "data_points": {"presence": "present", "value": 16},
           "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
           "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
-          "derivation": {"presence": "absent_from_pinned_record"},
-          "nutrient_source": {"presence": "absent_from_pinned_record"},
+          "derivation": {"presence": "present_without_details"},
+          "nutrient_source": {"presence": "present_empty"},
           "zero_classification": "not_zero", "selected": true,
           "rationale": "Synthetic direct row with optional method omitted."
         },
@@ -186,8 +186,8 @@
           "data_points": {"presence": "present", "value": 16},
           "min": {"presence": "not_applicable"}, "max": {"presence": "not_applicable"},
           "median": {"presence": "not_applicable"}, "footnote": {"presence": "not_applicable"},
-          "derivation": {"presence": "absent_from_pinned_record"},
-          "nutrient_source": {"presence": "absent_from_pinned_record"},
+          "derivation": {"presence": "present_without_details"},
+          "nutrient_source": {"presence": "present_empty"},
           "zero_classification": "not_zero", "selected": true,
           "rationale": "Synthetic direct row."
         },

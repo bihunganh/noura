@@ -216,7 +216,29 @@
         "zero_classification": { "enum": ["not_zero", "assumed_zero", "published_zero_cause_unknown"] },
         "selected": { "type": "boolean" },
         "rationale": { "$ref": "#/$defs/nonEmptyString" }
-      }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "derivation": { "properties": { "presence": { "const": "absent_from_pinned_record" } } } } },
+          "then": { "properties": { "nutrient_source": { "properties": { "presence": { "const": "absent_from_pinned_record" } } } } }
+        },
+        {
+          "if": { "properties": { "derivation": { "properties": { "presence": { "const": "not_applicable" } } } } },
+          "then": { "properties": { "nutrient_source": { "properties": { "presence": { "const": "not_applicable" } } } } }
+        },
+        {
+          "if": { "properties": { "derivation": { "properties": { "presence": { "const": "present_empty" } } } } },
+          "then": { "properties": { "nutrient_source": { "properties": { "presence": { "const": "absent_from_pinned_record" } } } } }
+        },
+        {
+          "if": { "properties": { "derivation": { "properties": { "presence": { "const": "present_without_details" } } } } },
+          "then": { "properties": { "nutrient_source": { "properties": { "presence": { "enum": ["present_empty", "present"] } } } } }
+        },
+        {
+          "if": { "properties": { "derivation": { "properties": { "presence": { "const": "present" } } } } },
+          "then": { "properties": { "nutrient_source": { "properties": { "presence": { "enum": ["absent_from_pinned_record", "present_empty", "present"] } } } } }
+        }
+      ]
     },
     "optionalCount": {
       "oneOf": [
@@ -270,7 +292,30 @@
     },
     "derivation": {
       "oneOf": [
-        { "$ref": "#/$defs/absentMetadata" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence"],
+          "properties": { "presence": { "const": "absent_from_pinned_record" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence"],
+          "properties": { "presence": { "const": "not_applicable" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence"],
+          "properties": { "presence": { "const": "present_empty" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence"],
+          "properties": { "presence": { "const": "present_without_details" } }
+        },
         {
           "type": "object",
           "additionalProperties": false,
@@ -286,6 +331,12 @@
     "nutrientSource": {
       "oneOf": [
         { "$ref": "#/$defs/absentMetadata" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["presence"],
+          "properties": { "presence": { "const": "present_empty" } }
+        },
         {
           "type": "object",
           "additionalProperties": false,

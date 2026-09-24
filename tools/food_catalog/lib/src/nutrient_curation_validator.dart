@@ -679,10 +679,11 @@ final class NutrientCurationValidator {
       if (map['presence'] == 'absent_from_pinned_record') absent = true;
     }
     if (absent) state.warning('metadata.optional_absent', path);
+    final derivation = _map(row['derivation']);
+    final nutrientSource = _map(row['nutrient_source']);
+    _methodMetadata(derivation, nutrientSource, path, state);
     if (sourceValue != null) {
       final zero = row['zero_classification'];
-      final derivation = _map(row['derivation']);
-      final nutrientSource = _map(row['nutrient_source']);
       final assumed =
           (derivation?['presence'] == 'present' &&
               derivation?['code'] == 'Z') ||
@@ -707,6 +708,94 @@ final class NutrientCurationValidator {
           state.error('zero.zero_misclassified', '$path/zero_classification');
         }
       }
+    }
+  }
+
+  void _methodMetadata(
+    Map<String, Object?>? derivation,
+    Map<String, Object?>? nutrientSource,
+    String path,
+    _State state,
+  ) {
+    if (derivation == null || nutrientSource == null) return;
+    final derivationState = derivation['presence'];
+    final sourceState = nutrientSource['presence'];
+    final derivationDetails =
+        derivation.containsKey('id') ||
+        derivation.containsKey('code') ||
+        derivation.containsKey('description');
+    final sourceDetails =
+        nutrientSource.containsKey('id') ||
+        nutrientSource.containsKey('code') ||
+        nutrientSource.containsKey('description');
+
+    if (!const {
+      'absent_from_pinned_record',
+      'not_applicable',
+      'present_empty',
+      'present_without_details',
+      'present',
+    }.contains(derivationState)) {
+      state.error('metadata.presence_invalid', '$path/derivation/presence');
+    } else if (derivationState == 'present') {
+      if (derivation['code'] is! String ||
+          (derivation['code'] as String).isEmpty ||
+          derivation['description'] is! String ||
+          (derivation['description'] as String).isEmpty) {
+        state.error('metadata.derivation_shape_invalid', '$path/derivation');
+      }
+    } else if (derivationDetails) {
+      state.error('metadata.derivation_shape_invalid', '$path/derivation');
+    }
+
+    if (!const {
+      'absent_from_pinned_record',
+      'not_applicable',
+      'present_empty',
+      'present',
+    }.contains(sourceState)) {
+      state.error(
+        'metadata.presence_invalid',
+        '$path/nutrient_source/presence',
+      );
+    } else if (sourceState == 'present') {
+      if (nutrientSource['id'] is! int ||
+          (nutrientSource['id'] as int) < 1 ||
+          nutrientSource['code'] is! String ||
+          (nutrientSource['code'] as String).isEmpty ||
+          nutrientSource['description'] is! String ||
+          (nutrientSource['description'] as String).isEmpty) {
+        state.error('metadata.source_shape_invalid', '$path/nutrient_source');
+      }
+    } else if (sourceDetails) {
+      state.error('metadata.source_shape_invalid', '$path/nutrient_source');
+    }
+
+    final consistent = switch (derivationState) {
+      'absent_from_pinned_record' => sourceState == 'absent_from_pinned_record',
+      'not_applicable' => sourceState == 'not_applicable',
+      'present_empty' => sourceState == 'absent_from_pinned_record',
+      'present_without_details' =>
+        sourceState == 'present_empty' || sourceState == 'present',
+      'present' =>
+        sourceState == 'absent_from_pinned_record' ||
+            sourceState == 'present_empty' ||
+            sourceState == 'present',
+      _ => true,
+    };
+    if (!consistent) {
+      state.error(
+        'metadata.source_state_inconsistent',
+        '$path/nutrient_source/presence',
+      );
+    }
+    if (derivationState == 'present_empty') {
+      state.warning('metadata.derivation_empty', '$path/derivation');
+    } else if (derivationState == 'present_without_details') {
+      state.warning('metadata.derivation_details_absent', '$path/derivation');
+    }
+    if (sourceState == 'present_empty') {
+      state.warning('metadata.nutrient_source_empty', '$path/nutrient_source');
     }
   }
 
