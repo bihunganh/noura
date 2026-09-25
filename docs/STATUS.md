@@ -1,13 +1,18 @@
 # Project Status
 
-- Milestone **4D3a - USDA nutrient-curation policy and local validation** has
-  an approved NOURA 2048-first dual-energy rule and explicit published-zero
-  classification. The schema, CLI, fixtures, and tests are local infrastructure
-  only. Production nutrient curation remains **0/40** and the canonical
-  foundation manifest remains **0 foods**. No food is approved, imported,
-  deployed, or release-ready. 4D3b must verify the pinned USDA archives and
-  curate reviewed batches; 4D3c may then populate the manifest from approved
-  evidence. Supabase work needs separate authorization.
+- Milestone **4D3c - starter manifest population** is complete as local
+  curation. Source selection is **40/40**, nutrient curation is **40/40
+  reviewed/accepted**, and the canonical `4d3c-curation-v1` manifest contains
+  **40/40 draft items**. Its natural Vietnamese names preserve technical
+  qualifiers in preparation state and curator notes; stable keys are
+  `starter-v1-c01` through `starter-v1-c40`. Aliases and household/default
+  portions remain unavailable and empty, while direct gram logging remains
+  possible. The manifest is structurally valid with exactly three expected
+  coverage warnings: fitness/basic 23/30, Vietnamese 10/40, and Western 7/30.
+  `releaseReady` remains false. No food is approved, imported, deployed, or
+  published; there is no renderer, generated SQL, seed/import, Supabase contact,
+  or Flutter catalog/search consumption. Supabase work needs separate
+  authorization.
 
 - Milestone **4B2a - Food Search and Custom-Food RPCs** is implemented on
   `feat/milestone-4b-food-rpcs`. The 4B1 schema and original 4B2a
@@ -34,12 +39,12 @@
   RPC backend remains. The migration and cleanup must not be rerun. Catalog,
   timezone/session-manipulation, historical-fixture, and account-deletion
   cascade coverage remains DEFERRED or ELEVATED as documented, not PASS.
-- Milestone **4C - Curated Catalog and Search** is now in its LOCAL SAFE
-  manifest-foundation phase. The versioned manifest in Git is the authoritative
-  curation/audit record for category, reviewer role, curator notes, and mixed-dish
-  rationale. Its production item list is intentionally empty and is not approved
-  or import-ready. This phase adds no catalog data, renderer, migration, database
-  column, Supabase operation, or Flutter food UI; Flutter integration remains 4D.
+- Milestone **4C - Curated Catalog and Search** is in LOCAL SAFE curation. The
+  versioned manifest in Git is the authoritative curation/audit record for
+  coverage group, reviewer role, curator notes, and mixed-dish rationale. Its
+  40 production items remain draft and are not approved or import-ready. This
+  phase adds no renderer, migration, database column, Supabase operation, or
+  Flutter food UI; Flutter integration remains separately gated.
 - The 4C foundation validator is isolated under `tools/food_catalog`; its pinned
   dependencies do not alter the Flutter app. It performs actual Draft 2020-12
   validation, PostgreSQL-17-pinned normalization, exact-decimal and 4B1 storage
@@ -85,8 +90,9 @@
   to constraint-backed indexes, two internal normalization helpers, six
   normalization triggers, six updated-at triggers, seven SELECT-only policies,
   seven authenticated SELECT grants, and zero client write grants/policies. The
-  catalog remains empty; the versioned 4C manifest contract now exists, while
-  item-level curation, review, approval, and import remain pending.
+  database catalog remains empty; the versioned Git manifest now contains 40
+  draft items, while item review, approval, renderer/import work, and database
+  population remain pending.
 - The 4B1 review patch restricts catalog sources to `usda_fdc`, `noura_recipe`,
   and `manufacturer_label`; makes recipe/USDA provenance consistent; requires
   non-null log source snapshots; pairs portion provenance; adds the missing
