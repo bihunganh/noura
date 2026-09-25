@@ -1,12 +1,2373 @@
 {
   "schema_version": 1,
-  "catalog_version": "4c-foundation-v1",
-  "catalog_status": "foundation",
+  "catalog_version": "4d3c-curation-v1",
+  "catalog_status": "curation",
   "soft_targets": {
     "vietnamese": 40,
     "western": 30,
     "fitness_basic": 30
   },
-  "items": [],
+  "items": [
+    {
+      "catalog_key": "starter-v1-c01",
+      "item_version": "1",
+      "nutrition_digest": "c9282958f3e21b38eac1114cb504e38ce7ed48f1086e93692fe11f95b64a108d",
+      "display_name": "Ức gà bỏ da, không xương, sống",
+      "brand": null,
+      "preparation_state": "raw, boneless, skinless",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:2646170",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2023-10-26",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2646170",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 112,
+        "carbohydrate_per_100g": 0.000,
+        "protein_per_100g": 22.5,
+        "fat_per_100g": 1.93,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 112,
+          "carbohydrate": 0.000,
+          "protein": 22.5,
+          "fat": 1.93,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 1; FDC 2646170; USDA \"Chicken, breast, boneless, skinless, raw\". Retained: Boneless skinless breast meat; raw. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2646170; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c02",
+      "item_version": "1",
+      "nutrition_digest": "c7e9c3dedd47ee7b603556ee9180fda8e0863071395e1f7e3c06d12cdae9a765",
+      "display_name": "Ức gà bỏ da, không xương, nướng chín",
+      "brand": null,
+      "preparation_state": "cooked, roasted, boneless, skinless",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:171477",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171477",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 165,
+        "carbohydrate_per_100g": 0.000,
+        "protein_per_100g": 31.0,
+        "fat_per_100g": 3.57,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 165,
+          "carbohydrate": 0.000,
+          "protein": 31.0,
+          "fat": 3.57,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 2; FDC 171477; USDA \"Chicken, broilers or fryers, breast, meat only, cooked, roasted\". Retained: Breast meat only; bone and skin removed; roasted. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171477; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c03",
+      "item_version": "1",
+      "nutrition_digest": "b09b3c530a22f28aac2ed356dad7611d1161678ba203262bdd94de091e5e8084",
+      "display_name": "Thịt đùi gà, chỉ phần thịt, bỏ da, nướng chín",
+      "brand": null,
+      "preparation_state": "cooked, roasted, meat only, skinless",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:172388",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172388",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 179,
+        "carbohydrate_per_100g": 0.000,
+        "protein_per_100g": 24.8,
+        "fat_per_100g": 8.15,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 179,
+          "carbohydrate": 0.000,
+          "protein": 24.8,
+          "fat": 8.15,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 3; FDC 172388; USDA \"Chicken, broilers or fryers, thigh, meat only, cooked, roasted\". Retained: Thigh meat only; skin excluded. Skin-on archive portion rejected. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172388; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c04",
+      "item_version": "1",
+      "nutrition_digest": "8aeeb8c415fba77d8a45980fd2da31a20350afe318f2112e5455afeb28b1bdd3",
+      "display_name": "Trứng gà nguyên quả, luộc chín",
+      "brand": null,
+      "preparation_state": "cooked, hard-boiled",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:173424",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=173424",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 155,
+        "carbohydrate_per_100g": 1.12,
+        "protein_per_100g": 12.6,
+        "fat_per_100g": 10.6,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 155,
+          "carbohydrate": 1.12,
+          "protein": 12.6,
+          "fat": 10.6,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 4; FDC 173424; USDA \"Egg, whole, cooked, hard-boiled\". Retained: Whole hard-boiled egg; shell excluded. One-egg archive portion not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=173424; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c05",
+      "item_version": "1",
+      "nutrition_digest": "ff8d9dda3cbe3590c9561626bff45f58383fad4ee2258b38b9a7ebed61750bae",
+      "display_name": "Thăn nội heo nạc, nướng chín",
+      "brand": null,
+      "preparation_state": "cooked, roasted, separable lean only",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:168250",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168250",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 143,
+        "carbohydrate_per_100g": 0.000,
+        "protein_per_100g": 26.2,
+        "fat_per_100g": 3.51,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 143,
+          "carbohydrate": 0.000,
+          "protein": 26.2,
+          "fat": 3.51,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 5; FDC 168250; USDA \"Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted\". Retained: Tenderloin, separable lean only; roasted. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168250; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c06",
+      "item_version": "1",
+      "nutrition_digest": "cf1c558f1dfdcb130b31b454426559f38b6b0dac98f7dd8a08ae7ec9da1dec14",
+      "display_name": "Thăn bò trên nạc, nướng chín",
+      "brand": null,
+      "preparation_state": "cooked, grilled, separable lean only",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:174693",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=174693",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 171,
+        "carbohydrate_per_100g": 0.000,
+        "protein_per_100g": 30.6,
+        "fat_per_100g": 5.37,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 171,
+          "carbohydrate": 0.000,
+          "protein": 30.6,
+          "fat": 5.37,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 6; FDC 174693; USDA \"Beef, loin, top sirloin filet, boneless, separable lean only, trimmed to 0\" fat, all grades, cooked, grilled\". Retained: Boneless top-sirloin filet; separable lean only; 0-inch external-fat trim; all grades; grilled. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=174693; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c07",
+      "item_version": "1",
+      "nutrition_digest": "186b084575987b59be14355ce00ab683cb3cfa2ac3ef47afe8bfc244a41e725d",
+      "display_name": "Cá hồi Đại Tây Dương nuôi, nấu chín bằng nhiệt khô",
+      "brand": null,
+      "preparation_state": "cooked, dry heat",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:175168",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=175168",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 206,
+        "carbohydrate_per_100g": 0.000,
+        "protein_per_100g": 22.1,
+        "fat_per_100g": 12.4,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 206,
+          "carbohydrate": 0.000,
+          "protein": 22.1,
+          "fat": 12.4,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 7; FDC 175168; USDA \"Fish, salmon, Atlantic, farmed, cooked, dry heat\". Retained: Farmed Atlantic salmon; dry heat. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=175168; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c08",
+      "item_version": "1",
+      "nutrition_digest": "61499a1644fd0f7d9e797914e37ebde21d7788c688da2e1029386af964aa1aef",
+      "display_name": "Cá ngừ light đóng hộp ngâm nước, phần cái để ráo",
+      "brand": null,
+      "preparation_state": "canned in water, drained solids",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:334194",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=334194",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 90.0,
+        "carbohydrate_per_100g": 0.080,
+        "protein_per_100g": 19.0,
+        "fat_per_100g": 0.940,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 90.0,
+          "carbohydrate": 0.080,
+          "protein": 19.0,
+          "fat": 0.940,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 8; FDC 334194; USDA \"Fish, tuna, light, canned in water, drained solids\". Retained: Light tuna canned in water; drained solids; no without-salt claim. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=334194; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c09",
+      "item_version": "1",
+      "nutrition_digest": "b0cafcdb7d99188706cebf788b3a5aa76eb93def9d844075e5306d952a058b7f",
+      "display_name": "Tôm bóc vỏ nấu chín, nhiều loài",
+      "brand": null,
+      "preparation_state": "cooked, moist heat, shell removed",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:171971",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171971",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 119,
+        "carbohydrate_per_100g": 1.52,
+        "protein_per_100g": 22.8,
+        "fat_per_100g": 1.70,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 119,
+          "carbohydrate": 1.52,
+          "protein": 22.8,
+          "fat": 1.70,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 9; FDC 171971; USDA \"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)\". Retained: Mixed-species shrimp; moist-heat cooked; shell removed; may contain moisture-retention additives. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171971; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c10",
+      "item_version": "1",
+      "nutrition_digest": "e9852dc17ac05c26ad054eb5799b5d3dadff8b51c08288565fd8c773879928e9",
+      "display_name": "Cá rô phi, nấu chín bằng nhiệt khô",
+      "brand": null,
+      "preparation_state": "cooked, dry heat",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:175177",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=175177",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 128,
+        "carbohydrate_per_100g": 0.000,
+        "protein_per_100g": 26.2,
+        "fat_per_100g": 2.65,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 128,
+          "carbohydrate": 0.000,
+          "protein": 26.2,
+          "fat": 2.65,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 10; FDC 175177; USDA \"Fish, tilapia, cooked, dry heat\". Retained: Tilapia edible flesh; dry heat; no breading. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=175177; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c11",
+      "item_version": "1",
+      "nutrition_digest": "d86f614f0cbea14dd88dd43930a674b2fa0e74c8d51f3b67bb68ddd8138ff7cf",
+      "display_name": "Đậu phụ cứng làm với canxi sulfat, chưa nấu",
+      "brand": null,
+      "preparation_state": "raw, unheated",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:172475",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172475",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 144,
+        "carbohydrate_per_100g": 2.78,
+        "protein_per_100g": 17.3,
+        "fat_per_100g": 8.72,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 144,
+          "carbohydrate": 2.78,
+          "protein": 17.3,
+          "fat": 8.72,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 11; FDC 172475; USDA \"Tofu, raw, firm, prepared with calcium sulfate\". Retained: Firm tofu; calcium-sulfate coagulant; unheated; packing-liquid state not claimed. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172475; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c12",
+      "item_version": "1",
+      "nutrition_digest": "4f918bd4d2768b1659121f59b5dcc6175d05e764c422a44c1e766edb41b409cf",
+      "display_name": "Đậu nành hạt khô, luộc chín, không muối",
+      "brand": null,
+      "preparation_state": "cooked, boiled, without salt",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:174271",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=174271",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 172,
+        "carbohydrate_per_100g": 8.36,
+        "protein_per_100g": 18.2,
+        "fat_per_100g": 8.97,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 172,
+          "carbohydrate": 8.36,
+          "protein": 18.2,
+          "fat": 8.97,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 12; FDC 174271; USDA \"Soybeans, mature cooked, boiled, without salt\". Retained: Mature soybean seeds; boiled without salt; cooking liquid excluded. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=174271; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c13",
+      "item_version": "1",
+      "nutrition_digest": "f95e48885a30434f477ae7bad8e8e85c6d673d8bf524d6aa521e4b98faa1b873",
+      "display_name": "Đậu xanh nguyên hạt, luộc chín, không muối",
+      "brand": null,
+      "preparation_state": "cooked, boiled, without salt",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:174257",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=174257",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 105,
+        "carbohydrate_per_100g": 19.2,
+        "protein_per_100g": 7.02,
+        "fat_per_100g": 0.380,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 105,
+          "carbohydrate": 19.2,
+          "protein": 7.02,
+          "fat": 0.380,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 13; FDC 174257; USDA \"Mung beans, mature seeds, cooked, boiled, without salt\". Retained: Mature whole mung beans; boiled without salt; not sprouts, split beans, noodles, or starch. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=174257; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c14",
+      "item_version": "1",
+      "nutrition_digest": "0ec0bceef36a69d7a59fc698a43bb04d7ddd224bc7a78c6028ddd077cefc1735",
+      "display_name": "Sữa bò nguyên kem 3,25% chất béo",
+      "brand": null,
+      "preparation_state": "as sold, 3.25% milkfat, added vitamin D",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:746782",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-12-16",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=746782",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 60.0,
+        "carbohydrate_per_100g": 4.63,
+        "protein_per_100g": 3.27,
+        "fat_per_100g": 3.20,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 60.0,
+          "carbohydrate": 4.63,
+          "protein": 3.27,
+          "fat": 3.20,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 14; FDC 746782; USDA \"Milk, whole, 3.25% milkfat, with added vitamin D\". Retained: Whole milk with 3.25% milkfat and added vitamin D; pasteurization and homogenization unspecified. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=746782; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c15",
+      "item_version": "1",
+      "nutrition_digest": "de66dcc4754686c36732fd61422e6fad2a7937de99afffd37ce0a55e96991900",
+      "display_name": "Sữa chua Hy Lạp không béo, nguyên vị, không thêm đường",
+      "brand": null,
+      "preparation_state": "as sold, plain, nonfat",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:330137",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=330137",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 61.0,
+        "carbohydrate_per_100g": 3.64,
+        "protein_per_100g": 10.3,
+        "fat_per_100g": 0.370,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 61.0,
+          "carbohydrate": 3.64,
+          "protein": 10.3,
+          "fat": 0.370,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 15; FDC 330137; USDA \"Yogurt, Greek, plain, nonfat\". Retained: Plain nonfat Greek yogurt; no quantified sugar or ingredient-list claim. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=330137; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c16",
+      "item_version": "1",
+      "nutrition_digest": "094b262ebe098d611445e20c0852636ca4a774423901653cdc9ba87f9271d76b",
+      "display_name": "Cơm gạo trắng hạt dài, không tăng cường vi chất, nấu chín, không muối",
+      "brand": null,
+      "preparation_state": "cooked, unenriched, without salt",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:169757",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169757",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 130,
+        "carbohydrate_per_100g": 28.2,
+        "protein_per_100g": 2.69,
+        "fat_per_100g": 0.280,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 130,
+          "carbohydrate": 28.2,
+          "protein": 2.69,
+          "fat": 0.280,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 16; FDC 169757; USDA \"Rice, white, long-grain, regular, unenriched, cooked without salt\". Retained: Regular long-grain white rice; unenriched; cooked without salt. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169757; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c17",
+      "item_version": "1",
+      "nutrition_digest": "b259ada95600d0daed78ef2f9302c94b782cfefeec5b35ca668ac2d43aece81b",
+      "display_name": "Cơm gạo lứt hạt dài, nấu chín",
+      "brand": null,
+      "preparation_state": "cooked, salt unspecified",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:169704",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169704",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 123,
+        "carbohydrate_per_100g": 25.6,
+        "protein_per_100g": 2.74,
+        "fat_per_100g": 0.970,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 123,
+          "carbohydrate": 25.6,
+          "protein": 2.74,
+          "fat": 0.970,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 17; FDC 169704; USDA \"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)\". Retained: Long-grain brown rice; cooking method and salt unspecified; USDA Food Distribution Program scope. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169704; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c18",
+      "item_version": "1",
+      "nutrition_digest": "67a2ac1595ec27981290891cbe2f59aaab530a1f649bcb1571415105b04bea5d",
+      "display_name": "Yến mạch cán dẹt loại truyền thống, khô",
+      "brand": null,
+      "preparation_state": "dry, uncooked, rolled",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:2346396",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2022-10-28",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2346396",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 379,
+        "carbohydrate_per_100g": 68.7,
+        "protein_per_100g": 13.5,
+        "fat_per_100g": 5.89,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 379,
+          "carbohydrate": 68.7,
+          "protein": 13.5,
+          "fat": 5.89,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 18; FDC 2346396; USDA \"Oats, whole grain, rolled, old fashioned\". Retained: Whole-grain rolled old-fashioned oats; dry and uncooked. RACC portion not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2346396; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c19",
+      "item_version": "1",
+      "nutrition_digest": "4bb6dce6561c752900f99b552f86e28f0222a8bfcf74b12b96dd2cc45cec6270",
+      "display_name": "Bánh mì nguyên cám sản xuất thương mại",
+      "brand": null,
+      "preparation_state": "ready to eat, commercially prepared",
+      "coverage_group": "western",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:172688",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172688",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 252,
+        "carbohydrate_per_100g": 42.7,
+        "protein_per_100g": 12.4,
+        "fat_per_100g": 3.50,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 252,
+          "carbohydrate": 42.7,
+          "protein": 12.4,
+          "fat": 3.50,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 19; FDC 172688; USDA \"Bread, whole-wheat, commercially prepared\". Retained: Commercially prepared whole-wheat bread; fortification unspecified. Slice portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172688; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c20",
+      "item_version": "1",
+      "nutrition_digest": "6244226ebe241eded3aad89277a11cb58ca820980e8e2d78fa5a99f053b0afbc",
+      "display_name": "Mì gạo, nấu chín",
+      "brand": null,
+      "preparation_state": "cooked",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:168914",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168914",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 108,
+        "carbohydrate_per_100g": 24.0,
+        "protein_per_100g": 1.79,
+        "fat_per_100g": 0.200,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 108,
+          "carbohydrate": 24.0,
+          "protein": 1.79,
+          "fat": 0.200,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 20; FDC 168914; USDA \"Rice noodles, cooked\". Retained: Generic cooked rice noodles; no Vietnamese bun-form claim. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168914; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c21",
+      "item_version": "1",
+      "nutrition_digest": "628a1fc8f380a4a97331ee429724c926e0138ad47f0df6eb75c0fb669f6db4ba",
+      "display_name": "Mì pasta không tăng cường vi chất, nấu chín, không thêm muối",
+      "brand": null,
+      "preparation_state": "cooked, unenriched, without added salt",
+      "coverage_group": "western",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:168928",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168928",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 158,
+        "carbohydrate_per_100g": 30.9,
+        "protein_per_100g": 5.80,
+        "fat_per_100g": 0.930,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 158,
+          "carbohydrate": 30.9,
+          "protein": 5.80,
+          "fat": 0.930,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 21; FDC 168928; USDA \"Pasta, cooked, unenriched, without added salt\". Retained: Generic-shape unenriched pasta; cooked without added salt. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168928; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c22",
+      "item_version": "1",
+      "nutrition_digest": "a42f92c08dec645b70f8f64afb616946f5f8eaad409e07f1c951f949001f393b",
+      "display_name": "Khoai tây nướng nguyên vỏ, không muối",
+      "brand": null,
+      "preparation_state": "baked, flesh and skin, without salt",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:170093",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=170093",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 93.0,
+        "carbohydrate_per_100g": 21.2,
+        "protein_per_100g": 2.50,
+        "fat_per_100g": 0.130,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 93.0,
+          "carbohydrate": 21.2,
+          "protein": 2.50,
+          "fat": 0.130,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 22; FDC 170093; USDA \"Potatoes, baked, flesh and skin, without salt\". Retained: Baked potato flesh and skin; without salt. Whole-potato portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=170093; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c23",
+      "item_version": "1",
+      "nutrition_digest": "e9af60dbd6566b35b51769dde2cdbace2db5500e47eb91972dabd1dfa651dc8b",
+      "display_name": "Khoai lang nướng trong vỏ, chỉ phần thịt, không muối",
+      "brand": null,
+      "preparation_state": "baked in skin, flesh only, without salt",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:168483",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168483",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 90.0,
+        "carbohydrate_per_100g": 20.7,
+        "protein_per_100g": 2.01,
+        "fat_per_100g": 0.150,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 90.0,
+          "carbohydrate": 20.7,
+          "protein": 2.01,
+          "fat": 0.150,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 23; FDC 168483; USDA \"Sweet potato, cooked, baked in skin, flesh, without salt\". Retained: Baked in skin; measured flesh only; without salt; cultivar and flesh color unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168483; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c24",
+      "item_version": "1",
+      "nutrition_digest": "3b56d57bb5be7f5d29c05e4b73b0fbe7751d40b030cd9d886aecdbd93883f3e4",
+      "display_name": "Ngô ngọt vàng, luộc, để ráo, không muối",
+      "brand": null,
+      "preparation_state": "cooked, boiled, drained, without salt",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:169999",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169999",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 96.0,
+        "carbohydrate_per_100g": 21.0,
+        "protein_per_100g": 3.41,
+        "fat_per_100g": 1.50,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 96.0,
+          "carbohydrate": 21.0,
+          "protein": 3.41,
+          "fat": 1.50,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 24; FDC 169999; USDA \"Corn, sweet, yellow, cooked, boiled, drained, without salt\". Retained: Yellow sweet corn; boiled, drained, without salt; cob excluded. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169999; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c25",
+      "item_version": "1",
+      "nutrition_digest": "88c610ff59bcf1e2f510b14f1f440a89162e8dbf5a61e837e686d46408556346",
+      "display_name": "Hạt diêm mạch (quinoa), nấu chín",
+      "brand": null,
+      "preparation_state": "cooked, salt unspecified",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:168917",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168917",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 120,
+        "carbohydrate_per_100g": 21.3,
+        "protein_per_100g": 4.40,
+        "fat_per_100g": 1.92,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 120,
+          "carbohydrate": 21.3,
+          "protein": 4.40,
+          "fat": 1.92,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 25; FDC 168917; USDA \"Quinoa, cooked\". Retained: Cooked quinoa; cooking method, liquid, and salt status unspecified. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168917; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c26",
+      "item_version": "1",
+      "nutrition_digest": "01b88eeee55f50639fb0b99cde6391483c28a602664cc069441acf864560e9f6",
+      "display_name": "Chuối chín hoặc hơi chín, tươi",
+      "brand": null,
+      "preparation_state": "raw, peeled, ripe or slightly ripe",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:1105314",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2020-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=1105314",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 97.0,
+        "carbohydrate_per_100g": 23.0,
+        "protein_per_100g": 0.740,
+        "fat_per_100g": 0.290,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 97.0,
+          "carbohydrate": 23.0,
+          "protein": 0.740,
+          "fat": 0.290,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 26; FDC 1105314; USDA \"Bananas, ripe and slightly ripe, raw\". Retained: Ripe or slightly ripe raw banana; peeled; cultivar unspecified. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=1105314; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c27",
+      "item_version": "1",
+      "nutrition_digest": "ca34f246cc32bd2744a23e6675ace8c87634ee0845ca9f2d516a0a77e5d8c789",
+      "display_name": "Táo tươi còn vỏ",
+      "brand": null,
+      "preparation_state": "raw, with skin",
+      "coverage_group": "western",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:171688",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171688",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 52.0,
+        "carbohydrate_per_100g": 13.8,
+        "protein_per_100g": 0.260,
+        "fat_per_100g": 0.170,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 52.0,
+          "carbohydrate": 13.8,
+          "protein": 0.260,
+          "fat": 0.170,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 27; FDC 171688; USDA \"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)\". Retained: Raw apple with skin; USDA Food Distribution Program scope; core, stem, and seed disposition not inferred. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171688; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c28",
+      "item_version": "1",
+      "nutrition_digest": "c857ba0d7beab215ff9afd113874d7805385ecb56d8359041f97e8478d88b36e",
+      "display_name": "Cam tươi",
+      "brand": null,
+      "preparation_state": "raw",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:169097",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169097",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 47.0,
+        "carbohydrate_per_100g": 11.8,
+        "protein_per_100g": 0.940,
+        "fat_per_100g": 0.120,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 47.0,
+          "carbohydrate": 11.8,
+          "protein": 0.940,
+          "fat": 0.120,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 28; FDC 169097; USDA \"Oranges, raw, all commercial varieties\". Retained: Raw orange, all commercial varieties; cultivar, peel, and seed detail not narrowed. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169097; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c29",
+      "item_version": "1",
+      "nutrition_digest": "40d18e6dec5eb289b8e80042123dee34a6e77f8965884e19efb3fa49933f126c",
+      "display_name": "Xoài tươi",
+      "brand": null,
+      "preparation_state": "raw, edible portion",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:169910",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169910",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 60.0,
+        "carbohydrate_per_100g": 15.0,
+        "protein_per_100g": 0.820,
+        "fat_per_100g": 0.380,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 60.0,
+          "carbohydrate": 15.0,
+          "protein": 0.820,
+          "fat": 0.380,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 29; FDC 169910; USDA \"Mangos, raw\". Retained: Raw edible mango without refuse; cultivar and ripeness unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169910; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c30",
+      "item_version": "1",
+      "nutrition_digest": "e45c011be70a9e8c9c8e337a2ba60d0876c45d25fd9650f935d5a2b478ca8905",
+      "display_name": "Đu đủ tươi",
+      "brand": null,
+      "preparation_state": "raw, ripeness unspecified",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:169926",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169926",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 43.0,
+        "carbohydrate_per_100g": 10.8,
+        "protein_per_100g": 0.470,
+        "fat_per_100g": 0.260,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 43.0,
+          "carbohydrate": 10.8,
+          "protein": 0.470,
+          "fat": 0.260,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 30; FDC 169926; USDA \"Papayas, raw\". Retained: Raw papaya; ripeness, cultivar, skin, and seed state unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169926; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c31",
+      "item_version": "1",
+      "nutrition_digest": "3e69c1906ef1e23d1e36053ddc04507e3695f272b9326a3d6295e27db0e5eb0b",
+      "display_name": "Dưa hấu tươi",
+      "brand": null,
+      "preparation_state": "raw, seed and rind state unspecified",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:167765",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=167765",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 30.0,
+        "carbohydrate_per_100g": 7.55,
+        "protein_per_100g": 0.610,
+        "fat_per_100g": 0.150,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 30.0,
+          "carbohydrate": 7.55,
+          "protein": 0.610,
+          "fat": 0.150,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 31; FDC 167765; USDA \"Watermelon, raw\". Retained: Raw watermelon; seed, cultivar, flesh, and rind state unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=167765; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c32",
+      "item_version": "1",
+      "nutrition_digest": "eb44b613d7377dfaace3258cd943ebc2d7e20999b897ac5b4b60967e629507c0",
+      "display_name": "Quả bơ tươi",
+      "brand": null,
+      "preparation_state": "raw",
+      "coverage_group": "western",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:171705",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171705",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 160,
+        "carbohydrate_per_100g": 8.53,
+        "protein_per_100g": 2.00,
+        "fat_per_100g": 14.7,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 160,
+          "carbohydrate": 8.53,
+          "protein": 2.00,
+          "fat": 14.7,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 32; FDC 171705; USDA \"Avocados, raw, all commercial varieties\". Retained: Raw avocado, all commercial varieties; cultivar, geography, skin, and stone detail not narrowed. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171705; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c33",
+      "item_version": "1",
+      "nutrition_digest": "a037b32f11a2c2dd5b89de7c1bd556f32f84298c7ee095c5f997f6ed9ed121c7",
+      "display_name": "Bông cải xanh, luộc, để ráo, không muối",
+      "brand": null,
+      "preparation_state": "cooked, boiled, drained, without salt",
+      "coverage_group": "western",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:169967",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169967",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 35.0,
+        "carbohydrate_per_100g": 7.18,
+        "protein_per_100g": 2.38,
+        "fat_per_100g": 0.410,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 35.0,
+          "carbohydrate": 7.18,
+          "protein": 2.38,
+          "fat": 0.410,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 33; FDC 169967; USDA \"Broccoli, cooked, boiled, drained, without salt\". Retained: Broccoli; boiled, drained, without salt; component ratio unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169967; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c34",
+      "item_version": "1",
+      "nutrition_digest": "b7d1dea27d54b11d4d910f97fa37f985777eadd95b16d46ffa9702714651df97",
+      "display_name": "Cải bó xôi, luộc, để ráo, không muối",
+      "brand": null,
+      "preparation_state": "cooked, boiled, drained, without salt",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:168463",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168463",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 23.0,
+        "carbohydrate_per_100g": 3.75,
+        "protein_per_100g": 2.97,
+        "fat_per_100g": 0.260,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 23.0,
+          "carbohydrate": 3.75,
+          "protein": 2.97,
+          "fat": 0.260,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 34; FDC 168463; USDA \"Spinach, cooked, boiled, drained, without salt\". Retained: Spinach; boiled, drained, without salt. Rau bina remains unavailable as an alias; portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168463; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c35",
+      "item_version": "1",
+      "nutrition_digest": "844cef1509b2476d228756a3c2236d9b9bd5fd4ece3905cdf9d33ee3df0ca294",
+      "display_name": "Cà rốt tươi",
+      "brand": null,
+      "preparation_state": "raw, mature",
+      "coverage_group": "western",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:2258586",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2022-04-28",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2258586",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 45.0,
+        "carbohydrate_per_100g": 10.3,
+        "protein_per_100g": 0.941,
+        "fat_per_100g": 0.351,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 45.0,
+          "carbohydrate": 10.3,
+          "protein": 0.941,
+          "fat": 0.351,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 35; FDC 2258586; USDA \"Carrots, mature, raw\". Retained: Mature raw carrot; not baby carrot; peel state unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2258586; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c36",
+      "item_version": "1",
+      "nutrition_digest": "6cc40eebd5b2ca42f0a77c9804d4a82b70becc7bbadf7f75306b2dedbcb76e42",
+      "display_name": "Dưa leo tươi còn vỏ",
+      "brand": null,
+      "preparation_state": "raw, with peel",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:2346406",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-18",
+        "publication_date": "2022-10-28",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2346406",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 13.9,
+        "carbohydrate_per_100g": 2.95,
+        "protein_per_100g": 0.625,
+        "fat_per_100g": 0.178,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 13.9,
+          "carbohydrate": 2.95,
+          "protein": 0.625,
+          "fat": 0.178,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 36; FDC 2346406; USDA \"Cucumber, with peel, raw\". Retained: Raw cucumber with peel; cultivar unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2346406; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c37",
+      "item_version": "1",
+      "nutrition_digest": "a31f00730e1c1aa26982b4fc879df62c5a93dac280960c7bbd84a091e371e31f",
+      "display_name": "Cà chua đỏ chín, tươi",
+      "brand": null,
+      "preparation_state": "raw, red, ripe",
+      "coverage_group": "western",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:170457",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-18",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=170457",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 18.0,
+        "carbohydrate_per_100g": 3.89,
+        "protein_per_100g": 0.880,
+        "fat_per_100g": 0.200,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 18.0,
+          "carbohydrate": 3.89,
+          "protein": 0.880,
+          "fat": 0.200,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 37; FDC 170457; USDA \"Tomatoes, red, ripe, raw, year round average\". Retained: Red ripe raw tomato; year-round average; cultivar unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=170457; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c38",
+      "item_version": "1",
+      "nutrition_digest": "4e0b797b5810b45eec98e90b2dd16ba0e3156ce1e91db9e26eba68ec5e6473c9",
+      "display_name": "Bắp cải, luộc, để ráo, không muối",
+      "brand": null,
+      "preparation_state": "cooked, boiled, drained, without salt",
+      "coverage_group": "vietnamese",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:169976",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-18",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169976",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 23.0,
+        "carbohydrate_per_100g": 5.51,
+        "protein_per_100g": 1.27,
+        "fat_per_100g": 0.060,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 23.0,
+          "carbohydrate": 5.51,
+          "protein": 1.27,
+          "fat": 0.060,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 38; FDC 169976; USDA \"Cabbage, cooked, boiled, drained, without salt\". Retained: Generic cabbage; boiled, drained, without salt; subtype and color unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169976; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c39",
+      "item_version": "1",
+      "nutrition_digest": "a144222ffe12496e23372a0a9cd67a7eb15251078183a0eb96d7716641250a1b",
+      "display_name": "Dầu ô liu dùng cho salad hoặc nấu ăn",
+      "brand": null,
+      "preparation_state": "as sold",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:171413",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-18",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171413",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 884,
+        "carbohydrate_per_100g": 0.000,
+        "protein_per_100g": 0.000,
+        "fat_per_100g": 100,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 884,
+          "carbohydrate": 0.000,
+          "protein": 0.000,
+          "fat": 100,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 39; FDC 171413; USDA \"Oil, olive, salad or cooking\". Retained: Olive oil for salad or cooking; grade and refining method unspecified; no volume conversion or portions inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171413; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c40",
+      "item_version": "1",
+      "nutrition_digest": "808f7e13f784350ec42ccaaacd28b0124f715622bb54635d7bec0a552a927304",
+      "display_name": "Bơ đậu phộng mịn, không muối",
+      "brand": null,
+      "preparation_state": "ready to eat, smooth, without salt",
+      "coverage_group": "fitness_basic",
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:172470",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-18",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172470",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "nutrition": {
+        "declaration_basis": "per_100g",
+        "calories_per_100g": 598,
+        "carbohydrate_per_100g": 22.3,
+        "protein_per_100g": 22.2,
+        "fat_per_100g": 51.4,
+        "nutrition_estimated": false,
+        "raw_source_values": {
+          "basis": "per_100g",
+          "calories": 598,
+          "carbohydrate": 22.3,
+          "protein": 22.2,
+          "fat": 51.4,
+          "serving_grams": null
+        }
+      },
+      "aliases": [],
+      "default_portion_applicable": false,
+      "portions": [],
+      "mixed_dish": false,
+      "recipe": null,
+      "review": {
+        "status": "draft",
+        "reviewed_at": null,
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": null,
+        "curator_note": "Candidate 40; FDC 172470; USDA \"Peanut butter, smooth style, without salt\". Retained: Smooth peanut butter without salt; added sugar, stabilizer, and added-oil formulation unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172470; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      }
+    }
+  ],
   "waivers": []
 }

@@ -147,20 +147,19 @@ Count check:
   does not mean that all cabbage subtypes share identical nutrients.
 - No household portion or portion weight is approved for candidate 38.
 
-## Pre-manifest source reconciliation gates
+## Pre-manifest source reconciliation gates (resolved for 4D3c)
 
-Selection coverage of 40/40 candidates completes research only. It does not
-authorize a manifest entry, approve a nutrient value or household portion, or
-make the catalog import- or release-ready. Before manifest population, every
-applicable gate must be explicitly resolved and evidenced, and every
-source-distinguishing qualifier must either enter the eventual canonical
-identity or receive an explicit reviewed disposition. A qualifier absent from
-the selected record must remain unspecified rather than being inferred.
+Selection coverage of 40/40 candidates completed research only; it did not by
+itself authorize a manifest entry or approve a nutrient value or household
+portion. Before 4D3c population, every applicable identity/evidence gate below
+received an explicit reviewed disposition. Source-distinguishing qualifiers
+entered the natural display name, preparation state, or curator note, and
+qualifiers absent from the selected record remained unspecified.
 
-The following candidate-specific gates remain active:
+The following candidate-specific constraints remain binding:
 
-- Candidate 1 has two energy identifiers, `2047` and `2048`; the energy-field
-  policy must be resolved before nutrient curation.
+- Candidate 1 has two energy identifiers, `2047` and `2048`; the approved
+  policy selects 2048 and retains 2047 as unselected evidence.
 - Candidate 3 has an unrelated thigh-with-skin household portion that must not
   become the default portion for the meat-only candidate.
 - Candidate 6 is top-sirloin filet, boneless, separable lean only, trimmed to
@@ -178,18 +177,18 @@ The following candidate-specific gates remain active:
 - Candidate 17 retains Food Distribution Program scope. Cooking method,
   cooking liquid, and salt status are unspecified.
 - Candidate 18 is whole-grain rolled old-fashioned oats and has energy
-  identifiers `2047` and `2048`; the energy selection policy remains
-  unresolved.
+  identifiers `2047` and `2048`; the approved policy selects 2048 and retains
+  2047 as unselected evidence.
 - Candidate 19 is commercially prepared whole-wheat bread. Formulation and
   fortification are unspecified, and no slice portion is approved.
 - Candidate 27 retains Food Distribution Program scope.
 - Candidates 28 and 32 retain the all-commercial-varieties qualifier.
 - Candidate 30 has unspecified ripeness.
 - Candidate 31 has unspecified seed status, cultivar, and flesh/rind detail.
-- Candidate 35 is mature carrot; peel state is unspecified, and energy
-  identifiers `2047` and `2048` leave the energy selection policy unresolved.
-- Candidate 36 is cucumber with peel and has energy identifiers `2047` and
-  `2048`; the energy selection policy remains unresolved.
+- Candidate 35 is mature carrot; peel state is unspecified. The approved policy
+  selects energy 2048 and retains 2047 as unselected evidence.
+- Candidate 36 is cucumber with peel. The approved policy selects energy 2048
+  and retains 2047 as unselected evidence.
 - Candidate 37 is red, ripe, raw tomato with a year-round-average qualifier.
 - Candidate 38 has unspecified cabbage subtype and color.
 - Candidate 39 is generic salad-or-cooking olive oil; refining method and grade
@@ -199,23 +198,23 @@ The following candidate-specific gates remain active:
 
 Cross-record derivation is prohibited: no record may be combined with another
 record to fill an identity, nutrient, or portion gap. Household portions remain
-unapproved unless separately reviewed. Energy identifier selection remains
-unresolved wherever multiple eligible identifiers are present. No waiver may
-silently erase an identity mismatch. A waiver also cannot make an unsupported
-qualifier acceptable.
+unapproved unless separately reviewed. Energy identifier selection is resolved
+by the approved 4D3a policy. No waiver may silently erase an identity mismatch
+or make an unsupported qualifier acceptable.
 
 ## Naming and alias rules
 
-- `display_name` uses the Vietnamese primary name in the table, in Unicode NFC,
-  after the selected source record confirms every material qualifier. It must be
-  trimmed, 1-160 characters, and must not contain control characters or
-  non-ASCII whitespace.
+- The 4D1 table records planning names. The final natural Vietnamese
+  `display_name` contract is the 40-value order committed in
+  `manifest.v1.json`; it supersedes qualifier-heavy planning text where 4D3c
+  explicitly moved the same binding qualifier into `preparation_state` or the
+  curator note. Every display name is Unicode NFC, trimmed, 1-160 characters,
+  and contains no control character or non-ASCII whitespace.
 - A name always carries the food identity and every material state needed to
   distinguish it. Bare names such as `gà`, `cơm`, `thịt bò`, or `cá` are not
   valid canonical names for this batch.
-- The English lookup name is the proposed `en`/`translation` alias after source
-  review. It is not an exact FDC description and is not automatically approved
-  as an alias by this document.
+- The English lookup name was a proposed `en`/`translation` alias after source
+  review. It is not an exact FDC description, and 4D3c approves no aliases.
 - In the canned-tuna candidate, `light` is retained because it identifies the
   source record's canned-tuna class. It does not mean or imply low-calorie.
 - Add a Vietnamese `common` or `alternate` alias only when it is a genuinely
@@ -406,10 +405,10 @@ Approved NOURA decisions, not USDA requirements:
   not automatically turn this NOURA item flag on.
 
 The individual food `publicationDate`, the downloadable dataset release, and
-NOURA's actual retrieval date are distinct. Map them respectively to
-`source.publication_date`, `source.version`, and `source.retrieved_on` at the
-later manifest step; bind the exact archive filename, size, and SHA-256 in the
-curation ledger. USDA references: [downloads](https://fdc.nal.usda.gov/download-datasets/),
+NOURA's actual retrieval date are distinct. 4D3c maps them respectively to
+`source.publication_date`, `source.version`, and `source.retrieved_on`; the
+curation ledger retains the exact archive filename, size, and SHA-256. USDA
+references: [downloads](https://fdc.nal.usda.gov/download-datasets/),
 [Help: Dates](https://fdc.nal.usda.gov/help/), and
 [Update Log](https://fdc.nal.usda.gov/log/).
 
@@ -419,6 +418,59 @@ tie-break or zero/LOQ reconstruction rule is established for these files;
 duplicates block and an unexplained published zero retains its explicit
 unknown-cause class. The 4D3a schema and validator document and enforce these
 boundaries before 4D3b reopens the pinned archives for real nutrient curation.
+
+## Milestone 4D3c: approved starter-manifest curation
+
+4D3b completed 40/40 independent archive reviews and marked all five
+nutrient-curation ledgers reviewed/accepted. 4D3c then atomically populated the
+canonical manifest with exactly 40 items. The accepted evidence state does not
+promote manifest lifecycle: the catalog status is `curation`, every item is
+`draft`, lifecycle timestamps and manifest reviewer roles are null, and the
+catalog is not approved, import-ready, published, deployed, or release-ready.
+
+The approved identity layer uses natural Vietnamese display names. Technical
+cut, edible-material, preparation, cultivar, formulation, or uncertainty
+qualifiers not appropriate in the display name remain explicit in
+`preparation_state` or the deterministic curator note. All 40 names are
+Unicode NFC-stable, release-safe under the pinned PostgreSQL-compatible
+normalizer, normalize to unique approved forms, and have no aliases.
+
+Coverage groups are discovery labels, not origin or nationality claims. The
+approved mapping is 23 `fitness_basic`, 10 `vietnamese`, and 7 `western`.
+The unchanged soft targets are 30/40/30, so production validation intentionally
+emits exactly three `coverage.below_soft_target` warnings.
+
+Identity and numeric bindings are fixed:
+
+- keys are `starter-v1-c01` through `starter-v1-c40` in candidate order;
+- every item version is `"1"` and the catalog version is
+  `4d3c-curation-v1`;
+- each of the 160 canonical nutrition fields repeats the exact selected ledger
+  token in `raw_source_values`, without rounding, conversion, averaging,
+  interpolation, or cross-record substitution;
+- the nutrition digest is SHA-256 over UTF-8
+  `key|version|calories=<normalized>|carbohydrate=<normalized>|protein=<normalized>|fat=<normalized>`
+  using the executable exact-decimal normalization;
+- candidates 1, 18, 35, and 36 select energy 2048 while retaining unselected
+  2047 evidence; every other candidate selects its sole eligible 1008 row.
+
+Provenance uses the official USDA ZIP URL followed by
+`#<FoundationFoods|SRLegacyFoods>/fdcId=<id>`. The evidence SHA-256 is the
+digest of the complete pinned ZIP archive bytes, not a Git blob or record-level
+digest. Publication date, dataset release/version, and batch-specific source
+retrieval date remain distinct. The project-owner license review classifies
+USDA FoodData Central data as public domain under CC0 1.0 and retains USDA
+attribution.
+
+Aliases and household/default portions remain unavailable and empty;
+`default_portion_applicable` is false for all items. Direct gram logging
+remains possible from the per-100-g values. All items have `brand: null`,
+`mixed_dish: false`, `recipe: null`, and `nutrition_estimated: false`.
+
+This milestone creates no renderer, generated SQL, seed/import artifact,
+migration, Supabase contact or deployment, publication, or Flutter
+catalog/search consumption. Production validation is structurally valid with
+the three expected coverage warnings and `releaseReady == false`.
 
 ## Source provenance and portions
 

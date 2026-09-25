@@ -25,7 +25,8 @@ fixture exits nonzero. The command prints only severity, stable code, and JSON
 pointer, never nutrient values or submitted text; it reads files but does not
 write a ledger, fetch USDA data, generate SQL, or touch Supabase. It verifies
 ledger/source-selection internal consistency, not the truth of claimed USDA
-amounts, which 4D3b must review against the pinned archives.
+amounts. Milestone 4D3b performed the independent archive review; all 40
+production entries are now reviewed/accepted.
 
 Nested USDA metadata has explicit object-presence states. Derivation uses
 `absent_from_pinned_record`, `present_empty`, `present_without_details` (no own
@@ -44,8 +45,17 @@ Malformed shapes use `metadata.derivation_shape_invalid` or
 `metadata.source_shape_invalid`; conflicting outer/source states use
 `metadata.source_state_inconsistent`; unknown states use
 `metadata.presence_invalid`. Diagnostics point to the affected object or
-presence field. Local validation checks the ledger's internal claims; 4D3b
-archive review verifies those claims against USDA JSON.
+presence field. Local validation checks the ledger's internal claims; the
+completed 4D3b archive review verified those claims against USDA JSON.
+
+Milestone 4D3c adds
+`test/starter_manifest_consistency_test.dart`. It binds the 40-item production
+manifest to all ten source-selection and nutrient-curation ledgers, including
+the exact 160 submitted nutrient tokens, energy decisions, digests, provenance,
+names, coverage mapping, empty alias/portion policy, and draft lifecycle. The
+production validator reports structural validity, exactly three coverage
+warnings at 23/10/7, and `RELEASE NOT_READY`; these tools do not render SQL,
+import data, contact Supabase, publish foods, or establish release readiness.
 
 JSON Schema Draft 2020-12 owns structural validation. The Dart semantic layer
 owns database compatibility, exact-decimal conversion, PostgreSQL-equivalent

@@ -17,11 +17,11 @@
   "created_on": "2026-09-23",
   "record_type": "nutrient_curation_pre_manifest",
   "review": {
-    "status": "draft",
-    "disposition": "pending",
-    "reviewer_role": null,
-    "reviewed_at": null,
-    "rationale": "Fourth production nutrient-curation batch; local validation only. Independent post-commit evidence audit is pending."
+    "status": "reviewed",
+    "disposition": "accepted",
+    "reviewer_role": "project_owner",
+    "reviewed_at": "2026-09-25T15:26:48Z",
+    "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
   },
   "source_selection_ledger": {
     "path": "data/food_catalog/research/starter_v1/source_selection.batch_04.json",
@@ -63,13 +63,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 97.0,
@@ -271,13 +271,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 52.0,
@@ -480,13 +480,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 47.0,
@@ -675,13 +675,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 60.0,
@@ -884,13 +884,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 43.0,
@@ -1093,13 +1093,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 30.0,
@@ -1302,13 +1302,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 160,
@@ -1511,13 +1511,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 35.0,
@@ -1716,13 +1716,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 23.0,
@@ -1911,13 +1911,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "draft",
+      "curation_status": "reviewed",
       "review": {
-        "status": "draft",
-        "disposition": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Direct archive transcription passed local checks; independent post-commit evidence audit is pending. No product or manifest approval."
+        "status": "reviewed",
+        "disposition": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-09-25T15:26:48Z",
+        "rationale": "Independent verification against the pinned USDA archives confirmed the selected FDC record, required nutrient rows, and exact committed numeric tokens. Metadata-presence states, the approved energy-selection policy, and zero classifications were reviewed across all five batches. Cross-batch validation passed. No rounding, derivation, interpolation, or cross-record substitution was used."
       },
       "canonical_values": {
         "energy": 45.0,

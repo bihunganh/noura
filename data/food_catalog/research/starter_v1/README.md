@@ -19,45 +19,33 @@
   (`nutrient_curation.batch_05.json`)
 
 Source-selection evidence across batches 01-05 now covers exactly 40/40 starter
-candidates. Production nutrient curation covers 40/40 candidates in draft
-batches 01-05, and all five nutrient-curation ledgers now exist. Curation
-remains pending final cross-batch review, and its nutrient values are not yet
-approved for canonical-manifest population. The canonical manifest still
-intentionally contains zero foods. No aliases or household portions are
-approved. No manifest import or Supabase deployment has occurred, and the
-catalog remains not release-ready. All identity, provenance, and portion gates
-remain active, including every earlier unresolved mapping or
-material-qualifier warning.
+candidates. Production nutrient curation covers 40/40 candidates and all five
+ledgers are reviewed/accepted after independent archive and cross-batch review.
+Milestone 4D3c atomically transcribed the selected evidence into 40 draft
+canonical-manifest items. Aliases and household/default portions remain
+unavailable and empty. No manifest import, publication, or Supabase deployment
+has occurred, and the catalog remains not release-ready.
 
-## Pre-manifest gates and next steps
+## Completed local curation and next steps
 
-The 40/40 selections remain research evidence, not approved manifest entries.
+The 40/40 selections remain research evidence that binds the draft manifest;
+they are not approved or published catalog rows.
 Source-distinguishing qualifiers remain binding and must enter the canonical
 identity or receive an explicit reviewed disposition; absent qualifiers remain
-unspecified. Identity reconciliation is required before manifest population.
-Records must not be combined and default portions remain unapproved. Milestone
-4D3a approves a NOURA energy-selection rule and published-zero policy. Batches
-01-05 directly transcribe candidate 1-40 nutrient evidence under those rules,
-with draft review status. All five ledgers now exist; curation remains pending
-final cross-batch review before later manifest population. A waiver cannot
-erase an identity mismatch.
+unspecified. Records were not combined, no default portion was inferred, and a
+waiver cannot erase an identity mismatch. The natural display-name layer keeps
+technical qualifiers in `preparation_state` or the curator note. Coverage
+groups are discovery labels, not origin claims.
 
-Before later manifest population and import, the remaining gates are:
+Before import or publication, the remaining gates are:
 
-1. Final identity and qualifier disposition.
-2. Final cross-batch review of draft nutrient curation under the approved 4D3a
-   energy and zero policies.
-3. Provenance/evidence binding.
-4. Alias and default-portion review.
-5. Manifest population.
-6. Repository validator execution.
-7. Release-readiness validation.
-8. Import tooling.
-9. Development import/runtime verification.
-10. Supabase deployment only in a separately authorized scope.
-
-The repository validator already exists; step 6 means running it against the
-populated manifest, not creating replacement validation tooling.
+1. Separate manifest-item review and approval.
+2. Resolution of the three soft-target coverage shortfalls.
+3. Independent alias and default-portion review if those features are added.
+4. Release-readiness validation.
+5. Separately reviewed renderer/import tooling and generated output.
+6. Development import/runtime verification.
+7. Supabase deployment only in a separately authorized scope.
 
 ## Status and scope
 
@@ -65,10 +53,11 @@ Source-selection batches 01-05 cover all 40 NOURA starter candidates.
 Nutrient-curation batch 01 holds exact USDA nutrient evidence for candidates
 1-5, batch 02 covers candidates 6-15, batch 03 covers candidates 16-25, and
 batch 04 covers candidates 26-35; batch 05 covers candidates 36-40. All remain
-draft and pending final cross-batch review. None of these files are approved
-catalog foods or authorize publication or import.
-No nutrient quantity from this research has entered
-`data/food_catalog/manifest.v1.json`; no import or Supabase work occurred.
+reviewed/accepted evidence. That acceptance authorizes their exact local
+curation use but does not make the draft manifest items approved catalog foods
+or authorize publication or import. Their 160 selected canonical nutrient
+tokens now appear exactly in `data/food_catalog/manifest.v1.json`; no renderer,
+SQL/seed generation, import, publication, or Supabase work occurred.
 
 The pilot used only these official USDA FoodData Central JSON releases from the
 [downloadable datasets page](https://fdc.nal.usda.gov/download-datasets/):
@@ -78,9 +67,10 @@ The pilot used only these official USDA FoodData Central JSON releases from the
 - SR Legacy, April 2018:
   `FoodData_Central_sr_legacy_food_json_2018-04.zip`
 
-The archive URLs, byte sizes, retrieval date, and SHA-256 digests are recorded
-in `source_selection.batch_01.json`. Branded Foods, FNDDS/Survey Foods, the
-FoodData Central API, and unofficial sources were not used.
+The archive URLs, byte sizes, batch-specific retrieval dates, and SHA-256
+digests are recorded in each source-selection batch. Branded Foods,
+FNDDS/Survey Foods, the FoodData Central API, and unofficial sources were not
+used.
 
 ## Selection rules
 
@@ -117,34 +107,30 @@ nutrient-curation ledgers hold batch 01-05 quantities and row metadata.
 This process needs no API key and makes no network request other than obtaining
 the two public archives from the official USDA host.
 
-## 4D3b draft nutrient curation
+## 4D3b reviewed nutrient curation and 4D3c binding
 
 The closed `nutrient_curation.v1.schema.json` and local validator are 4D3a
-infrastructure. Draft `nutrient_curation.batch_01.json` covers candidates 1-5,
+infrastructure. `nutrient_curation.batch_01.json` covers candidates 1-5,
 batch 02 covers candidates 6-15, batch 03 covers candidates 16-25, and batch 04
 covers candidates 26-35; batch 05 covers candidates 36-40: 40/40 direct USDA
-transcriptions from the two pinned official archives. All five ledgers now
-exist and remain draft pending final cross-batch review. Their nutrient values
-are not yet approved for canonical-manifest population. The canonical manifest
-remains at zero foods; aliases and household portions remain unapproved. No
-import, deployment, or Supabase work occurred. No item is approved, published,
-or release-ready.
+transcriptions from the two pinned official archives. All five ledgers are
+reviewed/accepted. The canonical manifest contains their 40 corresponding draft
+items with exact selected values, candidate-based keys, and deterministic
+archive-bound notes. Aliases and household/default portions remain empty. No
+item is approved, published, imported, deployed, or release-ready.
 
 ## Relationship to the manifest contract
 
-If a later curation milestone promotes one of these selections, the complete
-manifest item still needs all schema-required identity and version fields,
-source provenance and dates, evidence and license review, four per-100-g
-nutrients and raw-source evidence, aliases, portion disposition, lifecycle
-review, and a valid nutrition digest. For this generic, non-composite batch,
-that later item must set `brand` to null, `mixed_dish` to false, and `recipe` to
-null. The `nutrition_estimated` disposition recorded here assumes direct
-transcription from the one selected record; it must be revisited if any
-conversion or derivation is proposed.
+Each populated manifest item carries all schema-required identity/version,
+source/date, archive evidence, license review, four per-100-g values and raw
+values, portion disposition, draft lifecycle, and nutrition digest fields.
+Every generic, non-composite item has `brand: null`, `mixed_dish: false`,
+`recipe: null`, and `nutrition_estimated: false` because its values are direct
+transcriptions from one selected record.
 
-Portion weights and aliases are not approved by this pilot. In particular, a
-future default portion must be reviewed independently and must not be inferred
-from a label alone.
+Portion weights and aliases were not approved by this milestone and therefore
+remain empty. Direct grams remain usable. Any future alias or default portion
+must be reviewed independently and must not be inferred from a label alone.
 
 ## Attribution and reuse
 

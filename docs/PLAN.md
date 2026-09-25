@@ -58,24 +58,27 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   verified. The trusted create/update/delete RPCs enforce authoritative snapshots,
   date/meal validation, owner isolation, idempotency, and optimistic versions.
   Sequential and concurrency runtime scopes passed and cleanup was verified.
-- **4C curated catalog and search:** Hardened manifest foundation in progress. The
-  versioned Git manifest is the authoritative curation/audit record and currently
-  contains no approved production item. First build and review a
-  complete item-level manifest, then prepare the approximate 100-item 40/30/30
-  catalog, provenance, aliases, portions, import tooling, and deterministic
-  search fixtures. Each source/review outcome is an import gate; NIN/FAO remain
-  cross-check candidates unless explicit reuse permission is confirmed.
-  The isolated tooling package must report both structural validity and release
-  readiness; only release-ready manifests may reach a future reviewed renderer.
+- **4C curated catalog and search:** Local curation is in progress. The
+  versioned Git manifest is the authoritative curation/audit record and now
+  contains 40 draft starter items. It is structurally valid but not approved,
+  import-ready, or release-ready. The broader approximate 100-item 40/30/30
+  targets, reviewed aliases and portions, import tooling, and deterministic
+  search fixtures remain future work. Each source/review outcome is an import
+  gate; NIN/FAO remain cross-check candidates unless explicit reuse permission
+  is confirmed. Only a future release-ready manifest may reach a separately
+  reviewed renderer.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.
-- **4D3a USDA nutrient-curation foundation:** Approved policy, closed ledger
-  schema, and local read-only validation only. Production nutrient curation is
-  0/40 and the canonical manifest remains empty. 4D3b will verify the two
-  pinned USDA archives and prepare reviewed nutrient batches; 4D3c may
-  populate the manifest only from approved evidence. Import and Supabase work
-  remain separately gated.
+- **4D3a-c USDA evidence and starter-manifest curation:** 4D3a established the
+  approved policy and closed local validator; 4D3b captured exact evidence from
+  the two pinned USDA archives; 4D3c records 40/40 nutrient entries as
+  reviewed/accepted and atomically populates 40 draft manifest items. Coverage
+  is 23 fitness/basic, 10 Vietnamese, and 7 Western discovery labels. Aliases
+  and household/default portions remain empty; direct gram logging is
+  supported. The manifest has three expected soft-target warnings and
+  `releaseReady == false`. Review/approval, renderer/SQL/import work, Flutter
+  consumption, publication, and Supabase work remain separately gated.
 - **Boundaries:** AI image recognition, barcode scanning, recipes, restaurant
   integration, activity-calorie adjustment, and production food API integration
   remain outside Milestone 4.

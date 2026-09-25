@@ -1,13 +1,25 @@
 # NOURA food catalog manifest
 
 `manifest.v1.json` is the authoritative, versioned curation and audit record for
-Milestone 4C. It intentionally contains zero production items during the local
-manifest-foundation phase. It is not approved or import-ready.
+Milestone 4C. Milestone 4D3c atomically populated it with 40 production
+curation items. Every item remains draft; the catalog is not approved,
+import-ready, or release-ready.
 
-Milestone 4D3a adds a separate closed, pre-manifest USDA nutrient-curation
-ledger contract under `research/starter_v1`. It establishes policy and local
-validation only: production nutrient curation remains 0/40, manifest foods
-remain 0, and no item is approved, imported, deployed, or release-ready.
+The closed USDA nutrient-curation contract under `research/starter_v1` now
+contains 40/40 reviewed and accepted records bound to 40/40 source selections.
+The manifest directly transcribes those selected per-100-g tokens, retains
+archive provenance and the reviewed CC0/public-domain decision, and keeps
+manifest lifecycle review separate: all 40 items remain draft.
+
+The natural Vietnamese display names keep material source qualifiers in
+`preparation_state` and deterministic curator notes. Coverage groups are
+discovery labels, not origin claims; counts are fitness/basic 23, Vietnamese
+10, and Western 7 against unchanged 30/40/30 soft targets. Aliases and
+household/default portions are empty and unavailable, but direct gram logging
+remains possible. Production validation is structurally valid with exactly
+three `coverage.below_soft_target` warnings and `releaseReady == false`.
+There is no renderer, generated SQL, seed/import, Supabase contact or
+deployment, publication, or Flutter catalog/search consumption.
 
 The contract is defined by `manifest.v1.schema.json` and enforced more strictly
 by the isolated package command
