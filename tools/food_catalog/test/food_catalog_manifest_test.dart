@@ -211,20 +211,27 @@ void main() {
   });
 
   test(
-    'empty production manifest is valid foundation but not import-ready',
+    'populated production manifest is valid curation but not import-ready',
     () {
       final report = FoodCatalogValidator(
         schema: schema,
         normalizer: normalizer,
-        validationDate: DateTime.utc(2026, 9, 4),
+        validationDate: DateTime.utc(2026, 9, 25),
       ).validateJson(File(productionPath).readAsStringSync());
 
       expect(report.structurallyValid, isTrue);
       expect(report.releaseReady, isFalse);
+      expect(report.catalogStatus, 'curation');
+      expect(report.coverage, {
+        'fitness_basic': 23,
+        'vietnamese': 10,
+        'western': 7,
+      });
       expect(
         report.diagnostics.map((diagnostic) => diagnostic.code),
-        containsAll({'catalog.empty', 'coverage.below_soft_target'}),
+        everyElement('coverage.below_soft_target'),
       );
+      expect(report.diagnostics, hasLength(3));
     },
   );
 
