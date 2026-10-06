@@ -52,10 +52,14 @@ Milestone 4D3c adds
 `test/starter_manifest_consistency_test.dart`. It binds the 40-item production
 manifest to all ten source-selection and nutrient-curation ledgers, including
 the exact 160 submitted nutrient tokens, energy decisions, digests, provenance,
-names, coverage mapping, empty alias/portion policy, and draft lifecycle. The
-production validator reports structural validity, exactly three coverage
+names, coverage mapping, empty alias/portion policy, and reviewed-but-unpublished
+lifecycle. The current catalog version is `4d3c-reviewed-v1`; all 40 item
+reviews use role `project_owner` and timestamp `2026-10-06T10:30:51Z`, while
+catalog status remains `curation`. The production validator reports structural
+validity, exactly three coverage
 warnings at 23/10/7, and `RELEASE NOT_READY`; these tools do not render SQL,
-import data, contact Supabase, publish foods, or establish release readiness.
+import data, contact or remotely verify Supabase, publish foods, implement
+Flutter food features, or establish release readiness.
 
 JSON Schema Draft 2020-12 owns structural validation. The Dart semantic layer
 owns database compatibility, exact-decimal conversion, PostgreSQL-equivalent

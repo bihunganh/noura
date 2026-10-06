@@ -2,24 +2,36 @@
 
 `manifest.v1.json` is the authoritative, versioned curation and audit record for
 Milestone 4C. Milestone 4D3c atomically populated it with 40 production
-curation items. Every item remains draft; the catalog is not approved,
+curation items. The owner-approved manifest-item review advances all 40 items
+to `reviewed` in catalog version `4d3c-reviewed-v1` while catalog status remains
+`curation`. The items are not published, and the catalog is not approved,
 import-ready, or release-ready.
 
 The closed USDA nutrient-curation contract under `research/starter_v1` now
 contains 40/40 reviewed and accepted records bound to 40/40 source selections.
 The manifest directly transcribes those selected per-100-g tokens, retains
 archive provenance and the reviewed CC0/public-domain decision, and keeps
-manifest lifecycle review separate: all 40 items remain draft.
+nutrient-evidence review separate from the now-complete 40/40 manifest-item
+review.
 
 The natural Vietnamese display names keep material source qualifiers in
 `preparation_state` and deterministic curator notes. Coverage groups are
 discovery labels, not origin claims; counts are fitness/basic 23, Vietnamese
 10, and Western 7 against unchanged 30/40/30 soft targets. Aliases and
 household/default portions are empty and unavailable, but direct gram logging
-remains possible. Production validation is structurally valid with exactly
+is technically supported by the backend contract. Production validation is
+structurally valid with exactly
 three `coverage.below_soft_target` warnings and `releaseReady == false`.
 There is no renderer, generated SQL, seed/import, Supabase contact or
-deployment, publication, or Flutter catalog/search consumption.
+deployment, publication, or Flutter food repository, RPC adapter, state, or
+UI. No catalog import or remote verification occurred in this milestone.
+
+Lifecycle states are intentionally separate. Reviewed nutrient evidence can
+support a reviewed manifest item without publishing it. Publication is a later
+item lifecycle decision; `import_ready` is a later catalog decision; an
+authorized and verified development database import is a separate operational
+state; and production release requires its own authorization. None is implied
+by this review.
 
 The contract is defined by `manifest.v1.schema.json` and enforced more strictly
 by the isolated package command

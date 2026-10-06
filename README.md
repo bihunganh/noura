@@ -15,11 +15,12 @@ Milestone 4B implements the food schema, authenticated search and custom-food
 lifecycle RPCs, and trusted food-log mutation RPCs. The migrations were applied
 to the development project and their approved runtime and cleanup scopes were
 verified. This is development evidence only and is not a production deployment
-or production-readiness claim. Milestone 4D3c now has a local, structurally
-valid curation manifest containing 40 draft starter foods backed by 40/40
-reviewed and accepted nutrient-curation records. It remains not approved,
-import-ready, or release-ready; catalog import, Supabase deployment, and
-Flutter food UI remain future gated work.
+or production-readiness claim. The local `4d3c-reviewed-v1` curation manifest
+now contains 40 reviewed but unpublished starter foods backed by 40/40 reviewed
+and accepted nutrient-curation records. Its catalog status remains `curation`,
+and it is not approved, import-ready, or release-ready. No catalog import,
+remote verification, Supabase deployment, or Flutter food implementation was
+part of this review slice.
 
 ## Backend schema design
 
@@ -76,15 +77,18 @@ Milestone 4A defines the food-logging product contract, and Milestone 4B
 implements its backend schema and trusted RPC boundary. Milestone 4C adds the
 versioned Git manifest/schema under `data/food_catalog` and isolated local
 validation tooling under `tools/food_catalog`. Milestone 4D3c atomically
-populates 40 draft items with stable candidate-based keys, exact accepted USDA
-nutrient evidence, and empty aliases and household portions. Direct gram
-logging remains representable. Validation reports three expected coverage
+populated 40 items with stable candidate-based keys and exact accepted USDA
+nutrient evidence; the follow-on 4C owner review marks all 40 items reviewed at
+`2026-10-06T10:30:51Z` without publishing them. Aliases and household portions
+remain empty. Direct gram logging is technically supported by the backend
+contract. Validation reports three expected coverage
 soft-target warnings (fitness/basic 23/30, Vietnamese 10/40, Western 7/30);
 the manifest is structurally valid and `releaseReady` remains false. No
 renderer, generated SQL, seed/import, Supabase operation or deployment,
-publication, Flutter catalog/search consumption, or production food API is
-included. See `docs/FOOD_LOGGING_SPEC.md` and `docs/FOOD_DATA_STRATEGY.md`
-for the remaining curation and release gates.
+publication, Flutter food repository, RPC adapter, state, UI, or production
+food API is included. No catalog import or remote verification occurred in
+this milestone. See `docs/FOOD_LOGGING_SPEC.md` and
+`docs/FOOD_DATA_STRATEGY.md` for the remaining curation and release gates.
 
 ## Local validation
 

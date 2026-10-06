@@ -60,25 +60,29 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   Sequential and concurrency runtime scopes passed and cleanup was verified.
 - **4C curated catalog and search:** Local curation is in progress. The
   versioned Git manifest is the authoritative curation/audit record and now
-  contains 40 draft starter items. It is structurally valid but not approved,
-  import-ready, or release-ready. The broader approximate 100-item 40/30/30
-  targets, reviewed aliases and portions, import tooling, and deterministic
-  search fixtures remain future work. Each source/review outcome is an import
-  gate; NIN/FAO remain cross-check candidates unless explicit reuse permission
-  is confirmed. Only a future release-ready manifest may reach a separately
-  reviewed renderer.
+  contains 40 reviewed but unpublished starter items in
+  `4d3c-reviewed-v1`; catalog status remains `curation`. It is structurally
+  valid but not approved, import-ready, or release-ready. The broader
+  approximate 100-item 40/30/30 targets, reviewed aliases and portions, import
+  tooling, and deterministic search fixtures remain future work. Each
+  source/review outcome is an import gate; NIN/FAO remain cross-check candidates
+  unless explicit reuse permission is confirmed. Only a future release-ready
+  manifest may reach a separately reviewed renderer.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.
 - **4D3a-c USDA evidence and starter-manifest curation:** 4D3a established the
   approved policy and closed local validator; 4D3b captured exact evidence from
   the two pinned USDA archives; 4D3c records 40/40 nutrient entries as
-  reviewed/accepted and atomically populates 40 draft manifest items. Coverage
-  is 23 fitness/basic, 10 Vietnamese, and 7 Western discovery labels. Aliases
-  and household/default portions remain empty; direct gram logging is
-  supported. The manifest has three expected soft-target warnings and
-  `releaseReady == false`. Review/approval, renderer/SQL/import work, Flutter
-  consumption, publication, and Supabase work remain separately gated.
+  reviewed/accepted and atomically populated 40 manifest items. The separate 4C
+  owner review now marks all 40 items reviewed without publishing them. Coverage
+  is 23 fitness/basic, 10 Vietnamese, and 7 Western discovery labels, with all
+  three below target. Aliases and household/default portions remain empty;
+  direct gram logging is technically supported by the backend contract. The
+  manifest has three expected soft-target warnings and
+  `releaseReady == false`. Coverage completion, alias and portion review,
+  catalog approval, publication/import readiness, renderer/SQL/import work,
+  Flutter integration, and Supabase work remain separately gated.
 - **Boundaries:** AI image recognition, barcode scanning, recipes, restaurant
   integration, activity-calorie adjustment, and production food API integration
   remain outside Milestone 4.

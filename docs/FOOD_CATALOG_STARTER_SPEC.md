@@ -419,14 +419,15 @@ duplicates block and an unexplained published zero retains its explicit
 unknown-cause class. The 4D3a schema and validator document and enforce these
 boundaries before 4D3b reopens the pinned archives for real nutrient curation.
 
-## Milestone 4D3c: approved starter-manifest curation
+## Milestone 4D3c population and 4C manifest-item review
 
 4D3b completed 40/40 independent archive reviews and marked all five
 nutrient-curation ledgers reviewed/accepted. 4D3c then atomically populated the
-canonical manifest with exactly 40 items. The accepted evidence state does not
-promote manifest lifecycle: the catalog status is `curation`, every item is
-`draft`, lifecycle timestamps and manifest reviewer roles are null, and the
-catalog is not approved, import-ready, published, deployed, or release-ready.
+canonical manifest with exactly 40 items. The separate owner-approved 4C review
+marks every item `reviewed` by `project_owner` at
+`2026-10-06T10:30:51Z`. Catalog status remains `curation`; publication and
+retirement timestamps remain null, and the catalog is not approved,
+import-ready, published, deployed, or release-ready.
 
 The approved identity layer uses natural Vietnamese display names. Technical
 cut, edible-material, preparation, cultivar, formulation, or uncertainty
@@ -444,7 +445,7 @@ Identity and numeric bindings are fixed:
 
 - keys are `starter-v1-c01` through `starter-v1-c40` in candidate order;
 - every item version is `"1"` and the catalog version is
-  `4d3c-curation-v1`;
+  `4d3c-reviewed-v1`;
 - each of the 160 canonical nutrition fields repeats the exact selected ledger
   token in `raw_source_values`, without rounding, conversion, averaging,
   interpolation, or cross-record substitution;
@@ -464,13 +465,15 @@ attribution.
 
 Aliases and household/default portions remain unavailable and empty;
 `default_portion_applicable` is false for all items. Direct gram logging
-remains possible from the per-100-g values. All items have `brand: null`,
-`mixed_dish: false`, `recipe: null`, and `nutrition_estimated: false`.
+is technically supported by the backend contract from the per-100-g values.
+All items have `brand: null`, `mixed_dish: false`, `recipe: null`, and
+`nutrition_estimated: false`.
 
 This milestone creates no renderer, generated SQL, seed/import artifact,
 migration, Supabase contact or deployment, publication, or Flutter
-catalog/search consumption. Production validation is structurally valid with
-the three expected coverage warnings and `releaseReady == false`.
+catalog/search consumption. No catalog import or remote verification occurred.
+Production validation is structurally valid with the three expected coverage
+warnings and `releaseReady == false`.
 
 ## Source provenance and portions
 

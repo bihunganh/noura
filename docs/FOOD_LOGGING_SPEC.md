@@ -292,9 +292,12 @@ still required on every exposed table as defense in depth.
 - The LOCAL SAFE manifest-foundation phase defines a versioned Git manifest as
   the authoritative curation/audit record. Category, reviewer role, curator note,
   and mixed-dish rationale remain in that manifest; no database columns are added
-  for them in this phase. The production manifest starts empty and is neither
-  approved nor import-ready. No renderer, seed migration, or catalog import is
-  included.
+  for them in this phase. The current `4d3c-reviewed-v1` manifest contains 40
+  reviewed but unpublished items and retains catalog status `curation`. It is
+  neither approved nor import-ready. Aliases and household/default portions
+  remain empty; direct gram logging is technically supported by the backend
+  contract. No renderer, generated SQL, seed migration, catalog import, remote
+  verification, Supabase deployment, or Flutter food implementation is included.
 - An isolated Dart package under `tools/food_catalog` performs actual JSON
   Schema Draft 2020-12 validation plus fail-closed semantic validation. It pins
   PostgreSQL 17 unaccent rules, preserves exact numeric lexemes, distinguishes
@@ -304,6 +307,9 @@ still required on every exposed table as defense in depth.
   evidence, database-compatible text and four-decimal numerics, reproducible
   recipe yield/version/digest graphs, and zero unwaived release-blocking
   findings. Only the explicitly audited macro-plausibility warning is waivable.
+- Reviewed nutrient evidence, reviewed manifest items, published manifest
+  items, an `import_ready` catalog, imported and remotely verified development
+  rows, and production release are separate lifecycle and operational states.
 - A complete manifest is reviewed before seed/import. Approximately 100 reviewed
   foods target 40 Vietnamese / 30 Western / 30 fitness-basic records without
   requiring exact category counts when duplicates or ineligible sources are
