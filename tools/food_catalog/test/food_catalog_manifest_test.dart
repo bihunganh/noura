@@ -216,7 +216,7 @@ void main() {
       final report = FoodCatalogValidator(
         schema: schema,
         normalizer: normalizer,
-        validationDate: DateTime.utc(2026, 9, 25),
+        validationDate: DateTime.utc(2026, 10, 6),
       ).validateJson(File(productionPath).readAsStringSync());
 
       expect(report.structurallyValid, isTrue);

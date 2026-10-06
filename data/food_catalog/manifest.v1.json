@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": "4d3c-curation-v1",
+  "catalog_version": "4d3c-reviewed-v1",
   "catalog_status": "curation",
   "soft_targets": {
     "vietnamese": 40,
@@ -59,11 +59,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 1; FDC 2646170; USDA \"Chicken, breast, boneless, skinless, raw\". Retained: Boneless skinless breast meat; raw. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2646170; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
       }
     },
@@ -118,11 +118,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 2; FDC 171477; USDA \"Chicken, broilers or fryers, breast, meat only, cooked, roasted\". Retained: Breast meat only; bone and skin removed; roasted. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171477; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -177,11 +177,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 3; FDC 172388; USDA \"Chicken, broilers or fryers, thigh, meat only, cooked, roasted\". Retained: Thigh meat only; skin excluded. Skin-on archive portion rejected. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172388; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -236,11 +236,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 4; FDC 173424; USDA \"Egg, whole, cooked, hard-boiled\". Retained: Whole hard-boiled egg; shell excluded. One-egg archive portion not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=173424; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -295,11 +295,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 5; FDC 168250; USDA \"Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted\". Retained: Tenderloin, separable lean only; roasted. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168250; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -354,11 +354,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 6; FDC 174693; USDA \"Beef, loin, top sirloin filet, boneless, separable lean only, trimmed to 0\" fat, all grades, cooked, grilled\". Retained: Boneless top-sirloin filet; separable lean only; 0-inch external-fat trim; all grades; grilled. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=174693; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -413,11 +413,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 7; FDC 175168; USDA \"Fish, salmon, Atlantic, farmed, cooked, dry heat\". Retained: Farmed Atlantic salmon; dry heat. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=175168; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -472,11 +472,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 8; FDC 334194; USDA \"Fish, tuna, light, canned in water, drained solids\". Retained: Light tuna canned in water; drained solids; no without-salt claim. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=334194; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
       }
     },
@@ -531,11 +531,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 9; FDC 171971; USDA \"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)\". Retained: Mixed-species shrimp; moist-heat cooked; shell removed; may contain moisture-retention additives. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171971; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -590,11 +590,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 10; FDC 175177; USDA \"Fish, tilapia, cooked, dry heat\". Retained: Tilapia edible flesh; dry heat; no breading. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=175177; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -649,11 +649,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 11; FDC 172475; USDA \"Tofu, raw, firm, prepared with calcium sulfate\". Retained: Firm tofu; calcium-sulfate coagulant; unheated; packing-liquid state not claimed. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172475; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -708,11 +708,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 12; FDC 174271; USDA \"Soybeans, mature cooked, boiled, without salt\". Retained: Mature soybean seeds; boiled without salt; cooking liquid excluded. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=174271; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -767,11 +767,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 13; FDC 174257; USDA \"Mung beans, mature seeds, cooked, boiled, without salt\". Retained: Mature whole mung beans; boiled without salt; not sprouts, split beans, noodles, or starch. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=174257; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -826,11 +826,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 14; FDC 746782; USDA \"Milk, whole, 3.25% milkfat, with added vitamin D\". Retained: Whole milk with 3.25% milkfat and added vitamin D; pasteurization and homogenization unspecified. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=746782; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
       }
     },
@@ -885,11 +885,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 15; FDC 330137; USDA \"Yogurt, Greek, plain, nonfat\". Retained: Plain nonfat Greek yogurt; no quantified sugar or ingredient-list claim. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=330137; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
       }
     },
@@ -944,11 +944,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 16; FDC 169757; USDA \"Rice, white, long-grain, regular, unenriched, cooked without salt\". Retained: Regular long-grain white rice; unenriched; cooked without salt. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169757; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1003,11 +1003,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 17; FDC 169704; USDA \"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)\". Retained: Long-grain brown rice; cooking method and salt unspecified; USDA Food Distribution Program scope. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169704; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1062,11 +1062,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 18; FDC 2346396; USDA \"Oats, whole grain, rolled, old fashioned\". Retained: Whole-grain rolled old-fashioned oats; dry and uncooked. RACC portion not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2346396; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
       }
     },
@@ -1121,11 +1121,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 19; FDC 172688; USDA \"Bread, whole-wheat, commercially prepared\". Retained: Commercially prepared whole-wheat bread; fortification unspecified. Slice portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172688; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1180,11 +1180,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 20; FDC 168914; USDA \"Rice noodles, cooked\". Retained: Generic cooked rice noodles; no Vietnamese bun-form claim. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168914; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1239,11 +1239,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 21; FDC 168928; USDA \"Pasta, cooked, unenriched, without added salt\". Retained: Generic-shape unenriched pasta; cooked without added salt. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168928; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1298,11 +1298,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 22; FDC 170093; USDA \"Potatoes, baked, flesh and skin, without salt\". Retained: Baked potato flesh and skin; without salt. Whole-potato portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=170093; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1357,11 +1357,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 23; FDC 168483; USDA \"Sweet potato, cooked, baked in skin, flesh, without salt\". Retained: Baked in skin; measured flesh only; without salt; cultivar and flesh color unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168483; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1416,11 +1416,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 24; FDC 169999; USDA \"Corn, sweet, yellow, cooked, boiled, drained, without salt\". Retained: Yellow sweet corn; boiled, drained, without salt; cob excluded. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169999; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1475,11 +1475,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 25; FDC 168917; USDA \"Quinoa, cooked\". Retained: Cooked quinoa; cooking method, liquid, and salt status unspecified. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168917; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1534,11 +1534,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 26; FDC 1105314; USDA \"Bananas, ripe and slightly ripe, raw\". Retained: Ripe or slightly ripe raw banana; peeled; cultivar unspecified. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=1105314; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
       }
     },
@@ -1593,11 +1593,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 27; FDC 171688; USDA \"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)\". Retained: Raw apple with skin; USDA Food Distribution Program scope; core, stem, and seed disposition not inferred. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171688; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1652,11 +1652,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 28; FDC 169097; USDA \"Oranges, raw, all commercial varieties\". Retained: Raw orange, all commercial varieties; cultivar, peel, and seed detail not narrowed. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169097; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1711,11 +1711,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 29; FDC 169910; USDA \"Mangos, raw\". Retained: Raw edible mango without refuse; cultivar and ripeness unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169910; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1770,11 +1770,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 30; FDC 169926; USDA \"Papayas, raw\". Retained: Raw papaya; ripeness, cultivar, skin, and seed state unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169926; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1829,11 +1829,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 31; FDC 167765; USDA \"Watermelon, raw\". Retained: Raw watermelon; seed, cultivar, flesh, and rind state unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=167765; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1888,11 +1888,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 32; FDC 171705; USDA \"Avocados, raw, all commercial varieties\". Retained: Raw avocado, all commercial varieties; cultivar, geography, skin, and stone detail not narrowed. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171705; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -1947,11 +1947,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 33; FDC 169967; USDA \"Broccoli, cooked, boiled, drained, without salt\". Retained: Broccoli; boiled, drained, without salt; component ratio unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169967; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -2006,11 +2006,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 34; FDC 168463; USDA \"Spinach, cooked, boiled, drained, without salt\". Retained: Spinach; boiled, drained, without salt. Rau bina remains unavailable as an alias; portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=168463; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -2065,11 +2065,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 35; FDC 2258586; USDA \"Carrots, mature, raw\". Retained: Mature raw carrot; not baby carrot; peel state unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2258586; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
       }
     },
@@ -2124,11 +2124,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 36; FDC 2346406; USDA \"Cucumber, with peel, raw\". Retained: Raw cucumber with peel; cultivar unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2346406; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
       }
     },
@@ -2183,11 +2183,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 37; FDC 170457; USDA \"Tomatoes, red, ripe, raw, year round average\". Retained: Red ripe raw tomato; year-round average; cultivar unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=170457; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -2242,11 +2242,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 38; FDC 169976; USDA \"Cabbage, cooked, boiled, drained, without salt\". Retained: Generic cabbage; boiled, drained, without salt; subtype and color unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169976; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -2301,11 +2301,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 39; FDC 171413; USDA \"Oil, olive, salad or cooking\". Retained: Olive oil for salad or cooking; grade and refining method unspecified; no volume conversion or portions inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171413; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     },
@@ -2360,11 +2360,11 @@
       "mixed_dish": false,
       "recipe": null,
       "review": {
-        "status": "draft",
-        "reviewed_at": null,
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
         "published_at": null,
         "retired_at": null,
-        "reviewer_role": null,
+        "reviewer_role": "project_owner",
         "curator_note": "Candidate 40; FDC 172470; USDA \"Peanut butter, smooth style, without salt\". Retained: Smooth peanut butter without salt; added sugar, stabilizer, and added-oil formulation unspecified. Portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=172470; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
       }
     }

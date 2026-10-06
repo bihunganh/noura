@@ -24,6 +24,7 @@ void main() {
       'CC0 1.0. Attribution retained: U.S. Department of Agriculture, '
       'Agricultural Research Service, FoodData Central.';
   const reviewedAt = '2026-09-25T15:26:48Z';
+  const manifestReviewedAt = '2026-10-06T10:30:51Z';
 
   const expectedFdcIds = [
     '2646170',
@@ -377,7 +378,7 @@ void main() {
     }
 
     expect(manifest['schema_version'], 1);
-    expect(manifest['catalog_version'], '4d3c-curation-v1');
+    expect(manifest['catalog_version'], '4d3c-reviewed-v1');
     expect(manifest['catalog_status'], 'curation');
     expect(manifest['waivers'], isEmpty);
     expect(items, hasLength(40));
@@ -386,6 +387,7 @@ void main() {
 
     final normalizedNames = <String>{};
     final fdcIds = <String>{};
+    var reviewedManifestItems = 0;
     final dualEnergyCandidates = {1, 18, 35, 36};
     for (var index = 0; index < items.length; index += 1) {
       final candidate = index + 1;
@@ -533,11 +535,12 @@ void main() {
         canonicalNutritionDigest(key, '1', digestValues),
       );
 
-      expect(review['status'], 'draft');
-      expect(review['reviewed_at'], isNull);
+      expect(review['status'], 'reviewed');
+      expect(review['reviewed_at'], manifestReviewedAt);
       expect(review['published_at'], isNull);
       expect(review['retired_at'], isNull);
-      expect(review['reviewer_role'], isNull);
+      expect(review['reviewer_role'], 'project_owner');
+      reviewedManifestItems += 1;
       final expectedNote =
           'Candidate $candidate; FDC $fdcId; USDA '
           '"${nutrientEntry['exact_usda_description']}". Retained: '
@@ -552,12 +555,13 @@ void main() {
 
     expect(fdcIds, hasLength(40));
     expect(normalizedNames, hasLength(40));
+    expect(reviewedManifestItems, 40);
 
     final schema = _object(jsonDecode(File(schemaPath).readAsStringSync()));
     final report = FoodCatalogValidator(
       schema: schema,
       normalizer: normalizer,
-      validationDate: DateTime.utc(2026, 9, 25),
+      validationDate: DateTime.utc(2026, 10, 6),
     ).validateJson(manifestSource);
     expect(report.structurallyValid, isTrue);
     expect(report.errorCount, 0);
