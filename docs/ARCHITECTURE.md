@@ -1,9 +1,10 @@
 # Planned Architecture
 
-This document describes the system boundaries through Milestone 3C. The 3B core
-schema was manually applied and runtime verified. Flutter now uses injected auth
-and onboarding gateway interfaces with Supabase implementations; widgets never
-receive a `SupabaseClient`.
+This document describes the system boundaries through the applied Milestone 4B
+backend and local Milestone 4C curation review. The 3B core schema was manually
+applied and runtime verified. Flutter now uses injected auth and onboarding
+gateway interfaces with Supabase implementations; widgets never receive a
+`SupabaseClient`.
 
 ## Technology
 
@@ -99,7 +100,10 @@ Milestone 4C validation is a separate Dart package under `tools/food_catalog`.
 Its dependency lock is intentionally disconnected from the Flutter app. JSON
 Schema Draft 2020-12 validates structure; exact-decimal, PostgreSQL-normalization,
 source/review, recipe-graph, database-compatibility and readiness rules remain a
-deterministic semantic layer. It produces no SQL and performs no network import.
+deterministic semantic layer. The Git-authoritative `4d3c-reviewed-v1` manifest
+contains 40 reviewed but unpublished curation items, with three below-target
+coverage warnings and `releaseReady == false`. It produces no SQL and performs
+no network import.
 
 Search normalization is stored in dedicated columns maintained by an internal
 trigger. The helper is `STABLE` because `unaccent` is `STABLE`; it is not used in
@@ -111,5 +115,8 @@ catalog rows with owner-scoped private rows/recents; mutations use owner/version
 checks, pre-lock normalized-text validation, and a server-only receipt ledger.
 Anon/PUBLIC calls stop at the function ACL with `42501`; `28000` is the
 defense-in-depth null-identity body branch. Applied 4B2b RPCs provide food-log
-mutations. The 4C production catalog remains empty while its Git-authoritative
-manifest contract and local validation foundation are established.
+mutations. The Git canonical manifest and operational database catalog are
+distinct: Git contains the 40 reviewed curation items, while no catalog import
+or remote verification occurred in this milestone. The repository therefore
+makes no newly verified claim about current Supabase catalog rows. Flutter has
+no food repository, RPC adapter, state, or UI implementation yet.

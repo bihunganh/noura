@@ -21,15 +21,18 @@
 Source-selection evidence across batches 01-05 now covers exactly 40/40 starter
 candidates. Production nutrient curation covers 40/40 candidates and all five
 ledgers are reviewed/accepted after independent archive and cross-batch review.
-Milestone 4D3c atomically transcribed the selected evidence into 40 draft
-canonical-manifest items. Aliases and household/default portions remain
+Milestone 4D3c atomically transcribed the selected evidence into 40 canonical
+manifest items. The separate 4C owner review marks all 40 items reviewed in
+`4d3c-reviewed-v1`; catalog status remains `curation`, and every item remains
+unpublished. Aliases and household/default portions remain
 unavailable and empty. No manifest import, publication, or Supabase deployment
-has occurred, and the catalog remains not release-ready.
+has occurred, no remote verification was performed, and the catalog remains
+not release-ready.
 
 ## Completed local curation and next steps
 
-The 40/40 selections remain research evidence that binds the draft manifest;
-they are not approved or published catalog rows.
+The 40/40 selections remain research evidence that binds the reviewed curation
+manifest; the reviewed items are not approved or published catalog rows.
 Source-distinguishing qualifiers remain binding and must enter the canonical
 identity or receive an explicit reviewed disposition; absent qualifiers remain
 unspecified. Records were not combined, no default portion was inferred, and a
@@ -37,15 +40,19 @@ waiver cannot erase an identity mismatch. The natural display-name layer keeps
 technical qualifiers in `preparation_state` or the curator note. Coverage
 groups are discovery labels, not origin claims.
 
-Before import or publication, the remaining gates are:
+The remaining dependency order is:
 
-1. Separate manifest-item review and approval.
-2. Resolution of the three soft-target coverage shortfalls.
-3. Independent alias and default-portion review if those features are added.
-4. Release-readiness validation.
-5. Separately reviewed renderer/import tooling and generated output.
-6. Development import/runtime verification.
-7. Supabase deployment only in a separately authorized scope.
+1. Resolve the three soft-target coverage deficits.
+2. Review aliases independently.
+3. Review portion applicability and gram weights independently.
+4. Obtain catalog approval and release readiness.
+5. Publish items and promote the catalog to `import_ready`.
+6. Implement and independently review a deterministic renderer and generated
+   migration.
+7. Obtain separate development Supabase authorization.
+8. Apply the migration and remotely verify the development catalog.
+9. Implement Flutter repository, RPC adapter, state, and UI integration.
+10. Obtain separate production authorization.
 
 ## Status and scope
 
@@ -54,10 +61,12 @@ Nutrient-curation batch 01 holds exact USDA nutrient evidence for candidates
 1-5, batch 02 covers candidates 6-15, batch 03 covers candidates 16-25, and
 batch 04 covers candidates 26-35; batch 05 covers candidates 36-40. All remain
 reviewed/accepted evidence. That acceptance authorizes their exact local
-curation use but does not make the draft manifest items approved catalog foods
-or authorize publication or import. Their 160 selected canonical nutrient
+curation use. The later item review records all 40 as reviewed, but neither
+evidence acceptance nor manifest review makes them approved catalog foods or
+authorizes publication or import. Their 160 selected canonical nutrient
 tokens now appear exactly in `data/food_catalog/manifest.v1.json`; no renderer,
-SQL/seed generation, import, publication, or Supabase work occurred.
+SQL/seed generation, import, publication, Supabase work, or remote verification
+occurred.
 
 The pilot used only these official USDA FoodData Central JSON releases from the
 [downloadable datasets page](https://fdc.nal.usda.gov/download-datasets/):
@@ -114,8 +123,9 @@ infrastructure. `nutrient_curation.batch_01.json` covers candidates 1-5,
 batch 02 covers candidates 6-15, batch 03 covers candidates 16-25, and batch 04
 covers candidates 26-35; batch 05 covers candidates 36-40: 40/40 direct USDA
 transcriptions from the two pinned official archives. All five ledgers are
-reviewed/accepted. The canonical manifest contains their 40 corresponding draft
-items with exact selected values, candidate-based keys, and deterministic
+reviewed/accepted. The canonical manifest contains their 40 corresponding
+reviewed, unpublished items with exact selected values, candidate-based keys,
+and deterministic
 archive-bound notes. Aliases and household/default portions remain empty. No
 item is approved, published, imported, deployed, or release-ready.
 
@@ -123,7 +133,7 @@ item is approved, published, imported, deployed, or release-ready.
 
 Each populated manifest item carries all schema-required identity/version,
 source/date, archive evidence, license review, four per-100-g values and raw
-values, portion disposition, draft lifecycle, and nutrition digest fields.
+values, portion disposition, reviewed lifecycle, and nutrition digest fields.
 Every generic, non-composite item has `brand: null`, `mixed_dish: false`,
 `recipe: null`, and `nutrition_estimated: false` because its values are direct
 transcriptions from one selected record.

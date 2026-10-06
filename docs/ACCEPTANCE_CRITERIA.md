@@ -119,12 +119,15 @@
 ### 4C curated catalog and search
 
 - The versioned Git manifest is the authoritative curation/audit record. Its
-  LOCAL SAFE foundation may contain zero production items and is not approval or
-  import evidence. Test-only fixtures are explicitly marked and rejected by
-  production validation. No seed renderer or migration is part of that phase.
+  current `4d3c-reviewed-v1` curation state contains exactly 40 reviewed but
+  unpublished production items and is not catalog approval or import evidence.
+  Test-only fixtures are explicitly marked and rejected by production
+  validation. No renderer, generated SQL, seed migration, import, or remote
+  verification is part of this review phase.
 - The isolated `tools/food_catalog` package runs actual Draft 2020-12 structural
-  validation and a separate semantic gate. Production remains `foundation`
-  with zero items; structural validity is not release readiness.
+  validation and a separate semantic gate. Catalog status remains `curation`;
+  validation reports three below-target coverage warnings and
+  `RELEASE NOT_READY`. Structural validity is not release readiness.
 - Release validation pins the PostgreSQL 17 unaccent mapping, rejects unproven
   identity Unicode, preserves exact decimal lexemes, mirrors 4B1 storage bounds,
   requires structured source/license evidence and reproducible recipe yield and
@@ -136,6 +139,9 @@
   source/version/license note, estimated/review status, and mixed-dish rationale.
 - Item-level source/review outcomes are approved before import. No unknown-license
   NIN/FAO value or other record is published.
+- Reviewed nutrient evidence, a reviewed manifest item, a published manifest
+  item, an `import_ready` catalog, an imported and remotely verified development
+  row, and a production release remain separate acceptance states.
 - Deterministic fixtures verify `phở`/`pho`/`beef pho`, case/accent handling,
   alias collisions, ranking, pagination, private recents, and no cross-user data.
 
