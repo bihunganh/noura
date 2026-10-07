@@ -142,6 +142,19 @@ and manufacturer-label evidence
 must never serve as a generic-food proxy. Open Food Facts, NIN, FAO, live USDA
 API use, generic `other`, and AI-derived nutrition remain ineligible.
 
+For Survey/FNDDS, the archive filename is exactly
+`FoodData_Central_survey_food_json_<release-token>.zip`. The release token is
+one of `YYYY-MM-DD`, `YYYY-MM`, or `YYYY-YYYY`; calendar dates and year ranges
+must be valid. Release normalization takes the final whitespace-delimited
+date/range token from both the selected release and the separately approved
+release. Both must equal the entire filename token, not a substring. The URL
+must be the canonical, unencoded
+`https://fdc.nal.usda.gov/fdc-datasets/<archive-filename>` with no query,
+fragment, user-info, or explicit port. The validator parses the URI and binds
+the approval artifact's family, filename, URL, archive digest, release, decision,
+role, and timestamp. Agreement on a moving name such as `latest.zip` remains
+invalid. These rules do not approve any actual Survey/FNDDS release.
+
 ### Recipe evidence
 
 NOURA recipes use only `mass_weighted_no_retention`. Evidence pins every

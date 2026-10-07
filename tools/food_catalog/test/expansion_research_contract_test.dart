@@ -653,13 +653,216 @@ void main() {
       for (final url in [
         'https://fdc.nal.usda.gov/api/v1/foods',
         'https://fdc.nal.usda.gov/download-datasets/',
-        'https://fdc.nal.usda.gov/fdc-datasets/test-only-survey.zip?latest=1',
-        'http://fdc.nal.usda.gov/fdc-datasets/test-only-survey.zip',
+        'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2026-04.zip?latest=1',
+        'http://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2026-04.zip',
       ]) {
         final source = _boundSource(candidate, _surveySource());
         _object(source['source'])['archive_url'] = url;
         expect(codes(check(candidate, source)), contains('schema.invalid'));
       }
+    });
+
+    test('Survey accepts each supported release-qualified filename form', () {
+      final candidate = _acceptedCandidate(41);
+      for (final token in ['2026-04-30', '2026-04', '2025-2026']) {
+        final source = _boundSource(candidate, _surveySource());
+        final family = _object(source['source']);
+        family['release'] = 'TEST ONLY $token';
+        final approval = _object(family['separate_policy_approval']);
+        approval['approved_release'] = family['release'];
+        family['archive_filename'] =
+            'FoodData_Central_survey_food_json_$token.zip';
+        family['archive_url'] =
+            'https://fdc.nal.usda.gov/fdc-datasets/${family['archive_filename']}';
+        final artifacts = _attachSurveyArtifact(
+          source,
+          _syntheticSurveyArtifact(source),
+        );
+        expect(check(candidate, source, artifacts: artifacts).isValid, isTrue);
+      }
+    });
+
+    test('Survey rejects moving, unqualified, and wrong-family filenames', () {
+      final candidate = _acceptedCandidate(41);
+      for (final filename in [
+        'latest.zip',
+        'current.zip',
+        'newest.zip',
+        'download.zip',
+        'survey.zip',
+        'survey_food_json.zip',
+        'FoodData_Central_survey_food_json_latest.zip',
+        'FoodData_Central_survey_food_json_current.zip',
+        'FoodData_Central_survey_food_json_.zip',
+        'FoodData_Central_survey_food_json_2026-13.zip',
+        'FoodData_Central_survey_food_json_2026-02-30.zip',
+        'FoodData_Central_survey_food_json_2027-2026.zip',
+        'FoodData_Central_foundation_food_json_2026-04.zip',
+      ]) {
+        final source = _boundSource(candidate, _surveySource());
+        final family = _object(source['source']);
+        family['archive_filename'] = filename;
+        family['archive_url'] =
+            'https://fdc.nal.usda.gov/fdc-datasets/$filename';
+        final artifacts = _attachSurveyArtifact(
+          source,
+          _syntheticSurveyArtifact(source),
+        );
+        final report = check(candidate, source, artifacts: artifacts);
+        expect(report.isValid, isFalse, reason: filename);
+        expect(
+          codes(report),
+          contains(
+            filename.startsWith('FoodData_Central_foundation_')
+                ? 'survey.archive_family_mismatch'
+                : 'survey.archive_filename_unqualified',
+          ),
+          reason: filename,
+        );
+        expect(
+          report.diagnostics.any(
+            (d) => d.path == '/sources/0/source/archive_filename',
+          ),
+          isTrue,
+        );
+      }
+    });
+
+    test('Survey filename token binds to selection and approval releases', () {
+      final candidate = _acceptedCandidate(41);
+      for (final token in ['2026-05', '2026-04-29', '2024-2026']) {
+        final source = _boundSource(candidate, _surveySource());
+        final family = _object(source['source']);
+        family['archive_filename'] =
+            'FoodData_Central_survey_food_json_$token.zip';
+        family['archive_url'] =
+            'https://fdc.nal.usda.gov/fdc-datasets/${family['archive_filename']}';
+        final artifacts = _attachSurveyArtifact(
+          source,
+          _syntheticSurveyArtifact(source),
+        );
+        expect(
+          codes(check(candidate, source, artifacts: artifacts)),
+          contains('survey.archive_release_mismatch'),
+          reason: token,
+        );
+      }
+      final wrongSelection = _boundSource(candidate, _surveySource());
+      _object(wrongSelection['source'])['release'] = 'TEST ONLY 2026-05';
+      final wrongApproval = _object(
+        _object(wrongSelection['source'])['separate_policy_approval'],
+      );
+      wrongApproval['approved_release'] = 'TEST ONLY 2026-05';
+      final artifacts = _attachSurveyArtifact(
+        wrongSelection,
+        _syntheticSurveyArtifact(wrongSelection),
+      );
+      expect(
+        codes(check(candidate, wrongSelection, artifacts: artifacts)),
+        contains('survey.archive_release_mismatch'),
+      );
+    });
+
+    test('Survey canonical URL rejects adversarial URI forms', () {
+      final candidate = _acceptedCandidate(41);
+      const filename = 'FoodData_Central_survey_food_json_2026-04.zip';
+      for (final url in [
+        'https://fdc.nal.usda.gov/fdc-datasets/latest.zip',
+        'https://fdc.nal.usda.gov/fdc-datasets/%6catest.zip',
+        'https://fdc.nal.usda.gov/fdc-datasets/latest.zip?filename=$filename',
+        'https://fdc.nal.usda.gov/fdc-datasets/latest.zip#$filename',
+        'https://fdc.nal.usda.gov/fdc-datasets/$filename?download=1',
+        'https://fdc.nal.usda.gov/fdc-datasets/$filename#download',
+        'https://fdc.nal.usda.gov.evil.test/fdc-datasets/$filename',
+        'https://evil-fdc.nal.usda.gov/fdc-datasets/$filename',
+        'https://evil.test@fdc.nal.usda.gov/fdc-datasets/$filename',
+        'https://fdc.nal.usda.gov:8443/fdc-datasets/$filename',
+        'https://fdc.nal.usda.gov/fdc-datasets%2f$filename',
+        'https://fdc.nal.usda.gov/fdc-datasets/%5c$filename',
+        'https://fdc.nal.usda.gov/fdc-datasets/../fdc-datasets/$filename',
+        'https://fdc.nal.usda.gov/api/v1/foods/$filename',
+        'https://fdc.nal.usda.gov/download-datasets/$filename',
+        'http://fdc.nal.usda.gov/fdc-datasets/$filename',
+      ]) {
+        final source = _boundSource(candidate, _surveySource());
+        _object(source['source'])['archive_url'] = url;
+        final report = check(candidate, source);
+        expect(
+          codes(report),
+          contains('survey.archive_url_invalid'),
+          reason: url,
+        );
+      }
+      final differentBasename = _boundSource(candidate, _surveySource());
+      _object(differentBasename['source'])['archive_url'] =
+          'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2026-05.zip';
+      expect(
+        codes(check(candidate, differentBasename)),
+        contains('survey.archive_url_filename_mismatch'),
+      );
+    });
+
+    test('Survey approval binds family, archive identity, and bytes hash', () {
+      final candidate = _acceptedCandidate(41);
+      final source = _boundSource(candidate, _surveySource());
+      for (final field in [
+        'archive_url',
+        'archive_filename',
+        'archive_sha256',
+      ]) {
+        final artifact = _syntheticSurveyArtifact(source);
+        artifact[field] = field == 'archive_sha256'
+            ? _zeroDigest
+            : 'TEST ONLY wrong';
+        final artifacts = _attachSurveyArtifact(source, artifact);
+        expect(
+          codes(check(candidate, source, artifacts: artifacts)),
+          contains('survey.approval_archive_mismatch'),
+          reason: field,
+        );
+      }
+      final artifact = _syntheticSurveyArtifact(source)
+        ..['dataset_family'] = 'usda_foundation';
+      final artifacts = _attachSurveyArtifact(source, artifact);
+      expect(
+        codes(check(candidate, source, artifacts: artifacts)),
+        contains('survey.approval_family_mismatch'),
+      );
+      final badHash = _copy(source);
+      _object(
+        _object(badHash['source'])['separate_policy_approval'],
+      )['artifact_sha256'] = _zeroDigest;
+      expect(
+        codes(check(candidate, badHash, artifacts: artifacts)),
+        contains('survey.approval_hash_mismatch'),
+      );
+    });
+
+    test('Survey diagnostics have stable ordering and existing paths', () {
+      final candidate = _acceptedCandidate(41);
+      final source = _boundSource(candidate, _surveySource());
+      final family = _object(source['source']);
+      family['archive_filename'] = 'latest.zip';
+      family['archive_url'] =
+          'https://fdc.nal.usda.gov/fdc-datasets/latest.zip?live=1';
+      final report = check(candidate, source);
+      expect(codes(report), contains('survey.archive_filename_unqualified'));
+      expect(codes(report), contains('survey.archive_url_invalid'));
+      final sorted = [...report.diagnostics]
+        ..sort((a, b) {
+          final path = a.path.compareTo(b.path);
+          return path != 0 ? path : a.code.compareTo(b.code);
+        });
+      expect(report.diagnostics, orderedEquals(sorted));
+      expect(
+        report.diagnostics
+            .where((d) => d.code.startsWith('survey.archive_'))
+            .map((d) => d.path),
+        containsAll([
+          '/sources/0/source/archive_filename',
+          '/sources/0/source/archive_url',
+        ]),
+      );
     });
 
     test(
@@ -810,6 +1013,37 @@ void main() {
       final result = await _runCli(candidate, source, artifacts: artifacts);
       expect(result.exitCode, 0);
       expect(result.stdout, contains('CONTRACT VALID'));
+    });
+
+    test('Survey immutable identity failures exit 1 through CLI', () async {
+      final candidate = _acceptedCandidate(41);
+      for (final (change, code) in [
+        ('latest', 'survey.archive_filename_unqualified'),
+        ('wrong_release', 'survey.archive_release_mismatch'),
+        ('url_mismatch', 'survey.archive_url_filename_mismatch'),
+      ]) {
+        final source = _boundSource(candidate, _surveySource());
+        final family = _object(source['source']);
+        if (change == 'latest') {
+          family['archive_filename'] = 'latest.zip';
+          family['archive_url'] =
+              'https://fdc.nal.usda.gov/fdc-datasets/latest.zip';
+        } else if (change == 'wrong_release') {
+          family['release'] = 'TEST ONLY 2026-05';
+          _object(family['separate_policy_approval'])['approved_release'] =
+              'TEST ONLY 2026-05';
+        } else {
+          family['archive_url'] =
+              'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2026-05.zip';
+        }
+        final artifacts = _attachSurveyArtifact(
+          source,
+          _syntheticSurveyArtifact(source),
+        );
+        final result = await _runCli(candidate, source, artifacts: artifacts);
+        expect(result.exitCode, 1, reason: change);
+        expect(result.stdout, contains(code), reason: change);
+      }
     });
 
     test(
@@ -1043,10 +1277,11 @@ Map<String, Object?> _srLegacySource() => {
 
 Map<String, Object?> _surveySource() => {
   'family': 'usda_survey_fndds',
-  'release': 'TEST ONLY release',
-  'release_date': '2026-01',
-  'archive_url': 'https://fdc.nal.usda.gov/fdc-datasets/test-only-survey.zip',
-  'archive_filename': 'test-only-survey.zip',
+  'release': 'TEST ONLY 2026-04',
+  'release_date': '2026-04',
+  'archive_url':
+      'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2026-04.zip',
+  'archive_filename': 'FoodData_Central_survey_food_json_2026-04.zip',
   'archive_bytes': 1,
   'archive_sha256': _oneDigest,
   'json_root': 'TestOnlySurveyFoods',
@@ -1056,7 +1291,7 @@ Map<String, Object?> _surveySource() => {
     'decision_id': 'test-only-survey-decision',
     'artifact_path': 'docs/test_only_survey_approval.json',
     'artifact_sha256': _oneDigest,
-    'approved_release': 'TEST ONLY release',
+    'approved_release': 'TEST ONLY 2026-04',
     'approver_role': 'test_reviewer',
     'approved_at': '2026-10-07T00:00:00Z',
   },
@@ -1298,6 +1533,7 @@ Map<String, Object?> _syntheticSurveyArtifact(Map<String, Object?> source) {
   return {
     'format': 'noura.survey_approval',
     'authorization': 'usda_survey_fndds',
+    'dataset_family': 'usda_survey_fndds',
     'status': 'approved',
     'decision_id': approval['decision_id'],
     'approved_release': family['release'],

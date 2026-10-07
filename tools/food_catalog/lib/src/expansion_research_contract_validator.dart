@@ -78,6 +78,16 @@ final class ExpansionResearchContractValidator {
           decoded.add(null);
           continue;
         }
+        if (kind == 'source' && value is Map) {
+          final source = value['source'];
+          if (source is Map && source['family'] == 'usda_survey_fndds') {
+            _validateSurveyArchiveIdentity(
+              source.cast<String, Object?>(),
+              '$path/source',
+              error,
+            );
+          }
+        }
         try {
           JsonSchema.fromJson(schemas[kind]!).validate(value);
         } on JsonSchemaValidationException {
@@ -344,7 +354,7 @@ final class ExpansionResearchContractValidator {
       if (family == 'usda_survey_fndds') {
         _validateSurvey(source, base, surveyApprovalArtifacts, error);
       }
-      if (family.startsWith('usda_')) {
+      if (family.startsWith('usda_') && family != 'usda_survey_fndds') {
         final archiveUrl = source['archive_url']! as String;
         final filename = source['archive_filename']! as String;
         if (!archiveUrl.endsWith('/$filename')) {
@@ -370,6 +380,99 @@ final class ExpansionResearchContractValidator {
     }
     return ExpansionResearchReport(diagnostics);
   }
+}
+
+const _surveyFilenamePrefix = 'FoodData_Central_survey_food_json_';
+final _surveyFilenamePattern = RegExp(
+  r'^FoodData_Central_survey_food_json_(\d{4}-\d{2}-\d{2}|\d{4}-\d{2}|\d{4}-\d{4})\.zip$',
+);
+final _surveyReleasePattern = RegExp(
+  r'(?:^| )(\d{4}-\d{2}-\d{2}|\d{4}-\d{2}|\d{4}-\d{4})$',
+);
+
+// A release is normalized to its final, whitespace-delimited date/range token.
+// The filename must contain exactly that token, not merely a matching substring.
+void _validateSurveyArchiveIdentity(
+  Map<String, Object?> source,
+  String base,
+  void Function(String, String) error,
+) {
+  final filename = source['archive_filename'];
+  final filenamePath = source.containsKey('archive_filename')
+      ? '$base/archive_filename'
+      : base;
+  String? filenameToken;
+  if (filename is String) {
+    filenameToken = _surveyFilenameToken(filename);
+    if (filenameToken == null) {
+      final wrongFamily =
+          filename.startsWith('FoodData_Central_') &&
+          !filename.startsWith(_surveyFilenamePrefix);
+      error(
+        wrongFamily
+            ? 'survey.archive_family_mismatch'
+            : 'survey.archive_filename_unqualified',
+        filenamePath,
+      );
+      filenameToken = null;
+    }
+  }
+  final release = source['release'];
+  final approval = source['separate_policy_approval'];
+  final approvedRelease = approval is Map ? approval['approved_release'] : null;
+  final selectedToken = release is String
+      ? _surveyReleasePattern.firstMatch(release)?.group(1)
+      : null;
+  final approvedToken = approvedRelease is String
+      ? _surveyReleasePattern.firstMatch(approvedRelease)?.group(1)
+      : null;
+  if (filenameToken != null &&
+      (selectedToken != filenameToken ||
+          approvedToken != filenameToken ||
+          !_validSurveyReleaseToken(selectedToken!) ||
+          !_validSurveyReleaseToken(approvedToken!))) {
+    error('survey.archive_release_mismatch', filenamePath);
+  }
+
+  final url = source['archive_url'];
+  if (url is! String) return;
+  final uri = Uri.tryParse(url);
+  final canonical =
+      uri != null &&
+      uri.scheme == 'https' &&
+      uri.host == 'fdc.nal.usda.gov' &&
+      uri.userInfo.isEmpty &&
+      !uri.hasPort &&
+      !uri.hasQuery &&
+      !uri.hasFragment &&
+      uri.pathSegments.length == 2 &&
+      uri.pathSegments.first == 'fdc-datasets' &&
+      _surveyFilenameToken(uri.pathSegments.last) != null &&
+      url == 'https://fdc.nal.usda.gov/fdc-datasets/${uri.pathSegments.last}';
+  if (!canonical) {
+    error('survey.archive_url_invalid', '$base/archive_url');
+  } else if (filename is String && uri.pathSegments.last != filename) {
+    error('survey.archive_url_filename_mismatch', '$base/archive_url');
+  }
+}
+
+String? _surveyFilenameToken(String filename) {
+  final token = _surveyFilenamePattern.firstMatch(filename)?.group(1);
+  return token != null && _validSurveyReleaseToken(token) ? token : null;
+}
+
+bool _validSurveyReleaseToken(String token) {
+  final parts = token.split('-');
+  if (parts.length == 2 && parts[1].length == 4) {
+    return int.parse(parts[1]) >= int.parse(parts[0]);
+  }
+  final year = int.parse(parts[0]);
+  final month = int.parse(parts[1]);
+  if (month < 1 || month > 12) return false;
+  if (parts.length == 2) return true;
+  final day = int.parse(parts[2]);
+  final date = DateTime.utc(year, month, day);
+  return date.year == year && date.month == month && date.day == day;
 }
 
 void _validateSurvey(
@@ -403,10 +506,31 @@ void _validateSurvey(
     error('survey.approval_artifact_invalid', pointer);
     return;
   }
+  const requiredArtifactKeys = {
+    'format',
+    'authorization',
+    'dataset_family',
+    'status',
+    'decision_id',
+    'approved_release',
+    'archive_url',
+    'archive_filename',
+    'archive_sha256',
+    'approver_role',
+    'approved_at',
+  };
+  if (artifact.keys.toSet().length != requiredArtifactKeys.length ||
+      !artifact.keys.toSet().containsAll(requiredArtifactKeys)) {
+    error('survey.approval_artifact_invalid', pointer);
+    return;
+  }
   if (artifact['format'] != 'noura.survey_approval' ||
       artifact['authorization'] != 'usda_survey_fndds' ||
       artifact['status'] != 'approved') {
     error('survey.approval_not_granted', pointer);
+  }
+  if (artifact['dataset_family'] != source['family']) {
+    error('survey.approval_family_mismatch', pointer);
   }
   if (artifact['decision_id'] != binding['decision_id']) {
     error(
@@ -415,14 +539,16 @@ void _validateSurvey(
     );
   }
   if (artifact['approved_release'] != binding['approved_release'] ||
-      artifact['approved_release'] != source['release'] ||
-      artifact['archive_sha256'] != source['archive_sha256'] ||
-      artifact['archive_url'] != source['archive_url'] ||
-      artifact['archive_filename'] != source['archive_filename']) {
+      artifact['approved_release'] != source['release']) {
     error(
       'survey.approval_release_mismatch',
       '$base/source/separate_policy_approval/approved_release',
     );
+  }
+  if (artifact['archive_sha256'] != source['archive_sha256'] ||
+      artifact['archive_url'] != source['archive_url'] ||
+      artifact['archive_filename'] != source['archive_filename']) {
+    error('survey.approval_archive_mismatch', pointer);
   }
   if (artifact['approver_role'] != binding['approver_role'] ||
       artifact['approved_at'] != binding['approved_at']) {

@@ -30,8 +30,15 @@ The schemas are:
   conversion evidence.
 
 Foundation April 2026 and SR Legacy April 2018 retain their existing pinned
-archive contracts. Survey/FNDDS requires a separate approval recorded inside
-its evidence. USDA Branded must retain exact brand/product identity. NOURA
+archive contracts. Survey/FNDDS requires a separately supplied approval
+artifact bound by hash to its selection. Its downloadable archive must use the exact
+`FoodData_Central_survey_food_json_<release-token>.zip` family, where the token
+is `YYYY-MM-DD`, `YYYY-MM`, or `YYYY-YYYY` and equals the final
+whitespace-delimited token of both the selected and approved release. The
+canonical URL is the unencoded HTTPS USDA `fdc-datasets` path plus that exact
+filename; a matching approval artifact cannot legitimize `latest.zip` or
+another moving name. No real Survey release is approved here. USDA Branded must
+retain exact brand/product identity. NOURA
 recipes and manufacturer labels reference their dedicated evidence contracts.
 An English USDA description alone cannot support Vietnamese or Western coverage.
 
