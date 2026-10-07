@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:noura:food-catalog:coverage-candidate:v1",
+  "title": "NOURA coverage expansion candidate v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "format_version",
+    "research_specification",
+    "candidate_id",
+    "batch_id",
+    "allocation",
+    "proposed_identity",
+    "coverage",
+    "preparation_requirement",
+    "edible_basis_requirement",
+    "dependencies",
+    "collision_review",
+    "independent_review",
+    "approval_limits"
+  ],
+  "properties": {
+    "format": { "const": "noura.coverage_candidate" },
+    "format_version": { "const": 1 },
+    "research_specification": { "const": "coverage-expansion-v1" },
+    "candidate_id": { "$ref": "#/$defs/candidateId" },
+    "batch_id": {
+      "enum": [
+        "batch_01",
+        "batch_02",
+        "batch_03",
+        "batch_04",
+        "batch_05",
+        "batch_06",
+        "replacement_pool"
+      ]
+    },
+    "allocation": { "$ref": "#/$defs/allocation" },
+    "proposed_identity": { "$ref": "#/$defs/proposedIdentity" },
+    "coverage": { "$ref": "#/$defs/coverage" },
+    "preparation_requirement": { "$ref": "#/$defs/boundedText" },
+    "edible_basis_requirement": { "$ref": "#/$defs/boundedText" },
+    "dependencies": { "$ref": "#/$defs/dependencies" },
+    "collision_review": { "$ref": "#/$defs/collisionReview" },
+    "independent_review": { "$ref": "#/$defs/review" },
+    "approval_limits": { "$ref": "#/$defs/approvalLimits" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "candidate_id": { "pattern": "^c4[1-7]$" } } },
+      "then": {
+        "properties": {
+          "batch_id": { "const": "batch_01" },
+          "coverage": {
+            "properties": { "group": { "const": "fitness_basic" } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "candidate_id": { "pattern": "^c(?:4[8-9]|50)$" } } },
+      "then": {
+        "properties": {
+          "batch_id": { "const": "batch_01" },
+          "coverage": { "properties": { "group": { "const": "western" } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "candidate_id": { "pattern": "^c(?:5[1-9]|60)$" } } },
+      "then": {
+        "properties": {
+          "batch_id": { "const": "batch_02" },
+          "coverage": { "properties": { "group": { "const": "western" } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "candidate_id": { "pattern": "^c(?:6[1-9]|70)$" } } },
+      "then": {
+        "properties": {
+          "batch_id": { "const": "batch_03" },
+          "coverage": { "properties": { "group": { "const": "western" } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "candidate_id": { "pattern": "^c(?:7[1-9]|80)$" } } },
+      "then": {
+        "properties": {
+          "batch_id": { "const": "batch_04" },
+          "coverage": { "properties": { "group": { "const": "vietnamese" } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "candidate_id": { "pattern": "^c(?:8[1-9]|90)$" } } },
+      "then": {
+        "properties": {
+          "batch_id": { "const": "batch_05" },
+          "coverage": { "properties": { "group": { "const": "vietnamese" } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "candidate_id": { "pattern": "^c(?:9[1-9]|100)$" } } },
+      "then": {
+        "properties": {
+          "batch_id": { "const": "batch_06" },
+          "coverage": { "properties": { "group": { "const": "vietnamese" } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "candidate_id": { "pattern": "^c(?:4[1-9]|[5-9][0-9]|100)$" } } },
+      "then": {
+        "properties": {
+          "allocation": {
+            "properties": {
+              "kind": { "const": "initial" },
+              "replaces_candidate_id": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "candidate_id": { "pattern": "^c(?:10[1-9]|1[1-9][0-9]|[2-9][0-9]{2,})$" } } },
+      "then": {
+        "properties": {
+          "batch_id": { "const": "replacement_pool" },
+          "allocation": {
+            "properties": {
+              "kind": { "const": "replacement" },
+              "replaces_candidate_id": {
+                "type": "string",
+                "pattern": "^c(?:4[1-9]|[5-9][0-9]|100)$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "coverage": { "properties": { "group": { "const": "vietnamese" } } } } },
+      "then": { "properties": { "coverage": { "properties": { "evidence": { "contains": { "required": ["kind", "supports_group"], "properties": { "kind": { "enum": ["cultural_identity_reference", "culinary_reference"] }, "supports_group": { "const": "vietnamese" } } }, "minContains": 1 } } } } }
+    },
+    {
+      "if": { "properties": { "coverage": { "properties": { "group": { "const": "western" } } } } },
+      "then": { "properties": { "coverage": { "properties": { "evidence": { "contains": { "required": ["kind", "supports_group"], "properties": { "kind": { "enum": ["cultural_identity_reference", "culinary_reference"] }, "supports_group": { "const": "western" } } }, "minContains": 1 } } } } }
+    },
+    {
+      "if": { "properties": { "coverage": { "properties": { "group": { "const": "fitness_basic" } } } } },
+      "then": { "properties": { "coverage": { "properties": { "evidence": { "contains": { "required": ["kind", "supports_group"], "properties": { "kind": { "const": "fitness_logging_policy" }, "supports_group": { "const": "fitness_basic" } } }, "minContains": 1 } } } } }
+    }
+  ],
+  "$defs": {
+    "candidateId": {
+      "type": "string",
+      "pattern": "^c(?:4[1-9]|[5-9][0-9]|100|10[1-9]|1[1-9][0-9]|[2-9][0-9]{2,})$",
+      "maxLength": 12
+    },
+    "boundedText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "nullableText": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/boundedText" }
+      ]
+    },
+    "nullableDateTime": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "format": "date-time", "pattern": "Z$" }
+      ]
+    },
+    "allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "state", "allocated_at", "replaces_candidate_id"],
+      "properties": {
+        "kind": { "enum": ["initial", "replacement"] },
+        "state": { "enum": ["allocated", "proposed", "rejected", "evidence_complete"] },
+        "allocated_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
+        "replaces_candidate_id": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/candidateId" }
+          ]
+        }
+      }
+    },
+    "proposedIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vietnamese_name", "english_name"],
+      "properties": {
+        "vietnamese_name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "english_name": { "type": "string", "minLength": 1, "maxLength": 160 }
+      }
+    },
+    "coverageEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "supports_group", "reference", "evidence_pointer", "note"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "cultural_identity_reference",
+            "culinary_reference",
+            "search_intent_research",
+            "fitness_logging_policy"
+          ]
+        },
+        "supports_group": { "enum": ["vietnamese", "western", "fitness_basic"] },
+        "reference": { "type": "string", "format": "uri", "maxLength": 500 },
+        "evidence_pointer": { "type": "string", "pattern": "^(?:/[^~/]*(?:~[01][^~/]*)*)*$", "maxLength": 500 },
+        "note": { "$ref": "#/$defs/boundedText" }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["group", "rationale", "evidence"],
+      "properties": {
+        "group": { "enum": ["vietnamese", "western", "fitness_basic"] },
+        "rationale": { "$ref": "#/$defs/boundedText" },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/coverageEvidence" }
+        }
+      }
+    },
+    "dependencyPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalog_key", "item_version", "nutrition_digest"],
+      "properties": {
+        "catalog_key": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 120 },
+        "item_version": { "type": "string", "pattern": "^[1-9][0-9]{0,8}$" },
+        "nutrition_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "pins"],
+      "properties": {
+        "state": { "enum": ["none_required", "pending", "accepted"] },
+        "pins": {
+          "type": "array",
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/dependencyPin" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "state": { "const": "none_required" } } },
+          "then": { "properties": { "pins": { "maxItems": 0 } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "accepted" } } },
+          "then": { "properties": { "pins": { "minItems": 1 } } }
+        }
+      ]
+    },
+    "collisionDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence_pointer", "note", "reviewer_role", "reviewed_at"],
+      "properties": {
+        "status": { "enum": ["pending", "clear", "conflict"] },
+        "evidence_pointer": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^(?:/[^~/]*(?:~[01][^~/]*)*)*$", "maxLength": 500 }
+          ]
+        },
+        "note": { "$ref": "#/$defs/nullableText" },
+        "reviewer_role": { "$ref": "#/$defs/nullableText" },
+        "reviewed_at": { "$ref": "#/$defs/nullableDateTime" }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "pending" } } }, "then": { "properties": { "evidence_pointer": { "type": "null" }, "note": { "type": "null" }, "reviewer_role": { "type": "null" }, "reviewed_at": { "type": "null" } } } },
+        { "if": { "properties": { "status": { "enum": ["clear", "conflict"] } } }, "then": { "properties": { "evidence_pointer": { "type": "string", "minLength": 1 }, "note": { "$ref": "#/$defs/boundedText" }, "reviewer_role": { "$ref": "#/$defs/boundedText" }, "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" } } } }
+      ]
+    },
+    "collisionReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalog_version", "scope", "normalized_name", "semantic_duplicate"],
+      "properties": {
+        "catalog_version": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$" },
+        "scope": { "const": "full_catalog_and_expansion" },
+        "normalized_name": { "$ref": "#/$defs/collisionDecision" },
+        "semantic_duplicate": { "$ref": "#/$defs/collisionDecision" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewer_role", "reviewed_at", "rationale"],
+      "properties": {
+        "status": { "enum": ["pending", "accepted", "rejected"] },
+        "reviewer_role": { "$ref": "#/$defs/nullableText" },
+        "reviewed_at": { "$ref": "#/$defs/nullableDateTime" },
+        "rationale": { "$ref": "#/$defs/nullableText" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "pending" } } },
+          "then": {
+            "properties": {
+              "reviewer_role": { "type": "null" },
+              "reviewed_at": { "type": "null" },
+              "rationale": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["accepted", "rejected"] } } },
+          "then": { "properties": { "reviewer_role": { "$ref": "#/$defs/boundedText" }, "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" }, "rationale": { "$ref": "#/$defs/boundedText" } } }
+        }
+      ]
+    },
+    "approvalLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_selected",
+        "nutrients_approved",
+        "aliases_approved",
+        "portions_approved",
+        "manifest_ready"
+      ],
+      "properties": {
+        "source_selected": { "const": false },
+        "nutrients_approved": { "const": false },
+        "aliases_approved": { "const": false },
+        "portions_approved": { "const": false },
+        "manifest_ready": { "const": false }
+      }
+    }
+  }
+}

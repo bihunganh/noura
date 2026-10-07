@@ -14,8 +14,11 @@ test changes. The repository remains unlinked to Supabase CLI.
 
 The Milestone 4B1 food schema and 4B2a/4B2b trusted RPC migrations were applied
 and verified through separately approved postflight, sequential, concurrency,
-and cleanup scopes. The catalog remains empty and client direct writes remain
-denied. Committed SQL alone must still never be treated as apply evidence.
+and cleanup scopes. At the recorded 4B runtime-verification boundary the remote
+catalog was empty and client direct writes remained denied. Later local Git
+curation does not establish current remote row state; no catalog import or
+remote verification has occurred. Committed SQL alone must still never be
+treated as apply evidence.
 
 ## Threat model and trust boundaries
 

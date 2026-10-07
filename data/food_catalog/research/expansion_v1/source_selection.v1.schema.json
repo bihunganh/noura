@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:noura:food-catalog:expansion-source-selection:v1",
+  "title": "NOURA coverage expansion source selection v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "format_version",
+    "research_specification",
+    "candidate_id",
+    "candidate_identity",
+    "coverage_group",
+    "coverage_qualification",
+    "source"
+  ],
+  "properties": {
+    "format": { "const": "noura.expansion_source_selection" },
+    "format_version": { "const": 1 },
+    "research_specification": { "const": "coverage-expansion-v1" },
+    "candidate_id": { "$ref": "#/$defs/candidateId" },
+    "candidate_identity": { "$ref": "#/$defs/candidateIdentity" },
+    "coverage_group": { "enum": ["vietnamese", "western", "fitness_basic"] },
+    "coverage_qualification": { "$ref": "#/$defs/coverageQualification" },
+    "source": {
+      "oneOf": [
+        { "$ref": "#/$defs/foundation" },
+        { "$ref": "#/$defs/srLegacy" },
+        { "$ref": "#/$defs/survey" },
+        { "$ref": "#/$defs/branded" },
+        { "$ref": "#/$defs/nouraRecipe" },
+        { "$ref": "#/$defs/manufacturerLabel" }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "coverage_group": { "enum": ["vietnamese", "western"] }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage_qualification": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "cultural_identity_reference",
+                  "culinary_reference",
+                  "search_intent_research"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "coverage_group": { "const": "fitness_basic" } } },
+      "then": {
+        "properties": {
+          "coverage_qualification": {
+            "properties": { "kind": { "const": "fitness_logging_policy" } }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "candidateId": {
+      "type": "string",
+      "pattern": "^c(?:4[1-9]|[5-9][0-9]|100|10[1-9]|1[1-9][0-9]|[2-9][0-9]{2,})$",
+      "maxLength": 12
+    },
+    "boundedText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,79}$"
+    },
+    "surveyReleaseId": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{4})(?![\\s\\S])"
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "jsonPointer": {
+      "type": "string",
+      "pattern": "^(?:/[^~/]*(?:~[01][^~/]*)*)*$",
+      "maxLength": 500
+    },
+    "candidateIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vietnamese_name", "english_name"],
+      "properties": {
+        "vietnamese_name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "english_name": { "type": "string", "minLength": 1, "maxLength": 160 }
+      }
+    },
+    "coverageQualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "reference", "evidence_pointer", "rationale"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "cultural_identity_reference",
+            "culinary_reference",
+            "search_intent_research",
+            "fitness_logging_policy"
+          ]
+        },
+        "reference": { "type": "string", "format": "uri", "maxLength": 500 },
+        "evidence_pointer": { "$ref": "#/$defs/jsonPointer" },
+        "rationale": { "$ref": "#/$defs/boundedText" }
+      }
+    },
+    "licenseReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "reviewer_role", "reviewed_at", "note"],
+      "properties": {
+        "decision": {
+          "enum": [
+            "public_domain_approved",
+            "licensed_approved",
+            "manufacturer_facts_approved",
+            "internal_recipe_approved"
+          ]
+        },
+        "reviewer_role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
+        "note": { "$ref": "#/$defs/boundedText" }
+      }
+    },
+    "recordIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fdc_id", "exact_description", "publication_date", "record_pointer"],
+      "properties": {
+        "fdc_id": { "type": "string", "pattern": "^[1-9][0-9]{0,11}$" },
+        "exact_description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "publication_date": { "type": "string", "format": "date" },
+        "record_pointer": { "$ref": "#/$defs/jsonPointer" }
+      }
+    },
+    "foundation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "release",
+        "release_date",
+        "archive_url",
+        "archive_filename",
+        "archive_bytes",
+        "archive_sha256",
+        "json_root",
+        "retrieved_on",
+        "record",
+        "license_review"
+      ],
+      "properties": {
+        "family": { "const": "usda_foundation" },
+        "release": { "const": "April 2026" },
+        "release_date": { "const": "2026-04" },
+        "archive_url": { "const": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip" },
+        "archive_filename": { "const": "FoodData_Central_foundation_food_json_2026-04-30.zip" },
+        "archive_bytes": { "const": 469303 },
+        "archive_sha256": { "const": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a" },
+        "json_root": { "const": "FoundationFoods" },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "record": { "$ref": "#/$defs/recordIdentity" },
+        "license_review": { "$ref": "#/$defs/publicDomainReview" }
+      }
+    },
+    "srLegacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "release",
+        "release_date",
+        "archive_url",
+        "archive_filename",
+        "archive_bytes",
+        "archive_sha256",
+        "json_root",
+        "retrieved_on",
+        "record",
+        "license_review"
+      ],
+      "properties": {
+        "family": { "const": "usda_sr_legacy" },
+        "release": { "const": "April 2018" },
+        "release_date": { "const": "2018-04" },
+        "archive_url": { "const": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip" },
+        "archive_filename": { "const": "FoodData_Central_sr_legacy_food_json_2018-04.zip" },
+        "archive_bytes": { "const": 13456312 },
+        "archive_sha256": { "const": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef" },
+        "json_root": { "const": "SRLegacyFoods" },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "record": { "$ref": "#/$defs/recordIdentity" },
+        "license_review": { "$ref": "#/$defs/publicDomainReview" }
+      }
+    },
+    "publicDomainReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "reviewer_role", "reviewed_at", "note"],
+      "properties": {
+        "decision": { "const": "public_domain_approved" },
+        "reviewer_role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
+        "note": { "$ref": "#/$defs/boundedText" }
+      }
+    },
+    "survey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "release",
+        "release_date",
+        "archive_url",
+        "archive_filename",
+        "archive_bytes",
+        "archive_sha256",
+        "json_root",
+        "retrieved_on",
+        "record",
+        "separate_policy_approval",
+        "license_review"
+      ],
+      "properties": {
+        "family": { "const": "usda_survey_fndds" },
+        "release": { "$ref": "#/$defs/surveyReleaseId" },
+        "release_date": { "type": "string", "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])$" },
+        "archive_url": { "type": "string", "format": "uri", "pattern": "^https://fdc\\.nal\\.usda\\.gov/fdc-datasets/FoodData_Central_survey_food_json_(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{4})\\.zip$", "maxLength": 500 },
+        "archive_filename": { "type": "string", "pattern": "^FoodData_Central_survey_food_json_(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{4})\\.zip$" },
+        "archive_bytes": { "type": "integer", "minimum": 1 },
+        "archive_sha256": { "$ref": "#/$defs/sha256" },
+        "json_root": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "record": { "$ref": "#/$defs/recordIdentity" },
+        "separate_policy_approval": { "$ref": "#/$defs/policyApproval" },
+        "license_review": { "$ref": "#/$defs/publicDomainReview" }
+      }
+    },
+    "policyApproval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id", "artifact_path", "artifact_sha256", "approved_release", "approver_role", "approved_at"],
+      "properties": {
+        "decision_id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 120 },
+        "artifact_path": { "type": "string", "pattern": "^(?:docs|data/food_catalog/research)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.json$", "maxLength": 240 },
+        "artifact_sha256": { "$ref": "#/$defs/sha256" },
+        "approved_release": { "$ref": "#/$defs/surveyReleaseId" },
+        "approver_role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "approved_at": { "type": "string", "format": "date-time", "pattern": "Z$" }
+      }
+    },
+    "branded": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "release",
+        "release_date",
+        "archive_url",
+        "archive_filename",
+        "archive_bytes",
+        "archive_sha256",
+        "json_root",
+        "retrieved_on",
+        "record",
+        "brand_owner",
+        "brand_name",
+        "product_description",
+        "product_code",
+        "brand_retained",
+        "generic_proxy",
+        "license_review"
+      ],
+      "properties": {
+        "family": { "const": "usda_branded" },
+        "release": { "$ref": "#/$defs/version" },
+        "release_date": { "type": "string", "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])$" },
+        "archive_url": { "type": "string", "format": "uri", "pattern": "^https://fdc\\.nal\\.usda\\.gov/fdc-datasets/[A-Za-z0-9][A-Za-z0-9._-]*\\.zip$", "maxLength": 500 },
+        "archive_filename": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,199}\\.zip$" },
+        "archive_bytes": { "type": "integer", "minimum": 1 },
+        "archive_sha256": { "$ref": "#/$defs/sha256" },
+        "json_root": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "record": { "$ref": "#/$defs/recordIdentity" },
+        "brand_owner": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "brand_name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "product_description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "product_code": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$" },
+        "brand_retained": { "const": true },
+        "generic_proxy": { "const": false },
+        "license_review": { "$ref": "#/$defs/publicDomainReview" }
+      }
+    },
+    "nouraRecipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "recipe_id", "recipe_version", "evidence_uri", "evidence_sha256", "license_review"],
+      "properties": {
+        "family": { "const": "noura_recipe" },
+        "recipe_id": { "type": "string", "pattern": "^recipe:[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 160 },
+        "recipe_version": { "type": "string", "pattern": "^[1-9][0-9]{0,8}$" },
+        "evidence_uri": { "type": "string", "format": "uri", "maxLength": 500 },
+        "evidence_sha256": { "$ref": "#/$defs/sha256" },
+        "license_review": { "$ref": "#/$defs/internalRecipeReview" }
+      }
+    },
+    "internalRecipeReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "reviewer_role", "reviewed_at", "note"],
+      "properties": {
+        "decision": { "const": "internal_recipe_approved" },
+        "reviewer_role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
+        "note": { "$ref": "#/$defs/boundedText" }
+      }
+    },
+    "manufacturerLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "product_reference", "formulation_version", "evidence_uri", "evidence_sha256", "license_review"],
+      "properties": {
+        "family": { "const": "manufacturer_label" },
+        "product_reference": { "type": "string", "pattern": "^manufacturer:[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$" },
+        "formulation_version": { "$ref": "#/$defs/version" },
+        "evidence_uri": { "type": "string", "format": "uri", "maxLength": 500 },
+        "evidence_sha256": { "$ref": "#/$defs/sha256" },
+        "license_review": { "$ref": "#/$defs/manufacturerReview" }
+      }
+    },
+    "manufacturerReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "reviewer_role", "reviewed_at", "note"],
+      "properties": {
+        "decision": { "enum": ["licensed_approved", "manufacturer_facts_approved"] },
+        "reviewer_role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
+        "note": { "$ref": "#/$defs/boundedText" }
+      }
+    }
+  }
+}
