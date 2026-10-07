@@ -1,0 +1,169 @@
+# Food Catalog Coverage Expansion Specification
+
+## Status and scope
+
+This document is the owner-approved research contract for
+`coverage-expansion-v1`. It defines the prospective coverage taxonomy, the
+60-slot evidence plan, eligible source families, and evidence requirements for
+future catalog research. It does not select a food, source record, nutrient
+value, alias, portion, recipe, product, or manifest item.
+
+The canonical manifest remains `4d3c-reviewed-v1` with 40 reviewed but
+unpublished items and `catalog_status: curation`. Its existing coverage
+assignments are grandfathered and are not reclassified by this specification.
+No expansion record may enter the manifest until all six evidence batches and a
+full-catalog collision audit pass, followed by a separately authorized atomic
+population milestone.
+
+## Governance target and executable readiness
+
+The catalog keeps these governance targets:
+
+| Coverage group | Existing | Target | Expansion slots |
+|---|---:|---:|---:|
+| `vietnamese` | 10 | 40 | 30 |
+| `western` | 7 | 30 | 23 |
+| `fitness_basic` | 23 | 30 | 7 |
+| **Total** | **40** | **100** | **60** |
+
+The validator reports deficits as `coverage.below_soft_target` warnings. They
+are governance gates for this expansion, not executable release-blocking
+warnings and not waivable exceptions. Catalog approval, publication, and import
+readiness remain separate decisions.
+
+## Prospective coverage taxonomy
+
+Every future item belongs to exactly one coverage group. Assignment uses this
+precedence:
+
+1. A specifically identifiable Vietnamese or Western dish belongs to that
+   cultural discovery group when independent evidence supports the identity.
+2. Otherwise, a culturally neutral, stable, gram-loggable staple may belong to
+   `fitness_basic` when its logging role is documented.
+3. Localization, availability, translation, or use within a cuisine does not
+   independently establish Vietnamese or Western classification.
+4. A USDA English description does not independently establish cultural
+   identity.
+5. Full-catalog normalized-name and semantic-duplicate review is required. A
+   batch-local comparison is insufficient.
+
+### `vietnamese`
+
+A recognizable Vietnamese dish, beverage, condiment, or ingredient whose
+Vietnamese culinary and discovery identity is supported by a cultural identity,
+culinary, or search-intent reference. Mixed dishes require exact eligible source
+evidence or a versioned NOURA recipe.
+
+### `western`
+
+A recognizable Western dish or food with independently supported Western
+culinary and discovery identity. Generic availability or an English name is not
+enough.
+
+### `fitness_basic`
+
+A culturally neutral food with a stable identity and preparation basis that is
+useful for repeatable gram-based logging. This is a discovery classification,
+not a health claim, recommendation, or nutrient threshold. Supplements and whey
+are excluded unless a later owner decision changes the policy.
+
+## Candidate allocation
+
+The initial allocation is immutable:
+
+| Batch | Candidate identifiers | Required allocation |
+|---|---|---|
+| `batch_01` | `c41`-`c50` | 7 `fitness_basic`, then 3 `western` |
+| `batch_02` | `c51`-`c60` | 10 `western` |
+| `batch_03` | `c61`-`c70` | 10 `western` |
+| `batch_04` | `c71`-`c80` | 10 `vietnamese` |
+| `batch_05` | `c81`-`c90` | 10 `vietnamese` |
+| `batch_06` | `c91`-`c100` | 10 `vietnamese` |
+
+Specifically, `c41`-`c47` are `fitness_basic`, `c48`-`c70` are `western`, and
+`c71`-`c100` are `vietnamese`. An allocated identifier is never reused, even
+after rejection. Once `c41`-`c100` have been allocated, replacements use the
+next unused identifier beginning at `c101` and retain an explicit reference to
+the superseded allocation. Replacement group and batch remain subject to
+independent review.
+
+Proposed future manifest keys are `starter-v1-c41` onward. New item versions
+begin at `"1"`. Research artifacts do not change the manifest or catalog
+version. The proposed later population and review versions are
+`4c-expansion-curation-v1` and `4c-expansion-reviewed-v1`; neither is approved by
+this contract milestone.
+
+## Evidence contracts
+
+All four schemas under `data/food_catalog/research/expansion_v1` are closed:
+unknown properties are rejected, required evidence is explicit, and bounded
+formats are used for identifiers, versions, dates, hashes, URLs, decimal
+strings, and JSON pointers.
+
+### Candidate evidence
+
+Each future candidate records its immutable allocation, proposed Vietnamese and
+English identities, exactly one coverage group, objective rationale and
+evidence, preparation and edible-basis requirements, dependency state,
+full-catalog normalized-name and semantic-duplicate review, and independent
+review state. Candidate evidence always records that nutrients, source
+selection, aliases, portions, and manifest readiness are not approved by the
+candidate contract itself.
+
+### Source selection
+
+Eligible variants are:
+
+- the already pinned USDA Foundation April 2026 archive;
+- the already pinned USDA SR Legacy April 2018 archive;
+- a separately owner-approved, immutable Survey/FNDDS release;
+- an exact USDA Branded product whose brand and product identity are retained;
+- a versioned NOURA recipe bound to recipe evidence; or
+- an exact manufacturer product bound to label evidence.
+
+Survey/FNDDS cannot be selected before its exact release, archive URL, filename,
+byte count, SHA-256 digest, JSON root, retrieval date, licensing disposition,
+and policy approval are recorded. USDA Branded and manufacturer-label evidence
+must never serve as a generic-food proxy. Open Food Facts, NIN, FAO, live USDA
+API use, generic `other`, and AI-derived nutrition remain ineligible.
+
+### Recipe evidence
+
+NOURA recipes use only `mass_weighted_no_retention`. Evidence pins every
+ingredient catalog key, item version, nutrition digest, and gram weight, plus
+the final edible yield, recipe version, calculation formula/evidence, and
+version history. Nutrition is explicitly estimated and no cooking-retention
+adjustment is claimed. A recipe cannot be finalized until every ingredient
+dependency has been accepted.
+
+### Manufacturer-label evidence
+
+Label evidence identifies the exact manufacturer, brand, product, formulation,
+product code, and market. It records serving grams, label declarations,
+per-100-g conversion evidence, retrieval date, evidence hash, reuse decision,
+and version history. Supplements and whey products are rejected by this
+expansion contract.
+
+## Dependency and audit order
+
+1. Allocate the candidate identifier without reuse.
+2. Review identity, preparation, edible basis, and objective coverage evidence.
+3. Select and independently review an eligible source variant.
+4. Accept all ingredient dependencies before finalizing recipe evidence.
+5. Review source values and nutrition in a separately authorized milestone.
+6. Complete global canonical-name, alias, and semantic-duplicate review against
+   all existing and proposed items.
+7. Close all six evidence batches.
+8. Populate all 60 items atomically in a separately authorized manifest slice.
+9. Perform owner item review and lifecycle promotion in a later slice.
+
+Aliases, portions, approval/publication, renderer or generated SQL, import,
+Supabase activity, and Flutter integration remain separately authorized work.
+
+## Acceptance boundary
+
+This milestone is complete only when documentation and schema contract tests
+agree on the 30/23/7 totals, exact `c41`-`c100` allocation, identifier non-reuse,
+closed schemas, rejected impossible states, unchanged first 40 assignments, and
+the absence of any approved candidate, source record, nutrition value, alias,
+portion, recipe instance, product instance, or manifest item.

@@ -68,6 +68,16 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   source/review outcome is an import gate; NIN/FAO remain cross-check candidates
   unless explicit reuse permission is confirmed. Only a future release-ready
   manifest may reach a separately reviewed renderer.
+- **4C1 coverage taxonomy and evidence contract:** Implemented locally on
+  `feat/milestone-4c1-coverage-contract`. It prospectively defines objective
+  coverage semantics, preserves the current 40 assignments, and freezes a
+  six-batch `c41`-`c100` research allocation of 7 fitness/basic, 23 Western,
+  and 30 Vietnamese candidates. Closed candidate, source-selection, recipe,
+  and manufacturer-label schemas define future evidence without selecting any
+  food, source record, nutrient, alias, portion, recipe instance, or product.
+  Evidence population, the global collision audit, atomic manifest population,
+  owner review, aliases, portions, approval/publication, renderer/SQL, Supabase,
+  and Flutter remain separately gated.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.

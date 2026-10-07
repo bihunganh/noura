@@ -25,6 +25,25 @@ Before 4C seed/import, NOURA must create and review a complete catalog manifest.
 Every published record needs a useful default portion, grams entry, aliases
 where justified, and source/review metadata.
 
+### Coverage expansion contract
+
+Milestone 4C1 retains 40/30/30 as governance targets while preserving the
+current 40 assignments. The objective taxonomy applies prospectively: a
+specifically identifiable Vietnamese or Western dish requires independent
+cultural evidence; otherwise a culturally neutral, stable, gram-loggable staple
+may qualify as `fitness_basic`. Translation, localization, availability, use in
+a cuisine, or an English USDA description is not sufficient cultural evidence.
+Every item has exactly one coverage group, and normalized-name plus semantic-
+duplicate review covers the full catalog.
+
+The 60-slot `coverage-expansion-v1` research plan reserves 30 Vietnamese, 23
+Western, and 7 fitness/basic candidates across six ten-item batches. Candidate
+identifiers begin at `c41`, are never reused, and use `c101` or later for
+replacements after the initial allocation. Research evidence does not approve a
+food or change the canonical manifest. The exact taxonomy, allocation, source
+variants, versioning, dependency order, and later atomic population gate are
+defined in `FOOD_CATALOG_EXPANSION_SPEC.md`.
+
 The isolated validator preserves the original numeric lexemes, rejects exponent
 notation and database-incompatible scale, and applies NFC plus the exact pinned
 PostgreSQL 17 `unaccent.rules` contract for identity checks. It never rewrites
@@ -80,6 +99,14 @@ distinct Foundation, FNDDS, Branded, and legacy data types with different
 origins and update schedules, so NOURA must preserve the FDC ID, data type,
 publication/release date, and retrieval date rather than treating all records as
 equivalent.
+
+For coverage expansion, the pinned Foundation April 2026 and SR Legacy April
+2018 archives remain eligible. Survey/FNDDS requires a separately approved exact
+release, archive, digest, licensing, and policy contract before selection. USDA
+Branded may represent only an exact retained branded product, never a generic
+proxy. Manufacturer labels similarly bind an exact product, formulation, and
+market. Supplements and whey are excluded from this expansion unless separately
+approved.
 
 Milestone 4A performs no API calls. Any future runtime ingestion or refresh runs
 server-side with caching and rate-limit handling. The data.gov API key is private

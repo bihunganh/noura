@@ -1,5 +1,17 @@
 # Project Status
 
+- Milestone **4C1 - coverage taxonomy and expansion evidence contract** is
+  implemented locally. `coverage-expansion-v1` preserves and grandfathers the
+  current 40 coverage assignments, defines objective prospective taxonomy, and
+  freezes `c41`-`c100` into six batches totaling 7 fitness/basic, 23 Western,
+  and 30 Vietnamese slots. Four closed research schemas cover candidates,
+  eligible source variants, no-retention recipes, and exact manufacturer labels.
+  This milestone contains no actual candidate food, source selection, nutrient,
+  alias, portion, recipe/product instance, or manifest change. Evidence batches,
+  global collision review, atomic 60-item population, owner review, approval,
+  publication, renderer/SQL, Supabase, and Flutter work remain pending and
+  separately authorized.
+
 - Milestone **4D3c - starter manifest population** is complete as local
   curation. Source selection is **40/40**, nutrient curation is **40/40
   reviewed/accepted**, and the separate 4C owner review records **40/40 reviewed

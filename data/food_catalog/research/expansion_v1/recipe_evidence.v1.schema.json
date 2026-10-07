@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:noura:food-catalog:recipe-evidence:v1",
+  "title": "NOURA recipe evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "format_version",
+    "research_specification",
+    "candidate_id",
+    "recipe_id",
+    "recipe_version",
+    "evidence_status",
+    "calculation_method",
+    "nutrition_estimated",
+    "cooking_retention_adjusted",
+    "final_edible_yield_grams",
+    "ingredients",
+    "dependency_review",
+    "calculation_evidence",
+    "version_history",
+    "independent_review"
+  ],
+  "properties": {
+    "format": { "const": "noura.recipe_evidence" },
+    "format_version": { "const": 1 },
+    "research_specification": { "const": "coverage-expansion-v1" },
+    "candidate_id": { "$ref": "#/$defs/candidateId" },
+    "recipe_id": { "type": "string", "pattern": "^recipe:[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 160 },
+    "recipe_version": { "$ref": "#/$defs/itemVersion" },
+    "evidence_status": { "enum": ["draft", "finalized"] },
+    "calculation_method": { "const": "mass_weighted_no_retention" },
+    "nutrition_estimated": { "const": true },
+    "cooking_retention_adjusted": { "const": false },
+    "final_edible_yield_grams": { "$ref": "#/$defs/positiveDecimal" },
+    "ingredients": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/ingredient" }
+    },
+    "dependency_review": { "$ref": "#/$defs/dependencyReview" },
+    "calculation_evidence": { "$ref": "#/$defs/calculationEvidence" },
+    "version_history": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/versionEntry" }
+    },
+    "independent_review": { "$ref": "#/$defs/review" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "evidence_status": { "const": "finalized" } } },
+      "then": {
+        "properties": {
+          "dependency_review": { "properties": { "status": { "const": "accepted" } } },
+          "independent_review": { "properties": { "status": { "const": "accepted" } } }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "candidateId": {
+      "type": "string",
+      "pattern": "^c(?:4[1-9]|[5-9][0-9]|100|10[1-9]|1[1-9][0-9]|[2-9][0-9]{2,})$",
+      "maxLength": 12
+    },
+    "itemVersion": { "type": "string", "pattern": "^[1-9][0-9]{0,8}$" },
+    "positiveDecimal": {
+      "type": "string",
+      "pattern": "^(?:0\\.(?:0*[1-9][0-9]{0,5})|[1-9][0-9]{0,8}(?:\\.[0-9]{1,6})?)$",
+      "maxLength": 16
+    },
+    "nonNegativeDecimal": {
+      "type": "string",
+      "pattern": "^(?:0|0\\.[0-9]{1,6}|[1-9][0-9]{0,8}(?:\\.[0-9]{1,6})?)$",
+      "maxLength": 16
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "boundedText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "ingredient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalog_key", "item_version", "nutrition_digest", "grams"],
+      "properties": {
+        "catalog_key": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 120 },
+        "item_version": { "$ref": "#/$defs/itemVersion" },
+        "nutrition_digest": { "$ref": "#/$defs/sha256" },
+        "grams": { "$ref": "#/$defs/positiveDecimal" }
+      }
+    },
+    "dependencyReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewer_role", "reviewed_at", "rationale"],
+      "properties": {
+        "status": { "enum": ["pending", "accepted", "rejected"] },
+        "reviewer_role": { "type": ["string", "null"], "maxLength": 80 },
+        "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
+        "rationale": { "type": ["string", "null"], "maxLength": 500 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "accepted" } } },
+          "then": {
+            "properties": {
+              "reviewer_role": { "type": "string", "minLength": 1 },
+              "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
+              "rationale": { "$ref": "#/$defs/boundedText" }
+            }
+          }
+        }
+      ]
+    },
+    "nutritionValues": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["calories", "carbohydrate", "protein", "fat"],
+      "properties": {
+        "calories": { "$ref": "#/$defs/nonNegativeDecimal" },
+        "carbohydrate": { "$ref": "#/$defs/nonNegativeDecimal" },
+        "protein": { "$ref": "#/$defs/nonNegativeDecimal" },
+        "fat": { "$ref": "#/$defs/nonNegativeDecimal" }
+      }
+    },
+    "calculationEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formula", "input_manifest_version", "calculated_per_100g", "calculation_sha256", "calculated_at"],
+      "properties": {
+        "formula": { "const": "sum(ingredient_nutrient_per_100g * ingredient_grams / 100) * 100 / final_edible_yield_grams" },
+        "input_manifest_version": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,79}$" },
+        "calculated_per_100g": { "$ref": "#/$defs/nutritionValues" },
+        "calculation_sha256": { "$ref": "#/$defs/sha256" },
+        "calculated_at": { "type": "string", "format": "date-time", "pattern": "Z$" }
+      }
+    },
+    "versionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recipe_version", "changed_at", "change_kind", "rationale", "reviewer_role"],
+      "properties": {
+        "recipe_version": { "$ref": "#/$defs/itemVersion" },
+        "changed_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
+        "change_kind": { "enum": ["initial", "ingredients", "weights", "yield", "method", "correction"] },
+        "rationale": { "$ref": "#/$defs/boundedText" },
+        "reviewer_role": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewer_role", "reviewed_at", "rationale"],
+      "properties": {
+        "status": { "enum": ["pending", "accepted", "rejected"] },
+        "reviewer_role": { "type": ["string", "null"], "maxLength": 80 },
+        "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
+        "rationale": { "type": ["string", "null"], "maxLength": 500 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "accepted" } } },
+          "then": {
+            "properties": {
+              "reviewer_role": { "type": "string", "minLength": 1 },
+              "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
+              "rationale": { "$ref": "#/$defs/boundedText" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
