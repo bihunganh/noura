@@ -618,11 +618,7 @@ void main() {
             'test-only-other-decision',
             'survey.approval_decision_mismatch',
           ),
-          (
-            'approved_release',
-            'TEST ONLY other release',
-            'survey.approval_release_mismatch',
-          ),
+          ('approved_release', '2026-05', 'survey.approval_release_mismatch'),
         ]) {
           final changed = _copy(source);
           final artifact = _syntheticSurveyArtifact(changed);
@@ -664,10 +660,15 @@ void main() {
 
     test('Survey accepts each supported release-qualified filename form', () {
       final candidate = _acceptedCandidate(41);
-      for (final token in ['2026-04-30', '2026-04', '2025-2026']) {
+      for (final token in [
+        '2026-04-30',
+        '2026-04',
+        '2021-2023',
+        '2024-02-29',
+      ]) {
         final source = _boundSource(candidate, _surveySource());
         final family = _object(source['source']);
-        family['release'] = 'TEST ONLY $token';
+        family['release'] = token;
         final approval = _object(family['separate_policy_approval']);
         approval['approved_release'] = family['release'];
         family['archive_filename'] =
@@ -680,6 +681,117 @@ void main() {
         );
         expect(check(candidate, source, artifacts: artifacts).isValid, isTrue);
       }
+    });
+
+    test('Survey release IDs reject all prose and non-ASCII ambiguity', () {
+      final candidate = _acceptedCandidate(41);
+      for (final release in [
+        'wrong-family 2026-04',
+        'Survey 2026-04',
+        '2025-01 2026-04',
+        '2026-04 extra',
+        'release-2026-04',
+        ' 2026-04',
+        '2026-04 ',
+        '2026-04  ',
+        '2026-04\t',
+        '2026-04\r\n',
+        '2026-04\u00a0',
+        '2026-04\u200b',
+        '2026\u201004',
+        '２０２６-04',
+        '2026-04.',
+        '2026',
+        '2026-04.0',
+        'latest',
+        'current',
+      ]) {
+        final source = _boundSource(candidate, _surveySource());
+        final family = _object(source['source']);
+        family['release'] = release;
+        _object(family['separate_policy_approval'])['approved_release'] =
+            release;
+        final artifacts = _attachSurveyArtifact(
+          source,
+          _syntheticSurveyArtifact(source),
+        );
+        final report = check(candidate, source, artifacts: artifacts);
+        expect(report.isValid, isFalse, reason: release);
+        expect(codes(report), contains('schema.invalid'), reason: release);
+        expect(
+          report.diagnostics.any(
+            (d) =>
+                d.code == 'survey.release_noncanonical' &&
+                d.path == '/sources/0/source/release',
+          ),
+          isTrue,
+          reason: release,
+        );
+        expect(
+          report.diagnostics.any(
+            (d) =>
+                d.code == 'survey.approved_release_noncanonical' &&
+                d.path ==
+                    '/sources/0/source/separate_policy_approval/approved_release',
+          ),
+          isTrue,
+          reason: release,
+        );
+      }
+    });
+
+    test('Survey release parser rejects calendar and range errors', () {
+      final candidate = _acceptedCandidate(41);
+      for (final (release, code) in [
+        ('2026-00', 'survey.release_calendar_invalid'),
+        ('2026-13', 'survey.release_calendar_invalid'),
+        ('2026-02-29', 'survey.release_calendar_invalid'),
+        ('2026-02-30', 'survey.release_calendar_invalid'),
+        ('2026-04-31', 'survey.release_calendar_invalid'),
+        ('2026-2025', 'survey.release_range_reversed'),
+      ]) {
+        final source = _boundSource(candidate, _surveySource());
+        final family = _object(source['source']);
+        family['release'] = release;
+        _object(family['separate_policy_approval'])['approved_release'] =
+            release;
+        final artifacts = _attachSurveyArtifact(
+          source,
+          _syntheticSurveyArtifact(source),
+        );
+        final report = check(candidate, source, artifacts: artifacts);
+        expect(report.isValid, isFalse, reason: release);
+        expect(
+          report.diagnostics.where((d) => d.code == code).map((d) => d.path),
+          containsAll([
+            '/sources/0/source/release',
+            '/sources/0/source/separate_policy_approval/approved_release',
+          ]),
+          reason: release,
+        );
+      }
+    });
+
+    test('Survey selected and approved canonical IDs must be identical', () {
+      final candidate = _acceptedCandidate(41);
+      final source = _boundSource(candidate, _surveySource());
+      final approval = _object(
+        _object(source['source'])['separate_policy_approval'],
+      );
+      approval['approved_release'] = '2026-05';
+      final artifact = _syntheticSurveyArtifact(source)
+        ..['approved_release'] = '2026-05';
+      final artifacts = _attachSurveyArtifact(source, artifact);
+      final report = check(candidate, source, artifacts: artifacts);
+      expect(
+        report.diagnostics.any(
+          (d) =>
+              d.code == 'survey.release_mismatch' &&
+              d.path ==
+                  '/sources/0/source/separate_policy_approval/approved_release',
+        ),
+        isTrue,
+      );
     });
 
     test('Survey rejects moving, unqualified, and wrong-family filenames', () {
@@ -748,11 +860,11 @@ void main() {
         );
       }
       final wrongSelection = _boundSource(candidate, _surveySource());
-      _object(wrongSelection['source'])['release'] = 'TEST ONLY 2026-05';
+      _object(wrongSelection['source'])['release'] = '2026-05';
       final wrongApproval = _object(
         _object(wrongSelection['source'])['separate_policy_approval'],
       );
-      wrongApproval['approved_release'] = 'TEST ONLY 2026-05';
+      wrongApproval['approved_release'] = '2026-05';
       final artifacts = _attachSurveyArtifact(
         wrongSelection,
         _syntheticSurveyArtifact(wrongSelection),
@@ -1015,6 +1127,49 @@ void main() {
       expect(result.stdout, contains('CONTRACT VALID'));
     });
 
+    test('synthetic Survey year range exits 0 through CLI', () async {
+      final candidate = _acceptedCandidate(41);
+      final source = _boundSource(candidate, _surveySource());
+      final family = _object(source['source']);
+      family['release'] = '2021-2023';
+      _object(family['separate_policy_approval'])['approved_release'] =
+          '2021-2023';
+      family['archive_filename'] =
+          'FoodData_Central_survey_food_json_2021-2023.zip';
+      family['archive_url'] =
+          'https://fdc.nal.usda.gov/fdc-datasets/${family['archive_filename']}';
+      final artifacts = _attachSurveyArtifact(
+        source,
+        _syntheticSurveyArtifact(source),
+      );
+      final result = await _runCli(candidate, source, artifacts: artifacts);
+      expect(result.exitCode, 0);
+      expect(result.stdout, contains('CONTRACT VALID'));
+    });
+
+    test('noncanonical Survey releases exit 1 through CLI', () async {
+      final candidate = _acceptedCandidate(41);
+      for (final (release, code) in [
+        ('wrong-family 2026-04', 'survey.release_noncanonical'),
+        ('2025-01 2026-04', 'survey.release_noncanonical'),
+        ('2026-02-30', 'survey.release_calendar_invalid'),
+        ('2026-2025', 'survey.release_range_reversed'),
+      ]) {
+        final source = _boundSource(candidate, _surveySource());
+        final family = _object(source['source']);
+        family['release'] = release;
+        _object(family['separate_policy_approval'])['approved_release'] =
+            release;
+        final artifacts = _attachSurveyArtifact(
+          source,
+          _syntheticSurveyArtifact(source),
+        );
+        final result = await _runCli(candidate, source, artifacts: artifacts);
+        expect(result.exitCode, 1, reason: release);
+        expect(result.stdout, contains(code), reason: release);
+      }
+    });
+
     test('Survey immutable identity failures exit 1 through CLI', () async {
       final candidate = _acceptedCandidate(41);
       for (final (change, code) in [
@@ -1029,9 +1184,9 @@ void main() {
           family['archive_url'] =
               'https://fdc.nal.usda.gov/fdc-datasets/latest.zip';
         } else if (change == 'wrong_release') {
-          family['release'] = 'TEST ONLY 2026-05';
+          family['release'] = '2026-05';
           _object(family['separate_policy_approval'])['approved_release'] =
-              'TEST ONLY 2026-05';
+              '2026-05';
         } else {
           family['archive_url'] =
               'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2026-05.zip';
@@ -1083,6 +1238,18 @@ void main() {
         'bin/validate_expansion_research_contract.dart',
         '--candidate',
         'TEST_ONLY_nonexistent.json',
+        '--candidate',
+        'TEST_ONLY_nonexistent.json',
+      ], workingDirectory: Directory.current.path);
+      expect(result.exitCode, 64);
+      expect(result.stderr, contains('Usage:'));
+      expect(result.stderr, isNot(contains('input.unreadable')));
+    });
+
+    test('missing required CLI argument exits 64 before validation', () async {
+      final result = await Process.run(Platform.resolvedExecutable, [
+        '--packages=.dart_tool/package_config.json',
+        'bin/validate_expansion_research_contract.dart',
         '--candidate',
         'TEST_ONLY_nonexistent.json',
       ], workingDirectory: Directory.current.path);
@@ -1277,7 +1444,7 @@ Map<String, Object?> _srLegacySource() => {
 
 Map<String, Object?> _surveySource() => {
   'family': 'usda_survey_fndds',
-  'release': 'TEST ONLY 2026-04',
+  'release': '2026-04',
   'release_date': '2026-04',
   'archive_url':
       'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2026-04.zip',
@@ -1291,7 +1458,7 @@ Map<String, Object?> _surveySource() => {
     'decision_id': 'test-only-survey-decision',
     'artifact_path': 'docs/test_only_survey_approval.json',
     'artifact_sha256': _oneDigest,
-    'approved_release': 'TEST ONLY 2026-04',
+    'approved_release': '2026-04',
     'approver_role': 'test_reviewer',
     'approved_at': '2026-10-07T00:00:00Z',
   },

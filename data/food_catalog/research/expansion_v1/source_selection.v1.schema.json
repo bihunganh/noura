@@ -83,6 +83,10 @@
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,79}$"
     },
+    "surveyReleaseId": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{4})(?![\\s\\S])"
+    },
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "jsonPointer": {
       "type": "string",
@@ -235,7 +239,7 @@
       ],
       "properties": {
         "family": { "const": "usda_survey_fndds" },
-        "release": { "$ref": "#/$defs/version" },
+        "release": { "$ref": "#/$defs/surveyReleaseId" },
         "release_date": { "type": "string", "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])$" },
         "archive_url": { "type": "string", "format": "uri", "pattern": "^https://fdc\\.nal\\.usda\\.gov/fdc-datasets/FoodData_Central_survey_food_json_(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{4})\\.zip$", "maxLength": 500 },
         "archive_filename": { "type": "string", "pattern": "^FoodData_Central_survey_food_json_(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{4})\\.zip$" },
@@ -256,7 +260,7 @@
         "decision_id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 120 },
         "artifact_path": { "type": "string", "pattern": "^(?:docs|data/food_catalog/research)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.json$", "maxLength": 240 },
         "artifact_sha256": { "$ref": "#/$defs/sha256" },
-        "approved_release": { "$ref": "#/$defs/version" },
+        "approved_release": { "$ref": "#/$defs/surveyReleaseId" },
         "approver_role": { "type": "string", "minLength": 1, "maxLength": 80 },
         "approved_at": { "type": "string", "format": "date-time", "pattern": "Z$" }
       }

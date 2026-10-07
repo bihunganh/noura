@@ -384,14 +384,72 @@ final class ExpansionResearchContractValidator {
 
 const _surveyFilenamePrefix = 'FoodData_Central_survey_food_json_';
 final _surveyFilenamePattern = RegExp(
-  r'^FoodData_Central_survey_food_json_(\d{4}-\d{2}-\d{2}|\d{4}-\d{2}|\d{4}-\d{4})\.zip$',
+  r'^FoodData_Central_survey_food_json_([0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{4})\.zip(?![\s\S])',
 );
 final _surveyReleasePattern = RegExp(
-  r'(?:^| )(\d{4}-\d{2}-\d{2}|\d{4}-\d{2}|\d{4}-\d{4})$',
+  r'^(?:([0-9]{4})-([0-9]{2})-([0-9]{2})|([0-9]{4})-([0-9]{2})|([0-9]{4})-([0-9]{4}))(?![\s\S])',
 );
 
-// A release is normalized to its final, whitespace-delimited date/range token.
-// The filename must contain exactly that token, not merely a matching substring.
+enum _SurveyReleaseIssue { noncanonical, invalidCalendar, reversedRange }
+
+final class _SurveyReleaseId {
+  const _SurveyReleaseId(this.value);
+
+  final String value;
+}
+
+final class _SurveyReleaseParse {
+  const _SurveyReleaseParse(this.id, this.issue);
+
+  final _SurveyReleaseId? id;
+  final _SurveyReleaseIssue? issue;
+}
+
+// No trimming, Unicode normalization, or token extraction: the entire ASCII
+// release identifier is parsed once and reused for every binding.
+_SurveyReleaseParse _parseSurveyRelease(Object? value) {
+  if (value is! String) {
+    return const _SurveyReleaseParse(null, _SurveyReleaseIssue.noncanonical);
+  }
+  final match = _surveyReleasePattern.firstMatch(value);
+  if (match == null || match.start != 0 || match.end != value.length) {
+    return const _SurveyReleaseParse(null, _SurveyReleaseIssue.noncanonical);
+  }
+  if (match[6] != null) {
+    final start = int.parse(match[6]!);
+    final end = int.parse(match[7]!);
+    if (start == 0 || end == 0) {
+      return const _SurveyReleaseParse(
+        null,
+        _SurveyReleaseIssue.invalidCalendar,
+      );
+    }
+    if (end < start) {
+      return const _SurveyReleaseParse(null, _SurveyReleaseIssue.reversedRange);
+    }
+  } else {
+    final year = int.parse(match[1] ?? match[4]!);
+    final month = int.parse(match[2] ?? match[5]!);
+    if (year == 0 || month < 1 || month > 12) {
+      return const _SurveyReleaseParse(
+        null,
+        _SurveyReleaseIssue.invalidCalendar,
+      );
+    }
+    if (match[3] != null) {
+      final day = int.parse(match[3]!);
+      final date = DateTime.utc(year, month, day);
+      if (date.year != year || date.month != month || date.day != day) {
+        return const _SurveyReleaseParse(
+          null,
+          _SurveyReleaseIssue.invalidCalendar,
+        );
+      }
+    }
+  }
+  return _SurveyReleaseParse(_SurveyReleaseId(value), null);
+}
+
 void _validateSurveyArchiveIdentity(
   Map<String, Object?> source,
   String base,
@@ -420,17 +478,37 @@ void _validateSurveyArchiveIdentity(
   final release = source['release'];
   final approval = source['separate_policy_approval'];
   final approvedRelease = approval is Map ? approval['approved_release'] : null;
-  final selectedToken = release is String
-      ? _surveyReleasePattern.firstMatch(release)?.group(1)
-      : null;
-  final approvedToken = approvedRelease is String
-      ? _surveyReleasePattern.firstMatch(approvedRelease)?.group(1)
-      : null;
+  final selected = _parseSurveyRelease(release);
+  final approved = _parseSurveyRelease(approvedRelease);
+  final selectedPath = source.containsKey('release') ? '$base/release' : base;
+  final approvedPath = approval is Map
+      ? approval.containsKey('approved_release')
+            ? '$base/separate_policy_approval/approved_release'
+            : '$base/separate_policy_approval'
+      : base;
+  if (selected.issue != null) {
+    error(switch (selected.issue!) {
+      _SurveyReleaseIssue.noncanonical => 'survey.release_noncanonical',
+      _SurveyReleaseIssue.invalidCalendar => 'survey.release_calendar_invalid',
+      _SurveyReleaseIssue.reversedRange => 'survey.release_range_reversed',
+    }, selectedPath);
+  }
+  if (approved.issue != null) {
+    error(switch (approved.issue!) {
+      _SurveyReleaseIssue.noncanonical =>
+        'survey.approved_release_noncanonical',
+      _SurveyReleaseIssue.invalidCalendar => 'survey.release_calendar_invalid',
+      _SurveyReleaseIssue.reversedRange => 'survey.release_range_reversed',
+    }, approvedPath);
+  }
+  if (selected.id != null &&
+      approved.id != null &&
+      selected.id!.value != approved.id!.value) {
+    error('survey.release_mismatch', approvedPath);
+  }
   if (filenameToken != null &&
-      (selectedToken != filenameToken ||
-          approvedToken != filenameToken ||
-          !_validSurveyReleaseToken(selectedToken!) ||
-          !_validSurveyReleaseToken(approvedToken!))) {
+      ((selected.id != null && selected.id!.value != filenameToken) ||
+          (approved.id != null && approved.id!.value != filenameToken))) {
     error('survey.archive_release_mismatch', filenamePath);
   }
 
@@ -457,22 +535,9 @@ void _validateSurveyArchiveIdentity(
 }
 
 String? _surveyFilenameToken(String filename) {
-  final token = _surveyFilenamePattern.firstMatch(filename)?.group(1);
-  return token != null && _validSurveyReleaseToken(token) ? token : null;
-}
-
-bool _validSurveyReleaseToken(String token) {
-  final parts = token.split('-');
-  if (parts.length == 2 && parts[1].length == 4) {
-    return int.parse(parts[1]) >= int.parse(parts[0]);
-  }
-  final year = int.parse(parts[0]);
-  final month = int.parse(parts[1]);
-  if (month < 1 || month > 12) return false;
-  if (parts.length == 2) return true;
-  final day = int.parse(parts[2]);
-  final date = DateTime.utc(year, month, day);
-  return date.year == year && date.month == month && date.day == day;
+  final match = _surveyFilenamePattern.firstMatch(filename);
+  if (match == null || match.end != filename.length) return null;
+  return _parseSurveyRelease(match[1]).id?.value;
 }
 
 void _validateSurvey(

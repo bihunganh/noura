@@ -145,9 +145,10 @@ API use, generic `other`, and AI-derived nutrition remain ineligible.
 For Survey/FNDDS, the archive filename is exactly
 `FoodData_Central_survey_food_json_<release-token>.zip`. The release token is
 one of `YYYY-MM-DD`, `YYYY-MM`, or `YYYY-YYYY`; calendar dates and year ranges
-must be valid. Release normalization takes the final whitespace-delimited
-date/range token from both the selected release and the separately approved
-release. Both must equal the entire filename token, not a substring. The URL
+must be valid. The selected `release` and separately approved
+`approved_release` are each exactly that ASCII identifier, with no label,
+prefix, suffix, whitespace, or normalization. Both must equal the entire
+filename token, not a substring. The URL
 must be the canonical, unencoded
 `https://fdc.nal.usda.gov/fdc-datasets/<archive-filename>` with no query,
 fragment, user-info, or explicit port. The validator parses the URI and binds

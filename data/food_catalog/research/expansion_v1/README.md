@@ -33,8 +33,9 @@ Foundation April 2026 and SR Legacy April 2018 retain their existing pinned
 archive contracts. Survey/FNDDS requires a separately supplied approval
 artifact bound by hash to its selection. Its downloadable archive must use the exact
 `FoodData_Central_survey_food_json_<release-token>.zip` family, where the token
-is `YYYY-MM-DD`, `YYYY-MM`, or `YYYY-YYYY` and equals the final
-whitespace-delimited token of both the selected and approved release. The
+is a valid `YYYY-MM-DD`, `YYYY-MM`, or ordered `YYYY-YYYY` identifier. The
+selected and approved releases must each equal that entire ASCII token, with
+no descriptive label, whitespace, or normalization. The
 canonical URL is the unencoded HTTPS USDA `fdc-datasets` path plus that exact
 filename; a matching approval artifact cannot legitimize `latest.zip` or
 another moving name. No real Survey release is approved here. USDA Branded must
