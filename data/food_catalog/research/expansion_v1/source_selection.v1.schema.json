@@ -9,6 +9,7 @@
     "format_version",
     "research_specification",
     "candidate_id",
+    "candidate_identity",
     "coverage_group",
     "coverage_qualification",
     "source"
@@ -18,6 +19,7 @@
     "format_version": { "const": 1 },
     "research_specification": { "const": "coverage-expansion-v1" },
     "candidate_id": { "$ref": "#/$defs/candidateId" },
+    "candidate_identity": { "$ref": "#/$defs/candidateIdentity" },
     "coverage_group": { "enum": ["vietnamese", "western", "fitness_basic"] },
     "coverage_qualification": { "$ref": "#/$defs/coverageQualification" },
     "source": {
@@ -86,6 +88,15 @@
       "type": "string",
       "pattern": "^(?:/[^~/]*(?:~[01][^~/]*)*)*$",
       "maxLength": 500
+    },
+    "candidateIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vietnamese_name", "english_name"],
+      "properties": {
+        "vietnamese_name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "english_name": { "type": "string", "minLength": 1, "maxLength": 160 }
+      }
     },
     "coverageQualification": {
       "type": "object",
@@ -226,7 +237,7 @@
         "family": { "const": "usda_survey_fndds" },
         "release": { "$ref": "#/$defs/version" },
         "release_date": { "type": "string", "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])$" },
-        "archive_url": { "type": "string", "format": "uri", "pattern": "^https://fdc\\.nal\\.usda\\.gov/", "maxLength": 500 },
+        "archive_url": { "type": "string", "format": "uri", "pattern": "^https://fdc\\.nal\\.usda\\.gov/fdc-datasets/[A-Za-z0-9][A-Za-z0-9._-]*\\.zip$", "maxLength": 500 },
         "archive_filename": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,199}\\.zip$" },
         "archive_bytes": { "type": "integer", "minimum": 1 },
         "archive_sha256": { "$ref": "#/$defs/sha256" },
@@ -240,13 +251,14 @@
     "policyApproval": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["decision", "policy_version", "reviewer_role", "reviewed_at", "rationale"],
+      "required": ["decision_id", "artifact_path", "artifact_sha256", "approved_release", "approver_role", "approved_at"],
       "properties": {
-        "decision": { "const": "approved" },
-        "policy_version": { "$ref": "#/$defs/version" },
-        "reviewer_role": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
-        "rationale": { "$ref": "#/$defs/boundedText" }
+        "decision_id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 120 },
+        "artifact_path": { "type": "string", "pattern": "^(?:docs|data/food_catalog/research)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.json$", "maxLength": 240 },
+        "artifact_sha256": { "$ref": "#/$defs/sha256" },
+        "approved_release": { "$ref": "#/$defs/version" },
+        "approver_role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "approved_at": { "type": "string", "format": "date-time", "pattern": "Z$" }
       }
     },
     "branded": {
@@ -275,7 +287,7 @@
         "family": { "const": "usda_branded" },
         "release": { "$ref": "#/$defs/version" },
         "release_date": { "type": "string", "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])$" },
-        "archive_url": { "type": "string", "format": "uri", "pattern": "^https://fdc\\.nal\\.usda\\.gov/", "maxLength": 500 },
+        "archive_url": { "type": "string", "format": "uri", "pattern": "^https://fdc\\.nal\\.usda\\.gov/fdc-datasets/[A-Za-z0-9][A-Za-z0-9._-]*\\.zip$", "maxLength": 500 },
         "archive_filename": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,199}\\.zip$" },
         "archive_bytes": { "type": "integer", "minimum": 1 },
         "archive_sha256": { "$ref": "#/$defs/sha256" },

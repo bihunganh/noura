@@ -37,3 +37,9 @@ An English USDA description alone cannot support Vietnamese or Western coverage.
 
 These contracts do not authorize downloads, live APIs, Open Food Facts, NIN,
 FAO, supplements, whey, SQL, import/rendering, Supabase, or Flutter work.
+
+Use the read-only tool documented in `tools/food_catalog/README.md` with every
+document and schema path supplied explicitly. JSON Schema alone checks one
+document's structure. The reusable validator additionally checks bindings,
+Survey approval bytes, and exact-decimal manufacturer conversion. Neither
+check replaces independent archive, identity, licensing, or source review.

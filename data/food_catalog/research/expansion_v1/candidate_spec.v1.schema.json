@@ -141,6 +141,18 @@
           }
         }
       }
+    },
+    {
+      "if": { "properties": { "coverage": { "properties": { "group": { "const": "vietnamese" } } } } },
+      "then": { "properties": { "coverage": { "properties": { "evidence": { "contains": { "required": ["kind", "supports_group"], "properties": { "kind": { "enum": ["cultural_identity_reference", "culinary_reference"] }, "supports_group": { "const": "vietnamese" } } }, "minContains": 1 } } } } }
+    },
+    {
+      "if": { "properties": { "coverage": { "properties": { "group": { "const": "western" } } } } },
+      "then": { "properties": { "coverage": { "properties": { "evidence": { "contains": { "required": ["kind", "supports_group"], "properties": { "kind": { "enum": ["cultural_identity_reference", "culinary_reference"] }, "supports_group": { "const": "western" } } }, "minContains": 1 } } } } }
+    },
+    {
+      "if": { "properties": { "coverage": { "properties": { "group": { "const": "fitness_basic" } } } } },
+      "then": { "properties": { "coverage": { "properties": { "evidence": { "contains": { "required": ["kind", "supports_group"], "properties": { "kind": { "const": "fitness_logging_policy" }, "supports_group": { "const": "fitness_basic" } } }, "minContains": 1 } } } } }
     }
   ],
   "$defs": {
@@ -195,7 +207,7 @@
     "coverageEvidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "reference", "evidence_pointer", "note"],
+      "required": ["kind", "supports_group", "reference", "evidence_pointer", "note"],
       "properties": {
         "kind": {
           "enum": [
@@ -205,6 +217,7 @@
             "fitness_logging_policy"
           ]
         },
+        "supports_group": { "enum": ["vietnamese", "western", "fitness_basic"] },
         "reference": { "type": "string", "format": "uri", "maxLength": 500 },
         "evidence_pointer": { "type": "string", "pattern": "^(?:/[^~/]*(?:~[01][^~/]*)*)*$", "maxLength": 500 },
         "note": { "$ref": "#/$defs/boundedText" }
@@ -262,7 +275,7 @@
     "collisionDecision": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "evidence_pointer", "note"],
+      "required": ["status", "evidence_pointer", "note", "reviewer_role", "reviewed_at"],
       "properties": {
         "status": { "enum": ["pending", "clear", "conflict"] },
         "evidence_pointer": {
@@ -271,8 +284,14 @@
             { "type": "string", "pattern": "^(?:/[^~/]*(?:~[01][^~/]*)*)*$", "maxLength": 500 }
           ]
         },
-        "note": { "$ref": "#/$defs/nullableText" }
-      }
+        "note": { "$ref": "#/$defs/nullableText" },
+        "reviewer_role": { "$ref": "#/$defs/nullableText" },
+        "reviewed_at": { "$ref": "#/$defs/nullableDateTime" }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "pending" } } }, "then": { "properties": { "evidence_pointer": { "type": "null" }, "note": { "type": "null" }, "reviewer_role": { "type": "null" }, "reviewed_at": { "type": "null" } } } },
+        { "if": { "properties": { "status": { "enum": ["clear", "conflict"] } } }, "then": { "properties": { "evidence_pointer": { "type": "string", "minLength": 1 }, "note": { "$ref": "#/$defs/boundedText" }, "reviewer_role": { "$ref": "#/$defs/boundedText" }, "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" } } } }
+      ]
     },
     "collisionReview": {
       "type": "object",
@@ -305,6 +324,10 @@
               "rationale": { "type": "null" }
             }
           }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["accepted", "rejected"] } } },
+          "then": { "properties": { "reviewer_role": { "$ref": "#/$defs/boundedText" }, "reviewed_at": { "type": "string", "format": "date-time", "pattern": "Z$" }, "rationale": { "$ref": "#/$defs/boundedText" } } }
         }
       ]
     },

@@ -100,6 +100,16 @@ unknown properties are rejected, required evidence is explicit, and bounded
 formats are used for identifiers, versions, dates, hashes, URLs, decimal
 strings, and JSON pointers.
 
+Schema validity establishes only the structure of one document. The isolated
+`ExpansionResearchContractValidator` receives explicit candidate, source,
+optional recipe/label, schema, and Survey approval artifact bytes. It checks
+cross-document identity, group, source family, review, dependency, and evidence
+bindings. It does not read a repository path implicitly or verify the truth of
+an external USDA archive or cultural reference. A `clear` collision decision
+requires a full-catalog scope, evidence pointer, reviewer role, and UTC review
+timestamp; accepted or rejected candidate review also requires recorded review
+evidence.
+
 ### Candidate evidence
 
 Each future candidate records its immutable allocation, proposed Vietnamese and
@@ -123,7 +133,12 @@ Eligible variants are:
 
 Survey/FNDDS cannot be selected before its exact release, archive URL, filename,
 byte count, SHA-256 digest, JSON root, retrieval date, licensing disposition,
-and policy approval are recorded. USDA Branded and manufacturer-label evidence
+and separate policy approval are recorded. The selection binds a repository-
+relative approval artifact path and SHA-256 to a decision ID, release, approver
+role, and UTC timestamp. The validator requires the caller to supply those
+artifact bytes and checks the digest and approved content. Survey archive URLs
+must name an immutable HTTPS ZIP under USDA's `fdc-datasets` path. USDA Branded
+and manufacturer-label evidence
 must never serve as a generic-food proxy. Open Food Facts, NIN, FAO, live USDA
 API use, generic `other`, and AI-derived nutrition remain ineligible.
 
@@ -141,8 +156,12 @@ dependency has been accepted.
 Label evidence identifies the exact manufacturer, brand, product, formulation,
 product code, and market. It records serving grams, label declarations,
 per-100-g conversion evidence, retrieval date, evidence hash, reuse decision,
-and version history. Supplements and whey products are rejected by this
-expansion contract.
+and version history. Conversion uses exact decimal tokens, an output scale from
+zero to four places, and the explicit `half_away_from_zero` rounding mode.
+The reusable validator calculates each derived nutrient as label amount times
+100 divided by serving grams and requires an exact token match at that scale;
+there is no binary floating point tolerance. Supplements and whey products are
+rejected by this expansion contract.
 
 ## Dependency and audit order
 

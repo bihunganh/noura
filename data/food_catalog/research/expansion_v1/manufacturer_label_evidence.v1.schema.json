@@ -58,7 +58,7 @@
     "version": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,79}$" },
     "positiveDecimal": {
       "type": "string",
-      "pattern": "^(?:0\\.(?:0*[1-9][0-9]{0,5})|[1-9][0-9]{0,8}(?:\\.[0-9]{1,6})?)$",
+      "pattern": "^(?:0\\.(?!0+$)[0-9]{1,6}|[1-9][0-9]{0,8}(?:\\.[0-9]{1,6})?)$",
       "maxLength": 16
     },
     "nonNegativeDecimal": {
@@ -119,11 +119,13 @@
     "conversion": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["formula", "source_serving_grams", "converted_values", "calculation_sha256", "calculated_at"],
+      "required": ["formula", "source_serving_grams", "converted_values", "output_scale", "rounding_mode", "calculation_sha256", "calculated_at"],
       "properties": {
         "formula": { "const": "label_value_per_serving * 100 / serving_grams" },
         "source_serving_grams": { "$ref": "#/$defs/positiveDecimal" },
         "converted_values": { "$ref": "#/$defs/nutritionValues" },
+        "output_scale": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "rounding_mode": { "enum": ["half_away_from_zero"] },
         "calculation_sha256": { "$ref": "#/$defs/sha256" },
         "calculated_at": { "type": "string", "format": "date-time", "pattern": "Z$" }
       }

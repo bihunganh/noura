@@ -10,6 +10,30 @@ dart run bin/validate_food_catalog.dart ../../data/food_catalog/manifest.v1.json
 dart test
 ```
 
+Milestone 4C1 expansion evidence uses a separate read-only contract validator.
+Supply every file path explicitly from this package directory:
+
+```text
+dart run bin/validate_expansion_research_contract.dart --candidate <candidate.json> --source-selection <source.json> --candidate-schema ../../data/food_catalog/research/expansion_v1/candidate_spec.v1.schema.json --source-schema ../../data/food_catalog/research/expansion_v1/source_selection.v1.schema.json --recipe-schema ../../data/food_catalog/research/expansion_v1/recipe_evidence.v1.schema.json --manufacturer-schema ../../data/food_catalog/research/expansion_v1/manufacturer_label_evidence.v1.schema.json [--recipe <recipe.json>] [--manufacturer <label.json>] [--survey-approval-artifact <approval.json> --survey-approval-repository-path <repo-relative-path>]
+```
+
+Use `--recipe` for a NOURA recipe source, `--manufacturer` for a manufacturer
+label source, and both Survey approval flags for Survey/FNDDS. The repository
+path must match the source selection's approval binding; the artifact file is
+read only because the caller explicitly supplies it. Repeated, missing, or
+unknown valued flags exit 64 before validation. Valid contracts exit 0; invalid
+contracts exit 1 with only stable codes and RFC 6901 pointers printed. The
+public Dart validator also accepts explicit lists for cross-document duplicate
+checks and explicit schema contents and approval bytes.
+
+JSON Schema validates the closed structure of each document. The reusable
+validator then checks candidate/source/evidence links, review states, exact
+Survey artifact bytes, and manufacturer per-100-g arithmetic using exact
+decimals with an explicit output scale and `half_away_from_zero` rounding.
+External archive integrity, source truth, cultural identity, and licensing
+still require independent evidence review. This tool performs no network call,
+write, import, or Supabase operation.
+
 Milestone 4D3a adds a separate read-only pre-manifest nutrient-curation
 validator. Run it with **explicit** local paths, from this package directory:
 
