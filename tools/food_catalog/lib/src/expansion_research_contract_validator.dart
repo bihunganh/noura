@@ -61,6 +61,21 @@ final class ExpansionResearchContractValidator {
       }
     }
     if (schemas.length != 4) return ExpansionResearchReport(diagnostics);
+    final sourceSchemaId = schemas['source']?[r'$id'];
+    if (sourceSchemaId ==
+        'urn:noura:food-catalog:expansion-source-selection:v2') {
+      return _validateSourceSelectionV2(
+        candidateDocuments: candidateDocuments,
+        sourceSelectionDocuments: sourceSelectionDocuments,
+        schemas: schemas,
+        surveyApprovalArtifacts: surveyApprovalArtifacts,
+      );
+    }
+    if (sourceSchemaId !=
+        'urn:noura:food-catalog:expansion-source-selection:v1') {
+      error('schema.version_unknown', '/sources');
+      return ExpansionResearchReport(diagnostics);
+    }
 
     List<Map<String, Object?>?> decode(
       List<String> documents,
@@ -379,6 +394,541 @@ final class ExpansionResearchContractValidator {
       }
     }
     return ExpansionResearchReport(diagnostics);
+  }
+}
+
+final class _V2Candidate {
+  const _V2Candidate(this.value, this.path, this.documentId);
+
+  final Map<String, Object?> value;
+  final String path;
+  final String documentId;
+}
+
+ExpansionResearchReport _validateSourceSelectionV2({
+  required List<String> candidateDocuments,
+  required List<String> sourceSelectionDocuments,
+  required Map<String, Map<String, Object?>> schemas,
+  required Map<String, List<int>> surveyApprovalArtifacts,
+}) {
+  final diagnostics = <ExpansionResearchDiagnostic>[];
+  void error(String code, String path) {
+    diagnostics.add(ExpansionResearchDiagnostic(code, path));
+  }
+
+  final candidateSchema = JsonSchema.fromJson(schemas['candidate']!);
+  final sourceSchema = JsonSchema.fromJson(schemas['source']!);
+  final candidates = <String, _V2Candidate>{};
+  for (
+    var documentIndex = 0;
+    documentIndex < candidateDocuments.length;
+    documentIndex++
+  ) {
+    final raw = candidateDocuments[documentIndex];
+    final documentPath = '/candidates/$documentIndex';
+    Object? decoded;
+    try {
+      decoded = jsonDecode(raw);
+    } on FormatException {
+      error('json.invalid', documentPath);
+      continue;
+    }
+    final values = decoded is List ? decoded : [decoded];
+    final documentId = 'sha256:${sha256.convert(utf8.encode(raw))}';
+    for (var itemIndex = 0; itemIndex < values.length; itemIndex++) {
+      final path = decoded is List ? '$documentPath/$itemIndex' : documentPath;
+      final value = values[itemIndex];
+      try {
+        candidateSchema.validate(value);
+      } on JsonSchemaValidationException {
+        error('schema.invalid', path);
+        continue;
+      }
+      if (value is! Map) {
+        error('schema.invalid', path);
+        continue;
+      }
+      final candidate = value.cast<String, Object?>();
+      final id = candidate['candidate_id'] as String;
+      if (candidates.containsKey(id)) {
+        error('binding.duplicate_candidate_id', '$path/candidate_id');
+      } else {
+        candidates[id] = _V2Candidate(candidate, path, documentId);
+      }
+    }
+  }
+  if (candidates.isEmpty) error('candidate.missing', '/candidates');
+  if (sourceSelectionDocuments.isEmpty) error('source.missing', '/sources');
+
+  final boundIds = <String>{};
+  final documentIds = <String>{};
+  final selectedIds = <String, String>{};
+  final rejectedIds = <(String, String)>[];
+  for (
+    var documentIndex = 0;
+    documentIndex < sourceSelectionDocuments.length;
+    documentIndex++
+  ) {
+    final raw = sourceSelectionDocuments[documentIndex];
+    final base = '/sources/$documentIndex';
+    Object? decoded;
+    try {
+      decoded = jsonDecode(raw);
+    } on FormatException {
+      error('json.invalid', base);
+      continue;
+    }
+    _scanV2NutrientQuantities(decoded, base, error);
+    try {
+      sourceSchema.validate(decoded);
+    } on JsonSchemaValidationException {
+      error('schema.invalid', base);
+      continue;
+    }
+    if (decoded is! Map) {
+      error('schema.invalid', base);
+      continue;
+    }
+    final document = decoded.cast<String, Object?>();
+    final documentId = document['document_id'] as String;
+    if (!documentIds.add(documentId)) {
+      error('binding.duplicate_document_id', '$base/document_id');
+    }
+    final entries = _list(document['entries']).map(_map).toList();
+    final entryIds = <String>[];
+    var allAccepted = true;
+    for (var i = 0; i < entries.length; i++) {
+      final entry = entries[i];
+      final path = '$base/entries/$i';
+      final binding = _map(entry['candidate_binding']);
+      final id = binding['candidate_id'] as String;
+      entryIds.add(id);
+      if (!boundIds.add(id)) {
+        error(
+          'binding.duplicate_candidate_id',
+          '$path/candidate_binding/candidate_id',
+        );
+      }
+      final candidateReference = candidates[id];
+      if (candidateReference == null) {
+        error(
+          'binding.candidate_missing',
+          '$path/candidate_binding/candidate_id',
+        );
+      } else {
+        _validateV2CandidateBinding(
+          binding,
+          candidateReference,
+          document['batch_id'] as String,
+          '$path/candidate_binding',
+          error,
+        );
+      }
+      _validateV2Entry(
+        entry,
+        path,
+        candidateReference,
+        binding,
+        selectedIds,
+        rejectedIds,
+        surveyApprovalArtifacts,
+        error,
+      );
+      if (_map(entry['source_review'])['status'] != 'accepted') {
+        allAccepted = false;
+      }
+    }
+    final review = _map(document['document_review']);
+    final expected = _list(review['expected_candidate_ids']).cast<String>();
+    if (expected.length != entryIds.length ||
+        expected.toSet().length != entryIds.length ||
+        !expected.toSet().containsAll(entryIds) ||
+        (review['status'] == 'accepted' &&
+            (review['complete'] != true ||
+                review['cross_entry_unique'] != true ||
+                !allAccepted))) {
+      error('review.batch_incomplete', '$base/document_review');
+    }
+  }
+  for (final (id, path) in rejectedIds) {
+    if (selectedIds.containsKey(id)) {
+      error('source.cross_candidate_conflict', path);
+    }
+  }
+  for (final candidate in candidates.entries) {
+    if (!boundIds.contains(candidate.key)) {
+      error('binding.source_missing', '${candidate.value.path}/candidate_id');
+    }
+  }
+  return ExpansionResearchReport(diagnostics);
+}
+
+void _validateV2CandidateBinding(
+  Map<String, Object?> binding,
+  _V2Candidate reference,
+  String batchId,
+  String path,
+  void Function(String, String) error,
+) {
+  final candidate = reference.value;
+  final candidateId = candidate['candidate_id'] as String;
+  final number = int.parse(candidateId.substring(1));
+  if (number <= 100) {
+    final expectedBatch = switch (number) {
+      <= 50 => 'batch_01',
+      <= 60 => 'batch_02',
+      <= 70 => 'batch_03',
+      <= 80 => 'batch_04',
+      <= 90 => 'batch_05',
+      _ => 'batch_06',
+    };
+    final expectedGroup = number <= 47
+        ? 'fitness_basic'
+        : number <= 70
+        ? 'western'
+        : 'vietnamese';
+    if (candidate['batch_id'] != expectedBatch) {
+      error('allocation.batch_mismatch', '${reference.path}/batch_id');
+    }
+    if (_map(candidate['coverage'])['group'] != expectedGroup) {
+      error('allocation.group_mismatch', '${reference.path}/coverage/group');
+    }
+  }
+  if (binding['candidate_number'] != number) {
+    error('binding.candidate_number_mismatch', '$path/candidate_number');
+  }
+  if (candidate['batch_id'] != batchId) {
+    error('binding.batch_mismatch', '$path/candidate_id');
+  }
+  final rationale =
+      _map(candidate['independent_review'])['rationale'] as String;
+  final keyMatches = RegExp(
+    r'\bProspective key (starter-v1-c[0-9]+);',
+  ).allMatches(rationale).toList();
+  final proposedKey = keyMatches.length == 1
+      ? keyMatches.single.group(1)
+      : null;
+  if (proposedKey == null || proposedKey != 'starter-v1-$candidateId') {
+    error(
+      'binding.candidate_key_missing',
+      '${reference.path}/independent_review/rationale',
+    );
+  }
+  if (binding['proposed_key'] != proposedKey) {
+    error('binding.proposed_key_mismatch', '$path/proposed_key');
+  }
+  if (binding['candidate_document_id'] != reference.documentId ||
+      binding['candidate_format_version'] != candidate['format_version']) {
+    error('binding.candidate_document_mismatch', '$path/candidate_document_id');
+  }
+  if (binding['coverage_group'] != _map(candidate['coverage'])['group']) {
+    error('binding.group_mismatch', '$path/coverage_group');
+  }
+  final identity = _map(binding['candidate_identity']);
+  final proposed = _map(candidate['proposed_identity']);
+  if (identity['vietnamese_name'] != proposed['vietnamese_name'] ||
+      identity['english_name'] != proposed['english_name']) {
+    error('binding.identity_mismatch', '$path/candidate_identity');
+  }
+  final candidateReview = _map(candidate['independent_review']);
+  final reviewBinding = _map(binding['candidate_review']);
+  if (candidateReview['status'] != 'accepted' ||
+      reviewBinding['status'] != candidateReview['status'] ||
+      reviewBinding['reviewer_role'] != candidateReview['reviewer_role'] ||
+      reviewBinding['reviewed_at'] != candidateReview['reviewed_at']) {
+    error('binding.candidate_review_mismatch', '$path/candidate_review');
+  }
+  final collisionReview = _map(candidate['collision_review']);
+  for (final kind in ['normalized_name', 'semantic_duplicate']) {
+    final decision = _map(collisionReview[kind]);
+    if (decision['status'] != 'clear') {
+      error(
+        'review.collision_not_clear',
+        '${reference.path}/collision_review/$kind/status',
+      );
+    }
+  }
+}
+
+final _v2QuantityTextPattern = RegExp(
+  r'\b(?:protein|fat|carbohydrate|energy|calories|1003|1004|1005|1008|2047|2048)\s*[:=]?\s*[0-9]+(?:\.[0-9]+)?\s*(?:g|kcal|kj)\b',
+  caseSensitive: false,
+);
+
+void _scanV2NutrientQuantities(
+  Object? value,
+  String path,
+  void Function(String, String) error,
+) {
+  const forbidden = {
+    'amount',
+    'value',
+    'amount_lexeme',
+    'canonical_amount',
+    'converted_nutrient',
+    'converted_value',
+    'nutrient_amount',
+  };
+  if (value is Map) {
+    for (final entry in value.entries) {
+      final key = entry.key.toString();
+      final childPath =
+          '$path/${key.replaceAll('~', '~0').replaceAll('/', '~1')}';
+      if (forbidden.contains(key.toLowerCase())) {
+        error('nutrient.quantity_forbidden', childPath);
+      }
+      _scanV2NutrientQuantities(entry.value, childPath, error);
+    }
+  } else if (value is List) {
+    for (var i = 0; i < value.length; i++) {
+      _scanV2NutrientQuantities(value[i], '$path/$i', error);
+    }
+  } else if (value is String && _v2QuantityTextPattern.hasMatch(value)) {
+    error('nutrient.quantity_forbidden', path);
+  }
+}
+
+void _validateV2NutrientPresence(
+  Map<String, Object?> presence,
+  Map<String, Object?> source,
+  String path,
+  void Function(String, String) error,
+) {
+  final rows = _list(presence['rows']).map(_map).toList();
+  final family = source['family'] as String;
+  if (!family.startsWith('usda_')) {
+    if (rows.isNotEmpty || presence['energy_row_set'] != 'not_applicable') {
+      error('nutrient.non_usda_presence', path);
+    }
+    return;
+  }
+  const required = {'protein': '1003', 'fat': '1004', 'carbohydrate': '1005'};
+  final seenRoles = <String>{};
+  final energyIds = <String>{};
+  final recordPointer = _map(source['record'])['record_pointer'] as String;
+  for (var i = 0; i < rows.length; i++) {
+    final row = rows[i];
+    final rowPath = '$path/rows/$i';
+    final role = row['role'] as String;
+    final id = row['nutrient_id'] as String;
+    if (row['presence_state'] != 'present') {
+      error('nutrient.required_missing', '$rowPath/presence_state');
+    }
+    if (!(row['record_locator'] as String).startsWith(
+      '$recordPointer/foodNutrients/',
+    )) {
+      error('nutrient.locator_mismatch', '$rowPath/record_locator');
+    }
+    if (role == 'energy') {
+      if (!{'1008', '2047', '2048'}.contains(id) ||
+          row['eligible_energy'] != 'eligible') {
+        error('nutrient.energy_ineligible', '$rowPath/nutrient_id');
+      }
+      if (!energyIds.add(id)) {
+        error('nutrient.duplicate_energy', '$rowPath/nutrient_id');
+      }
+    } else {
+      if (!seenRoles.add(role)) {
+        error('nutrient.duplicate_role', '$rowPath/role');
+      }
+      if (required[role] != id || row['eligible_energy'] != 'not_applicable') {
+        error('nutrient.role_id_mismatch', '$rowPath/nutrient_id');
+      }
+    }
+  }
+  for (final role in required.keys) {
+    if (!seenRoles.contains(role)) {
+      error('nutrient.required_missing', '$path/rows');
+    }
+  }
+  if (energyIds.isEmpty) {
+    error('nutrient.energy_missing', '$path/rows');
+  }
+  final expectedSet = switch (energyIds) {
+    _ when energyIds.length == 1 && energyIds.contains('1008') => '1008_only',
+    _ when energyIds.length == 1 && energyIds.contains('2047') => '2047_only',
+    _ when energyIds.length == 1 && energyIds.contains('2048') => '2048_only',
+    _
+        when energyIds.length == 2 &&
+            energyIds.contains('2047') &&
+            energyIds.contains('2048') =>
+      '2047_and_2048',
+    _ => null,
+  };
+  if (expectedSet == null || presence['energy_row_set'] != expectedSet) {
+    error('nutrient.energy_set_mismatch', '$path/energy_row_set');
+  }
+}
+
+void _validateV2Entry(
+  Map<String, Object?> entry,
+  String path,
+  _V2Candidate? candidate,
+  Map<String, Object?> binding,
+  Map<String, String> selectedIds,
+  List<(String, String)> rejectedIds,
+  Map<String, List<int>> surveyApprovalArtifacts,
+  void Function(String, String) error,
+) {
+  final selected = _map(entry['selected']);
+  final source = _map(selected['source']);
+  final family = source['family'] as String;
+  final expectedType = switch (family) {
+    'usda_foundation' => 'Foundation',
+    'usda_sr_legacy' => 'SR Legacy',
+    'usda_survey_fndds' => 'Survey/FNDDS',
+    'usda_branded' => 'Branded',
+    'noura_recipe' => 'NOURA Recipe',
+    _ => 'Manufacturer Label',
+  };
+  if (selected['dataset_type'] != expectedType ||
+      (family.startsWith('usda_') && selected['food_class'] != 'FinalFood') ||
+      (!family.startsWith('usda_') && selected['food_class'] != null)) {
+    error('source.dataset_mismatch', '$path/selected/dataset_type');
+  }
+  String? selectedFdcId;
+  if (family.startsWith('usda_')) {
+    final record = _map(source['record']);
+    selectedFdcId = record['fdc_id'] as String;
+    if (selectedIds.containsKey(selectedFdcId)) {
+      error('source.selected_duplicate', '$path/selected/source/record/fdc_id');
+    } else {
+      selectedIds[selectedFdcId] = '$path/selected/source/record/fdc_id';
+    }
+    final archiveUrl = source['archive_url'] as String;
+    final filename = source['archive_filename'] as String;
+    if (!archiveUrl.endsWith('/$filename')) {
+      error(
+        'source.archive_filename_mismatch',
+        '$path/selected/source/archive_filename',
+      );
+    }
+    if (family == 'usda_survey_fndds') {
+      _validateSurveyArchiveIdentity(source, '$path/selected/source', error);
+      _validateSurvey(source, '$path/selected', surveyApprovalArtifacts, error);
+    }
+    final license = _map(source['license_review']);
+    if (!_validUtcTimestamp(license['reviewed_at']) ||
+        (license['note'] as String).trim().isEmpty) {
+      error('review.license_invalid', '$path/selected/source/license_review');
+    }
+  }
+  final rejected = _list(entry['rejected_alternatives']).map(_map).toList();
+  final localRejected = <String>{};
+  for (var j = 0; j < rejected.length; j++) {
+    final alternative = rejected[j];
+    final rejectedPath = '$path/rejected_alternatives/$j';
+    final rejectedId = alternative['fdc_id'];
+    if (rejectedId is String) {
+      if (!localRejected.add(rejectedId)) {
+        error('source.rejected_duplicate', '$rejectedPath/fdc_id');
+      }
+      rejectedIds.add((rejectedId, '$rejectedPath/fdc_id'));
+      if (rejectedId == selectedFdcId) {
+        error('source.selected_rejected_conflict', '$rejectedPath/fdc_id');
+      }
+      if (alternative['identifier'] != 'fdc:$rejectedId') {
+        error(
+          'source.rejected_identifier_mismatch',
+          '$rejectedPath/identifier',
+        );
+      }
+    }
+    if (alternative['reason_code'] == 'other' &&
+        (alternative['other_explanation'] as String?)?.trim().isEmpty !=
+            false) {
+      error(
+        'source.rejection_reason_missing',
+        '$rejectedPath/other_explanation',
+      );
+    }
+  }
+  final rejectionSearch = _map(entry['rejection_search']);
+  if (rejected.isEmpty &&
+      (rejectionSearch['empty_explanation'] as String?)?.trim().isEmpty !=
+          false) {
+    error(
+      'source.empty_search_unexplained',
+      '$path/rejection_search/empty_explanation',
+    );
+  }
+  _validateV2NutrientPresence(
+    _map(entry['nutrient_presence']),
+    source,
+    '$path/nutrient_presence',
+    error,
+  );
+  final preparation = _map(entry['preparation']);
+  final edibleBasis = _map(entry['edible_basis']);
+  if (candidate != null) {
+    if (preparation['candidate_required'] !=
+        candidate.value['preparation_requirement']) {
+      error(
+        'binding.preparation_mismatch',
+        '$path/preparation/candidate_required',
+      );
+    }
+    if (edibleBasis['candidate_required'] !=
+        candidate.value['edible_basis_requirement']) {
+      error(
+        'binding.edible_basis_mismatch',
+        '$path/edible_basis/candidate_required',
+      );
+    }
+  }
+  final riskReview = _map(entry['risk_review']);
+  final risks = _list(riskReview['risks']).map(_map).toList();
+  if (risks.isEmpty &&
+      (riskReview['empty_reviewed'] != true ||
+          (riskReview['empty_rationale'] as String?)?.trim().isEmpty !=
+              false)) {
+    error('review.empty_risks_unreviewed', '$path/risk_review');
+  }
+  final sourceReview = _map(entry['source_review']);
+  if (sourceReview['status'] != 'accepted') return;
+  if (!family.startsWith('usda_')) {
+    error(
+      'source.non_usda_evidence_unverified',
+      '$path/selected/source/family',
+    );
+    return;
+  }
+  if (preparation['disposition'] == 'mismatch_blocking') {
+    error('review.preparation_blocking', '$path/preparation/disposition');
+  }
+  if (edibleBasis['disposition'] == 'mismatch_blocking') {
+    error('review.edible_basis_blocking', '$path/edible_basis/disposition');
+  }
+  final qualifiers = _list(entry['qualifiers']).map(_map).toList();
+  for (var q = 0; q < qualifiers.length; q++) {
+    if (qualifiers[q]['candidate_required'] == true &&
+        qualifiers[q]['state'] == 'explicitly_contradicted') {
+      error('review.qualifier_contradicted', '$path/qualifiers/$q/state');
+    }
+  }
+  for (var r = 0; r < risks.length; r++) {
+    if (risks[r]['severity'] == 'blocking' &&
+        risks[r]['status'] == 'unresolved') {
+      error('review.risk_blocking', '$path/risk_review/risks/$r/status');
+    }
+  }
+  if (family.startsWith('usda_')) {
+    final reviewedArchive = _map(sourceReview['reviewed_archive']);
+    if (reviewedArchive['archive_url'] != source['archive_url'] ||
+        reviewedArchive['archive_sha256'] != source['archive_sha256'] ||
+        reviewedArchive['record_fdc_id'] != selectedFdcId) {
+      error('review.archive_mismatch', '$path/source_review/reviewed_archive');
+    }
+  }
+  final reviewedCandidate = _map(sourceReview['reviewed_candidate']);
+  if (reviewedCandidate['candidate_id'] != binding['candidate_id'] ||
+      reviewedCandidate['proposed_key'] != binding['proposed_key'] ||
+      reviewedCandidate['candidate_document_id'] !=
+          binding['candidate_document_id']) {
+    error(
+      'review.candidate_mismatch',
+      '$path/source_review/reviewed_candidate',
+    );
   }
 }
 
