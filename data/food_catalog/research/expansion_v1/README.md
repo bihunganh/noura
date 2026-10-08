@@ -38,7 +38,13 @@ The schemas are:
 
 - `candidate_spec.v1.schema.json`: identity, allocation, coverage,
   dependencies, collision review, and independent-review contract;
-- `source_selection.v1.schema.json`: discriminated eligible-source evidence;
+- `source_selection.v1.schema.json`: historical discriminated eligible-source
+  evidence, preserved byte-for-byte;
+- `source_selection.v2.schema.json`: required for all new expansion source
+  evidence. It adds exact candidate/key and document binding, structured
+  rejected alternatives, nutrient-identifier presence (never amounts),
+  preparation/edible-basis/qualifier dispositions, risks, and separate source
+  and batch reviews;
 - `recipe_evidence.v1.schema.json`: versioned no-retention recipe evidence; and
 - `manufacturer_label_evidence.v1.schema.json`: exact formulation and label
   conversion evidence.
@@ -65,3 +71,10 @@ document and schema path supplied explicitly. JSON Schema alone checks one
 document's structure. The reusable validator additionally checks bindings,
 Survey approval bytes, and exact-decimal manufacturer conversion. Neither
 check replaces independent archive, identity, licensing, or source review.
+The v2 contract was required before the first production source batch because
+v1's closed source object could not validate these decisions. No v2 source
+batch or real FDC selection is committed here. Candidate batch 01 remains
+accepted for research, while source coverage is 0/10. Presence of nutrient
+identifiers is not approval of nutrient values; license review and source
+selection review are distinct. The manifest remains at 40 reviewed curation
+items with coverage 23/10/7 and release NOT_READY.

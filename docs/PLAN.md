@@ -85,6 +85,13 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   for cheddar, butter croissant, and plain commercial shortbread. Source
   selection, nutrient curation, aliases, portions, recipes/products, manifest
   population, publication, import, and release remain later gates.
+- **4C2b source-selection evidence contract:** Version the historical v1
+  source schema as a preserved contract and require v2 for future expansion
+  selections. V2 makes candidate/key bindings, rejected alternatives,
+  nutrient-identifier presence without amounts, preparation/edible-basis
+  dispositions, risks, and separate source/batch reviews executable. This
+  contract slice selects no real source: batch-01 source coverage is 0/10;
+  nutrient curation and manifest population remain later gates.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.

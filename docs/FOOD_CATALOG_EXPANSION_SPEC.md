@@ -95,7 +95,7 @@ this contract milestone.
 
 ## Evidence contracts
 
-All four schemas under `data/food_catalog/research/expansion_v1` are closed:
+All evidence schemas under `data/food_catalog/research/expansion_v1` are closed:
 unknown properties are rejected, required evidence is explicit, and bounded
 formats are used for identifiers, versions, dates, hashes, URLs, decimal
 strings, and JSON pointers.
@@ -121,6 +121,31 @@ selection, aliases, portions, and manifest readiness are not approved by the
 candidate contract itself.
 
 ### Source selection
+
+The historical `source_selection.v1.schema.json` remains unchanged, but its
+closed source object cannot express proposed-key binding, structured rejected
+alternatives, nutrient-identifier presence, preparation/edible-basis
+dispositions, unresolved risks, or source-selection review. All new expansion
+source evidence therefore uses `source_selection.v2.schema.json`; v1 is not
+silently reinterpreted. V2 requires an immutable document ID, batch ID,
+explicit candidate document hash and review binding, exact proposed key,
+selected and rejected source identities, and independent entry and batch
+reviews. An empty rejected-alternative list or risk list needs an explicit
+reviewed explanation. A selected source cannot also be a rejected alternative
+for any candidate in the submitted batch.
+
+For USDA records, v2 records presence and archive location of protein 1003,
+fat 1004, carbohydrate 1005, and eligible energy 1008 and/or 2047/2048. It
+does not store nutrient amounts or approve nutrient values. Required
+preparation and edible material, relevant qualifiers, and blocking risks are
+reviewed structurally. A license review cannot substitute for source-selection
+review. Accepted selection is research-only: it does not approve the manifest,
+publication, import, or release. Candidate batch 01 remains owner-accepted for
+identity research, but source-selection coverage remains 0/10. The canonical
+40-item manifest and its 23/10/7 coverage are unchanged.
+The v2 validator does not accept a recipe or manufacturer-label selection
+without a separately governed v2 binding to its dedicated evidence document;
+those families remain blocked in this contract-only slice.
 
 Eligible variants are:
 

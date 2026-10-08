@@ -17,6 +17,18 @@ Supply every file path explicitly from this package directory:
 dart run bin/validate_expansion_research_contract.dart --candidate <candidate.json> --source-selection <source.json> --candidate-schema ../../data/food_catalog/research/expansion_v1/candidate_spec.v1.schema.json --source-schema ../../data/food_catalog/research/expansion_v1/source_selection.v1.schema.json --recipe-schema ../../data/food_catalog/research/expansion_v1/recipe_evidence.v1.schema.json --manufacturer-schema ../../data/food_catalog/research/expansion_v1/manufacturer_label_evidence.v1.schema.json [--recipe <recipe.json>] [--manufacturer <label.json>] [--survey-approval-artifact <approval.json> --survey-approval-repository-path <repo-relative-path>]
 ```
 
+The command above preserves the historical v1 contract. All new expansion
+source-selection evidence must explicitly supply
+`source_selection.v2.schema.json` via `--source-schema` and a v2 batch document
+via `--source-selection`; `--candidate` must explicitly supply the matching
+candidate document. V2 binds candidate ID, number, key, group, identities,
+review, and document SHA-256; validates rejected alternatives and cross-entry
+source conflicts; and records nutrient-identifier presence without nutrient
+amounts. It also checks preparation, edible basis, qualifiers, risks, and
+distinct source-selection and batch review. These checks are research-only and
+do not approve nutrient values, manifest population, publication, or import.
+No real v2 source batch is committed in this milestone.
+
 Use `--recipe` for a NOURA recipe source, `--manufacturer` for a manufacturer
 label source, and both Survey approval flags for Survey/FNDDS. The repository
 path must match the source selection's approval binding; the artifact file is

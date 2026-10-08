@@ -1,5 +1,14 @@
 # Project Status
 
+- Milestone **4C2b-contract - versioned expansion source-selection evidence**
+  adds a closed v2 research contract and synthetic validator/CLI tests before
+  any production source batch. Historical v1 and the ten accepted batch-01
+  candidates remain unchanged. Source-selection coverage remains **0/10**;
+  nutrient presence is not nutrient-value approval. License and source reviews
+  are separate, and no FDC record is selected. The 40-item curation manifest
+  remains at 23/10/7 coverage and release **NOT_READY**. Independent audit is
+  required before delivery.
+
 - Milestone **4C2a - expansion candidate batch 01** records owner acceptance
   of ten identities and coverage groups for research progression only:
   `c41`-`c47` fitness/basic and `c48`-`c50` Western. Candidate evidence includes
