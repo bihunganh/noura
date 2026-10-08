@@ -75,9 +75,16 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   and 30 Vietnamese candidates. Closed candidate, source-selection, recipe,
   and manufacturer-label schemas define future evidence without selecting any
   food, source record, nutrient, alias, portion, recipe instance, or product.
-  Evidence population, the global collision audit, atomic manifest population,
+  Further evidence population, the final global collision audit, atomic manifest population,
   owner review, aliases, portions, approval/publication, renderer/SQL, Supabase,
   and Flutter remain separately gated.
+- **4C2a expansion candidate batch 01:** The owner accepted ten candidate
+  identities and discovery groups for research progression only: `c41`-`c47`
+  fitness/basic and `c48`-`c50` Western. The candidate-only ledger records
+  full-current-catalog name and semantic review and separate cultural evidence
+  for cheddar, butter croissant, and plain commercial shortbread. Source
+  selection, nutrient curation, aliases, portions, recipes/products, manifest
+  population, publication, import, and release remain later gates.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.

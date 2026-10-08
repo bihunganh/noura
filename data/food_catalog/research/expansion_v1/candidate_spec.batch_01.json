@@ -1,0 +1,242 @@
+[
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c41",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Đậu lăng hạt khô, luộc chín, không muối", "english_name": "Lentils, mature seeds, cooked, boiled, without salt" },
+    "coverage": {
+      "group": "fitness_basic",
+      "rationale": "Culturally neutral mature lentil seeds provide a stable, gram-loggable cooked legume identity distinct from the existing soybean and mung bean entries; no health or nutrient threshold is claimed.",
+      "evidence": [{ "kind": "fitness_logging_policy", "supports_group": "fitness_basic", "reference": "https://github.com/bihunganh/noura/blob/250f31efec5bed537266295619ece07bb0f9b8f1/docs/FOOD_CATALOG_EXPANSION_SPEC.md", "evidence_pointer": "/candidates/0/coverage/rationale", "note": "Committed prospective fitness/basic policy: culturally neutral, stable and repeatably gram-loggable. Mature lentils fill a distinct legume identity gap; this is not a nutrient or health claim." }]
+    },
+    "preparation_requirement": "Mature lentil seeds; cooked by boiling without salt. Variety and water uptake unspecified. Do not infer seasoning, canning, fortification, cultivar, grade, trim, formulation, or brand.",
+    "edible_basis_requirement": "Edible cooked lentil seeds by mass; cooking liquid excluded. Water uptake remains unspecified pending material evidence.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/0/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/0/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed beyond string equality: mature lentils differ materially from existing mature soybeans, mung beans and proposed chickpeas. Later source identity remains unapproved.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c41 candidate identity and fitness/basic classification for research progression. Prospective key starter-v1-c41; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c42",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Đậu gà hạt khô, luộc chín, không muối", "english_name": "Chickpeas, mature seeds, cooked, boiled, without salt" },
+    "coverage": {
+      "group": "fitness_basic",
+      "rationale": "Culturally neutral mature chickpeas form a stable, gram-loggable cooked legume identity different from existing soybeans and mung beans and proposed lentils; no nutrient threshold is invoked.",
+      "evidence": [{ "kind": "fitness_logging_policy", "supports_group": "fitness_basic", "reference": "https://github.com/bihunganh/noura/blob/250f31efec5bed537266295619ece07bb0f9b8f1/docs/FOOD_CATALOG_EXPANSION_SPEC.md", "evidence_pointer": "/candidates/1/coverage/rationale", "note": "Committed fitness/basic discovery policy supports stable, culturally neutral gram logging. Chickpeas fill a distinct mature-seed identity gap, independent of health or nutrient values." }]
+    },
+    "preparation_requirement": "Mature chickpea seeds, boiled without salt; not canned or seasoned. Variety and water uptake unspecified; fortification, cultivar, grade, trim, formulation, and brand unspecified.",
+    "edible_basis_requirement": "Edible cooked chickpea seeds by mass, not canning liquid or a seasoned dish. Water uptake remains unspecified pending material evidence.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/1/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/1/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed separately from normalization: mature chickpeas differ from soybeans, mung beans and proposed lentils; canned and seasoned forms are excluded. Source remains unapproved.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c42 candidate identity and fitness/basic classification for research progression. Prospective key starter-v1-c42; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c43",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Cá tuyết Đại Tây Dương, nấu chín bằng nhiệt khô", "english_name": "Atlantic cod, cooked, dry heat" },
+    "coverage": {
+      "group": "fitness_basic",
+      "rationale": "Culturally neutral Atlantic cod cooked with dry heat is a stable species-and-preparation identity for weighed logging, distinct from existing salmon and tilapia; no nutrient threshold is claimed.",
+      "evidence": [{ "kind": "fitness_logging_policy", "supports_group": "fitness_basic", "reference": "https://github.com/bihunganh/noura/blob/250f31efec5bed537266295619ece07bb0f9b8f1/docs/FOOD_CATALOG_EXPANSION_SPEC.md", "evidence_pointer": "/candidates/2/coverage/rationale", "note": "Committed fitness/basic discovery policy supports stable, culturally neutral gram logging. Atlantic cod fills a distinct species/preparation gap, without a health or nutrient claim." }]
+    },
+    "preparation_requirement": "Atlantic cod cooked using dry heat; no batter or breading. No fillet claim. Skin, trim, salt, and added fat unspecified pending exact material evidence; fortification, cultivar, grade, formulation, and brand unspecified.",
+    "edible_basis_requirement": "Edible cooked Atlantic cod material by mass. Do not assume skin removal, fillet-only material, or a specific trim until later evidence establishes it.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/2/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/2/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed apart from normalization: Atlantic cod is a different species from existing salmon and tilapia, with a dry-heat cooked state; fillet and trim are not assumed.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c43 candidate identity and fitness/basic classification for research progression. Prospective key starter-v1-c43; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c44",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Hạnh nhân nguyên hạt, sống", "english_name": "Almonds, whole, raw" },
+    "coverage": {
+      "group": "fitness_basic",
+      "rationale": "Culturally neutral whole raw almonds are a stable weighed nut identity absent from the current catalog and distinct from its processed peanut butter; no health or nutrient threshold is claimed.",
+      "evidence": [{ "kind": "fitness_logging_policy", "supports_group": "fitness_basic", "reference": "https://github.com/bihunganh/noura/blob/250f31efec5bed537266295619ece07bb0f9b8f1/docs/FOOD_CATALOG_EXPANSION_SPEC.md", "evidence_pointer": "/candidates/3/coverage/rationale", "note": "Committed fitness/basic discovery policy supports stable, culturally neutral gram logging. Whole raw almonds fill the unprocessed-nut identity gap without nutritional claims." }]
+    },
+    "preparation_requirement": "Whole raw almonds, not roasted, salted, flavored, or otherwise processed. Cultivar unspecified; skin retained or unspecified according to later exact evidence. Fortification, grade, trim, formulation, and brand unspecified.",
+    "edible_basis_requirement": "Whole edible raw almond kernels by mass, shell excluded. Skin basis must be confirmed by later exact evidence, not inferred here.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/3/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/3/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed separately: whole raw almond kernels differ in plant identity and form from existing smooth peanut butter; no alias or equivalent nut is inferred.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c44 candidate identity and fitness/basic classification for research progression. Prospective key starter-v1-c44; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c45",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Dâu tây tươi", "english_name": "Strawberries, raw" },
+    "coverage": {
+      "group": "fitness_basic",
+      "rationale": "Culturally neutral fresh raw strawberries supply a distinct whole-fruit identity for gram-based logging, not a translation or preparation variant of an existing fruit; no nutrient claim is made.",
+      "evidence": [{ "kind": "fitness_logging_policy", "supports_group": "fitness_basic", "reference": "https://github.com/bihunganh/noura/blob/250f31efec5bed537266295619ece07bb0f9b8f1/docs/FOOD_CATALOG_EXPANSION_SPEC.md", "evidence_pointer": "/candidates/4/coverage/rationale", "note": "Committed fitness/basic discovery policy supports stable, culturally neutral gram logging. Fresh strawberries add a distinct fruit identity without health or nutrient thresholds." }]
+    },
+    "preparation_requirement": "Fresh raw strawberries, not frozen, canned, sweetened, dried, or prepared. Cultivar unspecified; fortification, grade, trim, formulation, and brand unspecified.",
+    "edible_basis_requirement": "Raw fresh strawberry edible fruit by mass. Exclude non-edible calyx only to the extent later edible-basis evidence establishes it; do not silently assume a trimming yield.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/4/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/4/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed apart from normalization: strawberry is botanically and commonly distinct from existing banana, apple, citrus, mango, papaya, watermelon, and avocado identities.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c45 candidate identity and fitness/basic classification for research progression. Prospective key starter-v1-c45; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c46",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Bí ngòi cả vỏ, sống", "english_name": "Squash, summer, zucchini, includes skin, raw" },
+    "coverage": {
+      "group": "fitness_basic",
+      "rationale": "Culturally neutral raw zucchini including skin is a stable weighed summer-squash identity, distinct from existing broccoli, spinach, cabbage, carrot, cucumber, and tomato entries; no nutrient claim is made.",
+      "evidence": [{ "kind": "fitness_logging_policy", "supports_group": "fitness_basic", "reference": "https://github.com/bihunganh/noura/blob/250f31efec5bed537266295619ece07bb0f9b8f1/docs/FOOD_CATALOG_EXPANSION_SPEC.md", "evidence_pointer": "/candidates/5/coverage/rationale", "note": "Committed fitness/basic discovery policy supports stable, culturally neutral gram logging. Raw skin-included zucchini fills a distinct vegetable identity gap without a nutrient threshold." }]
+    },
+    "preparation_requirement": "Summer squash zucchini, raw, skin included. Cultivar unspecified. Seed, stem, and trimming states unspecified until evidence supports them; salt, fortification, grade, formulation, and brand unspecified.",
+    "edible_basis_requirement": "Raw zucchini material with skin included, weighed by edible mass. Do not assert seed, stem, or core exclusion without later edible-basis evidence.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/5/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/5/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed independently of normalized strings: zucchini is a summer squash, not the catalog's cucumber or other listed vegetables; skin is explicitly included.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c46 candidate identity and fitness/basic classification for research progression. Prospective key starter-v1-c46; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c47",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Ớt chuông đỏ, sống", "english_name": "Peppers, sweet, red, raw" },
+    "coverage": {
+      "group": "fitness_basic",
+      "rationale": "Culturally neutral raw red sweet pepper is a stable weighed vegetable identity distinct from the existing vegetables and from hot/chili peppers; no health or nutrient threshold is claimed.",
+      "evidence": [{ "kind": "fitness_logging_policy", "supports_group": "fitness_basic", "reference": "https://github.com/bihunganh/noura/blob/250f31efec5bed537266295619ece07bb0f9b8f1/docs/FOOD_CATALOG_EXPANSION_SPEC.md", "evidence_pointer": "/candidates/6/coverage/rationale", "note": "Committed fitness/basic discovery policy supports stable, culturally neutral gram logging. Red sweet pepper fills a distinct vegetable identity gap; hot peppers and nutrient claims are excluded." }]
+    },
+    "preparation_requirement": "Red sweet/bell pepper, raw, not hot/chili pepper. Cultivar unspecified; seed, core, and stem states unspecified pending evidence. Salt, fortification, grade, trim, formulation, and brand unspecified.",
+    "edible_basis_requirement": "Raw edible red sweet-pepper material by mass. Do not claim seed, core, or stem exclusion until supported by later edible-basis evidence.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/6/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/6/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed apart from normalization: red sweet/bell pepper differs from hot/chili pepper and from existing raw carrot, cucumber, tomato and cooked vegetables.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c47 candidate identity and fitness/basic classification for research progression. Prospective key starter-v1-c47; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c48",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Phô mai cheddar", "english_name": "Cheddar cheese" },
+    "coverage": {
+      "group": "western",
+      "rationale": "Generic cheddar is a recognizable English/Western cheese identity established independently of any nutrient source; it is not the existing milk or yogurt and makes no protected-origin claim.",
+      "evidence": [{ "kind": "cultural_identity_reference", "supports_group": "western", "reference": "https://blogs.fcdo.gov.uk/martinoxley/2014/03/12/say-cheese-say-somerset-say-cheddar/", "evidence_pointer": "/candidates/7/coverage/evidence/0/note", "note": "Publisher: UK Foreign & Commonwealth Office blog; title: Say Cheese – Say Somerset – Say Cheddar; retrieved UTC 2026-10-07; scope: generic cheddar's English culinary identity. The government-hosted account links cheddar to the English town and its wider food culture; it does not prove protected origin or nutrient composition." }]
+    },
+    "preparation_requirement": "Generic cheddar cheese as sold; not West Country Farmhouse Cheddar or any protected-origin or branded product. Rind, aging, salt, fat level, color, fortification, grade, trim, and formulation unspecified.",
+    "edible_basis_requirement": "Edible generic cheddar cheese as sold, weighed by mass; rind inclusion unspecified until later exact material evidence.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/7/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/7/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed apart from normalization: generic cheddar is a manufactured cheese, not existing whole milk or nonfat Greek yogurt; no protected-origin or brand equivalence is claimed.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c48 generic cheddar identity and Western classification for research progression. Prospective key starter-v1-c48; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c49",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Bánh croissant bơ", "english_name": "Butter croissant" },
+    "coverage": {
+      "group": "western",
+      "rationale": "Butter croissant is a recognizable French/Western bakery identity with independent cultural evidence, materially different from the catalog's commercial whole-wheat bread and proposed shortbread.",
+      "evidence": [{ "kind": "culinary_reference", "supports_group": "western", "reference": "https://www.france.fr/en/article/art-french-breakfast/", "evidence_pointer": "/candidates/8/coverage/evidence/0/note", "note": "Publisher: Atout France official tourism board; title: The art of French breakfast; retrieved UTC 2026-10-07; scope: butter croissant in French breakfast/bakery culture. The page names butter croissants as French breakfast pastries; it gives no filling, butter-percentage, manufacturer, or nutrient evidence." }]
+    },
+    "preparation_requirement": "Butter croissant as a baked finished food. Filling state unspecified in either direction. Butter percentage, flour fortification, recipe, product, manufacturer, salt, cultivar, grade, trim, and brand unspecified; no branded identity.",
+    "edible_basis_requirement": "Finished baked butter croissant as sold, weighed by edible mass. Filling and formulation must not be inferred without later exact evidence.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/8/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/8/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed independently of names: butter croissant pastry differs from existing whole-wheat bread and proposed plain commercial shortbread; filling remains unspecified.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c49 butter croissant identity and Western classification for research progression. Prospective key starter-v1-c49; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c50",
+    "batch_id": "batch_01",
+    "allocation": { "kind": "initial", "state": "proposed", "allocated_at": "2026-10-07T17:22:53Z", "replaces_candidate_id": null },
+    "proposed_identity": { "vietnamese_name": "Bánh quy shortbread nguyên vị, sản xuất thương mại", "english_name": "Cookies, shortbread, commercially prepared, plain" },
+    "coverage": {
+      "group": "western",
+      "rationale": "Plain commercial shortbread is a recognizable Scottish/Western biscuit identity with independent cultural evidence, different from existing bread and proposed butter croissant; the commercial formulation is not culturally certified.",
+      "evidence": [{ "kind": "culinary_reference", "supports_group": "western", "reference": "https://www.visitscotland.com/things-to-do/food-drink/must-try-food", "evidence_pointer": "/candidates/9/coverage/evidence/0/note", "note": "Publisher: VisitScotland official tourism authority; title: Traditional Scottish food dishes to try; retrieved UTC 2026-10-07; scope: shortbread as a Scottish baking identity. The page identifies shortbread as a traditional Scottish biscuit, not a specific commercial recipe, butter percentage, brand, or nutrient source." }]
+    },
+    "preparation_requirement": "Plain commercially prepared shortbread cookie, finished as sold. Recipe, butter percentage, flour formulation, salt, manufacturer, brand, fortification, cultivar, grade, and trim unspecified; no protected or branded identity.",
+    "edible_basis_requirement": "Finished plain commercial shortbread cookie as sold, weighed by edible mass. Exact formulation remains unspecified pending later evidence.",
+    "dependencies": { "state": "none_required", "pins": [] },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1", "scope": "full_catalog_and_expansion",
+      "normalized_name": { "status": "clear", "evidence_pointer": "/candidates/9/collision_review/normalized_name/note", "note": "Pinned normalizer audit of all 40 current Vietnamese names, 40 English lookup identities, and all ten Vietnamese plus ten English batch identities: 100 release-safe, nonempty, NFC-stable, distinct normalized identities; verified by expansion_candidate_batch_01_test.dart.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" },
+      "semantic_duplicate": { "status": "clear", "evidence_pointer": "/candidates/9/collision_review/semantic_duplicate/note", "note": "Complete 40-item catalog and ten-item batch reviewed apart from normalization: plain commercial shortbread cookie is not existing whole-wheat bread or proposed butter croissant, and no brand or recipe equivalence is asserted.", "reviewer_role": "candidate_research_reviewer", "reviewed_at": "2026-10-07T17:22:53Z" }
+    },
+    "independent_review": { "status": "accepted", "reviewer_role": "project_owner", "reviewed_at": "2026-10-07T17:22:53Z", "rationale": "Owner accepts only c50 plain commercial shortbread identity and Western classification for research progression. Prospective key starter-v1-c50; no source, nutrient, alias, portion, or manifest approval." },
+    "approval_limits": { "source_selected": false, "nutrients_approved": false, "aliases_approved": false, "portions_approved": false, "manifest_ready": false }
+  }
+]

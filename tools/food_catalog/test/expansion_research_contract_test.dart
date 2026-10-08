@@ -14,6 +14,16 @@ const _schemaFiles = {
   'recipe': 'recipe_evidence.v1.schema.json',
   'manufacturer': 'manufacturer_label_evidence.v1.schema.json',
 };
+final _expectedResearchFiles = <String>{
+  'README.md',
+  ..._schemaFiles.values,
+  'candidate_spec.batch_01.json',
+};
+
+bool _researchDirectoryIsClosed(Set<String> names) =>
+    names.length == _expectedResearchFiles.length &&
+    names.containsAll(_expectedResearchFiles);
+
 const _zeroDigest =
     '0000000000000000000000000000000000000000000000000000000000000000';
 const _oneDigest =
@@ -1285,10 +1295,25 @@ void main() {
         .whereType<File>()
         .map((file) => file.uri.pathSegments.last)
         .toSet();
-    expect(names, {'README.md', ..._schemaFiles.values});
+    expect(_researchDirectoryIsClosed(names), isTrue);
+    expect(names, _expectedResearchFiles);
+    expect(names.where((name) => name.endsWith('.json')).toSet(), {
+      ..._schemaFiles.values,
+      'candidate_spec.batch_01.json',
+    });
+  });
+
+  test('research directory closure rejects an unexpected file', () {
     expect(
-      names.where((name) => name.endsWith('.json')),
-      everyElement(endsWith('.schema.json')),
+      _researchDirectoryIsClosed({
+        ..._expectedResearchFiles,
+        'candidate_spec.batch_02.json',
+      }),
+      isFalse,
+    );
+    expect(
+      _researchDirectoryIsClosed({..._expectedResearchFiles, 'unexpected.txt'}),
+      isFalse,
     );
   });
 }

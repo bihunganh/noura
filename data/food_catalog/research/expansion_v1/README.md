@@ -1,9 +1,23 @@
 # Coverage expansion v1 research contracts
 
-This directory contains schema contracts only for the owner-approved
-`coverage-expansion-v1` research plan. It contains no candidate ledger, source
-selection, nutrient value, alias, portion, recipe instance, manufacturer
-product, or manifest item.
+This directory contains the closed schema contracts for the owner-approved
+`coverage-expansion-v1` research plan and the candidate-only batch 01 ledger
+`candidate_spec.batch_01.json`. Its ten project-owner-accepted identities and
+coverage groups (`c41`-`c50`) may progress to research, but are not source or
+manifest approvals. Prospective keys `starter-v1-c41` through
+`starter-v1-c50` are not manifest entries. The candidate objects retain
+`allocation.state: proposed` and `independent_review.status: accepted`;
+acceptance has only the limited meaning stated in their `approval_limits`.
+There is no source selection, nutrient value, alias, portion, recipe instance,
+manufacturer product, or manifest item here.
+
+Batch 01 compares the full `4d3c-reviewed-v1` 40-item catalog, its 40
+English lookup identities, and all ten new Vietnamese and English identities.
+Each collision-review pointer addresses its recorded audit note in the
+composite candidate list (`/candidates/<index>/...`). The batch-specific test
+recomputes pinned normalization from the actual ledger and current manifest;
+semantic distinctions are independently recorded in each candidate note.
+Western cultural references establish classification only, not nutrient data.
 
 The current 40 manifest assignments are grandfathered. Future allocations are
 fixed as follows:

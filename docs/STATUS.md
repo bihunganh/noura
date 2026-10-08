@@ -1,13 +1,22 @@
 # Project Status
 
+- Milestone **4C2a - expansion candidate batch 01** records owner acceptance
+  of ten identities and coverage groups for research progression only:
+  `c41`-`c47` fitness/basic and `c48`-`c50` Western. Candidate evidence includes
+  full `4d3c-reviewed-v1` name/semantic comparison and independent cultural
+  classification references for the three Western foods. It contains no
+  source selection, nutrient values, aliases, portions, recipes, products, or
+  manifest population. The canonical 40-item catalog remains `curation` and
+  release remains **NOT_READY**; independent audit is required before delivery.
+
 - Milestone **4C1 - coverage taxonomy and expansion evidence contract** is
   implemented locally. `coverage-expansion-v1` preserves and grandfathers the
   current 40 coverage assignments, defines objective prospective taxonomy, and
   freezes `c41`-`c100` into six batches totaling 7 fitness/basic, 23 Western,
   and 30 Vietnamese slots. Four closed research schemas cover candidates,
   eligible source variants, no-retention recipes, and exact manufacturer labels.
-  This milestone contains no actual candidate food, source selection, nutrient,
-  alias, portion, recipe/product instance, or manifest change. Evidence batches,
+  That contract milestone contained no actual candidate food, source selection, nutrient,
+  alias, portion, recipe/product instance, or manifest change. Later evidence batches,
   global collision review, atomic 60-item population, owner review, approval,
   publication, renderer/SQL, Supabase, and Flutter work remain pending and
   separately authorized.
