@@ -29,6 +29,36 @@ distinct source-selection and batch review. These checks are research-only and
 do not approve nutrient values, manifest population, publication, or import.
 No real v2 source batch is committed in this milestone.
 
+V2 `exact_match` compares `candidate_required` and `selected_record` with
+exact Dart string equality: no trimming, case folding, translation, synonym
+matching, or other canonicalization. `acceptable_unspecified` requires the
+literal `unspecified` on the candidate or selected-record side, evidence naming
+that side (`candidate requirement unspecified` or `selected record
+unspecified`), and a nonempty `unspecified_states` list for edible basis.
+An unspecified selected edible basis cannot assert included/excluded materials;
+an exact match cannot retain unspecified edible states.
+Included and excluded edible-material claims cannot overlap. Contradictions
+produce `preparation.exact_match_inconsistent`,
+`edible_basis.exact_match_inconsistent`, the corresponding
+`*.unspecified_inconsistent`, or `edible_basis.material_conflict` at the
+conflicting field or enclosing object.
+
+Each non-null `food_nutrient_row_id` is unique within one selected source
+record; null can repeat where the source has no row ID. IDs are not compared
+across records or archives, whose ID spaces are not governed as shared here.
+The later duplicate row receives `nutrient_presence.row_id_duplicate`.
+Candidate numbers and proposed keys also have cross-entry uniqueness checks.
+
+V2 narrative evidence cannot carry nutrient quantities. The bounded English
+policy rejects signed/decimal/fraction/exponent or spelled-number quantities
+paired with mass, energy, or percent units (including g, mg, micrograms, kg,
+kcal, cal, kJ, joules, oz, lb and `%`), as well as nutrient or amount terms
+paired with a numeric token. It permits qualitative wording such as `protein
+identifier present`. Only designated rationale, evidence, disposition, note,
+material, qualifier, risk, and review fields are scanned; structured FDC IDs,
+nutrient IDs, row IDs, dates, hashes, and archive sizes are not. Violations
+receive `nutrient_presence.quantity_in_narrative` at the exact text field.
+
 Use `--recipe` for a NOURA recipe source, `--manufacturer` for a manufacturer
 label source, and both Survey approval flags for Survey/FNDDS. The repository
 path must match the source selection's approval binding; the artifact file is

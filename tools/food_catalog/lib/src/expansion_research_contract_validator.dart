@@ -461,6 +461,8 @@ ExpansionResearchReport _validateSourceSelectionV2({
   if (sourceSelectionDocuments.isEmpty) error('source.missing', '/sources');
 
   final boundIds = <String>{};
+  final boundNumbers = <int, String>{};
+  final boundKeys = <String, String>{};
   final documentIds = <String>{};
   final selectedIds = <String, String>{};
   final rejectedIds = <(String, String)>[];
@@ -478,7 +480,7 @@ ExpansionResearchReport _validateSourceSelectionV2({
       error('json.invalid', base);
       continue;
     }
-    _scanV2NutrientQuantities(decoded, base, error);
+    _scanV2ForbiddenQuantityFields(decoded, base, error);
     try {
       sourceSchema.validate(decoded);
     } on JsonSchemaValidationException {
@@ -490,6 +492,7 @@ ExpansionResearchReport _validateSourceSelectionV2({
       continue;
     }
     final document = decoded.cast<String, Object?>();
+    _scanV2Narratives(document, base, error);
     final documentId = document['document_id'] as String;
     if (!documentIds.add(documentId)) {
       error('binding.duplicate_document_id', '$base/document_id');
@@ -508,6 +511,24 @@ ExpansionResearchReport _validateSourceSelectionV2({
           'binding.duplicate_candidate_id',
           '$path/candidate_binding/candidate_id',
         );
+      }
+      final number = binding['candidate_number'] as int;
+      if (boundNumbers.containsKey(number)) {
+        error(
+          'binding.duplicate_candidate_number',
+          '$path/candidate_binding/candidate_number',
+        );
+      } else {
+        boundNumbers[number] = path;
+      }
+      final proposedKey = binding['proposed_key'] as String;
+      if (boundKeys.containsKey(proposedKey)) {
+        error(
+          'binding.duplicate_proposed_key',
+          '$path/candidate_binding/proposed_key',
+        );
+      } else {
+        boundKeys[proposedKey] = path;
       }
       final candidateReference = candidates[id];
       if (candidateReference == null) {
@@ -600,11 +621,13 @@ void _validateV2CandidateBinding(
   if (candidate['batch_id'] != batchId) {
     error('binding.batch_mismatch', '$path/candidate_id');
   }
-  final rationale =
-      _map(candidate['independent_review'])['rationale'] as String;
-  final keyMatches = RegExp(
-    r'\bProspective key (starter-v1-c[0-9]+);',
-  ).allMatches(rationale).toList();
+  final candidateReview = _map(candidate['independent_review']);
+  final rationale = candidateReview['rationale'] as String?;
+  final keyMatches = rationale == null
+      ? <RegExpMatch>[]
+      : RegExp(
+          r'\bProspective key (starter-v1-c[0-9]+);',
+        ).allMatches(rationale).toList();
   final proposedKey = keyMatches.length == 1
       ? keyMatches.single.group(1)
       : null;
@@ -630,8 +653,13 @@ void _validateV2CandidateBinding(
       identity['english_name'] != proposed['english_name']) {
     error('binding.identity_mismatch', '$path/candidate_identity');
   }
-  final candidateReview = _map(candidate['independent_review']);
   final reviewBinding = _map(binding['candidate_review']);
+  if (candidateReview['status'] != 'accepted') {
+    error(
+      'review.candidate_not_accepted',
+      '${reference.path}/independent_review/status',
+    );
+  }
   if (candidateReview['status'] != 'accepted' ||
       reviewBinding['status'] != candidateReview['status'] ||
       reviewBinding['reviewer_role'] != candidateReview['reviewer_role'] ||
@@ -650,12 +678,49 @@ void _validateV2CandidateBinding(
   }
 }
 
-final _v2QuantityTextPattern = RegExp(
-  r'\b(?:protein|fat|carbohydrate|energy|calories|1003|1004|1005|1008|2047|2048)\s*[:=]?\s*[0-9]+(?:\.[0-9]+)?\s*(?:g|kcal|kj)\b',
+// Narrative evidence is not a nutrient ledger. This bounded English policy
+// detects numeric or spelled quantities paired with mass/energy units, plus
+// nutrient/amount terms paired with numeric tokens. It is applied only to the
+// explicit commentary fields below, never to IDs, dates, digests or byte sizes.
+const _v2QuantityNumber =
+    r'[-+−]?(?:[0-9]+(?:[.,][0-9]+)?|\.[0-9]+)(?:[eE][-+]?[0-9]+)?(?:\s*/\s*[0-9]+(?:[.,][0-9]+)?)?';
+const _v2QuantityGap = r'[\s\u00a0\u202f.,:;_/\-–—]*';
+const _v2QuantityUnit =
+    r'(?:milligrams?|micrograms?|kilograms?|kilojoules?|kilocalories?|calories?|grams?|joules?|ounces?|pounds?|percent|mcg|µg|μg|ug|mg|kg|kcal|cal|kj|oz|lbs?|g|%)';
+const _v2QuantityTerm =
+    r'(?:protein|fat|carbohydrates?|carbs?|energy|calories?|amount|value|quantity)';
+const _v2SpelledNumber =
+    r'(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|half|quarter)';
+final _v2NumericUnitPattern = RegExp(
+  '(^|[^A-Za-z0-9])$_v2QuantityNumber$_v2QuantityGap$_v2QuantityUnit(?![A-Za-z])',
   caseSensitive: false,
+  unicode: true,
+);
+final _v2TermBeforeNumberPattern = RegExp(
+  '\\b$_v2QuantityTerm\\b(?:\\s*(?:content|equals|is|of|:|=))?\\s*$_v2QuantityNumber(?![0-9])',
+  caseSensitive: false,
+  unicode: true,
+);
+final _v2NumberBeforeTermPattern = RegExp(
+  '(^|[^A-Za-z0-9])$_v2QuantityNumber\\s*$_v2QuantityTerm\\b',
+  caseSensitive: false,
+  unicode: true,
+);
+final _v2SpelledUnitPattern = RegExp(
+  '\\b$_v2SpelledNumber(?:[-\\s]+$_v2SpelledNumber)?[-\\s]+$_v2QuantityUnit(?![A-Za-z])',
+  caseSensitive: false,
+  unicode: true,
 );
 
-void _scanV2NutrientQuantities(
+bool _v2NarrativeContainsQuantity(String value) =>
+    _v2NumericUnitPattern.hasMatch(value) ||
+    _v2TermBeforeNumberPattern.hasMatch(value) ||
+    _v2NumberBeforeTermPattern.hasMatch(value) ||
+    _v2SpelledUnitPattern.hasMatch(value);
+
+// Structural key scan is separate from the narrative policy: it preserves
+// precise paths for a forbidden amount field even when schema closure fails.
+void _scanV2ForbiddenQuantityFields(
   Object? value,
   String path,
   void Function(String, String) error,
@@ -677,14 +742,105 @@ void _scanV2NutrientQuantities(
       if (forbidden.contains(key.toLowerCase())) {
         error('nutrient.quantity_forbidden', childPath);
       }
-      _scanV2NutrientQuantities(entry.value, childPath, error);
+      _scanV2ForbiddenQuantityFields(entry.value, childPath, error);
     }
   } else if (value is List) {
     for (var i = 0; i < value.length; i++) {
-      _scanV2NutrientQuantities(value[i], '$path/$i', error);
+      _scanV2ForbiddenQuantityFields(value[i], '$path/$i', error);
     }
-  } else if (value is String && _v2QuantityTextPattern.hasMatch(value)) {
-    error('nutrient.quantity_forbidden', path);
+  }
+}
+
+void _scanV2Narratives(
+  Map<String, Object?> document,
+  String base,
+  void Function(String, String) error,
+) {
+  void fields(Map<String, Object?> value, String path, List<String> names) {
+    for (final name in names) {
+      final narrative = value[name];
+      if (narrative is String && _v2NarrativeContainsQuantity(narrative)) {
+        error('nutrient_presence.quantity_in_narrative', '$path/$name');
+      }
+    }
+  }
+
+  void strings(Object? value, String path) {
+    if (value is! List) return;
+    for (var i = 0; i < value.length; i++) {
+      final narrative = value[i];
+      if (narrative is String && _v2NarrativeContainsQuantity(narrative)) {
+        error('nutrient_presence.quantity_in_narrative', '$path/$i');
+      }
+    }
+  }
+
+  fields(_map(document['document_review']), '$base/document_review', [
+    'rationale',
+    'evidence',
+  ]);
+  final entries = _list(document['entries']).map(_map).toList();
+  for (var i = 0; i < entries.length; i++) {
+    final entry = entries[i];
+    final path = '$base/entries/$i';
+    final selected = _map(entry['selected']);
+    fields(selected, '$path/selected', ['selection_rationale']);
+    fields(
+      _map(_map(selected['source'])['license_review']),
+      '$path/selected/source/license_review',
+      ['note'],
+    );
+    final rejected = _list(entry['rejected_alternatives']).map(_map).toList();
+    for (var j = 0; j < rejected.length; j++) {
+      fields(rejected[j], '$path/rejected_alternatives/$j', [
+        'disposition',
+        'other_explanation',
+      ]);
+    }
+    fields(_map(entry['rejection_search']), '$path/rejection_search', [
+      'empty_explanation',
+    ]);
+    fields(_map(entry['preparation']), '$path/preparation', [
+      'candidate_required',
+      'selected_record',
+      'evidence',
+    ]);
+    final edible = _map(entry['edible_basis']);
+    fields(edible, '$path/edible_basis', [
+      'candidate_required',
+      'selected_record',
+      'evidence',
+    ]);
+    for (final key in [
+      'included_materials',
+      'excluded_materials',
+      'unspecified_states',
+    ]) {
+      strings(edible[key], '$path/edible_basis/$key');
+    }
+    final qualifiers = _list(entry['qualifiers']).map(_map).toList();
+    for (var j = 0; j < qualifiers.length; j++) {
+      fields(qualifiers[j], '$path/qualifiers/$j', [
+        'candidate_statement',
+        'source_evidence',
+        'note',
+      ]);
+    }
+    final riskReview = _map(entry['risk_review']);
+    fields(riskReview, '$path/risk_review', ['empty_rationale']);
+    final risks = _list(riskReview['risks']).map(_map).toList();
+    for (var j = 0; j < risks.length; j++) {
+      fields(risks[j], '$path/risk_review/risks/$j', [
+        'affected_field',
+        'description',
+        'required_later_disposition',
+      ]);
+    }
+    fields(_map(entry['source_review']), '$path/source_review', [
+      'rationale',
+      'evidence',
+      'evidence_scope',
+    ]);
   }
 }
 
@@ -705,12 +861,22 @@ void _validateV2NutrientPresence(
   const required = {'protein': '1003', 'fat': '1004', 'carbohydrate': '1005'};
   final seenRoles = <String>{};
   final energyIds = <String>{};
+  // A row ID identifies one foodNutrient row of this selected record. It is
+  // not compared across records or archives, which may use distinct ID spaces.
+  final rowIds = <String>{};
   final recordPointer = _map(source['record'])['record_pointer'] as String;
   for (var i = 0; i < rows.length; i++) {
     final row = rows[i];
     final rowPath = '$path/rows/$i';
     final role = row['role'] as String;
     final id = row['nutrient_id'] as String;
+    final rowId = row['food_nutrient_row_id'];
+    if (rowId is String && !rowIds.add(rowId)) {
+      error(
+        'nutrient_presence.row_id_duplicate',
+        '$rowPath/food_nutrient_row_id',
+      );
+    }
     if (row['presence_state'] != 'present') {
       error('nutrient.required_missing', '$rowPath/presence_state');
     }
@@ -860,6 +1026,23 @@ void _validateV2Entry(
   );
   final preparation = _map(entry['preparation']);
   final edibleBasis = _map(entry['edible_basis']);
+  _validateV2Disposition(
+    preparation,
+    '$path/preparation',
+    'preparation',
+    error,
+  );
+  _validateV2Disposition(
+    edibleBasis,
+    '$path/edible_basis',
+    'edible_basis',
+    error,
+  );
+  final included = _list(edibleBasis['included_materials']).cast<String>();
+  final excluded = _list(edibleBasis['excluded_materials']).cast<String>();
+  if (included.toSet().intersection(excluded.toSet()).isNotEmpty) {
+    error('edible_basis.material_conflict', '$path/edible_basis');
+  }
   if (candidate != null) {
     if (preparation['candidate_required'] !=
         candidate.value['preparation_requirement']) {
@@ -929,6 +1112,51 @@ void _validateV2Entry(
       'review.candidate_mismatch',
       '$path/source_review/reviewed_candidate',
     );
+  }
+}
+
+void _validateV2Disposition(
+  Map<String, Object?> disposition,
+  String path,
+  String kind,
+  void Function(String, String) error,
+) {
+  final required = disposition['candidate_required'] as String;
+  final selected = disposition['selected_record'] as String;
+  final state = disposition['disposition'];
+  if (state == 'exact_match' && required != selected) {
+    error('$kind.exact_match_inconsistent', '$path/selected_record');
+  }
+  final states = disposition['unspecified_states'];
+  if (kind == 'edible_basis' &&
+      state == 'exact_match' &&
+      states is List &&
+      states.isNotEmpty) {
+    error('$kind.exact_match_inconsistent', '$path/unspecified_states');
+  }
+  if (state != 'acceptable_unspecified') return;
+
+  // The schema's explicit disposition is used only with an unambiguous
+  // unspecified side. Free-text qualifiers cannot override a direct mismatch.
+  final candidateUnspecified = required == 'unspecified';
+  final sourceUnspecified = selected == 'unspecified';
+  final evidence = (disposition['evidence'] as String).toLowerCase();
+  final sideExplained =
+      (candidateUnspecified &&
+          evidence.contains('candidate requirement unspecified')) ||
+      (sourceUnspecified && evidence.contains('selected record unspecified'));
+  final edibleStatesRecorded =
+      kind != 'edible_basis' || (states is List && states.isNotEmpty);
+  final unsupportedMaterialClaims =
+      kind == 'edible_basis' &&
+      sourceUnspecified &&
+      (_list(disposition['included_materials']).isNotEmpty ||
+          _list(disposition['excluded_materials']).isNotEmpty);
+  if ((!candidateUnspecified && !sourceUnspecified) ||
+      !sideExplained ||
+      !edibleStatesRecorded ||
+      unsupportedMaterialClaims) {
+    error('$kind.unspecified_inconsistent', '$path/disposition');
   }
 }
 
