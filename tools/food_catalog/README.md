@@ -66,6 +66,34 @@ count, digest, root, record pointer, and FDC ID. Moving names such as
 the offending field or its existing enclosing review object. This rule does
 not approve any real Branded release or product.
 
+Accepted Branded entries additionally require `branded_exact_identity` with
+five record-supported dimensions: `manufacturer`, `brand`, `product`,
+`formulation`, and `market`. Each has `identity_text`,
+`selected_record_text`, `record_locator`, and `evidence`; the locator must
+identify the corresponding field under the selected Branded record, and the
+evidence must name its FDC ID and exact selected-record text. The closed
+binding duplicates the full candidate binding, selected record, selected
+brand-owner/name/product/code, archive identity, and complete source review;
+its independent reviewer and timestamp must match the accepted source review.
+Pending Branded entries may omit the
+block. These diagnostics point to existing submitted fields or enclosing
+objects (RFC 6901), in deterministic code/path order:
+
+- `branded.identity_missing`: absent, null, or blank identity block/dimension/field;
+- `branded.identity_contradicted`: a required dimension is not record-supported;
+- `branded.identity_mismatch`: dimension text differs from selected-record text or exposed brand/product field;
+- `branded.identity_record_mismatch`: dimension locator is outside the selected record or points to the wrong field;
+- `branded.identity_evidence_unsupported`: evidence lacks the exact record text or FDC ID;
+- `branded.candidate_binding_mismatch`: candidate binding differs;
+- `branded.record_binding_mismatch`: selected FDC record binding differs;
+- `branded.source_binding_mismatch`: brand/product or archive binding differs;
+- `branded.review_binding_mismatch`: independent reviewer or timestamp differs; and
+- `branded.generic_product_proxy`: candidate identity does not retain the exact brand/product identity.
+
+Branded identity evidence and independent-review narratives also undergo the
+v2 nutrient-quantity scan; product identity text is not treated as a nutrient
+value field.
+
 V2 narrative evidence cannot carry nutrient quantities. The bounded English
 policy rejects signed/decimal/fraction/exponent or spelled-number quantities
 paired with mass, energy, or percent units (including g, mg, micrograms, kg,

@@ -65,7 +65,17 @@ archives additionally require an ASCII calendar-valid `YYYY-MM` or
 `FoodData_Central_branded_food_json_<release>.zip` filename, and a canonical
 unencoded HTTPS USDA `fdc-datasets` URL. The reviewed archive binds its release,
 filename, byte count, SHA-256, JSON root, and record locator; moving names such
-as `latest.zip` fail even if all fields agree. No real Branded release or
+as `latest.zip` fail even if all fields agree. An accepted Branded v2 entry also
+requires `branded_exact_identity`: a closed, independently reviewed block for
+manufacturer, brand, product, formulation, and market. Each dimension records
+an exact identity text, selected-record text, field locator beneath the pinned
+Branded record, and evidence naming the selected FDC ID and text. The block
+binds the complete candidate, selected record, brand-owner/name/product/code,
+archive family/release/filename/URL/bytes/SHA-256/root, and the complete
+source review.
+Contradicted, absent, generic, unrelated-record, or preparation-only evidence
+cannot establish acceptance. Missing formulation or market evidence is not
+inferred; that source stays pending or rejected. No real Branded release or
 product is approved here. NOURA
 recipes and manufacturer labels reference their dedicated evidence contracts.
 An English USDA description alone cannot support Vietnamese or Western coverage.

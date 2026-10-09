@@ -167,6 +167,17 @@ and manufacturer-label evidence
 must never serve as a generic-food proxy. Open Food Facts, NIN, FAO, live USDA
 API use, generic `other`, and AI-derived nutrition remain ineligible.
 
+An accepted USDA Branded v2 source needs a closed `branded_exact_identity`
+record, separate from preparation qualifiers and free-text rationale. Five
+independently required dimensions—manufacturer, brand, product, formulation,
+and market—must each cite a selected-record field and exact text. The
+independent review and complete candidate, FDC record, brand/product fields,
+and immutable archive identity must agree with the selection. A generic
+candidate name cannot be promoted using a brand-specific record. A pinned
+record without formulation or market evidence cannot support acceptance;
+pending research remains representable. This contract grants source research
+acceptance only, never nutrient, manifest, import, or release approval.
+
 For Survey/FNDDS, the archive filename is exactly
 `FoodData_Central_survey_food_json_<release-token>.zip`. The release token is
 one of `YYYY-MM-DD`, `YYYY-MM`, or `YYYY-YYYY`; calendar dates and year ranges

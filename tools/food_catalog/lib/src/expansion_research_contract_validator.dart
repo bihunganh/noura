@@ -482,6 +482,7 @@ ExpansionResearchReport _validateSourceSelectionV2({
     }
     _scanV2ForbiddenQuantityFields(decoded, base, error);
     _scanV2BrandedArchiveIdentity(decoded, base, error);
+    _scanV2BrandedExactIdentity(decoded, base, error);
     try {
       sourceSchema.validate(decoded);
     } on JsonSchemaValidationException {
@@ -842,6 +843,21 @@ void _scanV2Narratives(
       'evidence',
       'evidence_scope',
     ]);
+    if (entry['branded_exact_identity'] is Map) {
+      final brandedIdentity = _map(entry['branded_exact_identity']);
+      final identityPath = '$path/branded_exact_identity';
+      final dimensions = _map(brandedIdentity['dimensions']);
+      for (final name in _brandedDimensions) {
+        fields(_map(dimensions[name]), '$identityPath/dimensions/$name', [
+          'evidence',
+        ]);
+      }
+      fields(
+        _map(brandedIdentity['independent_review']),
+        '$identityPath/independent_review',
+        ['rationale', 'evidence'],
+      );
+    }
   }
 }
 
@@ -1077,6 +1093,9 @@ void _validateV2Entry(
     );
     return;
   }
+  if (family == 'usda_branded') {
+    _validateV2BrandedExactIdentity(entry, path, error);
+  }
   if (preparation['disposition'] == 'mismatch_blocking') {
     error('review.preparation_blocking', '$path/preparation/disposition');
   }
@@ -1133,6 +1152,205 @@ void _validateV2Entry(
       '$path/source_review/reviewed_candidate',
     );
   }
+}
+
+const _brandedDimensions = <String>[
+  'manufacturer',
+  'brand',
+  'product',
+  'formulation',
+  'market',
+];
+
+// Inspect submitted locations before schema validation so a missing identity
+// has a stable, actionable diagnostic in addition to schema.invalid.
+void _scanV2BrandedExactIdentity(
+  Object? document,
+  String base,
+  void Function(String, String) error,
+) {
+  if (document is! Map || document['entries'] is! List) return;
+  final entries = document['entries'] as List;
+  for (var i = 0; i < entries.length; i++) {
+    final entry = entries[i];
+    if (entry is! Map || entry['selected'] is! Map) continue;
+    final selected = entry['selected'] as Map;
+    if (selected['source'] is! Map ||
+        (selected['source'] as Map)['family'] != 'usda_branded' ||
+        entry['source_review'] is! Map ||
+        (entry['source_review'] as Map)['status'] != 'accepted') {
+      continue;
+    }
+    final path = '$base/entries/$i';
+    final identity = entry['branded_exact_identity'];
+    if (identity is! Map) {
+      error('branded.identity_missing', path);
+      continue;
+    }
+    final dimensions = identity['dimensions'];
+    if (dimensions is! Map) {
+      error('branded.identity_missing', '$path/branded_exact_identity');
+      continue;
+    }
+    for (final name in _brandedDimensions) {
+      final dimension = dimensions[name];
+      final dimensionPath = '$path/branded_exact_identity/dimensions';
+      if (dimension is! Map) {
+        error('branded.identity_missing', dimensionPath);
+        continue;
+      }
+      for (final field in [
+        'identity_text',
+        'selected_record_text',
+        'record_locator',
+        'evidence',
+      ]) {
+        final value = dimension[field];
+        if (value is! String || value.trim().isEmpty) {
+          error(
+            'branded.identity_missing',
+            dimension.containsKey(field)
+                ? '$dimensionPath/$name/$field'
+                : '$dimensionPath/$name',
+          );
+        }
+      }
+    }
+  }
+}
+
+void _validateV2BrandedExactIdentity(
+  Map<String, Object?> entry,
+  String path,
+  void Function(String, String) error,
+) {
+  final identity = _map(entry['branded_exact_identity']);
+  final identityPath = '$path/branded_exact_identity';
+  final binding = _map(identity['binding']);
+  final selected = _map(entry['selected']);
+  final source = _map(selected['source']);
+  final record = _map(source['record']);
+  final candidate = _map(entry['candidate_binding']);
+  final review = _map(entry['source_review']);
+
+  if (!_sameJsonValue(binding['candidate'], candidate)) {
+    error(
+      'branded.candidate_binding_mismatch',
+      '$identityPath/binding/candidate',
+    );
+  }
+  if (!_sameJsonValue(binding['selected_record'], record)) {
+    error(
+      'branded.record_binding_mismatch',
+      '$identityPath/binding/selected_record',
+    );
+  }
+  if (!_sameJsonValue(binding['source_review'], review)) {
+    error(
+      'branded.review_binding_mismatch',
+      '$identityPath/binding/source_review',
+    );
+  }
+  for (final (field, expected) in <(String, Object?)>[
+    ('source_family', source['family']),
+    ('dataset_type', selected['dataset_type']),
+    ('brand_owner', source['brand_owner']),
+    ('brand_name', source['brand_name']),
+    ('product_description', source['product_description']),
+    ('product_code', source['product_code']),
+    ('release', source['release']),
+    ('archive_filename', source['archive_filename']),
+    ('archive_url', source['archive_url']),
+    ('archive_bytes', source['archive_bytes']),
+    ('archive_sha256', source['archive_sha256']),
+    ('json_root', source['json_root']),
+  ]) {
+    if (binding[field] != expected) {
+      error('branded.source_binding_mismatch', '$identityPath/binding/$field');
+    }
+  }
+  final identityReview = _map(identity['independent_review']);
+  if (identityReview['reviewer_role'] != review['reviewer_role'] ||
+      identityReview['reviewed_at'] != review['reviewed_at']) {
+    error(
+      'branded.review_binding_mismatch',
+      '$identityPath/independent_review',
+    );
+  }
+
+  final dimensions = _map(identity['dimensions']);
+  final recordPointer = record['record_pointer'] as String;
+  final fdcId = record['fdc_id'] as String;
+  const expectedFields = <String, List<String>>{
+    'manufacturer': ['brandOwner'],
+    'brand': ['brandName'],
+    'product': ['description', 'productDescription'],
+    'formulation': ['ingredients', 'formulation'],
+    'market': ['marketCountry', 'marketScope', 'countries'],
+  };
+  for (final name in _brandedDimensions) {
+    final dimension = _map(dimensions[name]);
+    final dimensionPath = '$identityPath/dimensions/$name';
+    if (dimension['state'] != 'record_supported') {
+      error('branded.identity_contradicted', '$dimensionPath/state');
+    }
+    final value = dimension['identity_text'] as String;
+    final recordValue = dimension['selected_record_text'] as String;
+    final locator = dimension['record_locator'] as String;
+    final evidence = dimension['evidence'] as String;
+    if (value.trim() != value ||
+        recordValue.trim() != recordValue ||
+        value != recordValue) {
+      error('branded.identity_mismatch', '$dimensionPath/identity_text');
+    }
+    if (name == 'manufacturer' && value != source['brand_owner'] ||
+        name == 'brand' && value != source['brand_name'] ||
+        name == 'product' && value != source['product_description']) {
+      error('branded.identity_mismatch', '$dimensionPath/identity_text');
+    }
+    if (!expectedFields[name]!.any(
+      (field) => locator == '$recordPointer/$field',
+    )) {
+      error(
+        'branded.identity_record_mismatch',
+        '$dimensionPath/record_locator',
+      );
+    }
+    if (!evidence.contains(recordValue) || !evidence.contains(fdcId)) {
+      error('branded.identity_evidence_unsupported', '$dimensionPath/evidence');
+    }
+  }
+  final candidateIdentity = _map(candidate['candidate_identity']);
+  final english = (candidateIdentity['english_name'] as String).toLowerCase();
+  final vietnamese = (candidateIdentity['vietnamese_name'] as String)
+      .toLowerCase();
+  final brand = (source['brand_name'] as String).toLowerCase();
+  final product = (source['product_description'] as String).toLowerCase();
+  if (!english.contains(brand) ||
+      !english.contains(product) ||
+      !vietnamese.contains(brand)) {
+    error(
+      'branded.generic_product_proxy',
+      '$path/candidate_binding/candidate_identity',
+    );
+  }
+}
+
+bool _sameJsonValue(Object? a, Object? b) {
+  if (a is Map && b is Map) {
+    return a.length == b.length &&
+        a.keys.every(
+          (key) => b.containsKey(key) && _sameJsonValue(a[key], b[key]),
+        );
+  }
+  if (a is List && b is List) {
+    return a.length == b.length &&
+        List.generate(
+          a.length,
+          (i) => i,
+        ).every((i) => _sameJsonValue(a[i], b[i]));
+  }
+  return a == b;
 }
 
 void _validateV2Disposition(

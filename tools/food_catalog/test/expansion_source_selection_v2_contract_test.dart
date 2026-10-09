@@ -8,6 +8,13 @@ import 'package:test/test.dart';
 
 const _root = '../../data/food_catalog/research/expansion_v1';
 const _stamp = '2026-10-07T17:22:53Z';
+const _testBrandedDimensions = [
+  'manufacturer',
+  'brand',
+  'product',
+  'formulation',
+  'market',
+];
 
 Map<String, String> _schemas({bool v2 = true}) => {
   'candidate': File('$_root/candidate_spec.v1.schema.json').readAsStringSync(),
@@ -284,12 +291,18 @@ Map<String, Object?> _document(List<Map<String, Object?>> entries) => {
   final candidate = _candidate(41);
   _field(candidate, 'proposed_identity')['english_name'] =
       'TEST ONLY Brand TEST ONLY product c41';
+  _field(candidate, 'proposed_identity')['vietnamese_name'] =
+      'TEST ONLY Brand Vietnamese product c41';
   final candidateRaw = jsonEncode(candidate);
   final entry = _entry(41, candidateRaw);
   _field(
     _field(entry, 'candidate_binding'),
     'candidate_identity',
   )['english_name'] = 'TEST ONLY Brand TEST ONLY product c41';
+  _field(
+    _field(entry, 'candidate_binding'),
+    'candidate_identity',
+  )['vietnamese_name'] = 'TEST ONLY Brand Vietnamese product c41';
   final selected = _field(entry, 'selected');
   final source = _field(selected, 'source');
   final filename = 'FoodData_Central_branded_food_json_$release.zip';
@@ -311,6 +324,8 @@ Map<String, Object?> _document(List<Map<String, Object?>> entries) => {
     ..['brand_retained'] = true
     ..['generic_proxy'] = false;
   _field(source, 'record')['record_pointer'] = '/BrandedFoods/41';
+  _field(source, 'record')['exact_description'] =
+      'TEST ONLY Brand TEST ONLY product c41';
   selected['dataset_type'] = 'Branded';
   for (final row in _items(_field(entry, 'nutrient_presence'), 'rows')) {
     (row as Map)['record_locator'] = (row['record_locator'] as String)
@@ -330,6 +345,48 @@ Map<String, Object?> _document(List<Map<String, Object?>> entries) => {
     ..['release'] = release
     ..['json_root'] = source['json_root']
     ..['record_pointer'] = '/BrandedFoods/41';
+  final fdcId = _field(source, 'record')['fdc_id'];
+  Map<String, Object?> dimension(String value, String field) => {
+    'state': 'record_supported',
+    'identity_text': value,
+    'selected_record_text': value,
+    'record_locator': '/BrandedFoods/41/$field',
+    'evidence': 'TEST ONLY selected record FDC $fdcId states $value.',
+  };
+  entry['branded_exact_identity'] = {
+    'scope': 'exact_commercial_product',
+    'binding': {
+      'candidate': _copy(_field(entry, 'candidate_binding')),
+      'selected_record': _copy(_field(source, 'record')),
+      'source_review': _copy(_field(entry, 'source_review')),
+      'brand_owner': source['brand_owner'],
+      'brand_name': source['brand_name'],
+      'product_description': source['product_description'],
+      'product_code': source['product_code'],
+      'source_family': source['family'],
+      'dataset_type': selected['dataset_type'],
+      'release': source['release'],
+      'archive_filename': source['archive_filename'],
+      'archive_url': source['archive_url'],
+      'archive_bytes': source['archive_bytes'],
+      'archive_sha256': source['archive_sha256'],
+      'json_root': source['json_root'],
+    },
+    'dimensions': {
+      'manufacturer': dimension('TEST ONLY manufacturer', 'brandOwner'),
+      'brand': dimension('TEST ONLY Brand', 'brandName'),
+      'product': dimension('TEST ONLY product c41', 'description'),
+      'formulation': dimension('TEST ONLY formulation v1', 'ingredients'),
+      'market': dimension('TEST ONLY US market', 'marketCountry'),
+    },
+    'independent_review': {
+      'status': 'accepted',
+      'reviewer_role': 'test_source',
+      'reviewed_at': _stamp,
+      'rationale': 'TEST ONLY five-dimension exact product review.',
+      'evidence': 'TEST ONLY pinned record and archive review.',
+    },
+  };
   return (candidateRaw: candidateRaw, document: _document([entry]));
 }
 
@@ -421,6 +478,10 @@ void main() {
           expect(
             _check([fixture.candidateRaw], fixture.document).isValid,
             isTrue,
+            reason: _check(
+              [fixture.candidateRaw],
+              fixture.document,
+            ).diagnostics.map((d) => '${d.code}: ${d.path}').join(', '),
           );
           final result = await _runCli(fixture.candidateRaw, fixture.document);
           expect(result.exitCode, 0);
@@ -428,6 +489,266 @@ void main() {
         },
       );
     }
+
+    Future<void> rejectsIdentity(
+      String name,
+      void Function(Map<String, Object?>) mutate,
+      String code, {
+      bool schemaInvalid = false,
+    }) async {
+      final fixture = _brandedFixture('2026-04');
+      final document = _copy(fixture.document);
+      mutate(document);
+      if (schemaInvalid) {
+        expect(
+          () => schema.validate(document),
+          throwsA(isA<JsonSchemaValidationException>()),
+          reason: name,
+        );
+      } else {
+        schema.validate(document);
+      }
+      final first = _check([fixture.candidateRaw], document);
+      final second = _check([fixture.candidateRaw], document);
+      expect(_codes(first), contains(code), reason: name);
+      expect(
+        first.diagnostics.map((d) => '${d.code}:${d.path}').toList(),
+        second.diagnostics.map((d) => '${d.code}:${d.path}').toList(),
+        reason: name,
+      );
+      _expectPathsResolve(
+        first,
+        [jsonDecode(fixture.candidateRaw)],
+        [document],
+      );
+      final cli = await _runCli(fixture.candidateRaw, document);
+      expect(cli.exitCode, 1, reason: name);
+      expect(cli.stdout, contains(code), reason: name);
+    }
+
+    Map<String, Object?> identity(Map<String, Object?> document) =>
+        _field(_first(document), 'branded_exact_identity');
+    Map<String, Object?> dimension(
+      Map<String, Object?> document,
+      String name,
+    ) => _field(_field(identity(document), 'dimensions'), name);
+
+    test('accepted Branded cannot rely on preparation alone', () async {
+      await rejectsIdentity(
+        'missing complete identity',
+        (d) => _first(d).remove('branded_exact_identity'),
+        'branded.identity_missing',
+        schemaInvalid: true,
+      );
+    });
+    for (final name in _testBrandedDimensions) {
+      test(
+        'missing $name evidence is rejected by schema, validator, CLI',
+        () async {
+          await rejectsIdentity(
+            'missing $name',
+            (d) => _field(identity(d), 'dimensions').remove(name),
+            'branded.identity_missing',
+            schemaInvalid: true,
+          );
+        },
+      );
+      test('null and blank $name evidence is rejected', () async {
+        await rejectsIdentity(
+          'null $name',
+          (d) => dimension(d, name)['identity_text'] = null,
+          'branded.identity_missing',
+          schemaInvalid: true,
+        );
+        await rejectsIdentity(
+          'blank $name',
+          (d) => dimension(d, name)['selected_record_text'] = '   ',
+          'branded.identity_missing',
+          schemaInvalid: true,
+        );
+      });
+      test('contradicted $name evidence is rejected', () async {
+        await rejectsIdentity(
+          'contradicted $name',
+          (d) => dimension(d, name)['state'] = 'contradicted',
+          'branded.identity_contradicted',
+        );
+      });
+      test('$name mismatch is rejected', () async {
+        await rejectsIdentity(
+          'mismatched $name',
+          (d) => dimension(d, name)['identity_text'] = 'TEST ONLY other $name',
+          'branded.identity_mismatch',
+        );
+      });
+      test('$name unrelated-record locator is rejected', () async {
+        await rejectsIdentity(
+          'unrelated $name',
+          (d) => dimension(d, name)['record_locator'] =
+              '/BrandedFoods/42/description',
+          'branded.identity_record_mismatch',
+        );
+      });
+      test('$name generic or preparation-only evidence is rejected', () async {
+        await rejectsIdentity(
+          'generic $name evidence',
+          (d) => dimension(d, name)['evidence'] = 'TEST ONLY generic category.',
+          'branded.identity_evidence_unsupported',
+        );
+        await rejectsIdentity(
+          'preparation-only $name evidence',
+          (d) => dimension(d, name)['record_locator'] =
+              '/BrandedFoods/41/preparation',
+          'branded.identity_record_mismatch',
+        );
+      });
+    }
+    for (final (name, mutate, code)
+        in <(String, void Function(Map<String, Object?>), String)>[
+          (
+            'candidate',
+            (d) => _field(
+              _field(identity(d), 'binding'),
+              'candidate',
+            )['candidate_id'] = 'c42',
+            'branded.candidate_binding_mismatch',
+          ),
+          (
+            'FDC ID',
+            (d) => _field(
+              _field(identity(d), 'binding'),
+              'selected_record',
+            )['fdc_id'] = '999999999942',
+            'branded.record_binding_mismatch',
+          ),
+          (
+            'archive digest',
+            (d) => _field(identity(d), 'binding')['archive_sha256'] =
+                '1111111111111111111111111111111111111111111111111111111111111111',
+            'branded.source_binding_mismatch',
+          ),
+          (
+            'brand owner',
+            (d) => _field(identity(d), 'binding')['brand_owner'] =
+                'TEST ONLY other manufacturer',
+            'branded.source_binding_mismatch',
+          ),
+          (
+            'product code',
+            (d) => _field(identity(d), 'binding')['product_code'] =
+                'TEST-ONLY-OTHER',
+            'branded.source_binding_mismatch',
+          ),
+          (
+            'independent review',
+            (d) => _field(identity(d), 'independent_review')['reviewed_at'] =
+                '2026-10-08T17:22:53Z',
+            'branded.review_binding_mismatch',
+          ),
+          (
+            'source review evidence',
+            (d) => _field(
+              _field(identity(d), 'binding'),
+              'source_review',
+            )['evidence'] = 'TEST ONLY unrelated source review.',
+            'branded.review_binding_mismatch',
+          ),
+          (
+            'generic candidate',
+            (d) => _field(
+              _field(_first(d), 'candidate_binding'),
+              'candidate_identity',
+            )['english_name'] = 'TEST ONLY generic food',
+            'branded.generic_product_proxy',
+          ),
+        ]) {
+      test('$name binding or identity mismatch is rejected', () async {
+        await rejectsIdentity(name, mutate, code);
+      });
+    }
+    test('pending Branded research does not claim accepted identity', () async {
+      final fixture = _brandedFixture('2026-04');
+      final document = _copy(fixture.document);
+      _first(document).remove('branded_exact_identity');
+      _field(_first(document), 'source_review')['status'] = 'pending';
+      _field(document, 'document_review')
+        ..['status'] = 'pending'
+        ..['complete'] = false;
+      schema.validate(document);
+      expect(_check([fixture.candidateRaw], document).diagnostics, isEmpty);
+      final cli = await _runCli(fixture.candidateRaw, document);
+      expect(cli.exitCode, 0);
+    });
+    test(
+      'fully rebound generic candidate still cannot proxy a product',
+      () async {
+        final fixture = _brandedFixture('2026-04');
+        final candidate = (jsonDecode(fixture.candidateRaw) as Map)
+            .cast<String, Object?>();
+        final names = _field(candidate, 'proposed_identity');
+        names
+          ..['english_name'] = 'TEST ONLY generic category'
+          ..['vietnamese_name'] = 'TEST ONLY Vietnamese generic category';
+        final candidateRaw = jsonEncode(candidate);
+        final document = _copy(fixture.document);
+        final entry = _first(document);
+        final binding = _field(entry, 'candidate_binding');
+        binding
+          ..['candidate_identity'] = _copy(names)
+          ..['candidate_document_id'] =
+              'sha256:${sha256.convert(utf8.encode(candidateRaw))}';
+        _field(
+          _field(entry, 'source_review'),
+          'reviewed_candidate',
+        )['candidate_document_id'] = binding['candidate_document_id'];
+        _field(_field(identity(document), 'binding'), 'candidate')
+          ..['candidate_identity'] = _copy(names)
+          ..['candidate_document_id'] = binding['candidate_document_id'];
+        _field(identity(document), 'binding')['source_review'] = _copy(
+          _field(entry, 'source_review'),
+        );
+        schema.validate(document);
+        final report = _check([candidateRaw], document);
+        expect(_codes(report), contains('branded.generic_product_proxy'));
+        _expectPathsResolve(report, [candidate], [document]);
+        final cli = await _runCli(candidateRaw, document);
+        expect(cli.exitCode, 1);
+        expect(cli.stdout, contains('branded.generic_product_proxy'));
+      },
+    );
+    test('all new Branded object boundaries are closed', () {
+      final fixture = _brandedFixture('2026-04');
+      final selectors = <Map<String, Object?> Function(Map<String, Object?>)>[
+        identity,
+        (d) => _field(identity(d), 'binding'),
+        (d) => _field(identity(d), 'dimensions'),
+        (d) => dimension(d, 'manufacturer'),
+        (d) => _field(identity(d), 'independent_review'),
+      ];
+      for (final selector in selectors) {
+        final document = _copy(fixture.document);
+        selector(document)['unexpected_test_only'] = true;
+        expect(
+          () => schema.validate(document),
+          throwsA(isA<JsonSchemaValidationException>()),
+        );
+        expect(
+          _codes(_check([fixture.candidateRaw], document)),
+          contains('schema.invalid'),
+        );
+      }
+    });
+    test(
+      'Branded identity narrative cannot contain nutrient quantities',
+      () async {
+        await rejectsIdentity(
+          'nutrient quantity in identity evidence',
+          (d) => dimension(d, 'formulation')['evidence'] =
+              'TEST ONLY FDC 999999999941 TEST ONLY formulation v1; protein 12 g.',
+          'nutrient_presence.quantity_in_narrative',
+        );
+      },
+    );
 
     for (final release in [
       'latest',
