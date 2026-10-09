@@ -90,6 +90,14 @@
       "type": "string",
       "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{4}-[0-9]{2}|[0-9]{4}-[0-9]{4})(?![\\s\\S])"
     },
+    "brandedReleaseId": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}(?:-[0-9]{2})?(?![\\s\\S])"
+    },
+    "brandedArchiveFilename": {
+      "type": "string",
+      "pattern": "^FoodData_Central_branded_food_json_[0-9]{4}-[0-9]{2}(?:-[0-9]{2})?\\.zip(?![\\s\\S])"
+    },
     "sha256": {
       "type": "string",
       "pattern": "^[0-9a-f]{64}$"
@@ -477,7 +485,7 @@
           "const": "usda_branded"
         },
         "release": {
-          "$ref": "#/$defs/version"
+          "$ref": "#/$defs/brandedReleaseId"
         },
         "release_date": {
           "type": "string",
@@ -486,12 +494,11 @@
         "archive_url": {
           "type": "string",
           "format": "uri",
-          "pattern": "^https://fdc\\.nal\\.usda\\.gov/fdc-datasets/[A-Za-z0-9][A-Za-z0-9._-]*\\.zip$",
+          "pattern": "^https://fdc\\.nal\\.usda\\.gov/fdc-datasets/FoodData_Central_branded_food_json_[0-9]{4}-[0-9]{2}(?:-[0-9]{2})?\\.zip(?![\\s\\S])",
           "maxLength": 500
         },
         "archive_filename": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,199}\\.zip$"
+          "$ref": "#/$defs/brandedArchiveFilename"
         },
         "archive_bytes": {
           "type": "integer",
@@ -501,9 +508,7 @@
           "$ref": "#/$defs/sha256"
         },
         "json_root": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 80
+          "const": "BrandedFoods"
         },
         "retrieved_on": {
           "type": "string",
@@ -1327,6 +1332,24 @@
         },
         "archive_sha256": {
           "$ref": "#/$defs/sha256"
+        },
+        "archive_filename": {
+          "$ref": "#/$defs/brandedArchiveFilename"
+        },
+        "archive_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "release": {
+          "$ref": "#/$defs/brandedReleaseId"
+        },
+        "json_root": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "record_pointer": {
+          "$ref": "#/$defs/jsonPointer"
         },
         "record_fdc_id": {
           "type": "string",

@@ -278,6 +278,61 @@ Map<String, Object?> _document(List<Map<String, Object?>> entries) => {
   },
 };
 
+({String candidateRaw, Map<String, Object?> document}) _brandedFixture(
+  String release,
+) {
+  final candidate = _candidate(41);
+  _field(candidate, 'proposed_identity')['english_name'] =
+      'TEST ONLY Brand TEST ONLY product c41';
+  final candidateRaw = jsonEncode(candidate);
+  final entry = _entry(41, candidateRaw);
+  _field(
+    _field(entry, 'candidate_binding'),
+    'candidate_identity',
+  )['english_name'] = 'TEST ONLY Brand TEST ONLY product c41';
+  final selected = _field(entry, 'selected');
+  final source = _field(selected, 'source');
+  final filename = 'FoodData_Central_branded_food_json_$release.zip';
+  final url = 'https://fdc.nal.usda.gov/fdc-datasets/$filename';
+  source
+    ..['family'] = 'usda_branded'
+    ..['release'] = release
+    ..['release_date'] = release.substring(0, 7)
+    ..['archive_url'] = url
+    ..['archive_filename'] = filename
+    ..['archive_bytes'] = 123456
+    ..['archive_sha256'] =
+        '0000000000000000000000000000000000000000000000000000000000000000'
+    ..['json_root'] = 'BrandedFoods'
+    ..['brand_owner'] = 'TEST ONLY manufacturer'
+    ..['brand_name'] = 'TEST ONLY Brand'
+    ..['product_description'] = 'TEST ONLY product c41'
+    ..['product_code'] = 'TEST-ONLY-41'
+    ..['brand_retained'] = true
+    ..['generic_proxy'] = false;
+  _field(source, 'record')['record_pointer'] = '/BrandedFoods/41';
+  selected['dataset_type'] = 'Branded';
+  for (final row in _items(_field(entry, 'nutrient_presence'), 'rows')) {
+    (row as Map)['record_locator'] = (row['record_locator'] as String)
+        .replaceFirst('/FoundationFoods/', '/BrandedFoods/');
+  }
+  for (final field in ['preparation', 'edible_basis']) {
+    _field(entry, field)['record_locator'] = '/BrandedFoods/41/description';
+  }
+  (_items(entry, 'qualifiers').first as Map)['record_locator'] =
+      '/BrandedFoods/41/description';
+  final archive = _field(_field(entry, 'source_review'), 'reviewed_archive');
+  archive
+    ..['archive_url'] = url
+    ..['archive_sha256'] = source['archive_sha256']
+    ..['archive_filename'] = filename
+    ..['archive_bytes'] = source['archive_bytes']
+    ..['release'] = release
+    ..['json_root'] = source['json_root']
+    ..['record_pointer'] = '/BrandedFoods/41';
+  return (candidateRaw: candidateRaw, document: _document([entry]));
+}
+
 Map<String, Object?> _copy(Map<String, Object?> value) =>
     (jsonDecode(jsonEncode(value)) as Map).cast<String, Object?>();
 Map<String, Object?> _field(Map<String, Object?> value, String key) =>
@@ -325,6 +380,451 @@ void main() {
     };
     expect(_codes(_check([raw], v1)), contains('schema.invalid'));
   });
+
+  group('TEST ONLY Branded immutable archive identity', () {
+    final schema = JsonSchema.fromJson(jsonDecode(_schemas()['source']!));
+
+    void rejects(
+      String name,
+      void Function(Map<String, Object?>) mutate,
+      String code, {
+      bool schemaInvalid = true,
+    }) {
+      test(name, () {
+        final fixture = _brandedFixture('2026-04');
+        final document = _copy(fixture.document);
+        mutate(document);
+        if (schemaInvalid) {
+          expect(
+            () => schema.validate(document),
+            throwsA(isA<JsonSchemaValidationException>()),
+          );
+        } else {
+          schema.validate(document);
+        }
+        final report = _check([fixture.candidateRaw], document);
+        expect(_codes(report), contains(code), reason: name);
+        _expectPathsResolve(
+          report,
+          [jsonDecode(fixture.candidateRaw)],
+          [document],
+        );
+      });
+    }
+
+    for (final release in ['2026-04', '2026-04-30', '2024-02-29']) {
+      test(
+        'canonical release $release passes schema, validator, and CLI',
+        () async {
+          final fixture = _brandedFixture(release);
+          schema.validate(fixture.document);
+          expect(
+            _check([fixture.candidateRaw], fixture.document).isValid,
+            isTrue,
+          );
+          final result = await _runCli(fixture.candidateRaw, fixture.document);
+          expect(result.exitCode, 0);
+          expect(result.stdout, contains('CONTRACT VALID'));
+        },
+      );
+    }
+
+    for (final release in [
+      'latest',
+      'current',
+      'newest',
+      'rolling',
+      'download',
+      '2026',
+      'April 2026-04',
+      '2026-04 and 2026-05',
+      ' 2026-04',
+      '2026-04 ',
+      '2026-04\u00a0',
+      '2026-04\u200b',
+      '２０２６-０４',
+      '2026–04',
+    ]) {
+      rejects('noncanonical release $release', (d) {
+        _field(_field(_first(d), 'selected'), 'source')['release'] = release;
+      }, 'branded.release_noncanonical');
+    }
+    for (final release in [
+      '0000-01',
+      '2026-00',
+      '2026-13',
+      '2026-02-29',
+      '2024-02-30',
+      '2026-04-31',
+      '2026-04-00',
+    ]) {
+      rejects(
+        'invalid calendar release $release',
+        (d) {
+          _field(_field(_first(d), 'selected'), 'source')['release'] = release;
+        },
+        'branded.release_calendar_invalid',
+        schemaInvalid: false,
+      );
+    }
+
+    for (final (filename, code, schemaInvalid) in <(String, String, bool)>[
+      ('latest.zip', 'branded.archive_filename_unqualified', true),
+      ('current.zip', 'branded.archive_filename_unqualified', true),
+      ('newest.zip', 'branded.archive_filename_unqualified', true),
+      ('download.zip', 'branded.archive_filename_unqualified', true),
+      ('branded.zip', 'branded.archive_filename_unqualified', true),
+      ('branded_food_json.zip', 'branded.archive_filename_unqualified', true),
+      (
+        'FoodData_Central_branded_food_json_latest.zip',
+        'branded.archive_filename_unqualified',
+        true,
+      ),
+      (
+        'FoodData_Central_branded_food_json_current.zip',
+        'branded.archive_filename_unqualified',
+        true,
+      ),
+      (
+        'FoodData_Central_branded_food_json_.zip',
+        'branded.archive_filename_unqualified',
+        true,
+      ),
+      (
+        'FoodData_Central_branded_food_json_2026.zip',
+        'branded.archive_filename_unqualified',
+        true,
+      ),
+      (
+        'FoodData_Central_branded_food_json_2026-13.zip',
+        'branded.release_calendar_invalid',
+        false,
+      ),
+      (
+        'FoodData_Central_branded_food_json_2026-02-29.zip',
+        'branded.release_calendar_invalid',
+        false,
+      ),
+      (
+        'FoodData_Central_foundation_food_json_2026-04.zip',
+        'branded.archive_family_mismatch',
+        true,
+      ),
+      (
+        'FoodData_Central_sr_legacy_food_json_2018-04.zip',
+        'branded.archive_family_mismatch',
+        true,
+      ),
+      (
+        'FoodData_Central_survey_food_json_2026-04.zip',
+        'branded.archive_family_mismatch',
+        true,
+      ),
+      (
+        'xFoodData_Central_branded_food_json_2026-04.zip',
+        'branded.archive_filename_unqualified',
+        true,
+      ),
+      (
+        'FoodData_Central_branded_food_json_2026-04.zip.exe',
+        'branded.archive_filename_unqualified',
+        true,
+      ),
+      (
+        'FoodData_Central_branded_food_json_2026-04.zip.zip',
+        'branded.archive_filename_unqualified',
+        true,
+      ),
+      (
+        'FoodData_Central_branded_food_json_2026-04.zip ',
+        'branded.archive_filename_unqualified',
+        true,
+      ),
+      (
+        'FOODData_Central_branded_food_json_2026-04.zip',
+        'branded.archive_filename_unqualified',
+        true,
+      ),
+    ]) {
+      rejects(
+        'rejects filename $filename',
+        (d) {
+          _field(_field(_first(d), 'selected'), 'source')['archive_filename'] =
+              filename;
+        },
+        code,
+        schemaInvalid: schemaInvalid,
+      );
+    }
+
+    final canonical = 'FoodData_Central_branded_food_json_2026-04.zip';
+    for (final url in [
+      'https://fdc.nal.usda.gov/fdc-datasets/latest.zip',
+      'https://fdc.nal.usda.gov/api/v1/foods/$canonical',
+      'https://fdc.nal.usda.gov/food-details/$canonical',
+      'http://fdc.nal.usda.gov/fdc-datasets/$canonical',
+      'https://fdc.nal.usda.gov.evil.invalid/fdc-datasets/$canonical',
+      'https://x-fdc.nal.usda.gov/fdc-datasets/$canonical',
+      'https://evil.fdc.nal.usda.gov/fdc-datasets/$canonical',
+      'https://fdc.nal.usda.gov./fdc-datasets/$canonical',
+      'https://user@fdc.nal.usda.gov/fdc-datasets/$canonical',
+      'https://fdc.nal.usda.gov:443/fdc-datasets/$canonical',
+      'https://fdc.nal.usda.gov/fdc-datasets/$canonical?file=$canonical',
+      'https://fdc.nal.usda.gov/fdc-datasets/$canonical#file',
+      'https://fdc.nal.usda.gov/fdc-datasets/latest.zip?file=$canonical',
+      'https://fdc.nal.usda.gov/fdc-datasets/latest.zip#file=$canonical',
+      'https://fdc.nal.usda.gov/fdc-datasets/%6catest.zip',
+      'https://fdc.nal.usda.gov/fdc-datasets%2F$canonical',
+      'https://fdc.nal.usda.gov/fdc-datasets/%5C$canonical',
+      'https://fdc.nal.usda.gov/fdc-datasets//$canonical',
+      'https://fdc.nal.usda.gov/fdc-datasets/../fdc-datasets/$canonical',
+      'https://fdc.nal.usda.gov/fdc-datasets/$canonical/',
+      'https://fdc.nal.usda.gov/fdc-datasets/%46oodData_Central_branded_food_json_2026-04.zip',
+      'https://fdc.nal.usda.gov/fdc-datasets/$canonical/$canonical',
+      'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip',
+    ]) {
+      rejects('rejects URL $url', (d) {
+        _field(_field(_first(d), 'selected'), 'source')['archive_url'] = url;
+      }, 'branded.archive_url_invalid');
+    }
+
+    rejects(
+      'all fields agreeing on latest.zip still fail',
+      (d) {
+        final entry = _first(d);
+        final source = _field(_field(entry, 'selected'), 'source');
+        source
+          ..['release'] = 'latest'
+          ..['archive_filename'] = 'latest.zip'
+          ..['archive_url'] =
+              'https://fdc.nal.usda.gov/fdc-datasets/latest.zip';
+        final reviewed = _field(
+          _field(entry, 'source_review'),
+          'reviewed_archive',
+        );
+        reviewed
+          ..['release'] = 'latest'
+          ..['archive_filename'] = 'latest.zip'
+          ..['archive_url'] = source['archive_url'];
+      },
+      'branded.release_noncanonical',
+    );
+    rejects(
+      'filename release differs from selected release',
+      (d) {
+        final source = _field(_field(_first(d), 'selected'), 'source');
+        source['archive_filename'] =
+            'FoodData_Central_branded_food_json_2026-05.zip';
+      },
+      'branded.archive_release_mismatch',
+      schemaInvalid: false,
+    );
+    rejects(
+      'URL basename differs from filename',
+      (d) {
+        final source = _field(_field(_first(d), 'selected'), 'source');
+        source['archive_url'] =
+            'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_json_2026-05.zip';
+      },
+      'branded.archive_url_filename_mismatch',
+      schemaInvalid: false,
+    );
+    rejects(
+      'selected release month differs from archive',
+      (d) {
+        _field(_field(_first(d), 'selected'), 'source')['release_date'] =
+            '2026-05';
+      },
+      'branded.selected_record_release_mismatch',
+      schemaInvalid: false,
+    );
+    rejects(
+      'record locator must use Branded root',
+      (d) {
+        _field(
+          _field(_field(_first(d), 'selected'), 'source'),
+          'record',
+        )['record_pointer'] = '/FoundationFoods/41';
+      },
+      'branded.record_locator_mismatch',
+      schemaInvalid: false,
+    );
+    for (final field in [
+      'archive_filename',
+      'archive_bytes',
+      'release',
+      'json_root',
+      'record_pointer',
+      'archive_sha256',
+    ]) {
+      rejects(
+        'reviewed archive must bind $field',
+        (d) {
+          _field(
+            _field(_first(d), 'source_review'),
+            'reviewed_archive',
+          ).remove(field);
+        },
+        field == 'archive_sha256'
+            ? 'schema.invalid'
+            : 'branded.reviewed_archive_mismatch',
+        schemaInvalid: field == 'archive_sha256',
+      );
+    }
+    rejects(
+      'changed source archive hash fails independent review binding',
+      (d) {
+        _field(_field(_first(d), 'selected'), 'source')['archive_sha256'] =
+            '1111111111111111111111111111111111111111111111111111111111111111';
+      },
+      'review.archive_mismatch',
+      schemaInvalid: false,
+    );
+    rejects(
+      'changed source archive byte size fails independent review binding',
+      (d) {
+        _field(_field(_first(d), 'selected'), 'source')['archive_bytes'] =
+            123457;
+      },
+      'branded.reviewed_archive_mismatch',
+      schemaInvalid: false,
+    );
+    rejects('generic-food proxy fails even with canonical archive', (d) {
+      _field(_field(_first(d), 'selected'), 'source')['generic_proxy'] = true;
+    }, 'schema.invalid');
+    for (final field in [
+      'brand_owner',
+      'brand_name',
+      'product_description',
+      'product_code',
+    ]) {
+      rejects('Branded identity cannot omit $field', (d) {
+        _field(_field(_first(d), 'selected'), 'source').remove(field);
+      }, 'schema.invalid');
+    }
+    rejects('Branded identity cannot drop brand retention', (d) {
+      _field(_field(_first(d), 'selected'), 'source')['brand_retained'] = false;
+    }, 'schema.invalid');
+
+    for (final (name, mutate, code)
+        in <(String, void Function(Map<String, Object?>), String)>[
+          (
+            'latest',
+            (d) => _field(
+              _field(_first(d), 'selected'),
+              'source',
+            )['archive_filename'] = 'latest.zip',
+            'branded.archive_filename_unqualified',
+          ),
+          (
+            'all fields agree on latest',
+            (d) {
+              final entry = _first(d);
+              final source = _field(_field(entry, 'selected'), 'source');
+              source
+                ..['release'] = 'latest'
+                ..['archive_filename'] = 'latest.zip'
+                ..['archive_url'] =
+                    'https://fdc.nal.usda.gov/fdc-datasets/latest.zip';
+              _field(_field(entry, 'source_review'), 'reviewed_archive')
+                ..['release'] = 'latest'
+                ..['archive_filename'] = 'latest.zip'
+                ..['archive_url'] = source['archive_url'];
+            },
+            'branded.release_noncanonical',
+          ),
+          (
+            'calendar',
+            (d) => _field(_field(_first(d), 'selected'), 'source')['release'] =
+                '2026-02-29',
+            'branded.release_calendar_invalid',
+          ),
+          (
+            'release mismatch',
+            (d) =>
+                _field(
+                      _field(_first(d), 'selected'),
+                      'source',
+                    )['archive_filename'] =
+                    'FoodData_Central_branded_food_json_2026-05.zip',
+            'branded.archive_release_mismatch',
+          ),
+          (
+            'URL mismatch',
+            (
+              d,
+            ) => _field(_field(_first(d), 'selected'), 'source')['archive_url'] =
+                'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_json_2026-05.zip',
+            'branded.archive_url_filename_mismatch',
+          ),
+          (
+            'wrong family',
+            (d) =>
+                _field(
+                      _field(_first(d), 'selected'),
+                      'source',
+                    )['archive_filename'] =
+                    'FoodData_Central_survey_food_json_2026-04.zip',
+            'branded.archive_family_mismatch',
+          ),
+          (
+            'generic proxy',
+            (d) => _field(
+              _field(_first(d), 'selected'),
+              'source',
+            )['generic_proxy'] = true,
+            'schema.invalid',
+          ),
+        ]) {
+      test('CLI rejects Branded $name with exit 1', () async {
+        final fixture = _brandedFixture('2026-04');
+        final document = _copy(fixture.document);
+        mutate(document);
+        final result = await _runCli(fixture.candidateRaw, document);
+        expect(result.exitCode, 1);
+        expect(result.stdout, contains(code));
+      });
+    }
+  });
+
+  test(
+    'TEST ONLY SR Legacy v2 source remains valid through schema and CLI',
+    () async {
+      final document = _copy(valid);
+      final entry = _first(document);
+      final selected = _field(entry, 'selected');
+      final source = _field(selected, 'source');
+      source
+        ..['family'] = 'usda_sr_legacy'
+        ..['release'] = 'April 2018'
+        ..['release_date'] = '2018-04'
+        ..['archive_url'] =
+            'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip'
+        ..['archive_filename'] =
+            'FoodData_Central_sr_legacy_food_json_2018-04.zip'
+        ..['archive_bytes'] = 13456312
+        ..['archive_sha256'] =
+            '0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef'
+        ..['json_root'] = 'SRLegacyFoods';
+      _field(source, 'record')['record_pointer'] = '/SRLegacyFoods/41';
+      selected['dataset_type'] = 'SR Legacy';
+      for (final row in _items(_field(entry, 'nutrient_presence'), 'rows')) {
+        (row as Map)['record_locator'] = (row['record_locator'] as String)
+            .replaceFirst('/FoundationFoods/', '/SRLegacyFoods/');
+      }
+      final reviewed = _field(
+        _field(entry, 'source_review'),
+        'reviewed_archive',
+      );
+      reviewed
+        ..['archive_url'] = source['archive_url']
+        ..['archive_sha256'] = source['archive_sha256'];
+      JsonSchema.fromJson(jsonDecode(_schemas()['source']!)).validate(document);
+      expect(_check([raw], document).isValid, isTrue);
+      final result = await _runCli(raw, document);
+      expect(result.exitCode, 0);
+    },
+  );
 
   test('dual 2047/2048 presence and reviewed empty risks are valid', () {
     final document = _copy(valid);
@@ -1355,6 +1855,12 @@ void main() {
       valid,
       extra: ['--source-selection', 'TEST ONLY repeated option'],
     );
+    expect(result.exitCode, 64);
+    expect(result.stdout, isEmpty);
+    expect(result.stderr, contains('Usage:'));
+  });
+  test('CLI missing valued option exits 64 before validation', () async {
+    final result = await _runCli(raw, valid, extra: ['--source-selection']);
     expect(result.exitCode, 64);
     expect(result.stdout, isEmpty);
     expect(result.stderr, contains('Usage:'));

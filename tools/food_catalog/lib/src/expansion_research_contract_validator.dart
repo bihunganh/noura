@@ -481,6 +481,7 @@ ExpansionResearchReport _validateSourceSelectionV2({
       continue;
     }
     _scanV2ForbiddenQuantityFields(decoded, base, error);
+    _scanV2BrandedArchiveIdentity(decoded, base, error);
     try {
       sourceSchema.validate(decoded);
     } on JsonSchemaValidationException {
@@ -1102,6 +1103,25 @@ void _validateV2Entry(
         reviewedArchive['record_fdc_id'] != selectedFdcId) {
       error('review.archive_mismatch', '$path/source_review/reviewed_archive');
     }
+    if (family == 'usda_branded') {
+      final record = _map(source['record']);
+      for (final (field, expected) in <(String, Object?)>[
+        ('archive_filename', source['archive_filename']),
+        ('archive_bytes', source['archive_bytes']),
+        ('release', source['release']),
+        ('json_root', source['json_root']),
+        ('record_pointer', record['record_pointer']),
+      ]) {
+        if (reviewedArchive[field] != expected) {
+          error(
+            'branded.reviewed_archive_mismatch',
+            reviewedArchive.containsKey(field)
+                ? '$path/source_review/reviewed_archive/$field'
+                : '$path/source_review/reviewed_archive',
+          );
+        }
+      }
+    }
   }
   final reviewedCandidate = _map(sourceReview['reviewed_candidate']);
   if (reviewedCandidate['candidate_id'] != binding['candidate_id'] ||
@@ -1157,6 +1177,142 @@ void _validateV2Disposition(
       !edibleStatesRecorded ||
       unsupportedMaterialClaims) {
     error('$kind.unspecified_inconsistent', '$path/disposition');
+  }
+}
+
+const _brandedFilenamePrefix = 'FoodData_Central_branded_food_json_';
+final _brandedFilenamePattern = RegExp(
+  r'^FoodData_Central_branded_food_json_([0-9]{4}-[0-9]{2}(?:-[0-9]{2})?)\.zip(?![\s\S])',
+);
+final _brandedReleasePattern = RegExp(
+  r'^([0-9]{4})-([0-9]{2})(?:-([0-9]{2}))?(?![\s\S])',
+);
+
+enum _BrandedReleaseIssue { noncanonical, invalidCalendar }
+
+({String? id, _BrandedReleaseIssue? issue}) _parseBrandedRelease(
+  Object? value,
+) {
+  if (value is! String) {
+    return (id: null, issue: _BrandedReleaseIssue.noncanonical);
+  }
+  final match = _brandedReleasePattern.firstMatch(value);
+  if (match == null || match.end != value.length) {
+    return (id: null, issue: _BrandedReleaseIssue.noncanonical);
+  }
+  final year = int.parse(match[1]!);
+  final month = int.parse(match[2]!);
+  if (year == 0 || month < 1 || month > 12) {
+    return (id: null, issue: _BrandedReleaseIssue.invalidCalendar);
+  }
+  if (match[3] != null) {
+    final day = int.parse(match[3]!);
+    final date = DateTime.utc(year, month, day);
+    if (date.year != year || date.month != month || date.day != day) {
+      return (id: null, issue: _BrandedReleaseIssue.invalidCalendar);
+    }
+  }
+  return (id: value, issue: null);
+}
+
+void _scanV2BrandedArchiveIdentity(
+  Object? document,
+  String base,
+  void Function(String, String) error,
+) {
+  if (document is! Map || document['entries'] is! List) return;
+  final entries = document['entries'] as List;
+  for (var i = 0; i < entries.length; i++) {
+    final entry = entries[i];
+    if (entry is! Map || entry['selected'] is! Map) continue;
+    final selected = entry['selected'] as Map;
+    if (selected['source'] is! Map) continue;
+    final source = selected['source'] as Map;
+    if (source['family'] != 'usda_branded') continue;
+    _validateBrandedArchiveIdentity(
+      source.cast<String, Object?>(),
+      '$base/entries/$i/selected',
+      error,
+    );
+  }
+}
+
+void _validateBrandedArchiveIdentity(
+  Map<String, Object?> source,
+  String selectedPath,
+  void Function(String, String) error,
+) {
+  final base = '$selectedPath/source';
+  final release = _parseBrandedRelease(source['release']);
+  if (release.issue != null) {
+    error(
+      release.issue == _BrandedReleaseIssue.invalidCalendar
+          ? 'branded.release_calendar_invalid'
+          : 'branded.release_noncanonical',
+      source.containsKey('release') ? '$base/release' : base,
+    );
+  }
+
+  final filename = source['archive_filename'];
+  String? filenameRelease;
+  if (filename is String) {
+    final match = _brandedFilenamePattern.firstMatch(filename);
+    if (match == null || match.end != filename.length) {
+      final wrongFamily =
+          filename.startsWith('FoodData_Central_') &&
+          !filename.startsWith(_brandedFilenamePrefix);
+      error(
+        wrongFamily
+            ? 'branded.archive_family_mismatch'
+            : 'branded.archive_filename_unqualified',
+        '$base/archive_filename',
+      );
+    } else {
+      final parsed = _parseBrandedRelease(match[1]);
+      if (parsed.issue == _BrandedReleaseIssue.invalidCalendar) {
+        error('branded.release_calendar_invalid', '$base/archive_filename');
+      } else {
+        filenameRelease = parsed.id;
+      }
+    }
+  }
+  if (release.id != null &&
+      filenameRelease != null &&
+      release.id != filenameRelease) {
+    error('branded.archive_release_mismatch', '$base/archive_filename');
+  }
+  final releaseDate = source['release_date'];
+  if (release.id != null &&
+      releaseDate is String &&
+      releaseDate != release.id!.substring(0, 7)) {
+    error('branded.selected_record_release_mismatch', '$base/release_date');
+  }
+  final record = source['record'];
+  if (record is Map &&
+      record['record_pointer'] is String &&
+      !(record['record_pointer'] as String).startsWith('/BrandedFoods/')) {
+    error('branded.record_locator_mismatch', '$base/record/record_pointer');
+  }
+
+  final url = source['archive_url'];
+  if (url is! String) return;
+  final uri = Uri.tryParse(url);
+  final canonical =
+      uri != null &&
+      uri.scheme == 'https' &&
+      uri.host == 'fdc.nal.usda.gov' &&
+      uri.userInfo.isEmpty &&
+      !uri.hasPort &&
+      !uri.hasQuery &&
+      !uri.hasFragment &&
+      uri.pathSegments.length == 2 &&
+      uri.pathSegments.first == 'fdc-datasets' &&
+      _brandedFilenamePattern.hasMatch(uri.pathSegments.last) &&
+      url == 'https://fdc.nal.usda.gov/fdc-datasets/${uri.pathSegments.last}';
+  if (!canonical) {
+    error('branded.archive_url_invalid', '$base/archive_url');
+  } else if (filename is String && uri.pathSegments.last != filename) {
+    error('branded.archive_url_filename_mismatch', '$base/archive_url');
   }
 }
 

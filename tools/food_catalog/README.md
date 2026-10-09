@@ -49,6 +49,23 @@ across records or archives, whose ID spaces are not governed as shared here.
 The later duplicate row receives `nutrient_presence.row_id_duplicate`.
 Candidate numbers and proposed keys also have cross-entry uniqueness checks.
 
+V2 USDA Branded archives require a canonical ASCII `YYYY-MM` or valid
+Gregorian `YYYY-MM-DD` release and the exact filename
+`FoodData_Central_branded_food_json_<release>.zip`. The URL must be the
+unencoded, port-free, query-free HTTPS USDA `fdc-datasets` path containing
+that exact filename. The validator binds the release, release month, filename,
+URL, Branded record locator, and the independently reviewed archive's byte
+count, digest, root, record pointer, and FDC ID. Moving names such as
+`latest.zip` are invalid even when the fields agree. Branded diagnostics use
+`branded.release_noncanonical`, `branded.release_calendar_invalid`,
+`branded.archive_filename_unqualified`, `branded.archive_family_mismatch`,
+`branded.archive_release_mismatch`, `branded.archive_url_invalid`,
+`branded.archive_url_filename_mismatch`,
+`branded.selected_record_release_mismatch`,
+`branded.record_locator_mismatch`, and `branded.reviewed_archive_mismatch` at
+the offending field or its existing enclosing review object. This rule does
+not approve any real Branded release or product.
+
 V2 narrative evidence cannot carry nutrient quantities. The bounded English
 policy rejects signed/decimal/fraction/exponent or spelled-number quantities
 paired with mass, energy, or percent units (including g, mg, micrograms, kg,

@@ -59,7 +59,14 @@ no descriptive label, whitespace, or normalization. The
 canonical URL is the unencoded HTTPS USDA `fdc-datasets` path plus that exact
 filename; a matching approval artifact cannot legitimize `latest.zip` or
 another moving name. No real Survey release is approved here. USDA Branded must
-retain exact brand/product identity. NOURA
+retain exact brand/product identity and cannot be a generic proxy. V2 Branded
+archives additionally require an ASCII calendar-valid `YYYY-MM` or
+`YYYY-MM-DD` release, an exact
+`FoodData_Central_branded_food_json_<release>.zip` filename, and a canonical
+unencoded HTTPS USDA `fdc-datasets` URL. The reviewed archive binds its release,
+filename, byte count, SHA-256, JSON root, and record locator; moving names such
+as `latest.zip` fail even if all fields agree. No real Branded release or
+product is approved here. NOURA
 recipes and manufacturer labels reference their dedicated evidence contracts.
 An English USDA description alone cannot support Vietnamese or Western coverage.
 
