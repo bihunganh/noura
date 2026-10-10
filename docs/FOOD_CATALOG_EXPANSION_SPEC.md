@@ -174,6 +174,9 @@ and market—must each cite a selected-record field and exact text. The
 independent review and complete candidate, FDC record, brand/product fields,
 and immutable archive identity must agree with the selection. A generic
 candidate name cannot be promoted using a brand-specific record. A pinned
+record's `exact_description` is authoritative for the asserted Branded product
+identity: the assertion and its copied binding description must equal it
+exactly, without normalization or an alternate-description exception. A pinned
 record without formulation or market evidence cannot support acceptance;
 pending research remains representable. This contract grants source research
 acceptance only, never nutrient, manifest, import, or release approval.

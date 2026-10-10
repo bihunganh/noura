@@ -1239,10 +1239,13 @@ void _validateV2BrandedExactIdentity(
       '$identityPath/binding/candidate',
     );
   }
-  if (!_sameJsonValue(binding['selected_record'], record)) {
+  final copiedRecord = _map(binding['selected_record']);
+  if (!_sameJsonValue(copiedRecord, record)) {
     error(
       'branded.record_binding_mismatch',
-      '$identityPath/binding/selected_record',
+      copiedRecord['exact_description'] != record['exact_description']
+          ? '$identityPath/binding/selected_record/exact_description'
+          : '$identityPath/binding/selected_record',
     );
   }
   if (!_sameJsonValue(binding['source_review'], review)) {
@@ -1307,6 +1310,9 @@ void _validateV2BrandedExactIdentity(
         name == 'brand' && value != source['brand_name'] ||
         name == 'product' && value != source['product_description']) {
       error('branded.identity_mismatch', '$dimensionPath/identity_text');
+    }
+    if (name == 'product' && value != record['exact_description']) {
+      error('branded.product_record_mismatch', '$dimensionPath/identity_text');
     }
     if (!expectedFields[name]!.any(
       (field) => locator == '$recordPointer/$field',

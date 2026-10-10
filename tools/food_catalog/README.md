@@ -75,8 +75,10 @@ evidence must name its FDC ID and exact selected-record text. The closed
 binding duplicates the full candidate binding, selected record, selected
 brand-owner/name/product/code, archive identity, and complete source review;
 its independent reviewer and timestamp must match the accepted source review.
-Pending Branded entries may omit the
-block. These diagnostics point to existing submitted fields or enclosing
+The product `identity_text` and copied binding description must each equal the
+authoritative selected record's `exact_description` byte-for-byte; no
+normalization or substring match is permitted. Pending Branded entries may omit
+the block. These diagnostics point to existing submitted fields or enclosing
 objects (RFC 6901), in deterministic code/path order:
 
 - `branded.identity_missing`: absent, null, or blank identity block/dimension/field;
@@ -86,6 +88,7 @@ objects (RFC 6901), in deterministic code/path order:
 - `branded.identity_evidence_unsupported`: evidence lacks the exact record text or FDC ID;
 - `branded.candidate_binding_mismatch`: candidate binding differs;
 - `branded.record_binding_mismatch`: selected FDC record binding differs;
+- `branded.product_record_mismatch`: asserted product identity differs from the authoritative selected record description;
 - `branded.source_binding_mismatch`: brand/product or archive binding differs;
 - `branded.review_binding_mismatch`: independent reviewer or timestamp differs; and
 - `branded.generic_product_proxy`: candidate identity does not retain the exact brand/product identity.

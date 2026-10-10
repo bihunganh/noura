@@ -73,6 +73,10 @@ Branded record, and evidence naming the selected FDC ID and text. The block
 binds the complete candidate, selected record, brand-owner/name/product/code,
 archive family/release/filename/URL/bytes/SHA-256/root, and the complete
 source review.
+For accepted Branded selections, the asserted product `identity_text` must
+equal `selected.source.record.exact_description` exactly, as must the copied
+binding description. No trimming, case folding, punctuation or Unicode
+normalization, substring, or semantic match substitutes for this equality.
 Contradicted, absent, generic, unrelated-record, or preparation-only evidence
 cannot establish acceptance. Missing formulation or market evidence is not
 inferred; that source stays pending or rejected. No real Branded release or

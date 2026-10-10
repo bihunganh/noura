@@ -319,7 +319,7 @@ Map<String, Object?> _document(List<Map<String, Object?>> entries) => {
     ..['json_root'] = 'BrandedFoods'
     ..['brand_owner'] = 'TEST ONLY manufacturer'
     ..['brand_name'] = 'TEST ONLY Brand'
-    ..['product_description'] = 'TEST ONLY product c41'
+    ..['product_description'] = 'TEST ONLY Brand TEST ONLY product c41'
     ..['product_code'] = 'TEST-ONLY-41'
     ..['brand_retained'] = true
     ..['generic_proxy'] = false;
@@ -375,7 +375,10 @@ Map<String, Object?> _document(List<Map<String, Object?>> entries) => {
     'dimensions': {
       'manufacturer': dimension('TEST ONLY manufacturer', 'brandOwner'),
       'brand': dimension('TEST ONLY Brand', 'brandName'),
-      'product': dimension('TEST ONLY product c41', 'description'),
+      'product': dimension(
+        'TEST ONLY Brand TEST ONLY product c41',
+        'description',
+      ),
       'formulation': dimension('TEST ONLY formulation v1', 'ingredients'),
       'market': dimension('TEST ONLY US market', 'marketCountry'),
     },
@@ -495,6 +498,7 @@ void main() {
       void Function(Map<String, Object?>) mutate,
       String code, {
       bool schemaInvalid = false,
+      String? expectedPath,
     }) async {
       final fixture = _brandedFixture('2026-04');
       final document = _copy(fixture.document);
@@ -511,6 +515,13 @@ void main() {
       final first = _check([fixture.candidateRaw], document);
       final second = _check([fixture.candidateRaw], document);
       expect(_codes(first), contains(code), reason: name);
+      if (expectedPath != null) {
+        expect(
+          first.diagnostics.where((d) => d.code == code).map((d) => d.path),
+          contains(expectedPath),
+          reason: name,
+        );
+      }
       expect(
         first.diagnostics.map((d) => '${d.code}:${d.path}').toList(),
         second.diagnostics.map((d) => '${d.code}:${d.path}').toList(),
@@ -532,6 +543,115 @@ void main() {
       Map<String, Object?> document,
       String name,
     ) => _field(_field(identity(document), 'dimensions'), name);
+
+    const productPath =
+        '/sources/0/entries/0/branded_exact_identity/dimensions/product/identity_text';
+    const copiedDescriptionPath =
+        '/sources/0/entries/0/branded_exact_identity/binding/selected_record/exact_description';
+    test(
+      'audit mutation: copied and selected descriptions disagree with product',
+      () async {
+        await rejectsIdentity(
+          'both record descriptions changed',
+          (d) {
+            final entry = _first(d);
+            _field(
+              _field(_field(entry, 'selected'), 'source'),
+              'record',
+            )['exact_description'] = 'TEST ONLY unrelated canned tomatoes';
+            _field(
+              _field(identity(d), 'binding'),
+              'selected_record',
+            )['exact_description'] = 'TEST ONLY unrelated canned tomatoes';
+          },
+          'branded.product_record_mismatch',
+          expectedPath: productPath,
+        );
+      },
+    );
+    test('copied description alone cannot override selected record', () async {
+      await rejectsIdentity(
+        'copied description changed',
+        (d) => _field(
+          _field(identity(d), 'binding'),
+          'selected_record',
+        )['exact_description'] = 'TEST ONLY unrelated canned tomatoes',
+        'branded.record_binding_mismatch',
+        expectedPath: copiedDescriptionPath,
+      );
+    });
+    test('authoritative description alone invalidates both bindings', () async {
+      final fixture = _brandedFixture('2026-04');
+      final document = _copy(fixture.document);
+      _field(
+        _field(_field(_first(document), 'selected'), 'source'),
+        'record',
+      )['exact_description'] = 'TEST ONLY unrelated canned tomatoes';
+      schema.validate(document);
+      final first = _check([fixture.candidateRaw], document);
+      final second = _check([fixture.candidateRaw], document);
+      expect(
+        first.diagnostics.map((d) => (d.code, d.path)).toList(),
+        second.diagnostics.map((d) => (d.code, d.path)).toList(),
+      );
+      expect(
+        first.diagnostics.map((d) => (d.code, d.path)),
+        contains(('branded.product_record_mismatch', productPath)),
+      );
+      expect(
+        first.diagnostics.map((d) => (d.code, d.path)),
+        contains(('branded.record_binding_mismatch', copiedDescriptionPath)),
+      );
+      _expectPathsResolve(
+        first,
+        [jsonDecode(fixture.candidateRaw)],
+        [document],
+      );
+      final cli = await _runCli(fixture.candidateRaw, document);
+      expect(cli.exitCode, 1);
+      expect(cli.stdout, contains('branded.product_record_mismatch'));
+    });
+    for (final (name, value) in <(String, String)>[
+      ('case', 'TEST ONLY BRAND TEST ONLY product c41'),
+      ('punctuation', 'TEST ONLY Brand, TEST ONLY product c41'),
+      ('generic substring', 'TEST ONLY product c41'),
+    ]) {
+      test(
+        'product $name difference fails exact selected-record binding',
+        () async {
+          await rejectsIdentity(
+            name,
+            (d) => dimension(d, 'product')['identity_text'] = value,
+            'branded.product_record_mismatch',
+            expectedPath: productPath,
+          );
+        },
+      );
+    }
+    test(
+      'Unicode composition difference fails exact selected-record binding',
+      () async {
+        await rejectsIdentity(
+          'Unicode composition',
+          (d) {
+            final entry = _first(d);
+            const composed = 'TEST ONLY Brand caf\u00e9 product';
+            _field(
+              _field(_field(entry, 'selected'), 'source'),
+              'record',
+            )['exact_description'] = composed;
+            _field(
+              _field(identity(d), 'binding'),
+              'selected_record',
+            )['exact_description'] = composed;
+            dimension(d, 'product')['identity_text'] =
+                'TEST ONLY Brand cafe\u0301 product';
+          },
+          'branded.product_record_mismatch',
+          expectedPath: productPath,
+        );
+      },
+    );
 
     test('accepted Branded cannot rely on preparation alone', () async {
       await rejectsIdentity(
@@ -600,6 +720,20 @@ void main() {
           (d) => dimension(d, name)['record_locator'] =
               '/BrandedFoods/41/preparation',
           'branded.identity_record_mismatch',
+        );
+      });
+    }
+    for (final (name, value) in <(String, String)>[
+      ('leading whitespace', ' TEST ONLY Brand TEST ONLY product c41'),
+      ('trailing whitespace', 'TEST ONLY Brand TEST ONLY product c41 '),
+    ]) {
+      test('product $name is rejected before acceptance', () async {
+        await rejectsIdentity(
+          name,
+          (d) => dimension(d, 'product')['identity_text'] = value,
+          'schema.invalid',
+          schemaInvalid: true,
+          expectedPath: '/sources/0',
         );
       });
     }
