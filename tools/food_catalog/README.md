@@ -17,6 +17,96 @@ Supply every file path explicitly from this package directory:
 dart run bin/validate_expansion_research_contract.dart --candidate <candidate.json> --source-selection <source.json> --candidate-schema ../../data/food_catalog/research/expansion_v1/candidate_spec.v1.schema.json --source-schema ../../data/food_catalog/research/expansion_v1/source_selection.v1.schema.json --recipe-schema ../../data/food_catalog/research/expansion_v1/recipe_evidence.v1.schema.json --manufacturer-schema ../../data/food_catalog/research/expansion_v1/manufacturer_label_evidence.v1.schema.json [--recipe <recipe.json>] [--manufacturer <label.json>] [--survey-approval-artifact <approval.json> --survey-approval-repository-path <repo-relative-path>]
 ```
 
+The command above preserves the historical v1 contract. All new expansion
+source-selection evidence must explicitly supply
+`source_selection.v2.schema.json` via `--source-schema` and a v2 batch document
+via `--source-selection`; `--candidate` must explicitly supply the matching
+candidate document. V2 binds candidate ID, number, key, group, identities,
+review, and document SHA-256; validates rejected alternatives and cross-entry
+source conflicts; and records nutrient-identifier presence without nutrient
+amounts. It also checks preparation, edible basis, qualifiers, risks, and
+distinct source-selection and batch review. These checks are research-only and
+do not approve nutrient values, manifest population, publication, or import.
+No real v2 source batch is committed in this milestone.
+
+V2 `exact_match` compares `candidate_required` and `selected_record` with
+exact Dart string equality: no trimming, case folding, translation, synonym
+matching, or other canonicalization. `acceptable_unspecified` requires the
+literal `unspecified` on the candidate or selected-record side, evidence naming
+that side (`candidate requirement unspecified` or `selected record
+unspecified`), and a nonempty `unspecified_states` list for edible basis.
+An unspecified selected edible basis cannot assert included/excluded materials;
+an exact match cannot retain unspecified edible states.
+Included and excluded edible-material claims cannot overlap. Contradictions
+produce `preparation.exact_match_inconsistent`,
+`edible_basis.exact_match_inconsistent`, the corresponding
+`*.unspecified_inconsistent`, or `edible_basis.material_conflict` at the
+conflicting field or enclosing object.
+
+Each non-null `food_nutrient_row_id` is unique within one selected source
+record; null can repeat where the source has no row ID. IDs are not compared
+across records or archives, whose ID spaces are not governed as shared here.
+The later duplicate row receives `nutrient_presence.row_id_duplicate`.
+Candidate numbers and proposed keys also have cross-entry uniqueness checks.
+
+V2 USDA Branded archives require a canonical ASCII `YYYY-MM` or valid
+Gregorian `YYYY-MM-DD` release and the exact filename
+`FoodData_Central_branded_food_json_<release>.zip`. The URL must be the
+unencoded, port-free, query-free HTTPS USDA `fdc-datasets` path containing
+that exact filename. The validator binds the release, release month, filename,
+URL, Branded record locator, and the independently reviewed archive's byte
+count, digest, root, record pointer, and FDC ID. Moving names such as
+`latest.zip` are invalid even when the fields agree. Branded diagnostics use
+`branded.release_noncanonical`, `branded.release_calendar_invalid`,
+`branded.archive_filename_unqualified`, `branded.archive_family_mismatch`,
+`branded.archive_release_mismatch`, `branded.archive_url_invalid`,
+`branded.archive_url_filename_mismatch`,
+`branded.selected_record_release_mismatch`,
+`branded.record_locator_mismatch`, and `branded.reviewed_archive_mismatch` at
+the offending field or its existing enclosing review object. This rule does
+not approve any real Branded release or product.
+
+Accepted Branded entries additionally require `branded_exact_identity` with
+five record-supported dimensions: `manufacturer`, `brand`, `product`,
+`formulation`, and `market`. Each has `identity_text`,
+`selected_record_text`, `record_locator`, and `evidence`; the locator must
+identify the corresponding field under the selected Branded record, and the
+evidence must name its FDC ID and exact selected-record text. The closed
+binding duplicates the full candidate binding, selected record, selected
+brand-owner/name/product/code, archive identity, and complete source review;
+its independent reviewer and timestamp must match the accepted source review.
+The product `identity_text` and copied binding description must each equal the
+authoritative selected record's `exact_description` byte-for-byte; no
+normalization or substring match is permitted. Pending Branded entries may omit
+the block. These diagnostics point to existing submitted fields or enclosing
+objects (RFC 6901), in deterministic code/path order:
+
+- `branded.identity_missing`: absent, null, or blank identity block/dimension/field;
+- `branded.identity_contradicted`: a required dimension is not record-supported;
+- `branded.identity_mismatch`: dimension text differs from selected-record text or exposed brand/product field;
+- `branded.identity_record_mismatch`: dimension locator is outside the selected record or points to the wrong field;
+- `branded.identity_evidence_unsupported`: evidence lacks the exact record text or FDC ID;
+- `branded.candidate_binding_mismatch`: candidate binding differs;
+- `branded.record_binding_mismatch`: selected FDC record binding differs;
+- `branded.product_record_mismatch`: asserted product identity differs from the authoritative selected record description;
+- `branded.source_binding_mismatch`: brand/product or archive binding differs;
+- `branded.review_binding_mismatch`: independent reviewer or timestamp differs; and
+- `branded.generic_product_proxy`: candidate identity does not retain the exact brand/product identity.
+
+Branded identity evidence and independent-review narratives also undergo the
+v2 nutrient-quantity scan; product identity text is not treated as a nutrient
+value field.
+
+V2 narrative evidence cannot carry nutrient quantities. The bounded English
+policy rejects signed/decimal/fraction/exponent or spelled-number quantities
+paired with mass, energy, or percent units (including g, mg, micrograms, kg,
+kcal, cal, kJ, joules, oz, lb and `%`), as well as nutrient or amount terms
+paired with a numeric token. It permits qualitative wording such as `protein
+identifier present`. Only designated rationale, evidence, disposition, note,
+material, qualifier, risk, and review fields are scanned; structured FDC IDs,
+nutrient IDs, row IDs, dates, hashes, and archive sizes are not. Violations
+receive `nutrient_presence.quantity_in_narrative` at the exact text field.
+
 Use `--recipe` for a NOURA recipe source, `--manufacturer` for a manufacturer
 label source, and both Survey approval flags for Survey/FNDDS. The repository
 path must match the source selection's approval binding; the artifact file is
