@@ -1,0 +1,2387 @@
+{
+  "format": "noura.expansion_source_selection_batch",
+  "format_version": 2,
+  "contract_version": "source-selection-v2",
+  "research_specification": "coverage-expansion-v1",
+  "document_id": "source-selection:batch-01-research",
+  "batch_id": "batch_01",
+  "created_at": "2026-10-10T18:13:58Z",
+  "retrieved_on": "2026-10-10",
+  "entries": [
+    {
+      "candidate_binding": {
+        "candidate_id": "c41",
+        "candidate_number": 41,
+        "proposed_key": "starter-v1-c41",
+        "coverage_group": "fitness_basic",
+        "candidate_identity": {
+          "vietnamese_name": "Đậu lăng hạt khô, luộc chín, không muối",
+          "english_name": "Lentils, mature seeds, cooked, boiled, without salt"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_sr_legacy",
+          "release": "April 2018",
+          "release_date": "2018-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_bytes": 13456312,
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "json_root": "SRLegacyFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "172421",
+            "exact_description": "Lentils, mature seeds, cooked, boiled, without salt",
+            "publication_date": "2019-04-01",
+            "record_pointer": "/SRLegacyFoods/4909"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned SR Legacy record Lentils, mature seeds, cooked, boiled, without salt is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:172420",
+          "fdc_id": "172420",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Lentils, raw",
+          "record_locator": "/SRLegacyFoods/4908",
+          "reason_code": "wrong_preparation",
+          "disposition": "Raw lentils do not retain the required boiled cooked state.",
+          "mismatch_fields": [
+            "preparation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:175254",
+          "fdc_id": "175254",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Lentils, mature seeds, cooked, boiled, with salt",
+          "record_locator": "/SRLegacyFoods/7742",
+          "reason_code": "wrong_salt_state",
+          "disposition": "The cooked boiled alternative explicitly adds salt.",
+          "mismatch_fields": [
+            "salt_state"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_foundation",
+          "identifier": "fdc:2644283",
+          "fdc_id": "2644283",
+          "dataset_type": "Foundation",
+          "release": "April 2026",
+          "exact_description": "Lentils, dry",
+          "record_locator": "/FoundationFoods/236",
+          "reason_code": "wrong_preparation",
+          "disposition": "Dry lentils cannot stand in for the cooked edible basis.",
+          "mismatch_fields": [
+            "preparation"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "1693807",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/4909/foodNutrients/37"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "1693834",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/4909/foodNutrients/64"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "1693799",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/4909/foodNutrients/29"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "1008",
+            "food_nutrient_row_id": "1693800",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/SRLegacyFoods/4909/foodNutrients/30"
+          }
+        ],
+        "energy_row_set": "1008_only",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Mature lentil seeds; cooked by boiling without salt. Variety and water uptake unspecified. Do not infer seasoning, canning, fortification, cultivar, grade, trim, formulation, or brand.",
+        "selected_record": "Mature lentil seeds; cooked by boiling without salt. Variety and water uptake unspecified. Do not infer seasoning, canning, fortification, cultivar, grade, trim, formulation, or brand.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Lentils, mature seeds, cooked, boiled, without salt. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/4909/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Edible cooked lentil seeds by mass; cooking liquid excluded. Water uptake remains unspecified pending material evidence.",
+        "selected_record": "Edible cooked lentil seeds by mass; cooking liquid excluded. Water uptake remains unspecified pending material evidence.",
+        "included_materials": [
+          "edible cooked lentil seeds"
+        ],
+        "excluded_materials": [
+          "separate cooking liquid"
+        ],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Lentils, mature seeds, cooked, boiled, without salt. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/4909/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "preparation",
+          "candidate_required": true,
+          "candidate_statement": "Mature lentil seeds cooked by boiling",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Lentils, mature seeds, cooked, boiled, without salt. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/4909/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "salt_state",
+          "candidate_required": true,
+          "candidate_statement": "Without salt",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Lentils, mature seeds, cooked, boiled, without salt. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/4909/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "variety_cultivar",
+          "candidate_required": false,
+          "candidate_statement": "Variety is unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Lentils, mature seeds, cooked, boiled, without salt. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/4909/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "water.uptake",
+            "severity": "non_blocking",
+            "affected_field": "Cooked seed mass",
+            "description": "Water uptake is not specified by the selected description; no dry-to-cooked conversion is established.",
+            "blocking_stage": "nutrient_curation",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "liquid.exclusion",
+            "severity": "non_blocking",
+            "affected_field": "Edible material",
+            "description": "The selected food describes cooked seeds rather than a soup; separate cooking-liquid handling needs independent material review.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 172421; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c42",
+        "candidate_number": 42,
+        "proposed_key": "starter-v1-c42",
+        "coverage_group": "fitness_basic",
+        "candidate_identity": {
+          "vietnamese_name": "Đậu gà hạt khô, luộc chín, không muối",
+          "english_name": "Chickpeas, mature seeds, cooked, boiled, without salt"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_sr_legacy",
+          "release": "April 2018",
+          "release_date": "2018-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_bytes": 13456312,
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "json_root": "SRLegacyFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "173757",
+            "exact_description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+            "publication_date": "2019-04-01",
+            "record_pointer": "/SRLegacyFoods/6245"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned SR Legacy record Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:173756",
+          "fdc_id": "173756",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+          "record_locator": "/SRLegacyFoods/6244",
+          "reason_code": "wrong_preparation",
+          "disposition": "Raw mature seeds lack the required boiled cooked state.",
+          "mismatch_fields": [
+            "preparation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:173799",
+          "fdc_id": "173799",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, with salt",
+          "record_locator": "/SRLegacyFoods/6287",
+          "reason_code": "wrong_salt_state",
+          "disposition": "The cooked boiled alternative explicitly adds salt.",
+          "mismatch_fields": [
+            "salt_state"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:173800",
+          "fdc_id": "173800",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
+          "record_locator": "/SRLegacyFoods/6288",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Canned drained solids are not equivalent to boiled non-canned chickpeas.",
+          "mismatch_fields": [
+            "processing"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_foundation",
+          "identifier": "fdc:2644288",
+          "fdc_id": "2644288",
+          "dataset_type": "Foundation",
+          "release": "April 2026",
+          "exact_description": "Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed",
+          "record_locator": "/FoundationFoods/241",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Canned sodium-added chickpeas do not establish the required non-canned no-salt state.",
+          "mismatch_fields": [
+            "processing",
+            "salt_state"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "1804186",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/6245/foodNutrients/69"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "1804172",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/6245/foodNutrients/55"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "1804149",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/6245/foodNutrients/32"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "1008",
+            "food_nutrient_row_id": "1804150",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/SRLegacyFoods/6245/foodNutrients/33"
+          }
+        ],
+        "energy_row_set": "1008_only",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Mature chickpea seeds, boiled without salt; not canned or seasoned. Variety and water uptake unspecified; fortification, cultivar, grade, trim, formulation, and brand unspecified.",
+        "selected_record": "Mature chickpea seeds, boiled without salt; not canned or seasoned. Variety and water uptake unspecified; fortification, cultivar, grade, trim, formulation, and brand unspecified.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/6245/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Edible cooked chickpea seeds by mass, not canning liquid or a seasoned dish. Water uptake remains unspecified pending material evidence.",
+        "selected_record": "Edible cooked chickpea seeds by mass, not canning liquid or a seasoned dish. Water uptake remains unspecified pending material evidence.",
+        "included_materials": [
+          "edible cooked chickpea seeds"
+        ],
+        "excluded_materials": [
+          "canning liquid",
+          "seasoned dish"
+        ],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/6245/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "preparation",
+          "candidate_required": true,
+          "candidate_statement": "Mature chickpea seeds cooked by boiling",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/6245/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "salt_state",
+          "candidate_required": true,
+          "candidate_statement": "Without salt",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/6245/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "processing",
+          "candidate_required": true,
+          "candidate_statement": "Not canned or seasoned",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/6245/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "water.uptake",
+            "severity": "non_blocking",
+            "affected_field": "Cooked seed mass",
+            "description": "Water uptake and a dry-to-cooked conversion are not established by the record.",
+            "blocking_stage": "nutrient_curation",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "liquid.exclusion",
+            "severity": "non_blocking",
+            "affected_field": "Edible material",
+            "description": "Only the cooked seed identity is selected; separate cooking or canning liquid needs independent material review.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 173757; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c43",
+        "candidate_number": 43,
+        "proposed_key": "starter-v1-c43",
+        "coverage_group": "fitness_basic",
+        "candidate_identity": {
+          "vietnamese_name": "Cá tuyết Đại Tây Dương, nấu chín bằng nhiệt khô",
+          "english_name": "Atlantic cod, cooked, dry heat"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_sr_legacy",
+          "release": "April 2018",
+          "release_date": "2018-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_bytes": 13456312,
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "json_root": "SRLegacyFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "171956",
+            "exact_description": "Fish, cod, Atlantic, cooked, dry heat",
+            "publication_date": "2019-04-01",
+            "record_pointer": "/SRLegacyFoods/4444"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned SR Legacy record Fish, cod, Atlantic, cooked, dry heat is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:171955",
+          "fdc_id": "171955",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Fish, cod, Atlantic, raw",
+          "record_locator": "/SRLegacyFoods/4443",
+          "reason_code": "wrong_preparation",
+          "disposition": "Raw Atlantic cod lacks dry-heat cooking.",
+          "mismatch_fields": [
+            "preparation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_foundation",
+          "identifier": "fdc:2684444",
+          "fdc_id": "2684444",
+          "dataset_type": "Foundation",
+          "release": "April 2026",
+          "exact_description": "Fish, cod, Atlantic, wild caught, raw",
+          "record_locator": "/FoundationFoods/267",
+          "reason_code": "wrong_preparation",
+          "disposition": "The Foundation Atlantic cod record is explicitly raw.",
+          "mismatch_fields": [
+            "preparation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:174189",
+          "fdc_id": "174189",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Fish, cod, Atlantic, canned, solids and liquid",
+          "record_locator": "/SRLegacyFoods/6677",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Canned cod with liquid is not the dry-heat cooked food.",
+          "mismatch_fields": [
+            "processing",
+            "edible_material"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "1653526",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/4444/foodNutrients/56"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "1653497",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/4444/foodNutrients/27"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "1653498",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/4444/foodNutrients/28"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "1008",
+            "food_nutrient_row_id": "1653493",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/SRLegacyFoods/4444/foodNutrients/23"
+          }
+        ],
+        "energy_row_set": "1008_only",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Atlantic cod cooked using dry heat; no batter or breading. No fillet claim. Skin, trim, salt, and added fat unspecified pending exact material evidence; fortification, cultivar, grade, formulation, and brand unspecified.",
+        "selected_record": "Atlantic cod cooked using dry heat; no batter or breading. No fillet claim. Skin, trim, salt, and added fat unspecified pending exact material evidence; fortification, cultivar, grade, formulation, and brand unspecified.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Fish, cod, Atlantic, cooked, dry heat. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/4444/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Edible cooked Atlantic cod material by mass. Do not assume skin removal, fillet-only material, or a specific trim until later evidence establishes it.",
+        "selected_record": "Edible cooked Atlantic cod material by mass. Do not assume skin removal, fillet-only material, or a specific trim until later evidence establishes it.",
+        "included_materials": [
+          "edible cooked Atlantic cod"
+        ],
+        "excluded_materials": [],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Fish, cod, Atlantic, cooked, dry heat. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/4444/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "species",
+          "candidate_required": true,
+          "candidate_statement": "Atlantic cod",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Fish, cod, Atlantic, cooked, dry heat. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/4444/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "preparation",
+          "candidate_required": true,
+          "candidate_statement": "Cooked using dry heat",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Fish, cod, Atlantic, cooked, dry heat. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/4444/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "skin",
+          "candidate_required": false,
+          "candidate_statement": "Skin state is unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Fish, cod, Atlantic, cooked, dry heat. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/4444/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "trim",
+          "candidate_required": false,
+          "candidate_statement": "Fillet and trim states are unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Fish, cod, Atlantic, cooked, dry heat. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/4444/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "skin.trim",
+            "severity": "non_blocking",
+            "affected_field": "Edible material",
+            "description": "The source description does not establish skin, fillet, bone, or trim state.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "added.fat",
+            "severity": "non_blocking",
+            "affected_field": "Preparation",
+            "description": "Added fat and salt are not specified; the dry-heat description alone does not establish their absence.",
+            "blocking_stage": "nutrient_curation",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 171956; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c44",
+        "candidate_number": 44,
+        "proposed_key": "starter-v1-c44",
+        "coverage_group": "fitness_basic",
+        "candidate_identity": {
+          "vietnamese_name": "Hạnh nhân nguyên hạt, sống",
+          "english_name": "Almonds, whole, raw"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_foundation",
+          "release": "April 2026",
+          "release_date": "2026-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+          "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+          "archive_bytes": 469303,
+          "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+          "json_root": "FoundationFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "2346393",
+            "exact_description": "Nuts, almonds, whole, raw",
+            "publication_date": "2022-10-28",
+            "record_pointer": "/FoundationFoods/186"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "Foundation",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned Foundation record Nuts, almonds, whole, raw is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_foundation",
+          "identifier": "fdc:323294",
+          "fdc_id": "323294",
+          "dataset_type": "Foundation",
+          "release": "April 2026",
+          "exact_description": "Nuts, almonds, dry roasted, with salt added",
+          "record_locator": "/FoundationFoods/4",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Dry-roasted salted almonds are not whole raw almonds.",
+          "mismatch_fields": [
+            "processing",
+            "salt_state"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:170568",
+          "fdc_id": "170568",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Nuts, almonds, blanched",
+          "record_locator": "/SRLegacyFoods/3056",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Blanched almonds cannot establish the whole raw skin basis.",
+          "mismatch_fields": [
+            "processing",
+            "skin"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:168596",
+          "fdc_id": "168596",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Nuts, almonds, dry roasted, with salt added",
+          "record_locator": "/SRLegacyFoods/1084",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Dry-roasted salted almonds contradict the raw unseasoned identity.",
+          "mismatch_fields": [
+            "processing",
+            "salt_state"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "28912792",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/FoundationFoods/186/foodNutrients/39"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "28912599",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/FoundationFoods/186/foodNutrients/28"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "28912793",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/FoundationFoods/186/foodNutrients/38"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "2047",
+            "food_nutrient_row_id": "28912794",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/FoundationFoods/186/foodNutrients/40"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "2048",
+            "food_nutrient_row_id": "28912795",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/FoundationFoods/186/foodNutrients/41"
+          }
+        ],
+        "energy_row_set": "2047_and_2048",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Whole raw almonds, not roasted, salted, flavored, or otherwise processed. Cultivar unspecified; skin retained or unspecified according to later exact evidence. Fortification, grade, trim, formulation, and brand unspecified.",
+        "selected_record": "Whole raw almonds, not roasted, salted, flavored, or otherwise processed. Cultivar unspecified; skin retained or unspecified according to later exact evidence. Fortification, grade, trim, formulation, and brand unspecified.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Nuts, almonds, whole, raw. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/FoundationFoods/186/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Whole edible raw almond kernels by mass, shell excluded. Skin basis must be confirmed by later exact evidence, not inferred here.",
+        "selected_record": "Whole edible raw almond kernels by mass, shell excluded. Skin basis must be confirmed by later exact evidence, not inferred here.",
+        "included_materials": [
+          "whole edible raw almond kernels"
+        ],
+        "excluded_materials": [
+          "shell"
+        ],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Nuts, almonds, whole, raw. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/FoundationFoods/186/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "processing",
+          "candidate_required": true,
+          "candidate_statement": "Whole raw almonds",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Nuts, almonds, whole, raw. No broader state is inferred.",
+          "record_locator": "/FoundationFoods/186/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "salt_state",
+          "candidate_required": true,
+          "candidate_statement": "No salted or roasted claim",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Nuts, almonds, whole, raw. No broader state is inferred.",
+          "record_locator": "/FoundationFoods/186/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "skin",
+          "candidate_required": false,
+          "candidate_statement": "Kernel skin basis needs later review",
+          "state": "deferred_risk",
+          "source_evidence": "Pinned record description: Nuts, almonds, whole, raw. No broader state is inferred.",
+          "record_locator": "/FoundationFoods/186/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "energy.dual_identifiers",
+            "severity": "non_blocking",
+            "affected_field": "Energy identifier presence",
+            "description": "Both eligible energy identifiers occur in the pinned record; later curation must decide the canonical energy value.",
+            "blocking_stage": "nutrient_curation",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "kernel.skin",
+            "severity": "non_blocking",
+            "affected_field": "Edible material",
+            "description": "Whole kernel and shell exclusion are selected, while the kernel skin basis requires later exact material review.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "portion.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Logging form",
+            "description": "No handful, serving, or household portion is approved; only weighed edible mass is in scope.",
+            "blocking_stage": "manifest_population",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 2346393; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c45",
+        "candidate_number": 45,
+        "proposed_key": "starter-v1-c45",
+        "coverage_group": "fitness_basic",
+        "candidate_identity": {
+          "vietnamese_name": "Dâu tây tươi",
+          "english_name": "Strawberries, raw"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_foundation",
+          "release": "April 2026",
+          "release_date": "2026-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+          "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+          "archive_bytes": 469303,
+          "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+          "json_root": "FoundationFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "2346409",
+            "exact_description": "Strawberries, raw",
+            "publication_date": "2022-10-28",
+            "record_pointer": "/FoundationFoods/202"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "Foundation",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned Foundation record Strawberries, raw is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:167762",
+          "fdc_id": "167762",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Strawberries, raw",
+          "record_locator": "/SRLegacyFoods/250",
+          "reason_code": "superseded_by_higher_priority_exact_record",
+          "disposition": "The later pinned Foundation record provides the same raw strawberry identity and is preferred for research.",
+          "mismatch_fields": [
+            "source_priority"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:168173",
+          "fdc_id": "168173",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Strawberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)",
+          "record_locator": "/SRLegacyFoods/661",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Frozen strawberries cannot stand in for fresh raw fruit.",
+          "mismatch_fields": [
+            "processing"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:168172",
+          "fdc_id": "168172",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Strawberries, canned, heavy syrup pack, solids and liquids",
+          "record_locator": "/SRLegacyFoods/660",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Canned syrup-pack strawberries are not fresh raw fruit.",
+          "mismatch_fields": [
+            "processing",
+            "formulation"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "28912863",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/FoundationFoods/202/foodNutrients/26"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "28912224",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/FoundationFoods/202/foodNutrients/16"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "28912864",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/FoundationFoods/202/foodNutrients/25"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "2047",
+            "food_nutrient_row_id": "28912865",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/FoundationFoods/202/foodNutrients/27"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "2048",
+            "food_nutrient_row_id": "28912866",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/FoundationFoods/202/foodNutrients/28"
+          }
+        ],
+        "energy_row_set": "2047_and_2048",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Fresh raw strawberries, not frozen, canned, sweetened, dried, or prepared. Cultivar unspecified; fortification, grade, trim, formulation, and brand unspecified.",
+        "selected_record": "Fresh raw strawberries, not frozen, canned, sweetened, dried, or prepared. Cultivar unspecified; fortification, grade, trim, formulation, and brand unspecified.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Strawberries, raw. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/FoundationFoods/202/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Raw fresh strawberry edible fruit by mass. Exclude non-edible calyx only to the extent later edible-basis evidence establishes it; do not silently assume a trimming yield.",
+        "selected_record": "Raw fresh strawberry edible fruit by mass. Exclude non-edible calyx only to the extent later edible-basis evidence establishes it; do not silently assume a trimming yield.",
+        "included_materials": [
+          "raw fresh strawberry edible fruit"
+        ],
+        "excluded_materials": [],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Strawberries, raw. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/FoundationFoods/202/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "processing",
+          "candidate_required": true,
+          "candidate_statement": "Fresh raw strawberries",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Strawberries, raw. No broader state is inferred.",
+          "record_locator": "/FoundationFoods/202/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "trim",
+          "candidate_required": false,
+          "candidate_statement": "Calyx trimming is not established",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Strawberries, raw. No broader state is inferred.",
+          "record_locator": "/FoundationFoods/202/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "energy.dual_identifiers",
+            "severity": "non_blocking",
+            "affected_field": "Energy identifier presence",
+            "description": "Both eligible energy identifiers occur in the pinned record; later curation must decide the canonical energy value.",
+            "blocking_stage": "nutrient_curation",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "calyx.trim",
+            "severity": "non_blocking",
+            "affected_field": "Edible material",
+            "description": "The archive description does not establish the calyx trimming yield or a berry-count basis.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "portion.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Logging form",
+            "description": "No berry or cup default is approved; only weighed edible mass is in scope.",
+            "blocking_stage": "manifest_population",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 2346409; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c46",
+        "candidate_number": 46,
+        "proposed_key": "starter-v1-c46",
+        "coverage_group": "fitness_basic",
+        "candidate_identity": {
+          "vietnamese_name": "Bí ngòi cả vỏ, sống",
+          "english_name": "Squash, summer, zucchini, includes skin, raw"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_sr_legacy",
+          "release": "April 2018",
+          "release_date": "2018-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_bytes": 13456312,
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "json_root": "SRLegacyFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "169291",
+            "exact_description": "Squash, summer, zucchini, includes skin, raw",
+            "publication_date": "2019-04-01",
+            "record_pointer": "/SRLegacyFoods/1779"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned SR Legacy record Squash, summer, zucchini, includes skin, raw is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:169292",
+          "fdc_id": "169292",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt",
+          "record_locator": "/SRLegacyFoods/1780",
+          "reason_code": "wrong_preparation",
+          "disposition": "Boiled drained zucchini is not raw zucchini.",
+          "mismatch_fields": [
+            "preparation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:168469",
+          "fdc_id": "168469",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Squash, summer, zucchini, includes skin, frozen, unprepared",
+          "record_locator": "/SRLegacyFoods/957",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Frozen unprepared zucchini does not establish a fresh raw state.",
+          "mismatch_fields": [
+            "processing"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:168471",
+          "fdc_id": "168471",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Squash, summer, zucchini, italian style, canned",
+          "record_locator": "/SRLegacyFoods/959",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Canned Italian-style zucchini is not the requested raw generic vegetable.",
+          "mismatch_fields": [
+            "processing",
+            "formulation"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "1430596",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/1779/foodNutrients/62"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "1430544",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/1779/foodNutrients/10"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "1430545",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/1779/foodNutrients/11"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "1008",
+            "food_nutrient_row_id": "1430546",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/SRLegacyFoods/1779/foodNutrients/12"
+          }
+        ],
+        "energy_row_set": "1008_only",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Summer squash zucchini, raw, skin included. Cultivar unspecified. Seed, stem, and trimming states unspecified until evidence supports them; salt, fortification, grade, formulation, and brand unspecified.",
+        "selected_record": "Summer squash zucchini, raw, skin included. Cultivar unspecified. Seed, stem, and trimming states unspecified until evidence supports them; salt, fortification, grade, formulation, and brand unspecified.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Squash, summer, zucchini, includes skin, raw. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/1779/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Raw zucchini material with skin included, weighed by edible mass. Do not assert seed, stem, or core exclusion without later edible-basis evidence.",
+        "selected_record": "Raw zucchini material with skin included, weighed by edible mass. Do not assert seed, stem, or core exclusion without later edible-basis evidence.",
+        "included_materials": [
+          "raw zucchini flesh",
+          "included zucchini skin"
+        ],
+        "excluded_materials": [],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Squash, summer, zucchini, includes skin, raw. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/1779/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "species",
+          "candidate_required": true,
+          "candidate_statement": "Summer squash zucchini",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Squash, summer, zucchini, includes skin, raw. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/1779/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "skin",
+          "candidate_required": true,
+          "candidate_statement": "Skin included",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Squash, summer, zucchini, includes skin, raw. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/1779/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "preparation",
+          "candidate_required": true,
+          "candidate_statement": "Raw",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Squash, summer, zucchini, includes skin, raw. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/1779/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "trim",
+          "candidate_required": false,
+          "candidate_statement": "Seed, stem, and end trimming remain unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Squash, summer, zucchini, includes skin, raw. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/1779/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "cultivar.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Variety",
+            "description": "Cultivar is not identified by the record and must not be inferred.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "trim.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Edible material",
+            "description": "Seed, stem, core, and end trimming are not established despite explicit skin inclusion.",
+            "blocking_stage": "nutrient_curation",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 169291; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c47",
+        "candidate_number": 47,
+        "proposed_key": "starter-v1-c47",
+        "coverage_group": "fitness_basic",
+        "candidate_identity": {
+          "vietnamese_name": "Ớt chuông đỏ, sống",
+          "english_name": "Peppers, sweet, red, raw"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_sr_legacy",
+          "release": "April 2018",
+          "release_date": "2018-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_bytes": 13456312,
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "json_root": "SRLegacyFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "170108",
+            "exact_description": "Peppers, sweet, red, raw",
+            "publication_date": "2019-04-01",
+            "record_pointer": "/SRLegacyFoods/2596"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned SR Legacy record Peppers, sweet, red, raw is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:170110",
+          "fdc_id": "170110",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Peppers, sweet, red, cooked, boiled, drained, without salt",
+          "record_locator": "/SRLegacyFoods/2598",
+          "reason_code": "wrong_preparation",
+          "disposition": "Boiled drained red sweet pepper is not raw.",
+          "mismatch_fields": [
+            "preparation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:168547",
+          "fdc_id": "168547",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Peppers, sweet, red, frozen, chopped, unprepared",
+          "record_locator": "/SRLegacyFoods/1035",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Frozen chopped red sweet pepper is not the selected raw food.",
+          "mismatch_fields": [
+            "processing"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:168546",
+          "fdc_id": "168546",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Peppers, sweet, red, canned, solids and liquids",
+          "record_locator": "/SRLegacyFoods/1034",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Canned pepper with liquid is not the raw red sweet pepper.",
+          "mismatch_fields": [
+            "processing"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "1495577",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/2596/foodNutrients/100"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "1495591",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/2596/foodNutrients/114"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "1495551",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/2596/foodNutrients/74"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "1008",
+            "food_nutrient_row_id": "1495485",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/SRLegacyFoods/2596/foodNutrients/8"
+          }
+        ],
+        "energy_row_set": "1008_only",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Red sweet/bell pepper, raw, not hot/chili pepper. Cultivar unspecified; seed, core, and stem states unspecified pending evidence. Salt, fortification, grade, trim, formulation, and brand unspecified.",
+        "selected_record": "Red sweet/bell pepper, raw, not hot/chili pepper. Cultivar unspecified; seed, core, and stem states unspecified pending evidence. Salt, fortification, grade, trim, formulation, and brand unspecified.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Peppers, sweet, red, raw. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/2596/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Raw edible red sweet-pepper material by mass. Do not claim seed, core, or stem exclusion until supported by later edible-basis evidence.",
+        "selected_record": "Raw edible red sweet-pepper material by mass. Do not claim seed, core, or stem exclusion until supported by later edible-basis evidence.",
+        "included_materials": [
+          "raw red sweet-pepper edible material"
+        ],
+        "excluded_materials": [],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Peppers, sweet, red, raw. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/2596/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "species",
+          "candidate_required": true,
+          "candidate_statement": "Sweet pepper rather than hot pepper",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Peppers, sweet, red, raw. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/2596/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "variety_cultivar",
+          "candidate_required": true,
+          "candidate_statement": "Red color",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Peppers, sweet, red, raw. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/2596/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "preparation",
+          "candidate_required": true,
+          "candidate_statement": "Raw",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Peppers, sweet, red, raw. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/2596/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "trim",
+          "candidate_required": false,
+          "candidate_statement": "Seed, core, and stem states are unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Peppers, sweet, red, raw. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/2596/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "color.scope",
+            "severity": "non_blocking",
+            "affected_field": "Identity",
+            "description": "Only the explicit red sweet-pepper record is selected; generic bell-pepper colors are not equivalent.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "trim.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Edible material",
+            "description": "Seed, core, and stem exclusion are not established by the description.",
+            "blocking_stage": "nutrient_curation",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 170108; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c48",
+        "candidate_number": 48,
+        "proposed_key": "starter-v1-c48",
+        "coverage_group": "western",
+        "candidate_identity": {
+          "vietnamese_name": "Phô mai cheddar",
+          "english_name": "Cheddar cheese"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_foundation",
+          "release": "April 2026",
+          "release_date": "2026-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+          "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+          "archive_bytes": 469303,
+          "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+          "json_root": "FoundationFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "328637",
+            "exact_description": "Cheese, cheddar",
+            "publication_date": "2019-04-01",
+            "record_pointer": "/FoundationFoods/20"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "Foundation",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned Foundation record Cheese, cheddar is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:173414",
+          "fdc_id": "173414",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+          "record_locator": "/SRLegacyFoods/5902",
+          "reason_code": "superseded_by_higher_priority_exact_record",
+          "disposition": "The later pinned Foundation generic cheddar record is preferred for research over this generic SR Legacy alternative.",
+          "mismatch_fields": [
+            "source_priority"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:171292",
+          "fdc_id": "171292",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Cheese, cheddar, reduced fat (Includes foods for USDA's Food Distribution Program)",
+          "record_locator": "/SRLegacyFoods/3780",
+          "reason_code": "wrong_formulation",
+          "disposition": "Reduced-fat cheddar asserts a formulation not present in the generic candidate.",
+          "mismatch_fields": [
+            "formulation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:171295",
+          "fdc_id": "171295",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Cheese, cheddar, nonfat or fat free",
+          "record_locator": "/SRLegacyFoods/3783",
+          "reason_code": "wrong_formulation",
+          "disposition": "Nonfat cheddar is not interchangeable with generic cheddar.",
+          "mismatch_fields": [
+            "formulation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:170899",
+          "fdc_id": "170899",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Cheese, cheddar, sharp, sliced",
+          "record_locator": "/SRLegacyFoods/3387",
+          "reason_code": "wrong_processing_state",
+          "disposition": "Sharp sliced cheddar adds aging and slice-state qualifiers absent from the candidate.",
+          "mismatch_fields": [
+            "processing",
+            "formulation"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "2247800",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/FoundationFoods/20/foodNutrients/32"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "2247826",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/FoundationFoods/20/foodNutrients/58"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "2247786",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/FoundationFoods/20/foodNutrients/18"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "1008",
+            "food_nutrient_row_id": "2247787",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/FoundationFoods/20/foodNutrients/19"
+          }
+        ],
+        "energy_row_set": "1008_only",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Generic cheddar cheese as sold; not West Country Farmhouse Cheddar or any protected-origin or branded product. Rind, aging, salt, fat level, color, fortification, grade, trim, and formulation unspecified.",
+        "selected_record": "Generic cheddar cheese as sold; not West Country Farmhouse Cheddar or any protected-origin or branded product. Rind, aging, salt, fat level, color, fortification, grade, trim, and formulation unspecified.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Cheese, cheddar. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/FoundationFoods/20/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Edible generic cheddar cheese as sold, weighed by mass; rind inclusion unspecified until later exact material evidence.",
+        "selected_record": "Edible generic cheddar cheese as sold, weighed by mass; rind inclusion unspecified until later exact material evidence.",
+        "included_materials": [
+          "edible generic cheddar cheese"
+        ],
+        "excluded_materials": [],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Cheese, cheddar. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/FoundationFoods/20/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "formulation",
+          "candidate_required": false,
+          "candidate_statement": "Formulation, fat level, and milk treatment are unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Cheese, cheddar. No broader state is inferred.",
+          "record_locator": "/FoundationFoods/20/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "brand_product_scope",
+          "candidate_required": true,
+          "candidate_statement": "Generic cheddar, without a branded or protected-origin assertion",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Cheese, cheddar. No broader state is inferred.",
+          "record_locator": "/FoundationFoods/20/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "trim",
+          "candidate_required": false,
+          "candidate_statement": "Rind inclusion is unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Cheese, cheddar. No broader state is inferred.",
+          "record_locator": "/FoundationFoods/20/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "formulation.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Product identity",
+            "description": "Aging, moisture, fat level, color, milk treatment, and formulation are not established.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "origin.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Cultural identity",
+            "description": "The generic USDA record does not establish protected English geographic origin; cultural classification rests on separate candidate evidence.",
+            "blocking_stage": "manifest_population",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "rind.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Edible material",
+            "description": "Rind inclusion and trim are not established by the generic record.",
+            "blocking_stage": "nutrient_curation",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 328637; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c49",
+        "candidate_number": 49,
+        "proposed_key": "starter-v1-c49",
+        "coverage_group": "western",
+        "candidate_identity": {
+          "vietnamese_name": "Bánh croissant bơ",
+          "english_name": "Butter croissant"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_sr_legacy",
+          "release": "April 2018",
+          "release_date": "2018-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_bytes": 13456312,
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "json_root": "SRLegacyFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "174987",
+            "exact_description": "Croissants, butter",
+            "publication_date": "2019-04-01",
+            "record_pointer": "/SRLegacyFoods/7475"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned SR Legacy record Croissants, butter is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:174988",
+          "fdc_id": "174988",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Croissants, apple",
+          "record_locator": "/SRLegacyFoods/7476",
+          "reason_code": "wrong_formulation",
+          "disposition": "Apple croissant adds a filling not established for the butter-croissant candidate.",
+          "mismatch_fields": [
+            "formulation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:174989",
+          "fdc_id": "174989",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Croissants, cheese",
+          "record_locator": "/SRLegacyFoods/7477",
+          "reason_code": "wrong_formulation",
+          "disposition": "Cheese croissant adds a filling not established for the butter-croissant candidate.",
+          "mismatch_fields": [
+            "formulation"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "1904465",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/7475/foodNutrients/24"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "1904485",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/7475/foodNutrients/44"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "1904486",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/7475/foodNutrients/45"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "1008",
+            "food_nutrient_row_id": "1904487",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/SRLegacyFoods/7475/foodNutrients/46"
+          }
+        ],
+        "energy_row_set": "1008_only",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Butter croissant as a baked finished food. Filling state unspecified in either direction. Butter percentage, flour fortification, recipe, product, manufacturer, salt, cultivar, grade, trim, and brand unspecified; no branded identity.",
+        "selected_record": "Butter croissant as a baked finished food. Filling state unspecified in either direction. Butter percentage, flour fortification, recipe, product, manufacturer, salt, cultivar, grade, trim, and brand unspecified; no branded identity.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Croissants, butter. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/7475/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Finished baked butter croissant as sold, weighed by edible mass. Filling and formulation must not be inferred without later exact evidence.",
+        "selected_record": "Finished baked butter croissant as sold, weighed by edible mass. Filling and formulation must not be inferred without later exact evidence.",
+        "included_materials": [
+          "finished baked butter croissant"
+        ],
+        "excluded_materials": [],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Croissants, butter. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/7475/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "formulation",
+          "candidate_required": true,
+          "candidate_statement": "Butter croissant identity",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Croissants, butter. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/7475/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "formulation",
+          "candidate_required": false,
+          "candidate_statement": "Filling and butter percentage are unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Croissants, butter. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/7475/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "brand_product_scope",
+          "candidate_required": false,
+          "candidate_statement": "Brand and recipe are unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Croissants, butter. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/7475/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "filling.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Formulation",
+            "description": "The archive description does not prove filling absence or presence; no recipe is inferred.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "butter.percentage",
+            "severity": "non_blocking",
+            "affected_field": "Formulation",
+            "description": "Butter percentage, recipe, and flour fortification remain unspecified.",
+            "blocking_stage": "nutrient_curation",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "portion.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Logging form",
+            "description": "No product size, serving weight, or household portion is approved.",
+            "blocking_stage": "manifest_population",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 174987; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c50",
+        "candidate_number": 50,
+        "proposed_key": "starter-v1-c50",
+        "coverage_group": "western",
+        "candidate_identity": {
+          "vietnamese_name": "Bánh quy shortbread nguyên vị, sản xuất thương mại",
+          "english_name": "Cookies, shortbread, commercially prepared, plain"
+        },
+        "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+        "candidate_format_version": 1,
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "selected": {
+        "source": {
+          "family": "usda_sr_legacy",
+          "release": "April 2018",
+          "release_date": "2018-04",
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_bytes": 13456312,
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "json_root": "SRLegacyFoods",
+          "retrieved_on": "2026-10-10",
+          "record": {
+            "fdc_id": "174967",
+            "exact_description": "Cookies, shortbread, commercially prepared, plain",
+            "publication_date": "2019-04-01",
+            "record_pointer": "/SRLegacyFoods/7455"
+          },
+          "license_review": {
+            "decision": "public_domain_approved",
+            "reviewer_role": "source_researcher",
+            "reviewed_at": "2026-10-10T18:13:58Z",
+            "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+          }
+        },
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "selection_rationale": "Pinned SR Legacy record Cookies, shortbread, commercially prepared, plain is the closest exact candidate identity in the searched archives; source review is pending."
+      },
+      "rejected_alternatives": [
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:174087",
+          "fdc_id": "174087",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Cookies, shortbread, reduced fat",
+          "record_locator": "/SRLegacyFoods/6575",
+          "reason_code": "wrong_formulation",
+          "disposition": "Reduced-fat shortbread is not the plain commercial identity.",
+          "mismatch_fields": [
+            "formulation"
+          ],
+          "other_explanation": null
+        },
+        {
+          "source_family": "usda_sr_legacy",
+          "identifier": "fdc:174968",
+          "fdc_id": "174968",
+          "dataset_type": "SR Legacy",
+          "release": "April 2018",
+          "exact_description": "Cookies, shortbread, commercially prepared, pecan",
+          "record_locator": "/SRLegacyFoods/7456",
+          "reason_code": "wrong_formulation",
+          "disposition": "Pecan shortbread adds an ingredient absent from the plain identity.",
+          "mismatch_fields": [
+            "formulation"
+          ],
+          "other_explanation": null
+        }
+      ],
+      "rejection_search": {
+        "searched_families": [
+          "usda_foundation",
+          "usda_sr_legacy"
+        ],
+        "empty_explanation": null
+      },
+      "nutrient_presence": {
+        "rows": [
+          {
+            "role": "protein",
+            "nutrient_id": "1003",
+            "food_nutrient_row_id": "1902527",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/7455/foodNutrients/63"
+          },
+          {
+            "role": "fat",
+            "nutrient_id": "1004",
+            "food_nutrient_row_id": "1902480",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/7455/foodNutrients/16"
+          },
+          {
+            "role": "carbohydrate",
+            "nutrient_id": "1005",
+            "food_nutrient_row_id": "1902481",
+            "unit": "g",
+            "presence_state": "present",
+            "eligible_energy": "not_applicable",
+            "record_locator": "/SRLegacyFoods/7455/foodNutrients/17"
+          },
+          {
+            "role": "energy",
+            "nutrient_id": "1008",
+            "food_nutrient_row_id": "1902482",
+            "unit": "kcal",
+            "presence_state": "present",
+            "eligible_energy": "eligible",
+            "record_locator": "/SRLegacyFoods/7455/foodNutrients/18"
+          }
+        ],
+        "energy_row_set": "1008_only",
+        "values_approved": false
+      },
+      "preparation": {
+        "candidate_required": "Plain commercially prepared shortbread cookie, finished as sold. Recipe, butter percentage, flour formulation, salt, manufacturer, brand, fortification, cultivar, grade, and trim unspecified; no protected or branded identity.",
+        "selected_record": "Plain commercially prepared shortbread cookie, finished as sold. Recipe, butter percentage, flour formulation, salt, manufacturer, brand, fortification, cultivar, grade, and trim unspecified; no protected or branded identity.",
+        "disposition": "exact_match",
+        "evidence": "The pinned description explicitly names the candidate food and preparation: Cookies, shortbread, commercially prepared, plain. Unspecified qualifiers remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/7455/description"
+      },
+      "edible_basis": {
+        "candidate_required": "Finished plain commercial shortbread cookie as sold, weighed by edible mass. Exact formulation remains unspecified pending later evidence.",
+        "selected_record": "Finished plain commercial shortbread cookie as sold, weighed by edible mass. Exact formulation remains unspecified pending later evidence.",
+        "included_materials": [
+          "finished plain commercial shortbread cookie"
+        ],
+        "excluded_materials": [],
+        "unspecified_states": [],
+        "disposition": "exact_match",
+        "evidence": "The pinned description identifies the named edible food: Cookies, shortbread, commercially prepared, plain. Material trim and other unasserted states remain unresolved risks.",
+        "record_locator": "/SRLegacyFoods/7455/description",
+        "household_portion_used": false
+      },
+      "qualifiers": [
+        {
+          "kind": "processing",
+          "candidate_required": true,
+          "candidate_statement": "Commercially prepared plain finished cookie",
+          "state": "explicitly_supported",
+          "source_evidence": "Pinned record description: Cookies, shortbread, commercially prepared, plain. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/7455/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "formulation",
+          "candidate_required": false,
+          "candidate_statement": "Recipe and butter percentage are unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Cookies, shortbread, commercially prepared, plain. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/7455/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        },
+        {
+          "kind": "brand_product_scope",
+          "candidate_required": false,
+          "candidate_statement": "Brand and market formulation are unspecified",
+          "state": "unspecified_by_source",
+          "source_evidence": "Pinned record description: Cookies, shortbread, commercially prepared, plain. No broader state is inferred.",
+          "record_locator": "/SRLegacyFoods/7455/description",
+          "note": "This qualifier remains within the candidate identity and pending source-review boundary."
+        }
+      ],
+      "risk_review": {
+        "risks": [
+          {
+            "code": "formulation.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Product identity",
+            "description": "Recipe, butter percentage, market formulation, and brand remain unspecified.",
+            "blocking_stage": "source_selection",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          },
+          {
+            "code": "portion.unspecified",
+            "severity": "non_blocking",
+            "affected_field": "Logging form",
+            "description": "Shape, serving size, and household portion are not established.",
+            "blocking_stage": "manifest_population",
+            "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+            "status": "unresolved"
+          }
+        ],
+        "empty_reviewed": false,
+        "empty_rationale": null
+      },
+      "source_review": {
+        "status": "pending",
+        "reviewer_role": null,
+        "reviewed_at": null,
+        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "evidence": "Pinned archive SHA-256 and record pointer identify FDC 174967; no nutrient amount is approved.",
+        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
+        "reviewed_archive": null,
+        "reviewed_candidate": null
+      }
+    }
+  ],
+  "document_review": {
+    "status": "pending",
+    "expected_candidate_ids": [
+      "c41",
+      "c42",
+      "c43",
+      "c44",
+      "c45",
+      "c46",
+      "c47",
+      "c48",
+      "c49",
+      "c50"
+    ],
+    "complete": true,
+    "cross_entry_unique": true,
+    "reviewer_role": null,
+    "reviewed_at": null,
+    "rationale": "All candidate source records are researched, but independent batch acceptance is pending.",
+    "evidence": "The pinned USDA archives and candidate batch are bound; no real source has an accepted review."
+  },
+  "approval_limits": {
+    "nutrients_approved": false,
+    "manifest_ready": false,
+    "publication_approved": false,
+    "import_approved": false
+  }
+}

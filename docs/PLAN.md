@@ -92,6 +92,13 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   dispositions, risks, and separate source/batch reviews executable. This
   contract slice selects no real source: batch-01 source coverage is 0/10;
   nutrient curation and manifest population remain later gates.
+- **4C2c expansion source research batch 01:** Research all ten accepted
+  candidates against the pinned Foundation and SR Legacy archives under v2.
+  Record exact selected-record identities, rejected alternatives, nutrient-ID
+  presence, material/preparation dispositions, and unresolved risks. Source
+  and batch reviews remain pending; accepted source coverage is still 0/10.
+  Independent audit and owner source acceptance precede nutrient curation or
+  delivery. The manifest, import, Supabase, and Flutter remain untouched.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.

@@ -1,5 +1,18 @@
 # Project Status
 
+- Milestone **4C2c - expansion source research batch 01** records ten
+  archive-backed Foundation/SR Legacy candidate source proposals for `c41`-`c50`
+  under the closed v2 contract, with 30 supported rejected alternatives and
+  required nutrient-identifier presence only. Both official pinned archives
+  were freshly downloaded and integrity-checked locally; neither archive is
+  committed. Every source review and the batch review remain **pending**,
+  while the separate candidate identity approvals are unchanged. Accepted
+  source coverage remains **0/10**; no nutrient amounts, aliases, portions,
+  recipes, products, manifest items, import, deployment, or Supabase work are
+  approved. The 40-item `4d3c-reviewed-v1` manifest remains `curation` and
+  **NOT_READY**. Independent audit and owner source acceptance are required
+  before delivery or nutrient curation.
+
 - Milestone **4C2b-contract - versioned expansion source-selection evidence**
   adds a closed v2 research contract and synthetic validator/CLI tests before
   any production source batch. Historical v1 and the ten accepted batch-01
