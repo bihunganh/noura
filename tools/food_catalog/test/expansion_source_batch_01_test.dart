@@ -1,0 +1,516 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
+import 'package:mcp_dart/mcp_dart.dart';
+import 'package:noura_food_catalog/food_catalog.dart';
+import 'package:test/test.dart';
+
+const _research = '../../data/food_catalog/research/expansion_v1';
+const _candidatePath = '$_research/candidate_spec.batch_01.json';
+const _ledgerPath = '$_research/source_selection.batch_01.json';
+const _foundationName = 'FoodData_Central_foundation_food_json_2026-04-30.zip';
+const _foundationSha =
+    '186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a';
+const _srName = 'FoodData_Central_sr_legacy_food_json_2018-04.zip';
+const _srSha =
+    '0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef';
+
+const _selected =
+    <
+      int,
+      ({
+        String id,
+        String description,
+        String date,
+        String pointer,
+        String type,
+      })
+    >{
+      41: (
+        id: '172421',
+        description: 'Lentils, mature seeds, cooked, boiled, without salt',
+        date: '2019-04-01',
+        pointer: '/SRLegacyFoods/4909',
+        type: 'SR Legacy',
+      ),
+      42: (
+        id: '173757',
+        description:
+            'Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt',
+        date: '2019-04-01',
+        pointer: '/SRLegacyFoods/6245',
+        type: 'SR Legacy',
+      ),
+      43: (
+        id: '171956',
+        description: 'Fish, cod, Atlantic, cooked, dry heat',
+        date: '2019-04-01',
+        pointer: '/SRLegacyFoods/4444',
+        type: 'SR Legacy',
+      ),
+      44: (
+        id: '2346393',
+        description: 'Nuts, almonds, whole, raw',
+        date: '2022-10-28',
+        pointer: '/FoundationFoods/186',
+        type: 'Foundation',
+      ),
+      45: (
+        id: '2346409',
+        description: 'Strawberries, raw',
+        date: '2022-10-28',
+        pointer: '/FoundationFoods/202',
+        type: 'Foundation',
+      ),
+      46: (
+        id: '169291',
+        description: 'Squash, summer, zucchini, includes skin, raw',
+        date: '2019-04-01',
+        pointer: '/SRLegacyFoods/1779',
+        type: 'SR Legacy',
+      ),
+      47: (
+        id: '170108',
+        description: 'Peppers, sweet, red, raw',
+        date: '2019-04-01',
+        pointer: '/SRLegacyFoods/2596',
+        type: 'SR Legacy',
+      ),
+      48: (
+        id: '328637',
+        description: 'Cheese, cheddar',
+        date: '2019-04-01',
+        pointer: '/FoundationFoods/20',
+        type: 'Foundation',
+      ),
+      49: (
+        id: '174987',
+        description: 'Croissants, butter',
+        date: '2019-04-01',
+        pointer: '/SRLegacyFoods/7475',
+        type: 'SR Legacy',
+      ),
+      50: (
+        id: '174967',
+        description: 'Cookies, shortbread, commercially prepared, plain',
+        date: '2019-04-01',
+        pointer: '/SRLegacyFoods/7455',
+        type: 'SR Legacy',
+      ),
+    };
+
+const _rejected = <int, Map<String, String>>{
+  41: {
+    '172420': 'Lentils, raw',
+    '175254': 'Lentils, mature seeds, cooked, boiled, with salt',
+    '2644283': 'Lentils, dry',
+  },
+  42: {
+    '173756': 'Chickpeas (garbanzo beans, bengal gram), mature seeds, raw',
+    '173799':
+        'Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, with salt',
+    '173800':
+        'Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids',
+    '2644288':
+        'Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed',
+  },
+  43: {
+    '171955': 'Fish, cod, Atlantic, raw',
+    '2684444': 'Fish, cod, Atlantic, wild caught, raw',
+    '174189': 'Fish, cod, Atlantic, canned, solids and liquid',
+  },
+  44: {
+    '323294': 'Nuts, almonds, dry roasted, with salt added',
+    '170568': 'Nuts, almonds, blanched',
+    '168596': 'Nuts, almonds, dry roasted, with salt added',
+  },
+  45: {
+    '167762': 'Strawberries, raw',
+    '168173':
+        "Strawberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)",
+    '168172': 'Strawberries, canned, heavy syrup pack, solids and liquids',
+  },
+  46: {
+    '169292':
+        'Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt',
+    '168469': 'Squash, summer, zucchini, includes skin, frozen, unprepared',
+    '168471': 'Squash, summer, zucchini, italian style, canned',
+  },
+  47: {
+    '170110': 'Peppers, sweet, red, cooked, boiled, drained, without salt',
+    '168547': 'Peppers, sweet, red, frozen, chopped, unprepared',
+    '168546': 'Peppers, sweet, red, canned, solids and liquids',
+  },
+  48: {
+    '173414':
+        "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+    '171292':
+        "Cheese, cheddar, reduced fat (Includes foods for USDA's Food Distribution Program)",
+    '171295': 'Cheese, cheddar, nonfat or fat free',
+    '170899': 'Cheese, cheddar, sharp, sliced',
+  },
+  49: {'174988': 'Croissants, apple', '174989': 'Croissants, cheese'},
+  50: {
+    '174087': 'Cookies, shortbread, reduced fat',
+    '174968': 'Cookies, shortbread, commercially prepared, pecan',
+  },
+};
+
+Map<String, Object?> _object(Object? value) =>
+    (value as Map).cast<String, Object?>();
+List<Object?> _list(Object? value) => (value as List).cast<Object?>();
+
+void _assertNoAmountFields(Object? value) {
+  const forbidden = {
+    'amount',
+    'value',
+    'amount_lexeme',
+    'canonical_amount',
+    'converted_nutrient',
+    'converted_value',
+    'nutrient_amount',
+    'aliases',
+    'portions',
+    'manifest_item',
+    'recipe',
+    'manufacturer_label',
+  };
+  if (value is Map) {
+    for (final entry in value.entries) {
+      expect(forbidden, isNot(contains(entry.key)));
+      _assertNoAmountFields(entry.value);
+    }
+  } else if (value is List) {
+    for (final item in value) {
+      _assertNoAmountFields(item);
+    }
+  }
+}
+
+void main() {
+  final candidateBytes = File(_candidatePath).readAsBytesSync();
+  final candidateRaw = utf8.decode(candidateBytes);
+  final candidateList = _list(jsonDecode(candidateRaw)).map(_object).toList();
+  final ledgerRaw = File(_ledgerPath).readAsStringSync();
+  final ledger = _object(jsonDecode(ledgerRaw));
+  final entries = _list(ledger['entries']).map(_object).toList();
+
+  test(
+    'real candidate and v2 schemas and reusable validator accept the pending batch',
+    () {
+      final candidateSchema = File(
+        '$_research/candidate_spec.v1.schema.json',
+      ).readAsStringSync();
+      final sourceSchema = File(
+        '$_research/source_selection.v2.schema.json',
+      ).readAsStringSync();
+      final schemas = {
+        'candidate': candidateSchema,
+        'source': sourceSchema,
+        'recipe': File(
+          '$_research/recipe_evidence.v1.schema.json',
+        ).readAsStringSync(),
+        'manufacturer': File(
+          '$_research/manufacturer_label_evidence.v1.schema.json',
+        ).readAsStringSync(),
+      };
+      for (final candidate in candidateList) {
+        JsonSchema.fromJson(jsonDecode(candidateSchema)).validate(candidate);
+      }
+      JsonSchema.fromJson(jsonDecode(sourceSchema)).validate(ledger);
+      final report = const ExpansionResearchContractValidator().validate(
+        candidateDocuments: [candidateRaw],
+        sourceSelectionDocuments: [ledgerRaw],
+        schemaDocuments: schemas,
+      );
+      expect(report.diagnostics, isEmpty);
+    },
+  );
+
+  test(
+    'all ten candidate, record, archive, and nutrient-presence bindings are exact',
+    () {
+      expect(ledger['format'], 'noura.expansion_source_selection_batch');
+      expect(ledger['format_version'], 2);
+      expect(ledger['contract_version'], 'source-selection-v2');
+      expect(ledger['batch_id'], 'batch_01');
+      expect(entries, hasLength(10));
+      final candidateHash = 'sha256:${sha256.convert(candidateBytes)}';
+      final seenIds = <String>{};
+      final seenNumbers = <int>{};
+      final seenKeys = <String>{};
+      final seenFdcIds = <String>{};
+      for (var index = 0; index < entries.length; index++) {
+        final number = index + 41;
+        final entry = entries[index];
+        final candidate = candidateList[index];
+        final binding = _object(entry['candidate_binding']);
+        final selected = _object(entry['selected']);
+        final source = _object(selected['source']);
+        final record = _object(source['record']);
+        final expected = _selected[number]!;
+        expect(binding['candidate_id'], 'c$number');
+        expect(binding['candidate_number'], number);
+        expect(binding['proposed_key'], 'starter-v1-c$number');
+        expect(
+          binding['coverage_group'],
+          number <= 47 ? 'fitness_basic' : 'western',
+        );
+        expect(binding['candidate_identity'], candidate['proposed_identity']);
+        expect(binding['candidate_document_id'], candidateHash);
+        expect(binding['candidate_format_version'], 1);
+        final candidateReview = _object(candidate['independent_review']);
+        expect(binding['candidate_review'], {
+          'status': candidateReview['status'],
+          'reviewer_role': candidateReview['reviewer_role'],
+          'reviewed_at': candidateReview['reviewed_at'],
+        });
+        expect(seenIds.add(binding['candidate_id'] as String), isTrue);
+        expect(seenNumbers.add(number), isTrue);
+        expect(seenKeys.add(binding['proposed_key'] as String), isTrue);
+        expect(record['fdc_id'], expected.id);
+        expect(record['exact_description'], expected.description);
+        expect(record['publication_date'], expected.date);
+        expect(record['record_pointer'], expected.pointer);
+        expect(seenFdcIds.add(expected.id), isTrue);
+        expect(selected['dataset_type'], expected.type);
+        expect(selected['food_class'], 'FinalFood');
+        final foundation = expected.type == 'Foundation';
+        expect(
+          source['family'],
+          foundation ? 'usda_foundation' : 'usda_sr_legacy',
+        );
+        expect(source['release'], foundation ? 'April 2026' : 'April 2018');
+        expect(source['release_date'], foundation ? '2026-04' : '2018-04');
+        expect(
+          source['archive_filename'],
+          foundation ? _foundationName : _srName,
+        );
+        expect(source['archive_bytes'], foundation ? 469303 : 13456312);
+        expect(source['archive_sha256'], foundation ? _foundationSha : _srSha);
+        expect(
+          source['json_root'],
+          foundation ? 'FoundationFoods' : 'SRLegacyFoods',
+        );
+        expect(
+          source['archive_url'],
+          'https://fdc.nal.usda.gov/fdc-datasets/${source['archive_filename']}',
+        );
+        expect(source['retrieved_on'], ledger['retrieved_on']);
+        expect(
+          _object(source['license_review'])['decision'],
+          'public_domain_approved',
+        );
+        final presence = _object(entry['nutrient_presence']);
+        final rows = _list(presence['rows']).map(_object).toList();
+        expect(
+          rows.map((r) => r['nutrient_id']).toSet(),
+          number == 44 || number == 45
+              ? {'1003', '1004', '1005', '2047', '2048'}
+              : {'1003', '1004', '1005', '1008'},
+        );
+        expect(
+          presence['energy_row_set'],
+          number == 44 || number == 45 ? '2047_and_2048' : '1008_only',
+        );
+        expect(presence['values_approved'], false);
+        expect(
+          rows.map((r) => r['food_nutrient_row_id']).toSet(),
+          hasLength(rows.length),
+        );
+        for (final row in rows) {
+          expect(row['presence_state'], 'present');
+          expect(
+            row['record_locator'],
+            startsWith('${expected.pointer}/foodNutrients/'),
+          );
+          expect(row['unit'], row['role'] == 'energy' ? 'kcal' : 'g');
+          expect(
+            row['eligible_energy'],
+            row['role'] == 'energy' ? 'eligible' : 'not_applicable',
+          );
+        }
+      }
+      expect(seenIds, {for (var n = 41; n <= 50; n++) 'c$n'});
+      expect(seenFdcIds, hasLength(10));
+      final starterIds = <String>{};
+      for (final file in Directory(
+        '../../data/food_catalog/research/starter_v1',
+      ).listSync().whereType<File>()) {
+        if (!RegExp(
+          r'^source_selection\.batch_[0-9]+\.json$',
+        ).hasMatch(file.uri.pathSegments.last)) {
+          continue;
+        }
+        final starter = _object(jsonDecode(file.readAsStringSync()));
+        for (final item in _list(starter['selections']).map(_object)) {
+          starterIds.add(item['selected_fdc_id'] as String);
+        }
+      }
+      expect(starterIds, hasLength(40));
+      expect(seenFdcIds.intersection(starterIds), isEmpty);
+    },
+  );
+
+  test(
+    'rejected alternatives, material dispositions, and unresolved risks remain explicit',
+    () {
+      final rejectedIds = <String>{};
+      final selectedIds = _selected.values.map((value) => value.id).toSet();
+      for (var index = 0; index < entries.length; index++) {
+        final number = index + 41;
+        final entry = entries[index];
+        final candidate = candidateList[index];
+        final expectedRecord = _selected[number]!;
+        final alternatives = _list(
+          entry['rejected_alternatives'],
+        ).map(_object).toList();
+        final expectedAlternatives = _rejected[number]!;
+        expect(alternatives, hasLength(expectedAlternatives.length));
+        for (final alt in alternatives) {
+          final id = alt['fdc_id'] as String;
+          expect(expectedAlternatives[id], alt['exact_description']);
+          expect(alt['identifier'], 'fdc:$id');
+          expect(
+            alt['record_locator'],
+            startsWith(
+              alt['source_family'] == 'usda_foundation'
+                  ? '/FoundationFoods/'
+                  : '/SRLegacyFoods/',
+            ),
+          );
+          expect(alt['reason_code'], isNot('other'));
+          expect(_list(alt['mismatch_fields']), isNotEmpty);
+          expect((alt['disposition'] as String).isNotEmpty, isTrue);
+          expect(rejectedIds.add(id), isTrue);
+        }
+        final search = _object(entry['rejection_search']);
+        expect(
+          _list(search['searched_families']),
+          contains(_object(_object(entry['selected'])['source'])['family']),
+        );
+        expect(search['empty_explanation'], isNull);
+        for (final field in ['preparation', 'edible_basis']) {
+          final disposition = _object(entry[field]);
+          expect(
+            disposition['candidate_required'],
+            candidate[field == 'preparation'
+                ? 'preparation_requirement'
+                : 'edible_basis_requirement'],
+          );
+          expect(
+            disposition['selected_record'],
+            disposition['candidate_required'],
+          );
+          expect(disposition['disposition'], 'exact_match');
+          expect(
+            disposition['record_locator'],
+            '${expectedRecord.pointer}/description',
+          );
+          expect(
+            (disposition['evidence'] as String),
+            contains(expectedRecord.description),
+          );
+        }
+        final edible = _object(entry['edible_basis']);
+        expect(edible['household_portion_used'], false);
+        expect(_list(edible['included_materials']), isNotEmpty);
+        expect(
+          _list(
+            edible['included_materials'],
+          ).toSet().intersection(_list(edible['excluded_materials']).toSet()),
+          isEmpty,
+        );
+        expect(_list(entry['qualifiers']), isNotEmpty);
+        final risks = _list(
+          _object(entry['risk_review'])['risks'],
+        ).map(_object).toList();
+        expect(risks, isNotEmpty);
+        for (final risk in risks) {
+          expect(risk['status'], 'unresolved');
+          expect(risk['required_later_disposition'], isNotEmpty);
+        }
+      }
+      expect(rejectedIds, hasLength(30));
+      expect(rejectedIds.intersection(selectedIds), isEmpty);
+      for (final number in [44, 45]) {
+        final risks = _list(
+          _object(entries[number - 41]['risk_review'])['risks'],
+        ).map(_object).toList();
+        expect(
+          risks.any((risk) => risk['code'] == 'energy.dual_identifiers'),
+          isTrue,
+        );
+      }
+      expect(
+        _list(_object(entries.first['edible_basis'])['excluded_materials']),
+        contains('separate cooking liquid'),
+      );
+      expect(
+        _list(_object(entries[1]['edible_basis'])['excluded_materials']),
+        contains('canning liquid'),
+      );
+      expect(
+        _list(_object(entries[5]['edible_basis'])['included_materials']),
+        contains('included zucchini skin'),
+      );
+    },
+  );
+
+  test(
+    'source and batch reviews are pending; no forbidden population or amount fields',
+    () {
+      expect(_object(ledger['document_review'])['status'], 'pending');
+      expect(_object(ledger['document_review'])['reviewer_role'], isNull);
+      expect(_object(ledger['document_review'])['reviewed_at'], isNull);
+      expect(_object(ledger['document_review'])['expected_candidate_ids'], [
+        for (var n = 41; n <= 50; n++) 'c$n',
+      ]);
+      expect(_object(ledger['document_review'])['complete'], true);
+      expect(_object(ledger['document_review'])['cross_entry_unique'], true);
+      expect(_object(ledger['approval_limits']).values.toSet(), {false});
+      for (final entry in entries) {
+        final review = _object(entry['source_review']);
+        expect(review['status'], 'pending');
+        expect(review['reviewer_role'], isNull);
+        expect(review['reviewed_at'], isNull);
+        expect(review['reviewed_archive'], isNull);
+        expect(review['reviewed_candidate'], isNull);
+        expect(entry, isNot(contains('branded_exact_identity')));
+      }
+      _assertNoAmountFields(ledger);
+      expect(ledgerRaw, isNot(contains('latest.zip')));
+      expect(ledgerRaw, isNot(contains('file://')));
+      expect(ledgerRaw, isNot(contains(r'C:\')));
+    },
+  );
+
+  test(
+    'CLI validates the real pending batch without rewriting either input',
+    () async {
+      final beforeCandidate = File(_candidatePath).readAsBytesSync();
+      final beforeLedger = File(_ledgerPath).readAsBytesSync();
+      final result = await Process.run('dart', [
+        'run',
+        'bin/validate_expansion_research_contract.dart',
+        '--candidate',
+        _candidatePath,
+        '--source-selection',
+        _ledgerPath,
+        '--candidate-schema',
+        '$_research/candidate_spec.v1.schema.json',
+        '--source-schema',
+        '$_research/source_selection.v2.schema.json',
+        '--recipe-schema',
+        '$_research/recipe_evidence.v1.schema.json',
+        '--manufacturer-schema',
+        '$_research/manufacturer_label_evidence.v1.schema.json',
+      ]);
+      expect(result.exitCode, 0);
+      expect(result.stdout, contains('CONTRACT VALID'));
+      expect(File(_candidatePath).readAsBytesSync(), beforeCandidate);
+      expect(File(_ledgerPath).readAsBytesSync(), beforeLedger);
+    },
+  );
+}

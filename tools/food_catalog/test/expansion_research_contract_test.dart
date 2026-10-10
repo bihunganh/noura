@@ -19,6 +19,7 @@ final _expectedResearchFiles = <String>{
   ..._schemaFiles.values,
   'candidate_spec.batch_01.json',
   'source_selection.v2.schema.json',
+  'source_selection.batch_01.json',
 };
 
 bool _researchDirectoryIsClosed(Set<String> names) =>
@@ -1302,6 +1303,7 @@ void main() {
       ..._schemaFiles.values,
       'candidate_spec.batch_01.json',
       'source_selection.v2.schema.json',
+      'source_selection.batch_01.json',
     });
   });
 
