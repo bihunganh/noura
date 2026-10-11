@@ -15,6 +15,22 @@ const _foundationSha =
 const _srName = 'FoodData_Central_sr_legacy_food_json_2018-04.zip';
 const _srSha =
     '0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef';
+const _ownerReviewTimestamp = '2026-10-11T17:40:00Z';
+const _acceptedScope =
+    'Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.';
+
+const _expectedRiskCodes = <int, Set<String>>{
+  41: {'water.uptake', 'liquid.exclusion'},
+  42: {'water.uptake', 'liquid.exclusion'},
+  43: {'skin.trim', 'added.fat'},
+  44: {'energy.dual_identifiers', 'kernel.skin', 'portion.unspecified'},
+  45: {'energy.dual_identifiers', 'calyx.trim', 'portion.unspecified'},
+  46: {'cultivar.unspecified', 'trim.unspecified'},
+  47: {'color.scope', 'trim.unspecified'},
+  48: {'formulation.unspecified', 'origin.unspecified', 'rind.unspecified'},
+  49: {'filling.unspecified', 'butter.percentage', 'portion.unspecified'},
+  50: {'formulation.unspecified', 'portion.unspecified'},
+};
 
 const _selected =
     <
@@ -180,10 +196,17 @@ void _assertNoAmountFields(Object? value) {
     'converted_nutrient',
     'converted_value',
     'nutrient_amount',
+    'selected_energy_id',
+    'canonical_energy_id',
+    'energy_selection',
+    'energy_amount',
     'aliases',
     'portions',
     'manifest_item',
     'recipe',
+    'formulation',
+    'deployment',
+    'supabase',
     'manufacturer_label',
   };
   if (value is Map) {
@@ -206,8 +229,93 @@ void main() {
   final ledger = _object(jsonDecode(ledgerRaw));
   final entries = _list(ledger['entries']).map(_object).toList();
 
+  void assertAcceptedProductionBatch(Map<String, Object?> document) {
+    final sourceEntries = _list(document['entries']).map(_object).toList();
+    expect(sourceEntries, hasLength(10));
+    final batchReview = _object(document['document_review']);
+    expect(batchReview['status'], 'accepted');
+    expect(batchReview['reviewer_role'], 'project_owner');
+    expect(batchReview['reviewed_at'], _ownerReviewTimestamp);
+    expect(batchReview['expected_candidate_ids'], [
+      for (var n = 41; n <= 50; n++) 'c$n',
+    ]);
+    expect(batchReview['complete'], true);
+    expect(batchReview['cross_entry_unique'], true);
+    expect(
+      batchReview['rationale'],
+      contains('downstream approvals remain separate'),
+    );
+    expect(_object(document['approval_limits']).values.toSet(), {false});
+    for (var index = 0; index < sourceEntries.length; index++) {
+      final number = index + 41;
+      final entry = sourceEntries[index];
+      final binding = _object(entry['candidate_binding']);
+      final selected = _object(entry['selected']);
+      final source = _object(selected['source']);
+      final record = _object(source['record']);
+      final review = _object(entry['source_review']);
+      final expected = _selected[number]!;
+      expect(binding['candidate_id'], 'c$number');
+      expect(binding['candidate_number'], number);
+      expect(binding['proposed_key'], 'starter-v1-c$number');
+      expect(
+        binding['candidate_identity'],
+        candidateList[index]['proposed_identity'],
+      );
+      expect(record['fdc_id'], expected.id);
+      expect(record['exact_description'], expected.description);
+      expect(record['publication_date'], expected.date);
+      expect(record['record_pointer'], expected.pointer);
+      expect(selected['dataset_type'], expected.type);
+      expect(
+        source['archive_sha256'],
+        expected.type == 'Foundation' ? _foundationSha : _srSha,
+      );
+      expect(
+        source['archive_url'],
+        'https://fdc.nal.usda.gov/fdc-datasets/${source['archive_filename']}',
+      );
+      expect(review['status'], 'accepted');
+      expect(review['reviewer_role'], 'project_owner');
+      expect(review['reviewed_at'], _ownerReviewTimestamp);
+      expect(review['evidence_scope'], _acceptedScope);
+      expect(review['rationale'], contains('unresolved risks'));
+      expect(review['reviewed_archive'], {
+        'archive_url': source['archive_url'],
+        'archive_sha256': source['archive_sha256'],
+        'record_fdc_id': record['fdc_id'],
+      });
+      expect(review['reviewed_candidate'], {
+        'candidate_id': binding['candidate_id'],
+        'proposed_key': binding['proposed_key'],
+        'candidate_document_id': binding['candidate_document_id'],
+      });
+      for (final field in ['preparation', 'edible_basis']) {
+        final disposition = _object(entry[field]);
+        expect(disposition['disposition'], 'acceptable_unspecified');
+        expect(disposition['selected_record'], 'unspecified');
+        expect(disposition, isNot(contains('record_support')));
+      }
+      final edible = _object(entry['edible_basis']);
+      expect(_list(edible['included_materials']), isEmpty);
+      expect(_list(edible['excluded_materials']), isEmpty);
+      final risks = _list(
+        _object(entry['risk_review'])['risks'],
+      ).map(_object).toList();
+      expect(
+        risks.map((risk) => risk['code']).toSet(),
+        _expectedRiskCodes[number],
+      );
+      for (final risk in risks) {
+        expect(risk['status'], 'unresolved');
+      }
+      expect(_object(entry['nutrient_presence'])['values_approved'], false);
+    }
+    _assertNoAmountFields(document);
+  }
+
   test(
-    'real candidate and v2 schemas and reusable validator accept the pending batch',
+    'real candidate and v2 schemas and reusable validator accept the owner-reviewed batch',
     () {
       final candidateSchema = File(
         '$_research/candidate_spec.v1.schema.json',
@@ -556,36 +664,144 @@ void main() {
     },
   );
 
-  test(
-    'source and batch reviews are pending; no forbidden population or amount fields',
-    () {
-      expect(_object(ledger['document_review'])['status'], 'pending');
-      expect(_object(ledger['document_review'])['reviewer_role'], isNull);
-      expect(_object(ledger['document_review'])['reviewed_at'], isNull);
-      expect(_object(ledger['document_review'])['expected_candidate_ids'], [
-        for (var n = 41; n <= 50; n++) 'c$n',
-      ]);
-      expect(_object(ledger['document_review'])['complete'], true);
-      expect(_object(ledger['document_review'])['cross_entry_unique'], true);
-      expect(_object(ledger['approval_limits']).values.toSet(), {false});
-      for (final entry in entries) {
-        final review = _object(entry['source_review']);
-        expect(review['status'], 'pending');
-        expect(review['reviewer_role'], isNull);
-        expect(review['reviewed_at'], isNull);
-        expect(review['reviewed_archive'], isNull);
-        expect(review['reviewed_candidate'], isNull);
-        expect(entry, isNot(contains('branded_exact_identity')));
-      }
-      _assertNoAmountFields(ledger);
-      expect(ledgerRaw, isNot(contains('latest.zip')));
-      expect(ledgerRaw, isNot(contains('file://')));
-      expect(ledgerRaw, isNot(contains(r'C:\')));
-    },
-  );
+  test('source and batch reviews are accepted for source selection only', () {
+    assertAcceptedProductionBatch(ledger);
+    for (final entry in entries) {
+      expect(entry, isNot(contains('branded_exact_identity')));
+    }
+    expect(ledgerRaw, isNot(contains('latest.zip')));
+    expect(ledgerRaw, isNot(contains('file://')));
+    expect(ledgerRaw, isNot(contains(r'C:\')));
+  });
+
+  void productionReject(
+    String name,
+    void Function(Map<String, Object?>) mutate,
+  ) {
+    test(name, () {
+      final changed = _object(jsonDecode(ledgerRaw));
+      mutate(changed);
+      expect(
+        () => assertAcceptedProductionBatch(changed),
+        throwsA(isA<TestFailure>()),
+      );
+    });
+  }
+
+  productionReject('accepted source cannot use another reviewer role', (d) {
+    _object(_list(d['entries']).first)['source_review'] = {
+      ..._object(_object(_list(d['entries']).first)['source_review']),
+      'reviewer_role': 'source_researcher',
+    };
+  });
+  productionReject('accepted source cannot use a different timestamp', (d) {
+    _object(
+      _object(_list(d['entries']).first)['source_review'],
+    )['reviewed_at'] = '2026-10-11T17:40:01Z';
+  });
+  productionReject('accepted source cannot change selected description', (d) {
+    final entry = _object(_list(d['entries']).first);
+    _object(
+      _object(_object(entry['selected'])['source'])['record'],
+    )['exact_description'] = 'TEST ONLY altered selected description';
+  });
+  productionReject('accepted source cannot remove an unresolved risk', (d) {
+    final entry = _object(_list(d['entries']).first);
+    _list(_object(entry['risk_review'])['risks']).removeLast();
+  });
+  productionReject('accepted source cannot claim exact edible basis', (d) {
+    final entry = _object(_list(d['entries']).first);
+    _object(entry['edible_basis'])['disposition'] = 'exact_match';
+  });
+  productionReject('accepted source cannot widen approval scope', (d) {
+    final entry = _object(_list(d['entries']).first);
+    _object(entry['source_review'])['evidence_scope'] =
+        'Source and nutrient amounts approved.';
+  });
+
+  test('reusable validator rejects invalid accepted lifecycle mutations', () {
+    final schemaDocuments = {
+      'candidate': File(
+        '$_research/candidate_spec.v1.schema.json',
+      ).readAsStringSync(),
+      'source': File(
+        '$_research/source_selection.v2.schema.json',
+      ).readAsStringSync(),
+      'recipe': File(
+        '$_research/recipe_evidence.v1.schema.json',
+      ).readAsStringSync(),
+      'manufacturer': File(
+        '$_research/manufacturer_label_evidence.v1.schema.json',
+      ).readAsStringSync(),
+    };
+    void reject(
+      String name,
+      void Function(Map<String, Object?>) mutate,
+      String code,
+    ) {
+      final changed = _object(jsonDecode(ledgerRaw));
+      mutate(changed);
+      final report = const ExpansionResearchContractValidator().validate(
+        candidateDocuments: [candidateRaw],
+        sourceSelectionDocuments: [jsonEncode(changed)],
+        schemaDocuments: schemaDocuments,
+      );
+      expect(
+        report.diagnostics.map((diagnostic) => diagnostic.code),
+        contains(code),
+        reason: name,
+      );
+    }
+
+    reject('missing accepted reviewer', (d) {
+      final entry = _object(_list(d['entries']).first);
+      _object(entry['source_review'])['reviewer_role'] = null;
+    }, 'schema.invalid');
+    reject('missing accepted timestamp', (d) {
+      final entry = _object(_list(d['entries']).first);
+      _object(entry['source_review'])['reviewed_at'] = null;
+    }, 'schema.invalid');
+    reject('accepted batch with pending source', (d) {
+      final entry = _object(_list(d['entries']).first);
+      _object(entry['source_review'])['status'] = 'pending';
+    }, 'review.batch_incomplete');
+    reject('accepted source with changed selected FDC ID', (d) {
+      final entry = _object(_list(d['entries']).first);
+      final source = _object(_object(entry['selected'])['source']);
+      _object(source['record'])['fdc_id'] = '999999999999';
+    }, 'review.archive_mismatch');
+    reject('unsupported exact preparation', (d) {
+      final entry = _object(_list(d['entries']).first);
+      _object(entry['preparation'])['disposition'] = 'exact_match';
+    }, 'record_support.required');
+    for (final forbiddenField in [
+      'amount',
+      'aliases',
+      'portions',
+      'selected_energy_id',
+      'manifest_item',
+      'recipe',
+      'formulation',
+    ]) {
+      reject('accepted source cannot add $forbiddenField', (d) {
+        final entry = _object(_list(d['entries']).first);
+        if (forbiddenField == 'amount') {
+          final presence = _object(entry['nutrient_presence']);
+          _object(_list(presence['rows']).first)['amount'] = 1;
+        } else if (forbiddenField == 'selected_energy_id') {
+          _object(entry['nutrient_presence'])[forbiddenField] = '1008';
+        } else {
+          entry[forbiddenField] = <Object?>[];
+        }
+      }, 'schema.invalid');
+    }
+    reject('accepted batch cannot approve nutrients', (d) {
+      _object(d['approval_limits'])['nutrients_approved'] = true;
+    }, 'schema.invalid');
+  });
 
   test(
-    'CLI validates the real pending batch without rewriting either input',
+    'CLI validates the real accepted batch without rewriting either input',
     () async {
       final beforeCandidate = File(_candidatePath).readAsBytesSync();
       final beforeLedger = File(_ledgerPath).readAsBytesSync();
