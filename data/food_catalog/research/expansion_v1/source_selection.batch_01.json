@@ -227,14 +227,22 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c41 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 172421; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "record_fdc_id": "172421"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c41",
+          "proposed_key": "starter-v1-c41",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     },
     {
@@ -473,14 +481,22 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c42 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 173757; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "record_fdc_id": "173757"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c42",
+          "proposed_key": "starter-v1-c42",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     },
     {
@@ -712,14 +728,22 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c43 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 171956; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "record_fdc_id": "171956"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c43",
+          "proposed_key": "starter-v1-c43",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     },
     {
@@ -961,14 +985,22 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c44 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 2346393; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+          "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+          "record_fdc_id": "2346393"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c44",
+          "proposed_key": "starter-v1-c44",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     },
     {
@@ -1198,14 +1230,22 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c45 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 2346409; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+          "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+          "record_fdc_id": "2346409"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c45",
+          "proposed_key": "starter-v1-c45",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     },
     {
@@ -1436,14 +1476,22 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c46 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 169291; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "record_fdc_id": "169291"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c46",
+          "proposed_key": "starter-v1-c46",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     },
     {
@@ -1674,14 +1722,22 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c47 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 170108; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "record_fdc_id": "170108"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c47",
+          "proposed_key": "starter-v1-c47",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     },
     {
@@ -1927,14 +1983,22 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c48 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 328637; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+          "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+          "record_fdc_id": "328637"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c48",
+          "proposed_key": "starter-v1-c48",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     },
     {
@@ -2149,14 +2213,22 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c49 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 174987; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "record_fdc_id": "174987"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c49",
+          "proposed_key": "starter-v1-c49",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     },
     {
@@ -2362,19 +2434,27 @@
         "empty_rationale": null
       },
       "source_review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "Research selection recorded; independent source acceptance is pending.",
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-11T17:40:00Z",
+        "rationale": "Project owner accepts the audited selected FDC record for c50 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
         "evidence": "Pinned archive SHA-256 and record pointer identify FDC 174967; no nutrient amount is approved.",
-        "evidence_scope": "Candidate identity and source research only; no owner source acceptance, nutrient curation, manifest population, publication, or import.",
-        "reviewed_archive": null,
-        "reviewed_candidate": null
+        "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+        "reviewed_archive": {
+          "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+          "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+          "record_fdc_id": "174967"
+        },
+        "reviewed_candidate": {
+          "candidate_id": "c50",
+          "proposed_key": "starter-v1-c50",
+          "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+        }
       }
     }
   ],
   "document_review": {
-    "status": "pending",
+    "status": "accepted",
     "expected_candidate_ids": [
       "c41",
       "c42",
@@ -2389,10 +2469,10 @@
     ],
     "complete": true,
     "cross_entry_unique": true,
-    "reviewer_role": null,
-    "reviewed_at": null,
-    "rationale": "All candidate source records are researched, but independent batch acceptance is pending.",
-    "evidence": "The pinned USDA archives and candidate batch are bound; no real source has an accepted review."
+    "reviewer_role": "project_owner",
+    "reviewed_at": "2026-10-11T17:40:00Z",
+    "rationale": "Project owner accepts all ten audited source selections c41-c50 as a complete research batch, retaining acceptable_unspecified dispositions and unresolved risks; downstream approvals remain separate.",
+    "evidence": "The independently audited candidate batch, selected FDC records, pinned USDA archives, and 30 rejected alternatives are bound; all ten source reviews use this shared owner-review timestamp."
   },
   "approval_limits": {
     "nutrients_approved": false,
