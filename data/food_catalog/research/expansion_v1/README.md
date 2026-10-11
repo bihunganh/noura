@@ -18,6 +18,11 @@ presence, dispositions, and unresolved risks. All ten source reviews and the
 batch review are **pending**; the only `project_owner` review bindings reproduce
 the earlier candidate-identity approvals. This is not owner source acceptance,
 nutrient-amount curation, manifest population, or release authorization.
+V2 exact preparation or edible-basis claims now require closed, selected-record
+support for the full assertion and each included/excluded material. The current
+batch remains `acceptable_unspecified` where the selected descriptions do not
+establish the full candidate-required detail; it does not fabricate exact
+support or approve a material handling state.
 
 Batch 01 compares the full `4d3c-reviewed-v1` 40-item catalog, its 40
 English lookup identities, and all ten new Vietnamese and English identities.

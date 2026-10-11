@@ -143,6 +143,15 @@ review. Accepted selection is research-only: it does not approve the manifest,
 publication, import, or release. Candidate batch 01 remains owner-accepted for
 identity research, but source-selection coverage remains 0/10. The canonical
 40-item manifest and its 23/10/7 coverage are unchanged.
+An `exact_match` preparation or edible-basis disposition additionally binds
+each full assertion to a verbatim contiguous excerpt of the same selected FDC
+record's `exact_description`, with selected ID and complete description copied
+into a closed support object. Each included or excluded material needs separate
+support. A generic word in the description cannot establish a different material
+claim. The validator uses exact code-point comparison without normalization;
+archive truth still requires independent review. Pending
+`acceptable_unspecified` evidence needs no fabricated support and cannot assert
+included or excluded selected-record materials.
 The v2 validator does not accept a recipe or manufacturer-label selection
 without a separately governed v2 binding to its dedicated evidence document;
 those families remain blocked in this contract-only slice.

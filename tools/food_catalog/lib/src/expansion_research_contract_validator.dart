@@ -1043,14 +1043,19 @@ void _validateV2Entry(
   );
   final preparation = _map(entry['preparation']);
   final edibleBasis = _map(entry['edible_basis']);
+  final selectedRecord = source['record'] is Map
+      ? _map(source['record'])
+      : <String, Object?>{};
   _validateV2Disposition(
     preparation,
+    selectedRecord,
     '$path/preparation',
     'preparation',
     error,
   );
   _validateV2Disposition(
     edibleBasis,
+    selectedRecord,
     '$path/edible_basis',
     'edible_basis',
     error,
@@ -1361,6 +1366,7 @@ bool _sameJsonValue(Object? a, Object? b) {
 
 void _validateV2Disposition(
   Map<String, Object?> disposition,
+  Map<String, Object?> selectedRecord,
   String path,
   String kind,
   void Function(String, String) error,
@@ -1377,6 +1383,9 @@ void _validateV2Disposition(
       states is List &&
       states.isNotEmpty) {
     error('$kind.exact_match_inconsistent', '$path/unspecified_states');
+  }
+  if (state == 'exact_match') {
+    _validateV2RecordSupport(disposition, selectedRecord, path, kind, error);
   }
   if (state != 'acceptable_unspecified') return;
 
@@ -1401,6 +1410,78 @@ void _validateV2Disposition(
       !edibleStatesRecorded ||
       unsupportedMaterialClaims) {
     error('$kind.unspecified_inconsistent', '$path/disposition');
+  }
+}
+
+/// An exact claim is a verbatim excerpt, not a semantic inference from a word
+/// in the description. Each material has its own independently bound excerpt.
+void _validateV2RecordSupport(
+  Map<String, Object?> disposition,
+  Map<String, Object?> selectedRecord,
+  String path,
+  String kind,
+  void Function(String, String) error,
+) {
+  final supportValue = disposition['record_support'];
+  if (supportValue is! List || supportValue.isEmpty) {
+    error('record_support.required', '$path/disposition');
+    return;
+  }
+  final description = selectedRecord['exact_description'] as String? ?? '';
+  final fdcId = selectedRecord['fdc_id'] as String? ?? '';
+  final recordPointer = selectedRecord['record_pointer'] as String? ?? '';
+  if (disposition['record_locator'] != '$recordPointer/description') {
+    error('record_support.record_mismatch', '$path/record_locator');
+  }
+  final expected = <(String, String, String)>[
+    (
+      'selected_record',
+      disposition['selected_record'] as String,
+      '$path/selected_record',
+    ),
+  ];
+  if (kind == 'edible_basis') {
+    for (final (assertion, field) in <(String, String)>[
+      ('included_material', 'included_materials'),
+      ('excluded_material', 'excluded_materials'),
+    ]) {
+      final materials = _list(disposition[field]);
+      for (var i = 0; i < materials.length; i++) {
+        expected.add((assertion, materials[i] as String, '$path/$field/$i'));
+      }
+    }
+  }
+  final covered = <int>{};
+  final support = supportValue.map(_map).toList();
+  for (var i = 0; i < support.length; i++) {
+    final item = support[i];
+    final itemPath = '$path/record_support/$i';
+    if (item['field'] != 'exact_description') {
+      error('record_support.field_invalid', '$itemPath/field');
+    }
+    if (item['selected_fdc_id'] != fdcId) {
+      error('record_support.record_mismatch', '$itemPath/selected_fdc_id');
+    }
+    if (item['record_description'] != description) {
+      error('record_support.record_mismatch', '$itemPath/record_description');
+    }
+    final excerpt = item['supporting_text'] as String;
+    if (excerpt.isEmpty || !description.contains(excerpt)) {
+      error('record_support.text_mismatch', '$itemPath/supporting_text');
+    }
+    final match = expected.indexed
+        .where(
+          (pair) => pair.$2.$1 == item['assertion'] && pair.$2.$2 == excerpt,
+        )
+        .toList();
+    if (match.length != 1 || !covered.add(match.single.$1)) {
+      error('record_support.assertion_uncovered', '$itemPath/assertion');
+    }
+  }
+  for (var i = 0; i < expected.length; i++) {
+    if (!covered.contains(i)) {
+      error('record_support.assertion_uncovered', expected[i].$3);
+    }
   }
 }
 

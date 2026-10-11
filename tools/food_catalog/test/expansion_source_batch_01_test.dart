@@ -475,21 +475,86 @@ void main() {
     },
   );
 
-  test('c41 and c42 reject reverted exact liquid-exclusion assertions', () {
-    for (final number in [41, 42]) {
-      final reverted = _object(jsonDecode(jsonEncode(entries[number - 41])));
-      final edible = _object(reverted['edible_basis']);
-      edible['selected_record'] = edible['candidate_required'];
-      edible['disposition'] = 'exact_match';
-      edible['excluded_materials'] = ['separate cooking liquid'];
-      edible['unspecified_states'] = <String>[];
-      expect(
-        () => _assertConservativePendingEdibleBasis(edible),
-        throwsA(isA<TestFailure>()),
-        reason: 'c$number must not pass the production-ledger evidence policy',
-      );
-    }
-  });
+  test(
+    'production validator and CLI reject reverted exact liquid exclusions',
+    () async {
+      final schemaDocuments = {
+        'candidate': File(
+          '$_research/candidate_spec.v1.schema.json',
+        ).readAsStringSync(),
+        'source': File(
+          '$_research/source_selection.v2.schema.json',
+        ).readAsStringSync(),
+        'recipe': File(
+          '$_research/recipe_evidence.v1.schema.json',
+        ).readAsStringSync(),
+        'manufacturer': File(
+          '$_research/manufacturer_label_evidence.v1.schema.json',
+        ).readAsStringSync(),
+      };
+      for (final number in [41, 42]) {
+        final reverted = _object(jsonDecode(ledgerRaw));
+        final entry = _object(_list(reverted['entries'])[number - 41]);
+        final edible = _object(entry['edible_basis']);
+        edible['selected_record'] = edible['candidate_required'];
+        edible['disposition'] = 'exact_match';
+        edible['excluded_materials'] = ['separate cooking liquid'];
+        edible['unspecified_states'] = <String>[];
+        JsonSchema.fromJson(
+          jsonDecode(schemaDocuments['source']!),
+        ).validate(reverted);
+        final report = const ExpansionResearchContractValidator().validate(
+          candidateDocuments: [candidateRaw],
+          sourceSelectionDocuments: [jsonEncode(reverted)],
+          schemaDocuments: schemaDocuments,
+        );
+        expect(
+          report.diagnostics.map((diagnostic) => diagnostic.code),
+          contains('record_support.required'),
+          reason: 'c$number must fail the reusable validator',
+        );
+        final pointer =
+            '/sources/0/entries/${number - 41}/edible_basis/disposition';
+        expect(
+          report.diagnostics
+              .where((d) => d.code == 'record_support.required')
+              .single
+              .path,
+          pointer,
+        );
+        final directory = Directory.systemTemp.createTempSync(
+          'noura_exact_source_test_',
+        );
+        try {
+          final sourceFile = File(
+            directory.uri.resolve('source.json').toFilePath(),
+          );
+          sourceFile.writeAsStringSync(jsonEncode(reverted));
+          final result = await Process.run('dart', [
+            'run',
+            'bin/validate_expansion_research_contract.dart',
+            '--candidate',
+            _candidatePath,
+            '--source-selection',
+            sourceFile.path,
+            '--candidate-schema',
+            '$_research/candidate_spec.v1.schema.json',
+            '--source-schema',
+            '$_research/source_selection.v2.schema.json',
+            '--recipe-schema',
+            '$_research/recipe_evidence.v1.schema.json',
+            '--manufacturer-schema',
+            '$_research/manufacturer_label_evidence.v1.schema.json',
+          ]);
+          expect(result.exitCode, 1, reason: 'c$number CLI must reject');
+          expect(result.stdout, contains('record_support.required'));
+          expect(result.stdout, contains(pointer));
+        } finally {
+          directory.deleteSync(recursive: true);
+        }
+      }
+    },
+  );
 
   test(
     'source and batch reviews are pending; no forbidden population or amount fields',
