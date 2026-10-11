@@ -161,6 +161,16 @@ Map<String, Object?> _object(Object? value) =>
     (value as Map).cast<String, Object?>();
 List<Object?> _list(Object? value) => (value as List).cast<Object?>();
 
+void _assertConservativePendingEdibleBasis(Map<String, Object?> edible) {
+  expect(edible['selected_record'], 'unspecified');
+  expect(edible['disposition'], 'acceptable_unspecified');
+  expect(_list(edible['included_materials']), isEmpty);
+  expect(_list(edible['excluded_materials']), isEmpty);
+  expect(_list(edible['unspecified_states']), isNotEmpty);
+  expect(edible['evidence'], contains('selected record unspecified'));
+  expect(edible['household_portion_used'], false);
+}
+
 void _assertNoAmountFields(Object? value) {
   const forbidden = {
     'amount',
@@ -399,11 +409,12 @@ void main() {
                 ? 'preparation_requirement'
                 : 'edible_basis_requirement'],
           );
+          expect(disposition['selected_record'], 'unspecified');
+          expect(disposition['disposition'], 'acceptable_unspecified');
           expect(
-            disposition['selected_record'],
-            disposition['candidate_required'],
+            disposition['evidence'],
+            contains('selected record unspecified'),
           );
-          expect(disposition['disposition'], 'exact_match');
           expect(
             disposition['record_locator'],
             '${expectedRecord.pointer}/description',
@@ -414,14 +425,7 @@ void main() {
           );
         }
         final edible = _object(entry['edible_basis']);
-        expect(edible['household_portion_used'], false);
-        expect(_list(edible['included_materials']), isNotEmpty);
-        expect(
-          _list(
-            edible['included_materials'],
-          ).toSet().intersection(_list(edible['excluded_materials']).toSet()),
-          isEmpty,
-        );
+        _assertConservativePendingEdibleBasis(edible);
         expect(_list(entry['qualifiers']), isNotEmpty);
         final risks = _list(
           _object(entry['risk_review'])['risks'],
@@ -443,20 +447,49 @@ void main() {
           isTrue,
         );
       }
+      for (final number in [41, 42]) {
+        final entry = entries[number - 41];
+        final edible = _object(entry['edible_basis']);
+        final unknowns = _list(edible['unspecified_states']).join(' ');
+        expect(unknowns, contains('cooking-liquid'));
+        expect(unknowns, contains('drainage'));
+        expect(unknowns, contains('yield'));
+        expect(
+          _list(_object(entry['risk_review'])['risks'])
+              .map(_object)
+              .any(
+                (risk) =>
+                    risk['code'] == 'liquid.exclusion' &&
+                    risk['status'] == 'unresolved',
+              ),
+          isTrue,
+        );
+        expect(edible['evidence'], isNot(contains('liquid excluded')));
+        expect(edible['evidence'], isNot(contains('drained')));
+        expect(edible['evidence'], isNot(contains('cup')));
+      }
       expect(
-        _list(_object(entries.first['edible_basis'])['excluded_materials']),
-        contains('separate cooking liquid'),
-      );
-      expect(
-        _list(_object(entries[1]['edible_basis'])['excluded_materials']),
-        contains('canning liquid'),
-      );
-      expect(
-        _list(_object(entries[5]['edible_basis'])['included_materials']),
-        contains('included zucchini skin'),
+        _object(entries[5]['edible_basis'])['evidence'],
+        contains('Skin inclusion is supported'),
       );
     },
   );
+
+  test('c41 and c42 reject reverted exact liquid-exclusion assertions', () {
+    for (final number in [41, 42]) {
+      final reverted = _object(jsonDecode(jsonEncode(entries[number - 41])));
+      final edible = _object(reverted['edible_basis']);
+      edible['selected_record'] = edible['candidate_required'];
+      edible['disposition'] = 'exact_match';
+      edible['excluded_materials'] = ['separate cooking liquid'];
+      edible['unspecified_states'] = <String>[];
+      expect(
+        () => _assertConservativePendingEdibleBasis(edible),
+        throwsA(isA<TestFailure>()),
+        reason: 'c$number must not pass the production-ledger evidence policy',
+      );
+    }
+  });
 
   test(
     'source and batch reviews are pending; no forbidden population or amount fields',

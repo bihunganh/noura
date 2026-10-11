@@ -152,23 +152,24 @@
       },
       "preparation": {
         "candidate_required": "Mature lentil seeds; cooked by boiling without salt. Variety and water uptake unspecified. Do not infer seasoning, canning, fortification, cultivar, grade, trim, formulation, or brand.",
-        "selected_record": "Mature lentil seeds; cooked by boiling without salt. Variety and water uptake unspecified. Do not infer seasoning, canning, fortification, cultivar, grade, trim, formulation, or brand.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Lentils, mature seeds, cooked, boiled, without salt. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Lentils, mature seeds, cooked, boiled, without salt. The selected record unspecified for variety, water uptake, other seasoning, canning history, fortification, cultivar, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
         "record_locator": "/SRLegacyFoods/4909/description"
       },
       "edible_basis": {
         "candidate_required": "Edible cooked lentil seeds by mass; cooking liquid excluded. Water uptake remains unspecified pending material evidence.",
-        "selected_record": "Edible cooked lentil seeds by mass; cooking liquid excluded. Water uptake remains unspecified pending material evidence.",
-        "included_materials": [
-          "edible cooked lentil seeds"
+        "selected_record": "unspecified",
+        "included_materials": [],
+        "excluded_materials": [],
+        "unspecified_states": [
+          "separate cooking-liquid inclusion or exclusion",
+          "residual cooking-liquid inclusion",
+          "drainage state",
+          "water uptake and cooked yield"
         ],
-        "excluded_materials": [
-          "separate cooking liquid"
-        ],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Lentils, mature seeds, cooked, boiled, without salt. Material trim and other unasserted states remain unresolved risks.",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description establishes Lentils, mature seeds, cooked, boiled, without salt, but the selected record unspecified for separate or residual cooking liquid, drainage, water uptake, and cooked yield. No liquid exclusion, household serving, or material conversion is established.",
         "record_locator": "/SRLegacyFoods/4909/description",
         "household_portion_used": false
       },
@@ -396,24 +397,25 @@
       },
       "preparation": {
         "candidate_required": "Mature chickpea seeds, boiled without salt; not canned or seasoned. Variety and water uptake unspecified; fortification, cultivar, grade, trim, formulation, and brand unspecified.",
-        "selected_record": "Mature chickpea seeds, boiled without salt; not canned or seasoned. Variety and water uptake unspecified; fortification, cultivar, grade, trim, formulation, and brand unspecified.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. The selected record unspecified for canning history, other seasoning, variety, water uptake, fortification, cultivar, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
         "record_locator": "/SRLegacyFoods/6245/description"
       },
       "edible_basis": {
         "candidate_required": "Edible cooked chickpea seeds by mass, not canning liquid or a seasoned dish. Water uptake remains unspecified pending material evidence.",
-        "selected_record": "Edible cooked chickpea seeds by mass, not canning liquid or a seasoned dish. Water uptake remains unspecified pending material evidence.",
-        "included_materials": [
-          "edible cooked chickpea seeds"
+        "selected_record": "unspecified",
+        "included_materials": [],
+        "excluded_materials": [],
+        "unspecified_states": [
+          "separate cooking-liquid inclusion or exclusion",
+          "residual cooking-liquid inclusion",
+          "canning-liquid handling",
+          "drainage state",
+          "water uptake and cooked yield"
         ],
-        "excluded_materials": [
-          "canning liquid",
-          "seasoned dish"
-        ],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. Material trim and other unasserted states remain unresolved risks.",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description establishes Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt, but the selected record unspecified for separate or residual cooking liquid, canning-liquid handling, drainage, water uptake, and cooked yield. No liquid exclusion, household serving, or material conversion is established.",
         "record_locator": "/SRLegacyFoods/6245/description",
         "household_portion_used": false
       },
@@ -440,7 +442,7 @@
           "kind": "processing",
           "candidate_required": true,
           "candidate_statement": "Not canned or seasoned",
-          "state": "explicitly_supported",
+          "state": "unspecified_by_source",
           "source_evidence": "Pinned record description: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. No broader state is inferred.",
           "record_locator": "/SRLegacyFoods/6245/description",
           "note": "This qualifier remains within the candidate identity and pending source-review boundary."
@@ -626,21 +628,24 @@
       },
       "preparation": {
         "candidate_required": "Atlantic cod cooked using dry heat; no batter or breading. No fillet claim. Skin, trim, salt, and added fat unspecified pending exact material evidence; fortification, cultivar, grade, formulation, and brand unspecified.",
-        "selected_record": "Atlantic cod cooked using dry heat; no batter or breading. No fillet claim. Skin, trim, salt, and added fat unspecified pending exact material evidence; fortification, cultivar, grade, formulation, and brand unspecified.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Fish, cod, Atlantic, cooked, dry heat. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Fish, cod, Atlantic, cooked, dry heat. The selected record unspecified for batter, breading, fillet form, skin, trim, salt, added fat, fortification, cultivar, grade, formulation, and brand; these candidate qualifiers require later review.",
         "record_locator": "/SRLegacyFoods/4444/description"
       },
       "edible_basis": {
         "candidate_required": "Edible cooked Atlantic cod material by mass. Do not assume skin removal, fillet-only material, or a specific trim until later evidence establishes it.",
-        "selected_record": "Edible cooked Atlantic cod material by mass. Do not assume skin removal, fillet-only material, or a specific trim until later evidence establishes it.",
-        "included_materials": [
-          "edible cooked Atlantic cod"
-        ],
+        "selected_record": "unspecified",
+        "included_materials": [],
         "excluded_materials": [],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Fish, cod, Atlantic, cooked, dry heat. Material trim and other unasserted states remain unresolved risks.",
+        "unspecified_states": [
+          "skin inclusion or removal",
+          "bone and trim basis",
+          "fillet-only basis",
+          "added-fat inclusion"
+        ],
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description identifies Fish, cod, Atlantic, cooked, dry heat, but the selected record unspecified for skin, bone, trim, fillet-only material, and added-fat inclusion. No exact edible component or trim yield is established.",
         "record_locator": "/SRLegacyFoods/4444/description",
         "household_portion_used": false
       },
@@ -873,23 +878,23 @@
       },
       "preparation": {
         "candidate_required": "Whole raw almonds, not roasted, salted, flavored, or otherwise processed. Cultivar unspecified; skin retained or unspecified according to later exact evidence. Fortification, grade, trim, formulation, and brand unspecified.",
-        "selected_record": "Whole raw almonds, not roasted, salted, flavored, or otherwise processed. Cultivar unspecified; skin retained or unspecified according to later exact evidence. Fortification, grade, trim, formulation, and brand unspecified.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Nuts, almonds, whole, raw. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Nuts, almonds, whole, raw. The selected record unspecified for salt, flavoring, other processing, cultivar, skin treatment, fortification, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
         "record_locator": "/FoundationFoods/186/description"
       },
       "edible_basis": {
         "candidate_required": "Whole edible raw almond kernels by mass, shell excluded. Skin basis must be confirmed by later exact evidence, not inferred here.",
-        "selected_record": "Whole edible raw almond kernels by mass, shell excluded. Skin basis must be confirmed by later exact evidence, not inferred here.",
-        "included_materials": [
-          "whole edible raw almond kernels"
+        "selected_record": "unspecified",
+        "included_materials": [],
+        "excluded_materials": [],
+        "unspecified_states": [
+          "shell exclusion",
+          "almond skin inclusion or removal",
+          "whole-edible kernel basis"
         ],
-        "excluded_materials": [
-          "shell"
-        ],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Nuts, almonds, whole, raw. Material trim and other unasserted states remain unresolved risks.",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description identifies Nuts, almonds, whole, raw, but the selected record unspecified for shell exclusion, almond skin, and exact whole-edible kernel basis. No material exclusion or trimming yield is established.",
         "record_locator": "/FoundationFoods/186/description",
         "household_portion_used": false
       },
@@ -1120,21 +1125,22 @@
       },
       "preparation": {
         "candidate_required": "Fresh raw strawberries, not frozen, canned, sweetened, dried, or prepared. Cultivar unspecified; fortification, grade, trim, formulation, and brand unspecified.",
-        "selected_record": "Fresh raw strawberries, not frozen, canned, sweetened, dried, or prepared. Cultivar unspecified; fortification, grade, trim, formulation, and brand unspecified.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Strawberries, raw. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Strawberries, raw; its input-food descriptions also say fresh, raw. The selected record unspecified for sweetening, other processing, cultivar, fortification, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
         "record_locator": "/FoundationFoods/202/description"
       },
       "edible_basis": {
         "candidate_required": "Raw fresh strawberry edible fruit by mass. Exclude non-edible calyx only to the extent later edible-basis evidence establishes it; do not silently assume a trimming yield.",
-        "selected_record": "Raw fresh strawberry edible fruit by mass. Exclude non-edible calyx only to the extent later edible-basis evidence establishes it; do not silently assume a trimming yield.",
-        "included_materials": [
-          "raw fresh strawberry edible fruit"
-        ],
+        "selected_record": "unspecified",
+        "included_materials": [],
         "excluded_materials": [],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Strawberries, raw. Material trim and other unasserted states remain unresolved risks.",
+        "unspecified_states": [
+          "calyx inclusion or removal",
+          "trimming yield"
+        ],
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description identifies Strawberries, raw, but the selected record unspecified for calyx inclusion or removal and trimming yield. No exact edible-fruit material or calyx exclusion is established.",
         "record_locator": "/FoundationFoods/202/description",
         "household_portion_used": false
       },
@@ -1347,22 +1353,23 @@
       },
       "preparation": {
         "candidate_required": "Summer squash zucchini, raw, skin included. Cultivar unspecified. Seed, stem, and trimming states unspecified until evidence supports them; salt, fortification, grade, formulation, and brand unspecified.",
-        "selected_record": "Summer squash zucchini, raw, skin included. Cultivar unspecified. Seed, stem, and trimming states unspecified until evidence supports them; salt, fortification, grade, formulation, and brand unspecified.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Squash, summer, zucchini, includes skin, raw. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Squash, summer, zucchini, includes skin, raw. The selected record unspecified for cultivar, seed, stem, ends, trimming, salt, fortification, grade, formulation, and brand; these candidate qualifiers require later review.",
         "record_locator": "/SRLegacyFoods/1779/description"
       },
       "edible_basis": {
         "candidate_required": "Raw zucchini material with skin included, weighed by edible mass. Do not assert seed, stem, or core exclusion without later edible-basis evidence.",
-        "selected_record": "Raw zucchini material with skin included, weighed by edible mass. Do not assert seed, stem, or core exclusion without later edible-basis evidence.",
-        "included_materials": [
-          "raw zucchini flesh",
-          "included zucchini skin"
-        ],
+        "selected_record": "unspecified",
+        "included_materials": [],
         "excluded_materials": [],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Squash, summer, zucchini, includes skin, raw. Material trim and other unasserted states remain unresolved risks.",
+        "unspecified_states": [
+          "stem and end trimming",
+          "seed and core inclusion",
+          "exact edible-material basis"
+        ],
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly says Squash, summer, zucchini, includes skin, raw, but the selected record unspecified for stem, ends, seeds, core, and trimming yield. Skin inclusion is supported; the complete edible-material basis is not.",
         "record_locator": "/SRLegacyFoods/1779/description",
         "household_portion_used": false
       },
@@ -1583,21 +1590,24 @@
       },
       "preparation": {
         "candidate_required": "Red sweet/bell pepper, raw, not hot/chili pepper. Cultivar unspecified; seed, core, and stem states unspecified pending evidence. Salt, fortification, grade, trim, formulation, and brand unspecified.",
-        "selected_record": "Red sweet/bell pepper, raw, not hot/chili pepper. Cultivar unspecified; seed, core, and stem states unspecified pending evidence. Salt, fortification, grade, trim, formulation, and brand unspecified.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Peppers, sweet, red, raw. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Peppers, sweet, red, raw. The selected record unspecified for cultivar, seeds, core, stem, salt, fortification, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
         "record_locator": "/SRLegacyFoods/2596/description"
       },
       "edible_basis": {
         "candidate_required": "Raw edible red sweet-pepper material by mass. Do not claim seed, core, or stem exclusion until supported by later edible-basis evidence.",
-        "selected_record": "Raw edible red sweet-pepper material by mass. Do not claim seed, core, or stem exclusion until supported by later edible-basis evidence.",
-        "included_materials": [
-          "raw red sweet-pepper edible material"
-        ],
+        "selected_record": "unspecified",
+        "included_materials": [],
         "excluded_materials": [],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Peppers, sweet, red, raw. Material trim and other unasserted states remain unresolved risks.",
+        "unspecified_states": [
+          "stem inclusion or removal",
+          "seed inclusion or removal",
+          "membrane and core inclusion",
+          "trimming yield"
+        ],
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description identifies Peppers, sweet, red, raw, but the selected record unspecified for stem, seeds, membranes, core, and trimming yield. No complete edible-material basis or exclusion is established.",
         "record_locator": "/SRLegacyFoods/2596/description",
         "household_portion_used": false
       },
@@ -1834,21 +1844,23 @@
       },
       "preparation": {
         "candidate_required": "Generic cheddar cheese as sold; not West Country Farmhouse Cheddar or any protected-origin or branded product. Rind, aging, salt, fat level, color, fortification, grade, trim, and formulation unspecified.",
-        "selected_record": "Generic cheddar cheese as sold; not West Country Farmhouse Cheddar or any protected-origin or branded product. Rind, aging, salt, fat level, color, fortification, grade, trim, and formulation unspecified.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Cheese, cheddar. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Cheese, cheddar. The selected record unspecified for protected-origin or branded-product exclusion, rind, aging, salt, fat level, color, fortification, grade, trim, and formulation; these candidate qualifiers require later review.",
         "record_locator": "/FoundationFoods/20/description"
       },
       "edible_basis": {
         "candidate_required": "Edible generic cheddar cheese as sold, weighed by mass; rind inclusion unspecified until later exact material evidence.",
-        "selected_record": "Edible generic cheddar cheese as sold, weighed by mass; rind inclusion unspecified until later exact material evidence.",
-        "included_materials": [
-          "edible generic cheddar cheese"
-        ],
+        "selected_record": "unspecified",
+        "included_materials": [],
         "excluded_materials": [],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Cheese, cheddar. Material trim and other unasserted states remain unresolved risks.",
+        "unspecified_states": [
+          "rind inclusion or removal",
+          "generic formulation and milk-treatment basis",
+          "exact edible-material basis"
+        ],
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description identifies Cheese, cheddar, but the selected record unspecified for rind, formulation, milk treatment, and exact edible-material basis. The sample input-food descriptions do not establish a single generic formulation.",
         "record_locator": "/FoundationFoods/20/description",
         "household_portion_used": false
       },
@@ -2054,21 +2066,23 @@
       },
       "preparation": {
         "candidate_required": "Butter croissant as a baked finished food. Filling state unspecified in either direction. Butter percentage, flour fortification, recipe, product, manufacturer, salt, cultivar, grade, trim, and brand unspecified; no branded identity.",
-        "selected_record": "Butter croissant as a baked finished food. Filling state unspecified in either direction. Butter percentage, flour fortification, recipe, product, manufacturer, salt, cultivar, grade, trim, and brand unspecified; no branded identity.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Croissants, butter. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Croissants, butter. The selected record unspecified for filling, butter percentage, flour fortification, recipe, product, manufacturer, salt, cultivar, grade, trim, and brand; these candidate qualifiers require later review.",
         "record_locator": "/SRLegacyFoods/7475/description"
       },
       "edible_basis": {
         "candidate_required": "Finished baked butter croissant as sold, weighed by edible mass. Filling and formulation must not be inferred without later exact evidence.",
-        "selected_record": "Finished baked butter croissant as sold, weighed by edible mass. Filling and formulation must not be inferred without later exact evidence.",
-        "included_materials": [
-          "finished baked butter croissant"
-        ],
+        "selected_record": "unspecified",
+        "included_materials": [],
         "excluded_materials": [],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Croissants, butter. Material trim and other unasserted states remain unresolved risks.",
+        "unspecified_states": [
+          "filling presence or absence",
+          "formulation and butter percentage",
+          "size and serving basis"
+        ],
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description identifies Croissants, butter, but the selected record unspecified for filling, formulation, butter percentage, and size or serving basis. Listed portion labels do not establish an approved default or exact edible-material basis.",
         "record_locator": "/SRLegacyFoods/7475/description",
         "household_portion_used": false
       },
@@ -2274,21 +2288,23 @@
       },
       "preparation": {
         "candidate_required": "Plain commercially prepared shortbread cookie, finished as sold. Recipe, butter percentage, flour formulation, salt, manufacturer, brand, fortification, cultivar, grade, and trim unspecified; no protected or branded identity.",
-        "selected_record": "Plain commercially prepared shortbread cookie, finished as sold. Recipe, butter percentage, flour formulation, salt, manufacturer, brand, fortification, cultivar, grade, and trim unspecified; no protected or branded identity.",
-        "disposition": "exact_match",
-        "evidence": "The pinned description explicitly names the candidate food and preparation: Cookies, shortbread, commercially prepared, plain. Unspecified qualifiers remain unresolved risks.",
+        "selected_record": "unspecified",
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description explicitly establishes Cookies, shortbread, commercially prepared, plain. The selected record unspecified for recipe, butter percentage, flour formulation, salt, manufacturer, brand, fortification, cultivar, grade, and trim; these candidate qualifiers require later review.",
         "record_locator": "/SRLegacyFoods/7455/description"
       },
       "edible_basis": {
         "candidate_required": "Finished plain commercial shortbread cookie as sold, weighed by edible mass. Exact formulation remains unspecified pending later evidence.",
-        "selected_record": "Finished plain commercial shortbread cookie as sold, weighed by edible mass. Exact formulation remains unspecified pending later evidence.",
-        "included_materials": [
-          "finished plain commercial shortbread cookie"
-        ],
+        "selected_record": "unspecified",
+        "included_materials": [],
         "excluded_materials": [],
-        "unspecified_states": [],
-        "disposition": "exact_match",
-        "evidence": "The pinned description identifies the named edible food: Cookies, shortbread, commercially prepared, plain. Material trim and other unasserted states remain unresolved risks.",
+        "unspecified_states": [
+          "cookie shape and size",
+          "recipe and formulation",
+          "serving basis"
+        ],
+        "disposition": "acceptable_unspecified",
+        "evidence": "The pinned description identifies Cookies, shortbread, commercially prepared, plain, but the selected record unspecified for cookie shape, size, formulation, and serving basis. Listed portion labels do not establish an approved default or exact edible-material basis.",
         "record_locator": "/SRLegacyFoods/7455/description",
         "household_portion_used": false
       },
