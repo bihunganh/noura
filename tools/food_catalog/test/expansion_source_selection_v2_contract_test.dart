@@ -111,7 +111,7 @@ Map<String, Object?> _source(int n) {
     'retrieved_on': '2026-10-07',
     'record': {
       'fdc_id': fdcId,
-      'exact_description': 'TEST ONLY record c$n',
+      'exact_description': 'TEST ONLY preparation; TEST ONLY edible material',
       'publication_date': '2026-01-01',
       'record_pointer': '/FoundationFoods/$n',
     },
@@ -134,9 +134,23 @@ Map<String, Object?> _row(String role, String id, int i, int n) => {
   'record_locator': '/FoundationFoods/$n/foodNutrients/$i',
 };
 
+Map<String, Object?> _recordSupport(
+  String id,
+  String description,
+  String assertion,
+  String text,
+) => {
+  'field': 'exact_description',
+  'selected_fdc_id': id,
+  'record_description': description,
+  'assertion': assertion,
+  'supporting_text': text,
+};
+
 Map<String, Object?> _entry(int n, String candidateRaw) {
   final source = _source(n);
-  final id = (source['record'] as Map)['fdc_id'];
+  final id = (source['record'] as Map)['fdc_id'] as String;
+  final description = (source['record'] as Map)['exact_description'] as String;
   final digest = sha256.convert(utf8.encode(candidateRaw));
   final documentId = 'sha256:$digest';
   final rejectedId = (999999999800 + n).toString();
@@ -196,6 +210,14 @@ Map<String, Object?> _entry(int n, String candidateRaw) {
       'disposition': 'exact_match',
       'evidence': 'TEST ONLY record preparation.',
       'record_locator': '/FoundationFoods/$n/description',
+      'record_support': [
+        _recordSupport(
+          id,
+          description,
+          'selected_record',
+          'TEST ONLY preparation',
+        ),
+      ],
     },
     'edible_basis': {
       'candidate_required': 'TEST ONLY edible material',
@@ -207,6 +229,20 @@ Map<String, Object?> _entry(int n, String candidateRaw) {
       'evidence': 'TEST ONLY record material.',
       'record_locator': '/FoundationFoods/$n/description',
       'household_portion_used': false,
+      'record_support': [
+        _recordSupport(
+          id,
+          description,
+          'selected_record',
+          'TEST ONLY edible material',
+        ),
+        _recordSupport(
+          id,
+          description,
+          'included_material',
+          'TEST ONLY edible material',
+        ),
+      ],
     },
     'qualifiers': [
       {
@@ -332,8 +368,17 @@ Map<String, Object?> _document(List<Map<String, Object?>> entries) => {
         .replaceFirst('/FoundationFoods/', '/BrandedFoods/');
   }
   for (final field in ['preparation', 'edible_basis']) {
-    _field(entry, field)['record_locator'] = '/BrandedFoods/41/description';
+    final claim = _field(entry, field);
+    claim
+      ..['record_locator'] = '/BrandedFoods/41/description'
+      ..['selected_record'] = 'unspecified'
+      ..['disposition'] = 'acceptable_unspecified'
+      ..['evidence'] = 'TEST ONLY selected record unspecified.';
+    claim.remove('record_support');
   }
+  _field(entry, 'edible_basis')
+    ..['included_materials'] = <String>[]
+    ..['unspecified_states'] = ['TEST ONLY edible material unspecified'];
   (_items(entry, 'qualifiers').first as Map)['record_locator'] =
       '/BrandedFoods/41/description';
   final archive = _field(_field(entry, 'source_review'), 'reviewed_archive');
@@ -1263,6 +1308,10 @@ void main() {
         ..['json_root'] = 'SRLegacyFoods';
       _field(source, 'record')['record_pointer'] = '/SRLegacyFoods/41';
       selected['dataset_type'] = 'SR Legacy';
+      for (final field in ['preparation', 'edible_basis']) {
+        _field(entry, field)['record_locator'] =
+            '/SRLegacyFoods/41/description';
+      }
       for (final row in _items(_field(entry, 'nutrient_presence'), 'rows')) {
         (row as Map)['record_locator'] = (row['record_locator'] as String)
             .replaceFirst('/FoundationFoods/', '/SRLegacyFoods/');
@@ -1343,6 +1392,165 @@ void main() {
           'TEST ONLY edible material.';
     },
     'edible_basis.exact_match_inconsistent',
+  );
+  rejectedSchemaValid(
+    'exact preparation needs record support',
+    (d) => _field(_first(d), 'preparation').remove('record_support'),
+    'record_support.required',
+  );
+  rejectedSchemaValid(
+    'exact edible basis needs record support',
+    (d) => _field(_first(d), 'edible_basis').remove('record_support'),
+    'record_support.required',
+  );
+  rejectedSchemaValid(
+    'support cannot bind another selected FDC record',
+    (d) =>
+        (_items(_field(_first(d), 'preparation'), 'record_support').first
+                as Map)['selected_fdc_id'] =
+            '999999999999',
+    'record_support.record_mismatch',
+  );
+  rejectedSchemaValid(
+    'support cannot survive a changed authoritative description',
+    (d) =>
+        _field(
+              _field(_field(_first(d), 'selected'), 'source'),
+              'record',
+            )['exact_description'] =
+            'TEST ONLY changed preparation; TEST ONLY edible material',
+    'record_support.record_mismatch',
+  );
+  rejectedSchemaValid(
+    'support copied from a rejected alternative is not selected evidence',
+    (d) =>
+        (_items(_field(_first(d), 'preparation'), 'record_support').first
+                as Map)['supporting_text'] =
+            'TEST ONLY wrong preparation',
+    'record_support.text_mismatch',
+  );
+  rejectedSchemaValid(
+    'fabricated material excerpt absent from selected description is rejected',
+    (d) {
+      final edible = _field(_first(d), 'edible_basis');
+      _items(edible, 'excluded_materials').add('cooking liquid excluded');
+      final record = _field(
+        _field(_field(_first(d), 'selected'), 'source'),
+        'record',
+      );
+      _items(edible, 'record_support').add(
+        _recordSupport(
+          record['fdc_id'] as String,
+          record['exact_description'] as String,
+          'excluded_material',
+          'cooking liquid excluded',
+        ),
+      );
+    },
+    'record_support.text_mismatch',
+  );
+  for (final field in ['included_materials', 'excluded_materials']) {
+    rejectedSchemaValid(
+      'exact $field needs its own record support',
+      (d) {
+        _items(
+          _field(_first(d), 'edible_basis'),
+          field,
+        ).add('TEST ONLY preparation');
+      },
+      'record_support.assertion_uncovered',
+    );
+  }
+  rejectedSchemaValid(
+    'generic cooked excerpt cannot cover an excluded material',
+    (d) {
+      final entry = _first(d);
+      final edible = _field(entry, 'edible_basis');
+      final record = _field(
+        _field(_field(entry, 'selected'), 'source'),
+        'record',
+      );
+      record['exact_description'] = '${record['exact_description']}; cooked';
+      for (final field in ['preparation', 'edible_basis']) {
+        for (final support in _items(_field(entry, field), 'record_support')) {
+          (support as Map)['record_description'] = record['exact_description'];
+        }
+      }
+      _items(edible, 'excluded_materials').add('cooking liquid excluded');
+      _items(edible, 'record_support').add(
+        _recordSupport(
+          record['fdc_id'] as String,
+          record['exact_description'] as String,
+          'excluded_material',
+          'cooked',
+        ),
+      );
+    },
+    'record_support.assertion_uncovered',
+  );
+  for (final (name, excerpt) in <(String, String)>[
+    ('case', 'TEST only preparation'),
+    ('punctuation', 'TEST ONLY preparation.'),
+    ('whitespace', 'TEST  ONLY preparation'),
+  ]) {
+    rejectedSchemaValid('record excerpt rejects $name difference', (d) {
+      (_items(_field(_first(d), 'preparation'), 'record_support').first
+              as Map)['supporting_text'] =
+          excerpt;
+    }, 'record_support.text_mismatch');
+  }
+  test('record excerpt rejects Unicode-composition difference', () {
+    final candidate = _candidate(41)
+      ..['preparation_requirement'] = 'TEST ONLY café preparation';
+    final candidateRaw = jsonEncode(candidate);
+    final document = _document([_entry(41, candidateRaw)]);
+    final entry = _first(document);
+    final record = _field(
+      _field(_field(entry, 'selected'), 'source'),
+      'record',
+    );
+    record['exact_description'] =
+        'TEST ONLY café preparation; TEST ONLY edible material';
+    final preparation = _field(entry, 'preparation')
+      ..['candidate_required'] = 'TEST ONLY café preparation'
+      ..['selected_record'] = 'TEST ONLY café preparation';
+    final support = (_items(preparation, 'record_support').first as Map);
+    support['record_description'] = record['exact_description'];
+    support['supporting_text'] = 'TEST ONLY cafe\u0301 preparation';
+    for (final edibleSupport in _items(
+      _field(entry, 'edible_basis'),
+      'record_support',
+    )) {
+      (edibleSupport as Map)['record_description'] =
+          record['exact_description'];
+    }
+    final report = _check([candidateRaw], document);
+    expect(_codes(report), contains('record_support.text_mismatch'));
+    _expectPathsResolve(report, [jsonDecode(candidateRaw)], [document]);
+  });
+  test('unknown support field is rejected by the closed schema', () {
+    final document = _copy(valid);
+    (_items(_field(_first(document), 'preparation'), 'record_support').first
+            as Map)['field'] =
+        'candidate_required';
+    expect(_codes(_check([raw], document)), contains('schema.invalid'));
+  });
+  test(
+    'unsupported exact claim exits 1 with a resolving CLI diagnostic',
+    () async {
+      final document = _copy(valid);
+      _field(_first(document), 'preparation').remove('record_support');
+      final report = _check([raw], document);
+      expect(_codes(report), contains('record_support.required'));
+      _expectPathsResolve(report, [jsonDecode(raw)], [document]);
+      final result = await _runCli(raw, document);
+      expect(result.exitCode, 1);
+      expect(result.stdout, contains('record_support.required'));
+      expect(
+        result.stdout,
+        contains('/sources/0/entries/0/preparation/disposition'),
+      );
+    },
   );
   rejectedSchemaValid(
     'unspecified preparation cannot hide contradiction',
@@ -2368,6 +2576,17 @@ Map<String, Object?> _nonUsdaDocument(
   _field(entry, 'nutrient_presence')
     ..['rows'] = <Object?>[]
     ..['energy_row_set'] = 'not_applicable';
+  for (final field in ['preparation', 'edible_basis']) {
+    final claim = _field(entry, field);
+    claim
+      ..['selected_record'] = 'unspecified'
+      ..['disposition'] = 'acceptable_unspecified'
+      ..['evidence'] = 'TEST ONLY selected record unspecified.';
+    claim.remove('record_support');
+  }
+  _field(entry, 'edible_basis')
+    ..['included_materials'] = <String>[]
+    ..['unspecified_states'] = ['TEST ONLY edible material unspecified'];
   _field(entry, 'source_review')
     ..['status'] = pending ? 'pending' : 'accepted'
     ..['reviewed_archive'] = pending

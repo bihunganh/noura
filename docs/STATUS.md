@@ -1,13 +1,36 @@
 # Project Status
 
+- Milestone **4C2c - expansion source research batch 01** has 10/10 accepted
+  candidate identities and complete source research for `c41`-`c50` under
+  the closed v2 contract. Both pinned Foundation/SR Legacy archives were
+  integrity-checked locally; neither is committed. All ten source reviews and
+  the batch review were **accepted** by `project_owner` at the shared timestamp
+  `2026-10-11T17:40:00Z`; accepted source coverage is **10/10**. This decision
+  covers selected USDA record identity, archive/provenance evidence, 30
+  rejected alternatives, preparation/edible-basis dispositions, unresolved
+  risks, and required nutrient-identifier presence only. All ten entries
+  remain `acceptable_unspecified`, with risks unresolved. Nutrient-amount
+  curation and its reviews remain **0/10**, and canonical energy is not selected
+  for the `c44`/`c45` dual 2047/2048 evidence. Aliases, household/default
+  portions, unresolved edible-material and formulation questions, recipes,
+  products, manifest population, publication/import readiness, SQL/migrations,
+  development or production database import, deployment, and Supabase access
+  remain unapproved. None of `c41`-`c50` is a canonical manifest food.
+  The 40 reviewed items in `4d3c-reviewed-v1` remain at 23 fitness_basic /
+  10 Vietnamese / 7 Western, with status `curation` and **RELEASE NOT_READY**.
+  After this branch is merged, the next logical stage is separately reviewed
+  nutrient-amount curation for `c41`-`c50`, not another source-acceptance
+  step or manifest population.
+
 - Milestone **4C2b-contract - versioned expansion source-selection evidence**
   adds a closed v2 research contract and synthetic validator/CLI tests before
   any production source batch. Historical v1 and the ten accepted batch-01
-  candidates remain unchanged. Source-selection coverage remains **0/10**;
-  nutrient presence is not nutrient-value approval. License and source reviews
-  are separate, and no FDC record is selected. The 40-item curation manifest
-  remains at 23/10/7 coverage and release **NOT_READY**. Independent audit is
-  required before delivery.
+  candidates remained unchanged. At that contract-only stage, source-selection
+  coverage was **0/10**; nutrient presence was not nutrient-value approval.
+  License and source reviews were separate, and no FDC record was selected at
+  that stage. The 40-item curation manifest remains at 23/10/7 coverage and
+  release **NOT_READY**. Independent audit was required before that milestone's
+  delivery.
 
 - Milestone **4C2a - expansion candidate batch 01** records owner acceptance
   of ten identities and coverage groups for research progression only:

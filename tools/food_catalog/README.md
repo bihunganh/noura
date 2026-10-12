@@ -27,11 +27,26 @@ source conflicts; and records nutrient-identifier presence without nutrient
 amounts. It also checks preparation, edible basis, qualifiers, risks, and
 distinct source-selection and batch review. These checks are research-only and
 do not approve nutrient values, manifest population, publication, or import.
-No real v2 source batch is committed in this milestone.
+The earlier 4C2b contract-only milestone committed no real v2 source batch.
+Milestone 4C2c now contains the separately owner-accepted `c41`-`c50`
+source-research ledger; this tooling does not approve nutrient amounts or
+manifest population.
 
 V2 `exact_match` compares `candidate_required` and `selected_record` with
-exact Dart string equality: no trimming, case folding, translation, synonym
-matching, or other canonicalization. `acceptable_unspecified` requires the
+exact Dart string equality and requires a closed `record_support` array. Each
+support object names `exact_description`, the selected FDC ID, a copy of that
+record's full exact description, the governed assertion (`selected_record`,
+`included_material`, or `excluded_material`), and a verbatim supporting excerpt.
+The entire assertion must equal that excerpt and occur contiguously in the
+same selected description; every included or excluded material needs its own
+support. No trimming, case folding, Unicode normalization, punctuation rewrite,
+translation, or keyword-level semantic inference is performed. The validator
+binds submitted evidence to the selected description; independent archive
+review still establishes whether that submitted description matches USDA.
+Missing or mismatched support produces `record_support.required`,
+`record_support.record_mismatch`, `record_support.text_mismatch`, or
+`record_support.assertion_uncovered` at the affected RFC 6901 field; an unknown
+support field fails the closed schema. `acceptable_unspecified` requires the
 literal `unspecified` on the candidate or selected-record side, evidence naming
 that side (`candidate requirement unspecified` or `selected record
 unspecified`), and a nonempty `unspecified_states` list for edible basis.
