@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:noura:food-catalog:expansion-nutrient-curation:v1",
+  "title": "NOURA expansion nutrient curation evidence contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "format_version", "policy_version", "batch_id", "candidate_document_sha256", "source_document_sha256", "expected_candidate_ids", "review", "approval_limits", "entries"],
+  "properties": {
+    "format": { "const": "noura.expansion_nutrient_curation.v1" },
+    "format_version": { "const": 1 },
+    "policy_version": { "const": "4C3.v1" },
+    "batch_id": { "const": "batch_01" },
+    "candidate_document_sha256": { "const": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8" },
+    "source_document_sha256": { "const": "sha256:b1a536b702a985660d729f6b8c1deb4fff1befb1ee822b8fc875ecd7b20221a2" },
+    "expected_candidate_ids": { "const": ["c41", "c42", "c43", "c44", "c45", "c46", "c47", "c48", "c49", "c50"] },
+    "review": { "$ref": "#/$defs/review" },
+    "approval_limits": { "$ref": "#/$defs/nutrientApprovalLimits" },
+    "entries": { "type": "array", "minItems": 10, "maxItems": 10, "items": { "$ref": "#/$defs/entry" } },
+    "fixture_id": { "type": "string", "pattern": "^TEST_ONLY[A-Za-z0-9_-]*$" }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "dateTime": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "id": { "type": "string", "pattern": "^c(?:4[1-9]|50)$" },
+    "fdcId": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+    "amount": { "type": "string", "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$" },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "reviewer_role", "reviewed_at", "rationale", "evidence"],
+      "properties": {
+        "status": { "enum": ["pending", "accepted"] },
+        "reviewer_role": { "type": ["string", "null"], "maxLength": 80 },
+        "reviewed_at": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/dateTime" }] },
+        "rationale": { "$ref": "#/$defs/text" },
+        "evidence": { "$ref": "#/$defs/text" }
+      },
+      "allOf": [{ "if": { "properties": { "status": { "const": "accepted" } }, "required": ["status"] }, "then": { "properties": { "reviewer_role": { "const": "project_owner" }, "reviewed_at": { "$ref": "#/$defs/dateTime" } } } }]
+    },
+    "nutrientApprovalLimits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["aliases_approved", "portions_approved", "manifest_ready", "publication_approved", "import_approved", "sql_approved", "deployment_approved", "supabase_approved"],
+      "properties": {
+        "aliases_approved": { "const": false }, "portions_approved": { "const": false },
+        "manifest_ready": { "const": false }, "publication_approved": { "const": false },
+        "import_approved": { "const": false }, "sql_approved": { "const": false },
+        "deployment_approved": { "const": false }, "supabase_approved": { "const": false }
+      }
+    },
+    "candidateReview": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "reviewer_role", "reviewed_at"],
+      "properties": { "status": { "const": "accepted" }, "reviewer_role": { "const": "project_owner" }, "reviewed_at": { "$ref": "#/$defs/dateTime" } }
+    },
+    "candidateBinding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "candidate_number", "proposed_key", "coverage_group", "vietnamese_name", "english_name", "batch_id", "candidate_review"],
+      "properties": {
+        "candidate_id": { "$ref": "#/$defs/id" },
+        "candidate_number": { "type": "integer", "minimum": 41, "maximum": 50 },
+        "proposed_key": { "type": "string", "pattern": "^starter-v1-c(?:4[1-9]|50)$" },
+        "coverage_group": { "enum": ["fitness_basic", "western"] },
+        "vietnamese_name": { "$ref": "#/$defs/text" }, "english_name": { "$ref": "#/$defs/text" },
+        "batch_id": { "const": "batch_01" }, "candidate_review": { "$ref": "#/$defs/candidateReview" }
+      }
+    },
+    "licenseReview": {
+      "type": "object", "additionalProperties": false,
+      "required": ["decision", "reviewer_role", "reviewed_at", "note"],
+      "properties": { "decision": { "const": "public_domain_approved" }, "reviewer_role": { "$ref": "#/$defs/text" }, "reviewed_at": { "$ref": "#/$defs/dateTime" }, "note": { "$ref": "#/$defs/text" } }
+    },
+    "sourceBinding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["selected_fdc_id", "exact_description", "dataset_type", "food_class", "publication_date", "record_pointer", "family", "release", "release_date", "archive_url", "archive_filename", "archive_bytes", "archive_sha256", "json_root", "retrieved_on", "attribution", "license_review", "source_review"],
+      "properties": {
+        "selected_fdc_id": { "$ref": "#/$defs/fdcId" }, "exact_description": { "$ref": "#/$defs/text" },
+        "dataset_type": { "enum": ["Foundation", "SR Legacy"] }, "food_class": { "const": "FinalFood" },
+        "publication_date": { "type": "string", "format": "date" }, "record_pointer": { "$ref": "#/$defs/text" },
+        "family": { "enum": ["usda_foundation", "usda_sr_legacy"] },
+        "release": { "$ref": "#/$defs/text" }, "release_date": { "$ref": "#/$defs/text" },
+        "archive_url": { "type": "string", "pattern": "^https://fdc\\.nal\\.usda\\.gov/fdc-datasets/" },
+        "archive_filename": { "$ref": "#/$defs/text" }, "archive_bytes": { "type": "integer", "minimum": 1 },
+        "archive_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "json_root": { "enum": ["FoundationFoods", "SRLegacyFoods"] },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "attribution": { "const": "USDA FoodData Central" },
+        "license_review": { "$ref": "#/$defs/licenseReview" },
+        "source_review": { "$ref": "#/$defs/sourceReview" }
+      }
+    },
+    "sourceReview": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "reviewer_role", "reviewed_at", "rationale", "evidence", "evidence_scope", "reviewed_archive", "reviewed_candidate"],
+      "properties": {
+        "status": { "const": "accepted" }, "reviewer_role": { "const": "project_owner" },
+        "reviewed_at": { "$ref": "#/$defs/dateTime" }, "rationale": { "$ref": "#/$defs/text" },
+        "evidence": { "$ref": "#/$defs/text" }, "evidence_scope": { "$ref": "#/$defs/text" },
+        "reviewed_archive": { "$ref": "#/$defs/reviewedArchive" },
+        "reviewed_candidate": { "$ref": "#/$defs/reviewedCandidate" }
+      }
+    },
+    "reviewedArchive": {
+      "type": "object", "additionalProperties": false,
+      "required": ["archive_url", "archive_sha256", "record_fdc_id"],
+      "properties": { "archive_url": { "$ref": "#/$defs/text" }, "archive_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "record_fdc_id": { "$ref": "#/$defs/fdcId" } }
+    },
+    "reviewedCandidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "proposed_key", "candidate_document_id"],
+      "properties": { "candidate_id": { "$ref": "#/$defs/id" }, "proposed_key": { "$ref": "#/$defs/text" }, "candidate_document_id": { "$ref": "#/$defs/digest" } }
+    },
+    "recordSupport": {
+      "type": "object", "additionalProperties": false,
+      "required": ["field", "selected_fdc_id", "record_description", "assertion", "supporting_text"],
+      "properties": {
+        "field": { "const": "exact_description" }, "selected_fdc_id": { "$ref": "#/$defs/fdcId" },
+        "record_description": { "$ref": "#/$defs/text" },
+        "assertion": { "enum": ["selected_record", "included_material", "excluded_material"] },
+        "supporting_text": { "$ref": "#/$defs/text" }
+      }
+    },
+    "preparation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_required", "selected_record", "disposition", "evidence", "record_locator"],
+      "properties": {
+        "candidate_required": { "$ref": "#/$defs/text" }, "selected_record": { "$ref": "#/$defs/text" },
+        "disposition": { "enum": ["exact_match", "acceptable_unspecified", "mismatch_blocking"] },
+        "evidence": { "$ref": "#/$defs/text" }, "record_locator": { "$ref": "#/$defs/text" },
+        "record_support": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/recordSupport" } }
+      }
+    },
+    "edibleBasis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_required", "selected_record", "included_materials", "excluded_materials", "unspecified_states", "disposition", "evidence", "record_locator", "household_portion_used"],
+      "properties": {
+        "candidate_required": { "$ref": "#/$defs/text" }, "selected_record": { "$ref": "#/$defs/text" },
+        "included_materials": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "excluded_materials": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "unspecified_states": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "disposition": { "enum": ["exact_match", "acceptable_unspecified", "mismatch_blocking"] },
+        "evidence": { "$ref": "#/$defs/text" }, "record_locator": { "$ref": "#/$defs/text" },
+        "household_portion_used": { "const": false },
+        "record_support": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/recordSupport" } }
+      }
+    },
+    "risk": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code", "severity", "affected_field", "description", "blocking_stage", "required_later_disposition", "status"],
+      "properties": {
+        "code": { "$ref": "#/$defs/text" }, "severity": { "enum": ["blocking", "non_blocking"] },
+        "affected_field": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" },
+        "blocking_stage": { "$ref": "#/$defs/text" }, "required_later_disposition": { "$ref": "#/$defs/text" },
+        "status": { "enum": ["unresolved", "resolved"] }
+      }
+    },
+    "riskReview": {
+      "type": "object", "additionalProperties": false,
+      "required": ["risks", "empty_reviewed", "empty_rationale"],
+      "properties": {
+        "risks": { "type": "array", "items": { "$ref": "#/$defs/risk" } },
+        "empty_reviewed": { "type": "boolean" },
+        "empty_rationale": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/text" }] }
+      }
+    },
+    "sourceApprovalLimits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["nutrients_approved", "manifest_ready", "publication_approved", "import_approved"],
+      "properties": { "nutrients_approved": { "const": false }, "manifest_ready": { "const": false }, "publication_approved": { "const": false }, "import_approved": { "const": false } }
+    },
+    "constraints": {
+      "type": "object", "additionalProperties": false,
+      "required": ["preparation", "edible_basis", "risk_review", "approval_limits"],
+      "properties": {
+        "preparation": { "$ref": "#/$defs/preparation" },
+        "edible_basis": { "$ref": "#/$defs/edibleBasis" },
+        "risk_review": { "$ref": "#/$defs/riskReview" },
+        "approval_limits": { "$ref": "#/$defs/sourceApprovalLimits" }
+      }
+    },
+    "optionalCount": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        { "type": "object", "additionalProperties": false, "required": ["presence", "value"], "properties": { "presence": { "const": "present" }, "value": { "type": "integer", "minimum": 0 } } }
+      ]
+    },
+    "optionalAmount": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        { "type": "object", "additionalProperties": false, "required": ["presence", "value_lexeme"], "properties": { "presence": { "const": "present" }, "value_lexeme": { "$ref": "#/$defs/amount" } } }
+      ]
+    },
+    "optionalText": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        { "type": "object", "additionalProperties": false, "required": ["presence", "value"], "properties": { "presence": { "const": "present" }, "value": { "$ref": "#/$defs/text" } } }
+      ]
+    },
+    "absentMetadata": {
+      "type": "object", "additionalProperties": false,
+      "required": ["presence"], "properties": { "presence": { "enum": ["absent_from_pinned_record", "not_applicable"] } }
+    },
+    "derivation": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        { "type": "object", "additionalProperties": false, "required": ["presence"], "properties": { "presence": { "const": "present_empty" } } },
+        { "type": "object", "additionalProperties": false, "required": ["presence"], "properties": { "presence": { "const": "present_without_details" } } },
+        { "type": "object", "additionalProperties": false, "required": ["presence", "code", "description"], "properties": { "presence": { "const": "present" }, "code": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" } } }
+      ]
+    },
+    "nutrientSource": {
+      "oneOf": [
+        { "$ref": "#/$defs/absentMetadata" },
+        { "type": "object", "additionalProperties": false, "required": ["presence"], "properties": { "presence": { "const": "present_empty" } } },
+        { "type": "object", "additionalProperties": false, "required": ["presence", "id", "code", "description"], "properties": { "presence": { "const": "present" }, "id": { "type": "integer", "minimum": 1 }, "code": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" } } }
+      ]
+    },
+    "nutrientRow": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "source_fdc_id", "food_nutrient_row_id", "nutrient_id", "nutrient_number", "nutrient_name", "unit", "rank", "record_locator", "amount_lexeme", "canonical_decimal", "value", "basis", "data_points", "min", "max", "median", "footnote", "derivation", "nutrient_source", "zero_classification", "selected", "rationale", "review"],
+      "properties": {
+        "role": { "enum": ["energy", "protein", "carbohydrate", "fat"] },
+        "source_fdc_id": { "$ref": "#/$defs/fdcId" },
+        "food_nutrient_row_id": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/fdcId" }] },
+        "nutrient_id": { "enum": ["1003", "1004", "1005", "1008", "2047", "2048"] },
+        "nutrient_number": { "type": "string", "pattern": "^[0-9]+$" },
+        "nutrient_name": { "$ref": "#/$defs/text" }, "unit": { "enum": ["g", "kcal"] },
+        "rank": { "oneOf": [{ "type": "null" }, { "type": "integer", "minimum": 0 }] },
+        "record_locator": { "$ref": "#/$defs/text" },
+        "amount_lexeme": { "$ref": "#/$defs/amount" },
+        "canonical_decimal": { "$ref": "#/$defs/amount" },
+        "value": { "type": "number", "minimum": 0 },
+        "basis": { "const": "per_100g" },
+        "data_points": { "$ref": "#/$defs/optionalCount" },
+        "min": { "$ref": "#/$defs/optionalAmount" }, "max": { "$ref": "#/$defs/optionalAmount" },
+        "median": { "$ref": "#/$defs/optionalAmount" }, "footnote": { "$ref": "#/$defs/optionalText" },
+        "derivation": { "$ref": "#/$defs/derivation" },
+        "nutrient_source": { "$ref": "#/$defs/nutrientSource" },
+        "zero_classification": { "enum": ["not_zero", "assumed_zero", "published_zero_cause_unknown"] },
+        "selected": { "type": "boolean" }, "rationale": { "$ref": "#/$defs/text" },
+        "review": { "$ref": "#/$defs/review" }
+      }
+    },
+    "canonicalValues": {
+      "type": "object", "additionalProperties": false,
+      "required": ["energy", "protein", "carbohydrate", "fat"],
+      "properties": {
+        "energy": { "type": "number", "minimum": 0, "maximum": 2000 },
+        "protein": { "type": "number", "minimum": 0, "maximum": 100 },
+        "carbohydrate": { "type": "number", "minimum": 0, "maximum": 100 },
+        "fat": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "energyDecision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["selected_id", "exposed_ids", "policy_rule", "selection_rationale", "manual_review_required"],
+      "properties": {
+        "selected_id": { "enum": ["1008", "2048"] },
+        "exposed_ids": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "enum": ["1008", "2047", "2048"] } },
+        "policy_rule": { "enum": ["sole_1008", "dual_specific_2048"] },
+        "selection_rationale": { "$ref": "#/$defs/text" },
+        "manual_review_required": { "type": "boolean" }
+      }
+    },
+    "entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_binding", "source_binding", "source_constraints", "source_constraints_sha256", "basis", "transformation_mode", "nutrition_estimated", "curation_status", "review", "canonical_values", "energy_decision", "nutrients"],
+      "properties": {
+        "candidate_binding": { "$ref": "#/$defs/candidateBinding" },
+        "source_binding": { "$ref": "#/$defs/sourceBinding" },
+        "source_constraints": { "$ref": "#/$defs/constraints" },
+        "source_constraints_sha256": { "$ref": "#/$defs/digest" },
+        "basis": { "const": "per_100g" }, "transformation_mode": { "const": "direct_transcription" },
+        "nutrition_estimated": { "const": false },
+        "curation_status": { "enum": ["pending", "accepted"] },
+        "review": { "$ref": "#/$defs/review" },
+        "canonical_values": { "$ref": "#/$defs/canonicalValues" },
+        "energy_decision": { "$ref": "#/$defs/energyDecision" },
+        "nutrients": { "type": "array", "minItems": 4, "maxItems": 5, "items": { "$ref": "#/$defs/nutrientRow" } }
+      }
+    }
+  }
+}

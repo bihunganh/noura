@@ -1,5 +1,41 @@
 # Coverage expansion v1 research contracts
 
+## 4C3 nutrient-curation contract (no production amounts)
+
+`expansion_nutrient_curation.v1.schema.json` is a closed Draft 2020-12
+contract with format `noura.expansion_nutrient_curation.v1` and policy
+`4C3.v1`. It is separate from the starter nutrient v1 schema. A complete
+batch-01 ledger must bind exactly `c41`-`c50` to the committed candidate and
+owner-accepted source-v2 bytes, using their pinned SHA-256 digests. It carries
+the selected record, archive/license/review identity, every retained source
+nutrient row ID, and a structured copy of preparation, edible basis, risks,
+and source approval limits. No production expansion nutrient ledger exists.
+
+For each entry, `source_constraints` is the four-key object `preparation`,
+`edible_basis`, `risk_review`, `approval_limits` copied without modification
+from the separately supplied source-v2 entry/root. The validator compares it
+deeply, including governed array order, and recomputes
+`source_constraints_sha256`. Canonical serialization recursively sorts object
+keys by Unicode code-point order, retains array order, emits compact JSON with
+standard JSON string escaping and no extra whitespace, then hashes its UTF-8
+bytes with SHA-256; the stored representation is `sha256:` followed by 64
+lowercase hexadecimal characters. Neither the caller's copy nor its digest is
+authoritative without comparison to the accepted source ledger.
+
+The existing NOURA energy arithmetic is explicitly extended to this expansion
+contract: sole eligible 1008 is selected; when 2047 and 2048 coexist, 2048 is
+selected and the complete 2047 row remains unselected. No averaging or 4/4/9
+selection is allowed; 4/4/9 is a warning-only plausibility check using the
+existing tolerance. Missing energy or provenance is a non-waivable error.
+Published zero, assumed zero, and metadata-presence states retain the starter
+semantics. A valid synthetic ledger may remain pending; nutrient acceptance
+does not resolve the source's `acceptable_unspecified` details or authorize
+aliases, portions, manifest population, publication, import, SQL, deployment,
+or Supabase access. Candidate identities remain 10/10 accepted, source
+selections remain 10/10 accepted, production nutrient curation is 0/10, and
+expansion manifest items remain 0. The next phase is a separately audited
+production nutrient batch, not direct manifest population.
+
 This directory contains the closed schema contracts for the owner-approved
 `coverage-expansion-v1` research plan and the candidate-only batch 01 ledger
 `candidate_spec.batch_01.json`. Its ten project-owner-accepted identities and

@@ -218,6 +218,30 @@ the approval artifact's family, filename, URL, archive digest, release, decision
 role, and timestamp. Agreement on a moving name such as `latest.zip` remains
 invalid. These rules do not approve any actual Survey/FNDDS release.
 
+### Expansion nutrient-curation contract
+
+Milestone 4C3 defines `expansion_nutrient_curation.v1.schema.json` for a
+complete c41-c50 batch. It is not the starter 4D3a nutrient schema: expansion
+entries must bind the accepted candidate ledger and source-selection v2 ledger
+by raw-file SHA-256, exact identities/reviews, selected FDC record, archive,
+license, and source nutrient-row identifiers. Each entry carries a closed
+source-constraint snapshot and its canonical SHA-256, checked against the
+separately submitted source ledger. The canonical serializer sorts object keys
+recursively, retains array order, emits compact JSON, encodes UTF-8, and
+prefixes the lowercase SHA-256 hex with `sha256:`. This digest never replaces
+deep comparison or independent USDA amount review.
+
+The 4D3a energy decision is explicitly applied to expansion without changing
+its rule: sole 1008 or, for dual 2047/2048, selected 2048 with complete
+unselected 2047 evidence. The 4/4/9 check is warning-only. Nutrient rows
+preserve exact submitted JSON decimals, optional metadata presence, and zero
+uncertainty. Pending nutrient review is valid; accepted nutrient review is a
+separate gate and never upgrades an `acceptable_unspecified` source disposition
+or unresolved risk. This contract commits no production amounts: candidate
+and source reviews are 10/10 accepted, nutrient curation is 0/10, and
+expansion manifest items are 0. A separately audited nutrient batch is next;
+manifest population, SQL/import, deployment, and Supabase remain unauthorized.
+
 ### Recipe evidence
 
 NOURA recipes use only `mass_weighted_no_retention`. Evidence pins every
