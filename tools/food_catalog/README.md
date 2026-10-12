@@ -3,6 +3,85 @@
 This isolated Dart package validates the repository's catalog manifest. Its
 dependencies never enter the Flutter application's dependency graph.
 
+## Expansion nutrient curation (4C3 contract only)
+
+`bin/validate_expansion_nutrient_curation.dart` is a separate, read-only CLI
+for `noura.expansion_nutrient_curation.v1`. Supply the expansion nutrient,
+candidate, and source-v2 schemas; the accepted candidate and source ledgers;
+the proposed nutrient ledger; and exactly five explicit accepted starter
+nutrient ledgers. For example, from this package directory:
+
+```text
+dart run bin/validate_expansion_nutrient_curation.dart --nutrient-schema ../../data/food_catalog/research/expansion_v1/expansion_nutrient_curation.v1.schema.json --candidate-schema ../../data/food_catalog/research/expansion_v1/candidate_spec.v1.schema.json --candidate ../../data/food_catalog/research/expansion_v1/candidate_spec.batch_01.json --source-schema ../../data/food_catalog/research/expansion_v1/source_selection.v2.schema.json --source-selection ../../data/food_catalog/research/expansion_v1/source_selection.batch_01.json --ledger <TEST_ONLY-or-future-reviewed-ledger.json> --existing-nutrient-ledger ../../data/food_catalog/research/starter_v1/nutrient_curation.batch_01.json --existing-nutrient-ledger ../../data/food_catalog/research/starter_v1/nutrient_curation.batch_02.json --existing-nutrient-ledger ../../data/food_catalog/research/starter_v1/nutrient_curation.batch_03.json --existing-nutrient-ledger ../../data/food_catalog/research/starter_v1/nutrient_curation.batch_04.json --existing-nutrient-ledger ../../data/food_catalog/research/starter_v1/nutrient_curation.batch_05.json
+```
+
+Only `--existing-nutrient-ledger` may repeat. Five distinct paths are required
+and sorted deterministically; no directory is scanned. Production validation
+pins the accepted baseline batch IDs, all 40 reviewed candidates, and the
+raw SHA-256 of each of the five starter nutrient ledgers. Add
+`--allow-test-fixtures` only for a marked `TEST_ONLY` ledger. Valid contracts,
+including warning-only contracts, exit 0; contract failures and unavailable
+files exit 1; usage errors exit 64. Output contains only severity, stable code,
+and composite RFC 6901 pointer. The CLI reads local files only and never
+writes, downloads, imports, deploys, or contacts Supabase.
+
+Diagnostic families are `schema`, `json`, `candidate`, `source`, `review`,
+`archive`, `constraints`, `nutrient`, `energy`, `decimal`, `canonical`, `zero`,
+`metadata`, `baseline`, `fixture`, and `nutrition`. The stable codes are:
+
+- Schema/JSON: `schema.invalid`, `schema.definition_invalid`,
+  `schema.hash_mismatch`, `schema.version_invalid`,
+  `schema.candidate_version_invalid`, `schema.source_version_invalid`,
+  `json.invalid`.
+- Candidate: `candidate.set_invalid`, `candidate.duplicate_id`,
+  `candidate.duplicate`, `candidate.binding_mismatch`,
+  `candidate.document_mismatch`.
+- Source/provenance: `source.set_invalid`, `source.version_invalid`,
+  `source.duplicate_candidate`, `source.duplicate_fdc`,
+  `source.candidate_mismatch`, `source.binding_mismatch`,
+  `source.document_mismatch`, `archive.attribution_missing`,
+  `archive.provenance_mismatch`.
+- Constraint/review: `constraints.snapshot_mismatch`,
+  `constraints.digest_mismatch`, `review.source_batch_unaccepted`,
+  `review.source_unaccepted`, `review.status_mismatch`,
+  `review.rows_incomplete`, `review.batch_incomplete`.
+- Nutrient identity: `nutrient.row_id_invalid`,
+  `nutrient.source_row_mismatch`, `nutrient.identity_mismatch`,
+  `nutrient.duplicate_role`, `nutrient.required_missing`,
+  `nutrient.source_inventory_mismatch`.
+- Energy: `energy.source_inventory_mismatch`, `energy.combination_invalid`,
+  `energy.selection_invalid`, `energy.manual_review_pending`,
+  `energy.macro_derived`, `energy.dual_difference_retained`.
+- Decimals/canonical values: `decimal.lexeme_invalid`,
+  `decimal.amount_invalid`, `decimal.canonical_mismatch`,
+  `decimal.source_mismatch`, `decimal.scale_exceeded`,
+  `decimal.exponent_forbidden`, `decimal.negative_zero`,
+  `decimal.negative_amount`, `canonical.source_mismatch`,
+  `canonical.amount_invalid`.
+- Metadata/zero: `metadata.source_state_inconsistent`,
+  `metadata.optional_absent`, `metadata.derivation_empty`,
+  `metadata.derivation_details_absent`, `metadata.nutrient_source_empty`,
+  `zero.classification_invalid`, `zero.published_cause_unknown`.
+- Baseline/fixture/nutrition: `baseline.set_invalid`, `baseline.invalid`,
+  `baseline.hash_mismatch`, `baseline.collision`,
+  `fixture.production_forbidden`, `nutrition.macro_energy_plausibility`.
+
+All codes are errors except `energy.dual_difference_retained`,
+`metadata.optional_absent`, `metadata.derivation_empty`,
+`metadata.derivation_details_absent`, `metadata.nutrient_source_empty`,
+`zero.published_cause_unknown`, and `nutrition.macro_energy_plausibility`,
+which are warnings. Errors are non-waivable.
+The source-constraint digest follows the canonical UTF-8 JSON algorithm in
+`data/food_catalog/research/expansion_v1/README.md`; caller snapshots and
+digests are compared against the separately submitted accepted source. The
+three explicit schema inputs are also pinned by SHA-256 after CRLF-to-LF
+normalization, so cross-platform checkout remains valid but reusing a schema
+ID with altered validation rules is rejected.
+Candidate and source acceptance remain 10/10, production nutrient curation
+remains 0/10, and expansion manifest items remain 0. Nutrient acceptance
+cannot approve source-risk resolution, aliases, portions, manifest population,
+publication, import, SQL, deployment, or Supabase access.
+
 Run from this directory:
 
 ```text
