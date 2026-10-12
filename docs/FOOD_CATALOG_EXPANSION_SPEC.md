@@ -140,9 +140,23 @@ does not store nutrient amounts or approve nutrient values. Required
 preparation and edible material, relevant qualifiers, and blocking risks are
 reviewed structurally. A license review cannot substitute for source-selection
 review. Accepted selection is research-only: it does not approve the manifest,
-publication, import, or release. Candidate batch 01 remains owner-accepted for
-identity research, but source-selection coverage remains 0/10. The canonical
-40-item manifest and its 23/10/7 coverage are unchanged.
+publication, import, or release. Candidate batch 01 has 10/10 owner-accepted
+identities and complete source research for `c41`-`c50`. All ten selected
+sources and the batch review were accepted by `project_owner` at
+`2026-10-11T17:40:00Z`; accepted source-selection coverage is 10/10. This
+acceptance covers selected USDA record identity, archive/provenance evidence,
+rejected alternatives, recorded preparation/edible-basis dispositions,
+unresolved risks, and required nutrient-identifier presence, not nutrient
+amounts or canonical energy selection. `c44` and `c45` still have both 2047
+and 2048 evidence without a selected energy value. All ten source entries retain
+`acceptable_unspecified`; aliases, portions, edible-material and formulation
+resolution, nutrient-curation review, manifest population, SQL/migrations,
+database import, deployment, and Supabase access remain unapproved. The
+canonical 40-item manifest and its 23/10/7 coverage are unchanged; none of
+`c41`-`c50` is in it, and release remains NOT_READY. After merge, a
+separately reviewed nutrient-amount curation contract or batch is the next
+logical stage, not further source acceptance or manifest population.
+
 An `exact_match` preparation or edible-basis disposition additionally binds
 each full assertion to a verbatim contiguous excerpt of the same selected FDC
 record's `exact_description`, with selected ID and complete description copied
@@ -243,8 +257,9 @@ Supabase activity, and Flutter integration remain separately authorized work.
 
 ## Acceptance boundary
 
-This milestone is complete only when documentation and schema contract tests
-agree on the 30/23/7 totals, exact `c41`-`c100` allocation, identifier non-reuse,
+The original 4C1 contract-only milestone was complete only when documentation
+and schema contract tests agreed on the 30/23/7 totals, exact `c41`-`c100`
+allocation, identifier non-reuse,
 closed schemas, rejected impossible states, unchanged first 40 assignments, and
 the absence of any approved candidate, source record, nutrition value, alias,
 portion, recipe instance, product instance, or manifest item.

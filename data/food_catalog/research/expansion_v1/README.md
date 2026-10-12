@@ -15,9 +15,13 @@ Milestone 4C2c adds `source_selection.batch_01.json`, the first production v2
 source-research ledger. It binds all ten candidates to archive-backed Foundation
 or SR Legacy records and records 30 rejected alternatives, nutrient-identifier
 presence, dispositions, and unresolved risks. All ten source reviews and the
-batch review are **pending**; the only `project_owner` review bindings reproduce
-the earlier candidate-identity approvals. This is not owner source acceptance,
-nutrient-amount curation, manifest population, or release authorization.
+batch review are **accepted** by `project_owner` at the shared UTC timestamp
+`2026-10-11T17:40:00Z`. This is 10/10 accepted source selections, distinct
+from the earlier 10/10 accepted candidate identities. Acceptance covers the
+selected USDA record identities, archive and provenance evidence, 30 rejected
+alternatives, preparation and edible-basis dispositions, unresolved risks, and
+required nutrient-identifier presence only. It is not nutrient-amount curation,
+manifest population, or release authorization.
 V2 exact preparation or edible-basis claims now require closed, selected-record
 support for the full assertion and each included/excluded material. The current
 batch remains `acceptable_unspecified` where the selected descriptions do not
@@ -58,7 +62,7 @@ The schemas and production research document are:
   rejected alternatives, nutrient-identifier presence (never amounts),
   preparation/edible-basis/qualifier dispositions, risks, and separate source
   and batch reviews;
-- `source_selection.batch_01.json`: ten pending source-research entries for
+- `source_selection.batch_01.json`: ten owner-accepted source-research entries for
   `c41`-`c50`, bound to the candidate ledger by its raw-file SHA-256;
 - `recipe_evidence.v1.schema.json`: versioned no-retention recipe evidence; and
 - `manufacturer_label_evidence.v1.schema.json`: exact formulation and label
@@ -115,8 +119,18 @@ Survey approval bytes, and exact-decimal manufacturer conversion. Neither
 check replaces independent archive, identity, licensing, or source review.
 The v2 contract was required before the first production source batch because
 v1's closed source object could not validate these decisions. Candidate batch
-01 remains accepted for research; all ten proposed records are now researched,
-but independently accepted source coverage remains 0/10. Presence of nutrient
-identifiers is not approval of nutrient values; license review and source
-selection review are distinct. The manifest remains at 40 reviewed curation
-items with coverage 23/10/7 and release NOT_READY.
+01 has 10/10 accepted identities; source research is complete for `c41`-`c50`,
+and accepted source-selection coverage is 10/10. The source and batch reviews
+share the owner timestamp above. All ten entries retain
+`acceptable_unspecified` dispositions and unresolved risks; in particular,
+`c44` and `c45` retain both 2047 and 2048 energy identifiers without a
+canonical energy choice. Nutrient amounts, aliases, household or default
+portions, edible-material and formulation resolutions, nutrient-curation review,
+and manifest population remain pending. Publication/import readiness, SQL or
+migration generation, development or production database import, deployment,
+and Supabase access are not approved. After this branch is merged, the next
+logical stage is separately reviewed nutrient-amount curation for `c41`-`c50`,
+not another source-acceptance step or manifest population. License and source
+reviews are distinct. None of `c41`-`c50` is a canonical manifest food; the
+manifest remains at 40 reviewed curation items with coverage 23/10/7 and
+release NOT_READY.

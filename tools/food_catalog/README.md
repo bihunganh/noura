@@ -27,7 +27,10 @@ source conflicts; and records nutrient-identifier presence without nutrient
 amounts. It also checks preparation, edible basis, qualifiers, risks, and
 distinct source-selection and batch review. These checks are research-only and
 do not approve nutrient values, manifest population, publication, or import.
-No real v2 source batch is committed in this milestone.
+The earlier 4C2b contract-only milestone committed no real v2 source batch.
+Milestone 4C2c now contains the separately owner-accepted `c41`-`c50`
+source-research ledger; this tooling does not approve nutrient amounts or
+manifest population.
 
 V2 `exact_match` compares `candidate_required` and `selected_record` with
 exact Dart string equality and requires a closed `record_support` array. Each

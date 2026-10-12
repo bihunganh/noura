@@ -82,23 +82,35 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   identities and discovery groups for research progression only: `c41`-`c47`
   fitness/basic and `c48`-`c50` Western. The candidate-only ledger records
   full-current-catalog name and semantic review and separate cultural evidence
-  for cheddar, butter croissant, and plain commercial shortbread. Source
-  selection, nutrient curation, aliases, portions, recipes/products, manifest
-  population, publication, import, and release remain later gates.
+  for cheddar, butter croissant, and plain commercial shortbread. At that
+  candidate-only stage, source selection, nutrient curation, aliases, portions,
+  recipes/products, manifest population, publication, import, and release
+  remained later gates.
 - **4C2b source-selection evidence contract:** Version the historical v1
   source schema as a preserved contract and require v2 for future expansion
   selections. V2 makes candidate/key bindings, rejected alternatives,
   nutrient-identifier presence without amounts, preparation/edible-basis
   dispositions, risks, and separate source/batch reviews executable. This
-  contract slice selects no real source: batch-01 source coverage is 0/10;
+  historical contract-only slice selected no real source: batch-01 source
+  coverage was 0/10 at that stage;
   nutrient curation and manifest population remain later gates.
-- **4C2c expansion source research batch 01:** Research all ten accepted
-  candidates against the pinned Foundation and SR Legacy archives under v2.
-  Record exact selected-record identities, rejected alternatives, nutrient-ID
-  presence, material/preparation dispositions, and unresolved risks. Source
-  and batch reviews remain pending; accepted source coverage is still 0/10.
-  Independent audit and owner source acceptance precede nutrient curation or
-  delivery. The manifest, import, Supabase, and Flutter remain untouched.
+- **4C2c expansion source research batch 01:** Ten of ten candidate identities
+  are accepted; source research for `c41`-`c50` is complete against the pinned
+  Foundation and SR Legacy archives under v2. The ten selected USDA records,
+  archive/provenance evidence, 30 rejected alternatives, nutrient-ID presence,
+  preparation/edible-basis dispositions, and unresolved risks are recorded.
+  All ten source reviews and the batch review were accepted by `project_owner`
+  at `2026-10-11T17:40:00Z`: accepted source coverage is 10/10. All ten
+  dispositions remain `acceptable_unspecified`; source acceptance does not
+  approve nutrient amounts, canonical energy selection (including the `c44`/
+  `c45` dual 2047/2048 evidence), aliases, portions, unresolved material or
+  formulation details, or manifest population. After merge, the next logical
+  stage is separately reviewed nutrient-amount curation for `c41`-`c50`, not
+  another source acceptance or manifest population. The 40 reviewed manifest
+  items and 23/10/7 coverage are unchanged; `c41`-`c50` are not manifest
+  foods and release remains NOT_READY. Publication/import readiness, SQL or
+  migrations, database import, deployment, Supabase access, and Flutter food
+  implementation remain separately gated.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.
