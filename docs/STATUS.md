@@ -1,5 +1,15 @@
 # Project Status
 
+- Milestone **4C3 - expansion nutrient-curation contract** defines a separate
+  versioned schema and read-only validation tooling for c41-c50. Candidate
+  identities and source selections remain **10/10 accepted** by `project_owner`;
+  the new contract does not accept any production nutrient amount. Production
+  nutrient curation and reviews remain **0/10**, and expansion manifest items
+  remain **0**. The accepted source's `acceptable_unspecified` dispositions,
+  unresolved risks, and approval limits remain binding. The next phase is a
+  separately audited production nutrient batch, not manifest population.
+  Import, deployment, and Supabase access are not authorized.
+
 - Milestone **4C2c - expansion source research batch 01** has 10/10 accepted
   candidate identities and complete source research for `c41`-`c50` under
   the closed v2 contract. Both pinned Foundation/SR Legacy archives were

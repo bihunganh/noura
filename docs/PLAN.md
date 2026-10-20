@@ -111,6 +111,15 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   foods and release remains NOT_READY. Publication/import readiness, SQL or
   migrations, database import, deployment, Supabase access, and Flutter food
   implementation remain separately gated.
+- **4C3 expansion nutrient-curation contract:** Define a separate closed
+  `noura.expansion_nutrient_curation.v1` schema, validator, and explicit-path
+  CLI for the complete c41-c50 batch. Bind the 10/10 accepted candidates and
+  10/10 accepted source-v2 entries, preserve unresolved source constraints,
+  and test exact decimals and the explicitly extended energy/zero policies
+  with TEST ONLY amounts. Production nutrient curation remains 0/10 and
+  expansion manifest population remains 0. The next phase is a separately
+  audited production nutrient batch, not immediate manifest population; no
+  import, deployment, or Supabase access is authorized.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.
