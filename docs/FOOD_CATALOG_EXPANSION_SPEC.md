@@ -231,6 +231,14 @@ recursively, retains array order, emits compact JSON, encodes UTF-8, and
 prefixes the lowercase SHA-256 hex with `sha256:`. This digest never replaces
 deep comparison or independent USDA amount review.
 
+The seven accepted evidence ledgers each permit only their committed LF bytes
+or the exact CRLF materialization of those bytes. Their logical IDs, actual
+representations, and actual raw-byte SHA-256 digests are bound in the nutrient
+document; the CLI reads bytes, not normalized text. Mixed line endings, BOM,
+newline edits, reserialization, and a digest from another logical ledger fail.
+The separately pinned schema files may normalize CRLF to LF for schema
+identity; that normalization is never applied to evidence ledgers.
+
 The 4D3a energy decision is explicitly applied to expansion without changing
 its rule: sole 1008 or, for dual 2047/2048, selected 2048 with complete
 unselected 2047 evidence. The 4/4/9 check is warning-only. Nutrient rows

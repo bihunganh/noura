@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:mcp_dart/mcp_dart.dart';
 import 'package:noura_food_catalog/food_catalog.dart';
 import 'package:test/test.dart';
@@ -14,18 +15,28 @@ ExpansionNutrientReport _check(
   String? candidateRaw,
   String? sourceRaw,
   List<String>? baselines,
+  List<int>? candidateBytes,
+  List<int>? sourceBytes,
+  List<List<int>>? baselineBytes,
   bool allowFixtures = true,
   String? raw,
 }) => ExpansionNutrientCurationValidator(allowTestFixtures: allowFixtures)
-    .validateJson(
-      nutrientSource: raw ?? jsonEncode(ledger),
+    .validateBytes(
+      nutrientBytes: utf8.encode(raw ?? jsonEncode(ledger)),
       nutrientSchemaSource: ExpansionNutrientTestOnly.nutrientSchemaRaw,
-      candidateSource: candidateRaw ?? ExpansionNutrientTestOnly.candidateRaw,
+      candidateBytes:
+          candidateBytes ??
+          utf8.encode(candidateRaw ?? ExpansionNutrientTestOnly.candidateRaw),
       candidateSchemaSource: ExpansionNutrientTestOnly.candidateSchemaRaw,
-      sourceSelectionSource: sourceRaw ?? ExpansionNutrientTestOnly.sourceRaw,
+      sourceSelectionBytes:
+          sourceBytes ??
+          utf8.encode(sourceRaw ?? ExpansionNutrientTestOnly.sourceRaw),
       sourceSelectionSchemaSource: ExpansionNutrientTestOnly.sourceSchemaRaw,
-      existingNutrientLedgerSources:
-          baselines ?? ExpansionNutrientTestOnly.baselineRaw,
+      existingNutrientLedgerBytes:
+          baselineBytes ??
+          (baselines ?? ExpansionNutrientTestOnly.baselineRaw)
+              .map(utf8.encode)
+              .toList(),
     );
 
 Set<String> _codes(ExpansionNutrientReport report) =>
@@ -38,6 +49,76 @@ Map<String, Object?> _entry(Map<String, Object?> ledger, int n) =>
 
 List<Object?> _rows(Map<String, Object?> ledger, int n) =>
     ExpansionNutrientTestOnly.list(_entry(ledger, n)['nutrients']);
+
+final _governedLedgerPaths = <String>[
+  'data/food_catalog/research/expansion_v1/candidate_spec.batch_01.json',
+  'data/food_catalog/research/expansion_v1/source_selection.batch_01.json',
+  for (var i = 1; i <= 5; i++)
+    'data/food_catalog/research/starter_v1/nutrient_curation.batch_0$i.json',
+];
+
+final _governedLedgerIds = <String>[
+  'expansion_candidate_batch_01',
+  'expansion_source_batch_01',
+  for (var i = 1; i <= 5; i++) 'starter_v1_nutrient_batch_0$i',
+];
+
+List<int> _committedBlob(String path) {
+  final result = Process.runSync(
+    'git',
+    ['cat-file', 'blob', 'HEAD:$path'],
+    workingDirectory: '../..',
+    stdoutEncoding: null,
+  );
+  expect(result.exitCode, 0, reason: 'Cannot inspect governed Git blob');
+  return result.stdout as List<int>;
+}
+
+List<int> _asCrlf(List<int> lf) => [
+  for (final byte in lf) ...[if (byte == 10) 13, byte],
+];
+
+List<List<int>> _allCommittedLf() => [
+  for (final path in _governedLedgerPaths) _committedBlob(path),
+];
+
+final _committedLfInputs = _allCommittedLf();
+
+Map<String, Object?> _ledgerForInputs(List<List<int>> inputs) =>
+    ExpansionNutrientTestOnly.ledger(
+      candidateDocumentBytes: inputs[0],
+      sourceDocumentBytes: inputs[1],
+      baselineDocumentBytes: inputs.sublist(2),
+    );
+
+ExpansionNutrientReport _checkInputs(
+  Map<String, Object?> ledger,
+  List<List<int>> inputs,
+) => _check(
+  ledger,
+  candidateBytes: inputs[0],
+  sourceBytes: inputs[1],
+  baselineBytes: inputs.sublist(2),
+);
+
+Map<String, Object?> _declaredPin(Map<String, Object?> ledger, int index) {
+  if (index < 2) return ledger;
+  return ExpansionNutrientTestOnly.object(
+    ExpansionNutrientTestOnly.list(ledger['baseline_document_pins'])[index - 2],
+  );
+}
+
+String _representationField(int index) => index == 0
+    ? 'candidate_document_representation'
+    : index == 1
+    ? 'source_document_representation'
+    : 'representation';
+
+String _digestField(int index) => index == 0
+    ? 'candidate_document_sha256'
+    : index == 1
+    ? 'source_document_sha256'
+    : 'sha256';
 
 void main() {
   test('TEST ONLY schema is Draft 2020-12 and all object boundaries close', () {
@@ -82,18 +163,20 @@ void main() {
       final report =
           const ExpansionNutrientCurationValidator(
             allowTestFixtures: true,
-          ).validateJson(
-            nutrientSource: jsonEncode(ExpansionNutrientTestOnly.ledger()),
+          ).validateBytes(
+            nutrientBytes: utf8.encode(
+              jsonEncode(ExpansionNutrientTestOnly.ledger()),
+            ),
             nutrientSchemaSource:
                 '${ExpansionNutrientTestOnly.nutrientSchemaRaw}${altered == 'nutrient' ? ' ' : ''}',
-            candidateSource: ExpansionNutrientTestOnly.candidateRaw,
+            candidateBytes: ExpansionNutrientTestOnly.candidateBytes,
             candidateSchemaSource:
                 '${ExpansionNutrientTestOnly.candidateSchemaRaw}${altered == 'candidate' ? ' ' : ''}',
-            sourceSelectionSource: ExpansionNutrientTestOnly.sourceRaw,
+            sourceSelectionBytes: ExpansionNutrientTestOnly.sourceBytes,
             sourceSelectionSchemaSource:
                 '${ExpansionNutrientTestOnly.sourceSchemaRaw}${altered == 'source' ? ' ' : ''}',
-            existingNutrientLedgerSources:
-                ExpansionNutrientTestOnly.baselineRaw,
+            existingNutrientLedgerBytes:
+                ExpansionNutrientTestOnly.baselineBytes,
           );
       expect(_codes(report), contains('schema.hash_mismatch'));
     }
@@ -103,21 +186,165 @@ void main() {
     final report =
         const ExpansionNutrientCurationValidator(
           allowTestFixtures: true,
-        ).validateJson(
-          nutrientSource: jsonEncode(ExpansionNutrientTestOnly.ledger()),
+        ).validateBytes(
+          nutrientBytes: utf8.encode(
+            jsonEncode(ExpansionNutrientTestOnly.ledger()),
+          ),
           nutrientSchemaSource: ExpansionNutrientTestOnly.nutrientSchemaRaw
               .replaceAll('\r\n', '\n')
               .replaceAll('\n', '\r\n'),
-          candidateSource: ExpansionNutrientTestOnly.candidateRaw,
+          candidateBytes: ExpansionNutrientTestOnly.candidateBytes,
           candidateSchemaSource: ExpansionNutrientTestOnly.candidateSchemaRaw
               .replaceAll('\r\n', '\n'),
-          sourceSelectionSource: ExpansionNutrientTestOnly.sourceRaw,
+          sourceSelectionBytes: ExpansionNutrientTestOnly.sourceBytes,
           sourceSelectionSchemaSource: ExpansionNutrientTestOnly.sourceSchemaRaw
               .replaceAll('\r\n', '\n'),
-          existingNutrientLedgerSources: ExpansionNutrientTestOnly.baselineRaw,
+          existingNutrientLedgerBytes: ExpansionNutrientTestOnly.baselineBytes,
         );
     expect(report.isValid, isTrue, reason: _codes(report).toString());
   });
+
+  for (var index = 0; index < _governedLedgerPaths.length; index++) {
+    final logicalId = _governedLedgerIds[index];
+    test('TEST ONLY $logicalId accepts exactly reviewed LF and CRLF bytes', () {
+      final lf = _committedLfInputs[index];
+      final crlf = _asCrlf(lf);
+      final working = index == 0
+          ? ExpansionNutrientTestOnly.candidateBytes
+          : index == 1
+          ? ExpansionNutrientTestOnly.sourceBytes
+          : ExpansionNutrientTestOnly.baselineBytes[index - 2];
+      expect(crlf, working, reason: 'CRLF must be derived from the Git blob');
+      expect(lf.take(3), isNot([0xef, 0xbb, 0xbf]));
+      expect(lf.last, 10);
+      for (final representation in ['lf', 'crlf']) {
+        final inputs = [
+          for (final original in _committedLfInputs) _asCrlf(original),
+        ];
+        inputs[index] = representation == 'lf' ? lf : crlf;
+        final ledger = _ledgerForInputs(inputs);
+        final report = _checkInputs(ledger, inputs);
+        expect(
+          report.isValid,
+          isTrue,
+          reason: '$logicalId $representation: ${_codes(report)}',
+        );
+        final pin = report.pins.singleWhere((p) => p.logicalId == logicalId);
+        expect(pin.representation, representation);
+        expect(pin.sha256, 'sha256:${sha256.convert(inputs[index])}');
+        expect(pin.byteCount, inputs[index].length);
+        expect(report.pins.length, 7);
+      }
+    });
+
+    test('TEST ONLY $logicalId rejects wrong declarations', () {
+      final inputs = [
+        for (final original in _committedLfInputs) _asCrlf(original),
+      ];
+      for (final representation in ['lf', 'crlf']) {
+        inputs[index] = representation == 'lf'
+            ? _committedLfInputs[index]
+            : _asCrlf(_committedLfInputs[index]);
+        final ledger = _ledgerForInputs(inputs);
+        _declaredPin(ledger, index)[_representationField(index)] =
+            representation == 'lf' ? 'crlf' : 'lf';
+        final report = _checkInputs(ledger, inputs);
+        expect(report.isValid, isFalse);
+        expect(
+          _codes(report),
+          contains(
+            index < 2
+                ? '${index == 0 ? 'candidate' : 'source'}.declared_representation_mismatch'
+                : 'baseline.declared_representation_mismatch',
+          ),
+        );
+      }
+      inputs[index] = _committedLfInputs[index];
+      final ledger = _ledgerForInputs(inputs);
+      final other = index == 0
+          ? 1
+          : index == 1
+          ? 0
+          : index == 2
+          ? 3
+          : 2;
+      _declaredPin(ledger, index)[_digestField(index)] =
+          'sha256:${sha256.convert(_committedLfInputs[other])}';
+      expect(_checkInputs(ledger, inputs).isValid, isFalse);
+      expect(
+        _codes(_checkInputs(ledger, inputs)),
+        contains(
+          index < 2
+              ? '${index == 0 ? 'candidate' : 'source'}.declared_digest_mismatch'
+              : 'baseline.declared_digest_mismatch',
+        ),
+      );
+      final unknown = _ledgerForInputs(inputs);
+      _declaredPin(unknown, index)[_representationField(index)] = 'mixed';
+      expect(_codes(_checkInputs(unknown, inputs)), contains('schema.invalid'));
+      final wrongLogical = _ledgerForInputs(inputs);
+      _declaredPin(wrongLogical, index)[index == 0
+          ? 'candidate_document_id'
+          : index == 1
+          ? 'source_document_id'
+          : 'logical_id'] = index < 2
+          ? 'TEST_ONLY_wrong'
+          : index == 2
+          ? 'starter_v1_nutrient_batch_02'
+          : 'starter_v1_nutrient_batch_01';
+      expect(_checkInputs(wrongLogical, inputs).isValid, isFalse);
+    });
+
+    test('TEST ONLY $logicalId rejects all altered byte forms', () {
+      final base = [
+        for (final original in _committedLfInputs) List<int>.of(original),
+      ];
+      final ledger = _ledgerForInputs(base);
+      final lf = base[index];
+      final firstNewline = lf.indexOf(10);
+      expect(firstNewline, greaterThan(0));
+      final changedByte = List<int>.of(lf)..[firstNewline] = 32;
+      final mixed = List<int>.of(lf)..insert(firstNewline, 13);
+      final bareCr = List<int>.of(lf)..[firstNewline] = 13;
+      final variants = <String, List<int>>{
+        'one byte': changedByte,
+        'mixed LF/CRLF': mixed,
+        'bare CR': bareCr,
+        'BOM': [0xef, 0xbb, 0xbf, ...lf],
+        'removed terminal newline': lf.sublist(0, lf.length - 1),
+        'added terminal newline': [...lf, 10],
+        'reserialized JSON': utf8.encode(
+          jsonEncode(jsonDecode(utf8.decode(lf))),
+        ),
+        'wrong governed ledger': _committedLfInputs[index == 0 ? 1 : 0],
+      };
+      for (final variant in variants.entries) {
+        final inputs = [for (final original in base) List<int>.of(original)];
+        inputs[index] = variant.value;
+        final report = _checkInputs(ledger, inputs);
+        expect(
+          report.isValid,
+          isFalse,
+          reason: '$logicalId accepted ${variant.key}',
+        );
+        expect(
+          _codes(report),
+          contains(
+            variant.key == 'mixed LF/CRLF'
+                ? 'ledger.mixed_line_endings'
+                : variant.key == 'BOM'
+                ? 'ledger.bom_forbidden'
+                : variant.key == 'bare CR'
+                ? 'ledger.representation_unsupported'
+                : variant.key == 'wrong governed ledger'
+                ? 'ledger.wrong_logical_ledger'
+                : 'ledger.hash_mismatch',
+          ),
+          reason: '$logicalId ${variant.key}',
+        );
+      }
+    });
+  }
 
   test('TEST ONLY c44 and c45 retain dual rows and select 2048', () {
     final ledger = ExpansionNutrientTestOnly.ledger();
@@ -354,7 +581,7 @@ void main() {
         'pending';
     final sourceCodes = _codes(_check(ledger, sourceRaw: jsonEncode(source)));
     expect(sourceCodes, contains('review.source_unaccepted'));
-    expect(sourceCodes, contains('source.document_mismatch'));
+    expect(sourceCodes, contains('ledger.hash_mismatch'));
     final candidate = ExpansionNutrientTestOnly.list(
       jsonDecode(ExpansionNutrientTestOnly.candidateRaw),
     );
@@ -364,7 +591,7 @@ void main() {
     final candidateCodes = _codes(
       _check(ledger, candidateRaw: jsonEncode(candidate)),
     );
-    expect(candidateCodes, contains('candidate.document_mismatch'));
+    expect(candidateCodes, contains('ledger.hash_mismatch'));
   });
 
   test('TEST ONLY zero and metadata presence states remain explicit', () {
@@ -420,7 +647,7 @@ void main() {
       RegExp(
         r'ExpansionNutrientReport validate\w*\(',
       ).allMatches(source).map((match) => match.group(0)).toList(),
-      ['ExpansionNutrientReport validateJson('],
+      ['ExpansionNutrientReport validateBytes('],
     );
   });
 
@@ -470,20 +697,22 @@ void main() {
 
   test('TEST ONLY baseline collision and incomplete baseline fail', () {
     final ledger = ExpansionNutrientTestOnly.ledger();
-    final baselines = [...ExpansionNutrientTestOnly.baselineRaw];
-    final altered = ExpansionNutrientTestOnly.object(jsonDecode(baselines[0]));
-    ExpansionNutrientTestOnly.object(
-      ExpansionNutrientTestOnly.list(altered['entries']).first,
-    )['selected_fdc_id'] = ExpansionNutrientTestOnly.object(
-      _entry(ledger, 41)['source_binding'],
-    )['selected_fdc_id'];
-    baselines[0] = jsonEncode(altered);
-    expect(
-      _codes(_check(ledger, baselines: baselines)),
-      contains('baseline.collision'),
+    final baseline = ExpansionNutrientTestOnly.object(
+      jsonDecode(ExpansionNutrientTestOnly.baselineRaw.first),
     );
+    ExpansionNutrientTestOnly.object(
+      _entry(ledger, 41)['source_binding'],
+    )['selected_fdc_id'] = ExpansionNutrientTestOnly.object(
+      ExpansionNutrientTestOnly.list(baseline['entries']).first,
+    )['selected_fdc_id'];
+    expect(_codes(_check(ledger)), contains('baseline.collision'));
     expect(
-      _codes(_check(ledger, baselines: baselines.take(4).toList())),
+      _codes(
+        _check(
+          ledger,
+          baselines: ExpansionNutrientTestOnly.baselineRaw.take(4).toList(),
+        ),
+      ),
       contains('baseline.set_invalid'),
     );
   });
@@ -497,7 +726,7 @@ void main() {
     baselines[0] = '${baselines[0]} ';
     expect(
       _codes(_check(ledger, baselines: baselines, allowFixtures: false)),
-      contains('baseline.hash_mismatch'),
+      contains('ledger.hash_mismatch'),
     );
   });
 
@@ -516,7 +745,7 @@ void main() {
       ).removeLast();
       expect(
         _codes(_check(ledger, sourceRaw: jsonEncode(source))),
-        contains('source.document_mismatch'),
+        contains('ledger.hash_mismatch'),
       );
       expect(
         _codes(
@@ -525,9 +754,172 @@ void main() {
             candidateRaw: '${ExpansionNutrientTestOnly.candidateRaw} ',
           ),
         ),
-        contains('candidate.document_mismatch'),
+        contains('ledger.hash_mismatch'),
       );
     },
+  );
+
+  test(
+    'TEST ONLY CLI validates LF, CRLF, mixed environment and byte failures',
+    () async {
+      final temp = await Directory.systemTemp.createTemp(
+        'noura-4c3-eol-test-only-',
+      );
+      try {
+        Future<(ProcessResult, List<List<int>>, List<int>)> runCase(
+          String name,
+          List<List<int>> inputs, {
+          Map<String, Object?>? ledger,
+        }) async {
+          final caseDir = Directory('${temp.path}/$name')..createSync();
+          final inputPaths = <String>[];
+          for (var i = 0; i < inputs.length; i++) {
+            final path = '${caseDir.path}/TEST_ONLY_input_$i.json';
+            File(path).writeAsBytesSync(inputs[i]);
+            inputPaths.add(path);
+          }
+          final nutrientPath = '${caseDir.path}/TEST_ONLY_nutrient.json';
+          final nutrientBytes = utf8.encode(
+            jsonEncode(ledger ?? _ledgerForInputs(inputs)),
+          );
+          File(nutrientPath).writeAsBytesSync(nutrientBytes);
+          final args = <String>[
+            'run',
+            'bin/validate_expansion_nutrient_curation.dart',
+            '--nutrient-schema',
+            '${ExpansionNutrientTestOnly.research}/expansion_nutrient_curation.v1.schema.json',
+            '--candidate-schema',
+            '${ExpansionNutrientTestOnly.research}/candidate_spec.v1.schema.json',
+            '--candidate',
+            inputPaths[0],
+            '--source-schema',
+            '${ExpansionNutrientTestOnly.research}/source_selection.v2.schema.json',
+            '--source-selection',
+            inputPaths[1],
+            '--ledger',
+            nutrientPath,
+            for (final path in inputPaths.skip(2)) ...[
+              '--existing-nutrient-ledger',
+              path,
+            ],
+            '--allow-test-fixtures',
+          ];
+          final result = await Process.run('dart', args);
+          for (var i = 0; i < inputs.length; i++) {
+            expect(
+              File(inputPaths[i]).readAsBytesSync(),
+              inputs[i],
+              reason: '$name input $i was rewritten',
+            );
+          }
+          expect(File(nutrientPath).readAsBytesSync(), nutrientBytes);
+          return (result, inputs, nutrientBytes);
+        }
+
+        final lf = [
+          for (final bytes in _committedLfInputs) List<int>.of(bytes),
+        ];
+        final crlf = [for (final bytes in _committedLfInputs) _asCrlf(bytes)];
+        final environment = [
+          for (var i = 0; i < lf.length; i++)
+            i.isEven ? List<int>.of(lf[i]) : List<int>.of(crlf[i]),
+        ];
+        for (final variant in <String, List<List<int>>>{
+          'all_lf': lf,
+          'all_crlf': crlf,
+          'mixed_environment': environment,
+        }.entries) {
+          final result = (await runCase(variant.key, variant.value)).$1;
+          expect(
+            result.exitCode,
+            0,
+            reason: '${variant.key}: ${result.stdout}',
+          );
+          for (var i = 0; i < variant.value.length; i++) {
+            expect(result.stdout, contains('PIN ${_governedLedgerIds[i]} '));
+            expect(
+              result.stdout,
+              contains('sha256:${sha256.convert(variant.value[i])}'),
+            );
+          }
+        }
+        final mixedInside = [for (final bytes in lf) List<int>.of(bytes)];
+        mixedInside[0].insert(mixedInside[0].indexOf(10), 13);
+        final mixedResult = (await runCase(
+          'internally_mixed',
+          mixedInside,
+          ledger: _ledgerForInputs(lf),
+        )).$1;
+        expect(mixedResult.exitCode, 1);
+        expect(mixedResult.stdout, contains('ledger.mixed_line_endings'));
+
+        final reformatted = [for (final bytes in lf) List<int>.of(bytes)];
+        reformatted[1] = utf8.encode(
+          jsonEncode(jsonDecode(utf8.decode(lf[1]))),
+        );
+        final reformattedResult = (await runCase(
+          'reserialized',
+          reformatted,
+          ledger: _ledgerForInputs(lf),
+        )).$1;
+        expect(reformattedResult.exitCode, 1);
+        expect(reformattedResult.stdout, contains('ledger.hash_mismatch'));
+
+        final wrongClaim = _ledgerForInputs(lf);
+        wrongClaim['candidate_document_representation'] = 'crlf';
+        final claimResult = (await runCase(
+          'wrong_claim',
+          lf,
+          ledger: wrongClaim,
+        )).$1;
+        expect(claimResult.exitCode, 1);
+        expect(
+          claimResult.stdout,
+          contains('candidate.declared_representation_mismatch'),
+        );
+
+        final argumentDir = Directory('${temp.path}/argument_case')
+          ..createSync();
+        final ledgerPath = '${argumentDir.path}/TEST_ONLY_nutrient.json';
+        File(ledgerPath).writeAsStringSync(jsonEncode(_ledgerForInputs(crlf)));
+        final args = <String>[
+          'run',
+          'bin/validate_expansion_nutrient_curation.dart',
+          '--nutrient-schema',
+          '${ExpansionNutrientTestOnly.research}/expansion_nutrient_curation.v1.schema.json',
+          '--candidate-schema',
+          '${ExpansionNutrientTestOnly.research}/candidate_spec.v1.schema.json',
+          '--candidate',
+          '${ExpansionNutrientTestOnly.research}/candidate_spec.batch_01.json',
+          '--source-schema',
+          '${ExpansionNutrientTestOnly.research}/source_selection.v2.schema.json',
+          '--source-selection',
+          '${ExpansionNutrientTestOnly.research}/source_selection.batch_01.json',
+          '--ledger',
+          ledgerPath,
+          for (var i = 1; i <= 5; i++) ...[
+            '--existing-nutrient-ledger',
+            '${ExpansionNutrientTestOnly.starter}/nutrient_curation.batch_0$i.json',
+          ],
+          '--allow-test-fixtures',
+        ];
+        expect(
+          (await Process.run('dart', [
+            ...args,
+            '--ledger',
+            ledgerPath,
+          ])).exitCode,
+          64,
+        );
+        expect(
+          (await Process.run('dart', [...args, '--candidate'])).exitCode,
+          64,
+        );
+      } finally {
+        await temp.delete(recursive: true);
+      }
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
   );
 
   test(

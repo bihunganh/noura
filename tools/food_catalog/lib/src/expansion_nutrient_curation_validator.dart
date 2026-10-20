@@ -27,15 +27,36 @@ final class ExpansionNutrientDiagnostic
 }
 
 final class ExpansionNutrientReport {
-  ExpansionNutrientReport(List<ExpansionNutrientDiagnostic> diagnostics)
-    : diagnostics = List.unmodifiable(diagnostics..sort());
+  ExpansionNutrientReport(
+    List<ExpansionNutrientDiagnostic> diagnostics, {
+    List<ExpansionLedgerBytePin> pins = const [],
+  }) : diagnostics = List.unmodifiable(diagnostics..sort()),
+       pins = List.unmodifiable(
+         [...pins]..sort((a, b) => a.logicalId.compareTo(b.logicalId)),
+       );
 
   final List<ExpansionNutrientDiagnostic> diagnostics;
+  final List<ExpansionLedgerBytePin> pins;
   int get errorCount => diagnostics
       .where((d) => d.severity == ExpansionNutrientSeverity.error)
       .length;
   int get warningCount => diagnostics.length - errorCount;
   bool get isValid => errorCount == 0;
+}
+
+/// A SHA-256 match against one reviewed, logical ledger and byte representation.
+final class ExpansionLedgerBytePin {
+  const ExpansionLedgerBytePin(
+    this.logicalId,
+    this.representation,
+    this.sha256,
+    this.byteCount,
+  );
+
+  final String logicalId;
+  final String representation;
+  final String sha256;
+  final int byteCount;
 }
 
 /// Canonical source-constraint digest: recursively sort object keys by Unicode
@@ -96,49 +117,140 @@ const _nutrientIdentity = <String, (String, String, String, String)>{
   '2048': ('energy', '958', 'Energy (Atwater Specific Factors)', 'kcal'),
 };
 
-// The five accepted 4D3b ledgers are the complete, immutable global baseline.
-// Paths are caller-supplied; only their content identities are pinned.
-const _baselineSha256 = <String, String>{
-  'starter_v1_nutrient_batch_01':
-      '2482579df5a00d3bfa11256658efb84eca602942a530ab9f63b41ba75abeb2f4',
-  'starter_v1_nutrient_batch_02':
-      '48bbe335d3c1a4e2064a0ff1b893d6f35a893fe29310016c8c3dc06e4cd14b5d',
-  'starter_v1_nutrient_batch_03':
-      '61a2113f953230995dded13d749ecd69c8f5e181688c3016360ebbf107bc4b86',
-  'starter_v1_nutrient_batch_04':
-      '7a5a3f88d35e9ab95885ababde1011d5cc7239291e0ecbed34cd7797a4c9c173',
-  'starter_v1_nutrient_batch_05':
-      '743e8b1336372ff568c14ff458c20932a7dd5c45811ec1ea1332601445c7337e',
+// The only accepted raw-byte identities: Git LF blob and its exact LF->CRLF
+// materialization. These hashes were derived from the committed blobs and
+// independently checked against the clean Windows working-tree bytes.
+const _ledgerSha256 = <String, (String, String)>{
+  'expansion_candidate_batch_01': (
+    '76033e20e834568490189bd679d2b9d9df36eb7912e997a99d58cf2b9713ea62',
+    'ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8',
+  ),
+  'expansion_source_batch_01': (
+    '28ba228b6e2e7e957ea0c5c22f993c7663fbc53e99014dfa2f95419625093d2d',
+    'b1a536b702a985660d729f6b8c1deb4fff1befb1ee822b8fc875ecd7b20221a2',
+  ),
+  'starter_v1_nutrient_batch_01': (
+    '4ff0f084ad110d8035bdb1dd05cbfd40c01d9be3e10fa2161333fd55b246e14b',
+    '2482579df5a00d3bfa11256658efb84eca602942a530ab9f63b41ba75abeb2f4',
+  ),
+  'starter_v1_nutrient_batch_02': (
+    '52ba56749da88a4a1940eccd0b50652411a0238616e5fa11f05081caa0d80439',
+    '48bbe335d3c1a4e2064a0ff1b893d6f35a893fe29310016c8c3dc06e4cd14b5d',
+  ),
+  'starter_v1_nutrient_batch_03': (
+    '562301e5b5aa67e82225d17258942cae5f022c2e3ce59fb834936e6d28a4e4cc',
+    '61a2113f953230995dded13d749ecd69c8f5e181688c3016360ebbf107bc4b86',
+  ),
+  'starter_v1_nutrient_batch_04': (
+    '6f1dc13318380f98c98a631af192ce1ca3b8a2dc4324548f988855039491c3c6',
+    '7a5a3f88d35e9ab95885ababde1011d5cc7239291e0ecbed34cd7797a4c9c173',
+  ),
+  'starter_v1_nutrient_batch_05': (
+    'fdbbe49930cdb126e1de6899ef72ddc977b6e74a601c09d8089c708a1597381e',
+    '743e8b1336372ff568c14ff458c20932a7dd5c45811ec1ea1332601445c7337e',
+  ),
 };
+
+String? _lineEndingOf(List<int> bytes) {
+  var lf = false;
+  var crlf = false;
+  for (var i = 0; i < bytes.length; i++) {
+    if (bytes[i] == 13) {
+      if (i + 1 >= bytes.length || bytes[i + 1] != 10) return 'bare_cr';
+    } else if (bytes[i] == 10) {
+      if (i > 0 && bytes[i - 1] == 13) {
+        crlf = true;
+      } else {
+        lf = true;
+      }
+    }
+  }
+  if (lf && crlf) return 'mixed';
+  if (lf) return 'lf';
+  if (crlf) return 'crlf';
+  return null;
+}
+
+ExpansionLedgerBytePin? _matchLedgerBytes(
+  List<int> bytes,
+  String expectedLogicalId,
+  String path,
+  void Function(String, String) error,
+) {
+  if (bytes.length >= 3 &&
+      bytes[0] == 0xef &&
+      bytes[1] == 0xbb &&
+      bytes[2] == 0xbf) {
+    error('ledger.bom_forbidden', path);
+  }
+  final lineEnding = _lineEndingOf(bytes);
+  if (lineEnding == 'mixed') {
+    error('ledger.mixed_line_endings', path);
+  } else if (lineEnding == 'bare_cr' || lineEnding == null) {
+    error('ledger.representation_unsupported', path);
+  }
+  final digest = sha256.convert(bytes).toString();
+  final allowed = _ledgerSha256[expectedLogicalId]!;
+  final representation = digest == allowed.$1
+      ? 'lf'
+      : digest == allowed.$2
+      ? 'crlf'
+      : null;
+  if (representation == null) {
+    final otherLedger = _ledgerSha256.entries.any(
+      (entry) =>
+          entry.key != expectedLogicalId &&
+          (digest == entry.value.$1 || digest == entry.value.$2),
+    );
+    error(
+      otherLedger ? 'ledger.wrong_logical_ledger' : 'ledger.hash_mismatch',
+      path,
+    );
+    return null;
+  }
+  if (lineEnding != representation) {
+    error('ledger.representation_unsupported', path);
+    return null;
+  }
+  return ExpansionLedgerBytePin(
+    expectedLogicalId,
+    representation,
+    'sha256:$digest',
+    bytes.length,
+  );
+}
 
 // Explicit CLI paths remain auditable, but a substituted schema with the same
 // $id must not weaken any closed production contract. Normalize only CRLF/LF
 // checkout conversion here; candidate/source ledger hashes stay raw-byte pins.
 const _schemaSha256 = <String, String>{
   'nutrient':
-      '3375ed4ea714839b22c1448ff21b321fab4af36e5d3c78b797a0a6d5cc6ac61d',
+      '0a626ce230e12a4911027b3d79434fa3dea494568ece8f33f6f30fc93dc48d5f',
   'candidate':
       '821d24b430b349069aef8a9631505449f5c9abdb429738656190ab874e409950',
   'source': '91553a0fd45de688772656498e5bcc784414295042e813e8bcd0f3870313fac9',
 };
 
-/// This public API accepts raw submitted JSON only. It never accepts a parsed
-/// document paired with independently supplied numeric lexemes.
+/// This public API accepts raw submitted bytes only. It never accepts a parsed
+/// document paired with independently supplied numeric lexemes or digests.
 final class ExpansionNutrientCurationValidator {
   const ExpansionNutrientCurationValidator({this.allowTestFixtures = false});
 
   final bool allowTestFixtures;
 
-  ExpansionNutrientReport validateJson({
-    required String nutrientSource,
+  ExpansionNutrientReport validateBytes({
+    required List<int> nutrientBytes,
     required String nutrientSchemaSource,
-    required String candidateSource,
+    required List<int> candidateBytes,
     required String candidateSchemaSource,
-    required String sourceSelectionSource,
+    required List<int> sourceSelectionBytes,
     required String sourceSelectionSchemaSource,
-    required List<String> existingNutrientLedgerSources,
+    required List<List<int>> existingNutrientLedgerBytes,
   }) {
     final diagnostics = <ExpansionNutrientDiagnostic>[];
+    final pins = <ExpansionLedgerBytePin>[];
+    ExpansionNutrientReport report() =>
+        ExpansionNutrientReport(diagnostics, pins: pins);
     void error(String code, String path) => diagnostics.add(
       ExpansionNutrientDiagnostic(ExpansionNutrientSeverity.error, code, path),
     );
@@ -149,6 +261,38 @@ final class ExpansionNutrientCurationValidator {
         path,
       ),
     );
+
+    String? decodeUtf8(List<int> bytes, String path) {
+      try {
+        return utf8.decode(bytes, allowMalformed: false);
+      } on FormatException {
+        error('json.invalid_utf8', path);
+        return null;
+      }
+    }
+
+    final candidatePin = _matchLedgerBytes(
+      candidateBytes,
+      'expansion_candidate_batch_01',
+      '/candidates',
+      error,
+    );
+    if (candidatePin != null) pins.add(candidatePin);
+    final sourcePin = _matchLedgerBytes(
+      sourceSelectionBytes,
+      'expansion_source_batch_01',
+      '/source',
+      error,
+    );
+    if (sourcePin != null) pins.add(sourcePin);
+    final nutrientSource = decodeUtf8(nutrientBytes, '/nutrient');
+    final candidateSource = decodeUtf8(candidateBytes, '/candidates');
+    final sourceSelectionSource = decodeUtf8(sourceSelectionBytes, '/source');
+    if (nutrientSource == null ||
+        candidateSource == null ||
+        sourceSelectionSource == null) {
+      return report();
+    }
 
     Object? decode(String raw, String path) {
       try {
@@ -171,9 +315,10 @@ final class ExpansionNutrientCurationValidator {
         nutrientSchema is! Map ||
         candidateSchema is! Map ||
         sourceSchema is! Map) {
-      return ExpansionNutrientReport(diagnostics);
+      return report();
     }
 
+    var schemaIdentityInvalid = false;
     for (final schema in <(String, String, String)>[
       ('nutrient', nutrientSchemaSource, '/nutrient'),
       ('candidate', candidateSchemaSource, '/candidates'),
@@ -184,9 +329,10 @@ final class ExpansionNutrientCurationValidator {
               .toString() !=
           _schemaSha256[schema.$1]) {
         error('schema.hash_mismatch', schema.$3);
+        schemaIdentityInvalid = true;
       }
     }
-    if (diagnostics.isNotEmpty) return ExpansionNutrientReport(diagnostics);
+    if (schemaIdentityInvalid) return report();
 
     bool schemaValid(Object? value, Object schema, String path) {
       try {
@@ -205,35 +351,89 @@ final class ExpansionNutrientCurationValidator {
     if (nutrientSchema[r'$id'] !=
         'urn:noura:food-catalog:expansion-nutrient-curation:v1') {
       error('schema.version_invalid', '/nutrient');
-      return ExpansionNutrientReport(diagnostics);
+      return report();
     }
+    var schemaVersionInvalid = false;
     if (candidateSchema[r'$id'] !=
         'urn:noura:food-catalog:coverage-candidate:v1') {
       // The precise committed candidate schema ID is checked below too; a
       // wrong contract must never be interpreted as an equivalent shape.
       error('schema.candidate_version_invalid', '/candidates');
+      schemaVersionInvalid = true;
     }
     if (sourceSchema[r'$id'] !=
         'urn:noura:food-catalog:expansion-source-selection:v2') {
       error('schema.source_version_invalid', '/source');
+      schemaVersionInvalid = true;
     }
-    if (diagnostics.isNotEmpty) return ExpansionNutrientReport(diagnostics);
+    if (schemaVersionInvalid) return report();
+
+    final submitted = _map(nutrient);
+    void verifyDeclaredPin(
+      String prefix,
+      String logicalId,
+      ExpansionLedgerBytePin? actualPin,
+      List<int> actualBytes,
+    ) {
+      final idField = '${prefix}_document_id';
+      final representationField = '${prefix}_document_representation';
+      final digestField = '${prefix}_document_sha256';
+      if (submitted?[idField] != logicalId) {
+        error(
+          '$prefix.wrong_logical_ledger',
+          submitted?.containsKey(idField) == true
+              ? '/nutrient/$idField'
+              : '/nutrient',
+        );
+      }
+      if (actualPin != null &&
+          submitted?[representationField] != actualPin.representation) {
+        error(
+          '$prefix.declared_representation_mismatch',
+          submitted?.containsKey(representationField) == true
+              ? '/nutrient/$representationField'
+              : '/nutrient',
+        );
+      }
+      final actualDigest = 'sha256:${sha256.convert(actualBytes)}';
+      if (submitted?[digestField] != actualDigest) {
+        error(
+          '$prefix.declared_digest_mismatch',
+          submitted?.containsKey(digestField) == true
+              ? '/nutrient/$digestField'
+              : '/nutrient',
+        );
+      }
+    }
+
+    verifyDeclaredPin(
+      'candidate',
+      'expansion_candidate_batch_01',
+      candidatePin,
+      candidateBytes,
+    );
+    verifyDeclaredPin(
+      'source',
+      'expansion_source_batch_01',
+      sourcePin,
+      sourceSelectionBytes,
+    );
 
     if (!schemaValid(nutrient, nutrientSchema, '/nutrient')) {
       _scanForbiddenNumericTokens(nutrientSource, nutrient, error);
-      return ExpansionNutrientReport(diagnostics);
+      return report();
     }
     if (candidates is! List || candidates.length != 10) {
       error('candidate.set_invalid', '/candidates');
-      return ExpansionNutrientReport(diagnostics);
+      return report();
     }
     for (var i = 0; i < candidates.length; i++) {
       if (!schemaValid(candidates[i], candidateSchema, '/candidates/$i')) {
-        return ExpansionNutrientReport(diagnostics);
+        return report();
       }
     }
     if (!schemaValid(source, sourceSchema, '/source')) {
-      return ExpansionNutrientReport(diagnostics);
+      return report();
     }
     final ledger = _map(nutrient)!;
     final sourceLedger = _map(source)!;
@@ -241,24 +441,15 @@ final class ExpansionNutrientCurationValidator {
         sourceLedger['format_version'] != 2 ||
         sourceLedger['batch_id'] != 'batch_01') {
       error('source.version_invalid', '/source');
-      return ExpansionNutrientReport(diagnostics);
+      return report();
     }
     if (ledger.containsKey('fixture_id') && !allowTestFixtures) {
       error('fixture.production_forbidden', '/nutrient/fixture_id');
     }
-    final candidateDigest =
-        'sha256:${sha256.convert(utf8.encode(candidateSource))}';
-    final sourceDigest =
-        'sha256:${sha256.convert(utf8.encode(sourceSelectionSource))}';
-    if (ledger['candidate_document_sha256'] != candidateDigest) {
-      error(
-        'candidate.document_mismatch',
-        '/nutrient/candidate_document_sha256',
-      );
-    }
-    if (ledger['source_document_sha256'] != sourceDigest) {
-      error('source.document_mismatch', '/nutrient/source_document_sha256');
-    }
+    final acceptedCandidateDocumentIds = {
+      'sha256:${_ledgerSha256['expansion_candidate_batch_01']!.$1}',
+      'sha256:${_ledgerSha256['expansion_candidate_batch_01']!.$2}',
+    };
     if (sourceLedger['document_review'] is! Map ||
         _map(sourceLedger['document_review'])?['status'] != 'accepted' ||
         _map(sourceLedger['document_review'])?['reviewer_role'] !=
@@ -273,7 +464,7 @@ final class ExpansionNutrientCurationValidator {
     final sourceEntries = _list(sourceLedger['entries']);
     if (sourceEntries.length != 10) {
       error('source.set_invalid', '/source/entries');
-      return ExpansionNutrientReport(diagnostics);
+      return report();
     }
     final candidateById = <String, Map<String, Object?>>{};
     final sourceById = <String, Map<String, Object?>>{};
@@ -298,14 +489,30 @@ final class ExpansionNutrientCurationValidator {
     final baselineCandidates = <int>{};
     final baselineFdc = <String>{};
     final baselineBatches = <String>{};
-    if (existingNutrientLedgerSources.length != 5) {
+    if (existingNutrientLedgerBytes.length != 5) {
       error('baseline.set_invalid', '/baselines');
     }
-    for (var i = 0; i < existingNutrientLedgerSources.length; i++) {
-      final baseline = decode(
-        existingNutrientLedgerSources[i],
+    for (var i = 0; i < existingNutrientLedgerBytes.length; i++) {
+      final bytes = existingNutrientLedgerBytes[i];
+      final digest = sha256.convert(bytes).toString();
+      final reviewed = _ledgerSha256.entries
+          .where(
+            (entry) =>
+                entry.key.startsWith('starter_v1_nutrient_batch_') &&
+                (entry.value.$1 == digest || entry.value.$2 == digest),
+          )
+          .firstOrNull;
+      final pin = _matchLedgerBytes(
+        bytes,
+        reviewed?.key ?? 'starter_v1_nutrient_batch_01',
         '/baselines/$i',
+        error,
       );
+      if (pin == null) continue;
+      pins.add(pin);
+      final baselineText = decodeUtf8(bytes, '/baselines/$i');
+      if (baselineText == null) continue;
+      final baseline = decode(baselineText, '/baselines/$i');
       final data = _map(baseline);
       final review = _map(data?['review']);
       final batch = data?['batch_id'];
@@ -316,18 +523,10 @@ final class ExpansionNutrientCurationValidator {
           review?['disposition'] != 'accepted' ||
           review?['reviewer_role'] != 'project_owner' ||
           review?['reviewed_at'] is! String ||
-          batch is! String ||
-          !RegExp(r'^starter_v1_nutrient_batch_0[1-5]$').hasMatch(batch) ||
-          !baselineBatches.add(batch)) {
+          batch != pin.logicalId ||
+          !baselineBatches.add(pin.logicalId)) {
         error('baseline.invalid', '/baselines/$i');
         continue;
-      }
-      if (!allowTestFixtures &&
-          sha256
-                  .convert(utf8.encode(existingNutrientLedgerSources[i]))
-                  .toString() !=
-              _baselineSha256[batch]) {
-        error('baseline.hash_mismatch', '/baselines/$i');
       }
       final entries = _list(data['entries']);
       for (final item in entries) {
@@ -349,13 +548,60 @@ final class ExpansionNutrientCurationValidator {
     if (baselineBatches.length != 5 || baselineCandidates.length != 40) {
       error('baseline.set_invalid', '/baselines');
     }
+    final declaredBaselines = _list(ledger['baseline_document_pins']);
+    final declarationsById = <String, (int, Map<String, Object?>)>{};
+    for (var i = 0; i < declaredBaselines.length; i++) {
+      final declaration = _map(declaredBaselines[i]);
+      final logicalId = declaration?['logical_id'];
+      if (logicalId is! String ||
+          !_ledgerSha256.containsKey(logicalId) ||
+          !logicalId.startsWith('starter_v1_nutrient_batch_') ||
+          declarationsById.containsKey(logicalId)) {
+        error(
+          'baseline.wrong_logical_ledger',
+          '/nutrient/baseline_document_pins/$i/logical_id',
+        );
+      } else {
+        declarationsById[logicalId] = (i, declaration!);
+      }
+    }
+    for (final pin in pins.where(
+      (pin) => pin.logicalId.startsWith('starter_v1_nutrient_batch_'),
+    )) {
+      final declaration = declarationsById[pin.logicalId];
+      if (declaration == null) {
+        error(
+          'baseline.declared_pin_missing',
+          '/nutrient/baseline_document_pins',
+        );
+        continue;
+      }
+      final path = '/nutrient/baseline_document_pins/${declaration.$1}';
+      if (declaration.$2['representation'] != pin.representation) {
+        error(
+          'baseline.declared_representation_mismatch',
+          '$path/representation',
+        );
+      }
+      if (declaration.$2['sha256'] != pin.sha256) {
+        error('baseline.declared_digest_mismatch', '$path/sha256');
+      }
+    }
+    for (final declaration in declarationsById.entries) {
+      if (!baselineBatches.contains(declaration.key)) {
+        error(
+          'baseline.wrong_logical_ledger',
+          '/nutrient/baseline_document_pins/${declaration.value.$1}/logical_id',
+        );
+      }
+    }
 
     Map<String, String> numericLexemes;
     try {
       numericLexemes = scanJsonNumberLexemes(nutrientSource, nutrient);
     } on FormatException {
       error('decimal.lexeme_invalid', '/nutrient');
-      return ExpansionNutrientReport(diagnostics);
+      return report();
     }
     _scanForbiddenNumericTokens(nutrientSource, nutrient, error);
     final entries = _list(ledger['entries']);
@@ -425,7 +671,9 @@ final class ExpansionNutrientCurationValidator {
             'vietnamese_name': binding['vietnamese_name'],
             'english_name': binding['english_name'],
           }) ||
-          sourceCandidate['candidate_document_id'] != candidateDigest) {
+          !acceptedCandidateDocumentIds.contains(
+            sourceCandidate['candidate_document_id'],
+          )) {
         error('source.candidate_mismatch', '$path/candidate_binding');
       }
       final selected = _map(sourceEntry['selected'])!;
@@ -516,7 +764,7 @@ final class ExpansionNutrientCurationValidator {
         )) {
       error('review.batch_incomplete', '/nutrient/review');
     }
-    return ExpansionNutrientReport(diagnostics);
+    return report();
   }
 }
 

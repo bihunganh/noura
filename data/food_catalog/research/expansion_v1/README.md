@@ -11,6 +11,24 @@ the selected record, archive/license/review identity, every retained source
 nutrient row ID, and a structured copy of preparation, edible basis, risks,
 and source approval limits. No production expansion nutrient ledger exists.
 
+The candidate ledger, source ledger, and five accepted starter nutrient ledgers
+are each pinned to exactly two *byte* identities: the committed LF Git blob and
+the CRLF materialization obtained by inserting one `0x0D` immediately before
+every `0x0A` in that known blob. The committed blobs contain no BOM or bare CR
+and retain their terminal newline. This conversion changes no other byte:
+UTF-8 text, key order, indentation, whitespace, numeric lexemes, and trailing
+spaces are identical. Each complete input file must match one of its own two
+reviewed SHA-256 digests. Mixed line endings, BOM, newline edits, reformatting,
+semantic-only equivalence, and another ledger's digest are not accepted.
+The validator hashes the actual supplied bytes before parsing; it never hashes
+line-ending-normalized evidence. The nutrient document records each ledger's
+fixed logical ID, `lf` or `crlf` representation, and actual SHA-256. All five
+baseline declarations are required regardless of CLI path order.
+
+This evidence policy is intentionally distinct from *schema-file* identity:
+the three explicit schema inputs are pinned after CRLF-to-LF normalization.
+That schema normalization does not apply to any evidence ledger.
+
 For each entry, `source_constraints` is the four-key object `preparation`,
 `edible_basis`, `risk_review`, `approval_limits` copied without modification
 from the separately supplied source-v2 entry/root. The validator compares it

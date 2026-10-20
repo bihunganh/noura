@@ -8,12 +8,14 @@ import 'package:noura_food_catalog/food_catalog.dart';
 final class ExpansionNutrientTestOnly {
   static const research = '../../data/food_catalog/research/expansion_v1';
   static const starter = '../../data/food_catalog/research/starter_v1';
-  static final candidateRaw = File(
+  static final candidateBytes = File(
     '$research/candidate_spec.batch_01.json',
-  ).readAsStringSync();
-  static final sourceRaw = File(
+  ).readAsBytesSync();
+  static final candidateRaw = utf8.decode(candidateBytes);
+  static final sourceBytes = File(
     '$research/source_selection.batch_01.json',
-  ).readAsStringSync();
+  ).readAsBytesSync();
+  static final sourceRaw = utf8.decode(sourceBytes);
   static final nutrientSchemaRaw = File(
     '$research/expansion_nutrient_curation.v1.schema.json',
   ).readAsStringSync();
@@ -26,6 +28,10 @@ final class ExpansionNutrientTestOnly {
   static final baselineRaw = [
     for (var i = 1; i <= 5; i++)
       File('$starter/nutrient_curation.batch_0$i.json').readAsStringSync(),
+  ];
+  static final baselineBytes = [
+    for (var i = 1; i <= 5; i++)
+      File('$starter/nutrient_curation.batch_0$i.json').readAsBytesSync(),
   ];
 
   static Map<String, Object?> copy(Object? value) =>
@@ -44,13 +50,22 @@ final class ExpansionNutrientTestOnly {
     'evidence': 'TEST ONLY no USDA nutrient amount is asserted.',
   };
 
-  static Map<String, Object?> ledger({bool accepted = false}) {
-    final candidates = list(jsonDecode(candidateRaw));
-    final source = object(jsonDecode(sourceRaw));
+  static Map<String, Object?> ledger({
+    bool accepted = false,
+    List<int>? candidateDocumentBytes,
+    List<int>? sourceDocumentBytes,
+    List<List<int>>? baselineDocumentBytes,
+  }) {
+    final candidateInput = candidateDocumentBytes ?? candidateBytes;
+    final sourceInput = sourceDocumentBytes ?? sourceBytes;
+    final baselineInputs = baselineDocumentBytes ?? baselineBytes;
+    final candidates = list(jsonDecode(utf8.decode(candidateInput)));
+    final source = object(jsonDecode(utf8.decode(sourceInput)));
     final sourceEntries = list(source['entries']);
-    final candidateDigest =
-        'sha256:${sha256.convert(utf8.encode(candidateRaw))}';
-    final sourceDigest = 'sha256:${sha256.convert(utf8.encode(sourceRaw))}';
+    final candidateDigest = 'sha256:${sha256.convert(candidateInput)}';
+    final sourceDigest = 'sha256:${sha256.convert(sourceInput)}';
+    final candidateRepresentation = candidateInput.contains(13) ? 'crlf' : 'lf';
+    final sourceRepresentation = sourceInput.contains(13) ? 'crlf' : 'lf';
     final entries = <Map<String, Object?>>[];
     for (var i = 0; i < 10; i++) {
       final candidate = object(candidates[i]);
@@ -198,8 +213,20 @@ final class ExpansionNutrientTestOnly {
       'format_version': 1,
       'policy_version': '4C3.v1',
       'batch_id': 'batch_01',
+      'candidate_document_id': 'expansion_candidate_batch_01',
+      'candidate_document_representation': candidateRepresentation,
       'candidate_document_sha256': candidateDigest,
+      'source_document_id': 'expansion_source_batch_01',
+      'source_document_representation': sourceRepresentation,
       'source_document_sha256': sourceDigest,
+      'baseline_document_pins': [
+        for (var i = 0; i < baselineInputs.length; i++)
+          {
+            'logical_id': 'starter_v1_nutrient_batch_0${i + 1}',
+            'representation': baselineInputs[i].contains(13) ? 'crlf' : 'lf',
+            'sha256': 'sha256:${sha256.convert(baselineInputs[i])}',
+          },
+      ],
       'expected_candidate_ids': [for (var n = 41; n <= 50; n++) 'c$n'],
       'review': review(accepted: accepted),
       'approval_limits': {

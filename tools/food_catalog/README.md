@@ -18,28 +18,45 @@ dart run bin/validate_expansion_nutrient_curation.dart --nutrient-schema ../../d
 Only `--existing-nutrient-ledger` may repeat. Five distinct paths are required
 and sorted deterministically; no directory is scanned. Production validation
 pins the accepted baseline batch IDs, all 40 reviewed candidates, and the
-raw SHA-256 of each of the five starter nutrient ledgers. Add
+raw SHA-256 of the actual supplied candidate, source, and five starter nutrient
+ledgers. Each logical ledger has exactly two reviewed byte representations:
+the LF Git blob and the CRLF bytes derived from that blob solely by inserting
+`0x0D` before every `0x0A`. Both preserve all other bytes, including UTF-8,
+numeric lexemes, whitespace, and terminal-newline state. The submitted nutrient
+document declares the logical ID, `lf`/`crlf` representation, and actual
+SHA-256 for candidate and source, plus five closed baseline pin objects. The
+validator matches each declaration to its actual input bytes; it never hashes
+normalized ledger bytes or accepts semantic-equivalent JSON, mixed endings,
+bare CR, BOM, or a third serialization. Successful matches print sanitized
+`PIN <logical-id> <representation> sha256:<digest> bytes=<count>` lines. Add
 `--allow-test-fixtures` only for a marked `TEST_ONLY` ledger. Valid contracts,
 including warning-only contracts, exit 0; contract failures and unavailable
-files exit 1; usage errors exit 64. Output contains only severity, stable code,
-and composite RFC 6901 pointer. The CLI reads local files only and never
+files exit 1; usage errors exit 64. Other output contains only severity, stable
+code, and composite RFC 6901 pointer. The CLI reads local files only and never
 writes, downloads, imports, deploys, or contacts Supabase.
 
-Diagnostic families are `schema`, `json`, `candidate`, `source`, `review`,
+Diagnostic families are `schema`, `json`, `ledger`, `candidate`, `source`, `review`,
 `archive`, `constraints`, `nutrient`, `energy`, `decimal`, `canonical`, `zero`,
 `metadata`, `baseline`, `fixture`, and `nutrition`. The stable codes are:
 
 - Schema/JSON: `schema.invalid`, `schema.definition_invalid`,
   `schema.hash_mismatch`, `schema.version_invalid`,
   `schema.candidate_version_invalid`, `schema.source_version_invalid`,
-  `json.invalid`.
+  `json.invalid`, `json.invalid_utf8`.
+- Ledger byte identity: `ledger.bom_forbidden`, `ledger.mixed_line_endings`,
+  `ledger.representation_unsupported`, `ledger.wrong_logical_ledger`,
+  `ledger.hash_mismatch`.
 - Candidate: `candidate.set_invalid`, `candidate.duplicate_id`,
   `candidate.duplicate`, `candidate.binding_mismatch`,
-  `candidate.document_mismatch`.
+  `candidate.wrong_logical_ledger`,
+  `candidate.declared_representation_mismatch`,
+  `candidate.declared_digest_mismatch`.
 - Source/provenance: `source.set_invalid`, `source.version_invalid`,
   `source.duplicate_candidate`, `source.duplicate_fdc`,
   `source.candidate_mismatch`, `source.binding_mismatch`,
-  `source.document_mismatch`, `archive.attribution_missing`,
+  `source.wrong_logical_ledger`,
+  `source.declared_representation_mismatch`,
+  `source.declared_digest_mismatch`, `archive.attribution_missing`,
   `archive.provenance_mismatch`.
 - Constraint/review: `constraints.snapshot_mismatch`,
   `constraints.digest_mismatch`, `review.source_batch_unaccepted`,
@@ -63,7 +80,9 @@ Diagnostic families are `schema`, `json`, `candidate`, `source`, `review`,
   `metadata.derivation_details_absent`, `metadata.nutrient_source_empty`,
   `zero.classification_invalid`, `zero.published_cause_unknown`.
 - Baseline/fixture/nutrition: `baseline.set_invalid`, `baseline.invalid`,
-  `baseline.hash_mismatch`, `baseline.collision`,
+  `baseline.wrong_logical_ledger`, `baseline.declared_pin_missing`,
+  `baseline.declared_representation_mismatch`,
+  `baseline.declared_digest_mismatch`, `baseline.collision`,
   `fixture.production_forbidden`, `nutrition.macro_energy_plausibility`.
 
 All codes are errors except `energy.dual_difference_retained`,
@@ -74,9 +93,10 @@ which are warnings. Errors are non-waivable.
 The source-constraint digest follows the canonical UTF-8 JSON algorithm in
 `data/food_catalog/research/expansion_v1/README.md`; caller snapshots and
 digests are compared against the separately submitted accepted source. The
-three explicit schema inputs are also pinned by SHA-256 after CRLF-to-LF
+three explicit schema inputs are separately pinned by SHA-256 after CRLF-to-LF
 normalization, so cross-platform checkout remains valid but reusing a schema
-ID with altered validation rules is rejected.
+ID with altered validation rules is rejected. This schema-file policy does not
+apply to evidence ledgers: their exact supplied bytes are always hashed.
 Candidate and source acceptance remain 10/10, production nutrient curation
 remains 0/10, and expansion manifest items remain 0. Nutrient acceptance
 cannot approve source-risk resolution, aliases, portions, manifest population,

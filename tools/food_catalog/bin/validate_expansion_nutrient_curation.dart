@@ -50,21 +50,27 @@ void main(List<String> arguments) {
     ),
   );
   try {
-    String read(String flag) => File(options[flag]!).readAsStringSync();
+    String readSchema(String flag) => File(options[flag]!).readAsStringSync();
+    List<int> readLedger(String flag) => File(options[flag]!).readAsBytesSync();
     final report =
         ExpansionNutrientCurationValidator(
           allowTestFixtures: allowTestFixtures,
-        ).validateJson(
-          nutrientSource: read('--ledger'),
-          nutrientSchemaSource: read('--nutrient-schema'),
-          candidateSource: read('--candidate'),
-          candidateSchemaSource: read('--candidate-schema'),
-          sourceSelectionSource: read('--source-selection'),
-          sourceSelectionSchemaSource: read('--source-schema'),
-          existingNutrientLedgerSources: [
-            for (final path in baselines) File(path).readAsStringSync(),
+        ).validateBytes(
+          nutrientBytes: readLedger('--ledger'),
+          nutrientSchemaSource: readSchema('--nutrient-schema'),
+          candidateBytes: readLedger('--candidate'),
+          candidateSchemaSource: readSchema('--candidate-schema'),
+          sourceSelectionBytes: readLedger('--source-selection'),
+          sourceSelectionSchemaSource: readSchema('--source-schema'),
+          existingNutrientLedgerBytes: [
+            for (final path in baselines) File(path).readAsBytesSync(),
           ],
         );
+    for (final pin in report.pins) {
+      stdout.writeln(
+        'PIN ${pin.logicalId} ${pin.representation} ${pin.sha256} bytes=${pin.byteCount}',
+      );
+    }
     for (final diagnostic in report.diagnostics) {
       stdout.writeln(
         '${diagnostic.severity.name.toUpperCase()} '

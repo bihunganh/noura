@@ -4,14 +4,19 @@
   "title": "NOURA expansion nutrient curation evidence contract",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "format_version", "policy_version", "batch_id", "candidate_document_sha256", "source_document_sha256", "expected_candidate_ids", "review", "approval_limits", "entries"],
+  "required": ["format", "format_version", "policy_version", "batch_id", "candidate_document_id", "candidate_document_representation", "candidate_document_sha256", "source_document_id", "source_document_representation", "source_document_sha256", "baseline_document_pins", "expected_candidate_ids", "review", "approval_limits", "entries"],
   "properties": {
     "format": { "const": "noura.expansion_nutrient_curation.v1" },
     "format_version": { "const": 1 },
     "policy_version": { "const": "4C3.v1" },
     "batch_id": { "const": "batch_01" },
-    "candidate_document_sha256": { "const": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8" },
-    "source_document_sha256": { "const": "sha256:b1a536b702a985660d729f6b8c1deb4fff1befb1ee822b8fc875ecd7b20221a2" },
+    "candidate_document_id": { "const": "expansion_candidate_batch_01" },
+    "candidate_document_representation": { "enum": ["lf", "crlf"] },
+    "candidate_document_sha256": { "enum": ["sha256:76033e20e834568490189bd679d2b9d9df36eb7912e997a99d58cf2b9713ea62", "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"] },
+    "source_document_id": { "const": "expansion_source_batch_01" },
+    "source_document_representation": { "enum": ["lf", "crlf"] },
+    "source_document_sha256": { "enum": ["sha256:28ba228b6e2e7e957ea0c5c22f993c7663fbc53e99014dfa2f95419625093d2d", "sha256:b1a536b702a985660d729f6b8c1deb4fff1befb1ee822b8fc875ecd7b20221a2"] },
+    "baseline_document_pins": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/baselineDocumentPin" } },
     "expected_candidate_ids": { "const": ["c41", "c42", "c43", "c44", "c45", "c46", "c47", "c48", "c49", "c50"] },
     "review": { "$ref": "#/$defs/review" },
     "approval_limits": { "$ref": "#/$defs/nutrientApprovalLimits" },
@@ -19,6 +24,21 @@
     "fixture_id": { "type": "string", "pattern": "^TEST_ONLY[A-Za-z0-9_-]*$" }
   },
   "$defs": {
+    "baselineDocumentPin": {
+      "type": "object", "additionalProperties": false,
+      "required": ["logical_id", "representation", "sha256"],
+      "properties": {
+        "logical_id": { "enum": ["starter_v1_nutrient_batch_01", "starter_v1_nutrient_batch_02", "starter_v1_nutrient_batch_03", "starter_v1_nutrient_batch_04", "starter_v1_nutrient_batch_05"] },
+        "representation": { "enum": ["lf", "crlf"] },
+        "sha256": { "enum": [
+          "sha256:4ff0f084ad110d8035bdb1dd05cbfd40c01d9be3e10fa2161333fd55b246e14b", "sha256:2482579df5a00d3bfa11256658efb84eca602942a530ab9f63b41ba75abeb2f4",
+          "sha256:52ba56749da88a4a1940eccd0b50652411a0238616e5fa11f05081caa0d80439", "sha256:48bbe335d3c1a4e2064a0ff1b893d6f35a893fe29310016c8c3dc06e4cd14b5d",
+          "sha256:562301e5b5aa67e82225d17258942cae5f022c2e3ce59fb834936e6d28a4e4cc", "sha256:61a2113f953230995dded13d749ecd69c8f5e181688c3016360ebbf107bc4b86",
+          "sha256:6f1dc13318380f98c98a631af192ce1ca3b8a2dc4324548f988855039491c3c6", "sha256:7a5a3f88d35e9ab95885ababde1011d5cc7239291e0ecbed34cd7797a4c9c173",
+          "sha256:fdbbe49930cdb126e1de6899ef72ddc977b6e74a601c09d8089c708a1597381e", "sha256:743e8b1336372ff568c14ff458c20932a7dd5c45811ec1ea1332601445c7337e"
+        ] }
+      }
+    },
     "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
     "dateTime": { "type": "string", "format": "date-time", "pattern": "Z$" },
     "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
