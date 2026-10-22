@@ -1,5 +1,16 @@
 # Project Status
 
+- Milestone **4C4 - expansion nutrient evidence batch 01** drafts 10/10
+  c41-c50 per-100-g entries from the pinned USDA archives. Candidate identities
+  and source selections are each **10/10 accepted**, but nutrient evidence is
+  **0/10 independently accepted**: every nutrient review remains pending.
+  Existing `acceptable_unspecified` source dispositions and unresolved risks
+  remain binding. Expansion manifest items remain **0**; the original 40-item
+  manifest stays in `curation` and **RELEASE NOT_READY**. The next gate is
+  independent archive audit and project-owner nutrient review. No alias,
+  portion, recipe, product, publication, import, SQL, deployment, or Supabase
+  approval is implied.
+
 - Milestone **4C3 - expansion nutrient-curation contract** defines a separate
   versioned schema and read-only validation tooling for c41-c50. Candidate
   identities and source selections remain **10/10 accepted** by `project_owner`;

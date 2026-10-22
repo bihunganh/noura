@@ -120,6 +120,14 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   expansion manifest population remains 0. The next phase is a separately
   audited production nutrient batch, not immediate manifest population; no
   import, deployment, or Supabase access is authorized.
+- **4C4 expansion nutrient evidence batch 01:** Draft all ten c41-c50
+  per-100-g nutrient entries from the pinned USDA archives under the merged
+  4C3.v1 contract. Candidate identities and source selections remain 10/10
+  accepted, while nutrient evidence is 10/10 drafted and 0/10 independently
+  accepted. All nutrient reviews remain pending; unresolved source constraints
+  carry forward. Expansion manifest items remain 0 and the 40-item curation
+  manifest remains NOT_READY. Next is independent archive audit and
+  project-owner nutrient review, not population, import, or Supabase access.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.
