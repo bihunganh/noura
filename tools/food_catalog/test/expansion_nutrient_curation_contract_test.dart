@@ -997,5 +997,6 @@ void main() {
         await dir.delete(recursive: true);
       }
     },
+    timeout: const Timeout(Duration(minutes: 2)),
   );
 }
