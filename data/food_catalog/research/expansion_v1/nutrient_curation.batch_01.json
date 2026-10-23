@@ -49,11 +49,11 @@
     "c50"
   ],
   "review": {
-    "status": "pending",
-    "reviewer_role": null,
-    "reviewed_at": null,
-    "rationale": "This nutrient batch is draft evidence pending independent archive audit and project-owner nutrient review.",
-    "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+    "status": "accepted",
+    "reviewer_role": "project_owner",
+    "reviewed_at": "2026-10-23T10:27:34Z",
+    "rationale": "Project owner accepts the independently audited nutrient evidence for c41-c50.",
+    "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
   },
   "approval_limits": {
     "aliases_approved": false,
@@ -182,13 +182,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 116,
@@ -246,11 +246,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -293,11 +293,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -345,11 +345,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -397,11 +397,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
@@ -523,13 +523,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 164,
@@ -587,11 +587,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -634,11 +634,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -686,11 +686,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -738,11 +738,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
@@ -863,13 +863,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 105,
@@ -927,11 +927,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -974,11 +974,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1026,11 +1026,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1078,11 +1078,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
@@ -1211,13 +1211,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 584,
@@ -1283,11 +1283,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1338,11 +1338,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1389,11 +1389,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1440,11 +1440,11 @@
           "selected": false,
           "rationale": "Retained complete 2047 evidence; 2048 is the selected food-specific kcal row.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1491,11 +1491,11 @@
           "selected": true,
           "rationale": "Selected under the NOURA dual-energy policy; complete 2047 evidence retained but not canonical.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
@@ -1623,13 +1623,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 32.7,
@@ -1695,11 +1695,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1750,11 +1750,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1801,11 +1801,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1852,11 +1852,11 @@
           "selected": false,
           "rationale": "Retained complete 2047 evidence; 2048 is the selected food-specific kcal row.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -1903,11 +1903,11 @@
           "selected": true,
           "rationale": "Selected under the NOURA dual-energy policy; complete 2047 evidence retained but not canonical.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
@@ -2027,13 +2027,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 17.0,
@@ -2098,11 +2098,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -2152,11 +2152,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -2204,11 +2204,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -2256,11 +2256,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
@@ -2381,13 +2381,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 26.0,
@@ -2452,11 +2452,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -2506,11 +2506,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -2558,11 +2558,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -2610,11 +2610,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
@@ -2743,13 +2743,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 408,
@@ -2814,11 +2814,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -2869,11 +2869,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -2920,11 +2920,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -2971,11 +2971,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
@@ -3104,13 +3104,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 406,
@@ -3168,11 +3168,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -3215,11 +3215,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -3267,11 +3267,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -3314,11 +3314,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
@@ -3438,13 +3438,13 @@
       "basis": "per_100g",
       "transformation_mode": "direct_transcription",
       "nutrition_estimated": false,
-      "curation_status": "pending",
+      "curation_status": "accepted",
       "review": {
-        "status": "pending",
-        "reviewer_role": null,
-        "reviewed_at": null,
-        "rationale": "This candidate nutrient curation is draft evidence pending independent archive audit and project-owner nutrient review.",
-        "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
       },
       "canonical_values": {
         "energy": 514,
@@ -3509,11 +3509,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -3563,11 +3563,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -3615,11 +3615,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         },
         {
@@ -3667,11 +3667,11 @@
           "selected": true,
           "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
           "review": {
-            "status": "pending",
-            "reviewer_role": null,
-            "reviewed_at": null,
-            "rationale": "This nutrient row is draft evidence pending independent archive audit and project-owner nutrient review.",
-            "evidence": "Accepted candidate and source reviews bind identity and record only; USDA amounts here are transcribed from the pinned archive and are not yet approved."
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
           }
         }
       ]
