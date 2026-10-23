@@ -116,18 +116,20 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   CLI for the complete c41-c50 batch. Bind the 10/10 accepted candidates and
   10/10 accepted source-v2 entries, preserve unresolved source constraints,
   and test exact decimals and the explicitly extended energy/zero policies
-  with TEST ONLY amounts. Production nutrient curation remains 0/10 and
-  expansion manifest population remains 0. The next phase is a separately
-  audited production nutrient batch, not immediate manifest population; no
-  import, deployment, or Supabase access is authorized.
-- **4C4 expansion nutrient evidence batch 01:** Draft all ten c41-c50
+  with TEST ONLY amounts. At that contract-only stage, production nutrient
+  curation was 0/10 and expansion manifest population was 0. The following
+  stage was a separately audited production nutrient batch, not immediate
+  manifest population; no import, deployment, or Supabase access was authorized.
+- **4C4 expansion nutrient evidence batch 01:** Record all ten c41-c50
   per-100-g nutrient entries from the pinned USDA archives under the merged
   4C3.v1 contract. Candidate identities and source selections remain 10/10
-  accepted, while nutrient evidence is 10/10 drafted and 0/10 independently
-  accepted. All nutrient reviews remain pending; unresolved source constraints
-  carry forward. Expansion manifest items remain 0 and the 40-item curation
-  manifest remains NOT_READY. Next is independent archive audit and
-  project-owner nutrient review, not population, import, or Supabase access.
+  accepted; all 10 nutrient entries and 42 retained rows are independently
+  audited and accepted by `project_owner`. Unresolved source risks and
+  `acceptable_unspecified` dispositions carry forward. Expansion manifest
+  items remain 0, the original 40-item curation manifest remains NOT_READY,
+  and aliases, portions, publication, import, and Supabase deployment remain
+  unapproved. Next is separately governed manifest-entry preparation and
+  review, not direct population or deployment.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.

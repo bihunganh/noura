@@ -4,16 +4,16 @@
 
 `nutrient_curation.batch_01.json` transcribes the pinned USDA archive rows for
 `c41`-`c50` under the merged 4C3.v1 contract. Candidate identities and source
-selections are each 10/10 accepted; nutrient evidence is 10/10 drafted and
-0/10 independently accepted. All nutrient row, entry, and batch reviews remain
-pending. Both 2047 and 2048 are retained for `c44`/`c45`, with 2048 selected
+selections are each 10/10 accepted; nutrient evidence is 10/10 independently
+audited and accepted by `project_owner`, including all 42 retained nutrient
+rows. Both 2047 and 2048 are retained for `c44`/`c45`, with 2048 selected
 under the NOURA policy; 4/4/9 is diagnostic only. Accepted source
 `acceptable_unspecified` dispositions and unresolved risks remain binding.
 No edible-basis resolution, alias, portion, recipe, product, manifest item,
 publication, import, SQL, deployment, or Supabase approval follows from this
 ledger. Expansion manifest items remain 0; the 40-item curation manifest is
-still NOT_READY. The next step is independent archive audit and project-owner
-nutrient review.
+still NOT_READY. The next step is separately governed expansion manifest-entry
+preparation and review.
 
 ## 4C3 nutrient-curation contract
 
@@ -25,7 +25,7 @@ owner-accepted source-v2 bytes, using their pinned SHA-256 digests. It carries
 the selected record, archive/license/review identity, every retained source
 nutrient row ID, and a structured copy of preparation, edible basis, risks,
 and source approval limits. The production batch above now implements this
-contract with reviews pending.
+contract with project-owner-accepted nutrient evidence.
 
 The candidate ledger, source ledger, and five accepted starter nutrient ledgers
 are each pinned to exactly two *byte* identities: the committed LF Git blob and
@@ -65,10 +65,10 @@ Published zero, assumed zero, and metadata-presence states retain the starter
 semantics. A valid synthetic ledger may remain pending; nutrient acceptance
 does not resolve the source's `acceptable_unspecified` details or authorize
 aliases, portions, manifest population, publication, import, SQL, deployment,
-or Supabase access. Candidate identities remain 10/10 accepted, source
-selections remain 10/10 accepted, independent nutrient acceptance is 0/10,
-and expansion manifest items remain 0. The next phase is independent archive
-audit and project-owner nutrient review, not direct manifest population.
+or Supabase access. Candidate identities, source selections, and independently
+audited nutrient evidence are each 10/10 accepted; expansion manifest items
+remain 0. The next phase is separately governed manifest-entry preparation
+and review, not direct manifest population.
 
 This directory contains the closed schema contracts for the owner-approved
 `coverage-expansion-v1` research plan and the candidate-only batch 01 ledger
@@ -194,13 +194,13 @@ and accepted source-selection coverage is 10/10. The source and batch reviews
 share the owner timestamp above. All ten entries retain
 `acceptable_unspecified` dispositions and unresolved risks; in particular,
 `c44` and `c45` retain both 2047 and 2048 energy identifiers. The production
-nutrient batch above now selects 2048 under the approved policy, but its
-amounts remain pending independent review. Aliases, household or default
+nutrient batch above selects 2048 under the approved policy, and its evidence
+is independently audited and accepted. Aliases, household or default
 portions, edible-material and formulation resolutions, and manifest population
 remain pending. Publication/import readiness, SQL or migration generation,
 development or production database import, deployment,
-and Supabase access are not approved. The next logical stage is independent
-archive audit and project-owner nutrient review, not manifest population.
+and Supabase access are not approved. The next logical stage is separately
+governed manifest-entry preparation and review, not manifest population.
 License and source reviews are distinct. None of `c41`-`c50` is a canonical
 manifest food; the manifest remains at 40 reviewed curation items with coverage 23/10/7 and
 release NOT_READY.

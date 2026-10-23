@@ -1,25 +1,25 @@
 # Project Status
 
-- Milestone **4C4 - expansion nutrient evidence batch 01** drafts 10/10
-  c41-c50 per-100-g entries from the pinned USDA archives. Candidate identities
-  and source selections are each **10/10 accepted**, but nutrient evidence is
-  **0/10 independently accepted**: every nutrient review remains pending.
+- Milestone **4C4 - expansion nutrient evidence batch 01** records 10/10
+  c41-c50 per-100-g entries from the pinned USDA archives. Candidate identities,
+  source selections, and independently audited nutrient evidence are each
+  **10/10 accepted** by `project_owner`; all 42 retained nutrient rows belong
+  to the accepted evidence set.
   Existing `acceptable_unspecified` source dispositions and unresolved risks
   remain binding. Expansion manifest items remain **0**; the original 40-item
   manifest stays in `curation` and **RELEASE NOT_READY**. The next gate is
-  independent archive audit and project-owner nutrient review. No alias,
-  portion, recipe, product, publication, import, SQL, deployment, or Supabase
-  approval is implied.
+  separately governed manifest-entry preparation and review. No alias, portion,
+  recipe, product, publication, import, SQL, deployment, or Supabase approval
+  is implied.
 
 - Milestone **4C3 - expansion nutrient-curation contract** defines a separate
   versioned schema and read-only validation tooling for c41-c50. Candidate
   identities and source selections remain **10/10 accepted** by `project_owner`;
-  the new contract does not accept any production nutrient amount. Production
-  nutrient curation and reviews remain **0/10**, and expansion manifest items
-  remain **0**. The accepted source's `acceptable_unspecified` dispositions,
-  unresolved risks, and approval limits remain binding. The next phase is a
-  separately audited production nutrient batch, not manifest population.
-  Import, deployment, and Supabase access are not authorized.
+  that contract did not accept any production nutrient amount. At that
+  contract-only stage, production nutrient curation and reviews were **0/10**,
+  and expansion manifest items were **0**. The accepted source's
+  `acceptable_unspecified` dispositions, unresolved risks, and approval limits
+  remain binding. Import, deployment, and Supabase access are not authorized.
 
 - Milestone **4C2c - expansion source research batch 01** has 10/10 accepted
   candidate identities and complete source research for `c41`-`c50` under
@@ -30,18 +30,18 @@
   covers selected USDA record identity, archive/provenance evidence, 30
   rejected alternatives, preparation/edible-basis dispositions, unresolved
   risks, and required nutrient-identifier presence only. All ten entries
-  remain `acceptable_unspecified`, with risks unresolved. Nutrient-amount
-  curation and its reviews remain **0/10**, and canonical energy is not selected
-  for the `c44`/`c45` dual 2047/2048 evidence. Aliases, household/default
-  portions, unresolved edible-material and formulation questions, recipes,
+  remain `acceptable_unspecified`, with risks unresolved. At that historical
+  source-review stage, nutrient-amount curation and its reviews were **0/10**,
+  and canonical energy had not been selected for the `c44`/`c45` dual 2047/2048
+  evidence. Aliases, household/default portions, unresolved edible-material
+  and formulation questions, recipes,
   products, manifest population, publication/import readiness, SQL/migrations,
   development or production database import, deployment, and Supabase access
   remain unapproved. None of `c41`-`c50` is a canonical manifest food.
   The 40 reviewed items in `4d3c-reviewed-v1` remain at 23 fitness_basic /
   10 Vietnamese / 7 Western, with status `curation` and **RELEASE NOT_READY**.
-  After this branch is merged, the next logical stage is separately reviewed
-  nutrient-amount curation for `c41`-`c50`, not another source-acceptance
-  step or manifest population.
+  The subsequent nutrient-amount curation and owner acceptance are recorded
+  in the current 4C4 status above, without manifest population.
 
 - Milestone **4C2b-contract - versioned expansion source-selection evidence**
   adds a closed v2 research contract and synthetic validator/CLI tests before
