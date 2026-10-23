@@ -7,6 +7,7 @@ import 'package:test/test.dart';
 
 const _research = '../../data/food_catalog/research/expansion_v1';
 const _starter = '../../data/food_catalog/research/starter_v1';
+const _reviewedAt = '2026-10-23T10:27:34Z';
 
 Map<String, Object?> _object(Object? value) =>
     (value as Map).cast<String, Object?>();
@@ -82,16 +83,17 @@ void main() {
     },
   );
 
-  test('ten exact accepted bindings remain pending as nutrient evidence', () {
+  test('ten exact bindings have accepted nutrient evidence only', () {
     expect(ledger['fixture_id'], isNull);
-    expect(_object(ledger['review'])['status'], 'pending');
-    expect(_object(ledger['review'])['reviewer_role'], isNull);
-    expect(_object(ledger['review'])['reviewed_at'], isNull);
+    expect(_object(ledger['review'])['status'], 'accepted');
+    expect(_object(ledger['review'])['reviewer_role'], 'project_owner');
+    expect(_object(ledger['review'])['reviewed_at'], _reviewedAt);
     expect(_object(source['document_review'])['status'], 'accepted');
     expect(entries.length, 10);
     final ids = <String>{};
     final keys = <String>{};
     final fdcIds = <String>{};
+    var acceptedEntries = 0;
     for (var i = 0; i < entries.length; i++) {
       final entry = _object(entries[i]);
       final candidate = _object(candidates[i]);
@@ -125,14 +127,30 @@ void main() {
       expect(constraints['risk_review'], selection['risk_review']);
       expect(constraints['approval_limits'], source['approval_limits']);
       expect(
+        _object(selection['preparation'])['disposition'],
+        'acceptable_unspecified',
+      );
+      expect(
+        _object(selection['edible_basis'])['disposition'],
+        'acceptable_unspecified',
+      );
+      final risks = _list(_object(constraints['risk_review'])['risks']);
+      expect(risks, isNotEmpty);
+      expect(
+        risks.every((risk) => _object(risk)['status'] == 'unresolved'),
+        isTrue,
+      );
+      expect(
         entry['source_constraints_sha256'],
         expansionSourceConstraintsDigest(constraints),
       );
-      expect(entry['curation_status'], 'pending');
-      expect(_object(entry['review'])['status'], 'pending');
-      expect(_object(entry['review'])['reviewer_role'], isNull);
-      expect(_object(entry['review'])['reviewed_at'], isNull);
+      expect(entry['curation_status'], 'accepted');
+      expect(_object(entry['review'])['status'], 'accepted');
+      expect(_object(entry['review'])['reviewer_role'], 'project_owner');
+      expect(_object(entry['review'])['reviewed_at'], _reviewedAt);
+      acceptedEntries++;
     }
+    expect(acceptedEntries, 10);
     expect(ids, {for (var n = 41; n <= 50; n++) 'c$n'});
     expect(keys.length, 10);
     expect(fdcIds.length, 10);
@@ -152,12 +170,19 @@ void main() {
       isEmpty,
     );
     expect(starterFdcIds.intersection(fdcIds), isEmpty);
-    expect(
-      _object(
-        ledger['approval_limits'],
-      ).values.every((value) => value == false),
-      isTrue,
-    );
+    final approvalLimits = _object(ledger['approval_limits']);
+    expect(approvalLimits.values.every((value) => value == false), isTrue);
+    for (final field in [
+      'aliases_approved',
+      'portions_approved',
+      'manifest_ready',
+      'publication_approved',
+      'import_approved',
+      'deployment_approved',
+      'supabase_approved',
+    ]) {
+      expect(approvalLimits[field], false);
+    }
   });
 
   test('exact archive-transcribed token and energy table is retained', () {
@@ -185,6 +210,7 @@ void main() {
       'c49': {'1003': '8.20', '1004': '21.0', '1005': '45.8', '1008': '406'},
       'c50': {'1003': '5.37', '1004': '26.2', '1005': '63.8', '1008': '514'},
     };
+    var acceptedRows = 0;
     for (final entryValue in entries) {
       final entry = _object(entryValue);
       final id = _object(entry['candidate_binding'])['candidate_id'] as String;
@@ -211,9 +237,10 @@ void main() {
                   .replaceFirst(RegExp(r'\.$'), '')
             : item.value;
         expect(row['canonical_decimal'], canonical);
-        expect(_object(row['review'])['status'], 'pending');
-        expect(_object(row['review'])['reviewer_role'], isNull);
-        expect(_object(row['review'])['reviewed_at'], isNull);
+        expect(_object(row['review'])['status'], 'accepted');
+        expect(_object(row['review'])['reviewer_role'], 'project_owner');
+        expect(_object(row['review'])['reviewed_at'], _reviewedAt);
+        acceptedRows++;
         expect(row['selected'], item.key != '2047');
         expect(
           row['zero_classification'],
@@ -240,6 +267,7 @@ void main() {
       );
       expect(decision['exposed_ids'], dual ? ['2047', '2048'] : ['1008']);
     }
+    expect(acceptedRows, 42);
   });
 
   test('metadata states and approval exclusions stay explicit', () {
@@ -297,6 +325,74 @@ void main() {
       expect(_object(entry).keys.any(forbidden.contains), isFalse);
     }
   });
+
+  void rejectsAcceptedLifecycle(
+    String name,
+    void Function(Map<String, Object?>) mutate,
+    String code,
+  ) {
+    test('accepted lifecycle rejects $name', () {
+      final changed = _copy(ledger);
+      mutate(changed);
+      final changedBytes = [...bytes]..[0] = utf8.encode(jsonEncode(changed));
+      final report = _validate(changedBytes);
+      expect(report.isValid, isFalse);
+      expect(
+        report.diagnostics.any((diagnostic) => diagnostic.code == code),
+        isTrue,
+        reason: report.diagnostics.toString(),
+      );
+    });
+  }
+
+  rejectsAcceptedLifecycle('pending curation status', (changed) {
+    _object(_list(changed['entries']).first)['curation_status'] = 'pending';
+  }, 'review.status_mismatch');
+
+  rejectsAcceptedLifecycle('pending entry review', (changed) {
+    final first = _object(_list(changed['entries']).first);
+    _object(first['review'])['status'] = 'pending';
+  }, 'review.status_mismatch');
+
+  rejectsAcceptedLifecycle('pending nutrient-row review', (changed) {
+    final first = _object(_list(changed['entries']).first);
+    final row = _object(_list(first['nutrients']).first);
+    _object(row['review'])['status'] = 'pending';
+  }, 'review.rows_incomplete');
+
+  rejectsAcceptedLifecycle('row reviewer metadata missing', (changed) {
+    final first = _object(_list(changed['entries']).first);
+    final row = _object(_list(first['nutrients']).first);
+    _object(row['review'])['reviewer_role'] = null;
+  }, 'schema.invalid');
+
+  rejectsAcceptedLifecycle('altered source preparation', (changed) {
+    final first = _object(_list(changed['entries']).first);
+    final constraints = _object(first['source_constraints']);
+    _object(constraints['preparation'])['selected_record'] =
+        'TEST ONLY altered preparation';
+  }, 'constraints.snapshot_mismatch');
+
+  rejectsAcceptedLifecycle('resolved source risk', (changed) {
+    final first = _object(_list(changed['entries']).first);
+    final constraints = _object(first['source_constraints']);
+    final risks = _list(_object(constraints['risk_review'])['risks']);
+    _object(risks.first)['status'] = 'resolved';
+  }, 'constraints.snapshot_mismatch');
+
+  rejectsAcceptedLifecycle('source nutrient approval', (changed) {
+    final first = _object(_list(changed['entries']).first);
+    final constraints = _object(first['source_constraints']);
+    _object(constraints['approval_limits'])['nutrients_approved'] = true;
+  }, 'schema.invalid');
+
+  rejectsAcceptedLifecycle('portion approval', (changed) {
+    _object(changed['approval_limits'])['portions_approved'] = true;
+  }, 'schema.invalid');
+
+  rejectsAcceptedLifecycle('manifest approval', (changed) {
+    _object(changed['approval_limits'])['manifest_ready'] = true;
+  }, 'schema.invalid');
 
   test('invalid energy mutation fails at a resolvable diagnostic pointer', () {
     final changed = _copy(ledger);
