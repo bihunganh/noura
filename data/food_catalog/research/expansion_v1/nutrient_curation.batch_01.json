@@ -1,0 +1,3680 @@
+{
+  "format": "noura.expansion_nutrient_curation.v1",
+  "format_version": 1,
+  "policy_version": "4C3.v1",
+  "batch_id": "batch_01",
+  "candidate_document_id": "expansion_candidate_batch_01",
+  "candidate_document_representation": "crlf",
+  "candidate_document_sha256": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8",
+  "source_document_id": "expansion_source_batch_01",
+  "source_document_representation": "crlf",
+  "source_document_sha256": "sha256:b1a536b702a985660d729f6b8c1deb4fff1befb1ee822b8fc875ecd7b20221a2",
+  "baseline_document_pins": [
+    {
+      "logical_id": "starter_v1_nutrient_batch_01",
+      "representation": "crlf",
+      "sha256": "sha256:2482579df5a00d3bfa11256658efb84eca602942a530ab9f63b41ba75abeb2f4"
+    },
+    {
+      "logical_id": "starter_v1_nutrient_batch_02",
+      "representation": "crlf",
+      "sha256": "sha256:48bbe335d3c1a4e2064a0ff1b893d6f35a893fe29310016c8c3dc06e4cd14b5d"
+    },
+    {
+      "logical_id": "starter_v1_nutrient_batch_03",
+      "representation": "crlf",
+      "sha256": "sha256:61a2113f953230995dded13d749ecd69c8f5e181688c3016360ebbf107bc4b86"
+    },
+    {
+      "logical_id": "starter_v1_nutrient_batch_04",
+      "representation": "crlf",
+      "sha256": "sha256:7a5a3f88d35e9ab95885ababde1011d5cc7239291e0ecbed34cd7797a4c9c173"
+    },
+    {
+      "logical_id": "starter_v1_nutrient_batch_05",
+      "representation": "crlf",
+      "sha256": "sha256:743e8b1336372ff568c14ff458c20932a7dd5c45811ec1ea1332601445c7337e"
+    }
+  ],
+  "expected_candidate_ids": [
+    "c41",
+    "c42",
+    "c43",
+    "c44",
+    "c45",
+    "c46",
+    "c47",
+    "c48",
+    "c49",
+    "c50"
+  ],
+  "review": {
+    "status": "accepted",
+    "reviewer_role": "project_owner",
+    "reviewed_at": "2026-10-23T10:27:34Z",
+    "rationale": "Project owner accepts the independently audited nutrient evidence for c41-c50.",
+    "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+  },
+  "approval_limits": {
+    "aliases_approved": false,
+    "portions_approved": false,
+    "manifest_ready": false,
+    "publication_approved": false,
+    "import_approved": false,
+    "sql_approved": false,
+    "deployment_approved": false,
+    "supabase_approved": false
+  },
+  "entries": [
+    {
+      "candidate_binding": {
+        "candidate_id": "c41",
+        "candidate_number": 41,
+        "proposed_key": "starter-v1-c41",
+        "coverage_group": "fitness_basic",
+        "vietnamese_name": "Đậu lăng hạt khô, luộc chín, không muối",
+        "english_name": "Lentils, mature seeds, cooked, boiled, without salt",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "172421",
+        "exact_description": "Lentils, mature seeds, cooked, boiled, without salt",
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "publication_date": "2019-04-01",
+        "record_pointer": "/SRLegacyFoods/4909",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_sr_legacy",
+        "release": "April 2018",
+        "release_date": "2018-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_bytes": 13456312,
+        "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+        "json_root": "SRLegacyFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c41 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 172421; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+            "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+            "record_fdc_id": "172421"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c41",
+            "proposed_key": "starter-v1-c41",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Mature lentil seeds; cooked by boiling without salt. Variety and water uptake unspecified. Do not infer seasoning, canning, fortification, cultivar, grade, trim, formulation, or brand.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Lentils, mature seeds, cooked, boiled, without salt. The selected record unspecified for variety, water uptake, other seasoning, canning history, fortification, cultivar, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
+          "record_locator": "/SRLegacyFoods/4909/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Edible cooked lentil seeds by mass; cooking liquid excluded. Water uptake remains unspecified pending material evidence.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "separate cooking-liquid inclusion or exclusion",
+            "residual cooking-liquid inclusion",
+            "drainage state",
+            "water uptake and cooked yield"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description establishes Lentils, mature seeds, cooked, boiled, without salt, but the selected record unspecified for separate or residual cooking liquid, drainage, water uptake, and cooked yield. No liquid exclusion, household serving, or material conversion is established.",
+          "record_locator": "/SRLegacyFoods/4909/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "water.uptake",
+              "severity": "non_blocking",
+              "affected_field": "Cooked seed mass",
+              "description": "Water uptake is not specified by the selected description; no dry-to-cooked conversion is established.",
+              "blocking_stage": "nutrient_curation",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "liquid.exclusion",
+              "severity": "non_blocking",
+              "affected_field": "Edible material",
+              "description": "The selected food describes cooked seeds rather than a soup; separate cooking-liquid handling needs independent material review.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:a8fe4d4562241f38fe51bf6bccb51a0c2697aca19745c6f2fee2e53918096dac",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 116,
+        "protein": 9.02,
+        "carbohydrate": 20.1,
+        "fat": 0.380
+      },
+      "energy_decision": {
+        "selected_id": "1008",
+        "exposed_ids": [
+          "1008"
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "NOURA 4C3.v1 rule selects the sole eligible archived 1008 kcal row. No 4/4/9 substitution.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "172421",
+          "food_nutrient_row_id": "1693807",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/SRLegacyFoods/4909/foodNutrients/37",
+          "amount_lexeme": "9.02",
+          "canonical_decimal": "9.02",
+          "value": 9.02,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 23
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "172421",
+          "food_nutrient_row_id": "1693834",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/SRLegacyFoods/4909/foodNutrients/64",
+          "amount_lexeme": "0.380",
+          "canonical_decimal": "0.38",
+          "value": 0.380,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 22
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "172421",
+          "food_nutrient_row_id": "1693799",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/SRLegacyFoods/4909/foodNutrients/29",
+          "amount_lexeme": "20.1",
+          "canonical_decimal": "20.1",
+          "value": 20.1,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "172421",
+          "food_nutrient_row_id": "1693800",
+          "nutrient_id": "1008",
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "rank": 300,
+          "record_locator": "/SRLegacyFoods/4909/foodNutrients/30",
+          "amount_lexeme": "116",
+          "canonical_decimal": "116",
+          "value": 116,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c42",
+        "candidate_number": 42,
+        "proposed_key": "starter-v1-c42",
+        "coverage_group": "fitness_basic",
+        "vietnamese_name": "Đậu gà hạt khô, luộc chín, không muối",
+        "english_name": "Chickpeas, mature seeds, cooked, boiled, without salt",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "173757",
+        "exact_description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "publication_date": "2019-04-01",
+        "record_pointer": "/SRLegacyFoods/6245",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_sr_legacy",
+        "release": "April 2018",
+        "release_date": "2018-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_bytes": 13456312,
+        "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+        "json_root": "SRLegacyFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c42 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 173757; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+            "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+            "record_fdc_id": "173757"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c42",
+            "proposed_key": "starter-v1-c42",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Mature chickpea seeds, boiled without salt; not canned or seasoned. Variety and water uptake unspecified; fortification, cultivar, grade, trim, formulation, and brand unspecified.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt. The selected record unspecified for canning history, other seasoning, variety, water uptake, fortification, cultivar, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
+          "record_locator": "/SRLegacyFoods/6245/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Edible cooked chickpea seeds by mass, not canning liquid or a seasoned dish. Water uptake remains unspecified pending material evidence.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "separate cooking-liquid inclusion or exclusion",
+            "residual cooking-liquid inclusion",
+            "canning-liquid handling",
+            "drainage state",
+            "water uptake and cooked yield"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description establishes Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt, but the selected record unspecified for separate or residual cooking liquid, canning-liquid handling, drainage, water uptake, and cooked yield. No liquid exclusion, household serving, or material conversion is established.",
+          "record_locator": "/SRLegacyFoods/6245/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "water.uptake",
+              "severity": "non_blocking",
+              "affected_field": "Cooked seed mass",
+              "description": "Water uptake and a dry-to-cooked conversion are not established by the record.",
+              "blocking_stage": "nutrient_curation",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "liquid.exclusion",
+              "severity": "non_blocking",
+              "affected_field": "Edible material",
+              "description": "Only the cooked seed identity is selected; separate cooking or canning liquid needs independent material review.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:275274eeea8d1d44d443423cb04944434deffc656ed86dc8feba298f77564409",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 164,
+        "protein": 8.86,
+        "carbohydrate": 27.4,
+        "fat": 2.59
+      },
+      "energy_decision": {
+        "selected_id": "1008",
+        "exposed_ids": [
+          "1008"
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "NOURA 4C3.v1 rule selects the sole eligible archived 1008 kcal row. No 4/4/9 substitution.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "173757",
+          "food_nutrient_row_id": "1804186",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/SRLegacyFoods/6245/foodNutrients/69",
+          "amount_lexeme": "8.86",
+          "canonical_decimal": "8.86",
+          "value": 8.86,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 23
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "173757",
+          "food_nutrient_row_id": "1804172",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/SRLegacyFoods/6245/foodNutrients/55",
+          "amount_lexeme": "2.59",
+          "canonical_decimal": "2.59",
+          "value": 2.59,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 24
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "173757",
+          "food_nutrient_row_id": "1804149",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/SRLegacyFoods/6245/foodNutrients/32",
+          "amount_lexeme": "27.4",
+          "canonical_decimal": "27.4",
+          "value": 27.4,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "173757",
+          "food_nutrient_row_id": "1804150",
+          "nutrient_id": "1008",
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "rank": 300,
+          "record_locator": "/SRLegacyFoods/6245/foodNutrients/33",
+          "amount_lexeme": "164",
+          "canonical_decimal": "164",
+          "value": 164,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c43",
+        "candidate_number": 43,
+        "proposed_key": "starter-v1-c43",
+        "coverage_group": "fitness_basic",
+        "vietnamese_name": "Cá tuyết Đại Tây Dương, nấu chín bằng nhiệt khô",
+        "english_name": "Atlantic cod, cooked, dry heat",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "171956",
+        "exact_description": "Fish, cod, Atlantic, cooked, dry heat",
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "publication_date": "2019-04-01",
+        "record_pointer": "/SRLegacyFoods/4444",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_sr_legacy",
+        "release": "April 2018",
+        "release_date": "2018-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_bytes": 13456312,
+        "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+        "json_root": "SRLegacyFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c43 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 171956; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+            "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+            "record_fdc_id": "171956"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c43",
+            "proposed_key": "starter-v1-c43",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Atlantic cod cooked using dry heat; no batter or breading. No fillet claim. Skin, trim, salt, and added fat unspecified pending exact material evidence; fortification, cultivar, grade, formulation, and brand unspecified.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Fish, cod, Atlantic, cooked, dry heat. The selected record unspecified for batter, breading, fillet form, skin, trim, salt, added fat, fortification, cultivar, grade, formulation, and brand; these candidate qualifiers require later review.",
+          "record_locator": "/SRLegacyFoods/4444/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Edible cooked Atlantic cod material by mass. Do not assume skin removal, fillet-only material, or a specific trim until later evidence establishes it.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "skin inclusion or removal",
+            "bone and trim basis",
+            "fillet-only basis",
+            "added-fat inclusion"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description identifies Fish, cod, Atlantic, cooked, dry heat, but the selected record unspecified for skin, bone, trim, fillet-only material, and added-fat inclusion. No exact edible component or trim yield is established.",
+          "record_locator": "/SRLegacyFoods/4444/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "skin.trim",
+              "severity": "non_blocking",
+              "affected_field": "Edible material",
+              "description": "The source description does not establish skin, fillet, bone, or trim state.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "added.fat",
+              "severity": "non_blocking",
+              "affected_field": "Preparation",
+              "description": "Added fat and salt are not specified; the dry-heat description alone does not establish their absence.",
+              "blocking_stage": "nutrient_curation",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:679a41a1ca3d2d62fc3f2aed1cc1a37200240b510da6b73bde103deb932c833c",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 105,
+        "protein": 22.8,
+        "carbohydrate": 0.000,
+        "fat": 0.860
+      },
+      "energy_decision": {
+        "selected_id": "1008",
+        "exposed_ids": [
+          "1008"
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "NOURA 4C3.v1 rule selects the sole eligible archived 1008 kcal row. No 4/4/9 substitution.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "171956",
+          "food_nutrient_row_id": "1653526",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/SRLegacyFoods/4444/foodNutrients/56",
+          "amount_lexeme": "22.8",
+          "canonical_decimal": "22.8",
+          "value": 22.8,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "171956",
+          "food_nutrient_row_id": "1653497",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/SRLegacyFoods/4444/foodNutrients/27",
+          "amount_lexeme": "0.860",
+          "canonical_decimal": "0.86",
+          "value": 0.860,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "171956",
+          "food_nutrient_row_id": "1653498",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/SRLegacyFoods/4444/foodNutrients/28",
+          "amount_lexeme": "0.000",
+          "canonical_decimal": "0",
+          "value": 0.000,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "Z",
+            "description": "Assumed zero (Insignificant amount or not naturally occurring in a food, such as fiber in meat)"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 5,
+            "code": "7",
+            "description": "Assumed zero"
+          },
+          "zero_classification": "assumed_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "171956",
+          "food_nutrient_row_id": "1653493",
+          "nutrient_id": "1008",
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "rank": 300,
+          "record_locator": "/SRLegacyFoods/4444/foodNutrients/23",
+          "amount_lexeme": "105",
+          "canonical_decimal": "105",
+          "value": 105,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c44",
+        "candidate_number": 44,
+        "proposed_key": "starter-v1-c44",
+        "coverage_group": "fitness_basic",
+        "vietnamese_name": "Hạnh nhân nguyên hạt, sống",
+        "english_name": "Almonds, whole, raw",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "2346393",
+        "exact_description": "Nuts, almonds, whole, raw",
+        "dataset_type": "Foundation",
+        "food_class": "FinalFood",
+        "publication_date": "2022-10-28",
+        "record_pointer": "/FoundationFoods/186",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_foundation",
+        "release": "April 2026",
+        "release_date": "2026-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+        "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+        "archive_bytes": 469303,
+        "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+        "json_root": "FoundationFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c44 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 2346393; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+            "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+            "record_fdc_id": "2346393"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c44",
+            "proposed_key": "starter-v1-c44",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Whole raw almonds, not roasted, salted, flavored, or otherwise processed. Cultivar unspecified; skin retained or unspecified according to later exact evidence. Fortification, grade, trim, formulation, and brand unspecified.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Nuts, almonds, whole, raw. The selected record unspecified for salt, flavoring, other processing, cultivar, skin treatment, fortification, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
+          "record_locator": "/FoundationFoods/186/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Whole edible raw almond kernels by mass, shell excluded. Skin basis must be confirmed by later exact evidence, not inferred here.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "shell exclusion",
+            "almond skin inclusion or removal",
+            "whole-edible kernel basis"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description identifies Nuts, almonds, whole, raw, but the selected record unspecified for shell exclusion, almond skin, and exact whole-edible kernel basis. No material exclusion or trimming yield is established.",
+          "record_locator": "/FoundationFoods/186/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "energy.dual_identifiers",
+              "severity": "non_blocking",
+              "affected_field": "Energy identifier presence",
+              "description": "Both eligible energy identifiers occur in the pinned record; later curation must decide the canonical energy value.",
+              "blocking_stage": "nutrient_curation",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "kernel.skin",
+              "severity": "non_blocking",
+              "affected_field": "Edible material",
+              "description": "Whole kernel and shell exclusion are selected, while the kernel skin basis requires later exact material review.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "portion.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Logging form",
+              "description": "No handful, serving, or household portion is approved; only weighed edible mass is in scope.",
+              "blocking_stage": "manifest_population",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:7cacb246ed1e497b93de7ce0209e66f3a58b88d35d0b512bcff2da5f4aa1ecce",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 584,
+        "protein": 21.5,
+        "carbohydrate": 20.0,
+        "fat": 51.1
+      },
+      "energy_decision": {
+        "selected_id": "2048",
+        "exposed_ids": [
+          "2047",
+          "2048"
+        ],
+        "policy_rule": "dual_specific_2048",
+        "selection_rationale": "NOURA 4C3.v1 dual-energy rule selects archived food-specific 2048; complete general-factor 2047 remains unselected evidence. No averaging or 4/4/9 selection.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "2346393",
+          "food_nutrient_row_id": "28912792",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/FoundationFoods/186/foodNutrients/39",
+          "amount_lexeme": "21.5",
+          "canonical_decimal": "21.5",
+          "value": 21.5,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "19.5"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "25.6"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "21.0"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "2346393",
+          "food_nutrient_row_id": "28912599",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/FoundationFoods/186/foodNutrients/28",
+          "amount_lexeme": "51.1",
+          "canonical_decimal": "51.1",
+          "value": 51.1,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 8
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "46.4"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "54.1"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "51.6"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "2346393",
+          "food_nutrient_row_id": "28912793",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/FoundationFoods/186/foodNutrients/38",
+          "amount_lexeme": "20.0",
+          "canonical_decimal": "20",
+          "value": 20.0,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "2346393",
+          "food_nutrient_row_id": "28912794",
+          "nutrient_id": "2047",
+          "nutrient_number": "957",
+          "nutrient_name": "Energy (Atwater General Factors)",
+          "unit": "kcal",
+          "rank": 280,
+          "record_locator": "/FoundationFoods/186/foodNutrients/40",
+          "amount_lexeme": "626",
+          "canonical_decimal": "626",
+          "value": 626,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": false,
+          "rationale": "Retained complete 2047 evidence; 2048 is the selected food-specific kcal row.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "2346393",
+          "food_nutrient_row_id": "28912795",
+          "nutrient_id": "2048",
+          "nutrient_number": "958",
+          "nutrient_name": "Energy (Atwater Specific Factors)",
+          "unit": "kcal",
+          "rank": 290,
+          "record_locator": "/FoundationFoods/186/foodNutrients/41",
+          "amount_lexeme": "584",
+          "canonical_decimal": "584",
+          "value": 584,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected under the NOURA dual-energy policy; complete 2047 evidence retained but not canonical.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c45",
+        "candidate_number": 45,
+        "proposed_key": "starter-v1-c45",
+        "coverage_group": "fitness_basic",
+        "vietnamese_name": "Dâu tây tươi",
+        "english_name": "Strawberries, raw",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "2346409",
+        "exact_description": "Strawberries, raw",
+        "dataset_type": "Foundation",
+        "food_class": "FinalFood",
+        "publication_date": "2022-10-28",
+        "record_pointer": "/FoundationFoods/202",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_foundation",
+        "release": "April 2026",
+        "release_date": "2026-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+        "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+        "archive_bytes": 469303,
+        "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+        "json_root": "FoundationFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c45 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 2346409; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+            "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+            "record_fdc_id": "2346409"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c45",
+            "proposed_key": "starter-v1-c45",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Fresh raw strawberries, not frozen, canned, sweetened, dried, or prepared. Cultivar unspecified; fortification, grade, trim, formulation, and brand unspecified.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Strawberries, raw; its input-food descriptions also say fresh, raw. The selected record unspecified for sweetening, other processing, cultivar, fortification, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
+          "record_locator": "/FoundationFoods/202/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Raw fresh strawberry edible fruit by mass. Exclude non-edible calyx only to the extent later edible-basis evidence establishes it; do not silently assume a trimming yield.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "calyx inclusion or removal",
+            "trimming yield"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description identifies Strawberries, raw, but the selected record unspecified for calyx inclusion or removal and trimming yield. No exact edible-fruit material or calyx exclusion is established.",
+          "record_locator": "/FoundationFoods/202/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "energy.dual_identifiers",
+              "severity": "non_blocking",
+              "affected_field": "Energy identifier presence",
+              "description": "Both eligible energy identifiers occur in the pinned record; later curation must decide the canonical energy value.",
+              "blocking_stage": "nutrient_curation",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "calyx.trim",
+              "severity": "non_blocking",
+              "affected_field": "Edible material",
+              "description": "The archive description does not establish the calyx trimming yield or a berry-count basis.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "portion.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Logging form",
+              "description": "No berry or cup default is approved; only weighed edible mass is in scope.",
+              "blocking_stage": "manifest_population",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:395425b30426ecd575bca0a00a3f1f8f129b20d21b1c0275442e09e9f04dbc89",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 32.7,
+        "protein": 0.641,
+        "carbohydrate": 7.96,
+        "fat": 0.220
+      },
+      "energy_decision": {
+        "selected_id": "2048",
+        "exposed_ids": [
+          "2047",
+          "2048"
+        ],
+        "policy_rule": "dual_specific_2048",
+        "selection_rationale": "NOURA 4C3.v1 dual-energy rule selects archived food-specific 2048; complete general-factor 2047 remains unselected evidence. No averaging or 4/4/9 selection.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "2346409",
+          "food_nutrient_row_id": "28912863",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/FoundationFoods/202/foodNutrients/26",
+          "amount_lexeme": "0.641",
+          "canonical_decimal": "0.641",
+          "value": 0.641,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "0.438"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "0.812"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "0.625"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "2346409",
+          "food_nutrient_row_id": "28912224",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/FoundationFoods/202/foodNutrients/16",
+          "amount_lexeme": "0.220",
+          "canonical_decimal": "0.22",
+          "value": 0.220,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 8
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "0.000"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "0.650"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "0.180"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "2346409",
+          "food_nutrient_row_id": "28912864",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/FoundationFoods/202/foodNutrients/25",
+          "amount_lexeme": "7.96",
+          "canonical_decimal": "7.96",
+          "value": 7.96,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "2346409",
+          "food_nutrient_row_id": "28912865",
+          "nutrient_id": "2047",
+          "nutrient_number": "957",
+          "nutrient_name": "Energy (Atwater General Factors)",
+          "unit": "kcal",
+          "rank": 280,
+          "record_locator": "/FoundationFoods/202/foodNutrients/27",
+          "amount_lexeme": "36.4",
+          "canonical_decimal": "36.4",
+          "value": 36.4,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": false,
+          "rationale": "Retained complete 2047 evidence; 2048 is the selected food-specific kcal row.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "2346409",
+          "food_nutrient_row_id": "28912866",
+          "nutrient_id": "2048",
+          "nutrient_number": "958",
+          "nutrient_name": "Energy (Atwater Specific Factors)",
+          "unit": "kcal",
+          "rank": 290,
+          "record_locator": "/FoundationFoods/202/foodNutrients/28",
+          "amount_lexeme": "32.7",
+          "canonical_decimal": "32.7",
+          "value": 32.7,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Selected under the NOURA dual-energy policy; complete 2047 evidence retained but not canonical.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c46",
+        "candidate_number": 46,
+        "proposed_key": "starter-v1-c46",
+        "coverage_group": "fitness_basic",
+        "vietnamese_name": "Bí ngòi cả vỏ, sống",
+        "english_name": "Squash, summer, zucchini, includes skin, raw",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "169291",
+        "exact_description": "Squash, summer, zucchini, includes skin, raw",
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "publication_date": "2019-04-01",
+        "record_pointer": "/SRLegacyFoods/1779",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_sr_legacy",
+        "release": "April 2018",
+        "release_date": "2018-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_bytes": 13456312,
+        "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+        "json_root": "SRLegacyFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c46 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 169291; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+            "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+            "record_fdc_id": "169291"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c46",
+            "proposed_key": "starter-v1-c46",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Summer squash zucchini, raw, skin included. Cultivar unspecified. Seed, stem, and trimming states unspecified until evidence supports them; salt, fortification, grade, formulation, and brand unspecified.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Squash, summer, zucchini, includes skin, raw. The selected record unspecified for cultivar, seed, stem, ends, trimming, salt, fortification, grade, formulation, and brand; these candidate qualifiers require later review.",
+          "record_locator": "/SRLegacyFoods/1779/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Raw zucchini material with skin included, weighed by edible mass. Do not assert seed, stem, or core exclusion without later edible-basis evidence.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "stem and end trimming",
+            "seed and core inclusion",
+            "exact edible-material basis"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly says Squash, summer, zucchini, includes skin, raw, but the selected record unspecified for stem, ends, seeds, core, and trimming yield. Skin inclusion is supported; the complete edible-material basis is not.",
+          "record_locator": "/SRLegacyFoods/1779/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "cultivar.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Variety",
+              "description": "Cultivar is not identified by the record and must not be inferred.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "trim.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Edible material",
+              "description": "Seed, stem, core, and end trimming are not established despite explicit skin inclusion.",
+              "blocking_stage": "nutrient_curation",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:559bc720c1a8473184a2d77fd1f3748a06f5f3f4d84851c38f99d8f01e9d730d",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 17.0,
+        "protein": 1.21,
+        "carbohydrate": 3.11,
+        "fat": 0.320
+      },
+      "energy_decision": {
+        "selected_id": "1008",
+        "exposed_ids": [
+          "1008"
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "NOURA 4C3.v1 rule selects the sole eligible archived 1008 kcal row. No 4/4/9 substitution.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "169291",
+          "food_nutrient_row_id": "1430596",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/SRLegacyFoods/1779/foodNutrients/62",
+          "amount_lexeme": "1.21",
+          "canonical_decimal": "1.21",
+          "value": 1.21,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 10
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "0.910"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "1.50"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "JO",
+            "description": "Aggregated data involving combinations of data with different source codes when at least one code is not 1, 6, 12, or 13"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 8,
+            "code": "11",
+            "description": "Aggregated data involving comb. of codes other then 1,12 or6"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "169291",
+          "food_nutrient_row_id": "1430544",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/SRLegacyFoods/1779/foodNutrients/10",
+          "amount_lexeme": "0.320",
+          "canonical_decimal": "0.32",
+          "value": 0.320,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 7
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "0.100"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "0.450"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "JA",
+            "description": "Aggregated data involving combinations of data with only source codes 1 and 12 and/or 13"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 4,
+            "code": "6",
+            "description": "Aggregated data involving combinations of source codes 1, 6, 12 and/or 13"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "169291",
+          "food_nutrient_row_id": "1430545",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/SRLegacyFoods/1779/foodNutrients/11",
+          "amount_lexeme": "3.11",
+          "canonical_decimal": "3.11",
+          "value": 3.11,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "169291",
+          "food_nutrient_row_id": "1430546",
+          "nutrient_id": "1008",
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "rank": 300,
+          "record_locator": "/SRLegacyFoods/1779/foodNutrients/12",
+          "amount_lexeme": "17.0",
+          "canonical_decimal": "17",
+          "value": 17.0,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c47",
+        "candidate_number": 47,
+        "proposed_key": "starter-v1-c47",
+        "coverage_group": "fitness_basic",
+        "vietnamese_name": "Ớt chuông đỏ, sống",
+        "english_name": "Peppers, sweet, red, raw",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "170108",
+        "exact_description": "Peppers, sweet, red, raw",
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "publication_date": "2019-04-01",
+        "record_pointer": "/SRLegacyFoods/2596",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_sr_legacy",
+        "release": "April 2018",
+        "release_date": "2018-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_bytes": 13456312,
+        "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+        "json_root": "SRLegacyFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c47 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 170108; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+            "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+            "record_fdc_id": "170108"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c47",
+            "proposed_key": "starter-v1-c47",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Red sweet/bell pepper, raw, not hot/chili pepper. Cultivar unspecified; seed, core, and stem states unspecified pending evidence. Salt, fortification, grade, trim, formulation, and brand unspecified.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Peppers, sweet, red, raw. The selected record unspecified for cultivar, seeds, core, stem, salt, fortification, grade, trim, formulation, and brand; these candidate qualifiers require later review.",
+          "record_locator": "/SRLegacyFoods/2596/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Raw edible red sweet-pepper material by mass. Do not claim seed, core, or stem exclusion until supported by later edible-basis evidence.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "stem inclusion or removal",
+            "seed inclusion or removal",
+            "membrane and core inclusion",
+            "trimming yield"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description identifies Peppers, sweet, red, raw, but the selected record unspecified for stem, seeds, membranes, core, and trimming yield. No complete edible-material basis or exclusion is established.",
+          "record_locator": "/SRLegacyFoods/2596/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "color.scope",
+              "severity": "non_blocking",
+              "affected_field": "Identity",
+              "description": "Only the explicit red sweet-pepper record is selected; generic bell-pepper colors are not equivalent.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "trim.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Edible material",
+              "description": "Seed, core, and stem exclusion are not established by the description.",
+              "blocking_stage": "nutrient_curation",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:e35d6d5c44698aff11137ece9045ef1dff524610b16fbef2d916e6cf6be0d78d",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 26.0,
+        "protein": 0.990,
+        "carbohydrate": 6.03,
+        "fat": 0.300
+      },
+      "energy_decision": {
+        "selected_id": "1008",
+        "exposed_ids": [
+          "1008"
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "NOURA 4C3.v1 rule selects the sole eligible archived 1008 kcal row. No 4/4/9 substitution.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "170108",
+          "food_nutrient_row_id": "1495577",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/SRLegacyFoods/2596/foodNutrients/100",
+          "amount_lexeme": "0.990",
+          "canonical_decimal": "0.99",
+          "value": 0.990,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 4
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "0.890"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "1.04"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "170108",
+          "food_nutrient_row_id": "1495591",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/SRLegacyFoods/2596/foodNutrients/114",
+          "amount_lexeme": "0.300",
+          "canonical_decimal": "0.3",
+          "value": 0.300,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 4
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "0.270"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "0.310"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "170108",
+          "food_nutrient_row_id": "1495551",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/SRLegacyFoods/2596/foodNutrients/74",
+          "amount_lexeme": "6.03",
+          "canonical_decimal": "6.03",
+          "value": 6.03,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "170108",
+          "food_nutrient_row_id": "1495485",
+          "nutrient_id": "1008",
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "rank": 300,
+          "record_locator": "/SRLegacyFoods/2596/foodNutrients/8",
+          "amount_lexeme": "26.0",
+          "canonical_decimal": "26",
+          "value": 26.0,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c48",
+        "candidate_number": 48,
+        "proposed_key": "starter-v1-c48",
+        "coverage_group": "western",
+        "vietnamese_name": "Phô mai cheddar",
+        "english_name": "Cheddar cheese",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "328637",
+        "exact_description": "Cheese, cheddar",
+        "dataset_type": "Foundation",
+        "food_class": "FinalFood",
+        "publication_date": "2019-04-01",
+        "record_pointer": "/FoundationFoods/20",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_foundation",
+        "release": "April 2026",
+        "release_date": "2026-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+        "archive_filename": "FoodData_Central_foundation_food_json_2026-04-30.zip",
+        "archive_bytes": 469303,
+        "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+        "json_root": "FoundationFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c48 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 328637; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+            "archive_sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+            "record_fdc_id": "328637"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c48",
+            "proposed_key": "starter-v1-c48",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Generic cheddar cheese as sold; not West Country Farmhouse Cheddar or any protected-origin or branded product. Rind, aging, salt, fat level, color, fortification, grade, trim, and formulation unspecified.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Cheese, cheddar. The selected record unspecified for protected-origin or branded-product exclusion, rind, aging, salt, fat level, color, fortification, grade, trim, and formulation; these candidate qualifiers require later review.",
+          "record_locator": "/FoundationFoods/20/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Edible generic cheddar cheese as sold, weighed by mass; rind inclusion unspecified until later exact material evidence.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "rind inclusion or removal",
+            "generic formulation and milk-treatment basis",
+            "exact edible-material basis"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description identifies Cheese, cheddar, but the selected record unspecified for rind, formulation, milk treatment, and exact edible-material basis. The sample input-food descriptions do not establish a single generic formulation.",
+          "record_locator": "/FoundationFoods/20/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "formulation.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Product identity",
+              "description": "Aging, moisture, fat level, color, milk treatment, and formulation are not established.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "origin.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Cultural identity",
+              "description": "The generic USDA record does not establish protected English geographic origin; cultural classification rests on separate candidate evidence.",
+              "blocking_stage": "manifest_population",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "rind.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Edible material",
+              "description": "Rind inclusion and trim are not established by the generic record.",
+              "blocking_stage": "nutrient_curation",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:cd25ddca2d238291a71605f38cecf682e88b3024030e8fa4f2f5020a64dd1f33",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 408,
+        "protein": 23.3,
+        "carbohydrate": 2.44,
+        "fat": 34.0
+      },
+      "energy_decision": {
+        "selected_id": "1008",
+        "exposed_ids": [
+          "1008"
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "NOURA 4C3.v1 rule selects the sole eligible archived 1008 kcal row. No 4/4/9 substitution.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "328637",
+          "food_nutrient_row_id": "2247800",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/FoundationFoods/20/foodNutrients/32",
+          "amount_lexeme": "23.3",
+          "canonical_decimal": "23.3",
+          "value": 23.3,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "21.5"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "25.6"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "23.1"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "328637",
+          "food_nutrient_row_id": "2247826",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/FoundationFoods/20/foodNutrients/58",
+          "amount_lexeme": "34.0",
+          "canonical_decimal": "34",
+          "value": 34.0,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 44
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "32.1"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "37.6"
+          },
+          "median": {
+            "presence": "present",
+            "value_lexeme": "33.6"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "328637",
+          "food_nutrient_row_id": "2247786",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/FoundationFoods/20/foodNutrients/18",
+          "amount_lexeme": "2.44",
+          "canonical_decimal": "2.44",
+          "value": 2.44,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "328637",
+          "food_nutrient_row_id": "2247787",
+          "nutrient_id": "1008",
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "rank": 300,
+          "record_locator": "/FoundationFoods/20/foodNutrients/19",
+          "amount_lexeme": "408",
+          "canonical_decimal": "408",
+          "value": 408,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "absent_from_pinned_record"
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c49",
+        "candidate_number": 49,
+        "proposed_key": "starter-v1-c49",
+        "coverage_group": "western",
+        "vietnamese_name": "Bánh croissant bơ",
+        "english_name": "Butter croissant",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "174987",
+        "exact_description": "Croissants, butter",
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "publication_date": "2019-04-01",
+        "record_pointer": "/SRLegacyFoods/7475",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_sr_legacy",
+        "release": "April 2018",
+        "release_date": "2018-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_bytes": 13456312,
+        "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+        "json_root": "SRLegacyFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c49 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 174987; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+            "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+            "record_fdc_id": "174987"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c49",
+            "proposed_key": "starter-v1-c49",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Butter croissant as a baked finished food. Filling state unspecified in either direction. Butter percentage, flour fortification, recipe, product, manufacturer, salt, cultivar, grade, trim, and brand unspecified; no branded identity.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Croissants, butter. The selected record unspecified for filling, butter percentage, flour fortification, recipe, product, manufacturer, salt, cultivar, grade, trim, and brand; these candidate qualifiers require later review.",
+          "record_locator": "/SRLegacyFoods/7475/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Finished baked butter croissant as sold, weighed by edible mass. Filling and formulation must not be inferred without later exact evidence.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "filling presence or absence",
+            "formulation and butter percentage",
+            "size and serving basis"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description identifies Croissants, butter, but the selected record unspecified for filling, formulation, butter percentage, and size or serving basis. Listed portion labels do not establish an approved default or exact edible-material basis.",
+          "record_locator": "/SRLegacyFoods/7475/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "filling.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Formulation",
+              "description": "The archive description does not prove filling absence or presence; no recipe is inferred.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "butter.percentage",
+              "severity": "non_blocking",
+              "affected_field": "Formulation",
+              "description": "Butter percentage, recipe, and flour fortification remain unspecified.",
+              "blocking_stage": "nutrient_curation",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "portion.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Logging form",
+              "description": "No product size, serving weight, or household portion is approved.",
+              "blocking_stage": "manifest_population",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:eaf4f5b9eb191d132273a92346540ed62b18a7ae2f24e185ec53514f062c4a04",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 406,
+        "protein": 8.20,
+        "carbohydrate": 45.8,
+        "fat": 21.0
+      },
+      "energy_decision": {
+        "selected_id": "1008",
+        "exposed_ids": [
+          "1008"
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "NOURA 4C3.v1 rule selects the sole eligible archived 1008 kcal row. No 4/4/9 substitution.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "174987",
+          "food_nutrient_row_id": "1904465",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/SRLegacyFoods/7475/foodNutrients/24",
+          "amount_lexeme": "8.20",
+          "canonical_decimal": "8.2",
+          "value": 8.20,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 26
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "174987",
+          "food_nutrient_row_id": "1904485",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/SRLegacyFoods/7475/foodNutrients/44",
+          "amount_lexeme": "21.0",
+          "canonical_decimal": "21",
+          "value": 21.0,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 27
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "174987",
+          "food_nutrient_row_id": "1904486",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/SRLegacyFoods/7475/foodNutrients/45",
+          "amount_lexeme": "45.8",
+          "canonical_decimal": "45.8",
+          "value": 45.8,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "174987",
+          "food_nutrient_row_id": "1904487",
+          "nutrient_id": "1008",
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "rank": 300,
+          "record_locator": "/SRLegacyFoods/7475/foodNutrients/46",
+          "amount_lexeme": "406",
+          "canonical_decimal": "406",
+          "value": 406,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present_without_details"
+          },
+          "nutrient_source": {
+            "presence": "present_empty"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    },
+    {
+      "candidate_binding": {
+        "candidate_id": "c50",
+        "candidate_number": 50,
+        "proposed_key": "starter-v1-c50",
+        "coverage_group": "western",
+        "vietnamese_name": "Bánh quy shortbread nguyên vị, sản xuất thương mại",
+        "english_name": "Cookies, shortbread, commercially prepared, plain",
+        "batch_id": "batch_01",
+        "candidate_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-07T17:22:53Z"
+        }
+      },
+      "source_binding": {
+        "selected_fdc_id": "174967",
+        "exact_description": "Cookies, shortbread, commercially prepared, plain",
+        "dataset_type": "SR Legacy",
+        "food_class": "FinalFood",
+        "publication_date": "2019-04-01",
+        "record_pointer": "/SRLegacyFoods/7455",
+        "attribution": "USDA FoodData Central",
+        "family": "usda_sr_legacy",
+        "release": "April 2018",
+        "release_date": "2018-04",
+        "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+        "archive_bytes": 13456312,
+        "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+        "json_root": "SRLegacyFoods",
+        "retrieved_on": "2026-10-10",
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "source_researcher",
+          "reviewed_at": "2026-10-10T18:13:58Z",
+          "note": "USDA FoodData Central publishes its data under CC0 at https://fdc.nal.usda.gov/api-guide/; this license finding is separate from pending source and nutrient review."
+        },
+        "source_review": {
+          "status": "accepted",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-10-11T17:40:00Z",
+          "rationale": "Project owner accepts the audited selected FDC record for c50 as research-stage source selection, retaining acceptable_unspecified dispositions and unresolved risks.",
+          "evidence": "Pinned archive SHA-256 and record pointer identify FDC 174967; no nutrient amount is approved.",
+          "evidence_scope": "Owner source-selection acceptance only; no nutrient amounts, energy selection, aliases, portions, manifest population, import, deployment, or Supabase access.",
+          "reviewed_archive": {
+            "archive_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+            "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+            "record_fdc_id": "174967"
+          },
+          "reviewed_candidate": {
+            "candidate_id": "c50",
+            "proposed_key": "starter-v1-c50",
+            "candidate_document_id": "sha256:ec3995a30d4a220a04e3f2d3acf4d3c5d6a53106492852e528b2ec2609f383e8"
+          }
+        }
+      },
+      "source_constraints": {
+        "preparation": {
+          "candidate_required": "Plain commercially prepared shortbread cookie, finished as sold. Recipe, butter percentage, flour formulation, salt, manufacturer, brand, fortification, cultivar, grade, and trim unspecified; no protected or branded identity.",
+          "selected_record": "unspecified",
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description explicitly establishes Cookies, shortbread, commercially prepared, plain. The selected record unspecified for recipe, butter percentage, flour formulation, salt, manufacturer, brand, fortification, cultivar, grade, and trim; these candidate qualifiers require later review.",
+          "record_locator": "/SRLegacyFoods/7455/description"
+        },
+        "edible_basis": {
+          "candidate_required": "Finished plain commercial shortbread cookie as sold, weighed by edible mass. Exact formulation remains unspecified pending later evidence.",
+          "selected_record": "unspecified",
+          "included_materials": [],
+          "excluded_materials": [],
+          "unspecified_states": [
+            "cookie shape and size",
+            "recipe and formulation",
+            "serving basis"
+          ],
+          "disposition": "acceptable_unspecified",
+          "evidence": "The pinned description identifies Cookies, shortbread, commercially prepared, plain, but the selected record unspecified for cookie shape, size, formulation, and serving basis. Listed portion labels do not establish an approved default or exact edible-material basis.",
+          "record_locator": "/SRLegacyFoods/7455/description",
+          "household_portion_used": false
+        },
+        "risk_review": {
+          "risks": [
+            {
+              "code": "formulation.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Product identity",
+              "description": "Recipe, butter percentage, market formulation, and brand remain unspecified.",
+              "blocking_stage": "source_selection",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            },
+            {
+              "code": "portion.unspecified",
+              "severity": "non_blocking",
+              "affected_field": "Logging form",
+              "description": "Shape, serving size, and household portion are not established.",
+              "blocking_stage": "manifest_population",
+              "required_later_disposition": "Independently assess the pinned record and candidate material scope before approving this stage.",
+              "status": "unresolved"
+            }
+          ],
+          "empty_reviewed": false,
+          "empty_rationale": null
+        },
+        "approval_limits": {
+          "nutrients_approved": false,
+          "manifest_ready": false,
+          "publication_approved": false,
+          "import_approved": false
+        }
+      },
+      "source_constraints_sha256": "sha256:1c53b91a0e8bcee5f6da3b8ff65bc305a021f71499ecf68df00b7d46f5099506",
+      "basis": "per_100g",
+      "transformation_mode": "direct_transcription",
+      "nutrition_estimated": false,
+      "curation_status": "accepted",
+      "review": {
+        "status": "accepted",
+        "reviewer_role": "project_owner",
+        "reviewed_at": "2026-10-23T10:27:34Z",
+        "rationale": "Project owner accepts this candidate's independently audited nutrient evidence.",
+        "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+      },
+      "canonical_values": {
+        "energy": 514,
+        "protein": 5.37,
+        "carbohydrate": 63.8,
+        "fat": 26.2
+      },
+      "energy_decision": {
+        "selected_id": "1008",
+        "exposed_ids": [
+          "1008"
+        ],
+        "policy_rule": "sole_1008",
+        "selection_rationale": "NOURA 4C3.v1 rule selects the sole eligible archived 1008 kcal row. No 4/4/9 substitution.",
+        "manual_review_required": false
+      },
+      "nutrients": [
+        {
+          "role": "protein",
+          "source_fdc_id": "174967",
+          "food_nutrient_row_id": "1902527",
+          "nutrient_id": "1003",
+          "nutrient_number": "203",
+          "nutrient_name": "Protein",
+          "unit": "g",
+          "rank": 600,
+          "record_locator": "/SRLegacyFoods/7455/foodNutrients/63",
+          "amount_lexeme": "5.37",
+          "canonical_decimal": "5.37",
+          "value": 5.37,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 12
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "5.25"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "5.50"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "fat",
+          "source_fdc_id": "174967",
+          "food_nutrient_row_id": "1902480",
+          "nutrient_id": "1004",
+          "nutrient_number": "204",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "g",
+          "rank": 800,
+          "record_locator": "/SRLegacyFoods/7455/foodNutrients/16",
+          "amount_lexeme": "26.2",
+          "canonical_decimal": "26.2",
+          "value": 26.2,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 11
+          },
+          "min": {
+            "presence": "present",
+            "value_lexeme": "23.3"
+          },
+          "max": {
+            "presence": "present",
+            "value_lexeme": "29.1"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "A",
+            "description": "Analytical"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 1,
+            "code": "1",
+            "description": "Analytical or derived from analytical"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "carbohydrate",
+          "source_fdc_id": "174967",
+          "food_nutrient_row_id": "1902481",
+          "nutrient_id": "1005",
+          "nutrient_number": "205",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "g",
+          "rank": 1110,
+          "record_locator": "/SRLegacyFoods/7455/foodNutrients/17",
+          "amount_lexeme": "63.8",
+          "canonical_decimal": "63.8",
+          "value": 63.8,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        },
+        {
+          "role": "energy",
+          "source_fdc_id": "174967",
+          "food_nutrient_row_id": "1902482",
+          "nutrient_id": "1008",
+          "nutrient_number": "208",
+          "nutrient_name": "Energy",
+          "unit": "kcal",
+          "rank": 300,
+          "record_locator": "/SRLegacyFoods/7455/foodNutrients/18",
+          "amount_lexeme": "514",
+          "canonical_decimal": "514",
+          "value": 514,
+          "basis": "per_100g",
+          "data_points": {
+            "presence": "present",
+            "value": 0
+          },
+          "min": {
+            "presence": "absent_from_pinned_record"
+          },
+          "max": {
+            "presence": "absent_from_pinned_record"
+          },
+          "median": {
+            "presence": "absent_from_pinned_record"
+          },
+          "footnote": {
+            "presence": "absent_from_pinned_record"
+          },
+          "derivation": {
+            "presence": "present",
+            "code": "NC",
+            "description": "Calculated"
+          },
+          "nutrient_source": {
+            "presence": "present",
+            "id": 2,
+            "code": "4",
+            "description": "Calculated or imputed"
+          },
+          "zero_classification": "not_zero",
+          "selected": true,
+          "rationale": "Direct per-100-g transcription of the selected archive foodNutrient row; nutrient review pending.",
+          "review": {
+            "status": "accepted",
+            "reviewer_role": "project_owner",
+            "reviewed_at": "2026-10-23T10:27:34Z",
+            "rationale": "Project owner accepts this independently audited nutrient row.",
+            "evidence": "Acceptance covers independently audited nutrient evidence only; unresolved source risks and approval limits remain, with no manifest, alias, portion, publication, import, or deployment approval."
+          }
+        }
+      ]
+    }
+  ]
+}
