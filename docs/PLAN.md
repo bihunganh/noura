@@ -128,8 +128,14 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   `acceptable_unspecified` dispositions carry forward. Expansion manifest
   items remain 0, the original 40-item curation manifest remains NOT_READY,
   and aliases, portions, publication, import, and Supabase deployment remain
-  unapproved. Next is separately governed manifest-entry preparation and
-  review, not direct population or deployment.
+  unapproved. Manifest-entry preparation and review remain gated by all six
+  accepted expansion evidence batches and a global collision audit.
+- **4C5 lean expansion evidence workflow:** Provide an archive-pinned,
+  read-only draft and exception report for later accepted source batches.
+  Propose c51-c60 Western identities for owner review without creating their
+  production ledgers. Keep the canonical 40-item manifest unchanged, with
+  expansion population deferred to a separate atomic 60-item milestone after
+  all six accepted batches and global collision clearance.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.

@@ -3,7 +3,43 @@
 This isolated Dart package validates the repository's catalog manifest. Its
 dependencies never enter the Flutter application's dependency graph.
 
-## Expansion nutrient curation (4C3 contract only)
+## Expansion nutrient draft from pinned archives (4C5)
+
+`bin/draft_expansion_nutrients.dart` reads an accepted source-v2 batch, its
+matching accepted candidate batch, explicitly named local USDA ZIP archives,
+and the four existing research schemas. It checks the source contract, actual
+ZIP byte size/SHA-256, single JSON member and extraction integrity before
+transcribing only selected FDC records. It requires `tar` on `PATH` (the
+Windows-provided bsdtar or a compatible implementation). From this package:
+
+```text
+dart bin/draft_expansion_nutrients.dart --candidate ../../data/food_catalog/research/expansion_v1/candidate_spec.batch_01.json --source ../../data/food_catalog/research/expansion_v1/source_selection.batch_01.json --candidate-schema ../../data/food_catalog/research/expansion_v1/candidate_spec.v1.schema.json --source-schema ../../data/food_catalog/research/expansion_v1/source_selection.v2.schema.json --recipe-schema ../../data/food_catalog/research/expansion_v1/recipe_evidence.v1.schema.json --manufacturer-schema ../../data/food_catalog/research/expansion_v1/manufacturer_label_evidence.v1.schema.json --archive C:/verified/FoodData_Central_sr_legacy_food_json_2018-04.zip --archive C:/verified/FoodData_Central_foundation_food_json_2026-04-30.zip --compare-ledger ../../data/food_catalog/research/expansion_v1/nutrient_curation.batch_01.json --out-dir C:/draft-output
+```
+
+Create the output directory first, outside governed catalog evidence. The tool
+refuses to overwrite `nutrient_draft.json` or `exceptions.json`. The draft is
+**intermediate, pending human review, not a schema-valid production nutrient
+ledger**: no review status, missing rationale, risk disposition or canonical
+value is fabricated. The exception report distinguishes informational source
+uncertainty, metadata and governed energy choices from blocking missing or
+ambiguous rows and comparison differences. A blocking result exits 1. Fatal
+archive or identity failures write a blocking exception report without a draft.
+The source's preparation, edible-basis, risk and approval limits remain binding;
+an expert must review identity/material scope, every row and metadata state,
+published zero, energy and unresolved risks, then independently prepare and
+validate any later production ledger. The optional comparison reports row-ID,
+original-token and source-constraint differences; it never changes the ledger.
+For the real-archive regression test, set `NOURA_SR_ARCHIVE` and
+`NOURA_FOUNDATION_ARCHIVE` to the two locally verified ZIP paths before running
+`dart test test/expansion_nutrient_draft_test.dart`.
+
+Current state: c41-c50 candidate, source and nutrient evidence are 10/10
+accepted; c51-c60 are a proposed shortlist only. Expansion manifest items are
+0/60, while the canonical curation manifest still has 40 reviewed items. All
+six batches and the global collision audit must close before a separately
+authorized atomic 60-item manifest population.
+
+## Expansion nutrient curation (4C3 contract)
 
 `bin/validate_expansion_nutrient_curation.dart` is a separate, read-only CLI
 for `noura.expansion_nutrient_curation.v1`. Supply the expansion nutrient,
@@ -97,8 +133,8 @@ three explicit schema inputs are separately pinned by SHA-256 after CRLF-to-LF
 normalization, so cross-platform checkout remains valid but reusing a schema
 ID with altered validation rules is rejected. This schema-file policy does not
 apply to evidence ledgers: their exact supplied bytes are always hashed.
-Candidate and source acceptance remain 10/10, production nutrient curation
-remains 0/10, and expansion manifest items remain 0. Nutrient acceptance
+Candidate, source and production nutrient evidence for c41-c50 are each
+accepted 10/10; expansion manifest items remain 0/60. Nutrient acceptance
 cannot approve source-risk resolution, aliases, portions, manifest population,
 publication, import, SQL, deployment, or Supabase access.
 

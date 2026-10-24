@@ -1,5 +1,15 @@
 # Project Status
 
+- Milestone **4C5 - lean expansion evidence workflow** adds a read-only,
+  archive-pinned nutrient draft and structured exception report for future
+  accepted source batches. The owner-review shortlist for c51-c60 is proposed
+  only; no new candidate/source/nutrient ledger or manifest item is created.
+  c41-c50 candidate, source and nutrient evidence remain **10/10 accepted**.
+  All six c41-c100 evidence batches and the full-catalog collision audit must
+  pass before a separately authorized atomic 60-item population. Expansion
+  manifest items remain **0/60**; the canonical manifest has 40 reviewed
+  curation items and remains **RELEASE NOT_READY**.
+
 - Milestone **4C4 - expansion nutrient evidence batch 01** records 10/10
   c41-c50 per-100-g entries from the pinned USDA archives. Candidate identities,
   source selections, and independently audited nutrient evidence are each
@@ -7,10 +17,10 @@
   to the accepted evidence set.
   Existing `acceptable_unspecified` source dispositions and unresolved risks
   remain binding. Expansion manifest items remain **0**; the original 40-item
-  manifest stays in `curation` and **RELEASE NOT_READY**. The next gate is
-  separately governed manifest-entry preparation and review. No alias, portion,
-  recipe, product, publication, import, SQL, deployment, or Supabase approval
-  is implied.
+  manifest stays in `curation` and **RELEASE NOT_READY**. Later manifest-entry
+  work remains gated by all six accepted evidence batches and a global collision
+  audit. No alias, portion, recipe, product, publication, import, SQL,
+  deployment, or Supabase approval is implied.
 
 - Milestone **4C3 - expansion nutrient-curation contract** defines a separate
   versioned schema and read-only validation tooling for c41-c50. Candidate

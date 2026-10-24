@@ -12,8 +12,9 @@ under the NOURA policy; 4/4/9 is diagnostic only. Accepted source
 No edible-basis resolution, alias, portion, recipe, product, manifest item,
 publication, import, SQL, deployment, or Supabase approval follows from this
 ledger. Expansion manifest items remain 0; the 40-item curation manifest is
-still NOT_READY. The next step is separately governed expansion manifest-entry
-preparation and review.
+still NOT_READY. Manifest-entry preparation and review remain gated by all six
+accepted evidence batches and a full-catalog collision audit; population of
+all 60 items is a later, separately authorized atomic milestone.
 
 ## 4C3 nutrient-curation contract
 
