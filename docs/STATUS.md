@@ -6,8 +6,16 @@
   has ten schema-valid proposed candidate records, cultural references,
   bounded identities and edible bases, route recommendations, and a
   120-name full-catalog collision check in
-  `FOOD_CATALOG_BATCH_02_RESEARCH.md`. Independent candidate review is
-  pending; no c51-c60 source or nutrient ledger or manifest item is created.
+  `FOOD_CATALOG_BATCH_02_RESEARCH.md`. The names, Western assignments and
+  preparation boundaries are provisional, not owner-approved. Exact
+  archive-grounded source-v2 leads, competing records, recipe ingredient-pin
+  gaps, cooked-yield gaps and four material identity choices are recorded in
+  `FOOD_CATALOG_BATCH_02_SOURCE_RESEARCH.md`. Direct SR Legacy leads are
+  FDC 175012 for apple pie, 175047 for buttermilk pancakes and 169064 for
+  soft pretzels; they remain unselected. Seven named recipe routes have no
+  measured finished edible mass or complete accepted ingredient pins.
+  Independent candidate review is pending; no c51-c60 source or nutrient
+  ledger or manifest item is created.
   The generator cannot produce c51-c60 nutrient rows until an accepted
   source-v2 batch exists; the accepted c41-c50 batch is used for its workflow
   regression and exception report.

@@ -31,11 +31,13 @@ does not supply those pins or a nutrient calculation.
 
 ## Identity decision matrix
 
-Each chosen Vietnamese label describes the same preparation as its English
-identity. `R` means a research recommendation. `NEEDS_OWNER_CONFIRMATION`
-means only that the project's required independent identity and coverage
-acceptance has not happened; it is not a substitute for unresolved researcher
-choices. All ten are Western by the committed c51–c60 allocation.
+Each proposed Vietnamese label is a research hypothesis for the corresponding
+English identity. No exact Vietnamese name, Western classification, or
+preparation boundary has project-owner approval. `R` means a researcher
+recommendation only. Four material subtype choices surfaced by source
+research are marked `NEEDS_OWNER_CONFIRMATION` in the
+[source research and decision matrix](FOOD_CATALOG_BATCH_02_SOURCE_RESEARCH.md).
+All ten are provisionally Western under the c51–c60 allocation.
 
 | ID | Recommended Vietnamese / English | Verified cultural fact and source | Project boundary and safest choice over alternatives | Preferred nutrient route and collision review | Decision |
 | --- | --- | --- | --- | --- | --- |
@@ -43,8 +45,8 @@ choices. All ten are Western by the committed c51–c60 allocation.
 | c52 | Mì lasagna sốt Bolognese / Lasagne alla Bolognese | [Italia.it, “Emilia-Romagna”](https://www.italia.it/en/emilia-romagna/things-to-do/typical-food-and-dishes-in-emilia-italy) calls lasagne an egg-pasta timbale with Bolognese sauce. | Baked layered pasta with ragù; béchamel, cheese and meat proportions wait for a specific recipe. Choose this over “beef lasagna”, which the cultural source does not bind to beef only. | Governed recipe and yield. Plain pasta and c51 differ in layering and preparation. | R |
 | c53 | Bánh mì baguette nguyên vị / Plain baguette | [Explore France, “French bread”](https://www.france.fr/en/article/everything-you-need-to-know-about-french-bread-in-5-minutes/) treats baguette as a French cultural staple and separately describes the regulated `baguette de tradition française`. | Baked, unfilled baguette; crust and crumb included. Choose plain baguette over “French-tradition baguette” because the latter asserts a regulated composition. | Governed recipe with yield is preferred because the pinned Foundation/SR description scan found no exact baguette identity; a later exact generic record could be evaluated separately. Existing whole-wheat bread, c49 croissant and c58 soft pretzel differ in dough/form. | R |
 | c54 | Bánh quiche Lorraine / Quiche Lorraine | [Explore France, “Quiche Lorraine”](https://www.france.fr/es/articulo/receta-de-la-quiche-lorraine-clasica-y-muy-facil/) identifies a Lorraine tart with pastry, egg, cream and smoked bacon. | Baked crust and savory filling, excluding side salad. Choose traditional named quiche over generic cheese quiche; do not assume cheese or the cited page's exact ingredient amounts. | Governed recipe and cooked yield. Eggs, cheddar, croissant and pizza are distinct. | R |
-| c55 | Bánh pie táo nướng / Baked apple pie | [US National Park Service, “Apple Pie”](https://www.nps.gov/fols/planyourvisit/apple-pie.htm) records baked apple pie in nineteenth-century frontier Army Christmas food. | Baked apple filling plus pastry crust, no topping. Choose “baked apple pie” over “American-origin apple pie”: cultural use does not prove exclusive origin or one crust recipe. The historical dried-apple and meringue variant is not selected. | Governed recipe and yield preferred; a generic SR pie record is only an alternative if its exact crust, preparation and edible basis bind. Raw apple and shortbread are materially different. | R |
-| c56 | Bánh pancake sữa bơ, không phủ sốt / Plain buttermilk pancakes | [Visit The USA, “Good Eats on Route 66”](https://www.visittheusa.com/trip/good-eats-on-route-66-road-trip-dining-guide/) places pancakes in an American diner breakfast setting; [King Arthur's buttermilk recipe](https://www.kingarthurbaking.com/recipes/buttermilk-pancakes-recipe) supports the subtype and preparation. | Cooked buttermilk pancakes without syrup, butter topping, fruit or filling. Choose a named batter subtype over vague “American pancake”; exact formula and cooking fat wait for recipe evidence. | Governed recipe and yield; a generic frozen ready-to-heat SR record is a different state. c57 waffle and bread differ in batter and cooking. | R |
+| c55 | Bánh pie táo nướng / Baked apple pie | [US National Park Service, “Apple Pie”](https://www.nps.gov/fols/planyourvisit/apple-pie.htm) records baked apple pie in nineteenth-century frontier Army Christmas food. | Baked apple filling plus pastry crust, no topping. Choose “baked apple pie” over “American-origin apple pie”: cultural use does not prove exclusive origin or one crust recipe. The historical dried-apple and meringue variant is not selected. | Screen SR Legacy FDC 175012, prepared-from-recipe apple pie, for exact material and edible basis; recipe is the fallback if it fails. Raw apple and shortbread are different. | R |
+| c56 | Bánh pancake sữa bơ, không phủ sốt / Plain buttermilk pancakes | [Visit The USA, “Good Eats on Route 66”](https://www.visittheusa.com/trip/good-eats-on-route-66-road-trip-dining-guide/) places pancakes in an American diner breakfast setting; [King Arthur's buttermilk recipe](https://www.kingarthurbaking.com/recipes/buttermilk-pancakes-recipe) supports the subtype and preparation. | Cooked buttermilk pancakes without syrup, butter topping, fruit or filling. Choose a named batter subtype over vague “American pancake”; exact formula and cooking fat wait for recipe evidence. | Screen SR Legacy FDC 175047, buttermilk pancakes prepared from recipe, for exact material and edible basis; recipe is the fallback. Frozen ready-to-heat records differ. | R |
 | c57 | Bánh waffle Brussels, không phủ sốt / Plain Brussels waffle | [Visit Brussels, “Brussels’ culinary specialities”](https://www.visit.brussels/en/visitors/where-to-eat/brussels-culinary-specialities) distinguishes the light, crisp Brussels waffle from Liège waffle and treats toppings separately. | Cooked Brussels-style waffle without toppings. Choose Brussels over ambiguous “Belgian” or dense Liège style; batter and fat await exact recipe. | Governed recipe and yield; frozen buttermilk or plain SR waffles do not establish Brussels subtype. c56 pancake, c49 croissant and bread remain distinct. | R |
 | c58 | Bánh pretzel mềm / Soft pretzel | [Pennsylvania Tourism Office, “Pretzels and Pennsylvania”](https://www.visitpa.com/blog/post/pretzels-and-pennsylvania-twisted-tale/) documents soft pretzels in Pennsylvania and describes European roots without a settled precise origin. | Baked soft pretzel without dip; surface salt and wash remain unspecified. Choose “soft” over hard pretzel snacks; avoid “plain” because it could be read as a salt assertion. | Screen the pinned SR Legacy generic “Pretzels, soft” record for exact material, preparation and edible basis; use a governed recipe if it fails. c53 baguette and whole-wheat bread differ in form. | R |
 | c59 | Bánh mì kẹp phô mai nướng / Grilled cheese sandwich | [King Arthur Baking, “Best grilled cheese”](https://www.kingarthurbaking.com/blog/2022/03/21/how-to-make-your-best-grilled-cheese-yet) documents the bread-and-melted-cheese sandwich and variation in technique. | Heated bread and cheese only, no tomato soup or other filling. Choose the complete sandwich over a cheese or bread entry; cheese type and cooking fat await recipe evidence. | Governed recipe and yield. Bread, cheddar and c51 pizza are materially different. | R |
@@ -84,12 +86,14 @@ future batches are collision-free.
 | c59 | linked | bounded | clear / clear | absent | blocked | pending |
 | c60 | linked | bounded | clear / clear | absent | blocked | pending |
 
-The pinned Foundation and SR Legacy ZIPs were checked locally. No Foundation
-description in that snapshot gave an exact obvious match for these composed
-identities. SR Legacy offers possible generic records for soft pretzels and
-some pies/breads, and frozen plain pancakes/waffles, but those descriptions do
-not by themselves establish every proposed preparation or subtype. No FDC ID
-or nutrient row is selected in this checkpoint.
+The pinned Foundation and SR Legacy ZIPs were checked locally. The
+[source-v2 research register](FOOD_CATALOG_BATCH_02_SOURCE_RESEARCH.md)
+records exact SR Legacy leads for apple pie (FDC 175012), prepared-from-recipe
+buttermilk pancakes (FDC 175047), and soft pretzels (FDC 169064), with row
+identifiers, archive provenance, competing records, and unresolved
+material/edible-basis risks. Seven recipe routes have concrete culinary leads
+but lack accepted ingredient pins and measured final cooked edible yields.
+No FDC ID or nutrient row is selected or accepted in this checkpoint.
 
 The read-only draft generator requires a schema-valid **accepted** source-v2
 batch bound to its candidate ledger and reverified archive bytes. Batch 02 has
@@ -108,10 +112,14 @@ c51–c60 estimates.
 
 ## Owner confirmation and next gate
 
-**Unavoidable owner question:** Accept the ten exact c51–c60 identity and
-Western-classification recommendations above for research progression? The
-owner may reject or amend any individual row. This does not approve sources,
-nutrients, energy, aliases, portions, manifest population or publication.
-The next executable research step after identity review is exact source-v2
-selection, including recipe ingredient pins and measured cooked yields where
-required. Source and nutrient reviews remain separate subsequent decisions.
+The owner must review the ten exact name pairs, provisional Western groups
+and preparation boundaries for research progression. Four source-sensitive
+subtype questions need an explicit choice: c52 generic versus green-pasta
+Bolognese lasagne; c53 baguette versus broader French/Vienna bread; c57
+Brussels versus generic plain waffle; c60 chocolate versus generic brownie.
+The research recommendations are to keep each narrower named identity.
+The remaining items have documented defaults and no further identity
+ambiguity at this stage. None of these decisions approves a source, nutrient
+amount, energy row, alias, portion, manifest item or publication. Next,
+complete exact source-v2 review and, for recipe routes, accepted ingredient
+pins and measured cooked yield. Source and nutrient reviews are separate.
