@@ -82,6 +82,15 @@ acceptance has only the limited meaning stated in their `approval_limits`.
 Candidate approval does not approve a source selection, nutrient value, alias,
 portion, recipe instance, manufacturer product, or manifest item.
 
+Milestone 4C5 adds `candidate_spec.batch_02.json` with ten proposed
+Western identities `c51`-`c60`. The candidate-only records cite independent
+cultural references and record bounded preparation, edible-basis and
+full-catalog collision research. Their `independent_review.status` is
+`pending`; none is an accepted source or nutrient decision. The paired
+identity and evidence decision matrices are in
+`docs/FOOD_CATALOG_BATCH_02_RESEARCH.md`. The draft generator cannot produce
+c51-c60 nutrient rows before accepted source-v2 evidence exists.
+
 Milestone 4C2c adds `source_selection.batch_01.json`, the first production v2
 source-research ledger. It binds all ten candidates to archive-backed Foundation
 or SR Legacy records and records 30 rejected alternatives, nutrient-identifier

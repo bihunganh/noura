@@ -132,8 +132,13 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   accepted expansion evidence batches and a global collision audit.
 - **4C5 lean expansion evidence workflow:** Provide an archive-pinned,
   read-only draft and exception report for later accepted source batches.
-  Propose c51-c60 Western identities for owner review without creating their
-  production ledgers. Keep the canonical 40-item manifest unchanged, with
+  Record c51-c60 Western identities, cultural support, preparation/edible
+  boundaries and collision judgments in a pending candidate-only ledger and
+  owner decision matrix. Reverify the generator against the accepted c41-c50
+  batch; c51-c60 nutrient output is blocked until accepted source-v2
+  evidence exists. Next, independently review the ten identity and group
+  recommendations, then research exact source-v2 selections and recipe
+  ingredient/yield evidence. Keep the canonical 40-item manifest unchanged, with
   expansion population deferred to a separate atomic 60-item milestone after
   all six accepted batches and global collision clearance.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom

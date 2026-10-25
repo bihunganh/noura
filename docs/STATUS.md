@@ -2,8 +2,15 @@
 
 - Milestone **4C5 - lean expansion evidence workflow** adds a read-only,
   archive-pinned nutrient draft and structured exception report for future
-  accepted source batches. The owner-review shortlist for c51-c60 is proposed
-  only; no new candidate/source/nutrient ledger or manifest item is created.
+  accepted source batches. The c51-c60 Western owner-review preparation now
+  has ten schema-valid proposed candidate records, cultural references,
+  bounded identities and edible bases, route recommendations, and a
+  120-name full-catalog collision check in
+  `FOOD_CATALOG_BATCH_02_RESEARCH.md`. Independent candidate review is
+  pending; no c51-c60 source or nutrient ledger or manifest item is created.
+  The generator cannot produce c51-c60 nutrient rows until an accepted
+  source-v2 batch exists; the accepted c41-c50 batch is used for its workflow
+  regression and exception report.
   c41-c50 candidate, source and nutrient evidence remain **10/10 accepted**.
   All six c41-c100 evidence batches and the full-catalog collision audit must
   pass before a separately authorized atomic 60-item population. Expansion

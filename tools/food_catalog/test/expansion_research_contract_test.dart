@@ -18,6 +18,7 @@ final _expectedResearchFiles = <String>{
   'README.md',
   ..._schemaFiles.values,
   'candidate_spec.batch_01.json',
+  'candidate_spec.batch_02.json',
   'source_selection.v2.schema.json',
   'source_selection.batch_01.json',
   'expansion_nutrient_curation.v1.schema.json',
@@ -1304,6 +1305,7 @@ void main() {
     expect(names.where((name) => name.endsWith('.json')).toSet(), {
       ..._schemaFiles.values,
       'candidate_spec.batch_01.json',
+      'candidate_spec.batch_02.json',
       'source_selection.v2.schema.json',
       'source_selection.batch_01.json',
       'expansion_nutrient_curation.v1.schema.json',
@@ -1315,7 +1317,7 @@ void main() {
     expect(
       _researchDirectoryIsClosed({
         ..._expectedResearchFiles,
-        'candidate_spec.batch_02.json',
+        'candidate_spec.batch_03.json',
       }),
       isFalse,
     );

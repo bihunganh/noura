@@ -1,0 +1,686 @@
+[
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c51",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Bánh pizza Margherita",
+      "english_name": "Pizza Margherita"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "Italian tourism identifies Margherita as a named pizza with tomato, mozzarella and basil; exact origin legend and formulation are not evidence requirements. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://www.italia.it/en/campania/naples/things-to-do/pizza",
+          "evidence_pointer": "/candidates/0/coverage/rationale",
+          "note": "Publisher: Italia.it; title: Pizza; retrieved UTC 2026-10-25; scope: Italian tourism identifies Margherita as a named pizza with tomato, mozzarella and basil; exact origin legend and formulation are not evidence requirements."
+        }
+      ]
+    },
+    "preparation_requirement": "Baked pizza with tomato, mozzarella and basil; source-specific dough, oil and seasoning remain open. No meat or unrelated toppings.",
+    "edible_basis_requirement": "Finished edible pizza, crust and included toppings together, weighed in grams; no side dish.",
+    "dependencies": {
+      "state": "pending",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/0/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/0/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: bread, cheddar and grilled cheese sandwich are separate ingredients or assemblies, not Margherita pizza. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c52",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Mì lasagna sốt Bolognese",
+      "english_name": "Lasagne alla Bolognese"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "Italian tourism describes lasagne as egg pasta with Bolognese sauce in Emilia-Romagna; no beef-only formulation is established. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://www.italia.it/en/emilia-romagna/things-to-do/typical-food-and-dishes-in-emilia-italy",
+          "evidence_pointer": "/candidates/1/coverage/rationale",
+          "note": "Publisher: Italia.it; title: Emilia-Romagna, where gastronomy is an empire of the senses; retrieved UTC 2026-10-25; scope: Italian tourism describes lasagne as egg pasta with Bolognese sauce in Emilia-Romagna; no beef-only formulation is established."
+        }
+      ]
+    },
+    "preparation_requirement": "Baked layered egg pasta with Bolognese ragù; béchamel, cheese and meat proportions require the selected recipe. No beef-only claim.",
+    "edible_basis_requirement": "Finished edible layered lasagne by mass, with all included layers; no side dish.",
+    "dependencies": {
+      "state": "pending",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/1/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/1/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: plain pasta and Margherita pizza differ in assembly and cooking; sauce is not a stand-alone catalog match. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c53",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Bánh mì baguette nguyên vị",
+      "english_name": "Plain baguette"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "French tourism describes baguette as a French cultural staple and separately defines the regulated tradition française variant; this candidate claims only plain baguette. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://www.france.fr/en/article/everything-you-need-to-know-about-french-bread-in-5-minutes/",
+          "evidence_pointer": "/candidates/2/coverage/rationale",
+          "note": "Publisher: Explore France; title: The 5-minute essential guide to French bread; retrieved UTC 2026-10-25; scope: French tourism describes baguette as a French cultural staple and separately defines the regulated tradition française variant; this candidate claims only plain baguette."
+        }
+      ]
+    },
+    "preparation_requirement": "Baked unfilled baguette bread; flour, leavening and additives depend on later exact evidence. Do not claim baguette de tradition française.",
+    "edible_basis_requirement": "Edible baked crust and crumb by mass, without spread or filling.",
+    "dependencies": {
+      "state": "pending",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/2/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/2/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: whole-wheat bread, butter croissant and soft pretzel differ in loaf form, dough and preparation. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c54",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Bánh quiche Lorraine",
+      "english_name": "Quiche Lorraine"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "Official French tourism presents quiche Lorraine as a Lorraine specialty with pastry, egg, cream and smoked bacon; its recipe does not require cheese. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://www.france.fr/es/articulo/receta-de-la-quiche-lorraine-clasica-y-muy-facil/",
+          "evidence_pointer": "/candidates/3/coverage/rationale",
+          "note": "Publisher: Explore France; title: Receta de la quiche lorraine: clásica y muy fácil; retrieved UTC 2026-10-25; scope: Official French tourism presents quiche Lorraine as a Lorraine specialty with pastry, egg, cream and smoked bacon; its recipe does not require cheese."
+        }
+      ]
+    },
+    "preparation_requirement": "Baked shortcrust tart with egg, cream and smoked bacon or lardons; exact formulation awaits a chosen recipe. No cheese is assumed.",
+    "edible_basis_requirement": "Finished edible crust and savory filling by mass, excluding salad or sauce.",
+    "dependencies": {
+      "state": "pending",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/3/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/3/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: eggs, cheddar, croissant and pizza differ from this baked savory tart assembly. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c55",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Bánh pie táo nướng",
+      "english_name": "Baked apple pie"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "US National Park Service documents baked apple pie in nineteenth-century frontier Army Christmas food; this supports Western use, not exclusive American invention or a single recipe. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://www.nps.gov/fols/planyourvisit/apple-pie.htm",
+          "evidence_pointer": "/candidates/4/coverage/rationale",
+          "note": "Publisher: US National Park Service, Fort Larned; title: Apple Pie; retrieved UTC 2026-10-25; scope: historical frontier Army Christmas recipe establishes baked apple pie in US food culture, not a unique generic formulation; its dried-apple and meringue variant is not selected."
+        }
+      ]
+    },
+    "preparation_requirement": "Baked pastry crust with apple filling; crust style, spice, sugar and fat depend on selected recipe. No ice cream or cream topping.",
+    "edible_basis_requirement": "Finished edible pie, crust and filling, by mass; no serving garnish.",
+    "dependencies": {
+      "state": "pending",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/4/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/4/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: raw apple and shortbread differ from baked fruit pie with crust and filling. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c56",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Bánh pancake sữa bơ, không phủ sốt",
+      "english_name": "Plain buttermilk pancakes"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "US tourism records pancakes as diner breakfast in an American cultural setting; buttermilk subtype and topping-free boundary are project conventions requiring exact recipe evidence. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://www.visittheusa.com/trip/good-eats-on-route-66-road-trip-dining-guide/",
+          "evidence_pointer": "/candidates/5/coverage/rationale",
+          "note": "Publisher: Visit The USA; title: Good Eats on Route 66: Road Trip Dining Guide; retrieved UTC 2026-10-25; scope: US tourism records pancakes as diner breakfast in an American cultural setting; buttermilk subtype and topping-free boundary are project conventions requiring exact recipe evidence."
+        },
+        {
+          "kind": "culinary_reference",
+          "supports_group": "western",
+          "reference": "https://www.kingarthurbaking.com/recipes/buttermilk-pancakes-recipe",
+          "evidence_pointer": "/candidates/5/preparation_requirement",
+          "note": "Publisher: King Arthur Baking; title: Buttermilk Pancakes; retrieved UTC 2026-10-25; scope: demonstrates cooked buttermilk pancake identity and separate optional butter/syrup toppings; its exact recipe and nutrition are not selected."
+        }
+      ]
+    },
+    "preparation_requirement": "Cooked buttermilk pancake batter without syrup, butter topping, fruit or filling; cooking fat and formula require exact recipe evidence.",
+    "edible_basis_requirement": "Edible cooked pancakes by mass, excluding toppings and sides.",
+    "dependencies": {
+      "state": "pending",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/5/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/5/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: Brussels waffle, baguette and croissant differ in batter, cooking method and structure. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c57",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Bánh waffle Brussels, không phủ sốt",
+      "english_name": "Plain Brussels waffle"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "Brussels tourism identifies Brussels waffle as a Belgian specialty distinct from Liège waffle; selecting Brussels avoids the ambiguous generic Belgian waffle. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://www.visit.brussels/en/visitors/where-to-eat/brussels-culinary-specialities",
+          "evidence_pointer": "/candidates/6/coverage/rationale",
+          "note": "Publisher: Visit Brussels; title: Brussels’ culinary specialities; retrieved UTC 2026-10-25; scope: Brussels waffles are local, crisp and light, distinct from Liège waffles; optional toppings are separate."
+        }
+      ]
+    },
+    "preparation_requirement": "Cooked Brussels-style waffle batter, without syrup, cream, fruit or chocolate toppings; exact batter and fat require recipe evidence.",
+    "edible_basis_requirement": "Edible cooked waffle by mass, excluding toppings and sides.",
+    "dependencies": {
+      "state": "pending",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/6/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/6/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: buttermilk pancakes, croissant and bread differ in batter and griddled waffle form. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c58",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Bánh pretzel mềm",
+      "english_name": "Soft pretzel"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "Pennsylvania tourism documents soft pretzels in a Western food setting while acknowledging uncertain European origin; no origin monopoly is claimed. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://www.visitpa.com/blog/post/pretzels-and-pennsylvania-twisted-tale/",
+          "evidence_pointer": "/candidates/7/coverage/rationale",
+          "note": "Publisher: Pennsylvania Tourism Office; title: Pretzels and Pennsylvania – A Twisted Tale!; retrieved UTC 2026-10-25; scope: Pennsylvania tourism documents soft pretzels in a Western food setting while acknowledging uncertain European origin; no origin monopoly is claimed."
+        }
+      ]
+    },
+    "preparation_requirement": "Baked soft pretzel bread; surface salt and alkali wash are unspecified until source verification. Excludes hard pretzel snacks and dips.",
+    "edible_basis_requirement": "Edible baked soft pretzel by mass, without dip; surface treatment follows exact source.",
+    "dependencies": {
+      "state": "none_required",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/7/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/7/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: baguette, whole-wheat bread and hard pretzel snacks differ in form or texture. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c59",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Bánh mì kẹp phô mai nướng",
+      "english_name": "Grilled cheese sandwich"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "US baking source documents the bread-and-melted-cheese sandwich identity and multiple techniques; it does not fix a nutrient formulation. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://www.kingarthurbaking.com/blog/2022/03/21/how-to-make-your-best-grilled-cheese-yet",
+          "evidence_pointer": "/candidates/8/coverage/rationale",
+          "note": "Publisher: King Arthur Baking; title: How to make your best grilled cheese yet; retrieved UTC 2026-10-25; scope: US baking source documents the bread-and-melted-cheese sandwich identity and multiple techniques; it does not fix a nutrient formulation."
+        }
+      ]
+    },
+    "preparation_requirement": "Bread with melted cheese heated as a sandwich; bread, cheese type and cooking fat require exact recipe evidence. No tomato soup or other filling.",
+    "edible_basis_requirement": "Finished edible cooked sandwich by mass, including bread and cheese, excluding sides.",
+    "dependencies": {
+      "state": "pending",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/8/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/8/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: bread and cheddar are separate ingredients; Margherita pizza is a different assembly. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  },
+  {
+    "format": "noura.coverage_candidate",
+    "format_version": 1,
+    "research_specification": "coverage-expansion-v1",
+    "candidate_id": "c60",
+    "batch_id": "batch_02",
+    "allocation": {
+      "kind": "initial",
+      "state": "proposed",
+      "allocated_at": "2026-10-25T15:13:16Z",
+      "replaces_candidate_id": null
+    },
+    "proposed_identity": {
+      "vietnamese_name": "Bánh brownie sô cô la",
+      "english_name": "Chocolate brownie"
+    },
+    "coverage": {
+      "group": "western",
+      "rationale": "Palmer House documents a chocolate brownie in Chicago food culture; its exact branded recipe is not a generic nutrient source. Research classification only; no nutrient or source approval.",
+      "evidence": [
+        {
+          "kind": "cultural_identity_reference",
+          "supports_group": "western",
+          "reference": "https://stories.hilton.com/food-beverage/palmer-house-hilton-birthplace-of-the-brownie-exclusive-recipe",
+          "evidence_pointer": "/candidates/9/coverage/rationale",
+          "note": "Publisher: Hilton/Palmer House; title: Palmer House brownie recipe; retrieved UTC 2026-10-25; scope: an independently documented chocolate brownie in Chicago food culture; its exact hotel formulation is not selected for generic nutrition."
+        },
+        {
+          "kind": "culinary_reference",
+          "supports_group": "western",
+          "reference": "https://www.choosechicago.com/listing/palmer-house-hilton/",
+          "evidence_pointer": "/candidates/9/preparation_requirement",
+          "note": "Publisher: Choose Chicago; title: Palmer House a Hilton Hotel; retrieved UTC 2026-10-25; scope: destination source corroborates brownie in Chicago food culture, without selecting a brand or recipe."
+        }
+      ]
+    },
+    "preparation_requirement": "Baked chocolate brownie; chocolate form, nuts, frosting and texture remain recipe-specific. No topping or branded-product claim.",
+    "edible_basis_requirement": "Finished edible brownie by mass, without optional topping.",
+    "dependencies": {
+      "state": "pending",
+      "pins": []
+    },
+    "collision_review": {
+      "catalog_version": "4d3c-reviewed-v1",
+      "scope": "full_catalog_and_expansion",
+      "normalized_name": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/9/collision_review/normalized_name/note",
+        "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      },
+      "semantic_duplicate": {
+        "status": "clear",
+        "evidence_pointer": "/candidates/9/collision_review/semantic_duplicate/note",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: shortbread, croissant and apple pie differ in material and baked structure. No source equivalence or alias is inferred.",
+        "reviewer_role": "candidate_research_reviewer",
+        "reviewed_at": "2026-10-25T15:13:16Z"
+      }
+    },
+    "independent_review": {
+      "status": "pending",
+      "reviewer_role": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    "approval_limits": {
+      "source_selected": false,
+      "nutrients_approved": false,
+      "aliases_approved": false,
+      "portions_approved": false,
+      "manifest_ready": false
+    }
+  }
+]

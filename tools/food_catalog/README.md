@@ -34,7 +34,11 @@ For the real-archive regression test, set `NOURA_SR_ARCHIVE` and
 `dart test test/expansion_nutrient_draft_test.dart`.
 
 Current state: c41-c50 candidate, source and nutrient evidence are 10/10
-accepted; c51-c60 are a proposed shortlist only. Expansion manifest items are
+accepted; c51-c60 are documented as ten schema-valid candidate-only research
+recommendations with owner review pending. Their identity, route and
+completeness matrices are in `docs/FOOD_CATALOG_BATCH_02_RESEARCH.md`.
+The generator deliberately rejects batch 02 until a matching accepted
+source-v2 ledger exists. Expansion manifest items are
 0/60, while the canonical curation manifest still has 40 reviewed items. All
 six batches and the global collision audit must close before a separately
 authorized atomic 60-item manifest population.
