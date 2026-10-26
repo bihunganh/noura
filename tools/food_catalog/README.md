@@ -3,6 +3,35 @@
 This isolated Dart package validates the repository's catalog manifest. Its
 dependencies never enter the Flutter application's dependency graph.
 
+## Expansion source screen (4C5 research only)
+
+`bin/screen_expansion_sources.dart` reads the accepted batch-02 candidate
+identities, a typed research-only plan, the accepted batch-01 source ledger
+for archive pins, and explicit local ZIP paths. It verifies byte size, SHA-256,
+single-member ZIP structure and extraction integrity before reporting exact
+record descriptions, FDC IDs, nutrient IDs and food-nutrient row IDs. It
+omits nutrient amounts. It prints a JSON report to stdout and writes no files.
+It requires `tar` on `PATH`.
+
+From this package directory, redirect stdout only when a report artifact is
+wanted; never pass a governed ledger or manifest as the output path:
+
+```text
+dart bin/screen_expansion_sources.dart --candidate ../../data/food_catalog/research/expansion_v1/candidate_spec.batch_02.json --pin-ledger ../../data/food_catalog/research/expansion_v1/source_selection.batch_01.json --plan research/batch_02_source_screen_plan.json --archive C:/verified/FoodData_Central_sr_legacy_food_json_2018-04.zip --archive C:/verified/FoodData_Central_foundation_food_json_2026-04-30.zip
+```
+
+The committed `research/batch_02_source_screen_report.json` is a reproducible
+research snapshot, with exceptions for all ten candidates. It is **not** a
+source-v2 proposal or an accepted selection. The current source-v2 validator
+requires a candidate key in owner-review free text although the candidate ID
+and source-v2 proposed key are structured fields. The existing v2 contract
+supports pending `noura_recipe` research, but requires a genuine governed
+recipe ID/version, evidence URI/hash and internal license review. The eight
+recipe routes have no such approved source identity, complete ingredient pins
+or measured finished yield. Amend the candidate-key binding separately; do
+not alter accepted candidate rationales or mark sources accepted to pass the
+validator.
+
 ## Expansion nutrient draft from pinned archives (4C5)
 
 `bin/draft_expansion_nutrients.dart` reads an accepted source-v2 batch, its
@@ -34,8 +63,8 @@ For the real-archive regression test, set `NOURA_SR_ARCHIVE` and
 `dart test test/expansion_nutrient_draft_test.dart`.
 
 Current state: c41-c50 candidate, source and nutrient evidence are 10/10
-accepted; c51-c60 are documented as ten schema-valid candidate-only research
-recommendations with owner review pending. Their identity, route and
+accepted; c51-c60 are ten identity-accepted candidate-only research
+records. Their identity, route and
 completeness matrices are in `docs/FOOD_CATALOG_BATCH_02_RESEARCH.md`.
 The generator deliberately rejects batch 02 until a matching accepted
 source-v2 ledger exists. Expansion manifest items are

@@ -1,5 +1,18 @@
 # Project Status
 
+- The **4C5 batch-02 source screen** verified the pinned Foundation and SR
+  Legacy ZIP byte sizes, SHA-256 digests, single JSON members and extraction
+  integrity, then found all 20 requested SR records. Its typed research plan,
+  read-only extractor, structured report and exception register record exact
+  descriptions and nutrient/row IDs **without amounts**. Routes are eight
+  governed recipes and two conditional generic leads (c56, c58). There are
+  **0 source-v2 proposals and 0 accepted source reviews**. All ten candidates
+  hit the current validator's free-text candidate-key binding gap; eight
+  recipes also lack exact ingredient pins and measured finished yields.
+  A separate contract amendment and further evidence are required. The
+  accepted candidate identities, 40-item curation manifest and atomic
+  c41-c100 population gate remain in force.
+
 - Milestone **4C5 - lean expansion evidence workflow** adds a read-only,
   archive-pinned nutrient draft and structured exception report for future
   accepted source batches. The c51-c60 Western candidate batch now has ten

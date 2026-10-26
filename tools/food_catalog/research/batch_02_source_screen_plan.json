@@ -1,0 +1,153 @@
+{
+  "format": "noura.source_screen_plan.research_only.v1",
+  "batch_id": "batch_02",
+  "status": "research_only_unselected",
+  "entries": [
+    {
+      "candidate_id": "c51",
+      "route": "governed_recipe",
+      "recipe": {
+        "reference_uri": "https://www.kingarthurbaking.com/recipes/margherita-pizza-recipe",
+        "verified_ingredients": ["pizza dough", "tomato", "mozzarella", "basil"],
+        "exact_ingredient_pins": [],
+        "measured_cooked_yield_grams": null,
+        "reference_estimate": "Two pizzas and diameter are counts/dimensions, not cooked edible mass."
+      },
+      "qualifier_gaps": ["Exact dough, canned tomato, mozzarella, basil and oil ingredient pins are missing."],
+      "records": [
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "170317", "role": "alternative", "reason": "Frozen cooked cheese pizza does not establish basil or Margherita identity."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "173292", "role": "alternative", "reason": "Fast-food chain cheese pizza does not establish Margherita toppings or formula."}
+      ]
+    },
+    {
+      "candidate_id": "c52",
+      "route": "governed_recipe",
+      "recipe": {
+        "reference_uri": "https://www.barilla.com/en-us/recipe/all/traditional-lasagne-bolognese",
+        "verified_ingredients": ["plain lasagne sheets", "beef", "pork", "pancetta", "ragù vegetables", "béchamel", "cheese"],
+        "exact_ingredient_pins": [],
+        "measured_cooked_yield_grams": null,
+        "reference_estimate": "Four servings are not measured cooked edible mass."
+      },
+      "qualifier_gaps": ["Branded oven-ready sheets and raw ragù ingredients lack exact accepted pins.", "Green spinach pasta is outside the owner-approved generic boundary."],
+      "records": [
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "169850", "role": "alternative", "reason": "Restaurant lasagna with meat does not bind Bolognese composition."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "172114", "role": "alternative", "reason": "Frozen prepared lasagna with meat sauce changes product and preparation state."}
+      ]
+    },
+    {
+      "candidate_id": "c53",
+      "route": "governed_recipe",
+      "recipe": {
+        "reference_uri": "https://www.kingarthurbaking.com/recipes/classic-baguettes-recipe",
+        "verified_ingredients": ["flour", "water", "yeast", "salt"],
+        "exact_ingredient_pins": [],
+        "measured_cooked_yield_grams": null,
+        "reference_estimate": "Three loaves are a count; another formula's 450 g baked target is not transferable."
+      },
+      "qualifier_gaps": ["Exact flour, yeast and salt pins and finished loaf mass are missing."],
+      "records": [
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "172675", "role": "alternative", "reason": "French or Vienna bread, including sourdough, is broader than an unfilled baguette."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "174091", "role": "alternative", "reason": "Whole-wheat French or Vienna bread adds a flour claim."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "174911", "role": "alternative", "reason": "Toasted French or Vienna bread changes preparation state."}
+      ]
+    },
+    {
+      "candidate_id": "c54",
+      "route": "governed_recipe",
+      "recipe": {
+        "reference_uri": "https://www.france.fr/es/articulo/receta-de-la-quiche-lorraine-clasica-y-muy-facil/",
+        "verified_ingredients": ["shortcrust pastry", "smoked bacon", "eggs", "cream"],
+        "exact_ingredient_pins": [],
+        "measured_cooked_yield_grams": null,
+        "reference_estimate": "Baking time does not give finished edible mass."
+      },
+      "qualifier_gaps": ["Pastry, smoked bacon, raw egg and cream pins are missing; cheese is not assumed."],
+      "records": []
+    },
+    {
+      "candidate_id": "c55",
+      "route": "governed_recipe",
+      "recipe": {
+        "reference_uri": "https://shop.kingarthurbaking.com/content/class-pdfs/EasyAsPie_BEC_050224.pdf",
+        "verified_ingredients": ["apple filling", "edible pastry"],
+        "exact_ingredient_pins": [],
+        "measured_cooked_yield_grams": null,
+        "reference_estimate": "Archive reference slice weights and pie dimensions are not measured yield for a governed recipe."
+      },
+      "qualifier_gaps": ["Pastry must be demonstrated by the governed recipe; upper-crust geometry is unspecified.", "Exact apple, pastry-fat, flour and sugar pins are missing."],
+      "records": [
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "175012", "role": "alternative", "expected_description": "Pie, apple, prepared from recipe", "reason": "Exact description does not prove pastry material or top-crust geometry."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "173239", "role": "alternative", "reason": "Commercial unenriched-flour pie adds formulation claims and does not prove pastry geometry."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "175011", "role": "alternative", "reason": "Commercial enriched-flour pie adds formulation claims and does not prove pastry geometry."}
+      ]
+    },
+    {
+      "candidate_id": "c56",
+      "route": "generic_archive_research",
+      "recipe": null,
+      "qualifier_gaps": ["Topping and filling presence and edible inclusion are unspecified by the record.", "Cooking fat and exact batter formula remain unproven."],
+      "records": [
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "175047", "role": "generic_lead", "expected_description": "Pancakes, buttermilk, prepared from recipe", "description_qualifiers": ["buttermilk", "prepared from recipe"], "reason": "Description supports buttermilk prepared-from-recipe identity only."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "175009", "role": "alternative", "reason": "Plain recipe pancakes do not establish buttermilk."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "167926", "role": "alternative", "reason": "Frozen ready-to-heat pancake changes preparation state."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "172771", "role": "alternative", "reason": "Frozen ready-to-heat pancake changes preparation state."}
+      ]
+    },
+    {
+      "candidate_id": "c57",
+      "route": "governed_recipe",
+      "recipe": {
+        "reference_uri": "https://dagelijksekost.vrt.be/gerechten/brusselse-wafels",
+        "verified_ingredients": ["milk", "eggs", "yeast", "flour", "butter", "water"],
+        "exact_ingredient_pins": [],
+        "measured_cooked_yield_grams": null,
+        "reference_estimate": "At least twelve waffles are a count, not measured cooked mass."
+      },
+      "qualifier_gaps": ["Ingredient list and method disagree on flour type; resolve before formula selection."],
+      "records": [
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "175039", "role": "alternative", "reason": "Plain recipe waffle does not establish Brussels style."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "175038", "role": "alternative", "reason": "Frozen ready-to-heat waffle does not establish Brussels style."}
+      ]
+    },
+    {
+      "candidate_id": "c58",
+      "route": "generic_archive_research",
+      "recipe": null,
+      "qualifier_gaps": ["Surface salt and alkali wash remain unspecified; sodium is not identity evidence.", "Dip exclusion and exact edible material are not asserted in the generic record."],
+      "records": [
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "169064", "role": "generic_lead", "expected_description": "Pretzels, soft", "description_qualifiers": ["soft"], "reason": "Description supports soft pretzel only; surface salt is unspecified."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "174790", "role": "alternative", "expected_description": "Pretzels, soft, unsalted", "reason": "Unsalted is a stronger salt-state claim than the owner-approved unspecified identity."}
+      ]
+    },
+    {
+      "candidate_id": "c59",
+      "route": "governed_recipe",
+      "recipe": {
+        "reference_uri": "https://theicn.org/resources/323/usda-recipes-for-schools/105615/toasted-cheese-sandwich-f-07.pdf",
+        "verified_ingredients": ["enriched bread", "American and skim-milk cheese blend", "butter or margarine"],
+        "exact_ingredient_pins": [],
+        "measured_cooked_yield_grams": null,
+        "reference_estimate": "Approximate 11 lb 14 oz for 50 sandwiches belongs to the cited formula, not a measured NOURA yield."
+      },
+      "qualifier_gaps": ["Enriched bread and cheese blend are not pinned; whole-wheat bread is not a substitute."],
+      "records": []
+    },
+    {
+      "candidate_id": "c60",
+      "route": "governed_recipe",
+      "recipe": {
+        "reference_uri": "https://www.kingarthurbaking.com/recipes/fudge-brownies-recipe",
+        "verified_ingredients": ["cocoa", "chocolate", "flour", "eggs", "butter", "sugar"],
+        "exact_ingredient_pins": [],
+        "measured_cooked_yield_grams": null,
+        "reference_estimate": "Piece count and a different USDA recipe's batter weight are not baked edible yield."
+      },
+      "qualifier_gaps": ["Nuts and frosting are not assumed; chocolate form, optional espresso and texture need formula review."],
+      "records": [
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "174949", "role": "alternative", "reason": "Generic recipe brownie description does not establish chocolate subtype."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "172713", "role": "alternative", "reason": "Commercial brownie record does not establish the generic chocolate recipe identity."}
+      ]
+    }
+  ]
+}

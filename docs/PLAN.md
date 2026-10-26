@@ -142,8 +142,12 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   The owner accepted all ten bilingual identities and preparation/edible
   boundaries for research, renamed c56 without a topping-absence claim,
   required a governed recipe for c55 pastry, and left c58 surface salt
-  unspecified. Next, prepare source-v2 evidence and independent source
-  review; obtain accepted ingredient pins and measured batch yields before
+  unspecified. The read-only archive screen records exact identity and
+  nutrient/row identifiers for 20 competing records but creates zero
+  source-v2 proposals. Amend the structured candidate-key binding before
+  preparing v2 selections; the existing pending recipe representation still
+  needs genuine governed recipe identities, hashes and license reviews.
+  Obtain accepted ingredient pins and measured batch yields before
   recipe evidence can be finalized. Candidate acceptance does not approve
   any source, nutrient, portion or manifest item.
   Keep the canonical 40-item manifest unchanged, with
