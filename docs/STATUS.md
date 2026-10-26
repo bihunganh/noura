@@ -2,24 +2,29 @@
 
 - Milestone **4C5 - lean expansion evidence workflow** adds a read-only,
   archive-pinned nutrient draft and structured exception report for future
-  accepted source batches. The c51-c60 Western owner-review preparation now
-  has ten schema-valid proposed candidate records, cultural references,
+  accepted source batches. The c51-c60 Western candidate batch now has ten
+  schema-valid, identity-accepted records with cultural references,
   bounded identities and edible bases, route recommendations, and a
   120-name full-catalog collision check in
-  `FOOD_CATALOG_BATCH_02_RESEARCH.md`. The owner directed Western research
-  progression for all ten and resolved the c52 generic, c53 baguette, c57
-  Brussels and c60 chocolate subtype choices. Exact names and final
-  preparation/edible boundaries remain provisional. The
+  `FOOD_CATALOG_BATCH_02_RESEARCH.md`. The owner accepted all ten bilingual
+  identities and bounded preparations for Western research at shared UTC
+  `2026-10-26T17:10:02Z`, including generic c52, unfilled c53, Brussels
+  c57 and chocolate c60. c56 is now `Bánh pancake sữa bơ` /
+  `Buttermilk pancakes`, with topping presence unasserted; the 120-name
+  pinned-normalizer audit remains collision-free. The
   `FOOD_CATALOG_BATCH_02_SCREENING.md` matrix separates verified,
   estimated and missing evidence. SR Legacy FDC 175012 cannot prove
-  c55 pastry material/top geometry, FDC 175047 directly supports buttermilk
-  prepared-from-recipe pancakes, and FDC 169064 supports soft pretzel but
-  not surface-salt state; archived generic/unsalted sodium values invert the
-  expected order and are unapproved comparability evidence. All three remain
-  unselected. Seven recipe routes have no complete accepted ingredient pins
-  or exact measured finished edible yields; USDA's approximate c59 yield
-  cannot finalize a NOURA recipe.
-  Independent candidate review is pending; no c51-c60 source or nutrient
+  c55 pastry material/top geometry, so the owner requires a governed recipe
+  with upper-crust geometry unspecified. FDC 175047 directly supports
+  buttermilk prepared-from-recipe pancakes, and FDC 169064 supports soft
+  pretzel but
+  not surface-salt state, which the owner left unspecified; archived generic
+  and unsalted sodium values invert the expected order and are unapproved
+  comparability evidence. All three records remain unselected. Seven original
+  recipe routes plus the now-required c55 recipe lack complete accepted
+  ingredient pins and exact measured finished edible yields; USDA's
+  approximate c59 yield cannot finalize a NOURA recipe.
+  Candidate identity review is 10/10 accepted; no c51-c60 source or nutrient
   ledger or manifest item is created.
   The generator cannot produce c51-c60 nutrient rows until an accepted
   source-v2 batch exists; the accepted c41-c50 batch is used for its workflow

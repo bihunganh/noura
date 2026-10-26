@@ -85,9 +85,10 @@ portion, recipe instance, manufacturer product, or manifest item.
 Milestone 4C5 adds `candidate_spec.batch_02.json` with ten proposed
 Western identities `c51`-`c60`. The candidate-only records cite independent
 cultural references and record bounded preparation, edible-basis and
-full-catalog collision research. Their `independent_review.status` is
-`pending`; none is an accepted source or nutrient decision. The paired
-identity and evidence decision matrices are in
+full-catalog collision research. All ten identity reviews are `accepted` by
+`project_owner` at shared UTC `2026-10-26T17:10:02Z`. Allocation remains
+`proposed`; no source, nutrient, recipe pin, cooked yield, portion or manifest
+item is accepted. The paired identity and evidence decision matrices are in
 `docs/FOOD_CATALOG_BATCH_02_RESEARCH.md`. The draft generator cannot produce
 c51-c60 nutrient rows before accepted source-v2 evidence exists.
 

@@ -14,7 +14,7 @@ const _names = <(String, String)>[
   ('Bánh mì baguette nguyên vị', 'Plain baguette'),
   ('Bánh quiche Lorraine', 'Quiche Lorraine'),
   ('Bánh pie táo nướng', 'Baked apple pie'),
-  ('Bánh pancake sữa bơ, không phủ sốt', 'Plain buttermilk pancakes'),
+  ('Bánh pancake sữa bơ', 'Buttermilk pancakes'),
   ('Bánh waffle Brussels, không phủ sốt', 'Plain Brussels waffle'),
   ('Bánh pretzel mềm', 'Soft pretzel'),
   ('Bánh mì kẹp phô mai nướng', 'Grilled cheese sandwich'),
@@ -53,63 +53,89 @@ void main() {
     ),
   );
 
-  test('batch 02 is closed, schema-valid and pending owner review', () {
-    expect(batch, hasLength(10));
-    for (var i = 0; i < batch.length; i++) {
-      final item = batch[i];
-      expect(
-        () => schema.validate(item),
-        returnsNormally,
-        reason: 'c${51 + i}',
-      );
-      expect(item['candidate_id'], 'c${51 + i}');
-      expect(item['batch_id'], 'batch_02');
-      final identity = _map(item['proposed_identity']);
-      expect(identity['vietnamese_name'], _names[i].$1);
-      expect(identity['english_name'], _names[i].$2);
-      expect(_map(item['allocation'])['state'], 'proposed');
-      expect(_map(item['coverage'])['group'], 'western');
-      expect(_map(item['independent_review']), {
-        'status': 'pending',
-        'reviewer_role': null,
-        'reviewed_at': null,
-        'rationale': null,
-      });
-      expect(_map(item['approval_limits']).values, everyElement(isFalse));
-      final evidence = (_map(item['coverage'])['evidence'] as List)
-          .map(_map)
-          .toList();
-      expect(evidence, isNotEmpty);
-      expect(evidence.first['kind'], 'cultural_identity_reference');
-      expect(evidence.first['supports_group'], 'western');
-      expect(evidence.first['reference'], startsWith('https://'));
-      expect(
-        evidence.first['evidence_pointer'],
-        '/candidates/$i/coverage/rationale',
-      );
-      final note = evidence.first['note'] as String;
-      expect(note, contains('Publisher:'));
-      expect(note, contains('title:'));
-      expect(note, contains('retrieved UTC 2026-10-25'));
-      final collision = _map(item['collision_review']);
-      expect(collision['catalog_version'], '4d3c-reviewed-v1');
-      expect(collision['scope'], 'full_catalog_and_expansion');
-      for (final kind in ['normalized_name', 'semantic_duplicate']) {
-        final decision = _map(collision[kind]);
-        expect(decision['status'], 'clear');
-        expect(decision['reviewer_role'], 'candidate_research_reviewer');
+  test(
+    'batch 02 is closed, schema-valid and owner-reviewed for identity only',
+    () {
+      expect(batch, hasLength(10));
+      for (var i = 0; i < batch.length; i++) {
+        final item = batch[i];
         expect(
-          decision['evidence_pointer'],
-          '/candidates/$i/collision_review/$kind/note',
+          () => schema.validate(item),
+          returnsNormally,
+          reason: 'c${51 + i}',
         );
+        expect(item['candidate_id'], 'c${51 + i}');
+        expect(item['batch_id'], 'batch_02');
+        final identity = _map(item['proposed_identity']);
+        expect(identity['vietnamese_name'], _names[i].$1);
+        expect(identity['english_name'], _names[i].$2);
+        expect(_map(item['allocation'])['state'], 'proposed');
+        expect(_map(item['coverage'])['group'], 'western');
+        final review = _map(item['independent_review']);
+        expect(review['status'], 'accepted');
+        expect(review['reviewer_role'], 'project_owner');
+        expect(review['reviewed_at'], '2026-10-26T17:10:02Z');
+        expect(review['rationale'], isNotEmpty);
+        expect(review['rationale'], contains('No source'));
+        expect(_map(item['approval_limits']).values, everyElement(isFalse));
+        final evidence = (_map(item['coverage'])['evidence'] as List)
+            .map(_map)
+            .toList();
+        expect(evidence, isNotEmpty);
+        expect(evidence.first['kind'], 'cultural_identity_reference');
+        expect(evidence.first['supports_group'], 'western');
+        expect(evidence.first['reference'], startsWith('https://'));
+        expect(
+          evidence.first['evidence_pointer'],
+          '/candidates/$i/coverage/rationale',
+        );
+        final note = evidence.first['note'] as String;
+        expect(note, contains('Publisher:'));
+        expect(note, contains('title:'));
+        expect(note, contains('retrieved UTC 2026-10-25'));
+        final collision = _map(item['collision_review']);
+        expect(collision['catalog_version'], '4d3c-reviewed-v1');
+        expect(collision['scope'], 'full_catalog_and_expansion');
+        for (final kind in ['normalized_name', 'semantic_duplicate']) {
+          final decision = _map(collision[kind]);
+          expect(decision['status'], 'clear');
+          expect(decision['reviewer_role'], 'candidate_research_reviewer');
+          expect(
+            decision['evidence_pointer'],
+            '/candidates/$i/collision_review/$kind/note',
+          );
+        }
+        expect(item.keys, isNot(contains('source_selection')));
+        expect(item.keys, isNot(contains('nutrients')));
+        expect(item.keys, isNot(contains('aliases')));
+        expect(item.keys, isNot(contains('portions')));
+        expect(item.keys, isNot(contains('manifest')));
       }
-      expect(item.keys, isNot(contains('source_selection')));
-      expect(item.keys, isNot(contains('nutrients')));
-      expect(item.keys, isNot(contains('aliases')));
-      expect(item.keys, isNot(contains('portions')));
-      expect(item.keys, isNot(contains('manifest')));
-    }
-  });
+      expect(
+        batch[4]['preparation_requirement'],
+        contains('Pastry identity must be demonstrated by a governed recipe'),
+      );
+      expect(
+        batch[4]['preparation_requirement'],
+        contains('upper-crust geometry unspecified'),
+      );
+      final pancake = _map(batch[5]['proposed_identity']);
+      expect(pancake['vietnamese_name'], 'Bánh pancake sữa bơ');
+      expect(pancake['english_name'], 'Buttermilk pancakes');
+      expect(
+        batch[5]['preparation_requirement'],
+        contains('topping and filling presence'),
+      );
+      expect(
+        batch[5]['edible_basis_requirement'],
+        contains('topping presence and inclusion remain unresolved'),
+      );
+      expect(
+        batch[7]['preparation_requirement'],
+        contains('surface salt and alkali wash are unspecified'),
+      );
+    },
+  );
 
   test('all 120 existing and proposed identities normalize distinctly', () {
     final manifest = _map(
@@ -143,18 +169,21 @@ void main() {
     expect(outputs, hasLength(120));
   });
 
-  test('schema rejects an accidental source field or accepted review', () {
-    final extra = _map(jsonDecode(jsonEncode(batch.first)));
-    extra['source_selection'] = {'fdc_id': 1};
-    expect(
-      () => schema.validate(extra),
-      throwsA(isA<JsonSchemaValidationException>()),
-    );
-    final falseReview = _map(jsonDecode(jsonEncode(batch.first)));
-    _map(falseReview['independent_review'])['status'] = 'accepted';
-    expect(
-      () => schema.validate(falseReview),
-      throwsA(isA<JsonSchemaValidationException>()),
-    );
-  });
+  test(
+    'schema rejects an accidental source field or incomplete accepted review',
+    () {
+      final extra = _map(jsonDecode(jsonEncode(batch.first)));
+      extra['source_selection'] = {'fdc_id': 1};
+      expect(
+        () => schema.validate(extra),
+        throwsA(isA<JsonSchemaValidationException>()),
+      );
+      final falseReview = _map(jsonDecode(jsonEncode(batch.first)));
+      _map(falseReview['independent_review'])['reviewer_role'] = null;
+      expect(
+        () => schema.validate(falseReview),
+        throwsA(isA<JsonSchemaValidationException>()),
+      );
+    },
+  );
 }

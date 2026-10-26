@@ -53,10 +53,10 @@
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c51 bilingual Margherita identity, Western research classification and recorded preparation/edible boundary. No source, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,
@@ -120,10 +120,10 @@
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c52 generic Bolognese lasagne bilingual identity and recorded boundary, without assuming green spinach pasta; Western research classification. No source, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,
@@ -187,10 +187,10 @@
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c53 unfilled plain baguette bilingual identity and recorded boundary, excluding broader French/Vienna bread; Western research classification. No source, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,
@@ -254,10 +254,10 @@
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c54 bilingual Quiche Lorraine identity, Western research classification and recorded preparation/edible boundary. No source, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,
@@ -296,7 +296,7 @@
         }
       ]
     },
-    "preparation_requirement": "Baked pastry crust with apple filling; crust style, spice, sugar and fat depend on selected recipe. No ice cream or cream topping.",
+    "preparation_requirement": "Baked apple-filled pastry pie with edible pastry; upper-crust geometry unspecified. Pastry identity must be demonstrated by a governed recipe; spice, sugar and fat depend on that recipe. No ice cream or cream topping.",
     "edible_basis_requirement": "Finished edible pie, crust and filling, by mass; no serving garnish.",
     "dependencies": {
       "state": "pending",
@@ -321,10 +321,10 @@
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c55 baked apple-pie bilingual identity and pastry boundary with upper-crust geometry unspecified. A governed recipe must demonstrate pastry; FDC 175012 is not accepted. No source selection, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,
@@ -347,19 +347,19 @@
       "replaces_candidate_id": null
     },
     "proposed_identity": {
-      "vietnamese_name": "Bánh pancake sữa bơ, không phủ sốt",
-      "english_name": "Plain buttermilk pancakes"
+      "vietnamese_name": "Bánh pancake sữa bơ",
+      "english_name": "Buttermilk pancakes"
     },
     "coverage": {
       "group": "western",
-      "rationale": "US tourism records pancakes as diner breakfast in an American cultural setting; buttermilk subtype and topping-free boundary are project conventions requiring exact recipe evidence. Research classification only; no nutrient or source approval.",
+      "rationale": "US tourism records pancakes as diner breakfast in an American cultural setting; the buttermilk subtype is a project convention requiring exact source review. Topping presence is not asserted. Research classification only; no nutrient or source approval.",
       "evidence": [
         {
           "kind": "cultural_identity_reference",
           "supports_group": "western",
           "reference": "https://www.visittheusa.com/trip/good-eats-on-route-66-road-trip-dining-guide/",
           "evidence_pointer": "/candidates/5/coverage/rationale",
-          "note": "Publisher: Visit The USA; title: Good Eats on Route 66: Road Trip Dining Guide; retrieved UTC 2026-10-25; scope: US tourism records pancakes as diner breakfast in an American cultural setting; buttermilk subtype and topping-free boundary are project conventions requiring exact recipe evidence."
+          "note": "Publisher: Visit The USA; title: Good Eats on Route 66: Road Trip Dining Guide; retrieved UTC 2026-10-25; scope: US tourism records pancakes as diner breakfast in an American cultural setting; buttermilk subtype is a project convention and topping presence is unspecified."
         },
         {
           "kind": "culinary_reference",
@@ -370,8 +370,8 @@
         }
       ]
     },
-    "preparation_requirement": "Cooked buttermilk pancake batter without syrup, butter topping, fruit or filling; cooking fat and formula require exact recipe evidence.",
-    "edible_basis_requirement": "Edible cooked pancakes by mass, excluding toppings and sides.",
+    "preparation_requirement": "Cooked buttermilk pancake batter; topping and filling presence, cooking fat and formula remain unspecified until exact source or recipe review.",
+    "edible_basis_requirement": "Edible cooked buttermilk pancakes by mass; topping presence and inclusion remain unresolved, excluding separate side dishes.",
     "dependencies": {
       "state": "pending",
       "pins": []
@@ -384,21 +384,21 @@
         "evidence_pointer": "/candidates/5/collision_review/normalized_name/note",
         "note": "Pinned normalizer audit of 40 catalog Vietnamese names, 40 catalog English identities, 20 accepted batch-01 names and 20 proposed batch-02 names: 120 nonempty, NFC-stable, release-safe and distinct outputs; see batch-02 test.",
         "reviewer_role": "candidate_research_reviewer",
-        "reviewed_at": "2026-10-25T15:13:16Z"
+        "reviewed_at": "2026-10-26T17:10:37Z"
       },
       "semantic_duplicate": {
         "status": "clear",
         "evidence_pointer": "/candidates/5/collision_review/semantic_duplicate/note",
-        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 reviewed: Brussels waffle, baguette and croissant differ in batter, cooking method and structure. No source equivalence or alias is inferred.",
+        "note": "Full 40-item catalog plus accepted c41-c50 and proposed c51-c60 rechecked after c56 rename: buttermilk pancakes differ from Brussels waffle, baguette and croissant in batter, cooking method and structure. Topping state remains unspecified; no source equivalence or alias is inferred.",
         "reviewer_role": "candidate_research_reviewer",
-        "reviewed_at": "2026-10-25T15:13:16Z"
+        "reviewed_at": "2026-10-26T17:10:37Z"
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c56 bilingual buttermilk-pancake identity and cooked edible-pancake boundary, without asserting topping absence. FDC 175047 is a generic research lead only. No source, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,
@@ -462,10 +462,10 @@
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c57 Brussels-style waffle bilingual identity, Western research classification and recorded preparation/edible boundary. Flour discrepancy remains for recipe research. No source, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,
@@ -529,10 +529,10 @@
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c58 soft-pretzel bilingual identity and boundary with surface salt unspecified; sodium does not determine salt treatment. Western research classification only. No source, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,
@@ -596,10 +596,10 @@
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c59 grilled-cheese-sandwich bilingual identity, Western research classification and recorded preparation/edible boundary. No source, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,
@@ -670,10 +670,10 @@
       }
     },
     "independent_review": {
-      "status": "pending",
-      "reviewer_role": null,
-      "reviewed_at": null,
-      "rationale": null
+      "status": "accepted",
+      "reviewer_role": "project_owner",
+      "reviewed_at": "2026-10-26T17:10:02Z",
+      "rationale": "Owner accepts only c60 chocolate-brownie bilingual identity and recorded boundary without assuming nuts or frosting; Western research classification. No source, recipe pin, yield, nutrient, alias, portion or manifest approval."
     },
     "approval_limits": {
       "source_selected": false,

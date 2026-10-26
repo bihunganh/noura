@@ -133,17 +133,19 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
 - **4C5 lean expansion evidence workflow:** Provide an archive-pinned,
   read-only draft and exception report for later accepted source batches.
   Record c51-c60 Western identities, cultural support, preparation/edible
-  boundaries and collision judgments in a pending candidate-only ledger and
-  owner decision matrix. Reverify the generator against the accepted c41-c50
-  batch; c51-c60 nutrient output is blocked until accepted source-v2
+  boundaries and collision judgments in an owner-reviewed candidate-only
+  ledger and owner decision matrix. Reverify the generator against the
+  accepted c41-c50 batch; c51-c60 nutrient output is blocked until accepted source-v2
   evidence exists. Screen source-v2 leads against the pinned Foundation
   and SR Legacy archives, including competing records, pastry/salt
   uncertainty and recipe ingredient/yield gaps, without accepting a source.
-  The owner has directed all ten Western research groups and the c52, c53,
-  c57 and c60 subtypes. Next, review exact names and final preparation/edible
-  boundaries, including c55 pastry and c58 salt state; obtain accepted
-  ingredient pins and measured batch yields before recipe evidence can be
-  finalized. Prepare source-v2 selections only after candidate acceptance.
+  The owner accepted all ten bilingual identities and preparation/edible
+  boundaries for research, renamed c56 without a topping-absence claim,
+  required a governed recipe for c55 pastry, and left c58 surface salt
+  unspecified. Next, prepare source-v2 evidence and independent source
+  review; obtain accepted ingredient pins and measured batch yields before
+  recipe evidence can be finalized. Candidate acceptance does not approve
+  any source, nutrient, portion or manifest item.
   Keep the canonical 40-item manifest unchanged, with
   expansion population deferred to a separate atomic 60-item milestone after
   all six accepted batches and global collision clearance.
