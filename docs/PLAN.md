@@ -136,12 +136,14 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   boundaries and collision judgments in a pending candidate-only ledger and
   owner decision matrix. Reverify the generator against the accepted c41-c50
   batch; c51-c60 nutrient output is blocked until accepted source-v2
-  evidence exists. Research source-v2 leads now against the pinned Foundation
-  and SR Legacy archives, including competing records and recipe ingredient
-  and cooked-yield gaps, without accepting a source. Next, obtain independent
-  review of the ten provisional names, Western groups and preparation
-  boundaries, especially the four material subtype choices; then prepare
-  source-v2 selections with exact pins and measured yields where needed.
+  evidence exists. Screen source-v2 leads against the pinned Foundation
+  and SR Legacy archives, including competing records, pastry/salt
+  uncertainty and recipe ingredient/yield gaps, without accepting a source.
+  The owner has directed all ten Western research groups and the c52, c53,
+  c57 and c60 subtypes. Next, review exact names and final preparation/edible
+  boundaries, including c55 pastry and c58 salt state; obtain accepted
+  ingredient pins and measured batch yields before recipe evidence can be
+  finalized. Prepare source-v2 selections only after candidate acceptance.
   Keep the canonical 40-item manifest unchanged, with
   expansion population deferred to a separate atomic 60-item milestone after
   all six accepted batches and global collision clearance.

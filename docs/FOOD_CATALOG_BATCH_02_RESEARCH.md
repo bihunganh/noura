@@ -1,6 +1,6 @@
 # Expansion batch 02: c51–c60 research decisions
 
-Status: **research recommendation; independent owner review pending**. Snapshot:
+Status: **research recommendation; final identity review pending**. Snapshot:
 `4d3c-reviewed-v1` (40 reviewed curation foods), accepted candidate batch 01
 (c41–c50), and proposed batch 02. The authoritative machine-readable
 recommendations are in
@@ -31,13 +31,14 @@ does not supply those pins or a nutrient calculation.
 
 ## Identity decision matrix
 
-Each proposed Vietnamese label is a research hypothesis for the corresponding
-English identity. No exact Vietnamese name, Western classification, or
-preparation boundary has project-owner approval. `R` means a researcher
-recommendation only. Four material subtype choices surfaced by source
-research are marked `NEEDS_OWNER_CONFIRMATION` in the
-[source research and decision matrix](FOOD_CATALOG_BATCH_02_SOURCE_RESEARCH.md).
-All ten are provisionally Western under the c51–c60 allocation.
+Each proposed Vietnamese label remains a research hypothesis. On 2026-10-26
+the owner directed all ten into the Western **research** group and resolved
+four subtype choices: generic c52 Bolognese lasagne without assumed green
+pasta, unfilled plain c53 baguette, Brussels-style c57 waffle, and chocolate
+c60 brownie without assumed nuts or frosting. Exact names and final
+preparation/edible boundaries remain unapproved. `R` means a researcher
+recommendation, not owner acceptance. Current source and yield evidence is
+in the [screening matrix](FOOD_CATALOG_BATCH_02_SCREENING.md).
 
 | ID | Recommended Vietnamese / English | Verified cultural fact and source | Project boundary and safest choice over alternatives | Preferred nutrient route and collision review | Decision |
 | --- | --- | --- | --- | --- | --- |
@@ -112,14 +113,12 @@ c51–c60 estimates.
 
 ## Owner confirmation and next gate
 
-The owner must review the ten exact name pairs, provisional Western groups
-and preparation boundaries for research progression. Four source-sensitive
-subtype questions need an explicit choice: c52 generic versus green-pasta
-Bolognese lasagne; c53 baguette versus broader French/Vienna bread; c57
-Brussels versus generic plain waffle; c60 chocolate versus generic brownie.
-The research recommendations are to keep each narrower named identity.
-The remaining items have documented defaults and no further identity
-ambiguity at this stage. None of these decisions approves a source, nutrient
-amount, energy row, alias, portion, manifest item or publication. Next,
-complete exact source-v2 review and, for recipe routes, accepted ingredient
-pins and measured cooked yield. Source and nutrient reviews are separate.
+The owner has already given the Western research-group direction and the
+four subtype decisions above. The exact Vietnamese and English names and
+final preparation/edible boundaries still need review. The
+[current screening matrix](FOOD_CATALOG_BATCH_02_SCREENING.md) identifies
+two additional material questions: c55 pastry boundary and c58 salt-state
+tolerance. None of these directions approves a source, nutrient amount,
+energy row, alias, portion, manifest item or publication. Recipe routes
+still require accepted exact ingredient pins and measured cooked edible
+yields. Source and nutrient reviews remain separate.

@@ -6,14 +6,19 @@
   has ten schema-valid proposed candidate records, cultural references,
   bounded identities and edible bases, route recommendations, and a
   120-name full-catalog collision check in
-  `FOOD_CATALOG_BATCH_02_RESEARCH.md`. The names, Western assignments and
-  preparation boundaries are provisional, not owner-approved. Exact
-  archive-grounded source-v2 leads, competing records, recipe ingredient-pin
-  gaps, cooked-yield gaps and four material identity choices are recorded in
-  `FOOD_CATALOG_BATCH_02_SOURCE_RESEARCH.md`. Direct SR Legacy leads are
-  FDC 175012 for apple pie, 175047 for buttermilk pancakes and 169064 for
-  soft pretzels; they remain unselected. Seven named recipe routes have no
-  measured finished edible mass or complete accepted ingredient pins.
+  `FOOD_CATALOG_BATCH_02_RESEARCH.md`. The owner directed Western research
+  progression for all ten and resolved the c52 generic, c53 baguette, c57
+  Brussels and c60 chocolate subtype choices. Exact names and final
+  preparation/edible boundaries remain provisional. The
+  `FOOD_CATALOG_BATCH_02_SCREENING.md` matrix separates verified,
+  estimated and missing evidence. SR Legacy FDC 175012 cannot prove
+  c55 pastry material/top geometry, FDC 175047 directly supports buttermilk
+  prepared-from-recipe pancakes, and FDC 169064 supports soft pretzel but
+  not surface-salt state; archived generic/unsalted sodium values invert the
+  expected order and are unapproved comparability evidence. All three remain
+  unselected. Seven recipe routes have no complete accepted ingredient pins
+  or exact measured finished edible yields; USDA's approximate c59 yield
+  cannot finalize a NOURA recipe.
   Independent candidate review is pending; no c51-c60 source or nutrient
   ledger or manifest item is created.
   The generator cannot produce c51-c60 nutrient rows until an accepted
