@@ -7,7 +7,8 @@ dependencies never enter the Flutter application's dependency graph.
 
 `bin/screen_expansion_sources.dart` reads the accepted batch-02 candidate
 identities, a typed research-only plan, the accepted batch-01 source ledger
-for archive pins, and explicit local ZIP paths. It verifies byte size, SHA-256,
+for archive pins, and explicit local ZIP paths. It verifies the pinned USDA
+HTTPS URL/filename binding, byte size, SHA-256,
 single-member ZIP structure and extraction integrity before reporting exact
 record descriptions, FDC IDs, nutrient IDs and food-nutrient row IDs. It
 omits nutrient amounts. It prints a JSON report to stdout and writes no files.
@@ -21,8 +22,8 @@ dart bin/screen_expansion_sources.dart --candidate ../../data/food_catalog/resea
 ```
 
 The committed `research/batch_02_source_screen_report.json` is a reproducible
-research snapshot, with exceptions for all ten candidates. It is **not** a
-source-v2 proposal or an accepted selection. The v2 validator now binds the
+22-record research snapshot, with exceptions for all ten candidates. It is
+**not** a source-v2 proposal or an accepted selection. The v2 validator now binds the
 proposed key from structured candidate ID and source fields without reading
 owner-review prose. No schema version change or migration of the accepted
 c41-c50 ledger was needed. The existing v2 contract supports pending
@@ -33,6 +34,10 @@ or measured finished yield. Do not alter accepted candidate rationales or
 mark sources accepted to pass the validator. The amendment's CLI proof and
 remaining production blockers are in
 `docs/FOOD_CATALOG_SOURCE_V2_BINDING_AMENDMENT.md`.
+The [batch-02 evidence matrix](../../docs/FOOD_CATALOG_BATCH_02_SOURCE_EVIDENCE_MATRIX.md)
+compares the two conditional generic leads with excluded records and eight
+recipe routes; the screen no longer treats owner-rationale wording as a
+source-binding blocker.
 
 ## Expansion nutrient draft from pinned archives (4C5)
 

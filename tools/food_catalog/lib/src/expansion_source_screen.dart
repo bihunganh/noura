@@ -60,6 +60,7 @@ final class ExpansionSourceScreen {
       final name = _text(source['archive_filename']);
       final pin = <String, Object?>{
         'filename': name,
+        'url': source['archive_url'],
         'bytes': source['archive_bytes'],
         'sha256': source['archive_sha256'],
         'json_root': source['json_root'],
@@ -102,18 +103,6 @@ final class ExpansionSourceScreen {
         }
       } else {
         throw SourceScreenError('input.route_invalid', id);
-      }
-      final candidate = candidateById[id]!;
-      final rationale = _text(
-        _map(candidate['independent_review'])['rationale'],
-      );
-      if (!RegExp('\\bProspective key starter-v1-$id;').hasMatch(rationale)) {
-        _issue(
-          exceptions,
-          id,
-          'contract.candidate_key_text_missing',
-          'blocking',
-        );
       }
       for (final gap in _list(item['qualifier_gaps'])) {
         _issue(exceptions, id, 'qualifier.unproven', 'blocking', _text(gap));
@@ -260,6 +249,9 @@ Future<void> _verifyArchive(File file, Map<String, Object?> pin) async {
   final name = _text(pin['filename']);
   if (!await file.exists() || file.uri.pathSegments.last != name) {
     throw SourceScreenError('archive.path_mismatch', name);
+  }
+  if (pin['url'] != 'https://fdc.nal.usda.gov/fdc-datasets/$name') {
+    throw SourceScreenError('archive.url_mismatch', name);
   }
   if (await file.length() != pin['bytes']) {
     throw SourceScreenError('archive.size_mismatch', name);

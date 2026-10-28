@@ -1,5 +1,15 @@
 # Project Status
 
+- The **4C5 batch-02 source evidence matrix** reruns the read-only screen
+  against both pinned USDA ZIPs and verifies 22/22 requested SR records:
+  two conditional generic research leads (c56/c58) and 20 excluded
+  comparators. It removes only the screen's obsolete rationale-key exception;
+  the source-v2 contract and owner reviews are unchanged. Eight governed
+  recipes still lack exact pins and measured yields, and c56/c58 retain their
+  explicit formulation/edible/salt uncertainties. A complete production
+  source-v2 batch remains 0/10; no source review is accepted. See
+  `FOOD_CATALOG_BATCH_02_SOURCE_EVIDENCE_MATRIX.md`.
+
 - The **4C5 source-v2 binding amendment** removes the validator's dependence
   on candidate owner-rationale wording. It uses the existing v2 structured
   candidate ID/key fields and leaves schema and c41-c50 accepted ledgers
@@ -13,7 +23,7 @@
 
 - The **4C5 batch-02 source screen** verified the pinned Foundation and SR
   Legacy ZIP byte sizes, SHA-256 digests, single JSON members and extraction
-  integrity, then found all 20 requested SR records. Its typed research plan,
+  integrity, then found all 22 requested SR records. Its typed research plan,
   read-only extractor, structured report and exception register record exact
   descriptions and nutrient/row IDs **without amounts**. Routes are eight
   governed recipes and two conditional generic leads (c56, c58). There are

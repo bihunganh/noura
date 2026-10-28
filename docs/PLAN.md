@@ -143,11 +143,15 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   boundaries for research, renamed c56 without a topping-absence claim,
   required a governed recipe for c55 pastry, and left c58 surface salt
   unspecified. The read-only archive screen records exact identity and
-  nutrient/row identifiers for 20 competing records but creates zero
+  nutrient/row identifiers for 22 screened records but creates zero
   source-v2 proposals. The narrow v2 amendment now binds the key from
   structured candidate fields without changing the schema or accepted
   c41-c50 evidence. The existing pending recipe representation still
   needs genuine governed recipe identities, hashes and license reviews.
+  The batch-02 evidence matrix finds two conditional generic research leads
+  (c56 and c58), no exact archive substitute for the eight governed-recipe
+  routes, and no production-valid partial source batch under ten-candidate
+  closure.
   Obtain accepted ingredient pins and measured batch yields before
   recipe evidence can be finalized. Candidate acceptance does not approve
   any source, nutrient, portion or manifest item.

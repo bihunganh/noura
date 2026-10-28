@@ -87,6 +87,7 @@ _Fixture _fixture({String record = _record}) {
           'source': {
             'family': 'usda_sr_legacy',
             'archive_filename': _name,
+            'archive_url': 'https://fdc.nal.usda.gov/fdc-datasets/$_name',
             'archive_bytes': bytes.length,
             'archive_sha256': sha256.convert(bytes).toString(),
             'json_root': 'SRLegacyFoods',
@@ -192,7 +193,7 @@ void main() {
         final codes = (first['exceptions'] as List)
             .map((e) => (e as Map)['code'])
             .toSet();
-        expect(codes, contains('contract.candidate_key_text_missing'));
+        expect(codes, isNot(contains('contract.candidate_key_text_missing')));
         expect(codes, contains('qualifier.unproven'));
       } finally {
         fixture.dispose();
@@ -351,6 +352,34 @@ void main() {
             (e) => e.code,
             'code',
             'archive.size_mismatch',
+          ),
+        ),
+      );
+    } finally {
+      fixture.dispose();
+    }
+  });
+
+  test('TEST ONLY archive URL must bind to the pinned USDA filename', () async {
+    final fixture = _fixture();
+    try {
+      final source = _copy(fixture.pins);
+      final selected =
+          ((source['entries'] as List).single as Map)['selected'] as Map;
+      (selected['source'] as Map)['archive_url'] =
+          'https://example.invalid/fdc-datasets/$_name';
+      await expectLater(
+        const ExpansionSourceScreen().inspect(
+          candidates: fixture.candidate,
+          plan: fixture.plan,
+          pinLedger: source,
+          archives: {_name: fixture.archive},
+        ),
+        throwsA(
+          isA<SourceScreenError>().having(
+            (e) => e.code,
+            'code',
+            'archive.url_mismatch',
           ),
         ),
       );

@@ -32,6 +32,7 @@
       "qualifier_gaps": ["Branded oven-ready sheets and raw ragù ingredients lack exact accepted pins.", "Green spinach pasta is outside the owner-approved generic boundary."],
       "records": [
         {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "169850", "role": "alternative", "reason": "Restaurant lasagna with meat does not bind Bolognese composition."},
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "169851", "role": "alternative", "expected_description": "OLIVE GARDEN, lasagna classico", "reason": "Chain-specific lasagna classico does not establish generic Bolognese composition or plain pasta sheets."},
         {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "172114", "role": "alternative", "reason": "Frozen prepared lasagna with meat sauce changes product and preparation state."}
       ]
     },
@@ -63,7 +64,9 @@
         "reference_estimate": "Baking time does not give finished edible mass."
       },
       "qualifier_gaps": ["Pastry, smoked bacon, raw egg and cream pins are missing; cheese is not assumed."],
-      "records": []
+      "records": [
+        {"archive_filename": "FoodData_Central_sr_legacy_food_json_2018-04.zip", "fdc_id": "172783", "role": "alternative", "expected_description": "Pie, egg custard, commercially prepared", "reason": "Commercial egg-custard pie does not establish savory Quiche Lorraine, smoked bacon, cream or its pastry boundary."}
+      ]
     },
     {
       "candidate_id": "c55",
