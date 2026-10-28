@@ -1,5 +1,30 @@
 # Food Catalog Coverage Expansion Specification
 
+## Prospective v2 amendment ? population activation pending owner
+
+[FOOD_DATA_POLICY_V2.md](FOOD_DATA_POLICY_V2.md) versions the future draft strategy
+as `food-data-v2.0`. This document's six-batch and exact-60 rules (Status,
+Candidate allocation, Dependency and audit order steps 7?8) are explicitly
+**proposed superseded for future population**, subject to owner activation and
+approval of exact snapshot membership. Until then they continue blocking
+population. Existing schemas, ten-candidate evidence closure, reserved IDs and
+accepted ledgers remain unchanged; a partial draft is not a partial accepted
+source-v2 batch.
+
+The original allocations and history below remain traceable. IDs are never
+reused; new replacements start at the next unused ID no earlier than c101 and
+require supersession history plus full-catalog normalized AND semantic collision
+audit. Approx. 100 foods and coverage targets guide selection rather than force
+poor source matches. Atomicity remains mandatory for an approved snapshot.
+
+Batch drafts receive separate integrity and A/B/C fit screening; B never becomes
+A from USDA reputation. C is quarantined. Human exception review and owner
+snapshot sign-off do not bypass lifecycle, licensing, nutrition, default-portion,
+publication/import gates. A gram-only pilot or selectable B requires the
+versioned next-contract proposal and owner decisions in the v2 policy; current
+v1 schemas/validators are not relaxed. c41?c50 acceptance and 4C5 research below
+are historical evidence, not fresh review or a manifest population authorization.
+
 ## Status and scope
 
 This document is the owner-approved research contract for

@@ -89,3 +89,22 @@
 | 4C5 batch-02 source evidence remains research-only | The pinned USDA archive screen now includes 22 records and no obsolete rationale-key exception. FDC 175047 and 169064 are conditional generic research leads for c56/c58, with topping/formula/fat and salt/wash/edible scope unresolved respectively. Full-description search found no exact generic substitute for the eight owner-bounded recipe routes; c55 still requires pastry-proof governed recipe. Source-v2 requires all ten committed candidate bindings, so do not create a partial production ledger or fake recipe/license/yield evidence. No new owner identity choice is needed; source review is a later independent decision. See `FOOD_CATALOG_BATCH_02_SOURCE_EVIDENCE_MATRIX.md`. |
 
 Private service keys, including Gemini, USDA private credentials if applicable, and Supabase server secrets, belong in managed backend secrets—not Flutter source, assets, `.env.example`, or builds.
+
+## 2026-10-29 ? Food dataset strategy v2 (draft work authorized)
+
+Use `food-data-v2.0` bulk draft extraction and exception-first human review;
+retain human ownership of the approved snapshot and every exception disposition.
+See [the policy diff](FOOD_DATA_POLICY_V2.md) for exact historical clauses and
+activation boundaries. Proposed superseded, pending owner before population:
+4C1 freeze / 4C5 requirement to close exactly six batches and add exactly 60
+items before a useful pilot. Preserve atomicity of the owner-approved snapshot,
+ID non-reuse, accepted evidence, eligible sources, global normalized/semantic
+collision audit, default portions and release/import lifecycle gates.
+
+Integrity is independent of identity fit. B retains representative limits and
+requires owner approval plus visible UI estimate labeling under a future
+versioned contract; C never enters catalog. `manifest.v2-proposal.1` proposes
+identity limits and explicit gram-only mode, without weakening v1. Owner has
+not approved that contract or pilot membership. No population, review-state
+change, publish, SQL/import artifact, Supabase, UI implementation, push or merge
+is authorized. Prior 4C5 local commits are preserved, not assumed merged.

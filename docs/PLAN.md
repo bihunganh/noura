@@ -1,5 +1,27 @@
 # Implementation Plan
 
+## Active milestone: food dataset strategy v2 (2026-10-29)
+
+Implement `food-data-v2.0` draft preparation and exception screening under
+[FOOD_DATA_POLICY_V2.md](FOOD_DATA_POLICY_V2.md). Preserve 4C5 HEAD `83eee3c`
+and its nine unmerged commits above remote master `cd0141b`; this branch is a
+new descendant, not evidence that 4C5 merged. Historical 4C1?4C5 entries below
+retain their milestone context. Future sequential research of c51?c60 is not
+the active milestone.
+
+Propose superseding the six-batch/exact-60 population prerequisite with an
+owner-selected useful snapshot; activation remains PENDING owner. Retain
+atomic approved snapshots, evidence integrity, ID non-reuse, full-catalog
+normalized/semantic audit and independent publication/import gates. Existing
+v1 batch validators and accepted records remain unchanged. Draft A/B/C never
+approves a manifest item. Gram-only and selectable B require a separately
+approved versioned next contract; default-portion policy remains binding.
+
+Deliver policy diff, 23-file immutable baseline, explicit-path offline pipeline,
+TEST ONLY and 50-record shadow comparison, c51?c60 shortlist and approximate
+100-item priority hypotheses. See [FOOD_DATA_PRIORITY_V2.md](FOOD_DATA_PRIORITY_V2.md).
+No population, review promotion, UI, SQL, import, Supabase, push or merge.
+
 Timeline assumes one developer through November 2026. Do not advance until the
 active milestone's acceptance criteria and validation pass. Unless explicitly
 expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`,

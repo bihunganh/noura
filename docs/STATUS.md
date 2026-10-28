@@ -1,5 +1,29 @@
 # Project Status
 
+## Food dataset strategy v2 ? local implementation
+
+On `feat/food-dataset-strategy-v2`, based on 4C5 `83eee3c`; fetched remote master
+is `cd0141b`, 0 behind / 9 ahead at start. Worktree/index were clean. Those
+4C5 commits are unmerged and preserved. This milestone changes future draft
+strategy, not accepted evidence or release state.
+
+Policy version `food-data-v2.0` adds bulk draft extraction and exception-first
+human review. [Policy diff and owner gates](FOOD_DATA_POLICY_V2.md) explicitly
+mark the proposed supersession of exactly six batches/exactly 60 additions.
+Owner activation and snapshot membership remain pending, so no population is
+unblocked. Atomic approved snapshot semantics and all existing release/import
+and default-portion gates remain. B/gram-only production support is a versioned
+next-contract proposal only. Software and nutrition audit conclusions are
+reported separately in [the milestone audit](FOOD_DATA_STRATEGY_V2_AUDIT.md).
+
+The 40 reviewed/unpublished manifest items and c41?c50 accepted evidence are
+frozen by raw bytes and digests; no canonical/accepted file changes. c51?c60
+remain source-unaccepted; eight recipe routes stay quarantined and c56/c58
+are limited generic draft leads only. Priorities are explicit product
+hypotheses, not measured usage. Release remains NOT_READY. Historical status
+entries below describe their original checkpoints; v2 draft work takes
+precedence prospectively without approving a population/import policy change.
+
 - The **4C5 batch-02 source evidence matrix** reruns the read-only screen
   against both pinned USDA ZIPs and verifies 22/22 requested SR records:
   two conditional generic research leads (c56/c58) and 20 excluded

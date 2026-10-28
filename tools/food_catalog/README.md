@@ -1,5 +1,13 @@
 # NOURA food catalog tooling
 
+## Food dataset strategy v2
+
+See [the offline pipeline](pipeline/README.md) for explicit-path arbitrary-size
+bulk drafts, A/B/C exceptions, immutable baseline and accepted-evidence shadow
+comparison. It is a separate intermediate contract; all v1 validators and 4C5
+tools documented below remain intact. [Policy v2](../../docs/FOOD_DATA_POLICY_V2.md)
+records pending owner population/gram-only/B decisions; no import is enabled.
+
 This isolated Dart package validates the repository's catalog manifest. Its
 dependencies never enter the Flutter application's dependency graph.
 
