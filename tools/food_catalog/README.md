@@ -22,15 +22,17 @@ dart bin/screen_expansion_sources.dart --candidate ../../data/food_catalog/resea
 
 The committed `research/batch_02_source_screen_report.json` is a reproducible
 research snapshot, with exceptions for all ten candidates. It is **not** a
-source-v2 proposal or an accepted selection. The current source-v2 validator
-requires a candidate key in owner-review free text although the candidate ID
-and source-v2 proposed key are structured fields. The existing v2 contract
-supports pending `noura_recipe` research, but requires a genuine governed
+source-v2 proposal or an accepted selection. The v2 validator now binds the
+proposed key from structured candidate ID and source fields without reading
+owner-review prose. No schema version change or migration of the accepted
+c41-c50 ledger was needed. The existing v2 contract supports pending
+`noura_recipe` research, but requires a genuine governed
 recipe ID/version, evidence URI/hash and internal license review. The eight
 recipe routes have no such approved source identity, complete ingredient pins
-or measured finished yield. Amend the candidate-key binding separately; do
-not alter accepted candidate rationales or mark sources accepted to pass the
-validator.
+or measured finished yield. Do not alter accepted candidate rationales or
+mark sources accepted to pass the validator. The amendment's CLI proof and
+remaining production blockers are in
+`docs/FOOD_CATALOG_SOURCE_V2_BINDING_AMENDMENT.md`.
 
 ## Expansion nutrient draft from pinned archives (4C5)
 

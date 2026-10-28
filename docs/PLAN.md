@@ -144,8 +144,9 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   required a governed recipe for c55 pastry, and left c58 surface salt
   unspecified. The read-only archive screen records exact identity and
   nutrient/row identifiers for 20 competing records but creates zero
-  source-v2 proposals. Amend the structured candidate-key binding before
-  preparing v2 selections; the existing pending recipe representation still
+  source-v2 proposals. The narrow v2 amendment now binds the key from
+  structured candidate fields without changing the schema or accepted
+  c41-c50 evidence. The existing pending recipe representation still
   needs genuine governed recipe identities, hashes and license reviews.
   Obtain accepted ingredient pins and measured batch yields before
   recipe evidence can be finalized. Candidate acceptance does not approve

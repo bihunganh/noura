@@ -43,7 +43,7 @@ alkali wash or a complete edible-material boundary.
 | c59 | Governed plain toasted-cheese sandwich recipe. | No exact archived comparator; enriched bread/cheese pins and measured batch yield missing. USDA's approximate yield for its own formula is a research estimate only. |
 | c60 | Governed chocolate brownie recipe; FDC 174949 and 172713 are generic/commercial comparators. | Neither binds the chosen recipe; no nuts/frosting assumed. Ingredient pins and measured baked yield missing; batter weight/piece count is not yield. |
 
-## Contract finding and separate amendment
+## Contract finding at the screening checkpoint
 
 The closed `source_selection.v2.schema.json` requires a complete `selected`
 source in every entry even when `source_review` is pending. The validator's
@@ -53,8 +53,9 @@ accepted batch-02 candidate rationales contains that phrase; candidate IDs
 are structured, and source v2 has a structured `proposed_key` binding.
 Inserting a phrase into
 an accepted owner review would change reviewed evidence and use free text as
-a contract bypass. Consequently **0/10 candidates can currently produce a
-valid, honest source-v2 proposal**, including the two promising generic leads.
+a contract bypass. At this screening checkpoint, **0/10 candidates could
+produce a valid, honest source-v2 proposal**, including the two promising
+generic leads.
 
 Source v2 **can** represent a pending `noura_recipe` research entry; the
 existing contract tests prove that path. It still requires a `selected`
@@ -66,10 +67,11 @@ finished edible yields, so none can progress to an accepted recipe source.
 Inventing a recipe ID, hash or license decision to fill a pending entry would
 misstate the evidence.
 
-Propose a **separate contract amendment**: validate candidate/source binding
+The subsequent [structured-key amendment](FOOD_CATALOG_SOURCE_V2_BINDING_AMENDMENT.md)
+resolves this validator gap without changing the accepted ledgers or schema.
+The screen's recommendation was to validate candidate/source binding
 from structured `candidate_id` and `proposed_key`, with regression tests for
 wrong-batch/duplicate bindings. Preserve the pending recipe representation,
-the accepted-source gate and the closed schema. Review and authorize that
-amendment separately before writing any source-v2 entry. This screen makes
+the accepted-source gate and the closed schema. This screen makes
 no owner decision about a source, ingredient
 pin, cooked yield, nutrient quantity, portion or manifest item.

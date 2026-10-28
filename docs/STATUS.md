@@ -1,16 +1,29 @@
 # Project Status
 
+- The **4C5 source-v2 binding amendment** removes the validator's dependence
+  on candidate owner-rationale wording. It uses the existing v2 structured
+  candidate ID/key fields and leaves schema and c41-c50 accepted ledgers
+  unchanged. CLI tests pass for pending c51-c60 TEST ONLY entries and the
+  accepted c41-c50 ledger. A transient pending c56 entry using screened real
+  archive evidence validates when supplied with the unchanged c56 candidate
+  object alone; the committed ten-candidate ledger still reports nine missing
+  source entries. **0 complete batch-02 production source proposals and 0
+  accepted source reviews** exist. See
+  `FOOD_CATALOG_SOURCE_V2_BINDING_AMENDMENT.md`.
+
 - The **4C5 batch-02 source screen** verified the pinned Foundation and SR
   Legacy ZIP byte sizes, SHA-256 digests, single JSON members and extraction
   integrity, then found all 20 requested SR records. Its typed research plan,
   read-only extractor, structured report and exception register record exact
   descriptions and nutrient/row IDs **without amounts**. Routes are eight
   governed recipes and two conditional generic leads (c56, c58). There are
-  **0 source-v2 proposals and 0 accepted source reviews**. All ten candidates
-  hit the current validator's free-text candidate-key binding gap; eight
+  **0 source-v2 proposals and 0 accepted source reviews** at that screening
+  checkpoint. All ten candidates then hit the validator's free-text
+  candidate-key binding gap, resolved by the later amendment above; eight
   recipes also lack exact ingredient pins and measured finished yields.
-  A separate contract amendment and further evidence are required. The
-  accepted candidate identities, 40-item curation manifest and atomic
+  The structured-key amendment above resolves the contract issue; further
+  source evidence is required. The accepted candidate identities, 40-item
+  curation manifest and atomic
   c41-c100 population gate remain in force.
 
 - Milestone **4C5 - lean expansion evidence workflow** adds a read-only,
