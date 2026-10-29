@@ -108,3 +108,31 @@ identity limits and explicit gram-only mode, without weakening v1. Owner has
 not approved that contract or pilot membership. No population, review-state
 change, publish, SQL/import artifact, Supabase, UI implementation, push or merge
 is authorized. Prior 4C5 local commits are preserved, not assumed merged.
+
+## 2026-10-29 ? Food logging development prototype A
+
+Use a separately guarded debug-only entrypoint (`lib/main_food_dev.dart`) with
+injected CatalogReader and owner-bound DiaryRepository interfaces. The normal
+production entrypoint and fixture-free production import graph are unchanged.
+Six historical reviewed-but-unpublished foods are offline fixture evidence,
+not publication, catalog approval or an authentication bypass in the real app.
+
+The prototype uses integer decimal arithmetic, <=4-place quantity input,
+>0 to 5000 g, exact product followed by one explicit PostgreSQL-style final
+four-place rounding. Daily totals sum stored snapshots. Gram edits keep the
+saved per-100-g basis, name, source, digest and version per this task's explicit
+instruction. This development behavior differs from the existing backend RPC
+source-refresh contract; resolve that difference explicitly before any backend
+update adapter. No RPC/schema/validator is changed here.
+
+MemoryDiaryRepository is prototype A only. B needs owner approval of a durable
+storage dependency/privacy choice and actual restart verification. Proposed:
+shared_preferences 2.5.5 already locked transitively, direct exact declaration
+only after approval; plaintext origin/owner partitions, no credentials, no sync,
+no multi-tab or production storage claim. Approval has not been received in this
+checkpoint. Browser automation host was unavailable; native Chrome access
+approval timed out, so no actual UI/restart verification is claimed.
+
+Catalog import C and production release E remain separately authorized gates;
+gram-only fixture UI never waives the manifest default-portion policy. See
+[gate audit](FOOD_LOGGING_DEV_GATE_AUDIT.md) and [report](FOOD_LOGGING_DEV_REPORT.md).

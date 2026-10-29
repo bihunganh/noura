@@ -1,5 +1,27 @@
 # Project Status
 
+## Food logging development checkpoint: prototype A
+
+Branch `feat/food-logging-vertical-slice-dev` starts at exact `85e1565`, parent
+`83eee3c`; index/worktree were clean and the checkpoint's 17-file change set was
+verified before editing. All 23 raw data baselines and 40 reviewed unpublished
+manifest items are unchanged; no c41-c50 population or c51-c60 source approval.
+
+Prototype A has an isolated debug development entrypoint and six-item fixture,
+including raw/roasted chicken breast. It supports gram preview, meal/date,
+immutable-basis snapshots and diary add/edit/confirmed delete using session
+memory. [Gate audit](FOOD_LOGGING_DEV_GATE_AUDIT.md) separates import/lifecycle,
+publication, warnings and production gates; the three coverage warnings do not
+cause the current curation lifecycle to become NOT_READY by themselves.
+
+B is NOT COMPLETE: storage dependency/security approval is pending and actual
+UI verification was blocked by browser host unavailable / Chrome app approval
+timeout. No persistent diary adapter was added and restarting loses A's logs.
+The development profiles are offline test personas, not authenticated accounts.
+C and production release E are NOT AUTHORIZED. Strategy-v2 tooling/history stays
+intact; no dataset research, SQL/import, Supabase, push or merge in this task.
+See [development report](FOOD_LOGGING_DEV_REPORT.md) for checks and next gates.
+
 ## Food dataset strategy v2 ? local implementation
 
 On `feat/food-dataset-strategy-v2`, based on 4C5 `83eee3c`; fetched remote master

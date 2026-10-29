@@ -1,5 +1,25 @@
 # Implementation Plan
 
+## Active task: food logging development A/B (2026-10-29)
+
+Start a separate local branch at strategy-v2 checkpoint `85e1565`; that dataset
+milestone is finished and its tools are preserved outside the critical path.
+The user now authorizes a development-only food logging prototype and, subject
+to storage approval and actual restart verification, a local durable vertical
+slice. [Gate audit](FOOD_LOGGING_DEV_GATE_AUDIT.md) precedes UI work.
+
+A uses six historical starter fixture records with explicit raw/cooked identity,
+exact per-100-g calculation, meal/date, snapshot diary CRUD, confirmation,
+loading/empty/error and injected catalog/diary boundaries. Normal main.dart and
+production catalog remain untouched. B is not complete: storage dependency /
+privacy decision is pending owner approval, and actual browser interaction was
+blocked by unavailable browser access and Chrome app approval timeout. No local
+persistence, real account security or restart durability is claimed for A.
+See [development report](FOOD_LOGGING_DEV_REPORT.md) for validation and blockers.
+C (catalog pilot/import) and production release E remain separately gated;
+this task authorizes neither. Historical strategy-v2 entries below remain
+checkpoint history, not additional active dataset work.
+
 ## Active milestone: food dataset strategy v2 (2026-10-29)
 
 Implement `food-data-v2.0` draft preparation and exception screening under
