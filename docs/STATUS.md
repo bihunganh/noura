@@ -1,5 +1,20 @@
 # Project Status
 
+## Android B date-picker correction (2026-10-29)
+
+Independent audit at `e59e30f` returned CORRECTION REQUIRED: adding from an
+old diary could pass an out-of-range initialDate to the entry date picker.
+Correction preserves the 365-day creation/move window, keeps the original
+context visible, explains invalid new-log dates and requires explicit date
+confirmation before saving. Existing historical entries retain their date and
+snapshot on gram edits. See [correction report](FOOD_LOGGING_ANDROID_B_DATE_CORRECTION.md).
+
+This correction still requires a new independent audit before B acceptance.
+Android restart has NOT been rechecked for the correction; old APK/screenshots
+belong to `e59e30f` and do not establish runtime evidence for changed UI code.
+A remains prototype; C/import and E/production remain unauthorized. Historical
+B implementation results below describe their original checkpoint.
+
 ## Android B development slice (2026-10-29)
 
 Started at verified clean `d774f6d`, parent `85e1565`, on

@@ -159,3 +159,19 @@ restart evidence. No SDK install/upgrade/license or machine-setting authority
 was inferred. Automatic project SDK/JDK downloads are disabled. See
 [B plan](FOOD_LOGGING_ANDROID_B_PLAN.md) and [report](FOOD_LOGGING_ANDROID_B_REPORT.md).
 C/import and E/production remain independent, unauthorized gates.
+
+## 2026-10-29 - Correct B picker without changing date policy
+
+FOOD_LOGGING_SPEC diary policy permits new entries/moves only today through the
+previous 365 local dates. Retention and edits at an existing historical date
+remain valid. Independent audit of e59e30f found a mismatch between unrestricted
+history viewing (from 1900) and the new-entry picker's initialDate.
+
+Keep invalid inherited new-log dates visible with an explanation and disable
+Save until the user confirms a permitted date. Bound only the picker's initial
+highlight; never silently rewrite the form date or save on picker open/cancel.
+For historical edits, allow the unchanged saved date or an in-window move,
+not intermediate dates outside the creation window. Reuse existing domain
+validation as the picker predicate and save guard; no policy or storage change.
+New correction tests are software evidence, not renewed Android restart evidence
+or catalog/import/production authorization. B still needs independent re-audit.

@@ -174,11 +174,13 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
 
   Future<void> _chooseDate() async {
     final now = controller.clock();
+    final first = DateTime(1900);
+    final last = DateTime(now.year, now.month, now.day);
     final selected = await showDatePicker(
       context: context,
-      initialDate: DateTime.parse(controller.date),
-      firstDate: DateTime(1900),
-      lastDate: DateTime(now.year, now.month, now.day),
+      initialDate: _pickerInitialDate(controller.date, first, last),
+      firstDate: first,
+      lastDate: last,
     );
     if (selected != null && mounted) {
       await controller.load(selectedDate: diaryDate(selected));
@@ -317,6 +319,19 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
     builder: (context, _) {
       FoodNutrition? preview;
       String? gramError;
+      String? dateError;
+      try {
+        validateDiaryDate(
+          date,
+          widget.controller.clock(),
+          existingDate: widget.existing?.date,
+        );
+      } on FormatException catch (error) {
+        dateError = widget.existing == null
+            ? '$date cannot be used for a new log. Choose today or one of the '
+                  'previous 365 dates before saving.'
+            : error.message;
+      }
       if (selected != null) {
         try {
           preview = selected!.per100g.forGrams(FoodAmount.grams(grams.text));
@@ -340,6 +355,8 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
                   'DEVELOPMENT FIXTURE · unpublished historical starter subset',
                 ),
                 const SizedBox(height: 16),
+                if (dateError != null)
+                  Text(dateError, key: const Key('diary-date-error')),
                 if (selected == null) ...[
                   TextField(
                     key: const Key('food-search'),
@@ -461,7 +478,10 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
                     ),
                   FilledButton(
                     key: const Key('save-food'),
-                    onPressed: widget.controller.saving || preview == null
+                    onPressed:
+                        widget.controller.saving ||
+                            preview == null ||
+                            dateError != null
                         ? null
                         : _save,
                     child: Text(
@@ -492,17 +512,31 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
     final existing = widget.existing;
     final minimum = DateTime(today.year, today.month, today.day - 365);
     final oldDate = existing == null ? null : DateTime.parse(existing.date);
+    final first = oldDate != null && oldDate.isBefore(minimum)
+        ? oldDate
+        : minimum;
+    final last = DateTime(today.year, today.month, today.day);
+    bool selectableDay(DateTime day) {
+      try {
+        validateDiaryDate(diaryDate(day), today, existingDate: existing?.date);
+        return true;
+      } on FormatException {
+        return false;
+      }
+    }
+
+    final initial = _pickerInitialDate(date, first, last);
     final picked = await showDatePicker(
       context: context,
-      initialDate: DateTime.parse(date),
-      firstDate: oldDate != null && oldDate.isBefore(minimum)
-          ? oldDate
-          : minimum,
-      lastDate: DateTime(today.year, today.month, today.day),
+      initialDate: selectableDay(initial) ? initial : minimum,
+      firstDate: first,
+      lastDate: last,
+      selectableDayPredicate: selectableDay,
     );
     if (picked != null && mounted) {
       setState(() {
         date = diaryDate(picked);
+        inputError = null;
         submitted = null;
       });
     }
@@ -543,6 +577,15 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
       if (mounted) setState(() => inputError = error.message);
     }
   }
+}
+
+// Only the picker's highlighted candidate is bounded. The form's date changes
+// exclusively after explicit picker confirmation; cancel preserves its context.
+DateTime _pickerInitialDate(String date, DateTime first, DateTime last) {
+  final current = DateTime.parse(date);
+  if (current.isBefore(first)) return first;
+  if (current.isAfter(last)) return last;
+  return current;
 }
 
 String _entryId() => List.generate(

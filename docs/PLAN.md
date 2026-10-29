@@ -1,5 +1,14 @@
 # Implementation Plan
 
+## Current correction: Android B date picker (2026-10-29)
+
+Fix independent audit blocker from `e59e30f` without changing the approved
+creation/move window or snapshot/storage contract. Explain an invalid historical
+new-log date, require user confirmation of a valid date, preserve historical
+edits, and cover the 365-day boundaries. See [correction report](FOOD_LOGGING_ANDROID_B_DATE_CORRECTION.md).
+A new independent audit is required before B acceptance. No Android app data
+may be cleared/replaced to run validation; C/E remain separate unauthorized gates.
+
 ## Current acceptance target: Android food logging B (2026-10-29)
 
 Owner now requires Android for vertical slice B. Web remains a development and
