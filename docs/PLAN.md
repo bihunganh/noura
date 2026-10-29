@@ -1,5 +1,24 @@
 # Implementation Plan
 
+## Current acceptance target: Android food logging B (2026-10-29)
+
+Owner now requires Android for vertical slice B. Web remains a development and
+regression tool and cannot establish B acceptance. Preserve prototype A at
+`d774f6d`; do not redo A or expand dataset research. See the concise
+[Android inventory/approval plan](FOOD_LOGGING_ANDROID_B_PLAN.md).
+
+Owner approved the exact SQLite stack (including sqlite3 3.5.2 compatibility
+pin) and one fixed offline development profile. Implementation isolates the
+SQLite adapter from domain/catalog; schema/snapshot v1 preserve historical basis.
+Actual Pixel_7 API36 UI create/restart/edit/restart evidence exists in the
+[B report](FOOD_LOGGING_ANDROID_B_REPORT.md). Existing tools sufficed; no Android
+tooling installation/upgrade/license acceptance or machine change authorized.
+
+A remains the original memory prototype. B is the approved single-profile
+Android development slice; real authenticated accounts remain out of scope.
+C/catalog import and E/production release require separate approval and gates.
+Older Web/storage proposals below are historical, not the current implementation.
+
 ## Active task: food logging development A/B (2026-10-29)
 
 Start a separate local branch at strategy-v2 checkpoint `85e1565`; that dataset

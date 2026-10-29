@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'core/theme/noura_theme.dart';
 import 'development/development_catalog_reader.dart';
+import 'development/android_food_development_app.dart';
 import 'development/food_fixture.dart';
 import 'features/food_logging/data/memory_diary_repository.dart';
 import 'features/food_logging/presentation/food_diary_page.dart';
@@ -12,7 +13,12 @@ void main() {
   if (!kDebugMode) {
     throw StateError('Food fixtures are debug-development only.');
   }
-  runApp(const FoodDevelopmentApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+        ? const AndroidFoodDevelopmentApp()
+        : const FoodDevelopmentApp(),
+  );
 }
 
 class FoodDevelopmentApp extends StatefulWidget {

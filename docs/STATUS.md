@@ -1,5 +1,24 @@
 # Project Status
 
+## Android B development slice (2026-10-29)
+
+Started at verified clean `d774f6d`, parent `85e1565`, on
+`feat/food-logging-vertical-slice-dev`. Approved SQLite adapter now persists
+full immutable snapshots with explicit schema/snapshot v1, owner partitions,
+transactional CRUD and preservation/error behavior. All original locked package
+versions remain unchanged; sqlite3 3.5.2 replacement was separately approved.
+
+Actual existing Pixel_7 API36 Android UI: save raw chicken 100 g, force-stop,
+relaunch/verify, edit 150 g, force-stop, relaunch/verify. Evidence and validation
+are recorded in [B report](FOOD_LOGGING_ANDROID_B_REPORT.md). No SDK/emulator
+installation, upgrade, license acceptance or machine configuration performed.
+
+A = preserved memory prototype. B = Android local development slice within the
+explicitly approved single offline profile scope; no real multi-account auth
+acceptance. C/catalog import and E/production release = not authorized.
+All 23 governed baselines remain identical; no nutrient evidence/catalog review
+state changed. Historical A report below describes its own checkpoint only.
+
 ## Food logging development checkpoint: prototype A
 
 Branch `feat/food-logging-vertical-slice-dev` starts at exact `85e1565`, parent

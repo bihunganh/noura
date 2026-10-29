@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../domain/food_diary.dart';
+import '../domain/diary_storage_failure.dart';
 
 final class FoodDiaryController extends ChangeNotifier {
   FoodDiaryController(this.repository, {DateTime Function()? clock})
@@ -34,9 +35,11 @@ final class FoodDiaryController extends ChangeNotifier {
       final result = await repository.list(date);
       if (_disposed || generation != _generation) return;
       entries = List.unmodifiable(result);
-    } catch (_) {
+    } catch (failure) {
       if (_disposed || generation != _generation) return;
-      error = 'Could not load this diary. Retry without changing stored data.';
+      error = failure is DiaryStorageFailure
+          ? failure.message
+          : 'Could not load this diary. Retry without changing stored data.';
     }
     if (_disposed || generation != _generation) return;
     loading = false;
@@ -65,11 +68,12 @@ final class FoodDiaryController extends ChangeNotifier {
       saving = false;
       _notify();
       return true;
-    } catch (_) {
+    } catch (failure) {
       if (_disposed) return false;
       saving = false;
-      error =
-          'Could not save this change. Your input is kept; retry or reload.';
+      error = failure is DiaryStorageFailure
+          ? failure.message
+          : 'Could not save this change. Your input is kept; retry or reload.';
       _notify();
       return false;
     }

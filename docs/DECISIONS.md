@@ -136,3 +136,26 @@ approval timed out, so no actual UI/restart verification is claimed.
 Catalog import C and production release E remain separately authorized gates;
 gram-only fixture UI never waives the manifest default-portion policy. See
 [gate audit](FOOD_LOGGING_DEV_GATE_AUDIT.md) and [report](FOOD_LOGGING_DEV_REPORT.md).
+
+## 2026-10-29 - Android B, approved SQLite and offline identity
+
+Owner chooses Android acceptance, Web only for development/regression. Owner
+approved sqflite 2.4.5 + path 1.9.1, dev sqflite_common_ffi 2.4.5 + SDK
+integration_test/native artifacts, then separately sqlite3 3.5.2 instead of 3.8.0
+to preserve Flutter/meta 1.18.0 and all original locked versions. No overrides.
+Owner accepts one fixed offline development profile without persona switching;
+repository owner tests do not constitute real authenticated account acceptance.
+The former unapproved Web key-value proposal is not selected.
+
+Use structured app-private SQLite schema/snapshot v1, decimal TEXT and immutable
+basis/provenance snapshots behind DiaryRepository. Fail closed on unsupported
+versions/corruption, preserve data; explicit tested migration required for future
+versions. No reset fallback, credentials, backend connection or automatic upload.
+Android dev package is isolated; debug backups/transfers excluded. Plain SQLite
+is unencrypted and data may be lost on uninstall/clear/device loss.
+
+Existing SDK/Pixel_7 AVD sufficed for Android native tests and actual UI two-process
+restart evidence. No SDK install/upgrade/license or machine-setting authority
+was inferred. Automatic project SDK/JDK downloads are disabled. See
+[B plan](FOOD_LOGGING_ANDROID_B_PLAN.md) and [report](FOOD_LOGGING_ANDROID_B_REPORT.md).
+C/import and E/production remain independent, unauthorized gates.
