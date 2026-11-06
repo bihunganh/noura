@@ -1,5 +1,21 @@
 # Decision Log
 
+## Checkout-verification v2.1 approval (2026-11-06)
+
+Owner explicitly approved this versioned amendment after confirming original
+v2 required raw-only equality. Use an opt-in `--checkout-contract` sidecar
+binding the unchanged LF baseline document hash/size and exact path/kind set.
+No replacement pins or ledger EOL rewrites. Text eligibility is UTF-8 JSON;
+comparison remains exact pinned LF bytes or their pure LF-to-CRLF conversion,
+never JSON semantic equality. Binary is exact-only. Report observed raw bytes,
+hash and representation before/after; reject representation changes mid-run.
+No flag retains v2 behavior. The amendment is defined in FOOD_DATA_POLICY_V2;
+it grants no content/review/population/import/release permission. This correction
+changes no SQLite/app code, package, snapshot, dependency or Android evidence.
+Owner's accepted B scope remains one offline development profile; A remains a
+memory prototype and C/E are separate unauthorized gates. Independent correction
+audit is required before delivery.
+
 | Decision | Rationale / consequence |
 |---|---|
 | Flutter Web first; Android final | Fast iteration now; Android verification remains mandatory. |

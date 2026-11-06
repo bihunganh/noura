@@ -1,5 +1,63 @@
 # Project Status
 
+## Post-merge checkout-verification correction (2026-11-06)
+
+Base: master/origin/master `3cf0c7947bf939b7cebd6fdbf3ce5c27f7746771`,
+branch `fix/food-baseline-checkout-v2-1`. Initial status had exactly untracked
+`docs/ai/` and `tools/noura_ai/`; these separate work directories were not read,
+edited, staged or included in tests. They remain untracked at handoff.
+
+Windows core.autocrlf=true reproduced v2 exit 1:
+`baseline.changed:data/food_catalog/research/expansion_v1/candidate_spec.batch_02.json`.
+Its committed LF blob is 35250 bytes / SHA-256
+`1fdd3cb0887cc6a56c907d317ac03f9c561cc20bb7af94167c0a531fa28f7b02`;
+checkout CRLF is 35936 bytes / SHA-256
+`a90bf9932b1be4f5b040fd753978c337d6857dc98f00e229e567ab7dd4caa7f1`.
+All 23 committed blobs matched existing reference pins. Historical raw pins
+still match 22/23 working files: those pins were deliberately not rewritten.
+
+Owner approved explicit checkout-verification v2.1. New sidecar binds the
+original baseline LF bytes and declares its 23 JSON paths. Production verifier
+accepts the exact pinned LF / derived CRLF byte pair, rejects content, BOM,
+mixed/bare EOL, final-newline, JSON-format, path and declaration changes, and
+reports actual raw size/hash/representation. Binary has no text conversion.
+The original v2 raw-only invocation remains unchanged. CLI suppresses local
+bytecode caches and never rewrites input. Tests include all-LF, all-CRLF,
+per-file mixed checkout copies using all 23 real baseline paths/candidate bytes,
+negative cases, binary fidelity and a mid-run representation swap.
+
+Full production pipeline on the current Windows checkout with the new explicit
+sidecar exited 0: baseline_diff empty, 23/23 accepted (1 LF / 22 CRLF), identical
+raw before/after observations and 60 drafts/counts identical to the historical
+shadow report (40 A / 12 B / 8 C; all pending/unselectable). All 23 input hashes
+remained unchanged. Software validation is separate from nutrient acceptance.
+No baseline, manifest, candidate/accepted ledger, nutrient, review state,
+SQLite/app or dependency changed. Manifest remains 40 reviewed/unpublished,
+curation; RELEASE NOT_READY. No new Android smoke claim.
+
+Validation executed with installed SDK/dependencies (no resolve or upgrade):
+
+| Command | Result |
+|---|---|
+| `python -m unittest discover -s pipeline -p 'test*.py' -v` (PYTHONDONTWRITEBYTECODE=1) | 29 passed, including 13 new production-path checkout tests |
+| README production pipeline command with explicit v2.1 sidecar and both pinned local ZIP paths | Exit 0; empty baseline diff; identical 60 historical drafts/counts; all 23 input hashes unchanged |
+| Same production command without sidecar | V2 exit 1 remains expected; batch_02 raw mismatch (reproduced before correction) |
+| `dart format --output=none --set-exit-if-changed` on explicit tracked Dart file list | 119 files, 0 changes; AI directories excluded |
+| `flutter --suppress-analytics --no-version-check analyze --no-pub lib test integration_test` | No issues |
+| `flutter --suppress-analytics --no-version-check test --no-pub --reporter compact` | 325 passed |
+| `flutter --suppress-analytics --no-version-check build web --no-pub` | Passed; Wasm dry run passed; existing CupertinoIcons font-family warning remains |
+| Catalog `dart analyze` | No issues |
+| Catalog `dart test test/starter_manifest_consistency_test.dart test/food_catalog_manifest_test.dart test/strategy_v2_v1_boundary_test.dart --reporter expanded` | 55 passed |
+| Catalog `dart run bin/validate_food_catalog.dart` | STRUCTURE VALID, 0 errors / 3 coverage warnings, RELEASE NOT_READY |
+| Python AST parse; base/HEAD 23-blob hash/size and raw representation comparison; protected-scope diff | Passed |
+| `git diff --check` / staged diff check and commit scope scan | Passed before local commit |
+
+No full catalog research suite or development Web build was rerun: no Dart,
+fixture or source-extraction mapping changed. No Android/native integration or
+manual smoke was run; prior B evidence is historical, not rerun here. No visual
+accuracy claim. Delivery requires independent audit; no push/PR/merge/import/
+Supabase/AVD action here.
+
 ## Android B date-picker correction (2026-10-29)
 
 Independent audit at `e59e30f` returned CORRECTION REQUIRED: adding from an

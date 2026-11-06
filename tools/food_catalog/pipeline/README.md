@@ -8,9 +8,9 @@ accepted, reviewed, published, selectable or import-ready.
 From `tools/food_catalog`, every path is explicit:
 
 ```powershell
-python pipeline/dataset_draft.py --plan research/strategy_v2/shadow_plan.json --baseline research/strategy_v2/baseline.json --root ../.. --archive C:/dev/food-archive-4c5/FoodData_Central_foundation_food_json_2026-04-30.zip --archive C:/dev/food-archive-4c5/FoodData_Central_sr_legacy_food_json_2018-04.zip
+python pipeline/dataset_draft.py --plan research/strategy_v2/shadow_plan.json --baseline research/strategy_v2/baseline.json --checkout-contract research/strategy_v2/checkout_contract.v2.1.json --root ../.. --archive C:/dev/food-archive-4c5/FoodData_Central_foundation_food_json_2026-04-30.zip --archive C:/dev/food-archive-4c5/FoodData_Central_sr_legacy_food_json_2018-04.zip
 $env:PYTHONDONTWRITEBYTECODE='1'
-python -m unittest discover -s pipeline -p test_dataset_draft.py -v
+python -m unittest discover -s pipeline -p 'test*.py' -v
 ```
 
 The program reads verified ZIP bytes in memory, emits one deterministic JSON
@@ -21,6 +21,17 @@ Accepted-evidence comparison differences return 1. Wrong/missing CLI flags
 return argparse error 2. No network, credentials, SQL, Supabase or runtime UI.
 Caller may capture stdout into a new, explicitly chosen research report path;
 the engine supplies no implicit output location or overwrite behavior.
+
+Owner-approved checkout-verification **v2.1** is explicit opt-in; omission of
+`--checkout-contract` retains original v2 strict raw pins. See the versioned
+amendment in policy v2. The sidecar binds the unchanged baseline document and
+all 23 paths. Declared UTF-8 JSON text accepts exactly the pinned LF bytes or
+their pure LF-to-CRLF conversion; binary is exact-only. It rejects BOM, bare
+CR, mixed EOL within a file, newline/content/JSON-format changes, wrong pins,
+paths or declarations. It never rewrites input or compares JSON semantics.
+The report exposes actual raw sizes/hashes/representations before and after;
+representation changes during the run are blocked. Rejected files have raw
+observations/reason codes in stderr. Historical shadow reports remain unchanged.
 
 Plan format `noura.food_dataset_draft_plan.v2`, `status: draft_only`:
 
