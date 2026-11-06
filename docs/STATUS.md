@@ -1,5 +1,73 @@
 # Project Status
 
+## Nutrient CLI test subprocess analytics correction (2026-11-07)
+
+Owner authorized diagnosis and a separate local test-harness correction on
+`fix/food-baseline-checkout-v2-1`, starting at
+`004d68170c6dbcb571701454325afcddc80c3b2e`. Tracked worktree/index were
+clean; only `docs/ai/` and `tools/noura_ai/` were untracked and left untouched.
+
+A disposable TEST ONLY copy logged the complete command, working directory,
+exit code, stdout and stderr for the two failing nutrient CLI tests. Parent:
+installed `C:/flutter/bin/cache/dart-sdk/bin/dart.exe --suppress-analytics test`;
+child: `dart run bin/validate_expansion_nutrient_curation.dart ...`, without
+suppression. Both children returned exit 1 with empty stdout and stderr
+`FileSystemException: Failed to set file modification time` at
+`%APPDATA%/.dart-tool/dart-flutter-telemetry-session.json`,
+`Access is denied, errno = 5`. This was Dart analytics, not validator output.
+
+Adding the official `--suppress-analytics` directly before `run` in that copy
+made both tests pass: all 16 child invocations returned their existing expected
+0/1/64 exits. Valid children had empty stderr and real validator/PIN output;
+negative children retained their validator or argument diagnostics. Full
+before/after command/cwd/stdout/stderr records are outside the repository in
+`%TEMP%/noura-child-cli-diagnosis-zwdxj6n4/{before,after}-child-results.json`.
+The cwd was the prior audit's `validation-copy/tools/food_catalog`.
+
+The single test file now routes its Dart children through `_runDart`, which
+passes this per-invocation flag and returns the actual ProcessResult without
+retry or exit translation. Existing fixtures, expected exits, timeouts and
+assertions are unchanged; success assertion failures now include stderr.
+A new regression checks real CLI exit 64 plus `arguments.invalid`, and verifies
+a child returning exit 37 retains both stdout and stderr unchanged. No
+production CLI, verifier, data, pins, dependency or review state changed.
+
+Fresh validation used the corrected test in a temporary tracked-file copy,
+installed dependencies, and no pub/install/upgrade. Dart commands used
+`--suppress-analytics` before their subcommand. Flutter commands used
+`FLUTTER_SUPPRESS_ANALYTICS=true` only in their process environment, plus
+`--suppress-analytics --no-version-check`; no user preferences were changed.
+
+| Validation | New result |
+|---|---|
+| Targeted two original cases plus new child-result regression | 3 passed, exit 0 |
+| Same six-file focused command recorded below, `--concurrency=1 --reporter expanded` | 529 passed, exit 0; original timeouts |
+| `python -B -m unittest discover -s tools/food_catalog/pipeline -p 'test*.py' -v` | 34 passed, exit 0; trust-anchor rebound mutation remains rejected |
+| Windows production pipeline, original shadow plan/baseline, both pinned local archives, explicit sidecar | Exit 0, 23/23 accepted (22 CRLF / 1 LF); 60 drafts (40 A / 12 B / 8 C); all historical fields equal |
+| Same production pipeline without sidecar | Expected exit 1, `baseline.changed:.../candidate_spec.batch_02.json` |
+| Independent anchor, HEAD/base blobs, original raw/blob pins and input hashes/mtimes | Original 38987-byte LF anchor and all 23 pin pairs verified; CLI inputs unchanged |
+| `dart --suppress-analytics format --output=none --set-exit-if-changed` on 119 tracked Dart files | Exit 0, 0 changes |
+| Catalog `dart --suppress-analytics analyze` | Exit 0, no issues |
+| Catalog `dart --suppress-analytics run bin/validate_food_catalog.dart` | Exit 0, STRUCTURE VALID, 0 errors / 3 existing coverage warnings; RELEASE NOT_READY |
+| Flutter `analyze --no-pub lib test integration_test` | Exit 0, no issues |
+| Flutter `test --no-pub --reporter compact` | 325 passed, exit 0 |
+| Flutter `build web --no-pub` | Exit 0; Wasm dry run succeeded; existing CupertinoIcons font-family warning remains |
+
+The diagnostic instrumentation initially produced one lint info in the
+temporary copy (analyze exit 0); that disposable file was removed and clean
+catalog analysis rerun. One Flutter launch failed before execution because
+PowerShell could not create its temporary stdout log; it supplied no Flutter
+exit code and was not counted. The unchanged command then ran successfully
+with output captured directly by the tool. No ACL, telemetry file, HOME or
+machine configuration was changed to resolve either issue.
+
+Only the test file and this status entry belong to this local correction.
+Android smoke, full catalog research suite, visual/manual checks, Supabase,
+import and AVD were not run. No push/PR/merge is authorized. The separate local
+commit requires a new independent audit before delivery; prior two-commit
+READY scope cannot be carried over to the newly extended branch.
+
+
 ## Baseline authority correction after independent audit (2026-11-07)
 
 Starting branch `fix/food-baseline-checkout-v2-1`, HEAD
