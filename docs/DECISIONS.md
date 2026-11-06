@@ -79,5 +79,99 @@
 | 4C3 expansion nutrient evidence has its own closed contract | The starter nutrient v1 schema and CLI bind candidate numbers 1-40 to starter source v1 and cannot safely validate c41-c50 against accepted source v2. The separate expansion nutrient v1 contract pins both committed research ledgers, preserves source constraints by deep equality and canonical SHA-256, and requires explicit global baseline inputs. Starter behavior is unchanged. |
 | 4C3 applies the reviewed NOURA energy rule to expansion c41-c50 | Sole eligible 1008 is selected; dual 2047/2048 selects 2048 and retains the complete unselected 2047 row. Averaging and 4/4/9-derived selection remain forbidden; the existing 4/4/9 tolerance is diagnostic only. Missing energy, row provenance, or material source-risk binding cannot be waived. This extends the policy's scope, not its arithmetic, and does not accept any production nutrient amount. |
 | 4C3 immutable ledger pins recognize exactly two checkout byte forms | The seven accepted ledgers are Git LF blobs, but Windows `core.autocrlf` may materialize CRLF bytes. Each logical ledger therefore permits exactly its reviewed LF blob SHA-256 and the SHA-256 of the byte-for-byte LF-to-CRLF conversion; the nutrient document declares the actual representation and digest. The validator hashes supplied evidence bytes before parsing and never normalizes evidence. Schema-file CRLF-to-LF identity remains a separate policy. No candidate, source, baseline, or nutrient evidence is reapproved by this correction. |
+| 4C5 draft generation remains outside governed evidence | A local tool may transcribe original USDA row IDs and amount lexemes only from accepted source-v2 selections and reverified pinned archives. Its deterministic draft and exception report are intermediate review aids, never accepted nutrient evidence or an automatic manifest population. All six accepted evidence batches and the global collision audit still precede the separately authorized atomic 60-item population. |
+| 4C5 initial batch-02 identity hypotheses | On 2026-10-26 the owner directed all ten c51-c60 entries into Western research, generic c52 Bolognese lasagne without assumed green pasta, unfilled c53 baguette, Brussels c57 waffle, and chocolate c60 brownie without assumed nuts/frosting. At that checkpoint exact names and boundaries remained pending; the later owner decision below supersedes that state. The 120-name collision check covers the 40-item catalog and both expansion batches. |
+| 4C5 source leads remain unselected | `FOOD_CATALOG_BATCH_02_SOURCE_RESEARCH.md` pins archive provenance and records SR Legacy comparators for c55, c56 and c58, plus named recipe leads for the other seven, competing records, ingredient gaps and missing measured cooked yields. The owner now requires governed-recipe proof of c55 pastry; FDC 175012 cannot substitute. Row-ID presence does not approve nutrient quantities or energy. No accepted batch-02 source-v2 ledger exists. Source and nutrient reviews remain separate; the draft generator stays gated on accepted source v2. |
+| 4C5 batch-02 source screening preserves uncertainty | `FOOD_CATALOG_BATCH_02_SCREENING.md` finds no archived apple-pie description proving pastry material or top-crust geometry; the research default is apple-filled pastry with top geometry unspecified, with FDC 175012 only a conditional lead. FDC 175047 directly names buttermilk prepared-from-recipe pancakes. FDC 169064 directly names soft pretzels but says nothing about surface salt; archived generic and “unsalted” sodium are 203 and 252 mg/100 g respectively, both label-derived, so sodium cannot establish salt treatment. Seven recipe routes have zero complete accepted ingredient-pin sets and zero exact measured finished yields; USDA's approximate c59 standardized-recipe yield is only a research benchmark. No source or amount is accepted. |
+| 4C5 batch-02 owner accepts identity only | At shared UTC `2026-10-26T17:10:02Z`, `project_owner` accepted all ten c51-c60 bilingual identities, Western research groups and bounded edible preparations, changing c56 to `Bánh pancake sữa bơ` / `Buttermilk pancakes` without asserting topping absence. c55 requires a governed recipe to prove pastry with upper-crust geometry unspecified; c58 leaves surface salt unspecified without sodium inference. Candidate allocation remains proposed. Source selection, recipe pins, cooked yield, nutrient amounts, portions and manifest items remain unaccepted; the renamed c56 passed the 120-name pinned-normalizer collision check. |
+| 4C5 batch-02 archive screen stays research only | At the original screening checkpoint, the read-only tool checked both pinned USDA archives and 20 requested SR records without amounts. Eight routes required governed recipes; c56 and c58 had conditional generic leads. The then-current validator extracted a candidate key from owner-review prose, blocking source-v2 proposals; the subsequent structured-key amendment resolved that gap. The existing pending `noura_recipe` representation was supported, but no versioned internal recipe identity/hash and license approval were evidenced for these eight routes. No source selection or review was accepted by that screen. |
+| 4C5 source-v2 binding amendment | Source v2 already has a closed structured `candidate_binding`; no schema version change or accepted-ledger migration is needed. Derive the expected `starter-v1-<candidate_id>` key from the candidate ledger, compare it to the source binding, and retain number, group, bilingual identity, digest, review and uniqueness checks. Owner rationale is prose, never a key input. The unchanged c41-c50 accepted batch remains valid. A transient real-evidence c56 pending entry validates in isolation, but the ten-candidate production ledger still requires nine other source entries; no source batch is committed or accepted. See `FOOD_CATALOG_SOURCE_V2_BINDING_AMENDMENT.md`. |
+| 4C5 batch-02 source evidence remains research-only | The pinned USDA archive screen now includes 22 records and no obsolete rationale-key exception. FDC 175047 and 169064 are conditional generic research leads for c56/c58, with topping/formula/fat and salt/wash/edible scope unresolved respectively. Full-description search found no exact generic substitute for the eight owner-bounded recipe routes; c55 still requires pastry-proof governed recipe. Source-v2 requires all ten committed candidate bindings, so do not create a partial production ledger or fake recipe/license/yield evidence. No new owner identity choice is needed; source review is a later independent decision. See `FOOD_CATALOG_BATCH_02_SOURCE_EVIDENCE_MATRIX.md`. |
 
 Private service keys, including Gemini, USDA private credentials if applicable, and Supabase server secrets, belong in managed backend secrets—not Flutter source, assets, `.env.example`, or builds.
+
+## 2026-10-29 ? Food dataset strategy v2 (draft work authorized)
+
+Use `food-data-v2.0` bulk draft extraction and exception-first human review;
+retain human ownership of the approved snapshot and every exception disposition.
+See [the policy diff](FOOD_DATA_POLICY_V2.md) for exact historical clauses and
+activation boundaries. Proposed superseded, pending owner before population:
+4C1 freeze / 4C5 requirement to close exactly six batches and add exactly 60
+items before a useful pilot. Preserve atomicity of the owner-approved snapshot,
+ID non-reuse, accepted evidence, eligible sources, global normalized/semantic
+collision audit, default portions and release/import lifecycle gates.
+
+Integrity is independent of identity fit. B retains representative limits and
+requires owner approval plus visible UI estimate labeling under a future
+versioned contract; C never enters catalog. `manifest.v2-proposal.1` proposes
+identity limits and explicit gram-only mode, without weakening v1. Owner has
+not approved that contract or pilot membership. No population, review-state
+change, publish, SQL/import artifact, Supabase, UI implementation, push or merge
+is authorized. Prior 4C5 local commits are preserved, not assumed merged.
+
+## 2026-10-29 ? Food logging development prototype A
+
+Use a separately guarded debug-only entrypoint (`lib/main_food_dev.dart`) with
+injected CatalogReader and owner-bound DiaryRepository interfaces. The normal
+production entrypoint and fixture-free production import graph are unchanged.
+Six historical reviewed-but-unpublished foods are offline fixture evidence,
+not publication, catalog approval or an authentication bypass in the real app.
+
+The prototype uses integer decimal arithmetic, <=4-place quantity input,
+>0 to 5000 g, exact product followed by one explicit PostgreSQL-style final
+four-place rounding. Daily totals sum stored snapshots. Gram edits keep the
+saved per-100-g basis, name, source, digest and version per this task's explicit
+instruction. This development behavior differs from the existing backend RPC
+source-refresh contract; resolve that difference explicitly before any backend
+update adapter. No RPC/schema/validator is changed here.
+
+MemoryDiaryRepository is prototype A only. B needs owner approval of a durable
+storage dependency/privacy choice and actual restart verification. Proposed:
+shared_preferences 2.5.5 already locked transitively, direct exact declaration
+only after approval; plaintext origin/owner partitions, no credentials, no sync,
+no multi-tab or production storage claim. Approval has not been received in this
+checkpoint. Browser automation host was unavailable; native Chrome access
+approval timed out, so no actual UI/restart verification is claimed.
+
+Catalog import C and production release E remain separately authorized gates;
+gram-only fixture UI never waives the manifest default-portion policy. See
+[gate audit](FOOD_LOGGING_DEV_GATE_AUDIT.md) and [report](FOOD_LOGGING_DEV_REPORT.md).
+
+## 2026-10-29 - Android B, approved SQLite and offline identity
+
+Owner chooses Android acceptance, Web only for development/regression. Owner
+approved sqflite 2.4.5 + path 1.9.1, dev sqflite_common_ffi 2.4.5 + SDK
+integration_test/native artifacts, then separately sqlite3 3.5.2 instead of 3.8.0
+to preserve Flutter/meta 1.18.0 and all original locked versions. No overrides.
+Owner accepts one fixed offline development profile without persona switching;
+repository owner tests do not constitute real authenticated account acceptance.
+The former unapproved Web key-value proposal is not selected.
+
+Use structured app-private SQLite schema/snapshot v1, decimal TEXT and immutable
+basis/provenance snapshots behind DiaryRepository. Fail closed on unsupported
+versions/corruption, preserve data; explicit tested migration required for future
+versions. No reset fallback, credentials, backend connection or automatic upload.
+Android dev package is isolated; debug backups/transfers excluded. Plain SQLite
+is unencrypted and data may be lost on uninstall/clear/device loss.
+
+Existing SDK/Pixel_7 AVD sufficed for Android native tests and actual UI two-process
+restart evidence. No SDK install/upgrade/license or machine-setting authority
+was inferred. Automatic project SDK/JDK downloads are disabled. See
+[B plan](FOOD_LOGGING_ANDROID_B_PLAN.md) and [report](FOOD_LOGGING_ANDROID_B_REPORT.md).
+C/import and E/production remain independent, unauthorized gates.
+
+## 2026-10-29 - Correct B picker without changing date policy
+
+FOOD_LOGGING_SPEC diary policy permits new entries/moves only today through the
+previous 365 local dates. Retention and edits at an existing historical date
+remain valid. Independent audit of e59e30f found a mismatch between unrestricted
+history viewing (from 1900) and the new-entry picker's initialDate.
+
+Keep invalid inherited new-log dates visible with an explanation and disable
+Save until the user confirms a permitted date. Bound only the picker's initial
+highlight; never silently rewrite the form date or save on picker open/cancel.
+For historical edits, allow the unchanged saved date or an in-window move,
+not intermediate dates outside the creation window. Reuse existing domain
+validation as the picker predicate and save guard; no policy or storage change.
+New correction tests are software evidence, not renewed Android restart evidence
+or catalog/import/production authorization. B still needs independent re-audit.

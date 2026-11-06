@@ -1,5 +1,24 @@
 # Food Data Strategy
 
+## Version 2 draft strategy and policy precedence
+
+`food-data-v2.0` is defined by [FOOD_DATA_POLICY_V2.md](FOOD_DATA_POLICY_V2.md),
+including its clause-by-clause policy diff. Future draft work uses archive-pinned
+bulk extraction, automated checks and exception-first human review. Source
+integrity is separate from A/B/C identity fit; no automatic review promotion
+exists. The approximately 100-item target is selective and demand-informed,
+not a quota. See [priority hypotheses](FOOD_DATA_PRIORITY_V2.md).
+
+The old six-batch / exact-60 population prerequisite is **proposed superseded,
+activation pending owner**, not silently canceled. Atomic approved snapshots,
+source eligibility, full-catalog collision review and lifecycle gates remain.
+All default-portion clauses below remain binding for publication until owner
+approves a tested versioned gram-only contract. B needs explicit owner-approved
+limits and visible estimate labeling under a future contract; v1 is unchanged.
+Earlier workflow steps below remain provenance/release obligations, while their
+manual preparation order is superseded for intermediate drafts only. Historical
+starter and c41?c50 reviews remain unchanged and do not approve v2 publication.
+
 ## Status
 
 This policy defines source eligibility, provenance, review, naming, and licensing

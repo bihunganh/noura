@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-29",
+  "base_head": "d774f6db1389873bffa47984fa25e44b6fea00ef",
+  "branch": "feat/food-logging-vertical-slice-dev",
+  "apk_sha256": "b756e8aa9aeb4fe3d9657c72efc87b99176034123da356896976ced23b2fe47c",
+  "package": "com.example.noura.fooddev",
+  "activity": "com.example.noura.MainActivity",
+  "device": "emulator-5554 / existing Pixel_7",
+  "api": 36,
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.D1/13818094:user/release-keys",
+  "process_restart": [
+    {
+      "before_pid": 6484,
+      "force_stop_pid": null,
+      "after_pid": 6763,
+      "grams": "100.0000",
+      "kcal": "112.0000",
+      "protein": "22.5000",
+      "carb": "0.0000",
+      "fat": "1.9300"
+    },
+    {
+      "before_pid": 6763,
+      "force_stop_pid": null,
+      "after_pid": 6955,
+      "grams": "150.0000",
+      "kcal": "168.0000",
+      "protein": "33.7500",
+      "carb": "0.0000",
+      "fat": "2.8950"
+    }
+  ],
+  "observed_ui": "100 g saved, restart preserves entry/daily totals; edit 150 g saved, second restart preserves entry/daily totals. UI rounds macros to one decimal; exact decimals verified by repository/domain tests.",
+  "identity_scope": "Owner-approved fixed offline development profile; not authenticated multi-account acceptance",
+  "source_sha256": {
+    "lib\\main_food_dev.dart": "56bcf8c157667714cce5d8d51a2d39c6ad4260d8d6b6fe108f995f0232ddb640",
+    "lib\\development\\android_food_development_app.dart": "2d96987fc78ee53a497c956b31efd0b32e0c75e9fd7f6fc8f87a604adf1bfce6",
+    "lib\\features\\food_logging\\data\\sqlite_diary_repository.dart": "91164798f8b39187de6c2b396aa79a3f6132f528620c4ec230a4ce2d2337ff84",
+    "lib\\development\\food_fixture.dart": "c87e9ded7b02038925b69c6ca473262f81a3c072b6db49cf18b62ad002bfa3ea"
+  },
+  "screenshots_sha256": {
+    "01-raw-100g-preview.png": "db0d57599c787eb2b2cf9a5be6f6fafa5ea670e3098451abb5a8e2aef3504945",
+    "02-saved-100g.png": "9248328f3f6fb89606bfe0d59e6afe3ad55fc4fcd6367e2479161550a4376c39",
+    "03-restart-one-100g.png": "d16e091306c67e7e93ec5b8cefdb68abfb6ae182fd47f7e656917bee69b2c3e9",
+    "04-edit-150g-preview.png": "c64aa977cd9377ec206532e0925188007291d7c8168b9a08adefbfa2dce5eb65",
+    "05-restart-two-150g.png": "cdf6ffa8c60530af9ff296cf6a043a0345133f44a7ce310f8cb4d9b23c9a94be"
+  }
+}

@@ -1,5 +1,75 @@
 # Implementation Plan
 
+## Current correction: Android B date picker (2026-10-29)
+
+Fix independent audit blocker from `e59e30f` without changing the approved
+creation/move window or snapshot/storage contract. Explain an invalid historical
+new-log date, require user confirmation of a valid date, preserve historical
+edits, and cover the 365-day boundaries. See [correction report](FOOD_LOGGING_ANDROID_B_DATE_CORRECTION.md).
+A new independent audit is required before B acceptance. No Android app data
+may be cleared/replaced to run validation; C/E remain separate unauthorized gates.
+
+## Current acceptance target: Android food logging B (2026-10-29)
+
+Owner now requires Android for vertical slice B. Web remains a development and
+regression tool and cannot establish B acceptance. Preserve prototype A at
+`d774f6d`; do not redo A or expand dataset research. See the concise
+[Android inventory/approval plan](FOOD_LOGGING_ANDROID_B_PLAN.md).
+
+Owner approved the exact SQLite stack (including sqlite3 3.5.2 compatibility
+pin) and one fixed offline development profile. Implementation isolates the
+SQLite adapter from domain/catalog; schema/snapshot v1 preserve historical basis.
+Actual Pixel_7 API36 UI create/restart/edit/restart evidence exists in the
+[B report](FOOD_LOGGING_ANDROID_B_REPORT.md). Existing tools sufficed; no Android
+tooling installation/upgrade/license acceptance or machine change authorized.
+
+A remains the original memory prototype. B is the approved single-profile
+Android development slice; real authenticated accounts remain out of scope.
+C/catalog import and E/production release require separate approval and gates.
+Older Web/storage proposals below are historical, not the current implementation.
+
+## Active task: food logging development A/B (2026-10-29)
+
+Start a separate local branch at strategy-v2 checkpoint `85e1565`; that dataset
+milestone is finished and its tools are preserved outside the critical path.
+The user now authorizes a development-only food logging prototype and, subject
+to storage approval and actual restart verification, a local durable vertical
+slice. [Gate audit](FOOD_LOGGING_DEV_GATE_AUDIT.md) precedes UI work.
+
+A uses six historical starter fixture records with explicit raw/cooked identity,
+exact per-100-g calculation, meal/date, snapshot diary CRUD, confirmation,
+loading/empty/error and injected catalog/diary boundaries. Normal main.dart and
+production catalog remain untouched. B is not complete: storage dependency /
+privacy decision is pending owner approval, and actual browser interaction was
+blocked by unavailable browser access and Chrome app approval timeout. No local
+persistence, real account security or restart durability is claimed for A.
+See [development report](FOOD_LOGGING_DEV_REPORT.md) for validation and blockers.
+C (catalog pilot/import) and production release E remain separately gated;
+this task authorizes neither. Historical strategy-v2 entries below remain
+checkpoint history, not additional active dataset work.
+
+## Active milestone: food dataset strategy v2 (2026-10-29)
+
+Implement `food-data-v2.0` draft preparation and exception screening under
+[FOOD_DATA_POLICY_V2.md](FOOD_DATA_POLICY_V2.md). Preserve 4C5 HEAD `83eee3c`
+and its nine unmerged commits above remote master `cd0141b`; this branch is a
+new descendant, not evidence that 4C5 merged. Historical 4C1?4C5 entries below
+retain their milestone context. Future sequential research of c51?c60 is not
+the active milestone.
+
+Propose superseding the six-batch/exact-60 population prerequisite with an
+owner-selected useful snapshot; activation remains PENDING owner. Retain
+atomic approved snapshots, evidence integrity, ID non-reuse, full-catalog
+normalized/semantic audit and independent publication/import gates. Existing
+v1 batch validators and accepted records remain unchanged. Draft A/B/C never
+approves a manifest item. Gram-only and selectable B require a separately
+approved versioned next contract; default-portion policy remains binding.
+
+Deliver policy diff, 23-file immutable baseline, explicit-path offline pipeline,
+TEST ONLY and 50-record shadow comparison, c51?c60 shortlist and approximate
+100-item priority hypotheses. See [FOOD_DATA_PRIORITY_V2.md](FOOD_DATA_PRIORITY_V2.md).
+No population, review promotion, UI, SQL, import, Supabase, push or merge.
+
 Timeline assumes one developer through November 2026. Do not advance until the
 active milestone's acceptance criteria and validation pass. Unless explicitly
 expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`,
@@ -128,8 +198,36 @@ expanded, validation is `dart format --set-exit-if-changed .`, `flutter analyze`
   `acceptable_unspecified` dispositions carry forward. Expansion manifest
   items remain 0, the original 40-item curation manifest remains NOT_READY,
   and aliases, portions, publication, import, and Supabase deployment remain
-  unapproved. Next is separately governed manifest-entry preparation and
-  review, not direct population or deployment.
+  unapproved. Manifest-entry preparation and review remain gated by all six
+  accepted expansion evidence batches and a global collision audit.
+- **4C5 lean expansion evidence workflow:** Provide an archive-pinned,
+  read-only draft and exception report for later accepted source batches.
+  Record c51-c60 Western identities, cultural support, preparation/edible
+  boundaries and collision judgments in an owner-reviewed candidate-only
+  ledger and owner decision matrix. Reverify the generator against the
+  accepted c41-c50 batch; c51-c60 nutrient output is blocked until accepted source-v2
+  evidence exists. Screen source-v2 leads against the pinned Foundation
+  and SR Legacy archives, including competing records, pastry/salt
+  uncertainty and recipe ingredient/yield gaps, without accepting a source.
+  The owner accepted all ten bilingual identities and preparation/edible
+  boundaries for research, renamed c56 without a topping-absence claim,
+  required a governed recipe for c55 pastry, and left c58 surface salt
+  unspecified. The read-only archive screen records exact identity and
+  nutrient/row identifiers for 22 screened records but creates zero
+  source-v2 proposals. The narrow v2 amendment now binds the key from
+  structured candidate fields without changing the schema or accepted
+  c41-c50 evidence. The existing pending recipe representation still
+  needs genuine governed recipe identities, hashes and license reviews.
+  The batch-02 evidence matrix finds two conditional generic research leads
+  (c56 and c58), no exact archive substitute for the eight governed-recipe
+  routes, and no production-valid partial source batch under ten-candidate
+  closure.
+  Obtain accepted ingredient pins and measured batch yields before
+  recipe evidence can be finalized. Candidate acceptance does not approve
+  any source, nutrient, portion or manifest item.
+  Keep the canonical 40-item manifest unchanged, with
+  expansion population deferred to a separate atomic 60-item milestone after
+  all six accepted batches and global collision clearance.
 - **4D Flutter manual logging and diary:** Not started. Implement catalog/custom
   search, portion/grams selection, Meal 1-8/Snack, diary CRUD, snapshot totals,
   failure states, accessibility, responsiveness, and offline-safe retry behavior.

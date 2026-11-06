@@ -26,6 +26,14 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Opt-in isolation for the offline fixture app; never replace an
+            // existing normal NOURA install or its auth/private data.
+            if (providers.gradleProperty("foodDevelopment").orNull == "true" ||
+                providers.gradleProperty("target").orNull?.endsWith("main_food_dev.dart") == true) {
+                applicationIdSuffix = ".fooddev"
+            }
+        }
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.

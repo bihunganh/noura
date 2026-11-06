@@ -12,8 +12,9 @@ under the NOURA policy; 4/4/9 is diagnostic only. Accepted source
 No edible-basis resolution, alias, portion, recipe, product, manifest item,
 publication, import, SQL, deployment, or Supabase approval follows from this
 ledger. Expansion manifest items remain 0; the 40-item curation manifest is
-still NOT_READY. The next step is separately governed expansion manifest-entry
-preparation and review.
+still NOT_READY. Manifest-entry preparation and review remain gated by all six
+accepted evidence batches and a full-catalog collision audit; population of
+all 60 items is a later, separately authorized atomic milestone.
 
 ## 4C3 nutrient-curation contract
 
@@ -80,6 +81,16 @@ manifest approvals. Prospective keys `starter-v1-c41` through
 acceptance has only the limited meaning stated in their `approval_limits`.
 Candidate approval does not approve a source selection, nutrient value, alias,
 portion, recipe instance, manufacturer product, or manifest item.
+
+Milestone 4C5 adds `candidate_spec.batch_02.json` with ten proposed
+Western identities `c51`-`c60`. The candidate-only records cite independent
+cultural references and record bounded preparation, edible-basis and
+full-catalog collision research. All ten identity reviews are `accepted` by
+`project_owner` at shared UTC `2026-10-26T17:10:02Z`. Allocation remains
+`proposed`; no source, nutrient, recipe pin, cooked yield, portion or manifest
+item is accepted. The paired identity and evidence decision matrices are in
+`docs/FOOD_CATALOG_BATCH_02_RESEARCH.md`. The draft generator cannot produce
+c51-c60 nutrient rows before accepted source-v2 evidence exists.
 
 Milestone 4C2c adds `source_selection.batch_01.json`, the first production v2
 source-research ledger. It binds all ten candidates to archive-backed Foundation

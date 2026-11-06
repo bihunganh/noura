@@ -1,0 +1,336 @@
+{
+  "format": "noura.food_dataset_exceptions.v2",
+  "counts_by_source": {
+    "Foundation": {
+      "A": 8,
+      "B": 3,
+      "C": 0
+    },
+    "SR Legacy": {
+      "A": 32,
+      "B": 9,
+      "C": 0
+    },
+    "no_verified_record": {
+      "A": 0,
+      "B": 0,
+      "C": 8
+    }
+  },
+  "items": [
+    {
+      "id": "c01",
+      "fit": "A",
+      "reasons": [],
+      "warnings": [
+        "nutrient.published_zero_cause_unknown:1005"
+      ]
+    },
+    {
+      "id": "c02",
+      "fit": "A",
+      "reasons": [],
+      "warnings": [
+        "nutrient.assumed_zero:1005"
+      ]
+    },
+    {
+      "id": "c03",
+      "fit": "A",
+      "reasons": [],
+      "warnings": [
+        "nutrient.assumed_zero:1005"
+      ]
+    },
+    {
+      "id": "c05",
+      "fit": "A",
+      "reasons": [],
+      "warnings": [
+        "nutrient.assumed_zero:1005"
+      ]
+    },
+    {
+      "id": "c06",
+      "fit": "A",
+      "reasons": [],
+      "warnings": [
+        "nutrient.published_zero_cause_unknown:1005"
+      ]
+    },
+    {
+      "id": "c07",
+      "fit": "A",
+      "reasons": [],
+      "warnings": [
+        "nutrient.assumed_zero:1005"
+      ]
+    },
+    {
+      "id": "c10",
+      "fit": "A",
+      "reasons": [],
+      "warnings": [
+        "nutrient.published_zero_cause_unknown:1005"
+      ]
+    },
+    {
+      "id": "c39",
+      "fit": "A",
+      "reasons": [],
+      "warnings": [
+        "nutrient.published_zero_cause_unknown:1003",
+        "nutrient.published_zero_cause_unknown:1005"
+      ]
+    },
+    {
+      "id": "c41",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c42",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c43",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "nutrient.assumed_zero:1005",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c44",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c45",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c46",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c47",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c48",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c49",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c50",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "edible_material.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c51",
+      "fit": "C",
+      "reasons": [
+        "basis.not_per_100g",
+        "edible_material.missing_or_conflicting",
+        "identity.missing_or_conflicting",
+        "license.review_provenance_missing",
+        "license.unapproved",
+        "preparation.missing_or_conflicting",
+        "provenance.missing",
+        "record.missing_or_recipe_dependencies"
+      ],
+      "warnings": [
+        "collision.semantic_owner_review_pending"
+      ]
+    },
+    {
+      "id": "c52",
+      "fit": "C",
+      "reasons": [
+        "basis.not_per_100g",
+        "edible_material.missing_or_conflicting",
+        "identity.missing_or_conflicting",
+        "license.review_provenance_missing",
+        "license.unapproved",
+        "preparation.missing_or_conflicting",
+        "provenance.missing",
+        "record.missing_or_recipe_dependencies"
+      ],
+      "warnings": [
+        "collision.semantic_owner_review_pending"
+      ]
+    },
+    {
+      "id": "c53",
+      "fit": "C",
+      "reasons": [
+        "basis.not_per_100g",
+        "edible_material.missing_or_conflicting",
+        "identity.missing_or_conflicting",
+        "license.review_provenance_missing",
+        "license.unapproved",
+        "preparation.missing_or_conflicting",
+        "provenance.missing",
+        "record.missing_or_recipe_dependencies"
+      ],
+      "warnings": [
+        "collision.semantic_owner_review_pending"
+      ]
+    },
+    {
+      "id": "c54",
+      "fit": "C",
+      "reasons": [
+        "basis.not_per_100g",
+        "edible_material.missing_or_conflicting",
+        "identity.missing_or_conflicting",
+        "license.review_provenance_missing",
+        "license.unapproved",
+        "preparation.missing_or_conflicting",
+        "provenance.missing",
+        "record.missing_or_recipe_dependencies"
+      ],
+      "warnings": [
+        "collision.semantic_owner_review_pending"
+      ]
+    },
+    {
+      "id": "c55",
+      "fit": "C",
+      "reasons": [
+        "basis.not_per_100g",
+        "edible_material.missing_or_conflicting",
+        "identity.missing_or_conflicting",
+        "license.review_provenance_missing",
+        "license.unapproved",
+        "preparation.missing_or_conflicting",
+        "provenance.missing",
+        "record.missing_or_recipe_dependencies"
+      ],
+      "warnings": [
+        "collision.semantic_owner_review_pending"
+      ]
+    },
+    {
+      "id": "c56",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "collision.semantic_owner_review_pending",
+        "edible_material.bounded_representative",
+        "identity.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c57",
+      "fit": "C",
+      "reasons": [
+        "basis.not_per_100g",
+        "edible_material.missing_or_conflicting",
+        "identity.missing_or_conflicting",
+        "license.review_provenance_missing",
+        "license.unapproved",
+        "preparation.missing_or_conflicting",
+        "provenance.missing",
+        "record.missing_or_recipe_dependencies"
+      ],
+      "warnings": [
+        "collision.semantic_owner_review_pending"
+      ]
+    },
+    {
+      "id": "c58",
+      "fit": "B",
+      "reasons": [],
+      "warnings": [
+        "collision.semantic_owner_review_pending",
+        "edible_material.bounded_representative",
+        "identity.bounded_representative",
+        "preparation.bounded_representative"
+      ]
+    },
+    {
+      "id": "c59",
+      "fit": "C",
+      "reasons": [
+        "basis.not_per_100g",
+        "edible_material.missing_or_conflicting",
+        "identity.missing_or_conflicting",
+        "license.review_provenance_missing",
+        "license.unapproved",
+        "preparation.missing_or_conflicting",
+        "provenance.missing",
+        "record.missing_or_recipe_dependencies"
+      ],
+      "warnings": [
+        "collision.semantic_owner_review_pending"
+      ]
+    },
+    {
+      "id": "c60",
+      "fit": "C",
+      "reasons": [
+        "basis.not_per_100g",
+        "edible_material.missing_or_conflicting",
+        "identity.missing_or_conflicting",
+        "license.review_provenance_missing",
+        "license.unapproved",
+        "preparation.missing_or_conflicting",
+        "provenance.missing",
+        "record.missing_or_recipe_dependencies"
+      ],
+      "warnings": [
+        "collision.semantic_owner_review_pending"
+      ]
+    }
+  ]
+}

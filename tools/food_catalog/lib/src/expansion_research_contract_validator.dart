@@ -483,6 +483,7 @@ ExpansionResearchReport _validateSourceSelectionV2({
     _scanV2ForbiddenQuantityFields(decoded, base, error);
     _scanV2BrandedArchiveIdentity(decoded, base, error);
     _scanV2BrandedExactIdentity(decoded, base, error);
+    _scanV2MissingProposedKeys(decoded, base, error);
     try {
       sourceSchema.validate(decoded);
     } on JsonSchemaValidationException {
@@ -623,25 +624,12 @@ void _validateV2CandidateBinding(
   if (candidate['batch_id'] != batchId) {
     error('binding.batch_mismatch', '$path/candidate_id');
   }
-  final candidateReview = _map(candidate['independent_review']);
-  final rationale = candidateReview['rationale'] as String?;
-  final keyMatches = rationale == null
-      ? <RegExpMatch>[]
-      : RegExp(
-          r'\bProspective key (starter-v1-c[0-9]+);',
-        ).allMatches(rationale).toList();
-  final proposedKey = keyMatches.length == 1
-      ? keyMatches.single.group(1)
-      : null;
-  if (proposedKey == null || proposedKey != 'starter-v1-$candidateId') {
-    error(
-      'binding.candidate_key_missing',
-      '${reference.path}/independent_review/rationale',
-    );
-  }
-  if (binding['proposed_key'] != proposedKey) {
+  // Candidate IDs and the v2 binding are structured. Owner review rationale
+  // records a decision, not a machine-readable catalog key.
+  if (binding['proposed_key'] != 'starter-v1-$candidateId') {
     error('binding.proposed_key_mismatch', '$path/proposed_key');
   }
+  final candidateReview = _map(candidate['independent_review']);
   if (binding['candidate_document_id'] != reference.documentId ||
       binding['candidate_format_version'] != candidate['format_version']) {
     error('binding.candidate_document_mismatch', '$path/candidate_document_id');
@@ -719,6 +707,28 @@ bool _v2NarrativeContainsQuantity(String value) =>
     _v2TermBeforeNumberPattern.hasMatch(value) ||
     _v2NumberBeforeTermPattern.hasMatch(value) ||
     _v2SpelledUnitPattern.hasMatch(value);
+
+// A missing required field has no JSON Pointer of its own. Report it at the
+// existing binding object before the closed schema rejects the document.
+void _scanV2MissingProposedKeys(
+  Object? value,
+  String path,
+  void Function(String, String) error,
+) {
+  if (value is! Map || value['entries'] is! List) return;
+  final entries = value['entries'] as List;
+  for (var i = 0; i < entries.length; i++) {
+    final entry = entries[i];
+    if (entry is! Map || entry['candidate_binding'] is! Map) continue;
+    final binding = entry['candidate_binding'] as Map;
+    final bindingPath = '$path/entries/$i/candidate_binding';
+    if (!binding.containsKey('proposed_key')) {
+      error('binding.proposed_key_missing', bindingPath);
+    } else if (binding['proposed_key'] == null) {
+      error('binding.proposed_key_missing', '$bindingPath/proposed_key');
+    }
+  }
+}
 
 // Structural key scan is separate from the narrative policy: it preserves
 // precise paths for a forbidden amount field even when schema closure fails.

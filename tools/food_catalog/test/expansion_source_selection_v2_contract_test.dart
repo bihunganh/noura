@@ -34,7 +34,7 @@ Map<String, Object?> _candidate(int n) => {
   'format_version': 1,
   'research_specification': 'coverage-expansion-v1',
   'candidate_id': 'c$n',
-  'batch_id': 'batch_01',
+  'batch_id': n <= 50 ? 'batch_01' : 'batch_02',
   'allocation': {
     'kind': 'initial',
     'state': 'proposed',
@@ -46,12 +46,14 @@ Map<String, Object?> _candidate(int n) => {
     'english_name': 'TEST ONLY English c$n',
   },
   'coverage': {
-    'group': 'fitness_basic',
+    'group': n <= 47 ? 'fitness_basic' : 'western',
     'rationale': 'TEST ONLY gram-loggable identity.',
     'evidence': [
       {
-        'kind': 'fitness_logging_policy',
-        'supports_group': 'fitness_basic',
+        'kind': n <= 47
+            ? 'fitness_logging_policy'
+            : 'cultural_identity_reference',
+        'supports_group': n <= 47 ? 'fitness_basic' : 'western',
         'reference': 'https://example.invalid/test-only',
         'evidence_pointer': '/test-only',
         'note': 'TEST ONLY evidence.',
@@ -83,8 +85,7 @@ Map<String, Object?> _candidate(int n) => {
     'status': 'accepted',
     'reviewer_role': 'test_owner',
     'reviewed_at': _stamp,
-    'rationale':
-        'TEST ONLY accepted. Prospective key starter-v1-c$n; no source approval.',
+    'rationale': 'TEST ONLY accepted identity; no source approval.',
   },
   'approval_limits': {
     'source_selected': false,
@@ -159,7 +160,7 @@ Map<String, Object?> _entry(int n, String candidateRaw) {
       'candidate_id': 'c$n',
       'candidate_number': n,
       'proposed_key': 'starter-v1-c$n',
-      'coverage_group': 'fitness_basic',
+      'coverage_group': n <= 47 ? 'fitness_basic' : 'western',
       'candidate_identity': _candidate(n)['proposed_identity'],
       'candidate_document_id': documentId,
       'candidate_format_version': 1,
@@ -321,6 +322,37 @@ Map<String, Object?> _document(List<Map<String, Object?>> entries) => {
   },
 };
 
+({String candidateRaw, Map<String, Object?> document}) _pendingBatch02() {
+  final candidateRaw = jsonEncode([
+    for (var n = 51; n <= 60; n++) _candidate(n),
+  ]);
+  final document = _copy(
+    _document([for (var n = 51; n <= 60; n++) _entry(n, candidateRaw)]),
+  );
+  document
+    ..['batch_id'] = 'batch_02'
+    ..['document_id'] = 'source-selection:test-only-batch-02';
+  for (final value in _items(document, 'entries')) {
+    _field((value as Map).cast<String, Object?>(), 'source_review')
+      ..['status'] = 'pending'
+      ..['reviewer_role'] = null
+      ..['reviewed_at'] = null
+      ..['rationale'] = null
+      ..['evidence'] = null
+      ..['evidence_scope'] = null
+      ..['reviewed_archive'] = null
+      ..['reviewed_candidate'] = null;
+  }
+  _field(document, 'document_review')
+    ..['status'] = 'pending'
+    ..['complete'] = false
+    ..['reviewer_role'] = null
+    ..['reviewed_at'] = null
+    ..['rationale'] = null
+    ..['evidence'] = null;
+  return (candidateRaw: candidateRaw, document: document);
+}
+
 ({String candidateRaw, Map<String, Object?> document}) _brandedFixture(
   String release,
 ) {
@@ -463,6 +495,139 @@ void main() {
   test('real schema and validator accept TEST ONLY v2 evidence', () {
     JsonSchema.fromJson(jsonDecode(_schemas()['source']!)).validate(valid);
     expect(_check([raw], valid).diagnostics, isEmpty);
+  });
+  test('TEST ONLY c51-c60 pending structured bindings pass CLI', () async {
+    final fixture = _pendingBatch02();
+    JsonSchema.fromJson(
+      jsonDecode(_schemas()['source']!),
+    ).validate(fixture.document);
+    final report = _check([fixture.candidateRaw], fixture.document);
+    expect(
+      report.isValid,
+      isTrue,
+      reason: report.diagnostics.map((d) => '${d.code} ${d.path}').join('\n'),
+    );
+    final cli = await _runCli(fixture.candidateRaw, fixture.document);
+    expect(cli.exitCode, 0, reason: '${cli.stdout}\n${cli.stderr}');
+    expect(cli.stdout, contains('CONTRACT VALID'));
+  });
+  test('TEST ONLY owner rationale wording never supplies the key', () async {
+    final fixture = _pendingBatch02();
+    final candidates = (jsonDecode(fixture.candidateRaw) as List)
+        .cast<Map<String, Object?>>();
+    _field(candidates[5], 'independent_review')['rationale'] =
+        'TEST ONLY revised prose with no prospective-key phrase.';
+    final candidateRaw = jsonEncode(candidates);
+    final documentId = 'sha256:${sha256.convert(utf8.encode(candidateRaw))}';
+    for (final value in _items(fixture.document, 'entries')) {
+      _field(
+        (value as Map).cast<String, Object?>(),
+        'candidate_binding',
+      )['candidate_document_id'] = documentId;
+    }
+    expect(_check([candidateRaw], fixture.document).isValid, isTrue);
+    final cli = await _runCli(candidateRaw, fixture.document);
+    expect(cli.exitCode, 0, reason: '${cli.stdout}\n${cli.stderr}');
+    expect(cli.stdout, contains('CONTRACT VALID'));
+  });
+  test('TEST ONLY missing key points to existing binding object', () async {
+    final fixture = _pendingBatch02();
+    _field(
+      (_items(fixture.document, 'entries')[5] as Map).cast<String, Object?>(),
+      'candidate_binding',
+    ).remove('proposed_key');
+    final report = _check([fixture.candidateRaw], fixture.document);
+    expect(
+      report.diagnostics
+          .where((d) => d.code == 'binding.proposed_key_missing')
+          .map((d) => d.path),
+      ['/sources/0/entries/5/candidate_binding'],
+    );
+    _expectPathsResolve(
+      report,
+      [jsonDecode(fixture.candidateRaw)],
+      [fixture.document],
+    );
+    final cli = await _runCli(fixture.candidateRaw, fixture.document);
+    expect(cli.exitCode, 1);
+    expect(
+      cli.stdout,
+      contains(
+        'binding.proposed_key_missing '
+        '/sources/0/entries/5/candidate_binding',
+      ),
+    );
+  });
+  for (final (name, mutate, code, path)
+      in <(String, void Function(Map<String, Object?>), String, String)>[
+        (
+          'wrong key',
+          (binding) => binding['proposed_key'] = 'starter-v1-c91',
+          'binding.proposed_key_mismatch',
+          '/sources/0/entries/5/candidate_binding/proposed_key',
+        ),
+        (
+          'duplicate key',
+          (binding) => binding['proposed_key'] = 'starter-v1-c55',
+          'binding.duplicate_proposed_key',
+          '/sources/0/entries/5/candidate_binding/proposed_key',
+        ),
+        (
+          'wrong number',
+          (binding) => binding['candidate_number'] = 57,
+          'binding.candidate_number_mismatch',
+          '/sources/0/entries/5/candidate_binding/candidate_number',
+        ),
+        (
+          'wrong candidate',
+          (binding) => binding['candidate_id'] = 'c61',
+          'binding.candidate_missing',
+          '/sources/0/entries/5/candidate_binding/candidate_id',
+        ),
+        (
+          'wrong bilingual identity',
+          (binding) => _field(binding, 'candidate_identity')['english_name'] =
+              'TEST ONLY unrelated identity',
+          'binding.identity_mismatch',
+          '/sources/0/entries/5/candidate_binding/candidate_identity',
+        ),
+      ]) {
+    test('TEST ONLY c56 $name is rejected by validator and CLI', () async {
+      final fixture = _pendingBatch02();
+      final entry = (_items(fixture.document, 'entries')[5] as Map)
+          .cast<String, Object?>();
+      mutate(_field(entry, 'candidate_binding'));
+      final report = _check([fixture.candidateRaw], fixture.document);
+      expect(
+        report.diagnostics.where((d) => d.code == code).map((d) => d.path),
+        contains(path),
+      );
+      _expectPathsResolve(
+        report,
+        [jsonDecode(fixture.candidateRaw)],
+        [fixture.document],
+      );
+      final cli = await _runCli(fixture.candidateRaw, fixture.document);
+      expect(cli.exitCode, 1);
+      expect(cli.stdout, contains('ERROR $code $path'));
+    });
+  }
+  test('accepted c41-c50 ledger remains valid through CLI', () async {
+    final candidateRaw = File(
+      '$_root/candidate_spec.batch_01.json',
+    ).readAsStringSync();
+    final document =
+        (jsonDecode(
+                  File(
+                    '$_root/source_selection.batch_01.json',
+                  ).readAsStringSync(),
+                )
+                as Map)
+            .cast<String, Object?>();
+    expect(_check([candidateRaw], document).isValid, isTrue);
+    final cli = await _runCli(candidateRaw, document);
+    expect(cli.exitCode, 0, reason: '${cli.stdout}\n${cli.stderr}');
+    expect(cli.stdout, contains('CONTRACT VALID'));
   });
   test('v1 and v2 are explicitly distinguished', () {
     final wrong = _copy(valid)..['format_version'] = 1;

@@ -1,5 +1,156 @@
 # Project Status
 
+## Android B date-picker correction (2026-10-29)
+
+Independent audit at `e59e30f` returned CORRECTION REQUIRED: adding from an
+old diary could pass an out-of-range initialDate to the entry date picker.
+Correction preserves the 365-day creation/move window, keeps the original
+context visible, explains invalid new-log dates and requires explicit date
+confirmation before saving. Existing historical entries retain their date and
+snapshot on gram edits. See [correction report](FOOD_LOGGING_ANDROID_B_DATE_CORRECTION.md).
+
+This correction still requires a new independent audit before B acceptance.
+Android restart has NOT been rechecked for the correction; old APK/screenshots
+belong to `e59e30f` and do not establish runtime evidence for changed UI code.
+A remains prototype; C/import and E/production remain unauthorized. Historical
+B implementation results below describe their original checkpoint.
+
+## Android B development slice (2026-10-29)
+
+Started at verified clean `d774f6d`, parent `85e1565`, on
+`feat/food-logging-vertical-slice-dev`. Approved SQLite adapter now persists
+full immutable snapshots with explicit schema/snapshot v1, owner partitions,
+transactional CRUD and preservation/error behavior. All original locked package
+versions remain unchanged; sqlite3 3.5.2 replacement was separately approved.
+
+Actual existing Pixel_7 API36 Android UI: save raw chicken 100 g, force-stop,
+relaunch/verify, edit 150 g, force-stop, relaunch/verify. Evidence and validation
+are recorded in [B report](FOOD_LOGGING_ANDROID_B_REPORT.md). No SDK/emulator
+installation, upgrade, license acceptance or machine configuration performed.
+
+A = preserved memory prototype. B = Android local development slice within the
+explicitly approved single offline profile scope; no real multi-account auth
+acceptance. C/catalog import and E/production release = not authorized.
+All 23 governed baselines remain identical; no nutrient evidence/catalog review
+state changed. Historical A report below describes its own checkpoint only.
+
+## Food logging development checkpoint: prototype A
+
+Branch `feat/food-logging-vertical-slice-dev` starts at exact `85e1565`, parent
+`83eee3c`; index/worktree were clean and the checkpoint's 17-file change set was
+verified before editing. All 23 raw data baselines and 40 reviewed unpublished
+manifest items are unchanged; no c41-c50 population or c51-c60 source approval.
+
+Prototype A has an isolated debug development entrypoint and six-item fixture,
+including raw/roasted chicken breast. It supports gram preview, meal/date,
+immutable-basis snapshots and diary add/edit/confirmed delete using session
+memory. [Gate audit](FOOD_LOGGING_DEV_GATE_AUDIT.md) separates import/lifecycle,
+publication, warnings and production gates; the three coverage warnings do not
+cause the current curation lifecycle to become NOT_READY by themselves.
+
+B is NOT COMPLETE: storage dependency/security approval is pending and actual
+UI verification was blocked by browser host unavailable / Chrome app approval
+timeout. No persistent diary adapter was added and restarting loses A's logs.
+The development profiles are offline test personas, not authenticated accounts.
+C and production release E are NOT AUTHORIZED. Strategy-v2 tooling/history stays
+intact; no dataset research, SQL/import, Supabase, push or merge in this task.
+See [development report](FOOD_LOGGING_DEV_REPORT.md) for checks and next gates.
+
+## Food dataset strategy v2 ? local implementation
+
+On `feat/food-dataset-strategy-v2`, based on 4C5 `83eee3c`; fetched remote master
+is `cd0141b`, 0 behind / 9 ahead at start. Worktree/index were clean. Those
+4C5 commits are unmerged and preserved. This milestone changes future draft
+strategy, not accepted evidence or release state.
+
+Policy version `food-data-v2.0` adds bulk draft extraction and exception-first
+human review. [Policy diff and owner gates](FOOD_DATA_POLICY_V2.md) explicitly
+mark the proposed supersession of exactly six batches/exactly 60 additions.
+Owner activation and snapshot membership remain pending, so no population is
+unblocked. Atomic approved snapshot semantics and all existing release/import
+and default-portion gates remain. B/gram-only production support is a versioned
+next-contract proposal only. Software and nutrition audit conclusions are
+reported separately in [the milestone audit](FOOD_DATA_STRATEGY_V2_AUDIT.md).
+
+The 40 reviewed/unpublished manifest items and c41?c50 accepted evidence are
+frozen by raw bytes and digests; no canonical/accepted file changes. c51?c60
+remain source-unaccepted; eight recipe routes stay quarantined and c56/c58
+are limited generic draft leads only. Priorities are explicit product
+hypotheses, not measured usage. Release remains NOT_READY. Historical status
+entries below describe their original checkpoints; v2 draft work takes
+precedence prospectively without approving a population/import policy change.
+
+- The **4C5 batch-02 source evidence matrix** reruns the read-only screen
+  against both pinned USDA ZIPs and verifies 22/22 requested SR records:
+  two conditional generic research leads (c56/c58) and 20 excluded
+  comparators. It removes only the screen's obsolete rationale-key exception;
+  the source-v2 contract and owner reviews are unchanged. Eight governed
+  recipes still lack exact pins and measured yields, and c56/c58 retain their
+  explicit formulation/edible/salt uncertainties. A complete production
+  source-v2 batch remains 0/10; no source review is accepted. See
+  `FOOD_CATALOG_BATCH_02_SOURCE_EVIDENCE_MATRIX.md`.
+
+- The **4C5 source-v2 binding amendment** removes the validator's dependence
+  on candidate owner-rationale wording. It uses the existing v2 structured
+  candidate ID/key fields and leaves schema and c41-c50 accepted ledgers
+  unchanged. CLI tests pass for pending c51-c60 TEST ONLY entries and the
+  accepted c41-c50 ledger. A transient pending c56 entry using screened real
+  archive evidence validates when supplied with the unchanged c56 candidate
+  object alone; the committed ten-candidate ledger still reports nine missing
+  source entries. **0 complete batch-02 production source proposals and 0
+  accepted source reviews** exist. See
+  `FOOD_CATALOG_SOURCE_V2_BINDING_AMENDMENT.md`.
+
+- The **4C5 batch-02 source screen** verified the pinned Foundation and SR
+  Legacy ZIP byte sizes, SHA-256 digests, single JSON members and extraction
+  integrity, then found all 22 requested SR records. Its typed research plan,
+  read-only extractor, structured report and exception register record exact
+  descriptions and nutrient/row IDs **without amounts**. Routes are eight
+  governed recipes and two conditional generic leads (c56, c58). There are
+  **0 source-v2 proposals and 0 accepted source reviews** at that screening
+  checkpoint. All ten candidates then hit the validator's free-text
+  candidate-key binding gap, resolved by the later amendment above; eight
+  recipes also lack exact ingredient pins and measured finished yields.
+  The structured-key amendment above resolves the contract issue; further
+  source evidence is required. The accepted candidate identities, 40-item
+  curation manifest and atomic
+  c41-c100 population gate remain in force.
+
+- Milestone **4C5 - lean expansion evidence workflow** adds a read-only,
+  archive-pinned nutrient draft and structured exception report for future
+  accepted source batches. The c51-c60 Western candidate batch now has ten
+  schema-valid, identity-accepted records with cultural references,
+  bounded identities and edible bases, route recommendations, and a
+  120-name full-catalog collision check in
+  `FOOD_CATALOG_BATCH_02_RESEARCH.md`. The owner accepted all ten bilingual
+  identities and bounded preparations for Western research at shared UTC
+  `2026-10-26T17:10:02Z`, including generic c52, unfilled c53, Brussels
+  c57 and chocolate c60. c56 is now `Bánh pancake sữa bơ` /
+  `Buttermilk pancakes`, with topping presence unasserted; the 120-name
+  pinned-normalizer audit remains collision-free. The
+  `FOOD_CATALOG_BATCH_02_SCREENING.md` matrix separates verified,
+  estimated and missing evidence. SR Legacy FDC 175012 cannot prove
+  c55 pastry material/top geometry, so the owner requires a governed recipe
+  with upper-crust geometry unspecified. FDC 175047 directly supports
+  buttermilk prepared-from-recipe pancakes, and FDC 169064 supports soft
+  pretzel but
+  not surface-salt state, which the owner left unspecified; archived generic
+  and unsalted sodium values invert the expected order and are unapproved
+  comparability evidence. All three records remain unselected. Seven original
+  recipe routes plus the now-required c55 recipe lack complete accepted
+  ingredient pins and exact measured finished edible yields; USDA's
+  approximate c59 yield cannot finalize a NOURA recipe.
+  Candidate identity review is 10/10 accepted; no c51-c60 source or nutrient
+  ledger or manifest item is created.
+  The generator cannot produce c51-c60 nutrient rows until an accepted
+  source-v2 batch exists; the accepted c41-c50 batch is used for its workflow
+  regression and exception report.
+  c41-c50 candidate, source and nutrient evidence remain **10/10 accepted**.
+  All six c41-c100 evidence batches and the full-catalog collision audit must
+  pass before a separately authorized atomic 60-item population. Expansion
+  manifest items remain **0/60**; the canonical manifest has 40 reviewed
+  curation items and remains **RELEASE NOT_READY**.
+
 - Milestone **4C4 - expansion nutrient evidence batch 01** records 10/10
   c41-c50 per-100-g entries from the pinned USDA archives. Candidate identities,
   source selections, and independently audited nutrient evidence are each
@@ -7,10 +158,10 @@
   to the accepted evidence set.
   Existing `acceptable_unspecified` source dispositions and unresolved risks
   remain binding. Expansion manifest items remain **0**; the original 40-item
-  manifest stays in `curation` and **RELEASE NOT_READY**. The next gate is
-  separately governed manifest-entry preparation and review. No alias, portion,
-  recipe, product, publication, import, SQL, deployment, or Supabase approval
-  is implied.
+  manifest stays in `curation` and **RELEASE NOT_READY**. Later manifest-entry
+  work remains gated by all six accepted evidence batches and a global collision
+  audit. No alias, portion, recipe, product, publication, import, SQL,
+  deployment, or Supabase approval is implied.
 
 - Milestone **4C3 - expansion nutrient-curation contract** defines a separate
   versioned schema and read-only validation tooling for c41-c50. Candidate
