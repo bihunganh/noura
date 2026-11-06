@@ -120,7 +120,51 @@ String _digestField(int index) => index == 0
     ? 'source_document_sha256'
     : 'sha256';
 
+// Suppress analytics for each child invocation; never change user preferences or
+// retry/translate a failing child into success. Assertions inspect its real result.
+Future<ProcessResult> _runDart(List<String> args) =>
+    Process.run('dart', ['--suppress-analytics', ...args]);
+
 void main() {
+  test(
+    'TEST ONLY child runner preserves CLI diagnostics and failing exits',
+    () async {
+      final invalid = await _runDart([
+        'run',
+        'bin/validate_expansion_nutrient_curation.dart',
+        '--unexpected',
+      ]);
+      expect(
+        invalid.exitCode,
+        64,
+        reason: '${invalid.stdout}\n${invalid.stderr}',
+      );
+      expect(invalid.stdout, isEmpty);
+      expect(invalid.stderr, contains('arguments.invalid'));
+
+      final dir = await Directory.systemTemp.createTemp(
+        'noura-child-result-test-only-',
+      );
+      try {
+        final probe = File('${dir.path}/TEST_ONLY_child.dart');
+        await probe.writeAsString('''
+import 'dart:io';
+void main() {
+  stdout.write('TEST ONLY stdout');
+  stderr.write('TEST ONLY environment failure');
+  exit(37);
+}
+''');
+        final failed = await _runDart(['run', probe.path]);
+        expect(failed.exitCode, 37);
+        expect(failed.stdout, 'TEST ONLY stdout');
+        expect(failed.stderr, 'TEST ONLY environment failure');
+      } finally {
+        await dir.delete(recursive: true);
+      }
+    },
+  );
+
   test('TEST ONLY schema is Draft 2020-12 and all object boundaries close', () {
     final schema = jsonDecode(ExpansionNutrientTestOnly.nutrientSchemaRaw);
     expect(schema[r'$schema'], 'https://json-schema.org/draft/2020-12/schema');
@@ -804,7 +848,7 @@ void main() {
             ],
             '--allow-test-fixtures',
           ];
-          final result = await Process.run('dart', args);
+          final result = await _runDart(args);
           for (var i = 0; i < inputs.length; i++) {
             expect(
               File(inputPaths[i]).readAsBytesSync(),
@@ -833,7 +877,7 @@ void main() {
           expect(
             result.exitCode,
             0,
-            reason: '${variant.key}: ${result.stdout}',
+            reason: '${variant.key}: ${result.stdout}\n${result.stderr}',
           );
           for (var i = 0; i < variant.value.length; i++) {
             expect(result.stdout, contains('PIN ${_governedLedgerIds[i]} '));
@@ -904,17 +948,10 @@ void main() {
           '--allow-test-fixtures',
         ];
         expect(
-          (await Process.run('dart', [
-            ...args,
-            '--ledger',
-            ledgerPath,
-          ])).exitCode,
+          (await _runDart([...args, '--ledger', ledgerPath])).exitCode,
           64,
         );
-        expect(
-          (await Process.run('dart', [...args, '--candidate'])).exitCode,
-          64,
-        );
+        expect((await _runDart([...args, '--candidate'])).exitCode, 64);
       } finally {
         await temp.delete(recursive: true);
       }
@@ -953,8 +990,8 @@ void main() {
           '--allow-test-fixtures',
         ];
         final before = File(ledgerPath).readAsBytesSync();
-        final valid = await Process.run('dart', args);
-        expect(valid.exitCode, 0, reason: valid.stdout.toString());
+        final valid = await _runDart(args);
+        expect(valid.exitCode, 0, reason: '${valid.stdout}\n${valid.stderr}');
         expect(valid.stdout, contains('EXPANSION CURATION VALID'));
         expect(valid.stdout, isNot(contains(dir.path)));
         expect(File(ledgerPath).readAsBytesSync(), before);
@@ -962,35 +999,31 @@ void main() {
         _entry(invalidLedger, 41)['source_constraints_sha256'] =
             'sha256:${'0' * 64}';
         File(ledgerPath).writeAsStringSync(jsonEncode(invalidLedger));
-        final invalid = await Process.run('dart', args);
+        final invalid = await _runDart(args);
         expect(invalid.exitCode, 1);
         expect(invalid.stdout, contains('constraints.digest_mismatch'));
-        final repeated = await Process.run('dart', [
-          ...args,
-          '--ledger',
-          ledgerPath,
-        ]);
+        final repeated = await _runDart([...args, '--ledger', ledgerPath]);
         expect(repeated.exitCode, 64);
         expect(repeated.stderr, contains('arguments.invalid'));
-        final duplicateBaseline = await Process.run('dart', [
+        final duplicateBaseline = await _runDart([
           ...args,
           '--existing-nutrient-ledger',
           '${ExpansionNutrientTestOnly.starter}/nutrient_curation.batch_01.json',
         ]);
         expect(duplicateBaseline.exitCode, 64);
-        final missing = await Process.run('dart', [...args, '--candidate']);
+        final missing = await _runDart([...args, '--candidate']);
         expect(missing.exitCode, 64);
-        final unknown = await Process.run('dart', [...args, '--unexpected']);
+        final unknown = await _runDart([...args, '--unexpected']);
         expect(unknown.exitCode, 64);
         final malformed = File(ledgerPath)..writeAsStringSync('{TEST ONLY');
-        final malformedResult = await Process.run('dart', args);
+        final malformedResult = await _runDart(args);
         expect(malformedResult.exitCode, 1);
         expect(malformedResult.stdout, contains('json.invalid'));
         malformed.writeAsStringSync(jsonEncode(invalidLedger));
         final unavailableArgs = [...args];
         unavailableArgs[unavailableArgs.indexOf(ledgerPath)] =
             '${dir.path}/TEST_ONLY_missing.json';
-        final unavailable = await Process.run('dart', unavailableArgs);
+        final unavailable = await _runDart(unavailableArgs);
         expect(unavailable.exitCode, 1);
         expect(unavailable.stderr, contains('file.unavailable'));
       } finally {

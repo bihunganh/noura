@@ -1,5 +1,17 @@
 # Implementation Plan
 
+## Current correction: checkout-verification v2.1 (2026-11-06)
+
+Owner approved a versioned checkout compatibility contract after PR #28 at
+`3cf0c7947bf939b7cebd6fdbf3ce5c27f7746771`. Branch:
+`fix/food-baseline-checkout-v2-1`. Keep baseline v2/raw pins and all data intact;
+explicitly select v2.1 using a reference-bound sidecar, compare exact LF/CRLF
+representations, and retain binary exact-only behavior. Add production CLI
+regressions and raw before/after observations; preserve legacy v2 default.
+Implementation and validation are recorded in STATUS; independent audit must
+precede any delivery. No push/PR/merge, import, Supabase or Android actions.
+The Android date correction below is retained as historical milestone context.
+
 ## Current correction: Android B date picker (2026-10-29)
 
 Fix independent audit blocker from `e59e30f` without changing the approved

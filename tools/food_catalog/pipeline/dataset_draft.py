@@ -15,6 +15,10 @@ import re
 import sys
 import zipfile
 
+# CLI must not create an implicit __pycache__ next to its local verifier.
+sys.dont_write_bytecode = True
+from checkout_verification import document, verify
+
 
 class Token(str):
     """A JSON numeric source token, distinct from a quoted JSON string."""
@@ -280,10 +284,20 @@ def main():
     parser.add_argument("--archive", required=True, action="append", type=Path)
     parser.add_argument("--baseline", required=True, type=Path)
     parser.add_argument("--root", required=True, type=Path)
+    parser.add_argument("--checkout-contract", type=Path,
+                        help="Explicit v2.1 sidecar; omission retains strict v2 raw pins")
     args = parser.parse_args()
+    observations = None
+    after = None
     try:
-        baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
-        before = baseline_diff(baseline, args.root)
+        baseline_data = args.baseline.read_bytes()
+        baseline = document(baseline_data)
+        contract_data = args.checkout_contract.read_bytes() if args.checkout_contract else None
+        if contract_data is not None:
+            observations = verify(baseline_data, contract_data, args.root)
+            before = [v["path"] for v in observations if not v["accepted"]]
+        else:
+            before = baseline_diff(baseline, args.root)
         if before:
             raise ValueError("baseline.changed:" + ",".join(before))
         plan = json.loads(args.plan.read_text(encoding="utf-8"))
@@ -291,14 +305,27 @@ def main():
         if len(paths) != len(args.archive):
             raise ValueError("archive.duplicate_path")
         report = run(plan, read_archives(plan["archives"], paths))
-        report["baseline_diff"] = baseline_diff(baseline, args.root)
+        if contract_data is not None:
+            after = verify(baseline_data, contract_data, args.root)
+            report["baseline_diff"] = [v["path"] for v in after if not v["accepted"]]
+            report["checkout_verification"] = {"format": "noura.checkout_verification.v2.1",
+                                               "before": observations, "after": after}
+            if args.baseline.read_bytes() != baseline_data or args.checkout_contract.read_bytes() != contract_data or after != observations:
+                raise ValueError("baseline.changed_during_run")
+        else:
+            report["baseline_diff"] = baseline_diff(baseline, args.root)
         report["plan_sha256"] = digest(args.plan.read_bytes())
         if report["baseline_diff"]:
             raise ValueError("baseline.changed_during_run")
         print(json.dumps(report, ensure_ascii=True, indent=2))
         return 1 if any(d["comparison"] == "different" for d in report["drafts"]) else 0
     except (ValueError, KeyError, OSError, zipfile.BadZipFile) as error:
-        print(json.dumps({"status": "blocked", "error": str(error)}), file=sys.stderr)
+        failure = {"status": "blocked", "error": str(error)}
+        if observations is not None:
+            failure["baseline_verification"] = observations
+        if after is not None:
+            failure["baseline_verification_after"] = after
+        print(json.dumps(failure), file=sys.stderr)
         return 1
 
 

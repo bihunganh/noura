@@ -89,11 +89,63 @@ scope, evidence and disposition. No shortlisted replacement is cleared here.
 
 Baseline is `tools/food_catalog/research/strategy_v2/baseline.json`: 23 raw
 files with byte counts/SHA-256, original Git blob sizes/digests, 40 item nutrition
-digests and complete review objects, from HEAD `83eee3c`. Raw checkout bytes are
-compared without normalization before and after a run. On another checkout,
-the original Git blob hashes explain LF/CRLF differences; do not regenerate a
-baseline to hide an evidence change. Existing seven-ledger validators continue
-to enforce their exactly two approved byte representations.
+digests and complete review objects, from HEAD `83eee3c`. The original v2
+verification compares raw checkout bytes without normalization before and after
+a run. That behavior remains available when no checkout contract is supplied.
+Do not regenerate baseline pins to hide an evidence change. Existing
+seven-ledger validators and their two approved byte representations are unchanged.
+
+### Owner-approved checkout-verification amendment v2.1 (2026-11-06)
+
+Owner approved this compatibility amendment after PR #28 exposed Windows
+`core.autocrlf=true`: batch_02 has a pinned LF Git blob, but fresh checkout
+produces CRLF. Original v2 only explained this difference and blocked it.
+V2.1 authorizes exactly two byte representations for declared JSON text; it
+does not change content acceptance, nutrient evidence or the baseline format/pins.
+
+Select v2.1 explicitly with `--checkout-contract` and the reviewed
+`research/strategy_v2/checkout_contract.v2.1.json` sidecar. The sidecar binds
+the original baseline document's exact LF size/hash and closed 23-path set.
+It declares each `.json` path `utf8_json_lf_or_crlf`; non-JSON paths may only
+be `binary_exact`. Missing/duplicate/unknown fields, wrong format, malformed
+pins, path aliases/traversal, changed reference document and mismatched path
+sets fail closed. Baseline/sidecar JSON rejects duplicate keys; no live Git
+command, mutable index or network is needed to authorize runtime input bytes.
+
+Trust-anchor enforcement correction (2026-11-07): the verifier code pins the
+original baseline LF document to 38987 bytes and SHA-256
+`380d08283ff78180477c2b2d98eba3d616a40dcca2d35422830f0e1e891ed1cd`.
+Both caller-supplied baseline and sidecar are untrusted. Their agreement alone
+cannot authorize anything: the baseline must also match this independent code
+anchor. The anchored document fixes all 23 logical paths and both pin pairs;
+the existing suffix rule fixes each path's JSON/binary kind. A changed input,
+rebuilt baseline and self-rebound sidecar fail with
+`baseline.trust_anchor_mismatch:original_v2.1_reference_required`.
+The trust boundary is the reviewed verifier code, not Git HEAD, an input path,
+an environment variable or another supplied file. The verifier remains usable
+offline outside Git. A future baseline requires a separately reviewed/versioned
+verifier change; data/sidecar edits alone cannot activate it. This enforces the
+existing v2.1 policy without expanding accepted bytes or changing v2 raw-only.
+
+For text, the LF bytes must exactly match existing `git_blob_bytes` and
+`git_blob_sha256`. The historical raw size/hash must match either those LF
+bytes or the CRLF bytes obtained by replacing every LF with CRLF. Actual file
+bytes must be exactly one of that pair, with valid UTF-8 JSON and no BOM,
+bare CR or mixed EOL within a file. Files may independently use LF or CRLF.
+Final newline changes, JSON reformatting, semantic-equivalent replacements and
+any content-byte changes fail. JSON parsing establishes text eligibility only;
+it NEVER substitutes semantic equality for byte fidelity. For binary, both
+existing reference pin pairs must agree and actual bytes must match exactly;
+no EOL interpretation applies. Symlink paths and non-regular/multiply-linked
+files are rejected. Inputs are read only; no EOL rewrite or cache is created.
+
+Successful reports include `checkout_verification.before` and `.after`, each
+with path/kind/raw size/raw SHA-256/representation/acceptance. File rejections
+include observations and reason codes on stderr. Both snapshots must be
+identical, including raw representation; changes during extraction fail even
+if both representations would separately be eligible. Baseline/sidecar bytes
+are also rechecked after extraction. V2 raw-only failure remains distinct from
+explicit v2.1 acceptance; no fallback silently relaxes a v2 invocation.
 
 `shadow_plan.json` is a draft input adapter, not an accepted ledger. Fifty
 accepted records compare every required/unselected nutrient row ID, source

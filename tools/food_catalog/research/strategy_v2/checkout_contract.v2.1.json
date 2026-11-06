@@ -1,0 +1,99 @@
+{
+  "format": "noura.checkout_verification.v2.1",
+  "baseline_lf_bytes": 38987,
+  "baseline_lf_sha256": "380d08283ff78180477c2b2d98eba3d616a40dcca2d35422830f0e1e891ed1cd",
+  "files": [
+    {
+      "path": "data/food_catalog/manifest.v1.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/manifest.v1.schema.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/candidate_spec.batch_01.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/candidate_spec.batch_02.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/candidate_spec.v1.schema.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/expansion_nutrient_curation.v1.schema.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/manufacturer_label_evidence.v1.schema.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/nutrient_curation.batch_01.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/recipe_evidence.v1.schema.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/source_selection.batch_01.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/source_selection.v1.schema.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/expansion_v1/source_selection.v2.schema.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/nutrient_curation.batch_01.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/nutrient_curation.batch_02.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/nutrient_curation.batch_03.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/nutrient_curation.batch_04.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/nutrient_curation.batch_05.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/nutrient_curation.v1.schema.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/source_selection.batch_01.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/source_selection.batch_02.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/source_selection.batch_03.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/source_selection.batch_04.json",
+      "kind": "utf8_json_lf_or_crlf"
+    },
+    {
+      "path": "data/food_catalog/research/starter_v1/source_selection.batch_05.json",
+      "kind": "utf8_json_lf_or_crlf"
+    }
+  ]
+}

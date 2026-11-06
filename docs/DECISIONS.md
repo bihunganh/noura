@@ -1,5 +1,33 @@
 # Decision Log
 
+## Independent baseline trust anchor correction (2026-11-07)
+
+Audit of `5a6d042` proved accepted-invalid: adding a final LF to candidate
+batch_02, updating both baseline pin pairs and rebinding the sidecar returned
+CLI exit 0. Agreement between two caller inputs is not authority. Contract
+v2.1 now pins the unchanged original LF baseline size/hash in verifier code;
+its paths/pins plus the existing suffix rule fix the complete path/type set.
+No Git, network, input location or environment setting supplies trust. A new
+baseline requires a separately reviewed/versioned verifier change. No accepted
+byte set or v2 raw-only behavior is relaxed. Independent audit is required again
+before delivery; only a separate local correction commit is authorized here.
+
+## Checkout-verification v2.1 approval (2026-11-06)
+
+Owner explicitly approved this versioned amendment after confirming original
+v2 required raw-only equality. Use an opt-in `--checkout-contract` sidecar
+binding the unchanged LF baseline document hash/size and exact path/kind set.
+No replacement pins or ledger EOL rewrites. Text eligibility is UTF-8 JSON;
+comparison remains exact pinned LF bytes or their pure LF-to-CRLF conversion,
+never JSON semantic equality. Binary is exact-only. Report observed raw bytes,
+hash and representation before/after; reject representation changes mid-run.
+No flag retains v2 behavior. The amendment is defined in FOOD_DATA_POLICY_V2;
+it grants no content/review/population/import/release permission. This correction
+changes no SQLite/app code, package, snapshot, dependency or Android evidence.
+Owner's accepted B scope remains one offline development profile; A remains a
+memory prototype and C/E are separate unauthorized gates. Independent correction
+audit is required before delivery.
+
 | Decision | Rationale / consequence |
 |---|---|
 | Flutter Web first; Android final | Fast iteration now; Android verification remains mandatory. |
