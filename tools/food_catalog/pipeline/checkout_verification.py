@@ -6,6 +6,13 @@ from pathlib import PurePosixPath
 import re
 
 
+# Trust root for contract v2.1: reviewed baseline LF document, not caller data.
+# Covers all original paths/pins/reviews. Kinds are fixed by the suffix rule below.
+# A future baseline requires a separately reviewed/versioned verifier change.
+TRUSTED_BASELINE_LF_BYTES = 38987
+TRUSTED_BASELINE_LF_SHA256 = "380d08283ff78180477c2b2d98eba3d616a40dcca2d35422830f0e1e891ed1cd"
+
+
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -62,6 +69,9 @@ def verify(baseline_data, contract_data, root):
     reference, _ = lf_bytes(baseline_data)
     if len(reference) != contract["baseline_lf_bytes"] or sha256(reference) != contract["baseline_lf_sha256"]:
         raise ValueError("baseline.reference_mismatch")
+    if (len(reference), sha256(reference)) != (TRUSTED_BASELINE_LF_BYTES,
+                                              TRUSTED_BASELINE_LF_SHA256):
+        raise ValueError("baseline.trust_anchor_mismatch:original_v2.1_reference_required")
     baseline = document(reference)
     if not isinstance(baseline, dict) or baseline.get("format") != "noura.food_dataset_baseline.v2" or not isinstance(baseline.get("files"), list) or not isinstance(contract["files"], list):
         raise ValueError("baseline.declaration_invalid")

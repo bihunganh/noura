@@ -29,6 +29,14 @@ all 23 paths. Declared UTF-8 JSON text accepts exactly the pinned LF bytes or
 their pure LF-to-CRLF conversion; binary is exact-only. It rejects BOM, bare
 CR, mixed EOL within a file, newline/content/JSON-format changes, wrong pins,
 paths or declarations. It never rewrites input or compares JSON semantics.
+The verifier independently pins the original baseline LF document's size and
+SHA-256 in code. Caller baseline/sidecar agreement is insufficient: rebuilding
+both to approve changed input returns `baseline.trust_anchor_mismatch`. This
+code authority works offline outside Git and has no CLI/environment override.
+Future baseline activation needs a separately reviewed/versioned code change.
+The frozen contract has 23 JSON paths; binary exact-byte behavior is additionally
+exercised with a disposable TEST ONLY verifier build whose code anchor explicitly
+pins a binary fixture. The unmodified production CLI rejects that fixture.
 The report exposes actual raw sizes/hashes/representations before and after;
 representation changes during the run are blocked. Rejected files have raw
 observations/reason codes in stderr. Historical shadow reports remain unchanged.

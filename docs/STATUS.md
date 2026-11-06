@@ -1,5 +1,81 @@
 # Project Status
 
+## Baseline authority correction after independent audit (2026-11-07)
+
+Starting branch `fix/food-baseline-checkout-v2-1`, HEAD
+`5a6d042bb7b225082fdaf0024910e2161f2f60ef`, parent/master/origin/master
+`3cf0c7947bf939b7cebd6fdbf3ce5c27f7746771`; tracked worktree and index
+were clean. Only `docs/ai/` and `tools/noura_ai/` were untracked; neither was
+read, edited, staged, stashed or removed.
+
+Independent audit found accepted-invalid, not merely missing tests: adding a
+final LF to candidate batch_02 and updating both reference pin pairs plus the
+sidecar's baseline binding returned production CLI exit 0. The verifier now
+independently anchors the unchanged original baseline LF document at
+38987 bytes / SHA-256
+`380d08283ff78180477c2b2d98eba3d616a40dcca2d35422830f0e1e891ed1cd`.
+The code is the authority; caller paths, baseline, sidecar, Git HEAD and network
+are not. The anchored document fixes 23 paths/pins/reviews and the existing
+suffix rule binds their kinds. New baseline activation requires a separately
+reviewed/versioned verifier change. This enforces v2.1 without broadening its
+byte set or altering v2 raw-only. No runtime anchor override was introduced.
+
+The original audit artifacts were reused read-only at
+`%TEMP%/noura-INDEPENDENT-TEST-ONLY-chkrxax0`: the same production CLI now
+returns exit 1 with
+`baseline.trust_anchor_mismatch:original_v2.1_reference_required`, leaving all
+artifact bytes/mtimes unchanged. Regression tests independently reconstruct
+that mutation and run the production CLI from a temporary directory outside
+Git. All mutation invocations compare the complete input file set, bytes and
+mtimes before/after. Tests retain baseline-only, sidecar-only, wrong path/kind,
+swapped ledgers, missing/duplicate declarations, malformed sidecar, BOM, bare
+CR, mixed EOL, final-newline, reformat and content-byte rejection. The frozen
+production contract has no binary paths: it rejects an invented binary
+baseline; binary fidelity is tested through a disposable TEST ONLY CLI build
+whose code anchor explicitly pins the binary fixture, never a production flag.
+
+Validation executed (installed dependencies; no upgrade/install):
+
+| Command / check | Result |
+|---|---|
+| `python -B -m unittest discover -s tools/food_catalog/pipeline -p 'test*.py' -v` with `PYTHONDONTWRITEBYTECODE=1` | 34 passed; LF/CRLF/per-file mixed exit 0; all negative CLI cases exit 1; input bytes/mtimes unchanged |
+| Exact old audit production CLI with its temporary plan/baseline/contract/archive | Previously exit 0; now exit 1, trust-anchor diagnostic; artifacts unchanged |
+| README Windows pipeline with both pinned archives and explicit sidecar | Exit 0; all historical report fields identical, 60 drafts (40 A / 12 B / 8 C); 23/23 accepted, 22 CRLF / 1 LF; raw before/after identical |
+| Same Windows production pipeline without sidecar | Expected v2 exit 1, `baseline.changed:.../candidate_spec.batch_02.json` |
+| Independent `git show HEAD:<path>` blob checks; baseline/sidecar/input observations | Original baseline LF anchor and all 23 blob pins verified; production run preserves hashes AND mtimes of all 23 inputs plus baseline/sidecar |
+| `dart format --output=none --set-exit-if-changed` on `git ls-files -- '*.dart'` | 119 files, 0 changes; untracked AI directories excluded |
+| `flutter --suppress-analytics --no-version-check analyze --no-pub lib test integration_test` | No issues |
+| `flutter --suppress-analytics --no-version-check test --no-pub --reporter compact` | 325 passed |
+| `flutter --suppress-analytics --no-version-check build web --no-pub` | Passed; Wasm dry run succeeded; existing CupertinoIcons font-family warning remains |
+| Catalog `dart analyze` | No issues |
+| Focused six-file catalog/contract suite, `--concurrency=1 --reporter expanded` (exact command below) | 528 passed, exit 0; same default timeouts/expectations |
+| Catalog `dart run bin/validate_food_catalog.dart` | Exit 0; STRUCTURE VALID, 0 errors / 3 coverage warnings; RELEASE NOT_READY |
+| `git diff --check`; protected data/baseline/sidecar/CLI-entry-point diff | Passed |
+
+The first six-file focused catalog run encountered the default 30-second
+timeout in `read-only CLI noncanonical Survey releases exit 1 through CLI`
+while Flutter build/Python/archive work ran concurrently; it was interrupted,
+not counted as a pass. That exact test passed alone in 13 seconds with unchanged
+timeout/expectations. The complete six-file rerun with `--concurrency=1` passed all 528 tests.
+Initial sandboxed Dart/Flutter wrappers waited on the SDK cache lock and were
+interrupted; validation was rerun with cache access. A temporary comparison
+script initially used nonexistent report key `counts`; the corrected script
+compared every historical field, including `counts_by_source`, successfully.
+
+Final focused command, from `tools/food_catalog`:
+
+```powershell
+dart test test/starter_manifest_consistency_test.dart test/food_catalog_manifest_test.dart test/strategy_v2_v1_boundary_test.dart test/expansion_source_selection_v2_contract_test.dart test/expansion_nutrient_curation_contract_test.dart test/expansion_research_contract_test.dart --concurrency=1 --reporter expanded
+```
+
+Manifest remains 40 reviewed/unpublished; data, accepted evidence, original
+23 reference pins, sidecar and historical shadow artifacts are unchanged.
+No full catalog research suite, development Web build, Android/native
+integration, manual/visual smoke, Supabase, import or AVD action was run.
+No delivery is authorized: only one separate local correction commit after
+validation, followed by a new independent audit before push/PR/merge.
+
+
 ## Post-merge checkout-verification correction (2026-11-06)
 
 Base: master/origin/master `3cf0c7947bf939b7cebd6fdbf3ce5c27f7746771`,

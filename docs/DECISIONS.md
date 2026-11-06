@@ -1,5 +1,17 @@
 # Decision Log
 
+## Independent baseline trust anchor correction (2026-11-07)
+
+Audit of `5a6d042` proved accepted-invalid: adding a final LF to candidate
+batch_02, updating both baseline pin pairs and rebinding the sidecar returned
+CLI exit 0. Agreement between two caller inputs is not authority. Contract
+v2.1 now pins the unchanged original LF baseline size/hash in verifier code;
+its paths/pins plus the existing suffix rule fix the complete path/type set.
+No Git, network, input location or environment setting supplies trust. A new
+baseline requires a separately reviewed/versioned verifier change. No accepted
+byte set or v2 raw-only behavior is relaxed. Independent audit is required again
+before delivery; only a separate local correction commit is authorized here.
+
 ## Checkout-verification v2.1 approval (2026-11-06)
 
 Owner explicitly approved this versioned amendment after confirming original

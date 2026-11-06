@@ -112,6 +112,21 @@ pins, path aliases/traversal, changed reference document and mismatched path
 sets fail closed. Baseline/sidecar JSON rejects duplicate keys; no live Git
 command, mutable index or network is needed to authorize runtime input bytes.
 
+Trust-anchor enforcement correction (2026-11-07): the verifier code pins the
+original baseline LF document to 38987 bytes and SHA-256
+`380d08283ff78180477c2b2d98eba3d616a40dcca2d35422830f0e1e891ed1cd`.
+Both caller-supplied baseline and sidecar are untrusted. Their agreement alone
+cannot authorize anything: the baseline must also match this independent code
+anchor. The anchored document fixes all 23 logical paths and both pin pairs;
+the existing suffix rule fixes each path's JSON/binary kind. A changed input,
+rebuilt baseline and self-rebound sidecar fail with
+`baseline.trust_anchor_mismatch:original_v2.1_reference_required`.
+The trust boundary is the reviewed verifier code, not Git HEAD, an input path,
+an environment variable or another supplied file. The verifier remains usable
+offline outside Git. A future baseline requires a separately reviewed/versioned
+verifier change; data/sidecar edits alone cannot activate it. This enforces the
+existing v2.1 policy without expanding accepted bytes or changing v2 raw-only.
+
 For text, the LF bytes must exactly match existing `git_blob_bytes` and
 `git_blob_sha256`. The historical raw size/hash must match either those LF
 bytes or the CRLF bytes obtained by replacing every LF with CRLF. Actual file
