@@ -1,14 +1,15 @@
 import '../features/food_logging/domain/food_diary.dart';
 
 final class DevelopmentCatalogReader implements CatalogReader {
-  DevelopmentCatalogReader(this.foods);
+  DevelopmentCatalogReader(this.foods, {this.searchProvenance = true});
   final List<FoodBasis> foods;
+  final bool searchProvenance;
 
   @override
   Future<List<FoodBasis>> search(String query) async {
     final needle = _normalize(query.trim());
     final found = foods.where((food) {
-      final source = food.provenanceJson;
+      final source = searchProvenance ? food.provenanceJson : '';
       return _normalize(
         '${food.name} ${food.preparation} $source',
       ).contains(needle);

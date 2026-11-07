@@ -1,5 +1,24 @@
 # Decision Log
 
+## Owner-approved local catalog pilot v1 (2026-11-07)
+
+The [versioned local contract](FOOD_CATALOG_LOCAL_PILOT_V1.md) authorizes only
+debug consumption of the unchanged 40 reviewed/unpublished manifest records,
+not development import or production. A pinned, reproducible Dart projection
+avoids bundling curation data as normal app assets. Only Android's development
+host replaces its six-item reader; A's memory fixture remains historical.
+Explicit grams begin blank, curator qualifiers/provenance remain verbatim,
+and all history/calculation stays on saved basis snapshots. The existing
+SQLite database/profile/schema stays fixed. C-import/E, backend migration-state
+reconciliation and backend snapshot-edit contract are separate gates.
+
+Catalog initialization is independent of diary opening. Validate every bundled
+record before publishing the reader; failure keeps saved snapshots accessible
+and disables only new catalog logging. A retry replaces the reader without
+reopening or resetting SQLite. Runtime enforces the pinned ID set and versions;
+the manifest reference SHA and exact projection reproduction stay in offline
+generator/tests. Controlled source injection exercises the actual Android host.
+
 ## Independent baseline trust anchor correction (2026-11-07)
 
 Audit of `5a6d042` proved accepted-invalid: adding a final LF to candidate

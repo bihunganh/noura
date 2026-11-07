@@ -1,5 +1,17 @@
 # Implementation Plan
 
+## Current task: local catalog pilot v1 (2026-11-07)
+
+Owner approved the versioned [local debug contract](FOOD_CATALOG_LOCAL_PILOT_V1.md)
+for exactly c01-c40 / `4d3c-reviewed-v1`. Connect only the Android debug SQLite
+host; preserve the six-fixture A prototype and saved diary snapshots. Keep
+manifest/evidence/lifecycle unchanged. C-import and E remain separate approvals;
+no SQL, Supabase, migration execution, publication or production integration.
+Earlier pending local-pilot statements below are historical, not this scope.
+Owner additionally authorized catalog failure/retry hardening, fresh validation
+and one local commit on `feat/local-catalog-pilot-v1`; no remote delivery.
+Manual Android pilot acceptance remains a separate gate on a safe target.
+
 ## Current correction: checkout-verification v2.1 (2026-11-06)
 
 Owner approved a versioned checkout compatibility contract after PR #28 at

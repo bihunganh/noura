@@ -1,5 +1,110 @@
 # Project Status
 
+## Local pilot completion / local commit gate (2026-11-07)
+
+Owner authorized completion of the existing 12-file pilot scope and one local
+commit, not remote delivery. Verified `master` at `a7a1faa85414e0900166c9bcaa0a40f762ae9523`,
+six tracked changes, six new pilot files, empty index and exactly two pilot
+scripts in tool/. Created `feat/local-catalog-pilot-v1` from that HEAD without
+reset/stash/overwriting the working tree. The unrelated untracked docs/ai/ and
+tools/noura_ai/ directories remain excluded and untouched.
+
+Implemented atomic runtime membership/catalog/item-version validation and
+catalog failure/retry in the real Android development host. Loader, malformed
+JSON, missing/duplicate/unknown ID, wrong catalog/item version and late invalid
+record failures expose no partial reader and disable new logs. SQLite remains
+independent: history and snapshot-preserving gram edits work with no catalog;
+retry neither reopens nor resets storage. One production-host widget regression
+uses a real fresh temporary SQLite file for failure/edit/retry/log/reopen.
+Existing 40-record binding, source/qualifier, gram UI and SQLite regressions are
+retained. The generator test also rejects changed nutrients against the fixed
+manifest SHA, beyond checking names or lifecycle. No contract expansion needed.
+
+The local commit gate requires fresh execution after this revision: format of
+all tracked/new pilot Dart files excluding unrelated untracked work, both
+analyzers, focused pilot tests, full Flutter tests, Python generator tests,
+manifest validator, normal Web build, immutable baseline/data checks and
+git diff --check. Actual exits/counts are reported with the local commit;
+the initial implementation evidence below is historical, not reused as new
+completion validation. No commit is permitted on a failed gate.
+
+Normal main.dart, non-Android prototype A, SQLite schema/snapshot/profile,
+manifest/evidence/review/publication and dependencies stay unchanged. Manual
+Android acceptance on a safe target is separate and has not been performed.
+C-import and E remain unauthorized; no SQL, Supabase, import, AVD or release.
+
+## Initial local debug pilot implementation (historical validation, 2026-11-07)
+
+Owner approved [local-catalog-pilot.v1](FOOD_CATALOG_LOCAL_PILOT_V1.md), exactly
+c01-c40 from `4d3c-reviewed-v1`. Started at local master/origin master
+`a7a1faa85414e0900166c9bcaa0a40f762ae9523`, clean tracked/index state.
+`docs/ai/` and `tools/noura_ai/` were separate untracked directories and were
+left untouched. No branch, commit or remote write was performed.
+
+The Android debug host now reads a pinned, reproducible Dart projection of all
+40 records. Names/preparation, exact decimal nutrition, digests, item/catalog
+versions, source objects and original curator notes match the manifest. New
+grams start blank; per-100-g basis is explicitly not an approved serving.
+Qualifiers remain verbatim, with expandable complete provenance. No inferred
+raw/cooked, yield, edible-trim or new fit/estimate labels. Historical gram
+edits use stored basis without catalog/metadata lookup. The six-fixture memory
+prototype A, normal main.dart, SQLite schema/database/profile and dependencies
+remain unchanged.
+
+Fresh validation (process exit 0 required):
+
+- Installed Dart `--suppress-analytics --help`: exit 0; official flag documents
+  suppression for this invocation without changing analytics configuration.
+- `dart --suppress-analytics format --output=none --set-exit-if-changed`
+  over all 119 tracked Dart files plus three new Dart files: exit 0,
+  122 files, zero changes. Protected untracked directories are excluded.
+- `flutter --suppress-analytics --no-version-check analyze --no-pub`: exit 0,
+  no issues. Flutter invocations also set process-local
+  `FLUTTER_SUPPRESS_ANALYTICS=true`; no global analytics/ACL/HOME change.
+- `dart --suppress-analytics analyze` in tools/food_catalog: exit 0, no issues.
+- `flutter --suppress-analytics --no-version-check test --no-pub
+  test/features/food_logging/local_catalog_pilot_test.dart`: exit 0, 4/4.
+  Exact 40 bindings/search, real-file SQLite persist/reopen of 40 plus a prior
+  snapshot, old-basis edits, explicit-gram UI, provenance and no live lookup.
+  SQLite and widget checks are separate component tests, not device evidence.
+- `flutter --suppress-analytics --no-version-check test --no-pub`: exit 0,
+  329/329, including existing normal-entrypoint isolation, profile isolation,
+  storage-failure and historical-date regressions.
+- `python -B -m unittest discover -s tool -p 'test_local_catalog_pilot.py' -v`:
+  exit 0, 3/3; deterministic projection, LF/CRLF equivalence, changed-snapshot
+  rejection without changing the original manifest.
+- `python -B -m unittest discover -s pipeline -p 'test*.py' -v` from
+  tools/food_catalog: exit 0, 34/34.
+- `dart --suppress-analytics run bin/validate_food_catalog.dart` from
+  tools/food_catalog: exit 0, STRUCTURE VALID, errors=0, warnings=3,
+  coverage 23/10/7, RELEASE NOT_READY. All 40 remain reviewed/unpublished,
+  catalog_status curation; no lifecycle or portion-policy waiver.
+- Independent read-only Git blob/checkout check: 23/23 original baseline
+  size/SHA-256 pins match; each checkout is its pinned LF or CRLF representation.
+  No data/evidence, SQL, normal main, domain/storage, dependency or Android
+  configuration diff. Index remains empty; `git diff --check` exit 0.
+
+- `flutter --suppress-analytics --no-version-check build web --no-pub`: exit 0,
+  normal lib/main.dart build succeeded (94.9 s). Wasm dry run succeeded;
+  build warned about missing CupertinoIcons font and reported MaterialIcons
+  tree shaking. No dependency/font change was made to silence the warning.
+  A read-only normal-main import graph walk (including self-package imports)
+  reaches no development code; compiled normal Web JS has no pilot contract,
+  catalog-version or selected source marker. No manifest asset registration.
+
+No AVD/device smoke or visual accuracy claim. No SQL, development database catalog import,
+Supabase access, publication or release. B remains the accepted one-profile
+offline development slice. C-import and E require separate approval; backend
+connection first needs migration-state and saved-basis update-contract
+reconciliation described in the local contract.
+
+Changed scope: docs/FOOD_CATALOG_LOCAL_PILOT_V1.md, docs/PLAN.md,
+docs/DECISIONS.md, docs/STATUS.md; lib/development/local_catalog_pilot.dart,
+local_catalog_pilot_data.dart, android_food_development_app.dart,
+development_catalog_reader.dart; shared food_diary_page.dart presentation
+options; local_catalog_pilot_test.dart; tool/render_local_catalog_pilot.py and
+tool/test_local_catalog_pilot.py. No delivery has been performed.
+
 ## Nutrient CLI test subprocess analytics correction (2026-11-07)
 
 Owner authorized diagnosis and a separate local test-harness correction on

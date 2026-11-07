@@ -7,18 +7,43 @@ import 'package:flutter/material.dart';
 import '../application/food_diary_controller.dart';
 import '../domain/food_diary.dart';
 
+/// Display-only context for new selections; never used to refresh saved basis.
+class FoodCatalogPresentation {
+  const FoodCatalogPresentation({
+    this.notice = 'DEVELOPMENT FIXTURE · unpublished historical starter subset',
+    this.itemLabel = 'Development fixture',
+    this.emptyMessage = 'No fixture match. Try another name or preparation.',
+    this.initialGrams = '100',
+    this.qualifier,
+    this.describe,
+  });
+
+  final String notice;
+  final String itemLabel;
+  final String emptyMessage;
+  final String initialGrams;
+  final String Function(FoodBasis)? qualifier;
+  final String Function(FoodBasis)? describe;
+}
+
 class FoodDiaryPage extends StatefulWidget {
   const FoodDiaryPage({
     super.key,
     required this.repository,
     required this.catalog,
     required this.storageNotice,
+    this.catalogPresentation = const FoodCatalogPresentation(),
+    this.catalogError,
+    this.onRetryCatalog,
     this.clock,
   });
 
   final DiaryRepository repository;
-  final CatalogReader catalog;
+  final CatalogReader? catalog;
+  final String? catalogError;
+  final VoidCallback? onRetryCatalog;
   final String storageNotice;
+  final FoodCatalogPresentation catalogPresentation;
   final DateTime Function()? clock;
 
   @override
@@ -53,6 +78,17 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
             padding: const EdgeInsets.all(20),
             children: [
               Text(widget.storageNotice, key: const Key('storage-notice')),
+              if (widget.catalogError != null) ...[
+                Text(
+                  widget.catalogError!,
+                  key: const Key('catalog-load-error'),
+                ),
+                TextButton(
+                  key: const Key('retry-catalog'),
+                  onPressed: widget.onRetryCatalog,
+                  child: const Text('Retry catalog'),
+                ),
+              ],
               const SizedBox(height: 16),
               Row(
                 children: [
@@ -79,6 +115,7 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
                 key: const Key('add-food'),
                 onPressed:
                     controller.saving ||
+                        widget.catalog == null ||
                         controller.loading ||
                         controller.error != null
                     ? null
@@ -193,6 +230,7 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
         builder: (_) => FoodEntryPage(
           controller: controller,
           catalog: widget.catalog,
+          catalogPresentation: widget.catalogPresentation,
           existing: entry,
         ),
       ),
@@ -247,10 +285,12 @@ class FoodEntryPage extends StatefulWidget {
     super.key,
     required this.controller,
     required this.catalog,
+    this.catalogPresentation = const FoodCatalogPresentation(),
     this.existing,
   });
   final FoodDiaryController controller;
-  final CatalogReader catalog;
+  final CatalogReader? catalog;
+  final FoodCatalogPresentation catalogPresentation;
   final DiaryEntry? existing;
 
   @override
@@ -278,7 +318,9 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
     selected = entry?.food;
     meal = entry?.meal ?? 'Meal 1';
     date = entry?.date ?? widget.controller.date;
-    grams = TextEditingController(text: entry?.grams.decimal ?? '100');
+    grams = TextEditingController(
+      text: entry?.grams.decimal ?? widget.catalogPresentation.initialGrams,
+    );
     if (entry == null) unawaited(_search());
   }
 
@@ -298,7 +340,7 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
       searchError = null;
     });
     try {
-      final found = await widget.catalog.search(query.text);
+      final found = await widget.catalog!.search(query.text);
       if (!mounted || current != generation) return;
       setState(() {
         results = found;
@@ -351,9 +393,7 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                const Text(
-                  'DEVELOPMENT FIXTURE · unpublished historical starter subset',
-                ),
+                Text(widget.catalogPresentation.notice),
                 const SizedBox(height: 16),
                 if (dateError != null)
                   Text(dateError, key: const Key('diary-date-error')),
@@ -388,9 +428,9 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
                     ),
                   ],
                   if (!loading && searchError == null && results.isEmpty)
-                    const Text(
-                      'No fixture match. Try another name or preparation.',
-                      key: Key('search-empty'),
+                    Text(
+                      widget.catalogPresentation.emptyMessage,
+                      key: const Key('search-empty'),
                     ),
                   if (!loading && searchError == null)
                     for (final food in results)
@@ -399,7 +439,7 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
                           key: ValueKey('food-${food.key}'),
                           title: Text(food.name),
                           subtitle: Text(
-                            '${food.preparation}\nDevelopment fixture · '
+                            '${food.preparation}\n${widget.catalogPresentation.itemLabel} · '
                             '${food.per100g.values['kcal']!.display(0)} kcal / 100 g',
                           ),
                           isThreeLine: true,
@@ -414,10 +454,27 @@ class _FoodEntryPageState extends State<FoodEntryPage> {
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   Text(selected!.preparation),
+                  if (widget.existing == null &&
+                      widget.catalogPresentation.qualifier != null)
+                    Text(
+                      widget.catalogPresentation.qualifier!(selected!),
+                      key: const Key('catalog-qualifier'),
+                    ),
                   Text(
                     'Source: ${(jsonDecode(selected!.provenanceJson) as Map)['reference']} · '
                     '${selected!.catalogVersion} / item ${selected!.itemVersion}',
                   ),
+                  if (widget.existing == null &&
+                      widget.catalogPresentation.describe != null)
+                    ExpansionTile(
+                      key: const Key('catalog-source-details'),
+                      title: const Text('Source qualifier and provenance'),
+                      children: [
+                        SelectableText(
+                          widget.catalogPresentation.describe!(selected!),
+                        ),
+                      ],
+                    ),
                   if (widget.existing != null)
                     const Text(
                       'Gram edits use this saved basis and version, even if the catalog changes.',
