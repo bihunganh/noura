@@ -85,7 +85,10 @@ can report zero active members before those process handles signal; a regression
 covers that ordering rather than treating accounting alone as sufficient.
 Edits bind to the preimage hashes actually sent, then to current file bytes.
 Checks and reviewer source snapshots bind to one fingerprint; snapshot metadata
-and diff hash are retained with the check results. The exact original task bytes
+and diff hash are retained with the check results. The index guard binds staged
+content plus entry modes, blob IDs, stages and assume-unchanged/skip-worktree
+tracking flags (`git ls-files --stage -v -z`), rather than Git's refreshable
+stat/performance cache bytes. The exact original task bytes
 are archived as task.raw.json and must match task_hash.
 After each model/check boundary, the runner rereads the raw task, normalized
 task and current checkpoint against its in-memory expected records. Normalized

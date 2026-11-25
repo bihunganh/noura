@@ -432,7 +432,8 @@ def state(repo):
     return {'branch': git(repo, 'branch', '--show-current').decode().strip(),
             'head': git(repo, 'rev-parse', 'HEAD').decode().strip(),
             'status': git(repo, 'status', '--porcelain=v1', '--untracked-files=all').decode('utf-8'),
-            'index_digest': digest(git(repo, 'diff', '--cached', '--binary', '--no-ext-diff'))}
+            'index_digest': digest(git(repo, 'diff', '--cached', '--binary', '--no-ext-diff')
+                                   + b'\0' + git(repo, 'ls-files', '--stage', '-v', '-z'))}
 
 
 def fingerprint(repo):

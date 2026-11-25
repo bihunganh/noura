@@ -39,7 +39,7 @@
         "test*.py",
         "-v"
       ],
-      "timeout_seconds": 300
+      "timeout_seconds": 420
     },
     {
       "id": "diff-check",

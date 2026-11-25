@@ -280,6 +280,24 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertFalse((self.root / 'runs').exists())
 
+    def test_index_tracking_flags_cannot_hide_a_metadata_only_change(self):
+        for flag in ('--assume-unchanged', '--skip-worktree'):
+            with self.subTest(flag=flag):
+                self.git('update-index', '--no-assume-unchanged', 'lib/feature.txt')
+                self.git('update-index', '--no-skip-worktree', 'lib/feature.txt')
+                self.calls.clear()
+                staged_before = self.git('diff', '--cached', '--binary', '--no-ext-diff')
+                bytes_before = (self.repo / 'lib/feature.txt').read_bytes()
+                def worker(*args):
+                    value = self.fake_agent(*args)
+                    self.git('update-index', flag, 'lib/feature.txt')
+                    self.assertEqual(self.git('diff', '--cached', '--binary', '--no-ext-diff'), staged_before)
+                    self.assertEqual((self.repo / 'lib/feature.txt').read_bytes(), bytes_before)
+                    return value
+                with self.assertRaisesRegex(r.Blocked, 'index'):
+                    self.execute(agent_fn=worker)
+                self.assertEqual([c[0] for c in self.calls], ['developer'])
+
     def test_expiry_during_final_source_verification_cannot_finalize_accepted(self):
         reviewer_returned = False
         original_hash = r.fingerprint_hash
