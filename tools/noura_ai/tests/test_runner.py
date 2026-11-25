@@ -280,6 +280,30 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertFalse((self.root / 'runs').exists())
 
+    def test_expiry_during_final_source_verification_cannot_finalize_accepted(self):
+        reviewer_returned = False
+        original_hash = r.fingerprint_hash
+        def worker(*args):
+            nonlocal reviewer_returned
+            value = self.fake_agent(*args)
+            if args[3] == 'reviewer':
+                reviewer_returned = True
+            return value
+        def final_hash(source):
+            value = original_hash(source)
+            if reviewer_returned:
+                # The last source verification returns matching bytes, but its
+                # work consumed the remaining budget after the last file check.
+                r._ROUND_DEADLINE.set(r.time.monotonic() - 1)
+            return value
+        with patch.object(r, 'fingerprint_hash', side_effect=final_hash):
+            with self.assertRaisesRegex(r.Blocked, 'Round execution deadline exceeded'):
+                self.execute(agent_fn=worker)
+        self.assertEqual([c[0] for c in self.calls], ['developer', 'reviewer'])
+        checkpoint = json.loads(next((self.root / 'runs').glob('*/checkpoint.json')).read_text())
+        self.assertEqual(checkpoint['status'], 'BLOCKED')
+        self.assertNotEqual(checkpoint.get('phase'), 'finished')
+
     def test_allowed_directory_cannot_admit_a_change_omitted_from_review_context(self):
         self.task['allowed_paths'] = ['lib/**']
         self.save_task()

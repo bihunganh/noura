@@ -728,6 +728,7 @@ def _execute(repo, task_path, mode, root, agent_timeout, agent_fn, checks_fn):
         before = fingerprint(repo)
         collect_context(repo, task['context_paths'])
         if mode == 'Preflight':
+            check_round_budget()
             return {'status': 'PREFLIGHT_PASS', 'task_id': task['task_id'], 'task_hash': task_hash,
                     'baseline': baseline, 'note': 'No agent launched and no acceptance implied'}
         codex = shutil.which('codex')
@@ -833,6 +834,7 @@ def _execute(repo, task_path, mode, root, agent_timeout, agent_fn, checks_fn):
             summary['changed_paths'] = verify_scope(repo, baseline, before, task, selected, task_path, task_hash)
             if summary['status'] == 'ACCEPTED' and fingerprint_hash(fingerprint(repo)) != entry['checked_source_hash']:
                 raise Blocked('Accepted source changed after the verified reviewer snapshot')
+            check_round_budget()
             summary['phase'] = 'finished'
         except BaseException as error:
             if isinstance(error, CleanupBlocked):

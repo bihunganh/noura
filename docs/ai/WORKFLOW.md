@@ -105,6 +105,9 @@ Stream setup and suspended-process startup consume the work budget; expiry befor
 resume is checked immediately before ResumeThread after thread discovery and
 identity verification. The root wait receives only time remaining. These are
 cooperative checks before native calls, not kernel-call preemption guarantees.
+The final work-budget check follows accepted-source verification and precedes
+the finished decision. Checkpoint persistence and cleanup then record/settle that
+decision; the budget is not a preemption guarantee for a stalled filesystem call.
 Read-only permissions and disabled shell are technical settings. Other tool use
 is forbidden by the snapshot-only policy; any non-message/reasoning item rejects
 acceptance. V2 does not certify that every possible other tool is absent, or
