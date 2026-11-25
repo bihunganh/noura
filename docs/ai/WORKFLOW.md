@@ -86,7 +86,9 @@ Checks and reviewer source snapshots bind to one fingerprint; snapshot metadata
 and diff hash are retained with the check results. The exact original task bytes
 are archived as task.raw.json and must match task_hash.
 After each model/check boundary, the runner rereads the raw task, normalized
-task and current checkpoint against its in-memory expected records. Unexpected
+task and current checkpoint against its in-memory expected records. Normalized
+records use deterministic UTF-8/LF serialization and exact byte comparison,
+so boolean/integer/float substitutions cannot pass through Python coercion. Unexpected
 changes stop the run with a BLOCKED checkpoint. This detects changes during the
 run; these local files are not tamper-proof storage after the process exits.
 

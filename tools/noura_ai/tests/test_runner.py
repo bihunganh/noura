@@ -47,6 +47,35 @@ def report(task, role, status='PASS', result='PASS'):
 
 
 class SchemaTests(unittest.TestCase):
+    def test_frozen_records_reject_boolean_number_and_format_substitution(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task = sample()
+            raw = json.dumps(task).encode('utf-8')
+            (root / 'task.raw.json').write_bytes(raw)
+            summary = {'status': 'IN_PROGRESS', 'exit_code': 0, 'owner_approved': True}
+            for name, field, value in (
+                    ('task.snapshot.json', 'owner_approved', 1),
+                    ('task.snapshot.json', 'round_timeout_seconds', 1800.0),
+                    ('checkpoint.json', 'owner_approved', 1),
+                    ('checkpoint.json', 'exit_code', False),
+                    ('checkpoint.json', 'exit_code', 0.0)):
+                with self.subTest(name=name, field=field, value=value):
+                    r.write_json(root / 'task.snapshot.json', task)
+                    r.write_json(root / 'checkpoint.json', summary)
+                    r.verify_run_records(root, task, r.digest(raw), summary)
+                    changed_record = r.read_json(root / name)
+                    changed_record[field] = value
+                    r.write_json(root / name, changed_record)
+                    with self.assertRaisesRegex(r.Blocked, 'Frozen run records changed'):
+                        r.verify_run_records(root, task, r.digest(raw), summary)
+            r.write_json(root / 'task.snapshot.json', task)
+            r.write_json(root / 'checkpoint.json', summary)
+            checkpoint = root / 'checkpoint.json'
+            checkpoint.write_bytes(checkpoint.read_bytes().replace(b'\n', b'\r\n'))
+            with self.assertRaisesRegex(r.Blocked, 'Frozen run records changed'):
+                r.verify_run_records(root, task, r.digest(raw), summary)
+
     def test_supervisor_startup_consumes_budget_before_resume_and_wait(self):
         for ticks, expected_waits, resumes, launches in (
                 ([100, 101, 103, 104], [1, 5.0], 1, 1),

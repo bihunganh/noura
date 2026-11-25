@@ -89,10 +89,14 @@ def read_json(path, raw=None):
         raise Blocked(f'Cannot read valid JSON: {path}') from error
 
 
+def json_record_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode('utf-8')
+
+
 def write_json(path, value):
     path = Path(path)
     temporary = path.with_suffix(path.suffix + '.tmp')
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    temporary.write_bytes(json_record_bytes(value))
     os.replace(temporary, path)
 
 
@@ -679,8 +683,8 @@ def verify_run_records(run_dir, task, task_hash, summary):
     """Detect changes to frozen run records across child/check execution."""
     run_dir = Path(run_dir)
     if (digest((run_dir / 'task.raw.json').read_bytes()) != task_hash
-            or read_json(run_dir / 'task.snapshot.json') != task
-            or read_json(run_dir / 'checkpoint.json') != summary):
+            or (run_dir / 'task.snapshot.json').read_bytes() != json_record_bytes(task)
+            or (run_dir / 'checkpoint.json').read_bytes() != json_record_bytes(summary)):
         raise Blocked('Frozen run records changed during execution')
 
 
