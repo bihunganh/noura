@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "task_id": "NOURA-REPLACE-WITH-SCOPED-TASK",
+  "status": "READY",
+  "mode_now": "IMPLEMENT",
+  "risk_level": "MEDIUM",
+  "owner_approved": false,
+  "approval_note": "Replace with the actual owner instruction authorizing this exact scope; do not invent approval.",
+  "expected_branch": "feat/replace-with-task-branch",
+  "expected_head": "0000000000000000000000000000000000000000",
+  "objective": "Replace with one bounded observable outcome",
+  "allowed_paths": [
+    "lib/features/replace-with-feature/example.dart",
+    "test/features/replace-with-feature/example_test.dart"
+  ],
+  "criteria": [
+    {
+      "id": "behavior",
+      "description": "Replace with observable expected behavior and evidence"
+    }
+  ],
+  "checks": [
+    {
+      "id": "format",
+      "argv": [
+        "dart",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "timeout_seconds": 180
+    },
+    {
+      "id": "analyze",
+      "argv": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "id": "flutter-tests",
+      "argv": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "id": "web-build",
+      "argv": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "id": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ],
+      "timeout_seconds": 60
+    }
+  ],
+  "max_fix_rounds": 1,
+  "context_paths": [
+    "AGENTS.md",
+    "docs/PRODUCT_SPEC.md",
+    "lib/features/replace-with-feature/example.dart",
+    "test/features/replace-with-feature/example_test.dart"
+  ],
+  "validation_profile": "trusted_local",
+  "round_timeout_seconds": 1800
+}

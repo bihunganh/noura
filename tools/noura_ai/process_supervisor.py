@@ -1,0 +1,407 @@
+"""Windows 11 owned-process lifetime supervision; no shell or taskkill fallback.
+
+An unnamed Job Object owns a child before its initial thread is resumed. All
+remaining job members are terminated and ActiveProcesses must reach zero before
+run_owned returns, even when the original process exited successfully. A caller
+must retain its repository lock on CleanupFailure. This is lifecycle management,
+not a replacement for the agent's filesystem/network permissions.
+
+Primary API references (Microsoft Learn):
+https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-createjobobjectw
+https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject
+https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-queryinformationjobobject
+https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject
+https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first
+https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-resumethread
+"""
+from __future__ import annotations
+
+import ctypes
+import math
+import os
+import subprocess
+import time
+
+
+class SupervisionError(RuntimeError):
+    """The owned subprocess could not run safely or exceeded its time limit."""
+
+
+class CleanupFailure(SupervisionError):
+    """Quiescence was not proven; the caller must preserve its repository lock."""
+
+
+CLEANUP_SECONDS = 5.0
+CREATE_SUSPENDED = 0x00000004
+CREATE_NEW_PROCESS_GROUP = 0x00000200
+CREATE_NO_WINDOW = 0x08000000
+JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE = 0x00002000
+JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS = 9
+JOB_OBJECT_BASIC_ACCOUNTING_INFORMATION_CLASS = 1
+JOB_OBJECT_BASIC_PROCESS_ID_LIST_CLASS = 3
+TH32CS_SNAPTHREAD = 0x00000004
+THREAD_SUSPEND_RESUME = 0x0002
+THREAD_QUERY_LIMITED_INFORMATION = 0x0800
+PROCESS_TERMINATE = 0x0001
+PROCESS_SET_QUOTA = 0x0100
+PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+ERROR_NO_MORE_FILES = 18
+ERROR_MORE_DATA = 234
+ERROR_INVALID_PARAMETER = 87
+SYNCHRONIZE = 0x00100000
+WAIT_OBJECT_0 = 0
+WAIT_TIMEOUT = 258
+
+# Fixed-width Windows ABI types (not platform c_long aliases).
+DWORD = ctypes.c_uint32
+LONG = ctypes.c_int32
+BOOL = ctypes.c_int32
+HANDLE = ctypes.c_void_p
+SIZE_T = ctypes.c_size_t
+LARGE_INTEGER = ctypes.c_int64
+ULONGLONG = ctypes.c_uint64
+INVALID_HANDLE_VALUE = ctypes.c_void_p(-1).value
+
+
+class JOBOBJECT_BASIC_LIMIT_INFORMATION(ctypes.Structure):
+    _fields_ = [
+        ('PerProcessUserTimeLimit', LARGE_INTEGER),
+        ('PerJobUserTimeLimit', LARGE_INTEGER),
+        ('LimitFlags', DWORD),
+        ('MinimumWorkingSetSize', SIZE_T),
+        ('MaximumWorkingSetSize', SIZE_T),
+        ('ActiveProcessLimit', DWORD),
+        ('Affinity', SIZE_T),
+        ('PriorityClass', DWORD),
+        ('SchedulingClass', DWORD),
+    ]
+
+
+class IO_COUNTERS(ctypes.Structure):
+    _fields_ = [(name, ULONGLONG) for name in (
+        'ReadOperationCount', 'WriteOperationCount', 'OtherOperationCount',
+        'ReadTransferCount', 'WriteTransferCount', 'OtherTransferCount')]
+
+
+class JOBOBJECT_EXTENDED_LIMIT_INFORMATION(ctypes.Structure):
+    _fields_ = [
+        ('BasicLimitInformation', JOBOBJECT_BASIC_LIMIT_INFORMATION),
+        ('IoInfo', IO_COUNTERS),
+        ('ProcessMemoryLimit', SIZE_T),
+        ('JobMemoryLimit', SIZE_T),
+        ('PeakProcessMemoryUsed', SIZE_T),
+        ('PeakJobMemoryUsed', SIZE_T),
+    ]
+
+
+class JOBOBJECT_BASIC_ACCOUNTING_INFORMATION(ctypes.Structure):
+    _fields_ = [
+        ('TotalUserTime', LARGE_INTEGER), ('TotalKernelTime', LARGE_INTEGER),
+        ('ThisPeriodTotalUserTime', LARGE_INTEGER), ('ThisPeriodTotalKernelTime', LARGE_INTEGER),
+        ('TotalPageFaultCount', DWORD), ('TotalProcesses', DWORD),
+        ('ActiveProcesses', DWORD), ('TotalTerminatedProcesses', DWORD),
+    ]
+
+
+class THREADENTRY32(ctypes.Structure):
+    _fields_ = [
+        ('dwSize', DWORD), ('cntUsage', DWORD), ('th32ThreadID', DWORD),
+        ('th32OwnerProcessID', DWORD), ('tpBasePri', LONG), ('tpDeltaPri', LONG),
+        ('dwFlags', DWORD),
+    ]
+
+
+def _windows_api():
+    if os.name != 'nt':
+        raise SupervisionError('Owned Job Object supervision requires Windows 11; no weaker fallback is enabled')
+    api = ctypes.WinDLL('kernel32', use_last_error=True)
+    signatures = {
+        'CreateJobObjectW': ([ctypes.c_void_p, ctypes.c_wchar_p], HANDLE),
+        'SetInformationJobObject': ([HANDLE, ctypes.c_int, ctypes.c_void_p, DWORD], BOOL),
+        'AssignProcessToJobObject': ([HANDLE, HANDLE], BOOL),
+        'QueryInformationJobObject': ([HANDLE, ctypes.c_int, ctypes.c_void_p, DWORD, ctypes.POINTER(DWORD)], BOOL),
+        'TerminateJobObject': ([HANDLE, DWORD], BOOL),
+        'CloseHandle': ([HANDLE], BOOL),
+        'OpenProcess': ([DWORD, BOOL, DWORD], HANDLE),
+        'IsProcessInJob': ([HANDLE, HANDLE, ctypes.POINTER(BOOL)], BOOL),
+        'WaitForSingleObject': ([HANDLE, DWORD], DWORD),
+        'CreateToolhelp32Snapshot': ([DWORD, DWORD], HANDLE),
+        'Thread32First': ([HANDLE, ctypes.POINTER(THREADENTRY32)], BOOL),
+        'Thread32Next': ([HANDLE, ctypes.POINTER(THREADENTRY32)], BOOL),
+        'OpenThread': ([DWORD, BOOL, DWORD], HANDLE),
+        'GetProcessIdOfThread': ([HANDLE], DWORD),
+        'ResumeThread': ([HANDLE], DWORD),
+    }
+    for name, (arguments, result) in signatures.items():
+        function = getattr(api, name)
+        function.argtypes = arguments
+        function.restype = result
+    return api
+
+
+def _failure(operation, error_type=SupervisionError):
+    code = ctypes.get_last_error()
+    return error_type(f'{operation} failed with Windows error {code}')
+
+
+class Job:
+    """One private, noninheritable job. No breakaway or UI exceptions are set."""
+
+    def __init__(self, api=None):
+        self.api = api if api is not None else _windows_api()
+        self.handle = self.api.CreateJobObjectW(None, None)
+        self.assigned_pid = None
+        if not self.handle:
+            raise _failure('CreateJobObjectW')
+        limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+        if not self.api.SetInformationJobObject(
+                self.handle, JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS,
+                ctypes.byref(limits), ctypes.sizeof(limits)):
+            error = _failure('SetInformationJobObject')
+            self.close()
+            raise error
+
+    def assign(self, process):
+        if self.assigned_pid is not None:
+            raise SupervisionError('Job already has an assigned root process')
+        process_handle = self.api.OpenProcess(
+            PROCESS_TERMINATE | PROCESS_SET_QUOTA | PROCESS_QUERY_LIMITED_INFORMATION,
+            False, process.pid)
+        if not process_handle:
+            raise _failure('OpenProcess for suspended owned child')
+        try:
+            if not self.api.AssignProcessToJobObject(self.handle, process_handle):
+                raise _failure('AssignProcessToJobObject')
+            self.assigned_pid = process.pid
+        finally:
+            if not self.api.CloseHandle(process_handle):
+                raise _failure('CloseHandle owned-process inspection handle')
+
+    def resume(self, process, work_deadline):
+        if self.assigned_pid != process.pid:
+            raise SupervisionError('Cannot resume a process before owned-job assignment')
+        snapshot = self.api.CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0)
+        if snapshot in (None, INVALID_HANDLE_VALUE):
+            raise _failure('CreateToolhelp32Snapshot')
+        threads = []
+        try:
+            entry = THREADENTRY32()
+            entry.dwSize = ctypes.sizeof(entry)
+            found = self.api.Thread32First(snapshot, ctypes.byref(entry))
+            if not found:
+                raise _failure('Thread32First')
+            while found:
+                if entry.th32OwnerProcessID == process.pid:
+                    threads.append(entry.th32ThreadID)
+                entry.dwSize = ctypes.sizeof(entry)
+                found = self.api.Thread32Next(snapshot, ctypes.byref(entry))
+            if ctypes.get_last_error() != ERROR_NO_MORE_FILES:
+                raise _failure('Thread32Next')
+        finally:
+            if not self.api.CloseHandle(snapshot):
+                raise _failure('CloseHandle thread snapshot')
+        # CREATE_SUSPENDED permits no user startup code; ambiguity fails closed.
+        if len(threads) != 1:
+            raise SupervisionError('Cannot uniquely identify the suspended initial thread')
+        thread = self.api.OpenThread(THREAD_SUSPEND_RESUME | THREAD_QUERY_LIMITED_INFORMATION,
+                                     False, threads[0])
+        if not thread:
+            raise _failure('OpenThread')
+        try:
+            if self.api.GetProcessIdOfThread(thread) != process.pid:
+                raise SupervisionError('Initial thread identity changed')
+            if time.monotonic() >= work_deadline:
+                raise subprocess.TimeoutExpired(process.args, 0)
+            previous_count = self.api.ResumeThread(thread)
+            if previous_count == 0xFFFFFFFF:
+                raise _failure('ResumeThread')
+            if previous_count != 1:
+                raise SupervisionError('Unexpected initial thread suspension count')
+        finally:
+            if not self.api.CloseHandle(thread):
+                raise _failure('CloseHandle initial thread')
+
+    def active_processes(self):
+        if not self.handle:
+            raise CleanupFailure('Cannot prove quiescence after job handle closure')
+        accounting = JOBOBJECT_BASIC_ACCOUNTING_INFORMATION()
+        returned = DWORD()
+        if not self.api.QueryInformationJobObject(
+                self.handle, JOB_OBJECT_BASIC_ACCOUNTING_INFORMATION_CLASS,
+                ctypes.byref(accounting), ctypes.sizeof(accounting), ctypes.byref(returned)):
+            raise _failure('QueryInformationJobObject', CleanupFailure)
+        if returned.value != ctypes.sizeof(accounting):
+            raise CleanupFailure('Job accounting response has an unexpected size')
+        return accounting.ActiveProcesses
+
+    def wait_empty(self, timeout=CLEANUP_SECONDS, *, clock=time.monotonic, sleep=time.sleep):
+        if not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
+            raise CleanupFailure('Cleanup deadline must be positive and finite')
+        deadline = clock() + timeout
+        while True:
+            if self.active_processes() == 0:
+                return
+            remaining = deadline - clock()
+            if remaining <= 0:
+                raise CleanupFailure('Owned descendants did not quiesce before cleanup deadline')
+            sleep(min(0.02, remaining))
+
+    def terminate_and_wait(self, timeout=CLEANUP_SECONDS):
+        if not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
+            raise CleanupFailure('Cleanup deadline must be positive and finite')
+        deadline = time.monotonic() + timeout
+        retained = {}
+        try:
+            self._retain_members(retained, deadline)
+            if self.active_processes() != 0:
+                if not self.api.TerminateJobObject(self.handle, 1):
+                    raise _failure('TerminateJobObject', CleanupFailure)
+            # Also capture members still visible after termination was requested.
+            self._retain_members(retained, deadline)
+            for handle in retained.values():
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise CleanupFailure('Owned process handles exceeded cleanup deadline')
+                result = self.api.WaitForSingleObject(handle, max(1, math.ceil(remaining * 1000)))
+                if result == WAIT_TIMEOUT:
+                    raise CleanupFailure('Owned process did not signal termination before cleanup deadline')
+                if result != WAIT_OBJECT_0:
+                    raise _failure('WaitForSingleObject owned process', CleanupFailure)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise CleanupFailure('Job accounting verification exceeded cleanup deadline')
+            self.wait_empty(remaining)
+        finally:
+            close_failed = False
+            for handle in retained.values():
+                if not self.api.CloseHandle(handle):
+                    close_failed = True
+            if close_failed:
+                raise CleanupFailure('Cannot close retained owned-process handles')
+
+    def process_ids(self, deadline):
+        """Read the variable-length JobObjectBasicProcessIdList without truncation."""
+        capacity = 64
+        while time.monotonic() < deadline:
+            buffer = ctypes.create_string_buffer(8 + capacity * ctypes.sizeof(SIZE_T))
+            returned = DWORD()
+            success = self.api.QueryInformationJobObject(
+                self.handle, JOB_OBJECT_BASIC_PROCESS_ID_LIST_CLASS,
+                buffer, ctypes.sizeof(buffer), ctypes.byref(returned))
+            error = ctypes.get_last_error() if not success else 0
+            assigned, count = (DWORD * 2).from_buffer(buffer)
+            if success and count <= capacity and count >= assigned:
+                return [int(pid) for pid in (SIZE_T * count).from_buffer(buffer, 8)]
+            if not success and error != ERROR_MORE_DATA:
+                raise _failure('QueryInformationJobObject process IDs', CleanupFailure)
+            capacity = max(capacity * 2, assigned + 16)
+            if capacity > 65536:
+                raise CleanupFailure('Owned job process list exceeds supported bound')
+        raise CleanupFailure('Owned process enumeration exceeded cleanup deadline')
+
+    def _retain_members(self, retained, deadline):
+        for pid in self.process_ids(deadline):
+            if pid in retained:
+                continue
+            if time.monotonic() >= deadline:
+                raise CleanupFailure('Owned handle capture exceeded cleanup deadline')
+            handle = self.api.OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+            if not handle:
+                if ctypes.get_last_error() == ERROR_INVALID_PARAMETER:
+                    continue  # Process object no longer exists, so no thread can run.
+                raise _failure('OpenProcess owned job member', CleanupFailure)
+            keep = False
+            try:
+                member = BOOL()
+                if not self.api.IsProcessInJob(handle, self.handle, ctypes.byref(member)):
+                    raise _failure('IsProcessInJob retained member', CleanupFailure)
+                if not member.value:
+                    # A PID can disappear/reuse between enumeration and opening.
+                    # Never terminate an unrelated process; ambiguous live identity
+                    # fails closed instead of accepting an accounting-only result.
+                    if self.api.WaitForSingleObject(handle, 0) != WAIT_OBJECT_0:
+                        raise CleanupFailure('Enumerated process identity/job membership changed')
+                    continue
+                retained[pid] = handle
+                keep = True
+            finally:
+                if not keep and not self.api.CloseHandle(handle):
+                    raise CleanupFailure('Cannot close inspected process handle')
+
+    def close(self):
+        if self.handle:
+            handle, self.handle = self.handle, None
+            if not self.api.CloseHandle(handle):
+                raise _failure('CloseHandle owned job', CleanupFailure)
+
+
+def run_owned(argv, cwd, stdout, stderr, stdin, timeout):
+    """Return root exit code only after all owned processes have stopped.
+
+    Streams must be open files or DEVNULL, never captured PIPEs. Timeout raises
+    SupervisionError after proven cleanup. CleanupFailure always takes priority
+    over a root success, timeout or cancellation because mutation may continue.
+    """
+    work_started = time.monotonic()
+    if any(stream == subprocess.PIPE for stream in (stdout, stderr, stdin)):
+        raise SupervisionError('Owned supervision requires file streams, not captured pipes')
+    if not isinstance(argv, (list, tuple)) or not argv:
+        raise SupervisionError('Owned supervision requires an argument vector')
+    if (not isinstance(timeout, (int, float)) or isinstance(timeout, bool)
+            or not math.isfinite(timeout) or timeout <= 0):
+        raise SupervisionError('Owned subprocess requires a positive finite timeout')
+    work_deadline = work_started + timeout
+    job = Job()
+    process = None
+    result = None
+    pending_error = None
+    cleanup_error = None
+    try:
+        try:
+            if time.monotonic() >= work_deadline:
+                raise subprocess.TimeoutExpired(argv, timeout)
+            process = subprocess.Popen(
+                argv, cwd=cwd, stdin=stdin, stdout=stdout, stderr=stderr,
+                shell=False, close_fds=True,
+                creationflags=CREATE_SUSPENDED | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW)
+            job.assign(process)
+            if work_deadline - time.monotonic() <= 0:
+                raise subprocess.TimeoutExpired(argv, timeout)
+            job.resume(process, work_deadline)
+            remaining = work_deadline - time.monotonic()
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired(argv, timeout)
+            result = process.wait(timeout=remaining)
+        except BaseException as error:
+            pending_error = error
+    finally:
+        try:
+            if process is not None and job.assigned_pid is None:
+                # Assignment failed before any initial user code could run. Stop
+                # the suspended root explicitly; it is not yet owned by the job.
+                if process.poll() is None:
+                    process.kill()
+                process.wait(timeout=CLEANUP_SECONDS)
+            job.terminate_and_wait(CLEANUP_SECONDS)
+            if process is not None:
+                process.wait(timeout=CLEANUP_SECONDS)
+        except BaseException as error:
+            cleanup_error = error
+        finally:
+            try:
+                job.close()  # KILL_ON_JOB_CLOSE is a final fail-closed safety net.
+            except BaseException as error:
+                cleanup_error = cleanup_error or error
+    if cleanup_error is not None:
+        owned_pid = process.pid if process is not None else None
+        failure = CleanupFailure(f'Owned process cleanup could not be proven (owned PID {owned_pid}): {cleanup_error}')
+        failure.owned_pid = owned_pid
+        raise failure from cleanup_error
+    if pending_error is not None:
+        if isinstance(pending_error, subprocess.TimeoutExpired):
+            raise SupervisionError('Owned subprocess exceeded its time limit; job is quiescent') from pending_error
+        if isinstance(pending_error, OSError):
+            raise SupervisionError('Owned subprocess could not start safely: ' + str(pending_error)) from pending_error
+        raise pending_error
+    return result

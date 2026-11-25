@@ -1,5 +1,24 @@
 # Implementation Plan
 
+## Active task: AI workflow v2 and thesis reconciliation (2026-11-22)
+
+Owner accepted the takeover audit and authorized starting work. Implement a
+bounded developer/reviewer workflow and align plans with the approved
+[graduation scope](THESIS_SCOPE_V2.md), approximately February 2027. Preserve the
+existing app, calculation/catalog contracts, backend and emulator data. Use a
+separate task branch from pilot checkpoint `0f19d0b`.
+
+Deliver strict machine-readable task/report binding, mode/approval/base/scope
+checks, separate sessions, deterministic check outcomes, bounded fix rounds,
+exclusive writer locking and external checkpoints. Validate negative paths and
+exercise a real read-only two-session task. No automatic backlog progression,
+merge/push, migrations/import/publication or AVD mutation in this task.
+
+The local catalog pilot below is implemented at `0f19d0b`; its manual Android
+acceptance remains pending. Older headings below record previous work, not
+additional active tasks. `docs/ai/CURRENT_TASK.json` governs runner execution;
+the owner's latest direct scope decision remains the source of authorization.
+
 ## Current task: local catalog pilot v1 (2026-11-07)
 
 Owner approved the versioned [local debug contract](FOOD_CATALOG_LOCAL_PILOT_V1.md)

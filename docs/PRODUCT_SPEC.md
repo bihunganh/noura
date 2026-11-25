@@ -1,5 +1,21 @@
 # Product Specification
 
+## Current authority: approved graduation scope (2026-11-22)
+
+The owner confirmed that the university-approved proposal is the delivery scope,
+with submission approximately February 2027. [THESIS_SCOPE_V2.md](THESIS_SCOPE_V2.md)
+is the current scope and acceptance map. It supersedes the English-only,
+nutrition-only MVP priority and November 2026 deadline below. Those sections
+remain historical context; they must not exclude the approved workout, body
+progress, goal-phase, Progress Review or cross-module AI work from planning.
+The graduation UI targets Vietnamese and kg/g/kcal. International foods remain
+valid catalog coverage. Android is the primary delivery platform, using an
+emulator for development acceptance; Web supports iteration.
+
+This changes planning, not implementation claims or authorization for database,
+security, catalog publication or release operations. Existing food/calculation
+contracts remain in force until separately reviewed amendments.
+
 ## Vision and users
 
 NOURA is an English-language health and fitness companion for international users who want practical nutrition awareness and understandable progress feedback without clinical or extreme bodybuilding language. Vietnamese food coverage is a product differentiator, not the complete scope of the food database.

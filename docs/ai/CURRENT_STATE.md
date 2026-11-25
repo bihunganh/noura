@@ -1,0 +1,65 @@
+# Current state — 2026-11-25
+
+## Owner decisions
+
+Approved thesis is the priority; submission approximately February 2027;
+Vietnamese graduation UI; separate developer/reviewer sessions. Owner accepted
+the takeover audit and authorized building workflow v2. Supabase running and
+Android emulator use are owner-reported, not a fresh remote/native verification.
+
+## Resume evidence — 2026-11-25
+
+The November 23 current-source audit did not settle: its reviewer launch hit
+the authenticated CLI usage limit. Do not call that run accepted. The separate
+real edit fixture did finish ACCEPTED. Resumption fixes unknown top-level event
+handling as well as unknown item operations; focused positive/negative event
+tests pass. Final current-source acceptance remains pending its own checkpoint.
+
+## Repository checkpoint
+
+Pilot base: 0f19d0baf1e7fe8a337f637044706c5dfae241fa (2026-11-07).
+Current workstream: feat/ai-workflow-v2. Always inspect current Git state.
+Remote master observed on takeover: a7a1faa85414e0900166c9bcaa0a40f762ae9523.
+PR #29 is checkout-verification v2.1, merged; the handoff's title was inaccurate.
+The AI files were untracked at takeover; they are now explicitly in scope and
+must be included in the eventual local checkpoint. V1 was backed up externally.
+
+## Product facts
+
+- Auth/onboarding/calculator foundation; normal diary/progress routes still placeholders.
+- main_food_dev.dart Android: 40-item local debug catalog + one offline SQLite profile.
+- Non-Android dev prototype remains six fixtures in memory.
+- Canonical: 40 reviewed, 0 published, curation, RELEASE NOT_READY; c41-c50 evidence only.
+- Local edits preserve saved nutrient basis; backend source-refresh difference unresolved.
+- Backend apply-state documentation conflicts; live schema has not been checked here.
+- B original restart evidence exists; correction and newest pilot need fresh device acceptance.
+- Workout, goal phases, private photos, Progress Review and cross-module assistant remain work.
+
+## Fresh takeover checks, before workflow implementation
+
+Flutter 330 passed; Flutter/catalog analysis clean; 122 Dart files, zero format
+changes; generator Python 3 passed; pipeline Python 34 passed; manifest structural
+validation 0 errors/3 soft coverage warnings, release NOT_READY.
+Full catalog run: 677 passed, 3 failed, 1 archive-dependent skipped. A research CLI
+case hit a 30s timeout, then passed alone; that entire file passed 71/71 serially.
+The failed full run must not be called PASS based on the smaller rerun.
+
+## Workstream verification
+
+Workflow tests, fresh Flutter regression/build and serial full catalog outcomes
+are recorded in STATUS.md and QA reports as executed. Absence of a result means
+UNVERIFIED. No automated workflow claim until real developer/reviewer session IDs
+and a settled checkpoint have been inspected.
+
+## Follow-up verification on 2026-11-23
+
+Owner requested continuation of the authorized workflow task. Full serial catalog
+verification recorded 680 passed, one archive-dependent skipped, exit0, without
+changing assertions/data or per-test timeouts. The failed parallel run above is
+historical, not the current serial result. App Dart source is unchanged by this
+workstream; its 330-test, analysis, format and Web-build results remain separate.
+The latest native Windows fixture completed in one developer/reviewer round,
+with READY_FOR_CHECKS -> actual host checks exit0 -> reviewer PASS -> ACCEPTED.
+The raw checkpoint is evidence/native-smoke-20261123.json. Code/check/review
+snapshot hashes and exact task bytes are archived. Final workflow acceptance
+and its exact test counts are recorded in the workstream QA report when settled.

@@ -1,5 +1,49 @@
 # Project Status
 
+## AI workflow v2 implementation and verification (2026-11-22)
+
+Resumed 2026-11-25: the final November 23 audit was blocked by the CLI usage
+limit at reviewer launch, not accepted. A separate native edit fixture finished
+ACCEPTED. The remaining unknown top-level event gap is corrected with focused
+positive/negative regressions. Current-source two-session acceptance is pending.
+
+Owner accepted the takeover report and authorized implementation. New task
+branch: `feat/ai-workflow-v2`, base `0f19d0baf1e7fe8a337f637044706c5dfae241fa`.
+The previously untracked AI files are now in the authorized editing scope; v1
+was backed up outside the repository before changes. No pilot files are reset.
+The approved thesis, Vietnamese graduation UI and approximate February 2027
+submission replace the old nutrition-only/November 2026 planning assumptions.
+See THESIS_SCOPE_V2.md and docs/ai for scope and current evidence.
+
+Takeover validation, before this implementation: Flutter 330 passed; app and
+catalog analysis clean; 122 Dart files already formatted; pilot Python tests
+3 passed and pipeline Python tests 34 passed. Full catalog run: 677 passed,
+3 failed, 1 archive-dependent skipped. One observed research CLI timeout passed
+alone; the whole research-contract file then passed 71/71 unchanged. These
+reruns do not turn the failed full-suite run into PASS. Full serial catalog
+verification and implementation validation are recorded separately when run.
+
+Fresh workflow workstream gates: 122 Dart files already formatted, Flutter
+analysis clean, all 330 Flutter tests passed and normal Web build passed.
+The existing CupertinoIcons font warning remains. Full catalog suite run on
+its own with `--concurrency=1 --reporter expanded` completed exit 0: 680 passed,
+one archive-dependent skip, no failed tests, 10m05s. No assertion, timeout,
+nutrient source or dependency was changed to obtain this result. The earlier
+failed parallel run remains historical evidence; resource contention is a
+plausible cause, not a proven diagnosis of every earlier failure.
+
+A real CLI fixture run successfully transported a SHA-bound code edit, host
+checks and separate reviewer reports, including a feedback round. Its raw
+checkpoint is docs/ai/evidence/patch-smoke-20261122.json. Direct child shell
+inspection had been rejected by local execution policy; snapshot-only transport
+keeps both sessions read-only with shell tools disabled instead of weakening
+policy. Independent review then found audit-check/task-hash and mode/diff gaps;
+these were corrected with regression tests. Final current-source audit is pending.
+
+Supabase running and emulator use are owner-reported. Current remote migration
+state, corrected Android restart and 40-item pilot device acceptance remain
+unverified. This workflow task does not apply migrations or touch device data.
+
 ## Local pilot completion / local commit gate (2026-11-07)
 
 Owner authorized completion of the existing 12-file pilot scope and one local

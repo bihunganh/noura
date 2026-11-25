@@ -1,5 +1,20 @@
 # Decision Log
 
+## Owner-authorized thesis and workflow reconciliation (2026-11-22)
+
+The owner confirmed supervisor-approved full thesis scope and approximately
+February 2027 submission, prioritizing it over the historical nutrition MVP.
+THESIS_SCOPE_V2.md records the requirement map; this does not change nutritional
+formulas, canonical data, publication rules or backend contracts.
+
+The owner requested separate AI sessions with cross-review and then authorized
+implementation after accepting the audit. Build a small local Codex CLI loop,
+using explicit task/report documents and checks, rather than a new server.
+No agent may grant its own high-risk scope. The runner must fail closed on
+missing approval, wrong mode/base, dirty implementation checkout, scope breaches,
+invalid reports and failed checks. A Codex exit code of zero is not acceptance.
+Acceptance here is a bounded task verdict, never release or manual Android proof.
+
 ## Owner-approved local catalog pilot v1 (2026-11-07)
 
 The [versioned local contract](FOOD_CATALOG_LOCAL_PILOT_V1.md) authorizes only

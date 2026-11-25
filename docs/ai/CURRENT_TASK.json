@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "task_id": "NOURA-WORKFLOW-V2-READONLY-SMOKE",
+  "status": "READY",
+  "mode_now": "AUDIT_ONLY",
+  "risk_level": "LOW",
+  "owner_approved": true,
+  "approval_note": "Owner accepted the takeover audit and authorized workflow implementation and verification on 2026-11-22; no DB/device/production writes. Verification includes the fixed trusted-local project tests under existing host permissions; child tool restrictions are not weakened.",
+  "expected_branch": "feat/ai-workflow-v2",
+  "expected_head": null,
+  "objective": "Read-only acceptance of workflow v2 using the host-captured source snapshots with SHA256, actual diff and deterministic check evidence supplied in the prompt. Do not call tools, commands, network or filesystem APIs. Independently inspect the raw code and test assertions rather than trusting the developer narrative. Product/catalog/native/remote gaps are limitations outside this workflow acceptance. No application changes or release approval. The supplied patch-smoke checkpoint is a completed real CLI code-edit fixture run, not a mock. It proves production CLI launch and separate session identities. Assess current source and fresh host checks for the later safety fixes. Do not demand your own future session ID or this run's settled checkpoint inside your report: host identity/finalization checks occur after you return. Do not infer product/device/remote acceptance from the fixture. The approved execution contract is trusted-local validation, not OS isolation of arbitrary project test code. Treat that documented boundary as a limitation. Verify actual process, cleanup and fix-round deadlines, scope/data binding and reports against that contract. Do not certify stronger remote/device containment.",
+  "allowed_paths": [],
+  "criteria": [
+    {
+      "id": "gates",
+      "description": "Inspect supplied raw runner/tests: task approval/mode/status/risk/base/scope gates, separate session identities, valid complete reports, SHA-bound file edits and failed checks block acceptance; host unit results must supply negative-path evidence."
+    },
+    {
+      "id": "state",
+      "description": "Product/plan/AI state reflects approved Vietnamese cross-module thesis scope and February 2027; main app/pilot/runtime/remote evidence remain explicitly distinguished."
+    },
+    {
+      "id": "bounded",
+      "description": "Verify the declared Windows trusted_local contract: read-only children, shell disabled, snapshot-only tool-use policy with rejection of tool/unknown-operation events (not a claim that every other tool is technically absent). Host edits/checks are source-bound, a cooperative round execution deadline passes remaining budgets to subprocesses, cleanup deadlines remain independent, repo lock/quarantine and immutable task/checkpoint records are enforced. No remote/device containment claim is made."
+    }
+  ],
+  "checks": [
+    {
+      "id": "workflow-tests",
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/noura_ai/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "id": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ],
+      "timeout_seconds": 60
+    }
+  ],
+  "max_fix_rounds": 0,
+  "context_paths": [
+    "AGENTS.md",
+    "docs/PRODUCT_SPEC.md",
+    "docs/THESIS_SCOPE_V2.md",
+    "docs/PLAN.md",
+    "docs/ai/CURRENT_STATE.md",
+    "docs/ai/CURRENT_TASK.md",
+    "docs/ai/WORKFLOW.md",
+    "docs/ai/README.md",
+    "tools/noura_ai/runner.py",
+    "tools/noura_ai/Invoke-NouraAI.ps1",
+    "tools/noura_ai/report.schema.json",
+    "tools/noura_ai/tests/test_runner.py",
+    "tools/noura_ai/process_supervisor.py",
+    "docs/ai/evidence/native-smoke-20261123.json"
+  ],
+  "validation_profile": "trusted_local",
+  "round_timeout_seconds": 1800
+}
