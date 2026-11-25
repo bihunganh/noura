@@ -280,6 +280,26 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertFalse((self.root / 'runs').exists())
 
+    def test_allowed_directory_cannot_admit_a_change_omitted_from_review_context(self):
+        self.task['allowed_paths'] = ['lib/**']
+        self.save_task()
+        original_apply = r.apply_edits
+        hidden = self.repo / 'lib/omitted.txt'
+        def intervening_change(*args, **kwargs):
+            original_apply(*args, **kwargs)
+            # An editor writes after the developer fingerprint check, before
+            # the runner captures the checked source. Scope alone is insufficient.
+            hidden.write_text('must not be accepted unseen\n', encoding='utf-8')
+        def forbidden_checks(*args):
+            self.fail('Checks started with an unreviewable change')
+        with patch.object(r, 'apply_edits', side_effect=intervening_change):
+            with self.assertRaisesRegex(r.Blocked, 'Changes exceed approved scope'):
+                self.execute(checks_fn=forbidden_checks)
+        self.assertEqual([c[0] for c in self.calls], ['developer'])
+        self.assertTrue(hidden.exists(), 'Unexpected source changes must be preserved for inspection')
+        checkpoint = json.loads(next((self.root / 'runs').glob('*/checkpoint.json')).read_text())
+        self.assertEqual(checkpoint['status'], 'BLOCKED')
+
     def test_startup_inspection_holds_lock_and_preserves_cleanup_quarantine(self):
         marker = r.repo_lock_path(self.repo)
         def inspect(repo):

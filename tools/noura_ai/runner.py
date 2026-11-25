@@ -488,7 +488,8 @@ def verify_scope(repo, baseline, before, task, mode, task_path, task_hash):
     paths = changed(before, fingerprint(repo))
     if mode == 'Audit' and paths:
         raise Blocked('Read-only audit changed repository files')
-    if any(protected(p) or not any(matches(p, a) for a in task['allowed_paths']) for p in paths):
+    if any(protected(p) or p not in task['context_paths']
+           or not any(matches(p, a) for a in task['allowed_paths']) for p in paths):
         raise Blocked('Changes exceed approved scope: ' + ', '.join(paths))
     return paths
 

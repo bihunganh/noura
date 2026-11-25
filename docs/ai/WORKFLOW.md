@@ -17,6 +17,8 @@
    must be in allowed_paths AND explicit context_paths. Reports cover all criteria.
 5. Runner verifies task/base/index unchanged and changed file scope. It runs only
    the predeclared allow-listed local checks, recording true exit codes/logs.
+   Every changed file must also be explicitly listed in context_paths; a directory
+   write scope cannot admit a change whose bytes and diff are omitted from review.
 6. Reviewer starts a separate read-only session, inspecting fresh host-captured
    post-apply raw source/diff and machine evidence. It cannot accept developer prose alone. Missing criteria,
    invalid verdicts or reused session identity block acceptance.
