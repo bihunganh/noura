@@ -47,6 +47,30 @@ def report(task, role, status='PASS', result='PASS'):
 
 
 class SchemaTests(unittest.TestCase):
+    def test_cleanup_success_cannot_pass_after_late_final_accounting(self):
+        job = object.__new__(r.supervisor.Job)
+        job.api = Mock()
+        job.handle = 123
+        state = {'calls': 0, 'late': False}
+        def accounting():
+            state['calls'] += 1
+            if state['calls'] == 2:
+                state['late'] = True
+            return {'active': 0, 'total': 0}
+        with patch.object(job, 'seal_for_cleanup'), patch.object(job, 'stop_watcher'), \
+                patch.object(job, 'capture_births'), patch.object(job, '_retain_members'), \
+                patch.object(job, 'active_processes', return_value=0), \
+                patch.object(job, 'accounting', side_effect=accounting), \
+                patch.object(r.supervisor.time, 'monotonic', side_effect=lambda: 2 if state['late'] else 0):
+            with self.assertRaisesRegex(r.supervisor.CleanupFailure, 'deadline'):
+                job.terminate_and_wait(1)
+        self.assertEqual(state['calls'], 2)
+        empty_job = Mock()
+        empty_job.active_processes.return_value = 0
+        ticks = iter([0, 0.1])
+        with self.assertRaises(r.supervisor.CleanupFailure):
+            r.supervisor.Job.wait_empty(empty_job, 0.01, clock=lambda: next(ticks), sleep=lambda _: None)
+
     def test_watcher_failure_blocks_cleanup_and_closes_retained_handles_once(self):
         job = object.__new__(r.supervisor.Job)
         job.api = Mock()

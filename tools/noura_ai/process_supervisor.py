@@ -306,11 +306,12 @@ class Job:
             raise CleanupFailure('Cleanup deadline must be positive and finite')
         deadline = clock() + timeout
         while True:
-            if self.active_processes() == 0:
-                return
+            active = self.active_processes()
             remaining = deadline - clock()
             if remaining <= 0:
                 raise CleanupFailure('Owned descendants did not quiesce before cleanup deadline')
+            if active == 0:
+                return
             sleep(min(0.02, remaining))
 
     def terminate_and_wait(self, timeout=CLEANUP_SECONDS):
@@ -349,6 +350,10 @@ class Job:
                     self.capture_births(retained, observed, deadline)
                     final = self.accounting()
                     if final == counts and len(observed) == final['total']:
+                        # Bound the quiescence decision after its final native
+                        # query; subsequent handle release is nonpreemptible.
+                        if time.monotonic() >= deadline:
+                            raise CleanupFailure('Final quiescence decision exceeded cleanup deadline')
                         return
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:

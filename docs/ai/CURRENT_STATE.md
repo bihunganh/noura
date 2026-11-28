@@ -15,11 +15,11 @@ private birth notifications, cumulative accounting, admission sealing and waited
 process handles. Missing notifications fail closed. Initial hidden Git tracking
 flags now block implementation before any worker launch. Fresh acceptance is
 pending a separate settled two-session run; prior failed/blocked audits stay so.
-The first November 28 run passed65 tests but failed end-drain-only cleanup with
+The first November 28 run passed 65 tests but failed end-drain-only cleanup with
 OpenProcess error5. It remains BLOCKED. Its stale lock was manually archived only
 after controller/test PIDs and relevant process inventory were empty and Git was
 clean. A watcher now retains handles during execution, before PID reuse; its
-native100 nested-Git probe verified302 birth notifications==302 total processes.
+native 100 nested-Git probe verified 302 birth notifications==302 total processes.
 Fresh full validation of that revision remains required.
 Configured SDK C:\Android\Sdk and existing Pixel_7 / Noura_B_Smoke_20261030 AVDs
 were found on November 25; no connected target and no AVD boot/data modification.

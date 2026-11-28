@@ -128,6 +128,8 @@ cooperative checks before native calls, not kernel-call preemption guarantees.
 The final work-budget check follows accepted-source verification and precedes
 the finished decision. Checkpoint persistence and cleanup then record/settle that
 decision; the budget is not a preemption guarantee for a stalled filesystem call.
+The cleanup deadline similarly bounds the quiescence decision, including a check
+after final accounting. Subsequent native handle release is not kernel-preempted.
 Read-only permissions and disabled shell are technical settings. Other tool use
 is forbidden by the snapshot-only policy; any non-message/reasoning item rejects
 acceptance. V2 does not certify that every possible other tool is absent, or
