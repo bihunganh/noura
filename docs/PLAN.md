@@ -1,5 +1,19 @@
 # Implementation Plan
 
+## Active next workstream: Android/backend evidence and main-app read slice
+
+Workflow v2 and its first real project document task are ACCEPTED. Follow
+[the source-based preflight](ANDROID_BACKEND_PREFLIGHT_20261128.md); the actual
+read-only inventory is in docs/ai/evidence/environment-readonly-20261128.json.
+The configured remote Auth endpoint responds; live schema/permission evidence
+and a safe connected Android target remain unverified. Resolve those relevant
+prerequisites, then implement a bounded Today/Diary read slice under the owner's
+current project direction. Keep quantity-edit source/snapshot and date-policy
+decisions separate from reading existing diary entries. No schema/data mutation,
+catalog publication, dependency upgrade or remote delivery is included.
+Reopen workflow hardening only on a concrete regression or controller change.
+Older completed/historical milestone headings below are not active tasks.
+
 ## Completed: AI workflow v2 and thesis reconciliation (2026-11-28)
 
 Owner accepted the takeover audit and authorized starting work. Implement a

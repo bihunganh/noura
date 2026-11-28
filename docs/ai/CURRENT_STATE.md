@@ -1,5 +1,27 @@
 # Current state — 2026-11-28
 
+## First accepted real-project task — 2026-11-28
+
+NOURA-ENV-PREFLIGHT-20261128 completed ACCEPTED in one round on the unchanged
+accepted controller. Developer 01a221fe-85b4-7362-b72b-da353c46f47c proposed the
+single new preflight document; host diff check passed; independent reviewer
+01a221ff-8d8b-78e2-b063-12f00ea26fdb passed all four criteria. See
+docs/ANDROID_BACKEND_PREFLIGHT_20261128.md and
+docs/ai/evidence/project-preflight-task-20261128.json. The manager additionally
+verified document hash/length and all local link targets without editing it.
+
+Fresh manager read-only inventory: SDK and both registered AVDs are present;
+no connected device. Config uses the documented Supabase project and a client-safe
+key kind; GET /auth/v1/settings returned HTTP 200, anonymous GET /rest/v1/ returned
+HTTP 401. This proves reachability only, not live schema, RLS or RPC acceptance.
+No credentials, response bodies or user data were recorded. Sanitized observations:
+docs/ai/evidence/environment-readonly-20261128.json. Current prerequisite is
+target/schema evidence before the proposed main-app read slice; quantity-edit
+basis and date-policy differences remain unresolved before write integration.
+The next slice is a planning proposal, not an additional permission request now.
+Existing authorization must be evaluated against the owner's direct instructions
+when concrete implementation begins; historical documents cannot revoke them.
+
 ## Current result and next workstream — 2026-11-28
 
 Workflow v2 is ACCEPTED at source checkpoint 6afbecd. A fresh independent reviewer

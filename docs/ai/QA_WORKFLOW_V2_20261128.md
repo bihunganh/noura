@@ -67,3 +67,14 @@ tháng 2/2027 vẫn là phạm vi ưu tiên. SDK cấu hình tại C:\Android\Sd
 AVD thử cũ có sẵn theo inventory 28/11, lúc đó không có target kết nối. Chưa boot
 hoặc sửa dữ liệu AVD. Schema Supabase hiện tại chưa được xác minh trực tiếp.
 Bước tiếp theo: xác minh emulator/backend rồi nối luồng dinh dưỡng vào app chính.
+
+## Tác vụ thật trên NOURA sau nghiệm thu
+
+`NOURA-ENV-PREFLIGHT-20261128` đã ACCEPTED một vòng trên controller cuối,
+không cần chủ dự án chuyển prompt. Chỉ thêm [tài liệu tiền kiểm](../ANDROID_BACKEND_PREFLIGHT_20261128.md),
+host diff check exit 0, reviewer độc lập PASS cả bốn tiêu chí.
+[Checkpoint task](evidence/project-preflight-task-20261128.json) giữ hash tệp
+đã được review và hai session ID. Manager đối chiếu lại hash, giới hạn độ dài và
+mọi đích liên kết local trước khi lưu checkpoint. Không sửa tệp sau review.
+[Ghi nhận môi trường](evidence/environment-readonly-20261128.json) được thu riêng,
+sau task; không gộp thành bằng chứng schema hoặc nghiệm thu Android.

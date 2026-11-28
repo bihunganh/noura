@@ -1,0 +1,41 @@
+{
+  "recorded_at_utc": "2026-11-28T11:54:07.564560+00:00",
+  "android": {
+    "sdk_path": "C:/Android/Sdk",
+    "adb_version": "1.0.41; 37.0.1-15733141",
+    "emulator_version": "37.1.11.0 build 15917651",
+    "online_devices": [],
+    "registered_avds": [
+      {
+        "name": "Pixel_7",
+        "target": "android-36"
+      },
+      {
+        "name": "Noura_B_Smoke_20261030",
+        "target": "android-35",
+        "avd_path": "C:/dev/noura-b-smoke-20261030/avd"
+      }
+    ],
+    "commands": [
+      "adb devices -l",
+      "adb version",
+      "emulator -list-avds",
+      "emulator -version",
+      "read registered AVD .ini metadata"
+    ],
+    "limits": "No AVD boot, app install, database open, wipe/reset or device acceptance."
+  },
+  "supabase": {
+    "config_exists": true,
+    "client_key_valid_kind": true,
+    "host_matches_documented_project": true,
+    "scope": "Unauthenticated read-only reachability; no user session, rows, RPC call or schema proof.",
+    "/auth/v1/settings": {
+      "http_status": 200
+    },
+    "/rest/v1/": {
+      "http_status": 401
+    }
+  },
+  "source_scope": "No Dart, SQL, dependencies, catalog, database or device data changed."
+}
