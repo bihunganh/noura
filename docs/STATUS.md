@@ -7,6 +7,11 @@ November 25 reviewer hit the CLI usage limit. Native lifecycle coverage now uses
 private creation notifications plus cumulative process accounting and closes
 admission before cleanup. Missing notification coverage is a blocker. Initial
 assume-unchanged/skip-worktree flags also block implementation preflight.
+The first November 28 full run passed65 tests but was BLOCKED by cleanup error5.
+After inspecting exited controller/test processes and unchanged Git state, its
+lock was manually archived; no failed result was upgraded. Birth handles are now
+retained during execution by a bounded watcher, joined before final verification.
+The native100 nested-Git probe passed with302 births==302 total processes.
 
 Resumed 2026-11-25: the final November 23 audit was blocked by the CLI usage
 limit at reviewer launch, not accepted. A separate native edit fixture finished

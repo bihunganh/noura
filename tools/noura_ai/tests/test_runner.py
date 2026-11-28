@@ -47,6 +47,26 @@ def report(task, role, status='PASS', result='PASS'):
 
 
 class SchemaTests(unittest.TestCase):
+    def test_watcher_failure_blocks_cleanup_and_closes_retained_handles_once(self):
+        job = object.__new__(r.supervisor.Job)
+        job.api = Mock()
+        job.handle, job.port = 11, 22
+        job._birth_retained = {77: 456}
+        job._birth_observed = [77]
+        job.api.CloseHandle.return_value = True
+        with patch.object(job, 'seal_for_cleanup'), \
+                patch.object(job, 'active_processes', return_value=0), \
+                patch.object(job, 'stop_watcher') as stopped, \
+                patch.object(job, 'watcher_error', return_value=RuntimeError('injected watcher failure')), \
+                patch.object(job, 'capture_births') as captured:
+            with self.assertRaisesRegex(r.supervisor.CleanupFailure, 'watcher failed'):
+                job.terminate_and_wait(0.1)
+            stopped.assert_called_once()
+            captured.assert_not_called()
+        self.assertEqual(job._birth_retained, {})
+        job.close()
+        self.assertEqual([call.args[0] for call in job.api.CloseHandle.call_args_list], [456, 11, 22])
+
     def test_frozen_records_reject_boolean_number_and_format_substitution(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

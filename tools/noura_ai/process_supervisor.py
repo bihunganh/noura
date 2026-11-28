@@ -20,6 +20,7 @@ import ctypes
 import math
 import os
 import subprocess
+import threading
 import time
 
 
@@ -182,9 +183,47 @@ class Job:
                     self.handle, JOB_OBJECT_ASSOCIATE_COMPLETION_PORT_CLASS,
                     ctypes.byref(association), ctypes.sizeof(association)):
                 raise _failure('SetInformationJobObject completion port')
+            self.start_watcher()
         except BaseException:
             self.close()
             raise
+
+    def start_watcher(self):
+        """Retain birth handles while processes run, before first assignment."""
+        self._birth_retained = {}
+        self._birth_observed = []
+        self._birth_error = None
+        self._birth_stop = threading.Event()
+
+        def watch():
+            try:
+                while not self._birth_stop.is_set():
+                    self.capture_births(self._birth_retained, self._birth_observed,
+                                        time.monotonic() + CLEANUP_SECONDS, wait_ms=20)
+            except BaseException as error:
+                self._birth_error = error
+
+        self._birth_watcher = threading.Thread(target=watch, name='NouraJobBirths', daemon=True)
+        self._birth_watcher.start()
+
+    def stop_watcher(self, deadline):
+        watcher = getattr(self, '_birth_watcher', None)
+        if watcher is None:
+            return
+        self._birth_stop.set()
+        if watcher.ident is None:
+            self._birth_watcher = None
+            return
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise CleanupFailure('Owned birth watcher stop exceeded cleanup deadline')
+        watcher.join(remaining)
+        if watcher.is_alive():
+            raise CleanupFailure('Owned birth watcher did not stop before cleanup deadline')
+        self._birth_watcher = None
+
+    def watcher_error(self):
+        return getattr(self, '_birth_error', None)
 
     def assign(self, process):
         if self.assigned_pid is not None:
@@ -278,15 +317,18 @@ class Job:
         if not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
             raise CleanupFailure('Cleanup deadline must be positive and finite')
         deadline = time.monotonic() + timeout
-        retained = {}
-        observed = []
+        retained = getattr(self, '_birth_retained', {})
+        observed = getattr(self, '_birth_observed', [])
         try:
             self.seal_for_cleanup(deadline)
-            self.capture_births(retained, observed, deadline)
-            self._retain_members(retained, deadline)
             if self.active_processes() != 0:
                 if not self.api.TerminateJobObject(self.handle, 1):
                     raise _failure('TerminateJobObject', CleanupFailure)
+            self.stop_watcher(deadline)
+            if self.watcher_error() is not None:
+                raise CleanupFailure('Owned birth watcher failed: ' + str(self.watcher_error()))
+            self.capture_births(retained, observed, deadline)
+            self._retain_members(retained, deadline)
             while True:
                 # Birth packets include members that already disappeared from
                 # the live PID list; cumulative accounting detects lost packets.
@@ -313,10 +355,16 @@ class Job:
                     raise CleanupFailure('Owned birth notification coverage/quiescence is incomplete')
                 self.capture_births(retained, observed, deadline, wait_ms=min(20, math.ceil(remaining * 1000)))
         finally:
+            watcher = getattr(self, '_birth_watcher', None)
+            if watcher is not None and watcher.is_alive():
+                # Do not race a still-running watcher by closing its handles.
+                # close() retries bounded stop; uncertainty keeps the repo lock.
+                raise CleanupFailure('Owned birth watcher remains active during cleanup')
             close_failed = False
             for handle in retained.values():
                 if not self.api.CloseHandle(handle):
                     close_failed = True
+            retained.clear()
             if close_failed:
                 raise CleanupFailure('Cannot close retained owned-process handles')
 
@@ -400,11 +448,17 @@ class Job:
             return
         if time.monotonic() >= deadline:
             raise CleanupFailure('Owned handle capture exceeded cleanup deadline')
-        handle = self.api.OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
-        if not handle:
-            if ctypes.get_last_error() == ERROR_INVALID_PARAMETER:
+        while True:
+            handle = self.api.OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+            if handle:
+                break
+            error = ctypes.get_last_error()
+            if error == ERROR_INVALID_PARAMETER:
                 return  # Process object no longer exists, so no thread can run.
-            raise _failure('OpenProcess owned job member', CleanupFailure)
+            remaining = deadline - time.monotonic()
+            if error != 5 or remaining <= 0:
+                raise CleanupFailure(f'OpenProcess owned job member PID {pid} failed with Windows error {error}')
+            time.sleep(min(.002, remaining))
         keep = False
         try:
             member = BOOL()
@@ -421,7 +475,13 @@ class Job:
                 raise CleanupFailure('Cannot close inspected process handle')
 
     def close(self):
+        self.stop_watcher(time.monotonic() + CLEANUP_SECONDS)
         failed = False
+        retained = getattr(self, '_birth_retained', {})
+        for handle in retained.values():
+            if not self.api.CloseHandle(handle):
+                failed = True
+        retained.clear()
         for attribute in ('handle', 'port'):
             handle = getattr(self, attribute, None)
             setattr(self, attribute, None)

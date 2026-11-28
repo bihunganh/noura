@@ -89,8 +89,13 @@ and verifies their exact count against stable cumulative TotalProcesses; each
 reported process is either proven gone or retained and waited to termination.
 This includes members already removed from the live PID list. Missing/ambiguous
 notifications or API failures preserve quarantine, because notifications alone
-are best-effort, not a guaranteed barrier. No background observer is assumed.
-See the [native lifecycle evidence](evidence/process-lifecycle-20261128.json) and
+are best-effort, not a guaranteed barrier. A bounded watcher starts before first
+assignment and retains handles during execution to prevent stale/recycled PID
+lookups after long commands. Cleanup stops and joins it before final main-thread
+capture/verification; watcher failures cannot yield acceptance.
+The initial end-drain-only version passed the [small lifecycle probes](evidence/process-lifecycle-20261128.json)
+but failed a full-run cleanup with OpenProcess error5; that run remains BLOCKED.
+See the [current nested-process evidence](evidence/process-watcher-20261128.json) and
 [Microsoft API contract](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_associate_completion_port).
 Edits bind to the preimage hashes actually sent, then to current file bytes.
 Checks and reviewer source snapshots bind to one fingerprint; snapshot metadata
