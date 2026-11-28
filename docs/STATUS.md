@@ -2,6 +2,12 @@
 
 ## AI workflow v2 implementation and verification (2026-11-22)
 
+Resumed 2026-11-28: no current-source audit has been accepted yet. The final
+November 25 reviewer hit the CLI usage limit. Native lifecycle coverage now uses
+private creation notifications plus cumulative process accounting and closes
+admission before cleanup. Missing notification coverage is a blocker. Initial
+assume-unchanged/skip-worktree flags also block implementation preflight.
+
 Resumed 2026-11-25: the final November 23 audit was blocked by the CLI usage
 limit at reviewer launch, not accepted. A separate native edit fixture finished
 ACCEPTED. The remaining unknown top-level event gap is corrected with focused

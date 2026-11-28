@@ -36,9 +36,13 @@ CREATE_SUSPENDED = 0x00000004
 CREATE_NEW_PROCESS_GROUP = 0x00000200
 CREATE_NO_WINDOW = 0x08000000
 JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE = 0x00002000
+JOB_OBJECT_LIMIT_ACTIVE_PROCESS = 0x00000008
 JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS = 9
 JOB_OBJECT_BASIC_ACCOUNTING_INFORMATION_CLASS = 1
 JOB_OBJECT_BASIC_PROCESS_ID_LIST_CLASS = 3
+JOB_OBJECT_ASSOCIATE_COMPLETION_PORT_CLASS = 7
+JOB_OBJECT_MSG_NEW_PROCESS = 6
+PRIVATE_COMPLETION_KEY = 1
 TH32CS_SNAPTHREAD = 0x00000004
 THREAD_SUSPEND_RESUME = 0x0002
 THREAD_QUERY_LIMITED_INFORMATION = 0x0800
@@ -111,6 +115,10 @@ class THREADENTRY32(ctypes.Structure):
     ]
 
 
+class JOBOBJECT_ASSOCIATE_COMPLETION_PORT(ctypes.Structure):
+    _fields_ = [('CompletionKey', HANDLE), ('CompletionPort', HANDLE)]
+
+
 def _windows_api():
     if os.name != 'nt':
         raise SupervisionError('Owned Job Object supervision requires Windows 11; no weaker fallback is enabled')
@@ -125,6 +133,9 @@ def _windows_api():
         'OpenProcess': ([DWORD, BOOL, DWORD], HANDLE),
         'IsProcessInJob': ([HANDLE, HANDLE, ctypes.POINTER(BOOL)], BOOL),
         'WaitForSingleObject': ([HANDLE, DWORD], DWORD),
+        'CreateIoCompletionPort': ([HANDLE, HANDLE, SIZE_T, DWORD], HANDLE),
+        'GetQueuedCompletionStatus': ([HANDLE, ctypes.POINTER(DWORD),
+                                      ctypes.POINTER(SIZE_T), ctypes.POINTER(HANDLE), DWORD], BOOL),
         'CreateToolhelp32Snapshot': ([DWORD, DWORD], HANDLE),
         'Thread32First': ([HANDLE, ctypes.POINTER(THREADENTRY32)], BOOL),
         'Thread32Next': ([HANDLE, ctypes.POINTER(THREADENTRY32)], BOOL),
@@ -149,6 +160,7 @@ class Job:
 
     def __init__(self, api=None):
         self.api = api if api is not None else _windows_api()
+        self.port = None
         self.handle = self.api.CreateJobObjectW(None, None)
         self.assigned_pid = None
         if not self.handle:
@@ -161,6 +173,18 @@ class Job:
             error = _failure('SetInformationJobObject')
             self.close()
             raise error
+        try:
+            self.port = self.api.CreateIoCompletionPort(INVALID_HANDLE_VALUE, None, 0, 1)
+            if not self.port:
+                raise _failure('CreateIoCompletionPort owned job')
+            association = JOBOBJECT_ASSOCIATE_COMPLETION_PORT(PRIVATE_COMPLETION_KEY, self.port)
+            if not self.api.SetInformationJobObject(
+                    self.handle, JOB_OBJECT_ASSOCIATE_COMPLETION_PORT_CLASS,
+                    ctypes.byref(association), ctypes.sizeof(association)):
+                raise _failure('SetInformationJobObject completion port')
+        except BaseException:
+            self.close()
+            raise
 
     def assign(self, process):
         if self.assigned_pid is not None:
@@ -223,6 +247,9 @@ class Job:
                 raise _failure('CloseHandle initial thread')
 
     def active_processes(self):
+        return self.accounting()['active']
+
+    def accounting(self):
         if not self.handle:
             raise CleanupFailure('Cannot prove quiescence after job handle closure')
         accounting = JOBOBJECT_BASIC_ACCOUNTING_INFORMATION()
@@ -233,7 +260,7 @@ class Job:
             raise _failure('QueryInformationJobObject', CleanupFailure)
         if returned.value != ctypes.sizeof(accounting):
             raise CleanupFailure('Job accounting response has an unexpected size')
-        return accounting.ActiveProcesses
+        return {'active': accounting.ActiveProcesses, 'total': accounting.TotalProcesses}
 
     def wait_empty(self, timeout=CLEANUP_SECONDS, *, clock=time.monotonic, sleep=time.sleep):
         if not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
@@ -252,26 +279,39 @@ class Job:
             raise CleanupFailure('Cleanup deadline must be positive and finite')
         deadline = time.monotonic() + timeout
         retained = {}
+        observed = []
         try:
+            self.seal_for_cleanup(deadline)
+            self.capture_births(retained, observed, deadline)
             self._retain_members(retained, deadline)
             if self.active_processes() != 0:
                 if not self.api.TerminateJobObject(self.handle, 1):
                     raise _failure('TerminateJobObject', CleanupFailure)
-            # Also capture members still visible after termination was requested.
-            self._retain_members(retained, deadline)
-            for handle in retained.values():
+            while True:
+                # Birth packets include members that already disappeared from
+                # the live PID list; cumulative accounting detects lost packets.
+                self.capture_births(retained, observed, deadline)
+                for handle in retained.values():
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise CleanupFailure('Owned process handles exceeded cleanup deadline')
+                    result = self.api.WaitForSingleObject(handle, max(1, math.ceil(remaining * 1000)))
+                    if result == WAIT_TIMEOUT:
+                        raise CleanupFailure('Owned process did not signal termination before cleanup deadline')
+                    if result != WAIT_OBJECT_0:
+                        raise _failure('WaitForSingleObject owned process', CleanupFailure)
+                counts = self.accounting()
+                if len(observed) > counts['total']:
+                    raise CleanupFailure('Owned birth notifications exceed cumulative process count')
+                if counts['active'] == 0 and len(observed) == counts['total']:
+                    self.capture_births(retained, observed, deadline)
+                    final = self.accounting()
+                    if final == counts and len(observed) == final['total']:
+                        return
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
-                    raise CleanupFailure('Owned process handles exceeded cleanup deadline')
-                result = self.api.WaitForSingleObject(handle, max(1, math.ceil(remaining * 1000)))
-                if result == WAIT_TIMEOUT:
-                    raise CleanupFailure('Owned process did not signal termination before cleanup deadline')
-                if result != WAIT_OBJECT_0:
-                    raise _failure('WaitForSingleObject owned process', CleanupFailure)
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                raise CleanupFailure('Job accounting verification exceeded cleanup deadline')
-            self.wait_empty(remaining)
+                    raise CleanupFailure('Owned birth notification coverage/quiescence is incomplete')
+                self.capture_births(retained, observed, deadline, wait_ms=min(20, math.ceil(remaining * 1000)))
         finally:
             close_failed = False
             for handle in retained.values():
@@ -279,6 +319,57 @@ class Job:
                     close_failed = True
             if close_failed:
                 raise CleanupFailure('Cannot close retained owned-process handles')
+
+    def seal_for_cleanup(self, deadline):
+        """Close admission before enumeration without killing existing members.
+
+        Limit zero rejects every later association. Already admitted processes
+        remain members; private birth packets account for those that exit before
+        the live PID enumeration. Failed admissions can conservatively quarantine
+        cleanup if cumulative accounting has no matching birth notification.
+        """
+        if time.monotonic() >= deadline:
+            raise CleanupFailure('Cleanup admission seal exceeded its deadline')
+        limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
+        returned = DWORD()
+        if not self.api.QueryInformationJobObject(
+                self.handle, JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS,
+                ctypes.byref(limits), ctypes.sizeof(limits), ctypes.byref(returned)):
+            raise _failure('QueryInformationJobObject cleanup limits', CleanupFailure)
+        if returned.value != ctypes.sizeof(limits):
+            raise CleanupFailure('Cleanup limits response has an unexpected size')
+        limits.BasicLimitInformation.LimitFlags |= (
+            JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE | JOB_OBJECT_LIMIT_ACTIVE_PROCESS)
+        limits.BasicLimitInformation.ActiveProcessLimit = 0
+        if time.monotonic() >= deadline:
+            raise CleanupFailure('Cleanup admission seal exceeded its deadline')
+        if not self.api.SetInformationJobObject(
+                self.handle, JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS,
+                ctypes.byref(limits), ctypes.sizeof(limits)):
+            raise _failure('SetInformationJobObject cleanup admission seal', CleanupFailure)
+
+    def capture_births(self, retained, observed, deadline, wait_ms=0):
+        """Drain private NEW_PROCESS packets; never assume best-effort delivery."""
+        if not self.port:
+            raise CleanupFailure('Owned job has no private birth-notification port')
+        while time.monotonic() < deadline:
+            message, key, payload = DWORD(), SIZE_T(), HANDLE()
+            result = self.api.GetQueuedCompletionStatus(
+                self.port, ctypes.byref(message), ctypes.byref(key), ctypes.byref(payload), wait_ms)
+            wait_ms = 0
+            if not result:
+                if ctypes.get_last_error() == WAIT_TIMEOUT and payload.value is None:
+                    return
+                raise _failure('GetQueuedCompletionStatus owned job', CleanupFailure)
+            if key.value != PRIVATE_COMPLETION_KEY:
+                raise CleanupFailure('Owned job completion packet has an unexpected key')
+            if message.value == JOB_OBJECT_MSG_NEW_PROCESS:
+                pid = payload.value
+                if not pid or pid > 0xFFFFFFFF:
+                    raise CleanupFailure('Owned job birth packet has an invalid process ID')
+                observed.append(pid)
+                self._retain_pid(pid, retained, deadline)
+        raise CleanupFailure('Owned birth-notification capture exceeded cleanup deadline')
 
     def process_ids(self, deadline):
         """Read the variable-length JobObjectBasicProcessIdList without truncation."""
@@ -302,38 +393,42 @@ class Job:
 
     def _retain_members(self, retained, deadline):
         for pid in self.process_ids(deadline):
-            if pid in retained:
-                continue
-            if time.monotonic() >= deadline:
-                raise CleanupFailure('Owned handle capture exceeded cleanup deadline')
-            handle = self.api.OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
-            if not handle:
-                if ctypes.get_last_error() == ERROR_INVALID_PARAMETER:
-                    continue  # Process object no longer exists, so no thread can run.
-                raise _failure('OpenProcess owned job member', CleanupFailure)
-            keep = False
-            try:
-                member = BOOL()
-                if not self.api.IsProcessInJob(handle, self.handle, ctypes.byref(member)):
-                    raise _failure('IsProcessInJob retained member', CleanupFailure)
-                if not member.value:
-                    # A PID can disappear/reuse between enumeration and opening.
-                    # Never terminate an unrelated process; ambiguous live identity
-                    # fails closed instead of accepting an accounting-only result.
-                    if self.api.WaitForSingleObject(handle, 0) != WAIT_OBJECT_0:
-                        raise CleanupFailure('Enumerated process identity/job membership changed')
-                    continue
-                retained[pid] = handle
-                keep = True
-            finally:
-                if not keep and not self.api.CloseHandle(handle):
-                    raise CleanupFailure('Cannot close inspected process handle')
+            self._retain_pid(pid, retained, deadline)
+
+    def _retain_pid(self, pid, retained, deadline):
+        if pid in retained:
+            return
+        if time.monotonic() >= deadline:
+            raise CleanupFailure('Owned handle capture exceeded cleanup deadline')
+        handle = self.api.OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+        if not handle:
+            if ctypes.get_last_error() == ERROR_INVALID_PARAMETER:
+                return  # Process object no longer exists, so no thread can run.
+            raise _failure('OpenProcess owned job member', CleanupFailure)
+        keep = False
+        try:
+            member = BOOL()
+            if not self.api.IsProcessInJob(handle, self.handle, ctypes.byref(member)):
+                raise _failure('IsProcessInJob retained member', CleanupFailure)
+            if not member.value:
+                if self.api.WaitForSingleObject(handle, 0) != WAIT_OBJECT_0:
+                    raise CleanupFailure('Enumerated process identity/job membership changed')
+                return
+            retained[pid] = handle
+            keep = True
+        finally:
+            if not keep and not self.api.CloseHandle(handle):
+                raise CleanupFailure('Cannot close inspected process handle')
 
     def close(self):
-        if self.handle:
-            handle, self.handle = self.handle, None
-            if not self.api.CloseHandle(handle):
-                raise _failure('CloseHandle owned job', CleanupFailure)
+        failed = False
+        for attribute in ('handle', 'port'):
+            handle = getattr(self, attribute, None)
+            setattr(self, attribute, None)
+            if handle and not self.api.CloseHandle(handle):
+                failed = True
+        if failed:
+            raise _failure('CloseHandle owned job/completion port', CleanupFailure)
 
 
 def run_owned(argv, cwd, stdout, stderr, stdin, timeout):

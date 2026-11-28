@@ -115,14 +115,16 @@ class SchemaTests(unittest.TestCase):
                     retained[77] = 456
                 with patch.object(job, '_retain_members', side_effect=retain), \
                         patch.object(job, 'active_processes', return_value=0), \
-                        patch.object(job, 'wait_empty') as empty:
+                        patch.object(job, 'seal_for_cleanup'), \
+                        patch.object(job, 'capture_births'), \
+                        patch.object(job, 'accounting', return_value={'total': 0, 'active': 0}) as accounting:
                     if wait_result == r.supervisor.WAIT_TIMEOUT:
                         with self.assertRaisesRegex(r.supervisor.CleanupFailure, 'signal termination'):
                             job.terminate_and_wait(0.1)
-                        empty.assert_not_called()
+                        accounting.assert_not_called()
                     else:
                         job.terminate_and_wait(0.1)
-                        empty.assert_called_once()
+                        self.assertGreaterEqual(accounting.call_count, 2)
                     job.api.WaitForSingleObject.assert_called_once()
                     self.assertEqual(job.api.WaitForSingleObject.call_args.args[0], 456)
                     job.api.TerminateJobObject.assert_not_called()
@@ -234,6 +236,70 @@ class SchemaTests(unittest.TestCase):
 
 @unittest.skipUnless(os.name == 'nt', 'Owned process supervision targets native Windows')
 class LoopTests(unittest.TestCase):
+    def test_birth_port_covers_process_absent_from_live_pid_list(self):
+        for result in (r.supervisor.WAIT_TIMEOUT, r.supervisor.WAIT_OBJECT_0):
+            with self.subTest(wait_result=result):
+                job = object.__new__(r.supervisor.Job)
+                job.api = Mock()
+                job.handle, job.port = 123, 124
+                packets = [{'message': r.supervisor.JOB_OBJECT_MSG_NEW_PROCESS,
+                            'key': r.supervisor.PRIVATE_COMPLETION_KEY, 'pid': 77}]
+                def dequeue(port, message, key, payload, wait_ms):
+                    if packets:
+                        packet = packets.pop(0)
+                        ctypes.cast(message, ctypes.POINTER(r.supervisor.DWORD)).contents.value = packet['message']
+                        ctypes.cast(key, ctypes.POINTER(r.supervisor.SIZE_T)).contents.value = packet['key']
+                        ctypes.cast(payload, ctypes.POINTER(r.supervisor.HANDLE)).contents.value = packet['pid']
+                        return True
+                    ctypes.cast(payload, ctypes.POINTER(r.supervisor.HANDLE)).contents.value = None
+                    ctypes.set_last_error(r.supervisor.WAIT_TIMEOUT)
+                    return False
+                def member(handle, job_handle, pointer):
+                    ctypes.cast(pointer, ctypes.POINTER(r.supervisor.BOOL)).contents.value = 1
+                    return True
+                job.api.GetQueuedCompletionStatus.side_effect = dequeue
+                job.api.OpenProcess.return_value = 456
+                job.api.IsProcessInJob.side_effect = member
+                job.api.WaitForSingleObject.return_value = result
+                job.api.CloseHandle.return_value = True
+                with patch.object(job, 'seal_for_cleanup'), \
+                        patch.object(job, 'process_ids', return_value=[]), \
+                        patch.object(job, 'accounting', return_value={'active': 0, 'total': 1}):
+                    if result == r.supervisor.WAIT_TIMEOUT:
+                        with self.assertRaisesRegex(r.supervisor.CleanupFailure, 'signal termination'):
+                            job.terminate_and_wait(0.1)
+                    else:
+                        job.terminate_and_wait(0.1)
+                self.assertTrue(job.api.WaitForSingleObject.called)
+                self.assertEqual(job.api.WaitForSingleObject.call_args.args[0], 456)
+                job.api.CloseHandle.assert_called_once_with(456)
+
+    def test_missing_birth_notification_fails_closed_at_cleanup_deadline(self):
+        job = object.__new__(r.supervisor.Job)
+        job.api = Mock()
+        job.handle = 123
+        with patch.object(job, 'seal_for_cleanup'), patch.object(job, 'capture_births'), \
+                patch.object(job, '_retain_members'), \
+                patch.object(job, 'accounting', return_value={'active': 0, 'total': 1}) as accounting:
+            with self.assertRaises(r.supervisor.CleanupFailure):
+                job.terminate_and_wait(0.02)
+            self.assertTrue(accounting.called)
+        job.api.WaitForSingleObject.assert_not_called()
+
+    def test_birth_port_rejects_foreign_completion_key(self):
+        job = object.__new__(r.supervisor.Job)
+        job.api = Mock()
+        job.port = 123
+        def foreign(port, message, key, payload, wait_ms):
+            ctypes.cast(message, ctypes.POINTER(r.supervisor.DWORD)).contents.value = r.supervisor.JOB_OBJECT_MSG_NEW_PROCESS
+            ctypes.cast(key, ctypes.POINTER(r.supervisor.SIZE_T)).contents.value = r.supervisor.PRIVATE_COMPLETION_KEY + 1
+            ctypes.cast(payload, ctypes.POINTER(r.supervisor.HANDLE)).contents.value = 77
+            return True
+        job.api.GetQueuedCompletionStatus.side_effect = foreign
+        with self.assertRaisesRegex(r.supervisor.CleanupFailure, 'unexpected key'):
+            job.capture_births({}, [], r.time.monotonic() + 1)
+        job.api.OpenProcess.assert_not_called()
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='noura-workflow-test-')
         self.addCleanup(self.temp.cleanup)
@@ -279,6 +345,22 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(result['status'], 'PREFLIGHT_PASS')
         self.assertEqual(self.calls, [])
         self.assertFalse((self.root / 'runs').exists())
+
+    def test_initial_tracking_flags_cannot_hide_existing_owner_edits(self):
+        feature = self.repo / 'lib/feature.txt'
+        original = feature.read_bytes()
+        for flag in ('--assume-unchanged', '--skip-worktree'):
+            with self.subTest(flag=flag):
+                self.git('update-index', '--no-assume-unchanged', 'lib/feature.txt')
+                self.git('update-index', '--no-skip-worktree', 'lib/feature.txt')
+                feature.write_bytes(original)
+                self.git('update-index', flag, 'lib/feature.txt')
+                feature.write_bytes(b'owner pending edit\n')
+                self.assertEqual(self.git('status', '--porcelain=v1'), '')
+                with self.assertRaisesRegex(r.Blocked, 'ordinary index tracking'):
+                    self.execute(mode='Preflight')
+                self.assertEqual(feature.read_bytes(), b'owner pending edit\n')
+                self.assertEqual(self.calls, [])
 
     def test_index_tracking_flags_cannot_hide_a_metadata_only_change(self):
         for flag in ('--assume-unchanged', '--skip-worktree'):

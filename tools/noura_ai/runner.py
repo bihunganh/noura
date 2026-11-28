@@ -429,11 +429,13 @@ def state(repo):
     top = Path(git(repo, 'rev-parse', '--show-toplevel').decode().strip()).resolve()
     if top != repo:
         raise Blocked('RepoPath must be the repository root')
+    entries = git(repo, 'ls-files', '--stage', '-v', '-z')
     return {'branch': git(repo, 'branch', '--show-current').decode().strip(),
             'head': git(repo, 'rev-parse', 'HEAD').decode().strip(),
             'status': git(repo, 'status', '--porcelain=v1', '--untracked-files=all').decode('utf-8'),
             'index_digest': digest(git(repo, 'diff', '--cached', '--binary', '--no-ext-diff')
-                                   + b'\0' + git(repo, 'ls-files', '--stage', '-v', '-z'))}
+                                   + b'\0' + entries),
+            'index_tracking_safe': all(entry.startswith(b'H ') for entry in entries.split(b'\0') if entry)}
 
 
 def fingerprint(repo):
@@ -474,6 +476,8 @@ def gate(task, actual, mode):
     if mode == 'Implement':
         if task['risk_level'] == 'HIGH':
             raise Blocked('Unattended high-risk implementation is disabled')
+        if not actual.get('index_tracking_safe', True):
+            raise Blocked('Implementation requires ordinary index tracking; assume-unchanged/skip-worktree flags must be resolved first')
         if not actual['branch'] or actual['branch'] in ('master', 'main'):
             raise Blocked('Implementation requires a non-protected task branch')
         if actual['status']:

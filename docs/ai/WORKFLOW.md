@@ -83,12 +83,24 @@ Cleanup retains verified job-member process handles and waits for their terminat
 signals as well as zero active accounting within one cleanup deadline. Windows
 can report zero active members before those process handles signal; a regression
 covers that ordering rather than treating accounting alone as sufficient.
+Before any assignment, the private job is associated with a private completion
+port. Cleanup closes process admission (limit zero), drains NEW_PROCESS packets
+and verifies their exact count against stable cumulative TotalProcesses; each
+reported process is either proven gone or retained and waited to termination.
+This includes members already removed from the live PID list. Missing/ambiguous
+notifications or API failures preserve quarantine, because notifications alone
+are best-effort, not a guaranteed barrier. No background observer is assumed.
+See the [native lifecycle evidence](evidence/process-lifecycle-20261128.json) and
+[Microsoft API contract](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_associate_completion_port).
 Edits bind to the preimage hashes actually sent, then to current file bytes.
 Checks and reviewer source snapshots bind to one fingerprint; snapshot metadata
 and diff hash are retained with the check results. The index guard binds staged
 content plus entry modes, blob IDs, stages and assume-unchanged/skip-worktree
 tracking flags (`git ls-files --stage -v -z`), rather than Git's refreshable
-stat/performance cache bytes. The exact original task bytes
+stat/performance cache bytes.
+Implementation preflight also rejects nonordinary tracking flags already present
+at startup, so Git status cannot hide a preexisting owner edit. It does not clear
+these flags or reset the worktree automatically. The exact original task bytes
 are archived as task.raw.json and must match task_hash.
 After each model/check boundary, the runner rereads the raw task, normalized
 task and current checkpoint against its in-memory expected records. Normalized

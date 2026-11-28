@@ -67,7 +67,8 @@
     "tools/noura_ai/report.schema.json",
     "tools/noura_ai/tests/test_runner.py",
     "tools/noura_ai/process_supervisor.py",
-    "docs/ai/evidence/native-smoke-20261123.json"
+    "docs/ai/evidence/native-smoke-20261123.json",
+    "docs/ai/evidence/process-lifecycle-20261128.json"
   ],
   "validation_profile": "trusted_local",
   "round_timeout_seconds": 1800

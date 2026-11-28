@@ -1,0 +1,60 @@
+{
+  "source_sha256": "2df3c79d4f26fc29f972a621f09a31141c903c024117c6a7db16985622f921eb",
+  "records": [
+    {
+      "scenario": "missing_live_list",
+      "iteration": 0,
+      "status": "PASS"
+    },
+    {
+      "scenario": "missing_live_list",
+      "iteration": 1,
+      "status": "PASS"
+    },
+    {
+      "scenario": "missing_live_list",
+      "iteration": 2,
+      "status": "PASS"
+    },
+    {
+      "scenario": "missing_live_list",
+      "iteration": 3,
+      "status": "PASS"
+    },
+    {
+      "scenario": "missing_live_list",
+      "iteration": 4,
+      "status": "PASS"
+    },
+    {
+      "scenario": "natural_exit_before_capture",
+      "iteration": 0,
+      "status": "PASS"
+    },
+    {
+      "scenario": "natural_exit_before_capture",
+      "iteration": 1,
+      "status": "PASS"
+    },
+    {
+      "scenario": "natural_exit_before_capture",
+      "iteration": 2,
+      "status": "PASS"
+    },
+    {
+      "scenario": "natural_exit_before_capture",
+      "iteration": 3,
+      "status": "PASS"
+    },
+    {
+      "scenario": "natural_exit_before_capture",
+      "iteration": 4,
+      "status": "PASS"
+    },
+    {
+      "scenario": "missing_birth_notification",
+      "status": "FAIL_CLOSED",
+      "reason": "Owned process cleanup could not be proven (owned PID 24064): Owned birth-notification capture exceeded cleanup deadline"
+    }
+  ]
+}

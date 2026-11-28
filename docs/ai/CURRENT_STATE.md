@@ -1,4 +1,4 @@
-# Current state — 2026-11-25
+# Current state — 2026-11-28
 
 ## Owner decisions
 
@@ -6,6 +6,17 @@ Approved thesis is the priority; submission approximately February 2027;
 Vietnamese graduation UI; separate developer/reviewer sessions. Owner accepted
 the takeover audit and authorized building workflow v2. Supabase running and
 Android emulator use are owner-reported, not a fresh remote/native verification.
+
+## Resume evidence — 2026-11-28
+
+The November 25 final reviewer was blocked by CLI usage limits; no current-source
+acceptance was issued. The remaining lifecycle audit finding is addressed with
+private birth notifications, cumulative accounting, admission sealing and waited
+process handles. Missing notifications fail closed. Initial hidden Git tracking
+flags now block implementation before any worker launch. Fresh acceptance is
+pending a separate settled two-session run; prior failed/blocked audits stay so.
+Configured SDK C:\Android\Sdk and existing Pixel_7 / Noura_B_Smoke_20261030 AVDs
+were found on November 25; no connected target and no AVD boot/data modification.
 
 ## Resume evidence — 2026-11-25
 
