@@ -84,3 +84,8 @@ Mỗi vòng có round_timeout_seconds, mặc định 30 phút trong template; th
 lại được truyền xuống các lệnh. Dọn tiến trình có hạn riêng. Việc cấm các công cụ
 ngoài shell là quy định của phiên snapshot và kiểm tra sau sự kiện, không phải
 cam kết mọi công cụ khác đều bị gỡ khỏi phiên. Chỉ dùng với ngữ cảnh dự án tin cậy.
+
+## Nghiệm thu 28/11/2026
+
+Đã đạt kiểm tra chéo. Xem [báo cáo và giới hạn](QA_WORKFLOW_V2_20261128.md).
+Task JSON hiện tại là đầu vào audit có thể chạy lại; checkpoint giữ kết quả từng lượt.

@@ -1,6 +1,6 @@
 # Implementation Plan
 
-## Active task: AI workflow v2 and thesis reconciliation (2026-11-22)
+## Completed: AI workflow v2 and thesis reconciliation (2026-11-28)
 
 Owner accepted the takeover audit and authorized starting work. Implement a
 bounded developer/reviewer workflow and align plans with the approved
@@ -18,6 +18,11 @@ The local catalog pilot below is implemented at `0f19d0b`; its manual Android
 acceptance remains pending. Older headings below record previous work, not
 additional active tasks. `docs/ai/CURRENT_TASK.json` governs runner execution;
 the owner's latest direct scope decision remains the source of authorization.
+
+Workflow acceptance is recorded in docs/ai/QA_WORKFLOW_V2_20261128.md.
+Next bounded workstream: verify the existing emulator target and live/backend
+contract evidence before nutrition integration in the main app. No migration,
+reset, catalog import/publication or remote delivery is implied.
 
 ## Current task: local catalog pilot v1 (2026-11-07)
 

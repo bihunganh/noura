@@ -1,5 +1,17 @@
 # Current state — 2026-11-28
 
+## Current result and next workstream — 2026-11-28
+
+Workflow v2 is ACCEPTED at source checkpoint 6afbecd. A fresh independent reviewer
+completed the missing review using verified original developer/check evidence;
+the original quota-blocked run remains BLOCKED. Exact provenance is in
+docs/ai/QA_WORKFLOW_V2_20261128.md and its exported checkpoint.
+Next: read-only Android/backend preflight, then a bounded main-app nutrition slice.
+Do not restart workflow QA for documentation/product changes: reopen controller
+acceptance only for a controller/protocol change or actual environment regression.
+Earlier pending/failure statements below are chronological history, superseded
+by this settled result. No Android/backend/product acceptance is implied.
+
 ## Owner decisions
 
 Approved thesis is the priority; submission approximately February 2027;
@@ -39,7 +51,7 @@ Current workstream: feat/ai-workflow-v2. Always inspect current Git state.
 Remote master observed on takeover: a7a1faa85414e0900166c9bcaa0a40f762ae9523.
 PR #29 is checkout-verification v2.1, merged; the handoff's title was inaccurate.
 The AI files were untracked at takeover; they are now explicitly in scope and
-must be included in the eventual local checkpoint. V1 was backed up externally.
+were included in local workflow checkpoints. V1 was backed up externally.
 
 ## Product facts
 
@@ -80,3 +92,11 @@ with READY_FOR_CHECKS -> actual host checks exit0 -> reviewer PASS -> ACCEPTED.
 The raw checkpoint is evidence/native-smoke-20261123.json. Code/check/review
 snapshot hashes and exact task bytes are archived. Final workflow acceptance
 and its exact test counts are recorded in the workstream QA report when settled.
+
+## Settled workflow result — 2026-11-28
+
+ACCEPTED: separate developer/reviewer PASS; 69 tests passed twice; diff checks
+exit0. See ai/QA_WORKFLOW_V2_20261128.md and its settled evidence for exact source
+hashes/session IDs. Earlier NEEDS_FIX/BLOCKED runs remain historical failures;
+this result accepts the bounded workflow, not Android/backend/product readiness.
+Only result documentation was finalized after the frozen-source audit.

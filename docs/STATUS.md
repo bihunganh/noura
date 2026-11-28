@@ -1,5 +1,17 @@
 # Project Status
 
+## Current result and next workstream — 2026-11-28
+
+Workflow v2 is ACCEPTED at source checkpoint 6afbecd. A fresh independent reviewer
+completed the missing review using verified original developer/check evidence;
+the original quota-blocked run remains BLOCKED. Exact provenance is in
+docs/ai/QA_WORKFLOW_V2_20261128.md and its exported checkpoint.
+Next: read-only Android/backend preflight, then a bounded main-app nutrition slice.
+Do not restart workflow QA for documentation/product changes: reopen controller
+acceptance only for a controller/protocol change or actual environment regression.
+Earlier pending/failure statements below are chronological history, superseded
+by this settled result. No Android/backend/product acceptance is implied.
+
 ## AI workflow v2 implementation and verification (2026-11-22)
 
 Resumed 2026-11-28: no current-source audit has been accepted yet. The final
@@ -49,7 +61,7 @@ checkpoint is docs/ai/evidence/patch-smoke-20261122.json. Direct child shell
 inspection had been rejected by local execution policy; snapshot-only transport
 keeps both sessions read-only with shell tools disabled instead of weakening
 policy. Independent review then found audit-check/task-hash and mode/diff gaps;
-these were corrected with regression tests. Final current-source audit is pending.
+these were corrected with regression tests. That pending audit was subsequently settled on November 28; see the current result above.
 
 Supabase running and emulator use are owner-reported. Current remote migration
 state, corrected Android restart and 40-item pilot device acceptance remain
@@ -708,3 +720,11 @@ precedence prospectively without approving a population/import policy change.
   timezone/session, historical-fixture, and account-deletion cascade cases stay
   DEFERRED or ELEVATED. Do not begin 4C catalog import or 4D Flutter food UI
   before their own gates pass.
+
+## Settled workflow result — 2026-11-28
+
+ACCEPTED: separate developer/reviewer PASS; 69 tests passed twice; diff checks
+exit0. See ai/QA_WORKFLOW_V2_20261128.md and its settled evidence for exact source
+hashes/session IDs. Earlier NEEDS_FIX/BLOCKED runs remain historical failures;
+this result accepts the bounded workflow, not Android/backend/product readiness.
+Only result documentation was finalized after the frozen-source audit.

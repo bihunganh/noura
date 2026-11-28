@@ -237,3 +237,15 @@ not intermediate dates outside the creation window. Reuse existing domain
 validation as the picker predicate and save guard; no policy or storage change.
 New correction tests are software evidence, not renewed Android restart evidence
 or catalog/import/production authorization. B still needs independent re-audit.
+
+## 2026-11-28 — Bounded workflow accepted; resume product preparation
+
+Accept workflow controller at 6afbecd with frozen runtime SHA evidence, 69 tests
+twice and an independent PASS reviewer continuation. Original quota/cleanup
+failures remain BLOCKED. See docs/ai/QA_WORKFLOW_V2_20261128.md for provenance.
+Documentation/product work does not invalidate unchanged controller acceptance.
+Each new task still needs explicit scope, host checks and separate reviewer PASS;
+this is trusted-local execution, not arbitrary-code OS isolation or permission
+for backlog automation, remote delivery, schema/data changes or product release.
+Next task is one source-based Android/backend preflight document. Existing app,
+debug pilot, saved nutrient basis and full approved thesis scope are preserved.
