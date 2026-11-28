@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOURA · Bảng theo dõi</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-content">
+      <div><p class="brand">NOURA</p><h1>Bảng theo dõi dự án</h1></div>
+      <div class="connection">
+        <span id="connection" class="badge" role="status">Đang kết nối</span>
+        <span id="last-refresh">Chưa có lần tải thành công</span>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <nav aria-label="Chế độ xem">
+      <button type="button" data-view="overview" aria-current="page">Tổng quan</button>
+      <button type="button" data-view="workflow">Quy trình công việc</button>
+      <button type="button" data-view="history">Lịch sử và lưu ý</button>
+    </nav>
+    <noscript><p>Hãy bật JavaScript để tải bảng theo dõi.</p></noscript>
+    <div id="warnings"></div>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Mốc dự án</h2>
+      <div id="latest-task"></div>
+      <div id="board"><p>Đang tải bảng dự án…</p></div>
+    </section>
+    <section id="workflow" aria-labelledby="workflow-title" hidden>
+      <h2 id="workflow-title" tabindex="-1">Quy trình công việc</h2>
+      <p>Phiên quản lý trong chat Codex xác định phạm vi và giao việc. Phiên developer đề xuất thay đổi, máy chủ quy trình chạy kiểm tra, rồi phiên reviewer đánh giá dựa trên bằng chứng thực tế. Developer và reviewer là hai phiên Codex CLI riêng biệt. Quy trình chưa kết nối với chat ChatGPT bên ngoài.</p>
+      <div class="picker card">
+        <label for="run-picker">Lượt chạy</label>
+        <select id="run-picker" disabled><option>Đang tải…</option></select>
+      </div>
+      <div id="detail"></div>
+    </section>
+    <section id="history" aria-labelledby="history-title" hidden>
+      <h2 id="history-title">Lịch sử lượt chạy</h2>
+      <div id="runs"></div>
+      <h2>Lưu ý của dự án</h2>
+      <div id="attention"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -89,3 +89,9 @@ cam kết mọi công cụ khác đều bị gỡ khỏi phiên. Chỉ dùng v�
 
 Đã đạt kiểm tra chéo. Xem [báo cáo và giới hạn](QA_WORKFLOW_V2_20261128.md).
 Task JSON hiện tại là đầu vào audit có thể chạy lại; checkpoint giữ kết quả từng lượt.
+
+## Bảng theo dõi trực tiếp
+
+[Mở và sử dụng dashboard](../AI_DASHBOARD.md) · [Nghiệm thu](../AI_DASHBOARD_QA_20261129.md).
+Task mới dùng `-RunRoot "$env:LOCALAPPDATA\NouraAI\projects\noura\runs"`.
+Dashboard chỉ quan sát; phiên quản lý vẫn chọn và giao từng task được cho phép.

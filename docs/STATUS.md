@@ -1,5 +1,18 @@
 # Project Status
 
+## Dashboard local đã nghiệm thu — 2026-11-29
+
+Owner-requested read-only dashboard is ACCEPTED after independent developer and
+reviewer PASS. See docs/AI_DASHBOARD_QA_20261129.md and
+docs/ai/evidence/dashboard-audit-20261129.json. Each host pass ran 23 tests:
+22 passed, one Windows directory-symlink skip. Browser phase/poll/recovery and
+keyboard checks are separately recorded. Historical failed runs remain unchanged.
+Dashboard: http://127.0.0.1:8767/ while launcher runs. Curated milestones are in
+docs/AI_PROJECT_BOARD.json; future managed tasks MUST use -RunRoot with the scoped
+LocalAppData/NouraAI/projects/noura/runs directory. No controller/app/DB/device
+changes; next product workstream remains Android/backend evidence then main-app
+nutrition read integration. No external ChatGPT bridge is implied.
+
 ## First accepted real-project task — 2026-11-28
 
 NOURA-ENV-PREFLIGHT-20261128 completed ACCEPTED in one round on the unchanged

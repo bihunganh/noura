@@ -24,3 +24,15 @@ fields and branch base must be reconciled after a commit or scope change.
 For scientific/nutrient policy changes, preserve implementation and evidence
 until a specific review approves an amendment. For Android, first identify the
 emulator and preserve existing diary data; host tests are not restart evidence.
+
+## Dashboard observer — owner request 2026-11-28
+
+For all future NOURA managed tasks pass -RunRoot with
+`$env:LOCALAPPDATA\NouraAI\projects\noura\runs` to Invoke-NouraAI.ps1.
+Use the same root for Preflight/Audit/Implement. Do not put fixture runs there.
+The dashboard scans only that root and explicitly registered historical IDs.
+Start tools/noura_dashboard/Start-NouraDashboard.ps1 when the owner wants live
+visibility, reuse its loopback tab and keep it available while in use. Update
+docs/AI_PROJECT_BOARD.json only on verified milestone changes; date/cite evidence.
+Do not treat dashboard fetch success or IN_PROGRESS as a live process heartbeat.
+See docs/AI_DASHBOARD.md for launch/stop, read-only limits and manual curation.

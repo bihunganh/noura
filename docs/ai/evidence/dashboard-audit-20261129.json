@@ -1,0 +1,245 @@
+{
+  "schema_version": 2,
+  "status": "ACCEPTED",
+  "task_id": "NOURA-DASHBOARD-FINAL-AUDIT-20261129-R7",
+  "task_hash": "5d479c0d595f49b50f9bd32e557272ea3f8966d0fb2e69e299e8ded25a54094e",
+  "baseline": {
+    "branch": "feat/ai-workflow-v2",
+    "head": "c0eea6803fdff34b890ed3d7fadece0ecdc9cafc",
+    "status": "A  docs/AI_DASHBOARD.md\nA  tools/noura_dashboard/Start-NouraDashboard.ps1\nA  tools/noura_dashboard/server.py\nA  tools/noura_dashboard/tests/test_server.py\nA  tools/noura_dashboard/web/dashboard.css\nA  tools/noura_dashboard/web/dashboard.js\nA  tools/noura_dashboard/web/index.html\n",
+    "index_digest": "6abbc14089eefb1415b0336c21a773610a97dbd16dfd269da14a609b3449cd35",
+    "index_tracking_safe": true
+  },
+  "mode": "Audit",
+  "validation_profile": "trusted_local",
+  "round_timeout_seconds": 1800,
+  "run_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-193325-8c678419ea",
+  "rounds": [
+    {
+      "round": 1,
+      "developer": {
+        "thread_id": "01a223a5-ff9c-7570-991b-86998a2deaca",
+        "report": {
+          "task_id": "NOURA-DASHBOARD-FINAL-AUDIT-20261129-R7",
+          "role": "developer",
+          "status": "PASS",
+          "summary": "The supplied source and host checks support acceptance of the local read-only dashboard. No files were modified during this audit. Implementation run 20261128-120628-6077df119d retains NEEDS_FIX, and controller acceptance remains unchanged.",
+          "findings": [
+            "The host ran `python -B -m unittest discover -s tools/noura_dashboard/tests -p test*.py -v`. Of 23 tests, 22 passed, including both Node regressions. Windows could not create the temporary directory symlink, so the symlink-specific test was skipped. The other path confinement and HTTP tests passed.",
+            "The host ran `git diff --check HEAD` with exit code 0. The baseline lists six dashboard additions. The supplied diff was truncated, and the complete source snapshots covered the remaining dashboard code.",
+            "The manager reported that the PowerShell launcher printed `http://127.0.0.1:8767/`. Real browser QA remains separate manager evidence. Android, backend, and release readiness remain outside this audit."
+          ],
+          "edits": [],
+          "criteria": [
+            {
+              "id": "correctness",
+              "result": "PASS",
+              "evidence": "Scoped and legacy-directory runs require a valid saved packet for current ACCEPTED. Registered repository fallbacks always return a null current status and label recorded_status as archive history. Audit acceptance requires passing initial checks in frozen command order, a developer PASS, and matching final checks and review. The controller reference and passing Node regression confirm that round-2 developer, checks, and reviewer phases show a recorded repair while status remains NEEDS_FIX. BLOCKED stops the workflow display, and file activity is presented as record freshness."
+            },
+            {
+              "id": "read_only",
+              "result": "PASS",
+              "evidence": "The observer confines and bounds its reads, exposes allowlisted fields, and serves only read routes over loopback with exact Host and Origin checks. An unavailable registry hides runs, and case aliases cannot replace registered historical IDs. HTTP regressions confirm that quoted Bearer and token=Bearer values are redacted in report fields and blocked reasons. The API excludes raw logs, prompts, source snapshots, commands, and edit payloads. The supplied baseline contains dashboard additions only."
+            },
+            {
+              "id": "usability",
+              "result": "PASS",
+              "evidence": "The frontend provides a Vietnamese latest-task overview, dated manual milestones, a collapsed task packet, and round-by-round checks, feedback, and blocked reasons. It renders data as text, wraps content for narrow layouts, and polls every three seconds without overlapping requests. The Node regressions verify phase transitions and that registry invalidation clears accepted detail while preserving the selected run for recovery. The documented workflow `-RunRoot` matches the controller launcher."
+            }
+          ]
+        }
+      },
+      "changed_paths": [],
+      "baseline": {
+        "branch": "feat/ai-workflow-v2",
+        "head": "c0eea6803fdff34b890ed3d7fadece0ecdc9cafc",
+        "status": "A  docs/AI_DASHBOARD.md\nA  tools/noura_dashboard/Start-NouraDashboard.ps1\nA  tools/noura_dashboard/server.py\nA  tools/noura_dashboard/tests/test_server.py\nA  tools/noura_dashboard/web/dashboard.css\nA  tools/noura_dashboard/web/dashboard.js\nA  tools/noura_dashboard/web/index.html\n",
+        "index_digest": "6abbc14089eefb1415b0336c21a773610a97dbd16dfd269da14a609b3449cd35",
+        "index_tracking_safe": true
+      },
+      "task_hash": "5d479c0d595f49b50f9bd32e557272ea3f8966d0fb2e69e299e8ded25a54094e",
+      "checks": [
+        {
+          "id": "dashboard-tests",
+          "argv": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tools/noura_dashboard/tests",
+            "-p",
+            "test*.py",
+            "-v"
+          ],
+          "exit_code": 0,
+          "stdout_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-193325-8c678419ea\\round-1-check-0.stdout.txt",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_tail": "",
+          "stdout_truncated": false,
+          "stderr_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-193325-8c678419ea\\round-1-check-0.stderr.txt",
+          "stderr_sha256": "9ec275fad5d54a20654f42e09ce9d1b6c457941708285d2ba2d48f560e00c799",
+          "stderr_tail": "test_acceptance_requires_consistent_checks_and_criteria (test_server.ObserverTests.test_acceptance_requires_consistent_checks_and_criteria) ... ok\r\ntest_activity_uses_only_known_metadata (test_server.ObserverTests.test_activity_uses_only_known_metadata) ... ok\r\ntest_archive_audit_commands_cannot_contradict_each_other (test_server.ObserverTests.test_archive_audit_commands_cannot_contradict_each_other) ... ok\r\ntest_audit_changes_at_either_level_are_not_accepted (test_server.ObserverTests.test_audit_changes_at_either_level_are_not_accepted) ... ok\r\ntest_bearer_variants_and_block_reason_are_safe_in_http (test_server.ObserverTests.test_bearer_variants_and_block_reason_are_safe_in_http) ... ok\r\ntest_confined_paths (test_server.ObserverTests.test_confined_paths) ... ok\r\ntest_frontend_retry_phase_matches_real_runner_and_does_not_claim_liveness (test_server.ObserverTests.test_frontend_retry_phase_matches_real_runner_and_does_not_claim_liveness) ... ok\r\ntest_http_observer (test_server.ObserverTests.test_http_observer) ... ok\r\ntest_impossible_round_histories_do_not_restore_acceptance (test_server.ObserverTests.test_impossible_round_histories_do_not_restore_acceptance) ... ok\r\ntest_initial_audit_checks_follow_frozen_command_order (test_server.ObserverTests.test_initial_audit_checks_follow_frozen_command_order) ... ok\r\ntest_invalid_catalog_cannot_restore_accepted_detail_until_next_valid_poll (test_server.ObserverTests.test_invalid_catalog_cannot_restore_accepted_detail_until_next_valid_poll) ... ok\r\ntest_partial_invalid_and_recovery (test_server.ObserverTests.test_partial_invalid_and_recovery) ... ok\r\ntest_partial_packets_and_checkpoint_mode_mismatch_do_not_restore_acceptance (test_server.ObserverTests.test_partial_packets_and_checkpoint_mode_mismatch_do_not_restore_acceptance) ... ok\r\ntest_recorded_check_commands_match_packet_without_exposing_commands (test_server.ObserverTests.test_recorded_check_commands_match_packet_without_exposing_commands) ... ok\r\ntest_registry_unavailable_and_case_aliases (test_server.ObserverTests.test_registry_unavailable_and_case_aliases) ... ok\r\ntest_round_binding_cannot_contradict_checkpoint (test_server.ObserverTests.test_round_binding_cannot_contradict_checkpoint) ... ok\r\ntest_saved_base_and_approval_metadata_cannot_contradict_acceptance (test_server.ObserverTests.test_saved_base_and_approval_metadata_cannot_contradict_acceptance) ... ok\r\ntest_saved_packets_and_raw_digest_bind_to_displayed_task (test_server.ObserverTests.test_saved_packets_and_raw_digest_bind_to_displayed_task) ... ok\r\ntest_scoped_missing_task_rejected_and_archive_verdict_is_unverified (test_server.ObserverTests.test_scoped_missing_task_rejected_and_archive_verdict_is_unverified) ... ok\r\ntest_shared_protocol_validation_never_runs_controller_actions (test_server.ObserverTests.test_shared_protocol_validation_never_runs_controller_actions) ... ok\r\ntest_sources_merge_and_continuation (test_server.ObserverTests.test_sources_merge_and_continuation) ... ok\r\ntest_symlink_escapes (test_server.ObserverTests.test_symlink_escapes) ... skipped 'Directory symlinks unavailable'\r\ntest_task_redaction_and_preservation (test_server.ObserverTests.test_task_redaction_and_preservation) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 23 tests in 1.883s\r\n\r\nOK (skipped=1)\r\n",
+          "stderr_truncated": false
+        },
+        {
+          "id": "diff-check",
+          "argv": [
+            "git",
+            "diff",
+            "--check",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "stdout_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-193325-8c678419ea\\round-1-check-1.stdout.txt",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_tail": "",
+          "stdout_truncated": false,
+          "stderr_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-193325-8c678419ea\\round-1-check-1.stderr.txt",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_tail": "",
+          "stderr_truncated": false
+        }
+      ],
+      "checked_source_hash": "10c9060aa883853627633c4c71a67eac5c3c3fc524dc726547ad80cbf9de6a25",
+      "reviewer_snapshots": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "f93c280ecf7355289953cc154cc0ce67951ef9d1898e8891925b83468dd733ad",
+          "mode": 438
+        },
+        {
+          "path": "docs/AI_PROJECT_BOARD.json",
+          "sha256": "757908fe6ba21fefa2033f88b482460d1048aa59f0b09a726a9c7d27d8748e1e",
+          "mode": 438
+        },
+        {
+          "path": "docs/AI_DASHBOARD.md",
+          "sha256": "fd5618878ecffa9a5027b9b648f6be4cd0d23dafa9805a3f9ee0de0b6e5bb616",
+          "mode": 438
+        },
+        {
+          "path": "tools/noura_dashboard/server.py",
+          "sha256": "8d05c3f6295855024d1baa864b9d3c3ab1f5ab7eff91a7012634bffc25adabea",
+          "mode": 438
+        },
+        {
+          "path": "tools/noura_dashboard/Start-NouraDashboard.ps1",
+          "sha256": "148f5de4a6a1c8784444449a601c3ec25755281d141eabcb4af44064ada0a8dd",
+          "mode": 438
+        },
+        {
+          "path": "tools/noura_dashboard/web/index.html",
+          "sha256": "68ea6ac5f86ec9beccadfe0fbe0ed99c2b5077c9965c45e180e6a121ed55686f",
+          "mode": 438
+        },
+        {
+          "path": "tools/noura_dashboard/web/dashboard.css",
+          "sha256": "247e22814b3829ec282416a0f460e6acd14d85738b49ccd225def5d5414d0f5d",
+          "mode": 438
+        },
+        {
+          "path": "tools/noura_dashboard/web/dashboard.js",
+          "sha256": "7388f287fec320e0e350916b6ed9b4d37551fd700f7b4a189bc74e1ebc9bc772",
+          "mode": 438
+        },
+        {
+          "path": "tools/noura_dashboard/tests/test_server.py",
+          "sha256": "b2fefa208c16b2f7ab759ac9b4cd6146a5c78e8a79d795472bf0539d6325b585",
+          "mode": 438
+        },
+        {
+          "path": "tools/noura_ai/runner.py",
+          "sha256": "048daa8120e1a00a390945bc971c7150716d51d062e74eec946d984f67c88614",
+          "mode": 438
+        },
+        {
+          "path": "tools/noura_ai/Invoke-NouraAI.ps1",
+          "sha256": "77c1b557b0145d53d309b0a87ac3de2eed4c20e368bf13dd96efc30d9d676785",
+          "mode": 438
+        }
+      ],
+      "reviewed_diff_sha256": "581bcbc973d274810e32f9c365dc1a329a311c381a0e8babd8908a1a907d0d96",
+      "reviewer": {
+        "thread_id": "01a223a6-837e-7741-91ba-3e5915c7e169",
+        "report": {
+          "task_id": "NOURA-DASHBOARD-FINAL-AUDIT-20261129-R7",
+          "role": "reviewer",
+          "status": "PASS",
+          "summary": "The local read-only NOURA dashboard meets all three criteria. No files were modified during this audit. Implementation run `20261128-120628-6077df119d` retains `NEEDS_FIX`, and controller acceptance at `6afbecd` remains unchanged.",
+          "findings": [
+            "The host ran `python -B -m unittest discover -s tools/noura_dashboard/tests -p test*.py -v`. Both Node regressions passed. In total, 22 tests passed and one was skipped because Windows could not create the temporary directory symlink. The other path-confinement and HTTP tests passed.",
+            "The host ran `git diff --check HEAD` and returned exit code 0. The baseline lists seven dashboard additions. I inspected the supplied diff and used the complete snapshots to review the source beyond the diff cutoff.",
+            "The task records a manager launcher smoke test that printed `http://127.0.0.1:8767/`. Real browser QA remains separate. Android acceptance, backend verification, and release readiness are outside this audit."
+          ],
+          "edits": [],
+          "criteria": [
+            {
+              "id": "correctness",
+              "result": "PASS",
+              "evidence": "The observer suppresses current ACCEPTED for missing, malformed, or partial packets in both scoped and legacy directories. Registered repository fallbacks always return a null current status and expose the original enum as recorded archive history. Acceptance checks bind reports and ordered check results to the saved task. Audit requires passing initial and final checks plus developer and reviewer PASS. The controller snapshot and Node regression agree on all three round-two repair phases while the checkpoint retains NEEDS_FIX. BLOCKED stops the workflow display, and timestamps describe record freshness."
+            },
+            {
+              "id": "read_only",
+              "result": "PASS",
+              "evidence": "The server confines bounded reads to configured sources and serves GET plus bodyless HEAD on loopback with exact Host and Origin validation. Missing or invalid registry data hides runs, and case aliases cannot override registered legacy IDs. The HTTP regression covers quoted Bearer variants and token=Bearer in report fields and blocked reasons. API responses project allowlisted fields and exclude raw logs, source snapshots, prompts, commands, and edit contents. The baseline lists only dashboard files and its documentation."
+            },
+            {
+              "id": "usability",
+              "result": "PASS",
+              "evidence": "The frontend provides a Vietnamese latest-task overview, dated manual milestones, a collapsed task packet, and per-round checks, feedback, and blocked reasons. It renders dynamic content as text and includes wrapping, focus indicators, and accessible labels. Three-second polling guards against overlapping refreshes. The Node recovery regression confirms that catalog invalidation clears accepted detail while preserving the selected run for recovery. The documented workflow -RunRoot matches the controller launcher."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "phase": "finished",
+  "initial_checks": [
+    {
+      "id": "dashboard-tests",
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/noura_dashboard/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-193325-8c678419ea\\round-0-check-0.stdout.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "stdout_truncated": false,
+      "stderr_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-193325-8c678419ea\\round-0-check-0.stderr.txt",
+      "stderr_sha256": "8070362e74ab1442da0a6429d91bed64819ddebc9b65a394b9fd2be2c07696de",
+      "stderr_tail": "test_acceptance_requires_consistent_checks_and_criteria (test_server.ObserverTests.test_acceptance_requires_consistent_checks_and_criteria) ... ok\r\ntest_activity_uses_only_known_metadata (test_server.ObserverTests.test_activity_uses_only_known_metadata) ... ok\r\ntest_archive_audit_commands_cannot_contradict_each_other (test_server.ObserverTests.test_archive_audit_commands_cannot_contradict_each_other) ... ok\r\ntest_audit_changes_at_either_level_are_not_accepted (test_server.ObserverTests.test_audit_changes_at_either_level_are_not_accepted) ... ok\r\ntest_bearer_variants_and_block_reason_are_safe_in_http (test_server.ObserverTests.test_bearer_variants_and_block_reason_are_safe_in_http) ... ok\r\ntest_confined_paths (test_server.ObserverTests.test_confined_paths) ... ok\r\ntest_frontend_retry_phase_matches_real_runner_and_does_not_claim_liveness (test_server.ObserverTests.test_frontend_retry_phase_matches_real_runner_and_does_not_claim_liveness) ... ok\r\ntest_http_observer (test_server.ObserverTests.test_http_observer) ... ok\r\ntest_impossible_round_histories_do_not_restore_acceptance (test_server.ObserverTests.test_impossible_round_histories_do_not_restore_acceptance) ... ok\r\ntest_initial_audit_checks_follow_frozen_command_order (test_server.ObserverTests.test_initial_audit_checks_follow_frozen_command_order) ... ok\r\ntest_invalid_catalog_cannot_restore_accepted_detail_until_next_valid_poll (test_server.ObserverTests.test_invalid_catalog_cannot_restore_accepted_detail_until_next_valid_poll) ... ok\r\ntest_partial_invalid_and_recovery (test_server.ObserverTests.test_partial_invalid_and_recovery) ... ok\r\ntest_partial_packets_and_checkpoint_mode_mismatch_do_not_restore_acceptance (test_server.ObserverTests.test_partial_packets_and_checkpoint_mode_mismatch_do_not_restore_acceptance) ... ok\r\ntest_recorded_check_commands_match_packet_without_exposing_commands (test_server.ObserverTests.test_recorded_check_commands_match_packet_without_exposing_commands) ... ok\r\ntest_registry_unavailable_and_case_aliases (test_server.ObserverTests.test_registry_unavailable_and_case_aliases) ... ok\r\ntest_round_binding_cannot_contradict_checkpoint (test_server.ObserverTests.test_round_binding_cannot_contradict_checkpoint) ... ok\r\ntest_saved_base_and_approval_metadata_cannot_contradict_acceptance (test_server.ObserverTests.test_saved_base_and_approval_metadata_cannot_contradict_acceptance) ... ok\r\ntest_saved_packets_and_raw_digest_bind_to_displayed_task (test_server.ObserverTests.test_saved_packets_and_raw_digest_bind_to_displayed_task) ... ok\r\ntest_scoped_missing_task_rejected_and_archive_verdict_is_unverified (test_server.ObserverTests.test_scoped_missing_task_rejected_and_archive_verdict_is_unverified) ... ok\r\ntest_shared_protocol_validation_never_runs_controller_actions (test_server.ObserverTests.test_shared_protocol_validation_never_runs_controller_actions) ... ok\r\ntest_sources_merge_and_continuation (test_server.ObserverTests.test_sources_merge_and_continuation) ... ok\r\ntest_symlink_escapes (test_server.ObserverTests.test_symlink_escapes) ... skipped 'Directory symlinks unavailable'\r\ntest_task_redaction_and_preservation (test_server.ObserverTests.test_task_redaction_and_preservation) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 23 tests in 1.972s\r\n\r\nOK (skipped=1)\r\n",
+      "stderr_truncated": false
+    },
+    {
+      "id": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-193325-8c678419ea\\round-0-check-1.stdout.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "stdout_truncated": false,
+      "stderr_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-193325-8c678419ea\\round-0-check-1.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stderr_truncated": false
+    }
+  ],
+  "round_execution_deadline": 368861.8101034,
+  "changed_paths": []
+}

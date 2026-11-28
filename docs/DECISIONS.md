@@ -249,3 +249,13 @@ this is trusted-local execution, not arbitrary-code OS isolation or permission
 for backlog automation, remote delivery, schema/data changes or product release.
 Next task is one source-based Android/backend preflight document. Existing app,
 debug pilot, saved nutrient basis and full approved thesis scope are preserved.
+
+## 2026-11-29 — Read-only local workflow dashboard
+
+Owner requested visible task/AI/project tracking. Use a separate stdlib observer,
+scoped per-project run root and explicitly registered historical runs; keep the
+accepted controller unchanged. Runtime records drive task status, a dated manual
+board drives thesis milestones. Preserve failed history and labelled archives.
+No action endpoints, raw source/log API, cloud publication, new dependency or
+process-liveness claim. Tests and independent final audit plus browser QA are in
+docs/AI_DASHBOARD_QA_20261129.md. Next work resumes Android/backend prerequisites.

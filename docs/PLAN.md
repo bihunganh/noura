@@ -1,6 +1,6 @@
 # Implementation Plan
 
-## Active owner request: read-only workflow dashboard (2026-11-28)
+## Completed: read-only workflow dashboard (requested 2026-11-28, accepted 2026-11-29)
 
 Owner requested the proposed live dashboard. Add a separate local, read-only
 observer with project milestones, task/round details, check outcomes and review
