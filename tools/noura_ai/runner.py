@@ -530,7 +530,8 @@ def run_process(argv, cwd, stdout, stderr, timeout, stdin_path=None):
             budget = remaining_timeout(process_deadline - time.monotonic())
             if budget <= 0:
                 raise Blocked('Subprocess deadline exceeded before launch')
-            return supervisor.run_owned(argv, cwd, out, err, source, budget)
+            return supervisor.run_owned(argv, cwd, out, err, source, budget,
+                                        absolute_deadline=process_deadline)
         except supervisor.CleanupFailure as error:
             marker = repo_lock_path(cwd)
             try:

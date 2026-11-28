@@ -118,8 +118,10 @@ run; these local files are not tamper-proof storage after the process exits.
 
 Each task declares round_timeout_seconds (30..7200). The runner establishes a
 monotonic execution deadline, checks it between source operations, and caps each
-subprocess timeout by the remaining budget. Cleanup has a separate bounded budget
-so an expired work deadline never skips descendant termination. This cooperative
+subprocess timeout by the remaining budget. The exact absolute subprocess deadline
+is forwarded to the supervisor, and a successful process wait is rechecked against
+it before the work verdict. Cleanup has a separate bounded budget so an expired
+work deadline never skips descendant termination. This cooperative
 budget does not promise preemption of a stalled kernel/filesystem call.
 Stream setup and suspended-process startup consume the work budget; expiry before
 resume is checked immediately before ResumeThread after thread discovery and

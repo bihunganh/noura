@@ -496,11 +496,13 @@ class Job:
             raise _failure('CloseHandle owned job/completion port', CleanupFailure)
 
 
-def run_owned(argv, cwd, stdout, stderr, stdin, timeout):
+def run_owned(argv, cwd, stdout, stderr, stdin, timeout, *, absolute_deadline=None):
     """Return root exit code only after all owned processes have stopped.
 
     Streams must be open files or DEVNULL, never captured PIPEs. Timeout raises
-    SupervisionError after proven cleanup. CleanupFailure always takes priority
+    SupervisionError after proven cleanup. An optional monotonic absolute deadline
+    caps the work budget without including the separate cleanup budget.
+    CleanupFailure always takes priority
     over a root success, timeout or cancellation because mutation may continue.
     """
     work_started = time.monotonic()
@@ -511,7 +513,15 @@ def run_owned(argv, cwd, stdout, stderr, stdin, timeout):
     if (not isinstance(timeout, (int, float)) or isinstance(timeout, bool)
             or not math.isfinite(timeout) or timeout <= 0):
         raise SupervisionError('Owned subprocess requires a positive finite timeout')
+    if absolute_deadline is not None and (
+            not isinstance(absolute_deadline, (int, float))
+            or isinstance(absolute_deadline, bool) or not math.isfinite(absolute_deadline)):
+        raise SupervisionError('Owned subprocess requires a finite absolute deadline')
     work_deadline = work_started + timeout
+    if absolute_deadline is not None:
+        work_deadline = min(work_deadline, absolute_deadline)
+    if work_started >= work_deadline:
+        raise SupervisionError('Owned subprocess work deadline has already expired')
     job = Job()
     process = None
     result = None
@@ -533,6 +543,8 @@ def run_owned(argv, cwd, stdout, stderr, stdin, timeout):
             if remaining <= 0:
                 raise subprocess.TimeoutExpired(argv, timeout)
             result = process.wait(timeout=remaining)
+            if time.monotonic() >= work_deadline:
+                raise subprocess.TimeoutExpired(argv, timeout)
         except BaseException as error:
             pending_error = error
     finally:

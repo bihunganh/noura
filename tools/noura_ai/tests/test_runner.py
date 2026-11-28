@@ -121,29 +121,42 @@ class SchemaTests(unittest.TestCase):
                 r.verify_run_records(root, task, r.digest(raw), summary)
 
     def test_supervisor_startup_consumes_budget_before_resume_and_wait(self):
-        for ticks, expected_waits, resumes, launches in (
-                ([100, 101, 103, 104], [1, 5.0], 1, 1),
+        cases = (
+                ([100, 101, 103, 104, 104.5], [1, 5.0], 1, 1),
                 ([100, 106], [], 0, 0),
                 ([100, 101, 106], [5.0], 0, 1),
-                ([100, 101, 103, 106], [5.0], 1, 1)):
-            with self.subTest(ticks=ticks):
+                ([100, 101, 103, 106], [5.0], 1, 1),
+                ([100, 101, 103, 104, 106], [1, 5.0], 1, 1))
+        for ticks, expected_waits, resumes, launches, absolute in (
+                (*case, absolute) for case in cases for absolute in (None, 105)):
+            with self.subTest(ticks=ticks, absolute=absolute):
                 job = Mock(assigned_pid=123)
                 process = Mock(pid=123)
                 process.wait.return_value = 0
                 with patch.object(r.supervisor, 'Job', return_value=job), \
                         patch.object(r.supervisor.subprocess, 'Popen', return_value=process) as launch, \
                         patch.object(r.supervisor.time, 'monotonic', side_effect=ticks):
-                    if len(expected_waits) < 2:
+                    if ticks[-1] >= 105:
                         with self.assertRaises(r.supervisor.SupervisionError) as caught:
-                            r.supervisor.run_owned(['fixture'], '.', None, None, None, 5)
+                            r.supervisor.run_owned(['fixture'], '.', None, None, None,
+                                5 if absolute is None else 900, absolute_deadline=absolute)
                         self.assertIsInstance(caught.exception.__cause__, subprocess.TimeoutExpired)
                     else:
-                        self.assertEqual(r.supervisor.run_owned(['fixture'], '.', None, None, None, 5), 0)
+                        self.assertEqual(r.supervisor.run_owned(['fixture'], '.', None, None, None,
+                            5 if absolute is None else 900, absolute_deadline=absolute), 0)
                 self.assertEqual([c.kwargs['timeout'] for c in process.wait.call_args_list], expected_waits)
                 self.assertEqual(launch.call_count, launches)
                 self.assertEqual(job.resume.call_count, resumes)
                 job.terminate_and_wait.assert_called_once_with(r.supervisor.CLEANUP_SECONDS)
                 job.close.assert_called_once()
+        for absolute in (105, True, float('nan'), 'later'):
+            with self.subTest(invalid_or_expired_absolute=absolute):
+                with patch.object(r.supervisor, 'Job') as constructor, \
+                        patch.object(r.supervisor.time, 'monotonic', return_value=106):
+                    with self.assertRaises(r.supervisor.SupervisionError):
+                        r.supervisor.run_owned(['fixture'], '.', None, None, None, 900,
+                            absolute_deadline=absolute)
+                    constructor.assert_not_called()
 
     def test_zero_job_accounting_still_requires_retained_process_signal(self):
         # Windows can account zero active processes before their handles signal.
@@ -864,6 +877,7 @@ class LoopTests(unittest.TestCase):
                 r.run_process([sys.executable, '-c', 'print(1)'], self.repo,
                               self.root / 'budget.out', self.root / 'budget.err', 30)
                 self.assertLessEqual(launch.call_args.args[-1], 0.2)
+                self.assertLessEqual(launch.call_args.kwargs['absolute_deadline'], r._ROUND_DEADLINE.get())
             r._ROUND_DEADLINE.set(r.time.monotonic() - 1)
             with patch.object(r.supervisor, 'run_owned') as launch:
                 with self.assertRaises(r.Blocked):
