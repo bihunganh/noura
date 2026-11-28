@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "project": "NOURA",
+  "updated_on": "2026-11-28",
+  "deadline": "Khoảng tháng 2/2027; ngày chính xác chưa chốt",
+  "scope_source": "docs/THESIS_SCOPE_V2.md",
+  "manager": "Phiên quản lý trong chat Codex; chưa nối với một chat ChatGPT bên ngoài",
+  "milestones": [
+    {"id": "workflow", "title": "Workflow hai phiên AI", "status": "ACCEPTED", "note": "Controller đã được kiểm tra chéo; từng task sản phẩm vẫn có kiểm tra riêng.", "evidence": "docs/ai/QA_WORKFLOW_V2_20261128.md"},
+    {"id": "account", "title": "Tài khoản và mục tiêu dinh dưỡng", "status": "PARTIAL", "note": "Có nền tảng đăng nhập, onboarding và calculator. Quyền dữ liệu hiện hành cần xác minh.", "evidence": "docs/THESIS_SCOPE_V2.md"},
+    {"id": "nutrition", "title": "Nutrition · Calories và nhật ký", "status": "PARTIAL", "note": "Có pilot Android offline 40 món; Today/Diary của app chính còn placeholder. Chưa nghiệm thu bản Android hiện tại.", "evidence": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md"},
+    {"id": "workout", "title": "Workout · Lịch tập và thành tích", "status": "PLANNED", "note": "Template, session, set/rep/load, PR và tổng hợp hiệu suất chưa triển khai.", "evidence": "docs/THESIS_SCOPE_V2.md"},
+    {"id": "progress", "title": "Progress · Chỉ số, ảnh và giai đoạn", "status": "PLANNED", "note": "Cân nặng, số đo, ảnh riêng tư, goal phases và Progress Review chưa triển khai.", "evidence": "docs/THESIS_SCOPE_V2.md"},
+    {"id": "assistant", "title": "AI liên mô-đun", "status": "PLANNED", "note": "READ/ANALYZE/ACT dựa trên dữ liệu thật; chưa triển khai.", "evidence": "docs/THESIS_SCOPE_V2.md"}
+  ],
+  "next_steps": [
+    {"title": "Dashboard chỉ đọc", "task_id": "NOURA-DASHBOARD-20261128", "note": "Chủ dự án yêu cầu bổ sung bảng theo dõi trực tiếp; trạng thái thi công lấy từ lượt chạy tương ứng."},
+    {"title": "Xác minh Android và schema", "note": "Kiểm kê 28/11 chưa có thiết bị online. Endpoint Auth Supabase phản hồi; schema/RLS/RPC chưa được xác minh trực tiếp."},
+    {"title": "Today/Diary chỉ đọc trong app chính", "note": "Lát cắt dự kiến sau các điều kiện liên quan; chưa có kết quả triển khai hoặc nghiệm thu."}
+  ],
+  "attention": [
+    {"title": "Trạng thái migration chưa thống nhất", "note": "README Supabase và BACKEND_SCHEMA ghi khác nhau. Cần đối chiếu đúng dự án đang chạy.", "evidence": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md"},
+    {"title": "Hợp đồng sửa khối lượng và ngày", "note": "Backend đọc lại nguồn; SQLite giữ basis đã lưu. Cửa sổ ngày cũng khác nhau. Chưa chốt trước khi tích hợp ghi.", "evidence": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md"}
+  ],
+  "legacy_runs": [
+    {"run_id": "20261128-115056-e15e940313", "fallback": "docs/ai/evidence/project-preflight-task-20261128.json"},
+    {"run_id": "20261128-114719-review-36399e6f", "fallback": "docs/ai/evidence/workflow-v2-audit-20261128.json"},
+    {"run_id": "20261128-025149-db20af3d9a"},
+    {"run_id": "20261128-021651-95a5472f7f"}
+  ]
+}

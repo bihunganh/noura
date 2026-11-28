@@ -1,5 +1,16 @@
 # Implementation Plan
 
+## Active owner request: read-only workflow dashboard (2026-11-28)
+
+Owner requested the proposed live dashboard. Add a separate local, read-only
+observer with project milestones, task/round details, check outcomes and review
+feedback from existing records. No runner/protocol change, action endpoint,
+dependency installation or cloud publication. Project facts are explicitly
+curated and dated in docs/AI_PROJECT_BOARD.json; task execution comes from logs.
+Use a dedicated NOURA run directory for future managed tasks so fixture/other
+project runs cannot be confused with product progress. Then resume the Android
+and backend workstream below. Unchanged controller acceptance remains valid.
+
 ## Active next workstream: Android/backend evidence and main-app read slice
 
 Workflow v2 and its first real project document task are ACCEPTED. Follow
