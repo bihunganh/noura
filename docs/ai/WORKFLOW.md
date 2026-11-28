@@ -123,6 +123,10 @@ is forwarded to the supervisor, and a successful process wait is rechecked again
 it before the work verdict. Cleanup has a separate bounded budget so an expired
 work deadline never skips descendant termination. This cooperative
 budget does not promise preemption of a stalled kernel/filesystem call.
+Edit staging/publication rechecks the budget after read-only revalidation and
+immediately before mutation/atomic replacement. Expired staging is cleaned up
+without publishing the edit. Every outgoing round and the next budget reset
+are checked, so expiry cannot buy a new fix-round budget (including setup).
 Stream setup and suspended-process startup consume the work budget; expiry before
 resume is checked immediately before ResumeThread after thread discovery and
 identity verification. The root wait receives only time remaining. These are

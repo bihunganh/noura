@@ -265,14 +265,19 @@ def apply_edits(repo, task, edits, expected_preimages=None):
             actual = digest(path.read_bytes()) if path.exists() else 'MISSING'
             if actual != edit['before_sha256']:
                 raise Blocked('Edit source changed before application')
+            check_round_budget()
             path.parent.mkdir(parents=True, exist_ok=True)
+            check_round_budget()
             temporary = None
             try:
                 with tempfile.NamedTemporaryFile(dir=path.parent, prefix='.noura-edit-', suffix='.tmp', delete=False) as stream:
                     temporary = Path(stream.name)
+                    check_round_budget()
                     stream.write(content)
+                check_round_budget()
                 if path.exists():
                     shutil.copymode(path, temporary)
+                check_round_budget()
                 os.replace(temporary, path)
                 applied.append(edit['path'])
             finally:
@@ -776,6 +781,7 @@ def _execute(repo, task_path, mode, root, agent_timeout, agent_fn, checks_fn):
             rounds = task['max_fix_rounds'] + 1 if selected == 'Implement' else 1
             sessions = set()
             for number in range(1, rounds + 1):
+                check_round_budget()
                 if selected == 'Implement':
                     _ROUND_DEADLINE.set(time.monotonic() + task['round_timeout_seconds'])
                 summary['round_execution_deadline'] = _ROUND_DEADLINE.get()
@@ -827,6 +833,7 @@ def _execute(repo, task_path, mode, root, agent_timeout, agent_fn, checks_fn):
                     raise Blocked('Read-only reviewer changed repository source files')
                 entry['reviewer'] = review
                 write_json(run_dir / 'checkpoint.json', summary)
+                check_round_budget()
                 if dev['report']['status'] == 'BLOCKED' or review['report']['status'] == 'BLOCKED':
                     summary['status'] = 'BLOCKED'
                     break

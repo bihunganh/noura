@@ -403,6 +403,70 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertFalse((self.root / 'runs').exists())
 
+    def test_expiry_during_edit_revalidation_or_staging_cannot_publish(self):
+        target = self.repo / 'lib/feature.txt'
+        original = target.read_bytes()
+        edits = [{'path': 'lib/feature.txt', 'before_sha256': r.digest(original), 'content': 'proposed\n'}]
+        real_temp = r.tempfile.NamedTemporaryFile
+        for phase in ('ignore_cleanup', 'staging_write'):
+            with self.subTest(phase=phase):
+                calls = 0
+                def ignored(*args):
+                    nonlocal calls
+                    calls += 1
+                    if phase == 'ignore_cleanup' and calls == 2:
+                        r._ROUND_DEADLINE.set(r.time.monotonic() - 1)
+                    return False
+                def staged(*args, **kwargs):
+                    stream = real_temp(*args, **kwargs)
+                    real_write = stream.write
+                    def write(data):
+                        result = real_write(data)
+                        if phase == 'staging_write':
+                            r._ROUND_DEADLINE.set(r.time.monotonic() - 1)
+                        return result
+                    stream.write = write
+                    return stream
+                token = r._ROUND_DEADLINE.set(r.time.monotonic() + 30)
+                try:
+                    with patch.object(r, 'ignored', side_effect=ignored), \
+                            patch.object(r.tempfile, 'NamedTemporaryFile', side_effect=staged), \
+                            patch.object(r.os, 'replace', wraps=r.os.replace) as publish:
+                        with self.assertRaisesRegex(r.Blocked, 'deadline'):
+                            r.apply_edits(self.repo, self.task, edits, {'lib/feature.txt': r.digest(original)})
+                        publish.assert_not_called()
+                    self.assertEqual(target.read_bytes(), original)
+                    self.assertEqual(list(target.parent.glob('.noura-edit-*')), [])
+                finally:
+                    r._ROUND_DEADLINE.reset(token)
+
+    def test_expired_setup_or_outgoing_round_cannot_reset_its_budget(self):
+        real_write = r.write_json
+        for phase in ('setup', 'outgoing_round'):
+            with self.subTest(phase=phase):
+                self.calls.clear()
+                seen = []
+                def write(path, value):
+                    real_write(path, value)
+                    setup = value.get('status') == 'IN_PROGRESS' and value.get('rounds') == [] and 'run_dir' in value
+                    outgoing = (value.get('phase') == 'round-1-reviewer' and value.get('rounds')
+                                and value['rounds'][0].get('reviewer'))
+                    if (phase == 'setup' and setup) or (phase == 'outgoing_round' and outgoing):
+                        seen.append(Path(path))
+                        r._ROUND_DEADLINE.set(r.time.monotonic() - 1)
+                def worker(*args):
+                    value = self.fake_agent(*args)
+                    if args[6] == 1:
+                        value['report'] = report(args[2], args[3], 'NEEDS_FIX', 'FAIL')
+                    return value
+                with patch.object(r, 'write_json', side_effect=write):
+                    with self.assertRaisesRegex(r.Blocked, 'deadline'):
+                        self.execute(agent_fn=worker)
+                self.assertTrue(seen)
+                expected = [] if phase == 'setup' else [('developer', 1), ('reviewer', 1)]
+                self.assertEqual([(role, number) for role, number, evidence in self.calls], expected)
+                self.assertEqual(json.loads(seen[-1].read_text())['status'], 'BLOCKED')
+
     def test_initial_tracking_flags_cannot_hide_existing_owner_edits(self):
         feature = self.repo / 'lib/feature.txt'
         original = feature.read_bytes()
