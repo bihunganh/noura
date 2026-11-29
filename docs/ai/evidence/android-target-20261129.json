@@ -1,0 +1,36 @@
+{
+  "observed_at_utc": "2026-11-28T19:55:32.040470+00:00",
+  "owner_selected": "Pixel_7 Android 36 in current chat",
+  "action": "Normal existing AVD boot, no wipe/reset/install/uninstall/app launch or app data access",
+  "serial": "emulator-5554",
+  "avd": "Pixel_7",
+  "system": {
+    "sys.boot_completed": "1",
+    "ro.build.version.sdk": "36",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.D1/13818094:user/release-keys"
+  },
+  "packages": [
+    {
+      "package": "com.example.noura",
+      "installed": true,
+      "metadata": [
+        "flags=0x0",
+        "versionCode=1 minSdk=24 targetSdk=36",
+        "versionName=1.0.0",
+        "flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]",
+        "pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]"
+      ],
+      "installed_base_apk_sha256": "a663549dfca56cebc222072c012c68b1a886a82133b0f9a0265deeebeb47364b"
+    },
+    {
+      "package": "com.example.noura.fooddev",
+      "installed": false
+    }
+  ],
+  "limits": [
+    "Installed APK hashes do not bind to current Git HEAD without matching build provenance.",
+    "Booted target is not Android functional acceptance of the current app/pilot.",
+    "No private files, sessions or diary rows read."
+  ]
+}

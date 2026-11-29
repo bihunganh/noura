@@ -259,3 +259,18 @@ board drives thesis milestones. Preserve failed history and labelled archives.
 No action endpoints, raw source/log API, cloud publication, new dependency or
 process-liveness claim. Tests and independent final audit plus browser QA are in
 docs/AI_DASHBOARD_QA_20261129.md. Next work resumes Android/backend prerequisites.
+
+## Read foundation before live integration (2026-11-29)
+
+Owner authorized next planned work and selected Pixel_7 API36. Implement the
+independently testable snapshot reader while live metadata is unavailable;
+preserve the offline pilot and existing Android app/data. Stored nutrient totals
+remain authoritative, historical reads have no creation window, every auth
+transition needs a fresh identity, and paging requires explicit completion.
+Transport consistency, provider/UI isolation and RLS await actual integration.
+The implementation remains NEEDS_FIX; manager canonical formatting led to five
+passing checks. CLI audits remain BLOCKED (wrong role then quota); a fresh
+independent in-chat review is separately recorded as REVIEWED, never controller
+ACCEPTED. No controller source or validation policy was changed to obtain that
+review. Continue product work within verified scope rather than relaunching the
+same quota-blocked audit repeatedly.

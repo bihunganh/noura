@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-29",
+  "status": "REVIEWED",
+  "controller_status": "BLOCKED",
+  "scope": "Offline-testable diary read foundation; independent in-chat reviewer PASS, not controller acceptance",
+  "baseline_head": "460d6f0cc75d0ba034981d2e33c58032d2427fa5",
+  "implementation": {
+    "run_id": "20261128-195143-d6c23637e1",
+    "status": "NEEDS_FIX",
+    "rounds": [
+      {
+        "round": 1,
+        "developer_thread_id": "01a223b6-b241-75e3-99c6-73e1d17a80a6",
+        "reviewer_thread_id": "01a223bc-d18f-75c2-b966-82d5edca8245",
+        "reviewer_status": "NEEDS_FIX",
+        "checks": {
+          "format": 1,
+          "analyze": 1,
+          "flutter-tests": 1,
+          "web-build": 0,
+          "diff-check": 0
+        }
+      },
+      {
+        "round": 2,
+        "developer_thread_id": "01a223bd-1d40-7a93-872e-754fc93e41dc",
+        "reviewer_thread_id": "01a223c0-e22d-78c1-badd-164ace349067",
+        "reviewer_status": "NEEDS_FIX",
+        "checks": {
+          "format": 1,
+          "analyze": 0,
+          "flutter-tests": 0,
+          "web-build": 0,
+          "diff-check": 0
+        }
+      },
+      {
+        "round": 3,
+        "developer_thread_id": "01a223c1-2dac-7eb1-9a5e-87efa8cadb6e",
+        "reviewer_thread_id": "01a223c4-0e61-72f2-be99-7c77eb576dfc",
+        "reviewer_status": "NEEDS_FIX",
+        "checks": {
+          "format": 1,
+          "analyze": 0,
+          "flutter-tests": 0,
+          "web-build": 0,
+          "diff-check": 0
+        }
+      }
+    ]
+  },
+  "manager_format": {
+    "action": "Canonical Dart formatter on the test only, after original run finished NEEDS_FIX",
+    "before_sha256": "ec35cf3b638f749ce39d39f2d32ddd34dc173ef702833844f012115c4d971789",
+    "after_sha256": "243c96f89c4aa904ac028d8ed66a2dc57574019c25b139a9a0b4f1d5df167d1b",
+    "diff": "--- before-format\n+++ after-format\n@@ -209,7 +209,9 @@\n       source: source,\n       currentSession: () => session,\n     );\n-    final sourceFailure = _failure(NutritionDiaryReadFailureReason.sourceFailed);\n+    final sourceFailure = _failure(\n+      NutritionDiaryReadFailureReason.sourceFailed,\n+    );\n     final safeFailure = sourceFailure.having(\n       (failure) => failure.toString(),\n       'message',\n"
+  },
+  "automation_attempts": [
+    {
+      "run_id": "20261128-200718-22cd99a3a8",
+      "task_id": "NOURA-DIARY-READ-FINAL-AUDIT-20261129",
+      "task_hash": "716840a1a7783011975f2061ae26128a7046422afbf441df95a75bebaae1e675",
+      "status": "BLOCKED",
+      "reason": "Blocked: Agent report has wrong task/role binding",
+      "verified_source_snapshots": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "f93c280ecf7355289953cc154cc0ce67951ef9d1898e8891925b83468dd733ad"
+        },
+        {
+          "path": "docs/PRODUCT_SPEC.md",
+          "sha256": "1814d4110aaad581c7b9c85754f6a7cebce706cb0da9ca4aa18aeeaf5d1e395a"
+        },
+        {
+          "path": "docs/THESIS_SCOPE_V2.md",
+          "sha256": "99dd78db856e0ffa37aa105486d474e73c2e5df1b224a0a25a93d7f10e5fd4ff"
+        },
+        {
+          "path": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md",
+          "sha256": "3b6aa660a5d49418728142755d1224e1530f1923762b1590f9b4cd594a2ef013"
+        },
+        {
+          "path": "lib/features/food_logging/domain/food_diary.dart",
+          "sha256": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d"
+        },
+        {
+          "path": "supabase/migrations/20260822000200_create_food_logging_schema.sql",
+          "sha256": "530ab302a4f2e5ebf88e544cab0ade1d68ba8daf988773ad69d8c35874e6b9a8"
+        },
+        {
+          "path": "lib/features/nutrition_diary/domain/nutrition_diary_read.dart",
+          "sha256": "3ca4ca697d06cffd621b481b7bb82cea63976e4d8a118a1efc47435e9d754457"
+        },
+        {
+          "path": "lib/features/nutrition_diary/data/nutrition_diary_reader.dart",
+          "sha256": "505d8725d563e2b02fe1dd75074a38f774928b735d969c76da1330abd1517c9c"
+        },
+        {
+          "path": "test/features/nutrition_diary/nutrition_diary_reader_test.dart",
+          "sha256": "243c96f89c4aa904ac028d8ed66a2dc57574019c25b139a9a0b4f1d5df167d1b"
+        }
+      ],
+      "checks": [
+        {
+          "id": "format",
+          "argv": [
+            "dart",
+            "--suppress-analytics",
+            "format",
+            "--output=none",
+            "--set-exit-if-changed",
+            "."
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "96c4704391e6114125bdf3217982035344153ab6867bfdcf12e809a6199167fd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "analyze",
+          "argv": [
+            "flutter",
+            "--suppress-analytics",
+            "--no-version-check",
+            "analyze",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "cfd581854323186af6afc65192ecdbe8010ef6bfd7c0fda92cc9004251792a6e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "flutter-tests",
+          "argv": [
+            "flutter",
+            "--suppress-analytics",
+            "--no-version-check",
+            "test",
+            "--no-pub",
+            "--reporter",
+            "expanded"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e65ae2d722024833006026fe720958d9d315d5f0ffcd38e7eda2853a8c242046",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "web-build",
+          "argv": [
+            "flutter",
+            "--suppress-analytics",
+            "--no-version-check",
+            "build",
+            "web",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "3f6e99a87e544979410094b20ff38252f3e1349a9c5c81c6591bc0c5c55b0dac",
+          "stderr_sha256": "1dde4ae9b0f8b53fc340b69a1566d1e040c77ddf46343bd1ba8e7ed6f35727c0"
+        },
+        {
+          "id": "diff-check",
+          "argv": [
+            "git",
+            "diff",
+            "--check",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "run_id": "20261128-201117-e5402f1259",
+      "task_id": "NOURA-DIARY-READ-FINAL-AUDIT-20261129-R2",
+      "task_hash": "cd74dae7f397fd3c519f0532664479fd50806d9c20f690565f95f275e83731e6",
+      "status": "BLOCKED",
+      "reason": "Blocked: developer exited 1; inspect private stderr locally: C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\projects\\noura\\runs\\20261128-201117-e5402f1259\\round-1-developer.stderr.txt",
+      "verified_source_snapshots": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "f93c280ecf7355289953cc154cc0ce67951ef9d1898e8891925b83468dd733ad"
+        },
+        {
+          "path": "docs/PRODUCT_SPEC.md",
+          "sha256": "1814d4110aaad581c7b9c85754f6a7cebce706cb0da9ca4aa18aeeaf5d1e395a"
+        },
+        {
+          "path": "docs/THESIS_SCOPE_V2.md",
+          "sha256": "99dd78db856e0ffa37aa105486d474e73c2e5df1b224a0a25a93d7f10e5fd4ff"
+        },
+        {
+          "path": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md",
+          "sha256": "3b6aa660a5d49418728142755d1224e1530f1923762b1590f9b4cd594a2ef013"
+        },
+        {
+          "path": "lib/features/food_logging/domain/food_diary.dart",
+          "sha256": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d"
+        },
+        {
+          "path": "supabase/migrations/20260822000200_create_food_logging_schema.sql",
+          "sha256": "530ab302a4f2e5ebf88e544cab0ade1d68ba8daf988773ad69d8c35874e6b9a8"
+        },
+        {
+          "path": "lib/features/nutrition_diary/domain/nutrition_diary_read.dart",
+          "sha256": "3ca4ca697d06cffd621b481b7bb82cea63976e4d8a118a1efc47435e9d754457"
+        },
+        {
+          "path": "lib/features/nutrition_diary/data/nutrition_diary_reader.dart",
+          "sha256": "505d8725d563e2b02fe1dd75074a38f774928b735d969c76da1330abd1517c9c"
+        },
+        {
+          "path": "test/features/nutrition_diary/nutrition_diary_reader_test.dart",
+          "sha256": "243c96f89c4aa904ac028d8ed66a2dc57574019c25b139a9a0b4f1d5df167d1b"
+        }
+      ],
+      "checks": [
+        {
+          "id": "format",
+          "argv": [
+            "dart",
+            "--suppress-analytics",
+            "format",
+            "--output=none",
+            "--set-exit-if-changed",
+            "."
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "96c4704391e6114125bdf3217982035344153ab6867bfdcf12e809a6199167fd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "analyze",
+          "argv": [
+            "flutter",
+            "--suppress-analytics",
+            "--no-version-check",
+            "analyze",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "d5ae64c622f362a20100e7dd52595a97ac38d21299667f323097ffb00242ca16",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "flutter-tests",
+          "argv": [
+            "flutter",
+            "--suppress-analytics",
+            "--no-version-check",
+            "test",
+            "--no-pub",
+            "--reporter",
+            "expanded"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "fbd7309182cb15c65e756041aa16f22eecfa8a976e0c91abcd7736f64ad76f76",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "web-build",
+          "argv": [
+            "flutter",
+            "--suppress-analytics",
+            "--no-version-check",
+            "build",
+            "web",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "4c58c866ad19b7960c06c9330c72ab0498c82fc9d10187a75008c1a3e458d65b",
+          "stderr_sha256": "1dde4ae9b0f8b53fc340b69a1566d1e040c77ddf46343bd1ba8e7ed6f35727c0"
+        },
+        {
+          "id": "diff-check",
+          "argv": [
+            "git",
+            "diff",
+            "--check",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "reviewer_identifier": "/root/diary_read_reviewer independent read-only review, 2026-11-29",
+    "verdict": "PASS",
+    "findings": [],
+    "source_sha256": {
+      "lib/features/nutrition_diary/domain/nutrition_diary_read.dart": "3ca4ca697d06cffd621b481b7bb82cea63976e4d8a118a1efc47435e9d754457",
+      "lib/features/nutrition_diary/data/nutrition_diary_reader.dart": "505d8725d563e2b02fe1dd75074a38f774928b735d969c76da1330abd1517c9c",
+      "test/features/nutrition_diary/nutrition_diary_reader_test.dart": "243c96f89c4aa904ac028d8ed66a2dc57574019c25b139a9a0b4f1d5df167d1b"
+    },
+    "checks_verified": [
+      {
+        "id": "format",
+        "argv": [
+          "dart",
+          "--suppress-analytics",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "96c4704391e6114125bdf3217982035344153ab6867bfdcf12e809a6199167fd",
+        "stdout_hash_matches": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_hash_matches": true,
+        "evidence_run": "20261128-201117-e5402f1259"
+      },
+      {
+        "id": "analyze",
+        "argv": [
+          "flutter",
+          "--suppress-analytics",
+          "--no-version-check",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "d5ae64c622f362a20100e7dd52595a97ac38d21299667f323097ffb00242ca16",
+        "stdout_hash_matches": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_hash_matches": true,
+        "evidence_run": "20261128-201117-e5402f1259"
+      },
+      {
+        "id": "flutter-tests",
+        "argv": [
+          "flutter",
+          "--suppress-analytics",
+          "--no-version-check",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "fbd7309182cb15c65e756041aa16f22eecfa8a976e0c91abcd7736f64ad76f76",
+        "stdout_hash_matches": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_hash_matches": true,
+        "evidence_run": "20261128-201117-e5402f1259"
+      },
+      {
+        "id": "web-build",
+        "argv": [
+          "flutter",
+          "--suppress-analytics",
+          "--no-version-check",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "4c58c866ad19b7960c06c9330c72ab0498c82fc9d10187a75008c1a3e458d65b",
+        "stdout_hash_matches": true,
+        "stderr_sha256": "1dde4ae9b0f8b53fc340b69a1566d1e040c77ddf46343bd1ba8e7ed6f35727c0",
+        "stderr_hash_matches": true,
+        "evidence_run": "20261128-201117-e5402f1259"
+      },
+      {
+        "id": "diff-check",
+        "argv": [
+          "git",
+          "diff",
+          "--check",
+          "HEAD"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_hash_matches": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_hash_matches": true,
+        "evidence_run": "20261128-201117-e5402f1259"
+      }
+    ],
+    "source_binding": {
+      "branch": "feat/ai-workflow-v2",
+      "head": "460d6f0cc75d0ba034981d2e33c58032d2427fa5",
+      "all_nine_source_snapshots_match_current": true,
+      "snapshots": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "f93c280ecf7355289953cc154cc0ce67951ef9d1898e8891925b83468dd733ad",
+          "matches_current": true
+        },
+        {
+          "path": "docs/PRODUCT_SPEC.md",
+          "sha256": "1814d4110aaad581c7b9c85754f6a7cebce706cb0da9ca4aa18aeeaf5d1e395a",
+          "matches_current": true
+        },
+        {
+          "path": "docs/THESIS_SCOPE_V2.md",
+          "sha256": "99dd78db856e0ffa37aa105486d474e73c2e5df1b224a0a25a93d7f10e5fd4ff",
+          "matches_current": true
+        },
+        {
+          "path": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md",
+          "sha256": "3b6aa660a5d49418728142755d1224e1530f1923762b1590f9b4cd594a2ef013",
+          "matches_current": true
+        },
+        {
+          "path": "lib/features/food_logging/domain/food_diary.dart",
+          "sha256": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d",
+          "matches_current": true
+        },
+        {
+          "path": "supabase/migrations/20260822000200_create_food_logging_schema.sql",
+          "sha256": "530ab302a4f2e5ebf88e544cab0ade1d68ba8daf988773ad69d8c35874e6b9a8",
+          "matches_current": true
+        },
+        {
+          "path": "lib/features/nutrition_diary/domain/nutrition_diary_read.dart",
+          "sha256": "3ca4ca697d06cffd621b481b7bb82cea63976e4d8a118a1efc47435e9d754457",
+          "matches_current": true
+        },
+        {
+          "path": "lib/features/nutrition_diary/data/nutrition_diary_reader.dart",
+          "sha256": "505d8725d563e2b02fe1dd75074a38f774928b735d969c76da1330abd1517c9c",
+          "matches_current": true
+        },
+        {
+          "path": "test/features/nutrition_diary/nutrition_diary_reader_test.dart",
+          "sha256": "243c96f89c4aa904ac028d8ed66a2dc57574019c25b139a9a0b4f1d5df167d1b",
+          "matches_current": true
+        }
+      ],
+      "task_raw_hash_matches_checkpoint": true,
+      "test_log_result": "00:29 +342: All tests passed!"
+    },
+    "scope_notes": [
+      "Reviewed the three current additions against the frozen task, AGENTS, thesis scope, Android/backend preflight, existing FoodAmount/FoodNutrition and the SQL food_log_entries projection. No actionable defect found within this foundation scope.",
+      "Stored snapshot totals are authoritative and copied into immutable fixed4 values; day totals use BigInt fixed4 addition and do not recompute from grams or current catalog. Vietnamese groups include empty groups in Bữa 1..8 then Ăn phụ order.",
+      "Strict exact calendar-date roundtrip supports historical reads. Decimals, strings and meal pairs are bounded and validated. Reader validates owner/date and unique entry IDs before publishing complete results; limits are 100 rows/page and 20 pages, and stalled, oversized, duplicate and incomplete-limit results fail safely.",
+      "Auth generation is a private immutable per-session identity. Checks occur before requests, after success/failure awaits and immediately before publication; synthetic tests cover sign-out, account switch and A-B-A. Retry uses fresh local accumulators with safe typed failures and no row logging.",
+      "Existing tests meaningfully exercise 0.1+0.2/four-place arithmetic, authoritative saved totals, immutability, dates, invalid data, explicit completion, pagination bounds, source queries, failure versus empty retry and session races. No additional test run was necessary."
+    ],
+    "limitations": [
+      "This is a fresh independent review artifact, not a controller report or pipeline ACCEPTED outcome. The final-audit controller run remains BLOCKED: actual stderr/events show usage quota failure before a developer report; rounds are empty and report file is empty.",
+      "Original implementation run 20261128-195143-d6c23637e1 retains NEEDS_FIX. The inspected manager-format receipt records only canonical formatting of one test call. Prior audit 20261128-200718-22cd99a3a8 remains BLOCKED for wrong role binding; its malformed report was not used as review evidence.",
+      "No live Supabase adapter, auth provider lifecycle integration, Today/Diary UI, deployed schema/ACL/RLS isolation, backend writes or Android/emulator acceptance is implemented or established by these pure reader tests.",
+      "A future adapter must preserve canonical decimal tokens where original notation and precision must be validated, maintain stable paging/transport consistency, and supply a new session identity on every auth transition. Repeated page calls are not a transactional database snapshot.",
+      "Historical host checks were verified from actual log bytes and frozen source hashes; this reviewer did not rerun them. Web build exits 0 with existing CupertinoIcons/font and Wasm informational warnings. The full test log reports 342 passed.",
+      "No repository edits, staging, commit, network, config/secrets, user data or emulator access performed. The only write is this external review artifact."
+    ]
+  },
+  "source_sha256": {
+    "lib/features/nutrition_diary/domain/nutrition_diary_read.dart": "3ca4ca697d06cffd621b481b7bb82cea63976e4d8a118a1efc47435e9d754457",
+    "lib/features/nutrition_diary/data/nutrition_diary_reader.dart": "505d8725d563e2b02fe1dd75074a38f774928b735d969c76da1330abd1517c9c",
+    "test/features/nutrition_diary/nutrition_diary_reader_test.dart": "243c96f89c4aa904ac028d8ed66a2dc57574019c25b139a9a0b4f1d5df167d1b"
+  },
+  "limitations": [
+    "Controller final audit remains BLOCKED: wrong-role report followed by CLI usage quota.",
+    "No live adapter/provider/UI/RLS or current-source Android acceptance.",
+    "Existing source-snapshot edit/date-policy disagreement remains for write integration.",
+    "Pre-existing CupertinoIcons font warning during Web build."
+  ]
+}

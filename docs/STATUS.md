@@ -1,5 +1,21 @@
 # Project Status
 
+## Nền đọc nhật ký đã kiểm tra; audit CLI còn bị chặn — 2026-11-29
+
+Diary read foundation has 342 Flutter tests (12 new), clean format/analyze,
+Web build and an independent in-chat source review PASS. Technical result is
+REVIEWED; controller audit is still BLOCKED (wrong role binding, then CLI usage
+quota). Failed implementation/audit logs were preserved. Manager formatted one
+test call before the final checks; source/task/log hashes were verified.
+See docs/NUTRITION_DIARY_READ_FOUNDATION_20261129.md and its linked receipt.
+
+Owner selected Pixel_7 API36, now booted/online; existing APK metadata recorded
+without replacing app or accessing private app data. Main-app Today/Diary still
+need adapter/provider/UI integration. Supabase admin login and live read-only
+schema/ACL evidence remain next. No current-source Android acceptance or DB,
+catalog, dependency or release change is implied. Do not redo completed reader
+work merely to hide the CLI quota; its blocked automation record stays visible.
+
 ## Dashboard local đã nghiệm thu — 2026-11-29
 
 Owner-requested read-only dashboard is ACCEPTED after independent developer and

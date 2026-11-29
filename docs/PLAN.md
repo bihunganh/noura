@@ -13,11 +13,20 @@ and backend workstream below. Unchanged controller acceptance remains valid.
 
 ## Active next workstream: Android/backend evidence and main-app read slice
 
+Update 2026-11-29: diary read foundation is REVIEWED (five host checks plus an
+independent in-chat review), not controller ACCEPTED: final CLI audits remain
+BLOCKED on role binding/usage quota. See NUTRITION_DIARY_READ_FOUNDATION_20261129.md.
+Owner-selected Pixel_7 API36 is online; existing APK/data preserved, source
+provenance unverified. Supabase admin login is needed for live read-only schema
+and ACL verification. Next: main-app adapter/provider/Today/Diary UI after the
+relevant contract checks, then fresh Android acceptance. Do not redo unchanged
+reader/workflow/dashboard work to conceal blocked automation.
+
 Workflow v2 and its first real project document task are ACCEPTED. Follow
 [the source-based preflight](ANDROID_BACKEND_PREFLIGHT_20261128.md); the actual
 read-only inventory is in docs/ai/evidence/environment-readonly-20261128.json.
 The configured remote Auth endpoint responds; live schema/permission evidence
-and a safe connected Android target remain unverified. Resolve those relevant
+and preservation/provenance for a subsequent Android app update remain unverified. Resolve those relevant
 prerequisites, then implement a bounded Today/Diary read slice under the owner's
 current project direction. Keep quantity-edit source/snapshot and date-policy
 decisions separate from reading existing diary entries. No schema/data mutation,

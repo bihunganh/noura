@@ -31,8 +31,8 @@
       "id": "nutrition",
       "title": "Nutrition · Calories và nhật ký",
       "status": "PARTIAL",
-      "note": "Có pilot Android offline 40 món; Today/Diary của app chính còn placeholder. Chưa nghiệm thu bản Android hiện tại.",
-      "evidence": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md"
+      "note": "Nền đọc snapshot/tổng đã qua 342 tests và phản biện độc lập; audit CLI bị chặn do hạn mức. Today/Diary app chính còn placeholder; pilot Android chưa nghiệm thu mới.",
+      "evidence": "docs/NUTRITION_DIARY_READ_FOUNDATION_20261129.md"
     },
     {
       "id": "workout",
@@ -58,12 +58,12 @@
   ],
   "next_steps": [
     {
-      "title": "Xác minh Android và schema",
-      "note": "Kiểm kê 28/11 chưa có thiết bị online. Endpoint Auth Supabase phản hồi; schema/RLS/RPC chưa được xác minh trực tiếp."
+      "title": "Đối chiếu backend sau khi đăng nhập",
+      "note": "Auth phản hồi; cần đăng nhập quản trị để xác minh schema/RLS/RPC. Pixel_7 API36 đã online, bản app hiện hữu được giữ nguyên."
     },
     {
-      "title": "Today/Diary chỉ đọc trong app chính",
-      "note": "Lát cắt dự kiến sau các điều kiện liên quan; chưa có kết quả triển khai hoặc nghiệm thu."
+      "title": "Nối Today/Diary vào app chính",
+      "note": "Nền đọc đã kiểm thử/phản biện; còn adapter, vòng đời phiên, giao diện và nghiệm thu Android sau khi xác minh hợp đồng."
     }
   ],
   "attention": [
@@ -76,6 +76,11 @@
       "title": "Hợp đồng sửa khối lượng và ngày",
       "note": "Backend đọc lại nguồn; SQLite giữ basis đã lưu. Cửa sổ ngày cũng khác nhau. Chưa chốt trước khi tích hợp ghi.",
       "evidence": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md"
+    },
+    {
+      "title": "Audit tự động đang bị chặn",
+      "note": "CLI hết hạn mức. Mã đọc đã qua kiểm thử và phản biện riêng; không chuyển log BLOCKED thành ACCEPTED.",
+      "evidence": "docs/NUTRITION_DIARY_READ_FOUNDATION_20261129.md"
     }
   ],
   "legacy_runs": [

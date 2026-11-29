@@ -36,3 +36,15 @@ visibility, reuse its loopback tab and keep it available while in use. Update
 docs/AI_PROJECT_BOARD.json only on verified milestone changes; date/cite evidence.
 Do not treat dashboard fetch success or IN_PROGRESS as a live process heartbeat.
 See docs/AI_DASHBOARD.md for launch/stop, read-only limits and manual curation.
+
+## Nutrition read foundation — 2026-11-29
+
+Current source is REVIEWED by five passing host checks (342 tests) and a fresh
+independent in-chat reviewer. Implementation 20261128-195143-d6c23637e1 remains
+NEEDS_FIX; manager formatted one test call. Audits 20261128-200718-22cd99a3a8
+and 20261128-201117-e5402f1259 remain BLOCKED (wrong role then usage quota).
+Do not relabel these runs or repeatedly retry while quota is unavailable.
+See the read foundation report/receipt. Selected Pixel_7 API36 is online;
+existing APK provenance/data preservation matter before replacement. Next is
+Supabase admin login/live metadata then main-app adapter/provider/UI; reader
+tests do not establish RLS or device acceptance. Keep the scoped RunRoot.
