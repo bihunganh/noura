@@ -1,0 +1,18 @@
+schema_version: '1.0'
+week: 5
+evidence:
+  - id: "E-W05-001"
+    task_id: W05-S01
+    type: research_note
+    path: "docs/FOOD_CATALOG_BATCH_02_RESEARCH.md"
+    description: "Tổng hợp nghiên cứu batch 02."
+  - id: "E-W05-002"
+    task_id: W05-S01
+    type: source_code
+    path: "lib/features/food_logging/data/sqlite_diary_repository.dart"
+    description: "Prototype lưu nhật ký offline SQLite; e59e30f ngày 29/10."
+  - id: "E-W05-003"
+    task_id: W05-S01
+    type: research_note
+    path: "docs/FOOD_LOGGING_ANDROID_B_DATE_CORRECTION.md"
+    description: "Quy tắc ngày lịch sử; e680936 ngày 29/10."

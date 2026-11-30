@@ -1,0 +1,28 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 3
+period:
+  start: '2026-10-12'
+  end: '2026-10-18'
+  phase: "PHÂN TÍCH"
+retrospective:
+  written_at: '2026-11-30'
+  reason: 'Bổ sung hồi cố theo yêu cầu sinh viên; đối chiếu lịch sử Git và tài liệu được cung cấp.'
+  sources:
+    - "Git 12–13/10: f76d631, 8f2b541, ff1a848, b14c3b8, d4c5601, c23ebec."
+report:
+  summary: "Nghiên cứu/chốt nguồn cho batch 41–50; ghi bằng chứng lựa chọn và kiểm tra nhận dạng bản ghi. Chưa thay thế phần cơ sở lý thuyết mà GVHD yêu cầu."
+tasks:
+  - task_id: W03-S01
+    title: "Rà soát bằng chứng nguồn cho batch dữ liệu thực phẩm"
+    status: completed
+    self_reported_progress: 100
+    result:
+      description: "Ghi nhận lựa chọn nguồn và đối chiếu nhận dạng bản ghi."
+      metrics: {}
+    evidence_ids: ["E-W03-001"]
+learning: []
+blockers: []
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true

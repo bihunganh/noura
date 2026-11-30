@@ -1,0 +1,23 @@
+schema_version: '1.0'
+week: 1
+evidence:
+  - id: "E-W01-001"
+    task_id: W01-S01
+    type: research_note
+    path: "docs/FOOD_LOGGING_SPEC.md"
+    description: "Đặc tả dữ liệu nhật ký ăn uống; 9b98eba ngày 22/08, trước kỳ."
+  - id: "E-W01-002"
+    task_id: W01-S01
+    type: source_code
+    path: "supabase/migrations/20260822000200_create_food_logging_schema.sql"
+    description: "Migration schema nhật ký; d2a9c61 ngày 23/08."
+  - id: "E-W01-003"
+    task_id: W01-S01
+    type: source_code
+    path: "lib/features/profile/presentation/nickname_setup_page.dart"
+    description: "Nền onboarding/nickname; e74f92d ngày 12/09."
+  - id: "E-W01-004"
+    task_id: W01-S01
+    type: dataset_metadata
+    path: "data/food_catalog/manifest.v1.json"
+    description: "Manifest catalog khởi đầu; efdec5e ngày 26/09."

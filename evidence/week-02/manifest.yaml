@@ -1,0 +1,13 @@
+schema_version: '1.0'
+week: 2
+evidence:
+  - id: "E-W02-001"
+    task_id: W02-S01
+    type: research_note
+    path: "docs/FOOD_CATALOG_EXPANSION_SPEC.md"
+    description: "Quy tắc/hợp đồng mở rộng catalog."
+  - id: "E-W02-002"
+    task_id: W02-S01
+    type: dataset_metadata
+    path: "data/food_catalog/research/expansion_v1/candidate_spec.batch_01.json"
+    description: "Batch 10 ứng viên 41–50; 44793f1 ngày 08/10."

@@ -1,0 +1,28 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 1
+period:
+  start: '2026-09-28'
+  end: '2026-10-04'
+  phase: "THU THẬP & CHỐT PHẠM VI"
+retrospective:
+  written_at: '2026-11-30'
+  reason: 'Bổ sung hồi cố theo yêu cầu sinh viên; đối chiếu lịch sử Git và tài liệu được cung cấp.'
+  sources:
+    - "Git trước kỳ: 9b98eba, d2a9c61, e74f92d, efdec5e; chỉ làm bối cảnh."
+report:
+  summary: "Không có commit mới trong tuần 1. Ghi riêng nền tảng đã có trước 28/09 theo yêu cầu của sinh viên; các kết quả trước kỳ không tính là khối lượng phát sinh tuần 1. Chưa có căn cứ đề cương/G1 đã được GVHD duyệt."
+tasks:
+  - task_id: W01-S01
+    title: "Bối cảnh tự khai: nền NOURA đã có trước tuần 1, không tính là kết quả phát sinh trong tuần"
+    status: completed
+    self_reported_progress: 100
+    result:
+      description: "Đã có đặc tả/migration nhật ký ăn uống, nền onboarding và catalog khởi đầu theo USDA; các commit đều trước 28/09."
+      metrics: {}
+    evidence_ids: ["E-W01-001", "E-W01-002", "E-W01-003", "E-W01-004"]
+learning: []
+blockers: []
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true

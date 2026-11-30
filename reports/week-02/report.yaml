@@ -1,0 +1,28 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 2
+period:
+  start: '2026-10-05'
+  end: '2026-10-11'
+  phase: "THU THẬP & CHỐT PHẠM VI"
+retrospective:
+  written_at: '2026-11-30'
+  reason: 'Bổ sung hồi cố theo yêu cầu sinh viên; đối chiếu lịch sử Git và tài liệu được cung cấp.'
+  sources:
+    - "Git 06–11/10: 250f31e, 44793f1, 689573d, 1f92ffe, 0835f19, e276252."
+report:
+  summary: "Rà soát Milestone 4C, lập quy tắc mở rộng catalog và chuẩn bị batch ứng viên 41–50. Đây là công việc dữ liệu/kỹ thuật, không chứng minh cơ sở khoa học tổng thể đã được duyệt."
+tasks:
+  - task_id: W02-S01
+    title: "Rà soát và chuẩn hóa quy trình mở rộng catalog thực phẩm"
+    status: completed
+    self_reported_progress: 100
+    result:
+      description: "Tạo quy tắc độ phủ/schema kiểm tra và chuẩn bị 10 ứng viên 41–50."
+      metrics: {}
+    evidence_ids: ["E-W02-001", "E-W02-002"]
+learning: []
+blockers: []
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true

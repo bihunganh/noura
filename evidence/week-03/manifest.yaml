@@ -1,0 +1,8 @@
+schema_version: '1.0'
+week: 3
+evidence:
+  - id: "E-W03-001"
+    task_id: W03-S01
+    type: dataset_metadata
+    path: "data/food_catalog/research/expansion_v1/source_selection.batch_01.json"
+    description: "Bằng chứng chọn nguồn batch 01; f76d631 ngày 12/10."

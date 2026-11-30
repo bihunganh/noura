@@ -1,0 +1,13 @@
+schema_version: '1.0'
+week: 6
+evidence:
+  - id: "E-W06-001"
+    task_id: W06-S01
+    type: source_code
+    path: "tools/food_catalog/pipeline/checkout_verification.py"
+    description: "Verifier checkout; 5a6d042 ngày 06/11."
+  - id: "E-W06-002"
+    task_id: W06-S01
+    type: dataset_metadata
+    path: "tools/food_catalog/research/strategy_v2/checkout_contract.v2.1.json"
+    description: "Contract checkout v2.1; 5a6d042 ngày 06/11."

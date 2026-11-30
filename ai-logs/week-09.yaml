@@ -1,0 +1,14 @@
+schema_version: '1.0'
+week: 9
+sessions:
+  - id: AI-W09-001
+    date: '2026-11-25'
+    tool: Codex
+    purpose: 'Hỗ trợ tối ưu hóa workflow phát triển NOURA.'
+    task_id: W09-S01
+    assistance_type:
+      - other
+      - documentation
+    contribution_summary: 'Hỗ trợ ghi nhận phạm vi và checkpoint workflow. Nội dung khoa học vẫn cần đối chiếu nguồn nghiên cứu và đánh giá của GVHD.'
+    student_verification:
+      - 'AI được mô tả ở mức hỗ trợ workflow theo khai báo của sinh viên; không dùng đầu ra AI làm bằng chứng khoa học.'

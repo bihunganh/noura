@@ -1,0 +1,45 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 9
+period:
+  start: '2026-11-23'
+  end: '2026-11-29'
+  phase: "TRIỂN KHAI MVP"
+retrospective:
+  written_at: '2026-11-30'
+  reason: 'Bổ sung hồi cố theo yêu cầu sinh viên; đối chiếu lịch sử Git và tài liệu được cung cấp.'
+  sources:
+    - "Git local nhánh feat/ai-workflow-v2, 25–29/11: 1099fd2, dc31378, b478900, 8834ca3, b09d4e6, 534cf1e, bc349ca, cacd5f3, 82d7213, 6afbecd, 5705648, 2065568, c0eea68, 460d6f0, cd3d1d0; chưa có trên origin/master."
+    - "Bản thảo khoa học sinh viên cung cấp ngày 30/11; chưa được GVHD đánh giá."
+report:
+  summary: "Commit local 25–29/11 ghi nhận checkpoint AI workflow hai phiên, dashboard read-only và nền đọc nhật ký. Đây mới là foundation, không phải các module đã hoàn chỉnh. Ngày 30/11 GVHD chưa duyệt đề cương/G1; cơ sở khoa học/lý thuyết vẫn là blocker. Commit W09 chưa có trên nhánh mặc định GitHub."
+tasks:
+  - task_id: W09-S01
+    title: "Hoàn thiện checkpoint phạm vi và workflow AI hai phiên"
+    status: completed
+    self_reported_progress: 100
+    result:
+      description: "Ghi nhận phạm vi/workflow hỗ trợ phát triển; không phải tính năng AI cho người dùng cuối."
+      metrics: {}
+    evidence_ids: []
+  - task_id: W09-S02
+    title: "Tạo nền dashboard read-only và nền đọc nhật ký dinh dưỡng"
+    status: completed
+    self_reported_progress: 100
+    result:
+      description: "Commit local thêm dashboard read-only và nền đọc nhật ký; chưa mô tả là module hoàn chỉnh, chưa có trên nhánh mặc định."
+      metrics: {}
+    evidence_ids: []
+learning: []
+blockers:
+  - description: "GVHD chưa duyệt đề cương/G1; yêu cầu làm rõ cơ sở khoa học/lý thuyết bằng nguồn nghiên cứu: vì sao cần ghi calories/tiến trình tập và căn cứ ước tính năng lượng khác nhau giữa người dùng."
+    attempted_solution: "Sinh viên đã chuẩn bị bản thảo ngày 30/11/2026 và đưa vào repo để xin đánh giá; tài liệu chưa được GVHD thẩm định/phê duyệt."
+    support_required: true
+ai_usage:
+  log_path: ai-logs/week-09.yaml
+next_week:
+  proposed_tasks:
+    - "Rà soát nguồn và lập luận khoa học rồi gửi GVHD xin đánh giá; đây là đề xuất chưa được duyệt."
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true

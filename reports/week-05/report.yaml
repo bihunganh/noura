@@ -1,0 +1,28 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 5
+period:
+  start: '2026-10-26'
+  end: '2026-11-01'
+  phase: "PHÂN TÍCH"
+retrospective:
+  written_at: '2026-11-30'
+  reason: 'Bổ sung hồi cố theo yêu cầu sinh viên; đối chiếu lịch sử Git và tài liệu được cung cấp.'
+  sources:
+    - "Git 26–29/10: d2ec302, c2837b3, f7e1739, 5318462, 83eee3c, 85e1565, d774f6d, e59e30f, e680936."
+report:
+  summary: "Sàng lọc batch 02 và so sánh nguồn; đồng thời có prototype nhật ký ăn uống Android offline bằng SQLite và kiểm soát ngày lịch sử. Đây là prototype/dev flow, chưa phải tính năng phát hành hoàn chỉnh."
+tasks:
+  - task_id: W05-S01
+    title: "Sàng lọc batch dữ liệu thứ hai và dựng prototype nhật ký ăn uống offline"
+    status: completed
+    self_reported_progress: 100
+    result:
+      description: "Ghi nghiên cứu batch 02; tạo prototype nhật ký SQLite offline và kiểm soát ngày lịch sử."
+      metrics: {}
+    evidence_ids: ["E-W05-001", "E-W05-002", "E-W05-003"]
+learning: []
+blockers: []
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true

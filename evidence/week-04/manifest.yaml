@@ -1,0 +1,13 @@
+schema_version: '1.0'
+week: 4
+evidence:
+  - id: "E-W04-001"
+    task_id: W04-S01
+    type: dataset_metadata
+    path: "data/food_catalog/research/expansion_v1/nutrient_curation.batch_01.json"
+    description: "Nutrient curation batch 01; cd0141b ngày 24/10."
+  - id: "E-W04-002"
+    task_id: W04-S01
+    type: source_code
+    path: "tools/food_catalog/test/expansion_nutrient_batch_01_test.dart"
+    description: "Kiểm tra hợp đồng/batch; 808b2be ngày 22/10."

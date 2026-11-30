@@ -1,0 +1,20 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 7
+period:
+  start: '2026-11-09'
+  end: '2026-11-15'
+  phase: "THIẾT KẾ"
+retrospective:
+  written_at: '2026-11-30'
+  reason: 'Bổ sung hồi cố theo yêu cầu sinh viên; đối chiếu lịch sử Git và tài liệu được cung cấp.'
+  sources:
+    - "Git history 09–15/11 không có commit; sinh viên xác nhận không có việc đáng kể khác."
+report:
+  summary: "Không có commit NOURA trong tuần. Theo xác nhận của sinh viên, không có hoạt động dự án đáng kể khác cần ghi nhận; không tạo kết quả hoặc minh chứng."
+tasks: []
+learning: []
+blockers: []
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true
