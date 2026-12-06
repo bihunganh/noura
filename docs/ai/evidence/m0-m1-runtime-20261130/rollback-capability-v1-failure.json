@@ -1,0 +1,11 @@
+{
+  "status": "PREFLIGHT_REJECTED_BEFORE_WRITES",
+  "script_sha256": "54914826b39cb0f21b7a11db8c788aa5caa61843d8b3c1a55ca65082bcf4d3d8",
+  "error_code": "P0001",
+  "error_message": "RPC contract changed",
+  "cause": "Probe compared raw prosrc MD5 to LF-normalized expected source digests. All five LF-normalized remote bodies match; owner/search_path/security-definer/overload metadata also match",
+  "subsequent_explicit_rollback_issued": true,
+  "no_writes_reached": true,
+  "must_preserve_failed_probe": true,
+  "next": "Independent reviewer prepares v2 with explicit newline normalization, retaining guards"
+}

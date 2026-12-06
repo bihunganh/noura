@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-30",
+  "recorded_at_utc": "2026-11-30T14:57:55.4926327+00:00",
+  "status": "PARTIAL_RUNTIME_A_VERIFIED_B_PENDING",
+  "scope": "Main Android Nutrition integration; not all milestone or thesis acceptance",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "dirty_source": true,
+  "source_review": {
+    "verdict": "PASS",
+    "reviewer": "codex-native-independent-reviewer:/root/nutrition_ui_reviewer",
+    "review_artifact_sha256": "8ADF858B91C09183F85B0C21E47B3EFB61628A6659EC50C137B720929EAB6D67",
+    "source_sha256": {
+      "lib/features/nutrition_diary/domain/nutrition_food.dart": "6ee593473fccaafa5fc7a025e9b3ea46fea1065e4aa2cb68254bffc1bff59d1e",
+      "lib/features/nutrition_diary/data/supabase_nutrition_food_gateway.dart": "7f54597d6359d8ba13cfec56bca235b72ae48c9811cf58898b4ec28bc0baa4b9",
+      "lib/features/nutrition_diary/data/sqlite_nutrition_pending_store.dart": "3d954228024fadbbabb19be841f7231c6abe3b2114fb5dd5512de3f7493a3702",
+      "lib/features/nutrition_diary/application/nutrition_add_controller.dart": "0688a2104d133ea86870ae8023b23b27a7556c8b03aa4c5009aaa9c52b44e849",
+      "lib/features/nutrition_diary/presentation/nutrition_add_screen.dart": "5b43f0f28ba32accf88f5065e877b7ad98a7bb4c4a9ea317e61581ed4bf333be",
+      "lib/main.dart": "50b2c72dd789c748cc6491c320a428e322047a5ec90009e499226c1fd5282a22",
+      "lib/app/router/app_router.dart": "ca6ec420351610c68323a169ded8e3b65742bb2fd3a224bb62c85e21b1d7f895",
+      "test/widget_test.dart": "01f818855c53836ea69c912b1c58039d006c650a347fb02ad1dc09e8397bffc5",
+      "test/features/nutrition_diary/nutrition_add_controller_test.dart": "0ec3acc97957552bddda0caf38eb261cd1d752da5a89dc04b4008614a09d99d0",
+      "test/features/nutrition_diary/sqlite_nutrition_pending_store_test.dart": "c619019929e38eb13f27a970a4d46daa07b70b79885d645c5aac387ce84a8e0a",
+      "test/features/nutrition_diary/supabase_nutrition_food_gateway_test.dart": "28efbc6d699f03fdc5fa1ee69123854084dfdc68ca9b55c966f68db0491a9373",
+      "test/features/nutrition_diary/nutrition_add_screen_test.dart": "a7a540789246aa902eec0d1a40d4226de9220b0db94136be02417e83c9f7814a",
+      "lib/features/auth/data/supabase_authentication_gateway.dart": "3456d9b8939f36fe0af9a901c55d83539e15117b23113a7525d1b5f7baaea547",
+      "test/features/nutrition_diary/supabase_session_late_mount_test.dart": "afad35d646b7e73215f99d1145c8a9cf855a4709f6eba7849d36b427c35158c6"
+    },
+    "builds_were_pending_at_review_snapshot": true,
+    "builds_verified_separately_after_review": true
+  },
+  "checks": [
+    {
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "exit_code": 0,
+      "name": "web-build"
+    },
+    {
+      "exit_code": 0,
+      "name": "android-build"
+    },
+    {
+      "exit_code": 0,
+      "name": "diff-check"
+    }
+  ],
+  "flutter_tests": 416,
+  "format_files": 141,
+  "log_sha256": {
+    "final-analyze.log": "F36B1AE73BFEB9D3BC97851C1394E973B740BCF1A05DB1479ADF69623A888B18",
+    "final-android-build.log": "AADF0C30187AB1E3A6D831052FD53B434F2C84CC3330FD6B5099A654307B2FD0",
+    "final-diff-check.log": "1D15F0267372CD61A3BD8D1A0A85E534D6C07FE832F090D99896A1242DB0D111",
+    "final-format.log": "FB5771E0FDD1968A159CDBC600D96E7CA7CBD823DBED5B87A83199F377178563",
+    "final-tests.log": "FCBF0C996A3F39E709AC89FC7260BDA4F346881589C011B6F87B1784715D3404",
+    "final-web-build.log": "D2C3978BEC8BE692926B4EACA107C982DD83778315FB817BF0ECD022CBE7BA2D"
+  },
+  "android_build": {
+    "observed_at": "2026-11-30T21:51:07.1323818+07:00",
+    "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "dirty_source": true,
+    "entrypoint": "lib/main.dart",
+    "config_project": "noura-dev",
+    "build_number": 3,
+    "version_code": 4003,
+    "abi": "x86_64",
+    "apk_sha256": "C831BC407F0BFF3E89203935A7445655C564A9F88998482EC5E1610D535B095B",
+    "source_receipt": "final-source-before-docs.json",
+    "checks": "final-checks.json",
+    "source_matches": true
+  },
+  "native_account_a": {
+    "recorded_at": "2026-11-30T21:55:56.3244558+07:00",
+    "package": "com.example.noura",
+    "version_code": 4003,
+    "target": "Pixel_7 API36 x86_64",
+    "owner_label": "A",
+    "diary_date": "2026-11-30",
+    "observed_entries": 1,
+    "display_kcal": "138.3",
+    "display_protein": "27.8",
+    "display_carb": "0.0",
+    "display_fat": "2.4",
+    "cold_boot_no_snapshot_load": true,
+    "app_update_preserved_session_and_displayed_entry": true,
+    "first_install_time": "2026-09-09 00:49:53",
+    "signer_matches_4002": true,
+    "apk_build_receipt": "android-4003-build.json",
+    "screenshot": "a-today-4003-after-coldboot-and-update.png",
+    "exact_db_not_yet_verified": true,
+    "account_b_not_yet_verified": true,
+    "after_observation": "Signed out A through Profile; waiting owner manual B login",
+    "no_app_data_clear_or_uninstall": true
+  },
+  "decisions": {
+    "q3": "Owner approved Supabase local365-day/saved history snapshot/current source on future edit; pilot independent",
+    "q4": "Owner approved separate six-food gram-only development import; blank grams; no aliases or portions; canonical40 unchanged",
+    "import_evidence": "docs/ai/evidence/m1-dev-catalog-6/postflight.json"
+  },
+  "anonymous_rest": {
+    "no_private_rows_or_credentials_recorded": true,
+    "recorded_at_utc": "2026-11-30T14:33:47.2628444Z",
+    "project": "noura-dev",
+    "results": [
+      {
+        "resource": "profiles",
+        "error_code": "42501",
+        "denied": true,
+        "method": "GET",
+        "http_status": 401
+      },
+      {
+        "resource": "food_log_entries",
+        "error_code": "42501",
+        "denied": true,
+        "method": "GET",
+        "http_status": 401
+      },
+      {
+        "resource": "catalog_foods",
+        "error_code": "42501",
+        "denied": true,
+        "method": "GET",
+        "http_status": 401
+      },
+      {
+        "resource": "food_mutation_receipts",
+        "error_code": "42501",
+        "denied": true,
+        "method": "GET",
+        "http_status": 401
+      },
+      {
+        "resource": "search_foods",
+        "error_code": "42501",
+        "denied": true,
+        "method": "POST_READ_ONLY_RPC",
+        "http_status": 401
+      }
+    ],
+    "caller": "anonymous_client_key_only"
+  },
+  "pending": [
+    "Manual owner login B, native B fixture then A-B-A comparison",
+    "Read-only exact synthetic snapshots in DB",
+    "Two-account SQL RLS simulation explicitly distinct from JWT REST proof",
+    "Additional backend/native error and idempotency branches; do not infer live pass from unit tests"
+  ],
+  "limits": [
+    "Web write disabled until durable pending store is supported",
+    "No edit/delete/custom-food creation UI in this slice",
+    "No full AC-S1/S3/E1/E2/E3 or Workout/Progress/Review/AI acceptance",
+    "Historical CLI audit remains BLOCKED; no controller ACCEPTED relabel"
+  ],
+  "preservation": {
+    "history_suffixes": {
+      "README.md": "7389D9604C596AD25D5B8A69A95B908635DD1AF4A582317B09572EDF699D5421",
+      "docs/THESIS_SCOPE_V2.md": "8CA81A86FDF1177DF64B3C667ACE90725F1A7AE892ACB8D9815B184F78C4D313",
+      "docs/PRODUCT_SPEC.md": "0C292A6DD085EF76BA18FB8AFEBE1A2973FD1E0B578C5E2D1D7F8C99842C26E6",
+      "docs/PLAN.md": "3C61ADD050F508337BD0CEF09D13A56B9A4D1DFB734C74071D776FEDFB4A26B7",
+      "docs/STATUS.md": "31EA1118DADFD7683829FAA833DF1B2E4926DDA21FD3A4D5C3FF0C9DD35745F3",
+      "docs/ACCEPTANCE_CRITERIA.md": "8E270B9B9E2F305045AADFAA56E2711222B3C3CAD27153B214D84FC27DD11DFE",
+      "docs/ai/CURRENT_STATE.md": "8C14B3C15A98C5988E4D2D61773C4B09B095978C72B3B9C25E53E8F7A425ACD2"
+    },
+    "source_files_unchanged": true,
+    "canonical40_unchanged": true,
+    "proposal_unchanged": true,
+    "board_json_valid": true
+  },
+  "external_artifact_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261130-m0m1-runtime",
+  "no_git_stage_commit_push_pr_merge": true,
+  "no_dependency_migration_schema_grant_rls_controller_changes": true
+}

@@ -1,0 +1,33 @@
+schema_version: '1.0'
+week: 10
+evidence:
+  - id: E-W10-001
+    task_id: W10-S01
+    type: test_report
+    path: docs/M0_M1_NUTRITION_RUNTIME_20261130.md
+    description: 'Báo cáo runtime M0/M1 Android dev, gồm phạm vi và giới hạn nghiệm thu.'
+  - id: E-W10-002
+    task_id: W10-S01
+    type: test_report
+    path: docs/ai/evidence/m0-m1-runtime-20261130.acceptance.json
+    description: 'Receipt quyết định nghiệm thu PASS_CORE_DEV_ANDROID.'
+  - id: E-W10-003
+    task_id: W10-S01
+    type: test_report
+    path: docs/ai/evidence/m0-m1-runtime-20261130.final.json
+    description: 'Receipt cuối ghi source hash, kiểm tra, build và kết quả runtime.'
+  - id: E-W10-004
+    task_id: W10-S02
+    type: experiment_result
+    path: docs/ai/evidence/m0-m1-runtime-20261130/native-a-b-a-4003.json
+    description: 'Quan sát A→B→A trên APK 4003.'
+  - id: E-W10-005
+    task_id: W10-S02
+    type: dataset_metadata
+    path: docs/ai/evidence/m1-dev-catalog-6/postflight.json
+    description: 'Postflight danh mục dev sáu món gram-only.'
+  - id: E-W10-006
+    task_id: W10-S02
+    type: research_note
+    path: docs/FOOD_CATALOG_M1_GRAM_ONLY_V1.md
+    description: 'Quy tắc/phạm vi danh mục gram-only được duyệt cho M1 dev.'

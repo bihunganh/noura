@@ -1,0 +1,91 @@
+{
+  "reviewer_identifier": "codex-native-independent-reviewer:/root/nutrition_ui_reviewer",
+  "reviewed_at_utc": "2026-11-30T14:48:22.2670553Z",
+  "repository": "C:\\dev\\noura",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "verdict": "PASS",
+  "scope": "Independent final source review of 14 relevant Dart files, including incremental catalog provenance, blank catalog quantity policy, real-SDK auth replay fix and UUID collision correction. Source verdict only, not M0/M1/runtime/CLI acceptance.",
+  "findings": [],
+  "source_sha256": {
+    "lib/features/nutrition_diary/domain/nutrition_food.dart": "6ee593473fccaafa5fc7a025e9b3ea46fea1065e4aa2cb68254bffc1bff59d1e",
+    "lib/features/nutrition_diary/data/supabase_nutrition_food_gateway.dart": "7f54597d6359d8ba13cfec56bca235b72ae48c9811cf58898b4ec28bc0baa4b9",
+    "lib/features/nutrition_diary/data/sqlite_nutrition_pending_store.dart": "3d954228024fadbbabb19be841f7231c6abe3b2114fb5dd5512de3f7493a3702",
+    "lib/features/nutrition_diary/application/nutrition_add_controller.dart": "0688a2104d133ea86870ae8023b23b27a7556c8b03aa4c5009aaa9c52b44e849",
+    "lib/features/nutrition_diary/presentation/nutrition_add_screen.dart": "5b43f0f28ba32accf88f5065e877b7ad98a7bb4c4a9ea317e61581ed4bf333be",
+    "lib/main.dart": "50b2c72dd789c748cc6491c320a428e322047a5ec90009e499226c1fd5282a22",
+    "lib/app/router/app_router.dart": "ca6ec420351610c68323a169ded8e3b65742bb2fd3a224bb62c85e21b1d7f895",
+    "test/widget_test.dart": "01f818855c53836ea69c912b1c58039d006c650a347fb02ad1dc09e8397bffc5",
+    "test/features/nutrition_diary/nutrition_add_controller_test.dart": "0ec3acc97957552bddda0caf38eb261cd1d752da5a89dc04b4008614a09d99d0",
+    "test/features/nutrition_diary/sqlite_nutrition_pending_store_test.dart": "c619019929e38eb13f27a970a4d46daa07b70b79885d645c5aac387ce84a8e0a",
+    "test/features/nutrition_diary/supabase_nutrition_food_gateway_test.dart": "28efbc6d699f03fdc5fa1ee69123854084dfdc68ca9b55c966f68db0491a9373",
+    "test/features/nutrition_diary/nutrition_add_screen_test.dart": "a7a540789246aa902eec0d1a40d4226de9220b0db94136be02417e83c9f7814a",
+    "lib/features/auth/data/supabase_authentication_gateway.dart": "3456d9b8939f36fe0af9a901c55d83539e15117b23113a7525d1b5f7baaea547",
+    "test/features/nutrition_diary/supabase_session_late_mount_test.dart": "afad35d646b7e73215f99d1145c8a9cf855a4709f6eba7849d36b427c35158c6"
+  },
+  "prior_review": {
+    "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261129-m0m1-completion\\independent-source-review.json",
+    "historical_suite": 410,
+    "preserved_unchanged": true,
+    "current_identical_paths": [
+      "lib/features/nutrition_diary/data/sqlite_nutrition_pending_store.dart",
+      "lib/features/nutrition_diary/application/nutrition_add_controller.dart",
+      "lib/main.dart",
+      "lib/app/router/app_router.dart",
+      "test/widget_test.dart",
+      "test/features/nutrition_diary/nutrition_add_controller_test.dart",
+      "test/features/nutrition_diary/sqlite_nutrition_pending_store_test.dart"
+    ],
+    "identical_count": 7,
+    "method": "Seven unchanged source/test files bound by exact SHA256 to prior detailed review; all seven new/changed files inspected in current source and tests."
+  },
+  "policy": {
+    "path": "docs/FOOD_CATALOG_M1_GRAM_ONLY_V1.md",
+    "sha256": "b2d71ef2070fd6416506dba68673c74f38c9c942369a27b63db23ad09e51e9a8",
+    "review": "Matches explicitly approved six keys/development-only scope, exact inherited evidence, blank catalog grams, no fabricated portions/aliases, date-precision mapping and separate runtime acceptance gates."
+  },
+  "resolved_incremental_findings": [
+    {
+      "id": "P2-UUID-PROVENANCE",
+      "problem": "Catalog and private-food tables may share same UUID. UUID-only catalog lookup incorrectly attached USDA source to private result.",
+      "resolution": "Gateway attaches catalog provenance only for source_kind=catalog; NutritionFood rejects provenance on kind=user; real-SDK loopback regression asserts both source identities remain distinct and private source stays null."
+    },
+    {
+      "id": "AUTH-LATE-MOUNT-REPLAY",
+      "problem": "SDK ReplaySubject replays historical auth state to each upstream subscriber. Late Diary/Add subscription cleared already-resolved state indefinitely.",
+      "resolution": "Gateway caches a single map/asBroadcastStream upstream. Late features receive future transitions only. Three actual-SDK loopback tests cover late mount, bootstrap unsubscribe/resubscribe, and delayed-profile switch/same-owner refresh. No unsafe controller unlock."
+    }
+  ],
+  "checks_verified": {
+    "method": "Read-only source/test/policy/installed-SDK inspection and direct reading of settled root-run logs; reviewer did not run Flutter checks or access DB/device.",
+    "format": "PASS: 141 files, 0 changed",
+    "analyze": "PASS: No issues found",
+    "full_tests": "PASS: final-tests.log ends 416 All tests passed",
+    "focused_collision_sdk": "PASS: 9 tests",
+    "web_build": "PENDING at this review snapshot; not inferred from prior 415-source Web build",
+    "apk_4003": "PENDING at this review snapshot; no current APK/runtime acceptance inferred",
+    "log_sha256": {
+      "final-format.log": "fb5771e0fdd1968a159cdbc600d96e7ca7cbd823dbed5b87a83199f377178563",
+      "final-analyze.log": "f36b1ae73bfeb9d3bc97851c1394e973b740bcf1a05db1479adf69623a888b18",
+      "final-tests.log": "fcbf0c996a3f39e709ac89fc7260bda4f346881589c011b6f87b1784715d3404",
+      "uuid-provenance-fix.log": "5d85f45982581b1fd27d05c043b986ad87a0e6a8ce275608c0899b51d471291d"
+    }
+  },
+  "reviewed_properties": [
+    "Catalog source batches use same captured JWT and verify session identity plus complete exact ID set; missing/duplicate/unexpected provenance fails closed",
+    "Catalog model requires reviewed source shape, type/ref/version/preparation and USDA attribution; private food cannot claim catalog source even if UUID collides",
+    "Catalog UI renders source scope/version/attribution and development label; starts grams blank and disables confirmation until valid entered grams; private entries remain clearly self-entered",
+    "Frozen durable queue, explicit same-key retry, ambiguous cleanup recovery, rejected-retry handling, date safety and mutation auth pinning remain unchanged from prior reviewed source",
+    "Shared auth upstream retains future raw-transition invalidation and completed-profile gating; bootstrap resubscription remains live",
+    "No catalog import/publication/RLS/grant/schema operation is performed by this source review"
+  ],
+  "limitations": [
+    "This is a native in-chat source review PASS only, not historical CLI controller ACCEPTED, clean-worktree acceptance or completed M0/M1.",
+    "416 tests do not establish live A/B/backend permissions or runtime safety by themselves. Root reports A happy-path on APK4002; B and read-only SQL role verification are still pending. Reviewer did not perform native/remote actions.",
+    "APK4003 and final current-source Web build were running at review snapshot. Their final outcome/provenance must be recorded separately and bound to these exact hashes.",
+    "Cached asBroadcastStream intentionally keeps one upstream until the app-lifetime Supabase client closes, including zero-downstream bootstrap gaps. If future architecture replaces gateways while retaining client, explicit lifetime cleanup must be designed without breaking resubscription.",
+    "Catalog search/provenance are two reads, not a claimed transactional snapshot; current approved catalog versions remain immutable and backend log RPC computes authoritative current snapshot.",
+    "Prepared read-only RLS script uses simulated SQL claims, emits no raw identifiers, and contains no mutating-RPC probe. It is not actual B-JWT REST proof and was not executed by reviewer.",
+    "Canonical 40-item history and prior review evidence remain distinct from approved development six-food publication/import; no historical review/approval was rewritten by reviewer.",
+    "No repo/source/test/doc, dependency, database, role, RLS, grant, device or account state modified by reviewer; only external evidence/proposal/verification artifacts written."
+  ]
+}

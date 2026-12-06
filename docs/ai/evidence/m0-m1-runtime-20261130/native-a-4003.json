@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-11-30T14:55:56.3244558+00:00",
+  "package": "com.example.noura",
+  "version_code": 4003,
+  "target": "Pixel_7 API36 x86_64",
+  "owner_label": "A",
+  "diary_date": "2026-11-30",
+  "observed_entries": 1,
+  "display_kcal": "138.3",
+  "display_protein": "27.8",
+  "display_carb": "0.0",
+  "display_fat": "2.4",
+  "cold_boot_no_snapshot_load": true,
+  "app_update_preserved_session_and_displayed_entry": true,
+  "first_install_time": "2026-09-09 00:49:53",
+  "signer_matches_4002": true,
+  "apk_build_receipt": "android-4003-build.json",
+  "screenshot": "a-today-4003-after-coldboot-and-update.png",
+  "exact_db_not_yet_verified": true,
+  "account_b_not_yet_verified": true,
+  "after_observation": "Signed out A through Profile; waiting owner manual B login",
+  "no_app_data_clear_or_uninstall": true
+}

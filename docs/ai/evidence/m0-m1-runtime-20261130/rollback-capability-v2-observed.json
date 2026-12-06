@@ -1,0 +1,45 @@
+{
+  "observed_at_utc": "2026-11-30T15:17:57.1004009+00:00",
+  "status": "PASS_WITH_ROLLBACK_POSTFLIGHT",
+  "project": "noura-dev",
+  "reference": "wuhxwgbhioooibquvbrt",
+  "script": "rollback-capability.READWRITE.v2.sql",
+  "script_and_editor_sha256": "8016d5bd37199d1ab0935f32b9fd0789d58ac5f3f1dc1e78a6f73d3402ea5a72",
+  "method": "Observed Supabase SQL sheet, exact script and editor clipboard hash matched before execution",
+  "transaction": "REPEATABLE READ READ WRITE; explicit ROLLBACK, no COMMIT",
+  "simulated_sql_claims": true,
+  "actual_jwt_targeted_cross_owner_rest_test": false,
+  "observed_results": {
+    "simulated_claims_probe_pass": true,
+    "private_search_isolated": true,
+    "cross_owner_log_rejected": true,
+    "same_payload_replay": true,
+    "changed_payload_rejected": true,
+    "stale_update_rejected": true,
+    "only_new_row_updated_deleted": true,
+    "persisted_fixtures_catalog_unchanged": true
+  },
+  "assertions": [
+    "Only a newly created synthetic B-private food and newly created A log touched",
+    "A cannot read/search/log B private source; P0002",
+    "Same payload same key returns same resource and replayed true, exactly one row",
+    "Changed payload same key rejects23505",
+    "Own newly-created log update version1->2; staleversion1 rejectsPT409",
+    "Only new log deleted, delete replay succeeds",
+    "Original persisted A/B fixtures and complete catalog unchanged",
+    "Exactly4 success receipts; rejected calls leave no receipts"
+  ],
+  "postflight": {
+    "script_sha256": "ff80e5531e4c833596272291e5ba5854bfac0fa6de6d5c10701908e343688d97",
+    "editor_hash_verified": true,
+    "trusted_admin_readonly_guard": true,
+    "synthetic_food_absent": true,
+    "probe_receipts_absent": true,
+    "separate_transaction": true
+  },
+  "original_failure": "rollback-capability-v1-failure.json",
+  "raw_md5_pin_vs_lf_source": "All5 observed rawCRLF digests independently reproduced from local LF bodies; v2 retains exact raw pins",
+  "no_schema_grant_rls_catalog_change": true,
+  "no_existing_diary_row_updated_or_deleted": true,
+  "no_raw_owner_ids_or_tokens_output": true
+}

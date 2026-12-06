@@ -1,0 +1,26 @@
+schema_version: '1.0'
+project:
+  id: DATN-K64-SV105
+  title: 'Xây dựng ứng dụng NOURA hỗ trợ theo dõi dinh dưỡng, tập luyện và tiến trình thể chất tích hợp trợ lý AI'
+  type: web_application
+  semester: 2026-2027-1
+student:
+  github_username: bihunganh
+repository:
+  source_directory: lib
+schedule:
+  total_weeks: 14
+  start_date: '2026-09-28'
+  end_date: '2027-01-03'
+technology:
+  languages:
+    - Dart
+  frameworks:
+    - Flutter
+assessment:
+  profile: web_application
+  scope_version: '1.0'
+resources:
+  setup_guide: README.md
+  architecture: docs/ARCHITECTURE.md
+  mvp_scope: docs/THESIS_SCOPE_V2.md

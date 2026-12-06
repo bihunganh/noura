@@ -1,0 +1,23 @@
+schema_version: '1.0'
+week: 10
+sessions:
+  - id: AI-W10-001
+    date: '2026-12-06'
+    tool: 'ChatGPT/Codex'
+    purpose: 'Đối chiếu lịch sử Git và minh chứng repo để hoàn thiện báo cáo hồi cố tuần 10.'
+    task_id: W10-S02
+    affected_files:
+      - reports/week-10/report.yaml
+      - reports/week-10/report.md
+      - evidence/week-10/manifest.yaml
+      - ai-logs/week-10.yaml
+    assistance_type:
+      - research
+      - documentation
+      - writing
+    contribution_summary: >-
+      AI hỗ trợ đọc receipt/tài liệu có sẵn, tổng hợp kết quả M0/M1 có căn cứ và
+      biên soạn báo cáo. Em giữ nguyên giới hạn môi trường và ghi rõ mã nguồn
+      runtime chưa được đưa vào commit report.
+    student_verification:
+      - 'Em đã rà soát và chốt nội dung báo cáo; các kết quả kỹ thuật được đối chiếu theo receipt trong manifest.'

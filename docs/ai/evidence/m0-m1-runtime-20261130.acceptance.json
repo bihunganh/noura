@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-30",
+  "accepted_at_utc": "2026-11-30T15:34:54.199626+00:00",
+  "status": "ACCEPTED_CORE_DEV_ANDROID",
+  "independent_verdict": "PASS_CORE_DEV_ANDROID",
+  "scope": "M0 environment/contracts and M1 Nutrition core for the explicitly approved six-food gram-only noura-dev scope, main Android app on Pixel_7 API36 x86_64 APK4003. Closure is based on combined source, automated, native and backend evidence at their disclosed levels.",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "dirty_source": true,
+  "milestones": [
+    "M0",
+    "M1"
+  ],
+  "review_artifact": "docs/ai/evidence/m0-m1-runtime-20261130/finalclosure-review.json",
+  "review_sha256": "f0e0436ebe6053984247e1c5f7367082d8453fbf99f3ce3e5dfccdf94195283e",
+  "reviewed_runtime_receipt": "docs/ai/evidence/m0-m1-runtime-20261130.final.json",
+  "reviewed_runtime_receipt_sha256": "8d9cd1e119e84bd3d79b82f47eef5ce040d0e22783c405c2064dd278799612a6",
+  "candidate_receipt_preserved_unchanged": true,
+  "temporal_note": "Earlier partial/pending receipts and final candidate preserve their recorded snapshot. This later acceptance records the independent scoped verdict; it does not rewrite them.",
+  "not_claimed": [
+    "Production/release or full-thesis acceptance",
+    "Completion of Workout/Progress/Review/product AI or M2-M6",
+    "Global cross-module AC-S1/S3/E1-E3",
+    "Historical CLI/controller ACCEPTED or clean checkout",
+    "Web write support",
+    "Native edit/delete/custom-food UI"
+  ],
+  "no_code_change_after_416_tests_or_apk4003": true,
+  "historical_cli_audit_not_relabelled": true,
+  "no_stage_commit_push_pr_merge": true
+}

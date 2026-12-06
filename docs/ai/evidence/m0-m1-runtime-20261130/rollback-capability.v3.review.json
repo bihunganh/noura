@@ -1,0 +1,31 @@
+{
+  "reviewer_identifier": "codex-native-independent-reviewer:/root/nutrition_ui_reviewer",
+  "verdict": "PASS_PREPARED_V3_TWO_CASE_SUPPLEMENT",
+  "findings": [],
+  "remote_execution_performed": false,
+  "sql_parse_or_runtime_pass_claimed": false,
+  "v3_sha256": "45d82bcaa626138220c7a4ede82ad3fbeef4b7faf2c2dff9b5ca59e678ace459",
+  "v3_characters": 8753,
+  "postflight_sha256": "4184d98311a06134fa44dc7cce8a5bc7e493d7b03cb82d8ca90a62cebf9aece6",
+  "preserved_v2_sha256": "8016d5bd37199d1ab0935f32b9fd0789d58ac5f3f1dc1e78a6f73d3402ea5a72",
+  "scope": [
+    "Exact raw function-body/owner/search-path and actual A/B fixture guards reused",
+    "One new private B food with distinctive private alias, no catalog alias",
+    "B alias match_rank3 verifies alias path before any recency; A hidden via search and alias RLS",
+    "One new B log captures v1 values75/15/7.5/0.75 and complete row",
+    "Only new private source changed to v2 basis200/40/20/2; entire old saved row asserted unchanged",
+    "Optional explicit edit of only new log then copies v2 source150/30/15/1.5",
+    "Original native A/B rows and entire catalog unchanged; exactly4 new B receipts",
+    "Unconditional rollback; separate read-only fresh name/alias/receipt absence checks"
+  ],
+  "minimum_additional_cases": [
+    "AC-N1 positive alias path plus owner isolation",
+    "AC-N3 stored snapshot versus changed source, plus Q3 explicit edit uses current source"
+  ],
+  "limits": [
+    "No catalog/persisted fixture/schema/grant changes.",
+    "No native custom-food/alias/edit UI acceptance implied; those UI flows remain absent.",
+    "SQL role/claims simulate backend callers, not targeted JWT REST.",
+    "If any error occurs explicitly issue ROLLBACK before further operations."
+  ]
+}

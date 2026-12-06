@@ -1,0 +1,37 @@
+{
+  "observed_at_utc": "2026-11-30T15:14:47.4191998+00:00",
+  "status": "PASS",
+  "project": "noura-dev",
+  "reference": "wuhxwgbhioooibquvbrt",
+  "script": "snapshot-two-account.READONLY.sql",
+  "script_and_editor_sha256": "5d5b93d1eb8013ca4415bbbaf289fcafd1f869296b5c54b2e5081243cdb4b033",
+  "transaction": "REPEATABLE READ READ ONLY; ROLLBACK",
+  "observed_rows": [
+    {
+      "label": "A",
+      "date": "2026-11-30",
+      "meal_kind": "meal",
+      "meal_number": 1,
+      "grams": "123.4567",
+      "kcal": "138.2715",
+      "protein": "27.7778",
+      "carb": "0.0000",
+      "fat": "2.3827"
+    },
+    {
+      "label": "B",
+      "date": "2026-11-30",
+      "meal_kind": "meal",
+      "meal_number": 1,
+      "grams": "234.5678",
+      "kcal": "262.7159",
+      "protein": "52.7778",
+      "carb": "0.0000",
+      "fat": "4.5272"
+    }
+  ],
+  "date_grams_all_macros_source_basis_meal_distinct_owner_checks_all_true": true,
+  "whole_day_aggregate_claimed": false,
+  "no_raw_ids_or_tokens_output": true,
+  "observation_method": "Structured transcription of visible SQL sheet rows; horizontal scrolling exposed exact numeric fields and equality booleans"
+}

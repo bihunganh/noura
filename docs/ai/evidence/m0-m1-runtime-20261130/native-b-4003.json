@@ -1,0 +1,31 @@
+{
+  "recorded_at_utc": "2026-11-30T15:05:07.8719828+00:00",
+  "version_code": 4003,
+  "target": "Pixel_7 API36 x86_64",
+  "owner_label": "B",
+  "diary_date": "2026-11-30",
+  "before_entries": 0,
+  "search_query": "uc ga",
+  "search_catalog_results": 2,
+  "selected_catalog": "starter-v1-c01",
+  "quantity_grams_entered": "234.5678",
+  "meal_kind": "meal",
+  "meal_number": 1,
+  "confirmation_clicks": 1,
+  "save_success_message_observed": true,
+  "today_diary_entries": 1,
+  "display_kcal": "262.7",
+  "display_protein": "52.8",
+  "display_carb": "0.0",
+  "display_fat": "4.5",
+  "app_restart_preserved_session_and_one_entry": true,
+  "a_fixture_not_visible_in_b_day": true,
+  "exact_db_not_yet_verified": true,
+  "after_observation": "Signed out B for manual return to A",
+  "screenshots": [
+    "b-today-before-log.png",
+    "b-preview-4003.png",
+    "b-diary-4003.png",
+    "b-today-after-restart.png"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "approval_record_schema": "noura.development_catalog_owner_approval.v1",
+  "status": "OWNER_APPROVED_PREPARED_NOT_EXECUTED",
+  "owner_instruction_verbatim": "Duyệt 6 món và chính sách gram-only cho noura-dev",
+  "approval_received_via": "Active-chat approval reported by parent/root agent",
+  "owner_approval_exact_timestamp": null,
+  "approval_recorded_and_publication_prepared_at_utc": "2026-11-29T09:52:53Z",
+  "clock_evidence": "clock__curr_time current_time=2026-11-29 09:52:53 UTC; called after approval delegation",
+  "target": {
+    "project_name": "noura-dev",
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "environment": "development_only"
+  },
+  "approved_members": [
+    "starter-v1-c01",
+    "starter-v1-c02",
+    "starter-v1-c04",
+    "starter-v1-c16",
+    "starter-v1-c26",
+    "starter-v1-c39"
+  ],
+  "approved_policy": {
+    "version": "m1-dev-catalog-6.gram-only.v1",
+    "scope": "six named keys in noura-dev only",
+    "explicit_grams_only": true,
+    "initial_quantity": "blank",
+    "quantity_exclusive_min": "0",
+    "quantity_inclusive_max": "5000",
+    "max_fractional_digits": 4,
+    "aliases": [],
+    "household_or_default_portions": [],
+    "nutrition_changes": false,
+    "original_40_immutable": true,
+    "retrieved_on_mapping": "Date-only inherited source.retrieved_on stored at UTC midnight solely as date-precision representation; no exact retrieval instant claimed",
+    "development_publication_and_atomic_import": true,
+    "production_release": false
+  },
+  "parent_raw_sha256": "8153c0e801889c94a31e6d22ce0cf38ff9af84ad7e81c06ba38d762df804af43",
+  "parent_lf_sha256": "ff1d5dd2e9170532a4246e6808bd6895a1fd1d0a99f35765a92a1e8b817f7943",
+  "approved_manifest_file": "catalog-six-foods.APPROVED.manifest.v1.json",
+  "approved_manifest_sha256": "b680a5684abf950fb148022edf40896372fe3cac9e9f64ac5bff4eaa54b9733e",
+  "operator_requirements": [
+    "Root independent artifact review before execution",
+    "Per-run external confirmation that SQL editor targets noura-dev / wuhxwgbhioooibquvbrt",
+    "Trusted admin with unfiltered read/write privileges",
+    "Empty catalog recheck under lock",
+    "No replay overwrite; nonempty catalog fails",
+    "Exact postflight value/count verification before transaction completes"
+  ],
+  "remote_execution_performed": false,
+  "canonical_manifest_modified": false
+}

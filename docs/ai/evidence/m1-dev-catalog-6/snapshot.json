@@ -1,0 +1,498 @@
+{
+  "snapshot_schema": "noura.approved_development_catalog_snapshot.v1",
+  "status": "OWNER_APPROVED_IMPORT_PREPARED_NOT_EXECUTED",
+  "catalog_version": "m1-dev-catalog-6.gram-only.v1",
+  "manifest_sha256": "b680a5684abf950fb148022edf40896372fe3cac9e9f64ac5bff4eaa54b9733e",
+  "approval_sha256": "0befe1993844a5eb18102a967de603451015777575a3d4986cc0fad4646b0118",
+  "parent": {
+    "path": "data/food_catalog/manifest.v1.json",
+    "catalog_version": "4d3c-reviewed-v1",
+    "catalog_status": "curation",
+    "raw_bytes": 110590,
+    "raw_sha256": "8153c0e801889c94a31e6d22ce0cf38ff9af84ad7e81c06ba38d762df804af43",
+    "lf_bytes": 108217,
+    "lf_sha256": "ff1d5dd2e9170532a4246e6808bd6895a1fd1d0a99f35765a92a1e8b817f7943",
+    "unchanged": true
+  },
+  "target": {
+    "project_name": "noura-dev",
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "environment": "development_only"
+  },
+  "policy": {
+    "version": "m1-dev-catalog-6.gram-only.v1",
+    "scope": "six named keys in noura-dev only",
+    "explicit_grams_only": true,
+    "initial_quantity": "blank",
+    "quantity_exclusive_min": "0",
+    "quantity_inclusive_max": "5000",
+    "max_fractional_digits": 4,
+    "aliases": [],
+    "household_or_default_portions": [],
+    "nutrition_changes": false,
+    "original_40_immutable": true,
+    "retrieved_on_mapping": "Date-only inherited source.retrieved_on stored at UTC midnight solely as date-precision representation; no exact retrieval instant claimed",
+    "development_publication_and_atomic_import": true,
+    "production_release": false
+  },
+  "publication_prepared_at_utc": "2026-11-29T09:52:53Z",
+  "members": [
+    {
+      "catalog_key": "starter-v1-c01",
+      "item_version": "1",
+      "nutrition_digest": "c9282958f3e21b38eac1114cb504e38ce7ed48f1086e93692fe11f95b64a108d",
+      "original_review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 1; FDC 2646170; USDA \"Chicken, breast, boneless, skinless, raw\". Retained: Boneless skinless breast meat; raw. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2646170; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      },
+      "published_manifest_review": {
+        "status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 1; FDC 2646170; USDA \"Chicken, breast, boneless, skinless, raw\". Retained: Boneless skinless breast meat; raw. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2646170; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      },
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:2646170",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2023-10-26",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=2646170",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "preparation_state": "raw, boneless, skinless",
+      "nutrition_tokens": {
+        "calories_per_100g": "112",
+        "carbohydrate_per_100g": "0.000",
+        "protein_per_100g": "22.5",
+        "fat_per_100g": "1.93"
+      },
+      "operational_mapping": {
+        "catalog_key": "starter-v1-c01",
+        "display_name": "Ức gà bỏ da, không xương, sống",
+        "brand": null,
+        "preparation_state": "raw, boneless, skinless",
+        "calories_per_100g": "112",
+        "carbohydrate_per_100g": "0.000",
+        "protein_per_100g": "22.5",
+        "fat_per_100g": "1.93",
+        "source_type": "usda_fdc",
+        "source_reference": "fdc:2646170",
+        "source_version": "Foundation Foods, April 2026",
+        "source_publication_date": "2023-10-26",
+        "source_retrieved_at": "2026-09-16T00:00:00Z",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution_text": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "recipe_version": null,
+        "nutrition_estimated": false,
+        "review_status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c02",
+      "item_version": "1",
+      "nutrition_digest": "c7e9c3dedd47ee7b603556ee9180fda8e0863071395e1f7e3c06d12cdae9a765",
+      "original_review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 2; FDC 171477; USDA \"Chicken, broilers or fryers, breast, meat only, cooked, roasted\". Retained: Breast meat only; bone and skin removed; roasted. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171477; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      },
+      "published_manifest_review": {
+        "status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 2; FDC 171477; USDA \"Chicken, broilers or fryers, breast, meat only, cooked, roasted\". Retained: Breast meat only; bone and skin removed; roasted. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171477; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      },
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:171477",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171477",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "preparation_state": "cooked, roasted, boneless, skinless",
+      "nutrition_tokens": {
+        "calories_per_100g": "165",
+        "carbohydrate_per_100g": "0.000",
+        "protein_per_100g": "31.0",
+        "fat_per_100g": "3.57"
+      },
+      "operational_mapping": {
+        "catalog_key": "starter-v1-c02",
+        "display_name": "Ức gà bỏ da, không xương, nướng chín",
+        "brand": null,
+        "preparation_state": "cooked, roasted, boneless, skinless",
+        "calories_per_100g": "165",
+        "carbohydrate_per_100g": "0.000",
+        "protein_per_100g": "31.0",
+        "fat_per_100g": "3.57",
+        "source_type": "usda_fdc",
+        "source_reference": "fdc:171477",
+        "source_version": "SR Legacy, April 2018",
+        "source_publication_date": "2019-04-01",
+        "source_retrieved_at": "2026-09-16T00:00:00Z",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution_text": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "recipe_version": null,
+        "nutrition_estimated": false,
+        "review_status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c04",
+      "item_version": "1",
+      "nutrition_digest": "8aeeb8c415fba77d8a45980fd2da31a20350afe318f2112e5455afeb28b1bdd3",
+      "original_review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 4; FDC 173424; USDA \"Egg, whole, cooked, hard-boiled\". Retained: Whole hard-boiled egg; shell excluded. One-egg archive portion not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=173424; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      },
+      "published_manifest_review": {
+        "status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 4; FDC 173424; USDA \"Egg, whole, cooked, hard-boiled\". Retained: Whole hard-boiled egg; shell excluded. One-egg archive portion not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=173424; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      },
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:173424",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=173424",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "preparation_state": "cooked, hard-boiled",
+      "nutrition_tokens": {
+        "calories_per_100g": "155",
+        "carbohydrate_per_100g": "1.12",
+        "protein_per_100g": "12.6",
+        "fat_per_100g": "10.6"
+      },
+      "operational_mapping": {
+        "catalog_key": "starter-v1-c04",
+        "display_name": "Trứng gà nguyên quả, luộc chín",
+        "brand": null,
+        "preparation_state": "cooked, hard-boiled",
+        "calories_per_100g": "155",
+        "carbohydrate_per_100g": "1.12",
+        "protein_per_100g": "12.6",
+        "fat_per_100g": "10.6",
+        "source_type": "usda_fdc",
+        "source_reference": "fdc:173424",
+        "source_version": "SR Legacy, April 2018",
+        "source_publication_date": "2019-04-01",
+        "source_retrieved_at": "2026-09-16T00:00:00Z",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution_text": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "recipe_version": null,
+        "nutrition_estimated": false,
+        "review_status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c16",
+      "item_version": "1",
+      "nutrition_digest": "094b262ebe098d611445e20c0852636ca4a774423901653cdc9ba87f9271d76b",
+      "original_review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 16; FDC 169757; USDA \"Rice, white, long-grain, regular, unenriched, cooked without salt\". Retained: Regular long-grain white rice; unenriched; cooked without salt. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169757; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      },
+      "published_manifest_review": {
+        "status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 16; FDC 169757; USDA \"Rice, white, long-grain, regular, unenriched, cooked without salt\". Retained: Regular long-grain white rice; unenriched; cooked without salt. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169757; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      },
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:169757",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=169757",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "preparation_state": "cooked, unenriched, without salt",
+      "nutrition_tokens": {
+        "calories_per_100g": "130",
+        "carbohydrate_per_100g": "28.2",
+        "protein_per_100g": "2.69",
+        "fat_per_100g": "0.280"
+      },
+      "operational_mapping": {
+        "catalog_key": "starter-v1-c16",
+        "display_name": "Cơm gạo trắng hạt dài, không tăng cường vi chất, nấu chín, không muối",
+        "brand": null,
+        "preparation_state": "cooked, unenriched, without salt",
+        "calories_per_100g": "130",
+        "carbohydrate_per_100g": "28.2",
+        "protein_per_100g": "2.69",
+        "fat_per_100g": "0.280",
+        "source_type": "usda_fdc",
+        "source_reference": "fdc:169757",
+        "source_version": "SR Legacy, April 2018",
+        "source_publication_date": "2019-04-01",
+        "source_retrieved_at": "2026-09-16T00:00:00Z",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution_text": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "recipe_version": null,
+        "nutrition_estimated": false,
+        "review_status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c26",
+      "item_version": "1",
+      "nutrition_digest": "01b88eeee55f50639fb0b99cde6391483c28a602664cc069441acf864560e9f6",
+      "original_review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 26; FDC 1105314; USDA \"Bananas, ripe and slightly ripe, raw\". Retained: Ripe or slightly ripe raw banana; peeled; cultivar unspecified. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=1105314; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      },
+      "published_manifest_review": {
+        "status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 26; FDC 1105314; USDA \"Bananas, ripe and slightly ripe, raw\". Retained: Ripe or slightly ripe raw banana; peeled; cultivar unspecified. Archive portions not inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=1105314; SHA-256 186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a. No aliases or household portions."
+      },
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:1105314",
+        "version": "Foundation Foods, April 2026",
+        "retrieved_on": "2026-09-16",
+        "publication_date": "2020-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "foundation",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip#FoundationFoods/fdcId=1105314",
+          "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "preparation_state": "raw, peeled, ripe or slightly ripe",
+      "nutrition_tokens": {
+        "calories_per_100g": "97.0",
+        "carbohydrate_per_100g": "23.0",
+        "protein_per_100g": "0.740",
+        "fat_per_100g": "0.290"
+      },
+      "operational_mapping": {
+        "catalog_key": "starter-v1-c26",
+        "display_name": "Chuối chín hoặc hơi chín, tươi",
+        "brand": null,
+        "preparation_state": "raw, peeled, ripe or slightly ripe",
+        "calories_per_100g": "97.0",
+        "carbohydrate_per_100g": "23.0",
+        "protein_per_100g": "0.740",
+        "fat_per_100g": "0.290",
+        "source_type": "usda_fdc",
+        "source_reference": "fdc:1105314",
+        "source_version": "Foundation Foods, April 2026",
+        "source_publication_date": "2020-04-01",
+        "source_retrieved_at": "2026-09-16T00:00:00Z",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution_text": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "recipe_version": null,
+        "nutrition_estimated": false,
+        "review_status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null
+      }
+    },
+    {
+      "catalog_key": "starter-v1-c39",
+      "item_version": "1",
+      "nutrition_digest": "a144222ffe12496e23372a0a9cd67a7eb15251078183a0eb96d7716641250a1b",
+      "original_review": {
+        "status": "reviewed",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": null,
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 39; FDC 171413; USDA \"Oil, olive, salad or cooking\". Retained: Olive oil for salad or cooking; grade and refining method unspecified; no volume conversion or portions inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171413; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      },
+      "published_manifest_review": {
+        "status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null,
+        "reviewer_role": "project_owner",
+        "curator_note": "Candidate 39; FDC 171413; USDA \"Oil, olive, salad or cooking\". Retained: Olive oil for salad or cooking; grade and refining method unspecified; no volume conversion or portions inherited. Evidence https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171413; SHA-256 0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef. No aliases or household portions."
+      },
+      "source": {
+        "type": "usda_fdc",
+        "reference": "fdc:171413",
+        "version": "SR Legacy, April 2018",
+        "retrieved_on": "2026-09-18",
+        "publication_date": "2019-04-01",
+        "license_classification": "public_domain",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "dataset_type": "sr_legacy",
+        "manufacturer_product_reference": null,
+        "evidence": {
+          "locator": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip#SRLegacyFoods/fdcId=171413",
+          "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef"
+        },
+        "license_review": {
+          "decision": "public_domain_approved",
+          "reviewer_role": "project_owner",
+          "reviewed_at": "2026-09-25T15:26:48Z"
+        }
+      },
+      "preparation_state": "as sold",
+      "nutrition_tokens": {
+        "calories_per_100g": "884",
+        "carbohydrate_per_100g": "0.000",
+        "protein_per_100g": "0.000",
+        "fat_per_100g": "100"
+      },
+      "operational_mapping": {
+        "catalog_key": "starter-v1-c39",
+        "display_name": "Dầu ô liu dùng cho salad hoặc nấu ăn",
+        "brand": null,
+        "preparation_state": "as sold",
+        "calories_per_100g": "884",
+        "carbohydrate_per_100g": "0.000",
+        "protein_per_100g": "0.000",
+        "fat_per_100g": "100",
+        "source_type": "usda_fdc",
+        "source_reference": "fdc:171413",
+        "source_version": "SR Legacy, April 2018",
+        "source_publication_date": "2019-04-01",
+        "source_retrieved_at": "2026-09-18T00:00:00Z",
+        "license_note": "USDA FoodData Central data is dedicated to the public domain under CC0 1.0. Attribution retained: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+        "attribution_text": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+        "recipe_version": null,
+        "nutrition_estimated": false,
+        "review_status": "published",
+        "reviewed_at": "2026-10-06T10:30:51Z",
+        "published_at": "2026-11-29T09:52:53Z",
+        "retired_at": null
+      }
+    }
+  ],
+  "db_column_mapping": [
+    "catalog_key",
+    "display_name",
+    "brand",
+    "preparation_state",
+    "calories_per_100g",
+    "carbohydrate_per_100g",
+    "protein_per_100g",
+    "fat_per_100g",
+    "source_type",
+    "source_reference",
+    "source_version",
+    "source_publication_date",
+    "source_retrieved_at",
+    "license_note",
+    "attribution_text",
+    "recipe_version",
+    "nutrition_estimated",
+    "review_status",
+    "reviewed_at",
+    "published_at",
+    "retired_at"
+  ],
+  "remote_execution_performed": false,
+  "publication_is_manifest_lifecycle_decision_not_remote_import_claim": true
+}

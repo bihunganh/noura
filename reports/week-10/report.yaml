@@ -1,0 +1,103 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 10
+period:
+  start: '2026-11-30'
+  end: '2026-12-06'
+  phase: 'TRIỂN KHAI MVP'
+retrospective:
+  written_at: '2026-12-06'
+  reason: >-
+    Em tổng hợp báo cáo vào cuối tuần từ lịch sử Git và receipt đã lưu. Bằng chứng
+    runtime tập trung ở ngày 30/11/2026. Trước khi lập báo cáo, lịch sử Git không
+    có commit sản phẩm từ 01 đến 05/12; commit ngày 06/12 này ghi nhận báo cáo và
+    minh chứng hồi cố. Receipt ghi source đã được hash nhưng ở trạng thái dirty;
+    commit này công bố báo cáo/receipt, không đưa mã nguồn runtime lên master.
+  sources:
+    - 'Receipt runtime ghi ngày 2026-11-30 trên source local, baseline cd3d1d0; source_sha256 được lưu trong receipt.'
+    - 'docs/M0_M1_NUTRITION_RUNTIME_20261130.md'
+    - 'docs/ai/evidence/m0-m1-runtime-20261130.acceptance.json'
+    - 'docs/ai/evidence/m0-m1-runtime-20261130.final.json'
+    - 'GitHub master trước báo cáo: 51bbb00; nhánh source local được ghi riêng trong receipt.'
+report:
+  summary: >-
+    Trong tuần 30/11–06/12, em hoàn tất nghiệm thu M0/M1 Nutrition trong phạm vi
+    Android dev. Receipt ngày 30/11 ghi nhận luồng tìm món, xem trước, xác nhận
+    ghi món và đọc Today/Diary trên Pixel_7 API 36, APK 4003, noura-dev với 6 món
+    gram-only đã duyệt; 416 test, format/analyze, Web/Android build và source
+    review đạt. Em cũng đối chiếu các ca chuyển tài khoản A/B, khởi động lại và
+    một số kiểm tra quyền/backend theo receipt. Hoạt động được chứng thực tập
+    trung ở 30/11; em không gán thêm việc cho các ngày không có dấu vết. M2
+    Workout chưa được triển khai; Q5 còn cần chốt.
+tasks:
+  - task_id: W10-S01
+    title: 'Hoàn tất kiểm tra runtime M0/M1 Nutrition trên Android dev'
+    status: completed
+    self_reported_progress: 100
+    result:
+      description: >-
+        Em kiểm tra luồng Nutrition trên Pixel_7 API 36, APK 4003 và noura-dev
+        với 6 thực phẩm gram-only đã duyệt: tìm kiếm, xem trước, xác nhận ghi món
+        và đọc Today/Diary. Receipt ghi nhận 416 test, format/analyze, Web/Android
+        build và source review đạt; có các ca A→B→A, restart/cold boot/update và
+        kiểm tra backend được nêu trong báo cáo. Đây là kết quả trong phạm vi
+        Android dev của M0/M1, không phải nghiệm thu production hay toàn đồ án.
+      metrics:
+        flutter_tests: 416
+        approved_gram_only_foods: 6
+        android_api: 36
+        apk_build: 4003
+    evidence_ids:
+      - E-W10-001
+      - E-W10-002
+      - E-W10-003
+  - task_id: W10-S02
+    title: 'Tổng hợp minh chứng và xác định bước tiếp theo'
+    status: completed
+    self_reported_progress: 100
+    result:
+      description: >-
+        Em lưu báo cáo runtime, receipt nghiệm thu và bằng chứng backend/catalog
+        theo manifest. Kế hoạch ghi M2 Workout là mốc tiếp theo; định nghĩa PR,
+        đơn vị, bài tập bodyweight và ngưỡng cảnh báo ở Q5 vẫn cần làm rõ trước
+        khi thành logic sản phẩm.
+      metrics: {}
+    evidence_ids:
+      - E-W10-004
+      - E-W10-005
+      - E-W10-006
+learning:
+  - topic: 'Phân biệt kết quả kiểm thử theo môi trường và phạm vi nghiệm thu'
+    application: >-
+      Em tách kết quả Android dev khỏi production và khỏi nghiệm thu toàn đồ án;
+      bằng chứng UI/unit test không thay thế kiểm tra quyền backend.
+  - topic: 'Giữ tính nhất quán của snapshot dinh dưỡng đã ghi'
+    application: >-
+      Em đối chiếu lịch sử theo snapshot đã lưu, không tính lại dữ liệu cũ từ
+      catalog hiện tại.
+blockers:
+  - description: >-
+      Q5 cho Workout M2 còn mở: định nghĩa PR, đơn vị, xử lý bài bodyweight và
+      ngưỡng cảnh báo bất thường.
+    attempted_solution: >-
+      Em ghi nhận Q5 trong kế hoạch và chuẩn bị fixture/đề xuất; chưa tự chọn quy
+      tắc để đưa vào runtime.
+    support_required: true
+  - description: >-
+      Receipt M0/M1 ghi nhận source local đã hash nhưng dirty_source=true. Commit
+      tuần này đưa report và receipt lên master; source code của runtime chưa nằm
+      trong commit này.
+    attempted_solution: >-
+      Em giữ nguyên hash và ranh giới môi trường trong receipt; cần rà soát/tích
+      hợp source riêng trước khi dùng master làm baseline triển khai M2.
+    support_required: true
+ai_usage:
+  log_path: ai-logs/week-10.yaml
+next_week:
+  proposed_tasks:
+    - 'Chốt Q5 cho Workout M2 trước khi triển khai quy tắc phụ thuộc quyết định.'
+    - 'Rà soát cách đồng bộ source runtime đã nghiệm thu vào baseline GitHub trước khi bắt đầu M2 trên nhánh mặc định.'
+    - 'Chuẩn bị hợp đồng dữ liệu, fixture và phạm vi UI M2; chưa coi đây là runtime hoàn thành.'
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true

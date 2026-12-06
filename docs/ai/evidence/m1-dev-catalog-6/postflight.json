@@ -1,0 +1,33 @@
+{
+  "recorded_on": "2026-11-29",
+  "recorded_at_utc": "2026-11-29T10:08:00.284954+00:00",
+  "status": "APPLIED_AND_POSTFLIGHT_VERIFIED",
+  "scope": "Six approved public-food development rows only; not M0/M1/native acceptance",
+  "project": "noura-dev",
+  "reference": "wuhxwgbhioooibquvbrt",
+  "execution_method": "Supabase dashboard SQL sheet, correct project/title observed before execution; no saved snippet",
+  "sql_sha256_before_paste": "83135f9c80a84aa826db463cd1f0eff2ca2d9d800f51ef31a4f9718ffba0143c",
+  "editor_clipboard_sha256_before_run": "83135f9c80a84aa826db463cd1f0eff2ca2d9d800f51ef31a4f9718ffba0143c",
+  "transaction_postconditions": "All21 operational values matched typed approved recordset before COMMIT; catalog total6; noaliases/portions",
+  "commit_result": {
+    "n": 6,
+    "digest": "1018cdd9c67307fbffc2ce1a80e6b94b"
+  },
+  "independent_postcommit_select": {
+    "catalog": 6,
+    "published": 6,
+    "aliases": 0,
+    "portions": 0,
+    "rls": true,
+    "digest": "1018cdd9c67307fbffc2ce1a80e6b94b"
+  },
+  "parent_40_manifest_sha256_unchanged": "8153c0e801889c94a31e6d22ce0cf38ff9af84ad7e81c06ba38d762df804af43",
+  "no_schema_grant_rls_changes": true,
+  "no_update_delete_upsert": true,
+  "no_user_diary_rows_in_import": true,
+  "remaining": [
+    "Actual app-user search/log/restart",
+    "Two-account backend isolation",
+    "Native runtime acceptance"
+  ]
+}

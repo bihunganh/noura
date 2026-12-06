@@ -1,0 +1,40 @@
+{
+  "observed_at_utc": "2026-11-30T15:28:33.6769474+00:00",
+  "status": "PASS_WITH_ROLLBACK_POSTFLIGHT",
+  "project": "noura-dev",
+  "reference": "wuhxwgbhioooibquvbrt",
+  "script": "rollback-capability.READWRITE.v3.sql",
+  "script_and_editor_sha256": "45d82bcaa626138220c7a4ede82ad3fbeef4b7faf2c2dff9b5ca59e678ace459",
+  "method": "Supabase SQL sheet; exact source and editor clipboard digests verified before Run; result columns observed through UI",
+  "transaction": "REPEATABLE READ READ WRITE; ROLLBACK; no COMMIT",
+  "observed_results": {
+    "b_private_alias_found": true,
+    "a_private_alias_hidden": true,
+    "private_source_changed_v1_to_v2": true,
+    "entire_old_log_unchanged_until_explicit_edit": true,
+    "old_snapshot_retained_v1_values": true,
+    "explicit_edit_resnapshots_v2_source": true,
+    "native_fixtures_catalog_unchanged": true,
+    "four_expected_receipts": true,
+    "actual_jwt_rest_test": false
+  },
+  "assertions": [
+    "Unique alias positive match_rank3 before any log: not canonical/recency match",
+    "A cannot search or read B private alias",
+    "Only newly created Bfood/log used",
+    "V1log75g ->75kcal/15carb/7.5protein/0.75fat sourceversion1",
+    "Only new source changed toversion2/doubledbasis; entire savedlog exactly unchanged",
+    "Explicit edit only newlog createsversion2 ->150kcal/30carb/15protein/1.5fat",
+    "Existing persisted A/B fixtures, catalog and catalogalias0/portion0 unchanged"
+  ],
+  "postflight": {
+    "script_and_editor_sha256": "4184d98311a06134fa44dc7cce8a5bc7e493d7b03cb82d8ca90a62cebf9aece6",
+    "separate_trusted_admin_readonly_transaction": true,
+    "food_absent": true,
+    "alias_absent": true,
+    "receipts_absent": true
+  },
+  "no_schema_grant_rls_catalog_change": true,
+  "no_existing_diary_or_private_food_row_changed": true,
+  "no_raw_owner_ids_or_tokens_output": true
+}
