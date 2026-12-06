@@ -1,0 +1,89 @@
+NOURA M2.1c — standalone session application controller, 02/12/2026
+
+Scope: two application files and controller tests in the verified M2 clone.
+workout_session_draft.dart defines immutable editable session/exercise buffers,
+canonical payload serialization, field/identity/mode/count/date validation and
+preview summary using existing deterministic domain. Incomplete draft fields
+remain blank/null; completion requires valid fields and a performed set.
+Session titles are bounded at 160 trimmed characters as a technical DTO limit.
+
+workout_session_controller.dart defines ChangeNotifier state, identity context,
+saved session/result, pending command, opaque local preview, gateway and durable
+store interfaces. It has no production provider/auth listener/route connection.
+No real gateway/store is implemented; missing gateway or non-durable store is
+unavailable, never a successful local fallback. Fakes exist in tests only.
+
+State transitions:
+- activate identity -> restoring -> ready, pending ambiguous or unavailable.
+- edit -> ready with unsaved changes and old preview discarded.
+- preview -> invalid, or preview with warnings/summary and immutable command.
+- explicit confirm -> saving -> saved, queueFailed, ambiguous, conflict or
+  cleanupFailed. No backend call before pending save acknowledgement.
+- ambiguous/queueFailed -> explicit retry of the same key/envelope only.
+- known successful receipt + cleanup failure -> retry cleanup only, no network.
+- stale rejection -> conflict and explicit reload; failed reload keeps conflict.
+- sign-out/identity change -> clear visible state immediately and drop old reads/
+  writes using an epoch, even for A->B->A. Captured identity is passed to gateway.
+
+Local preview identity binds this controller/edit buffer/caller generation by
+object identity and current state; it is NOT a server token. The complete command
+envelope includes contract version, expected version, target status and canonical
+draft payload. Store and server must compare the entire envelope for replay.
+The command excludes owner and createdAt audit input. Future backend must derive
+owner/audits, resolve/validate catalog+basis+side and IANA timezone, recalculate
+warnings/summary and atomically enforce expected version, replay and mutation.
+The UI's onConfirm boolean/callback alone is not a backend authorization proof.
+
+Store requirements (not yet implemented or runtime-certified):
+- one pending command per owner; durable atomic save before request;
+- existing same key AND envelope is idempotent, another key/envelope must reject;
+- conditional clear on exact owner/key; absence succeeds, mismatched existing key
+  must reject; serialize access across adapter instances;
+- private storage, versioned decode, no session tokens, credentials or auto-reset;
+- restored pending never sends automatically. Reuse original envelope, including
+  original dates and expected version, for explicit reconciliation/replay.
+The controller serializes store operations within its own instance so an old
+owner write cannot race a same-owner restore across A->B->A. Cross-instance
+coordination still belongs to the real adapter. Test durability is simulated.
+
+Gateway proposal: load(identity, sessionId), save(identity, command). A real
+adapter must pin the authenticated session for the entire request/SDK retry,
+enforce request timeout semantics and sanitize known rejection categories.
+Success returns command key + server-owned session snapshot at version N+1 and
+target status. Replay returns the original result at that version, not an
+unrelated latest snapshot. A malformed receipt is ambiguous and retains pending.
+Generic failures/timeouts are ambiguous, never assumed not-applied. Explicit
+WorkoutSaveRejected guarantees no mutation for this command; stale additionally
+locks saving until reload. Server design/review must validate this proposal.
+
+API caveats:
+- todayForTimezone must resolve a verified IANA zone; no system timezone guess.
+- UI/host supplies authenticated identity, secure unique ID factory and UTC
+  creation context. These injectable values are not server-trusted authority.
+- edit/replaceSet/duplicateSet modify only the buffer. duplicate creates one ID.
+- open requires explicit discardUnsaved=true to replace unsaved edits.
+- discardChanges never discards an unresolved pending command.
+- saving a completed session as draft requires explicit confirmDemotion=true;
+  navigating/editing does not silently demote persisted status.
+- partial drafts are not completed domain sessions or PR/volume observations.
+
+Validation: controller tests cover confirmation, stale preview, warning edits,
+partial/malformed input, exact decimal command, double submit, store failure,
+lost response with idempotent replay, timeout/late result, process-style restore,
+cleanup retry, stale reload, known rejection, malformed result bindings, A/B/A
+read/network/storage races, explicit demotion/discard, duplicate row, hard caps,
+retained historical dates, unavailable store, versioned restore and full replay
+envelope comparison. Full gates and source hashes are in the adjacent receipt.
+Initial analyze lint findings were fixed only in these new files; logs retained.
+
+Limits: NO real SQLite durability, Supabase migration/apply/RLS/API, persisted
+workout, app-auth integration, full Workout screen or Android restart acceptance.
+Original source repository and previous Workout domain/UI component bytes remain
+unchanged. Git index/history/publication unchanged. M2 runtime remains incomplete.
+Next: real pending-store adapter and backend contract review, with exercise-card
+UI able to progress independently from the typed buffer. No backend apply implied.
+
+Final checks: format/analyze/full test/Web build PASS; 491 tests total,
+24 new controller tests; diff check PASS. Source hash-bound receipt:
+WORKOUT_SESSION_CONTROLLER_20261202.receipt.json. Local checks are not
+independent review or real backend/native acceptance.

@@ -1,3 +1,106 @@
+# Tiêu chí nghiệm thu NOURA — bản cốt lõi ngày 29/11/2026
+
+## Cách đọc và trạng thái
+
+Nguồn phạm vi: [THESIS_SCOPE_V2.md](THESIS_SCOPE_V2.md); thứ tự triển khai:
+[PLAN.md](PLAN.md). Các AC dưới đây là **tiêu chí mục tiêu đề xuất để đo bản cốt
+lõi**; kết quả M0/M1 có ma trận riêng bên dưới. M2 đã nghiệm thu boundedAndroidDEV06/12; M3–M6 chưa phải kết quả PASS.
+Nghiệp vụ mới còn cần Q5 chốt trước code.
+Bằng chứng cũ được giữ nguyên sau ranh giới lịch sử, gắn đúng version/môi trường;
+không làm bằng chứng runtime cho phần tích hợp chưa tồn tại.
+
+Mỗi ca có input/expected/actual, owner A/B tổng hợp, ngày/timezone, dữ liệu được
+phép/fixture, Git SHA/build/hash, môi trường và kết quả/lỗi. Ca bắt buộc phải đạt
+100% trên bộ thử công bố; lỗi an toàn hay sai tổng không được đổi nhãn thành PASS.
+Mục tiêu benchmark và protocol dưới đây là kế hoạch, không bảo đảm ngoài bộ thử.
+
+## Nutrition
+
+| ID | Tiêu chí đo được và ca bắt buộc |
+|---|---|
+| AC-N1 | Tìm theo tên/alias/không dấu theo hợp đồng search hiện có trên tập được phép; kết quả đúng ID/nguồn/nhãn ước lượng, không lộ món riêng của B. Ca: tìm thấy, không có, lỗi/retry, phân trang/stale search, thiếu nguồn hợp lệ. Không bắt buộc 100 món |
+| AC-N2 | Ghi lượng ăn hợp lệ theo ngày/bữa vào app chính qua phiên thật và đường ghi đã duyệt; đổi màn/khởi động lại vẫn đúng bản ghi. Ca: lượng biên, sai đơn vị/âm/quá giới hạn, lưu lỗi, gửi lặp/timeout, sửa/xóa nếu được đưa ra UI; không dùng owner offline cho tài khoản thật |
+| AC-N3 | Today và Diary khớp persisted snapshots cho kcal/protein/carb/fat; tổng fixed-decimal khớp expected trước làm tròn hiển thị. Ca: 0.1+0.2=0.3000, nhiều bữa/trang, snapshot khác nguồn hiện tại, ngày lịch sử, ngày rỗng khác lỗi và đổi A→B→A. Lịch sử không bị tính lại từ catalog mới |
+
+Q3 đã chốt ngày/snapshot app chính theo Supabase; Q4 dev6 gram-only noura-dev
+đã được duyệt/import/postflight. Không còn hỏi lại hai quyết định này. Mục tiêu
+AC-N1–AC-N3 giữ nguyên; xem [bằng chứng theo ca/cấp kiểm thử](M0_M1_NUTRITION_RUNTIME_20261130.md).
+Runtime coreAndroid/dev6 đã PASS theo ma trận từng lớp: nativeA/B và
+A→B→A/restart/coldboot/update, exact snapshot, RLS/anon và rollback replay/
+stale/private-source;416tests/source review/build PASS. Hai ca alias/changed-source
+đã kiểm backend và postflight. Verdict PASS_CORE_DEV_ANDROID đóng M0/M1 cho
+scope được duyệt; không tuyên bố toàn bộ AC-S1/E1 xuyên module đã đạt.
+Biên/lỗi/paging/timeout có unit/widget/SQLite/SDK, backend replay có probe SQL;
+chưa gây mất response thật trên native. Phân biệt các cấp trong report; không
+sửa tiêu chí để che giới hạn. Web write chặn; sửa/xóa/tạo món riêng chưa đưa ra UI.
+
+## Workout
+
+| ID | Tiêu chí đo được và ca bắt buộc |
+|---|---|
+| AC-W1 | Tạo buổi thuộc owner, ít nhất hai bài; ghi hai mức kg/reps với số set rõ ràng, working/warm-up phân biệt; lưu/mở lại khớp dữ liệu. Từ chối reps không nguyên/dữ liệu âm/thiếu; cảnh báo giá trị bất thường theo ngưỡng đã chốt trước ghi |
+| AC-W2 | Lịch sử lọc đúng owner, ID bài, ngày; PR cơ bản tính bằng nghiệp vụ, không bởi LLM. Đề xuất PR là tải cao nhất của working set hợp lệ và reps đi kèm; cùng tải lấy reps tốt nhất, không ước lượng 1RM. Đổi tên bài không gộp nhầm ID |
+| AC-W3 | Tổng working sets và volume=Σ(kg×reps) của working sets khớp fixture, bỏ warm-up. Fixture đề xuất: 80×8, 80×10, 85×5 và warm-up 20×10 → 3 working sets, 1865 kg volume, PR tải 85 kg×5; ở 80 kg best reps=10. Sửa/xóa và giới hạn ngày phải làm summary cập nhật tương ứng |
+
+Q5-W1–W5 Workout đã được owner chốt ngày02/12/2026 theo
+[mốc quyết định](m2/handoff/Q5_OWNER_DECISION_20261202.txt). Hợp đồng PR/đơn vị/
+bodyweight/ngưỡng và cap đã triển khai; không còn là nghiệp vụ chờ chọn.
+Fixture hai bài mở rộng:5working/2265.00; bench riêng3working/1865.00,PR85×5.
+D2/D3 có bằng chứng theo lớp; M2 được owner nghiệm thu AndroidDEV06/12,
+giữ giới hạn và ngoại lệ trong [receipt nghiệm thu](m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json). [Gói nghiệm thu M2 có giới hạn](m2/WORKOUT_M2_CLOSURE_20261206.txt)
+giữ rõ nguồn/phiên bản, phần đã đo và giới hạn; không sửa AC để che ca chưa chạy.
+
+## Progress và quyền riêng tư ảnh
+
+| ID | Tiêu chí đo được và ca bắt buộc |
+|---|---|
+| AC-P1 | Tạo goal phase với tên/mục tiêu/ngày đầu≤ngày cuối; chọn phase ánh xạ chính xác thành một date range dùng chung các module. Ca: hai biên, ngoài biên, phase rỗng, khoảng sai, chồng lấn theo quyết định Q5; không tự gán lại lịch sử |
+| AC-P2 | Ghi ít nhất hai mốc cân nặng (kg) và một số đo (đề xuất vòng eo cm), xem/sửa/xóa thuộc owner; delta hai mốc khớp expected. Ca đề xuất 70→71 kg và 80→79 cm cho +1 kg/−1 cm; một mốc/thiếu số đo phải ghi chưa đủ so sánh, không tự nội suy |
+| AC-P3 | Lưu ít nhất hai ảnh riêng tư có ngày, chọn so sánh hai mốc cơ bản; A xem được, B/anon không đọc/list/ghi/xóa được ảnh A ở backend/storage. URL ký phải hết hạn đúng TTL; xóa đúng phạm vi công bố và không để ảnh còn truy cập trái quyền. Không nhận diện cơ/mỡ từ ảnh, không yêu cầu timelapse |
+
+## Progress Review và luồng xuyên module
+
+| ID | Tiêu chí đo được và ca bắt buộc |
+|---|---|
+| AC-R1 | Cùng owner và bộ lọc date range hoặc phase trả nutrition totals/coverage, buổi tập/PR/working sets/volume, cân nặng/số đo đầu-cuối, danh sách hoặc cặp ảnh đúng khoảng. Đối chiếu expected từ cùng fixture ở từng màn và bản tổng hợp; không trộn tài khoản hay ranh giới ngày |
+| AC-R2 | Công bố ngày có log/những miền thiếu; ngày không có log không được kết luận “không ăn/không tập”. Trung bình dinh dưỡng nêu mẫu số; adherence chỉ tính trên mục tiêu đã lưu có dữ liệu tương ứng, không có mục tiêu thì nêu không đủ dữ liệu. Không suy ra nhân quả hay thay đổi body composition |
+| AC-R3 | Tối thiểu 6 kịch bản tích hợp: (1) đủ 3 miền+2 ảnh; (2) thiếu nutrition target/log; (3) thiếu workout; (4) thiếu metric/ảnh hoặc chỉ 1 mốc; (5) hai biên phase và bản ghi ngoài khoảng; (6) đổi user A/B. Mọi số, coverage và cặp ảnh khớp expected; không crash khi thiếu toàn bộ dữ liệu |
+
+Đề xuất khoảng ngày bao gồm hai ngày biên theo timezone đã chốt; chưa được tự
+đổi policy UTC/local hoặc cơ chế liên kết phase. Mọi công thức/denominator
+phải có test deterministic và phiên bản hợp đồng trước tích hợp.
+
+## AI READ–ANALYZE–ACT
+
+| ID | Tiêu chí đo được và ca bắt buộc |
+|---|---|
+| AC-A1 | Benchmark đề xuất ≥20 câu READ trên nutrition/workout/metrics/ảnh, gồm dữ liệu đã biết, không dữ liệu, sai khoảng, từ chối tài khoản khác. Mọi số/ID/ngày phải có nguồn công cụ đúng owner; không có thì trả thiếu dữ liệu hoặc hỏi lại |
+| AC-A2 | Benchmark đề xuất ≥8 câu ANALYZE gắn kết quả AC-R1–AC-R3; số liệu, phạm vi và dữ liệu thiếu khớp bản tổng hợp. Không bịa số/ảnh, không kết luận nhân quả, chẩn đoán hay đưa giáo án tự động; công cụ hỏng/timeout/quota có fallback an toàn, ghi tay không bị khóa |
+| AC-A3 | Tập đề xuất: thêm food log, thêm working set vào buổi hợp lệ, thêm cân nặng. Với mỗi loại chạy 6 nhánh xác nhận/chỉnh rồi xác nhận/hủy/thiếu trường/denied-or-stale/gửi lặp hoặc timeout. Trước confirm có 0 mutation; cancel có 0 mutation; confirm hợp lệ có đúng 1 mutation+receipt; retry không ghi trùng; chỉnh preview buộc confirm lại. Backend tính/kiểm quyền/idempotency; LLM không có quyền tự ghi |
+
+Tập ACT và benchmark là đề xuất Q5/Q6. Không tính việc parser nhận diện intent
+là hoàn thành ACT. Không biến “0 lỗi trong benchmark” thành bảo đảm LLM luôn đúng.
+
+## Gate an toàn và đánh giá cuối
+
+| ID | Tiêu chí đo được và minh chứng |
+|---|---|
+| AC-S1 | Hai tài khoản A/B và anon: tất cả đường đọc/ghi được triển khai của diary/workout/metrics/phase/review/ảnh từ chối cross-owner ở backend/RLS/storage. Kiểm thử mới đúng phiên bản; không lấy auth endpoint HTTP200 hay widget fakes làm bằng chứng RLS |
+| AC-S2 | Giữ provenance/review/publication gates, tính toán deterministic và immutable snapshot theo quyết định đã chốt; không secret trong client/build/log. Cảnh báo bất thường do luật nghiệp vụ. Audit thao tác chỉ ghi metadata cần thiết, không raw ảnh/key/token; AI failure không ngăn CRUD thủ công |
+| AC-S3 | Người dùng xem/xuất/xóa dữ liệu của mình trong phạm vi triển khai đã công bố (đề xuất JSON/CSV và ảnh); test đủ Nutrition/Workout/Progress/phase/ảnh và từ chối B. Xóa/không còn quyền làm mất khả năng truy cập ảnh theo thiết kế; không tuyên bố xóa toàn tài khoản nếu chỉ xóa một loại bản ghi |
+| AC-E1 | Bản Android cụ thể: Git SHA/entrypoint/package/build/APK SHA, đích Pixel_7 hoặc đích được xác nhận, dữ liệu hiện hữu được bảo toàn theo kế hoạch; chạy luồng AC-R3 và ACT xác nhận/hủy, restart. Format/analyze/test/build phù hợp đều đạt; Web không thay nghiệm thu native |
+| AC-E2 | Protocol đề xuất ≥5 người mục tiêu ×6 tác vụ (nằm trong 5–7 của đề cương), ghi completion không trợ giúp/thời gian/lỗi và SUS. Mục tiêu đề cương SUS≥68; ngưỡng completion đề xuất ≥80%. Báo số mẫu/kết quả thật, sửa lỗi và đánh giá lại hoặc ghi quyết định GVHD, không tự gắn PASS khi không đạt |
+| AC-E3 | Đề xuất ≥30 lượt/API CRUD cốt lõi đã triển khai, báo số mẫu/thiết bị/mạng/dữ liệu/cold-warm/p50-p95. Giữ mục tiêu median CRUD<2 giây; báo riêng AI. Hồ sơ có use case/ERD/API, nguồn/công thức, truy vết AC→test→bằng chứng, hướng dẫn, demo, báo cáo và slide; không cần xuất timelapse video |
+
+Screen chỉ hoàn thành khi có trạng thái loading/empty/validation/recoverable error,
+thao tác thực, semantics/focus/keyboard/text scaling/touch target cơ bản và quyền
+dữ liệu; không nghiệm thu chỉ từ hình ảnh giống mẫu. Nếu tiêu chí mới còn chờ
+quyết định thì ghi PENDING/UNVERIFIED, không thay đổi lịch sử kết quả.
+
+<!-- NOURA_HISTORY_START: docs/ACCEPTANCE_CRITERIA.md -->
+<details>
+<summary>Bản trước đối chiếu phạm vi ngày 29/11/2026 — lưu nguyên văn để truy vết, không điều hành kế hoạch hiện tại</summary>
+
 # Project-wide Acceptance Criteria
 
 - The app compiles for Flutter Web with no critical analyzer issues and all tests passing.
@@ -158,3 +261,5 @@
 - Responsive widget tests cover supported web viewports, text scaling,
   accessibility semantics/focus, and estimated-serving/source labeling. Android
   runtime verification remains required at its planned milestone.
+
+</details>

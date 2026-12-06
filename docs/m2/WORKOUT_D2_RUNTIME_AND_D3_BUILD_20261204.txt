@@ -1,0 +1,121 @@
+NOURA M2 — BÁO CÁO D2 RUNTIME VÀ CHUẨN BỊ D3 — 04/12/2026
+
+1. Kết luận để review
+PASS_D2_CORE_JWT_API trong phạm vi các ca đã đo bằng JWT thật.
+D3: APK debug 4006 đã build/kiểm package/chữ ký; CHƯA CÀI, CHƯA CHẠY NATIVE.
+Không phải PASS_D3, PASS_M2 hay production readiness. M2 vẫn PARTIAL.
+Owner đã duyệt D2/D3 và Asia/Ho_Chi_Minh; không xin lại quyền pha.
+Gói cài thiết bị riêng được trình duyệt ở cuối; activation cần independent review.
+
+2. Tài khoản, đăng nhập và phạm vi dữ liệu
+A: hunganh@example.com / 618d36e7-fbef-4ae2-91f4-48f05e3e9a1e.
+B: hunganhz@gmail.com / 5effae06-c2c7-4d3a-b9fe-bec8f25ee050.
+Hai tài khoản hiện có đã đăng nhập bình thường bằng SDK, kiểm getUser/profile.
+Không khẳng định các tài khoản này chưa dùng M0/M1. userb chưa được thử login
+trong lượt này, không suy đoán lịch sử sử dụng. Không tạo/reset user hay đổi Auth.
+Không chỉnh profiles/Nutrition. Password/access/refresh token không ghi vào
+source, receipt hay APK; phiên SDK chỉ ở memory. APK dùng luồng login app sẵn có.
+Binding project+hai UID+purpose+run UUID bất biến trước Workout write.
+Run hiện hành: c71a180a-2b23-41bb-8bd4-47150e11f4fc.
+
+3. Kết quả D2 đã thực đo
+55 assertions PASS, chi tiết tên từng assertion trong receipt/d2-result.json.
+- Hai profile hợp lệ, chưa có Workout trước lượt ghi, cùng catalog4 thật.
+- A timezone v1 được readback/reconcile từ lượt ngắt trước; KHÔNG gửi lại.
+  B ban đầu null/version0; set default thành công, không lẫn preference A/B.
+- Controller thật + SQLite pending + production SDK adapter: edit, preview,
+  trước confirm không có parent, confirm tạo snapshot và clear đúng receipt.
+- AC-W1 wire: 5 working sets, 2265.00 kg·rep; warmup không tính vào working.
+- AC-W2 bench: 3 working/1865.00; PR85x5; filter vẫn giữ đủ session snapshot.
+- Replay đúng key/proof trả receipt bất biến v1, không thêm mutation.
+- B không table-read entries/sets/session của A, không snapshot-load hay thấy
+  receipt A. Wrong proof của key đã apply vẫn ambiguous, không coi chưa ghi.
+- Authenticated direct INSERT/UPDATE/DELETE parent và INSERT child bị từ chối.
+- Hai command/key thật cùng expected_version1: đúng một thắng, một stale;
+  parent cuối v2; receipt ban đầu vẫn snapshot v1.
+- Owner spoof, catalog stale, future date, reps lẻ, hard kg cap bị từ chối;
+  không đổi parent. Warning tuple client/server khớp; cancel không tạo buổi.
+- SDK refresh giữ đúng owner; JWT mới đọc calendar được. Signout local thu hồi
+  đúng session kiểm thử; JWT cũ bị server từ chối receipt lookup, source khóa.
+- Pending chính rỗng; hai wire-command file ở trạng thái đã đối soát.
+Anon13deny là evidence riêng đã chạy trong lượt chuẩn bị; không thay JWT proof.
+
+4. Dữ liệu hiện giữ và postflight
+Session exact: 4e39687c-4d39-4360-8549-eac056f910fb, owner A, version2.
+Server readback: 1 session, 2 entries, 6 sets. Các UUID/keys đầy đủ ở manifest.
+Các preview/receipt operational giữ lại; xem postflight-counts.raw.json.
+Không cleanup, không retire/resend key, không xóa account/catalog/default.
+Race v2 là fixture concurrency, không dùng nó để khẳng định AC-W3 đã chạy.
+Metadata readback so với independent D1: exact function bodies/privileges,
+migration history, exercises/bases không đổi. Không xuất diary thật để so sánh.
+Không có mutation Nutrition/profile từ harness; đây không là phép so sánh toàn
+bộ user rows trước/sau. Baseline repo gốc243 file/head/index không đổi.
+
+5. Các lần lỗi được giữ làm bằng chứng
+r2: login probe thành công nhưng collector không nhận chunked HTTP; chưa ghi
+Workout/default. Sửa local Content-Length rồi readback remote rỗng trước r3.
+r3: A preference thực đã commit v1 nhưng caller không hoàn tất. Dừng tester
+đúng tiến trình sau đối soát; không retry write. Không có business/receipt.
+Diagnostic SDK read/gateway/dispose nhanh; chưa xác định nguyên nhân gốc của
+lần caller treo. r4 đọc lại A v1 và chỉ set B; không gọi đó là đã sửa lỗi SDK.
+Evidence r2/r3 và các report trước được giữ; không ghi đè verdict lịch sử.
+
+6. D3 activation và APK để review
+main.dart normal entry không truyền policy, provider gốc vẫn default false.
+main_workout_dev.dart cài policy riêng: debug, Android native, exact DEV URL,
+client-safe config, đúng một trong hai UID trên, profile complete mới mở gate.
+Logout/owner khác/host khác/release/profile/Web đều đóng gate. Backend JWT/RLS
+vẫn là permission boundary; allowlist chỉ là phạm vi dev UI, không sửa SQL ACL.
+Gradle suffix .workoutdev chỉ cho debug target main_workout_dev.dart.
+APK: com.example.noura.workoutdev, versionCode4006/versionName1.0.0.
+SHA256: 4ec1194e843a787729386cb20ecc990814b25fcb037903e4127d4eeb6dcc38e5
+Signer SHA256: c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2.
+Build source/config hashes được giữ trong receipt; SDK dependencies không nâng.
+Build có warning Java native-access/SDK XML; không cài tooling để chữa warning.
+Web build có warning Wasm/dependency và CupertinoIcons; exit0, chưa xác nhận
+visual. Pixel_7/emulator-5554 vẫn com.example.noura4003, lastUpdate30/11;
+chưa cài .workoutdev, không uninstall/clear/read private app data.
+
+7. Kiểm tra local sau thay đổi
+dart format --set-exit-if-changed .: exit0.
+flutter analyze --no-pub: exit0.
+flutter test --no-pub: 875 pass,19 skip có điều kiện. Các ca SQL-fixture thiếu
+artifact và2runtime opt-in không được tính là pass; D2 chạy riêng có receipt.
+Python collector:4 pass. flutter build web --no-pub: exit0.
+flutter build apk --debug --no-pub --target lib/main_workout_dev.dart
+  --dart-define-from-file=<client-config.json> --build-number=4006: exit0.
+aapt badging + apksigner verify: đúng package/version và verify exit0.
+git diff --check: exit0. Không stage/commit/push/reset/checkout/stash.
+
+8. File thay đổi thuộc công việc runtime
+lib/main.dart
+lib/main_workout_dev.dart
+lib/dev/workout_dev_activation.dart
+lib/dev/workout_runtime_binding.dart
+lib/dev/workout_binding_sink_web.dart
+lib/main_workout_runtime.dart
+android/app/build.gradle.kts
+test/dev/workout_runtime_binding_test.dart
+test/dev/workout_dev_activation_test.dart
+test/runtime/workout_dev_auth_preflight_test.dart
+test/runtime/workout_dev_d2_test.dart
+tools/workout_runtime/binding_collector.py
+tools/workout_runtime/test_binding_collector.py
+Thêm report/receipt này, cập nhật STATUS/DECISIONS/AI_PROJECT_BOARD.
+Không quy toàn bộ dirty tree kế thừa thành thay đổi mới của lượt này.
+
+9. Phần còn thiếu và gói duyệt cài đặt cụ thể
+Native AC-W1/W2/W3, cold restart, pending/mất response/logout/switch cần chạy
+trên APK source-bound; chưa dùng widget/local test thay lifecycle proof.
+Configured Auth timebox/inactivity/single-session và challenge wallclock expiry
+chưa đo; không sửa Auth settings để ép test. B chưa có positive Workout write.
+Reviewer kiểm activation/source+receipt và các giới hạn trước khi mở native.
+Thiết bị đề nghị: Pixel_7 emulator-5554. Cài APK4006 exact SHA trên thành app
+com.example.noura.workoutdev mới, giữ nguyên app4003/dữ liệu. Không clear/uninstall.
+Điều6/7 deployment plan phân biệt approval pha và approval cài thiết bị:
+“Trước install cần approval thiết bị/update riêng”. Chưa thực hiện install.
+Sau khi duyệt cài: normal login A/B; tiếp tục native acceptance có manifest
+UUID/command riêng, đối soát D2 fixture trước khi sửa, không cleanup mù.
+
+Evidence directory: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-m2-d2-d3-runtime-r4
+Receipt: WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.receipt.json

@@ -1,0 +1,62 @@
+NOURA M2 — Antigravity timezone panel review and provider entry — 04/12/2026
+Verdict: PASS_COMPONENT_AFTER_FIX; M2 remains PARTIAL.
+
+Intake
+Read full user attachment 1f2945a8-5b03-4a46-b3f1-97a42d513ea2/Pasted text.txt.
+Incoming panel SHA256:51015802f40a6cea217285a375c833ab8523ccf4abfd8c99ae675c36a48070b9
+Incoming test SHA256:335c1d8040988b36065895dd9f798996ef0f28f59e096b7933f2cdecbf45e15f
+Both match user-relayed report. All preceding settings receipt source hashes
+matched before review; incoming two files are the only Antigravity additions
+covered by that diagnosis. No automatic Antigravity task/result dispatch.
+
+Review
+Eight phase presentations, explicit Save, static/controller-safe text, uncertain/
+conflict read-only reconciliation, no guessed/default options, fallback historical
+zone ID, touch/keyboard/semantics and ownership are consistent with UI task.
+Incoming test report's9 widget tests are synthetic SDK/gateway tests; no live API.
+The local _StatusBadge uses Flexible for narrow large-text states; shared widget
+not changed. No claim of visual-reference/native or product M2 acceptance.
+
+P2 finding fixed — stale Save callback can act on another displayed context
+Save handler read latest controller.state instead of binding the rendered choice.
+Captured old callback invoked after selection change, A->B plus new choice, or
+unmount dispatched a fake save in EACH case (expected0, actual1;3 regressions fail
+on incoming source). This is a UI action/approval-context bug, not a demonstrated
+JWT/RLS bypass or real unauthorized remote write.
+Codex converted panel to StatefulWidget with lifecycle-only state; no private
+snapshot cache or controller ownership. Handlers capture observed controller and
+rendered immutable state, check mounted/current controller/exact state before
+select/save/reload. Selection also checks current option availability.
+Old callbacks after state/controller change or unmount are ignored. All3 new
+regressions pass with0writes; existing9 panel tests still pass (12total).
+
+Bounded integration
+New workout_connected_timezone_settings_panel.dart consumes existing settings
+provider and takes caller Map<zone,friendly label>. It can mount independently of
+Workout host readiness for first-time setup, does not invent options or configure
+SDK/database. Missing gateway yields safe unavailable entry without SDK/auth init.
+Two new integration tests verify missing configuration and configured provider,
+explicit select/save, existing draft identity preserved, profile invalidation mask,
+and shared SDK/source ownership. Fake SDK cleanup was moved into runAsync after
+an initial test wait; no production SDK/timer change was needed.
+No main.dart/router/startup override, host reset, gateway/SQL/domain modification.
+
+Validation
+Focused14 tests: incoming9 +3 callback regressions +2 provider-entry tests.
+Full observed count764 (750 prior +9 incoming +5 Codex). Final gates:
+focused14/14, format0, analyze0, full764/764, Web build0. Source/log hashes
+and repository guards are in matching receipt. Existing CupertinoIcons/Wasm
+notices remain nonblocking. Web build covers current main app, not real settings
+route/API runtime; no browser/native or visual-reference acceptance implied.
+SQL foundation and timezone preference hashes unchanged. Earlier local PostgreSQL
+proof remains separately scoped, not rerun or promoted to live RLS acceptance.
+No Git stage/commit/push/PR, remote SQL apply/seed, tooling/dependency upgrades or
+original repository edits.
+
+Next
+Review foundation/preferences backend independently; implement authoritative IANA
+local-day resolver and protected session/history write/read adapters, configure
+reviewed timezone option source and route/startup, then actual API/JWT/RLS/Android
+checks. Current connected settings entry is ready for configured caller only;
+product navigation is not enabled. Nutrition, Workout, Progress, AI and Progress
+Review remain required; owner account-default decision remains approved.

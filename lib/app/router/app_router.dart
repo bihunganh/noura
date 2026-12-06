@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/onboarding/domain/onboarding_profile.dart';
+import '../../features/nutrition_diary/presentation/nutrition_diary_screen.dart';
+import '../../features/nutrition_diary/presentation/nutrition_add_screen.dart';
 import '../../features/auth/application/auth_controller.dart';
 import '../../features/auth/domain/auth_models.dart';
 import '../../features/auth/presentation/otp_verification_page.dart';
@@ -23,6 +25,7 @@ import '../../core/widgets/noura_buttons.dart';
 import '../../core/widgets/noura_empty_state.dart';
 import '../../core/widgets/noura_splash_page.dart';
 import 'app_routes.dart';
+import '../../features/workout/presentation/workout_page.dart';
 
 GoRouter createAppRouter({
   String initialLocation = AppRoutes.introPath,
@@ -44,6 +47,8 @@ GoRouter createAppRouter({
     AppRoutes.addPath,
     AppRoutes.progressPath,
     AppRoutes.profilePath,
+    AppRoutes.workoutPath,
+    AppRoutes.workoutSettingsPath,
   };
 
   return GoRouter(
@@ -146,6 +151,16 @@ GoRouter createAppRouter({
       return null;
     },
     routes: [
+      GoRoute(
+        name: AppRoutes.workoutName,
+        path: AppRoutes.workoutPath,
+        builder: (context, state) => const WorkoutPage(),
+      ),
+      GoRoute(
+        name: AppRoutes.workoutSettingsName,
+        path: AppRoutes.workoutSettingsPath,
+        builder: (context, state) => const WorkoutSettingsPage(),
+      ),
       GoRoute(
         name: AppRoutes.bootstrapName,
         path: AppRoutes.bootstrapPath,
@@ -266,9 +281,8 @@ GoRouter createAppRouter({
               GoRoute(
                 name: AppRoutes.todayName,
                 path: AppRoutes.todayPath,
-                pageBuilder: (context, state) => const NoTransitionPage(
-                  child: PlaceholderDestinationPage.today(),
-                ),
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: NutritionDiaryScreen.today()),
               ),
             ],
           ),
@@ -277,9 +291,8 @@ GoRouter createAppRouter({
               GoRoute(
                 name: AppRoutes.diaryName,
                 path: AppRoutes.diaryPath,
-                pageBuilder: (context, state) => const NoTransitionPage(
-                  child: PlaceholderDestinationPage.diary(),
-                ),
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: NutritionDiaryScreen.diary()),
               ),
             ],
           ),
@@ -311,7 +324,7 @@ GoRouter createAppRouter({
         name: AppRoutes.addName,
         path: AppRoutes.addPath,
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const AddPlaceholderPage(),
+        builder: (context, state) => const NutritionAddScreen(),
       ),
     ],
   );

@@ -1,0 +1,20 @@
+{
+  "status": "REVIEW_INTAKE_VERIFIED_ACCEPTANCE_PENDING",
+  "acceptance_granted": false,
+  "verified_entries": 136,
+  "input_report_sha256": "430425b6f6a2bce6097783217c128f8e810c191909cbe5a71a87dbe6286b9e6d",
+  "input_receipt_sha256": "45787852016641f126e1bad3fa44ba41af9b13a2621352693c986a3f96001889",
+  "intake_evidence": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-final-review-intake\\intake.json",
+  "intake_evidence_sha256": "30ca97bc4ed57ecb4607a787ba4e58cd49528505b10905919c66f5cf227db422",
+  "output_sha256": {
+    "docs/m2/WORKOUT_M2_FINAL_REVIEW_INTAKE_20261205.txt": "7bdc36a7dc822ecfcf806bef1138e0478fbd1ed6f3c70b1a5062242d6a74d245",
+    "docs/STATUS.md": "ecd0a787871b36551f5b8992ad390bbf2b049ed7afbc75c77b316e9301df96be",
+    "docs/DECISIONS.md": "23ba8147c4864a1787a0f7cff577f764faeddbf643d7eea807274736d7694859",
+    "docs/AI_PROJECT_BOARD.json": "3b5ccc4c524e7d780e1b217f4a0c41985423a30bda02deb6e770363ee6bfd555"
+  },
+  "product_edits": [],
+  "new_runtime_checks": [],
+  "git_mutations": [],
+  "remote_mutations": [],
+  "historical_artifacts_unchanged": true
+}

@@ -1,0 +1,31 @@
+NOURA M2 — G2 RECOVERY DISPOSITION — 06/12/2026
+Decision: ACCEPT_RECOVERED_BASELINE_WITH_EXPLICIT_HISTORICAL_EXCEPTION.
+Decided by assistant under owner delegation in this conversation:
+“tiếp tục hoàn tất M2, tôi cho bạn tự quyết định giới hạn phục hồi dữ liệu 4003,
+hãy chọn cách tối ưu và có thể đưa ra output tốt nhất”.
+This resolves G2 decision authority; it does NOT assert private-byte equality.
+
+Adopt recovered checkpoint default_boot(30/11) plus hash-matching4003 binary
+as the forward development/testing baseline. The historical fallback uninstall
+was a preservation incident, not an authorized reinstall and not erased by this
+choice. Any private state after that checkpoint and before the incident remains
+unverified/potentially lost. Never synthesize it or label it restored without proof.
+Historical M0/M1 acceptance remains historical Android/dev6 evidence, not a
+claim all local data survived this later incident.
+
+Keep post-incident disk backup and checkpoint; no restore/mount/clear/uninstall
+or speculative reconciliation. Rehashed backup now matches recorded SHA256:
+0301341bf9ec04c33dddd2da5d7c751100dbc4fd28c514ade13415316ab40f38.
+Backup checksum verifies retained artifact, NOT missing pre-incident bytes.
+Keep all original reports/receipts and incident narrative immutable. Continue
+M2 in verified clone and isolated .workoutdev only. Guard package/hash before
+any future update; use direct guarded install-r, no Flutter installer fallback.
+Any future restore/deletion/account or DB cleanup remains separate scope.
+
+Why this option: another restore risks current state and cannot reconstruct
+missing pre-state evidence. Continuing from the already verified recovered
+baseline preserves maximum available evidence and avoids destroying new work.
+No attempt to obtain credentials from backup/app-private data is authorized.
+This decision accepts a documented historical preservation exception for
+bounded DEV work; it does not approve production, all M2 coverage or final
+owner acceptance. Remaining technical/review gates are assessed separately.

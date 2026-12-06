@@ -1,0 +1,52 @@
+NOURA M2 — completed history panel UI task — 03/12/2026
+User-relayed task; no automatic dispatch. Antigravity specializes in Flutter UI;
+Codex retains business/data/permissions/integration/review/acceptance ownership.
+Workspace: C:\dev\noura-m2-workout-20261202-151651-verified. Never C:\dev\noura.
+
+Read AGENTS.md, WORKOUT_HISTORY_20261203.txt and these read-only sources:
+lib/features/workout/application/workout_history_controller.dart
+lib/features/workout/domain/workout.dart
+lib/features/workout/domain/workout_summary.dart
+Existing Workout component code and its responsive/accessibility tests.
+
+Create ONLY these two initially absent files:
+lib/features/workout/presentation/widgets/workout_history_panel.dart
+test/features/workout/workout_history_panel_test.dart
+Codex will not edit these files while this user-relayed task is active.
+Do not modify routes, providers, controller/domain, dependencies or backend.
+
+Component WorkoutHistoryPanel required named parameters:
+state (WorkoutHistoryState),
+exerciseLabels (Map<WorkoutExerciseKey,String>, caller-provided snapshot labels),
+onRetry (VoidCallback), onOpenSession (ValueChanged<String>).
+Optional enabled=true, Key.
+
+Render Vietnamese labels. Scope must explicitly state completed sessions and
+all-time OR inclusive from/to date range, plus selected stable exercise ID when
+present. Never label a range PR as all-time. The scope is state.scope, not clock.
+Locked/unavailable: explain supplied state.message or appropriate signed-out text;
+show no previous rows/summary. Loading: progress indicator/receivedSessions only,
+no partial totals/PR/rows. Failed: state.message and retry, no stale rows/summary.
+Ready requires non-null summary; missing summary is a disabled contract-error
+placeholder, never fabricated totals. Ready empty: explicit no completed sessions
+in scope, not loading/error. Show working sets, external volume (kg·rep or N/A),
+loaded/reps-only coverage using summary fields exactly. Do not parse/recalculate.
+
+Per-key PR uses summary.perExercise values: best.set.load?.decimal, best.set.reps,
+basisId/side/mode and optional supplied label. Fallback to exercise ID when no label,
+never silently merge repeated display names, modes, basis or side. Reps-only PR
+shows reps only and volume N/A. No e1RM, bodyweight inference or warning policy.
+List state.sessions in supplied order; display date and stable session identity,
+onOpenSession(session.id) once on activation. Do not filter or sort independently.
+Retry/open actions disabled when enabled=false; no network/store/fixture creation.
+
+Tests: all phases, empty vs failed, partial loading suppresses PR, date/ID scope,
+reps-only N/A and mixed coverage, duplicate labels with distinct grouping keys,
+correct stable session callback, retry once, disabled controls, ready missing
+summary safe fallback, 320/390 widths and text scale1/1.8, semantics actions and
+48px touch targets. Use synthetic data only and compare repository references
+before claiming visual accuracy.
+Run format/analyze/full test/Web build; return commands, exit codes, logs and
+source hashes for Codex review. No Git stage/commit/push/PR, database apply,
+catalog import, emulator install or original repo changes. UI component PASS
+does not imply app wiring, real history pagination, RLS/JWT or M2 acceptance.

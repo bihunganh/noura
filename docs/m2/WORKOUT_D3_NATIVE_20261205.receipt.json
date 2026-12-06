@@ -1,0 +1,395 @@
+{
+  "status": "PASS_BOUNDED_D3_NATIVE_REVIEW_REQUIRED",
+  "M2_status": "PARTIAL",
+  "date": "2026-12-05",
+  "project": "wuhxwgbhioooibquvbrt",
+  "owner_device_approval": "User explicitly approved Pixel_7 isolated APK installation, then requested continuation.",
+  "run_id": "988cd882-b8b7-4bdc-bf7a-d8b3b657bcaf",
+  "phases": {
+    "seed": {
+      "status": "PASS_D3_NATIVE_CORE",
+      "checks": [
+        "SDK A verified exact UID",
+        "Android gate and real durable store enabled",
+        "initial native pending absent",
+        "native starts exact new fixture",
+        "UI confirmation settled saved",
+        "native AC-W1 v1 5 working 2265.00",
+        "native AC-W2 filter retains full snapshot and bench1865",
+        "reopen v1",
+        "UI confirmation settled saved",
+        "native AC-W3 UI85x6 produces2350",
+        "native remove exact squat set",
+        "UI confirmation settled saved",
+        "native AC-W3 v3 4 working2150",
+        "native pending settled after all writes",
+        "logout closes dev gate",
+        "SDK B verified exact UID",
+        "native B history excludes A fixture",
+        "SDK A verified exact UID",
+        "native A-B-A reopens exact v3"
+      ],
+      "run_id": "988cd882-b8b7-4bdc-bf7a-d8b3b657bcaf",
+      "ids": [
+        "38d20b8e-b2a7-45d6-838d-81e700a99245",
+        "7e4663e9-12d4-43e6-9299-05f18d86e21b",
+        "8417befb-23b9-4c9c-a973-fbe8faeea84c",
+        "daf29195-108f-41f2-9a74-686ef6e1e83d",
+        "7c206036-c6d5-40d5-bf76-0e8865c00479",
+        "5a2eba43-3b6c-425e-95eb-cc273ed05f5b",
+        "f35cabb4-8a36-4d37-aff5-16fa7123468f",
+        "02fc30e9-0b1b-4809-8019-b14806cdee30",
+        "ca72d899-5126-406d-b509-1976c8492719"
+      ],
+      "commands": [
+        {
+          "key": "6d6c6a50-2501-41c6-a025-abc2488587db",
+          "session": "38d20b8e-b2a7-45d6-838d-81e700a99245",
+          "owner": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e"
+        },
+        {
+          "key": "4de25efa-ce96-485a-8678-a16b5ccbbff1",
+          "session": "38d20b8e-b2a7-45d6-838d-81e700a99245",
+          "owner": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e"
+        },
+        {
+          "key": "0d8e3c00-571f-499a-aefc-03415447617a",
+          "session": "38d20b8e-b2a7-45d6-838d-81e700a99245",
+          "owner": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e"
+        }
+      ],
+      "session_id": "38d20b8e-b2a7-45d6-838d-81e700a99245",
+      "date": "2026-12-05",
+      "final_version": 3
+    },
+    "verify": {
+      "status": "PASS_D3_COLD_REOPEN",
+      "checks": [
+        "cold process restored SDK session without login",
+        "cold restored session verified by server",
+        "cold reopen exact saved session",
+        "cold reopen keeps v3 4 working 2150.00",
+        "cold native queue has no unresolved command"
+      ],
+      "run_id": "988cd882-b8b7-4bdc-bf7a-d8b3b657bcaf",
+      "ids": [],
+      "commands": [],
+      "session_id": "38d20b8e-b2a7-45d6-838d-81e700a99245"
+    },
+    "edge": {
+      "status": "PASS_D3_EDGE_PENDING_RESTART_READY",
+      "checks": [
+        "SDK B verified exact UID",
+        "native B fixture begins exact UUID",
+        "native B real server preview",
+        "native B explicit confirm saved",
+        "native reps-only load null volume NA and PR20",
+        "native B fixture begins exact UUID",
+        "native B real server preview",
+        "native B explicit confirm saved",
+        "native left right PR remain separate without doubling",
+        "native partial draft begins",
+        "native complete rejects blank reps",
+        "native partial draft permits server preview",
+        "native incomplete draft survives save and reload",
+        "native warning draft begins",
+        "native warning server review required",
+        "native warning cancel creates no session",
+        "SDK A verified exact UID",
+        "fault injection opens exact v3 core fixture",
+        "fault injection edits title only",
+        "fault injection uses real server preview",
+        "real commit with discarded response leaves native ambiguous pending",
+        "SDK B verified exact UID",
+        "B cannot load or clear A native pending",
+        "SDK A verified exact UID",
+        "A-B-A restores exact ambiguous pending and blocks new edits"
+      ],
+      "run_id": "988cd882-b8b7-4bdc-bf7a-d8b3b657bcaf",
+      "ids": [
+        "86fced7d-1226-4181-a813-1cd069148bfc",
+        "493d7a86-eea0-4d93-a6a9-361a15d253f8",
+        "9eba088c-df11-4f10-8a67-e85cb7ba7c0a",
+        "ed42763a-ccc3-48a4-9fea-d9e3897eede7",
+        "92a9fb33-2179-402d-87c0-b3f2e53872e1",
+        "aff901c7-39fb-4989-986b-926ddf57587e",
+        "2537e95f-de91-44dc-a817-5c0476426225",
+        "a0716226-c88b-4e1c-9dfc-04253444667b",
+        "d4d99dd6-a059-430c-9bc7-e11cfa2e75bd",
+        "e4a57200-d557-40c3-b446-02f286cd1fdb",
+        "11c70a31-4a35-4a69-8fa8-1f32d3811467",
+        "3a6a2383-5beb-4e46-b7c8-8fb01a574318",
+        "a68a2410-f165-4f5b-95fa-b96cda80ac64",
+        "c57e8621-113c-4d06-8cbb-4a172dbe8014"
+      ],
+      "commands": [
+        {
+          "key": "6c9e1b1e-a403-437a-9cd9-9d7a00c1ff38",
+          "session": "9eba088c-df11-4f10-8a67-e85cb7ba7c0a",
+          "owner": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+        },
+        {
+          "key": "f8a40039-685f-4134-9823-ca6870dbcc55",
+          "session": "a0716226-c88b-4e1c-9dfc-04253444667b",
+          "owner": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+        },
+        {
+          "key": "43c5a1f9-22d0-412c-b2a1-1568970f1112",
+          "session": "11c70a31-4a35-4a69-8fa8-1f32d3811467",
+          "owner": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+        },
+        {
+          "key": "8ee1bf74-ff00-4f43-8e1a-d7f5a4547557",
+          "session": "c57e8621-113c-4d06-8cbb-4a172dbe8014",
+          "owner": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "outcome": "preview_cancelled"
+        },
+        {
+          "key": "40efed25-fa6f-4787-90f9-cecfeab62465",
+          "session": "38d20b8e-b2a7-45d6-838d-81e700a99245",
+          "owner": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "expected_version": 3
+        }
+      ],
+      "pending_key": "40efed25-fa6f-4787-90f9-cecfeab62465",
+      "pending_session_id": "38d20b8e-b2a7-45d6-838d-81e700a99245",
+      "pending_expires_at": "2026-12-05T02:56:44.022Z",
+      "fault_injection": "discard actual success response after SDK commit"
+    },
+    "recover": {
+      "status": "PASS_D3_PENDING_COLD_REPLAY",
+      "checks": [
+        "pending cold SDK session restored as A",
+        "pending cold owner verified by server",
+        "cold native SQLite restores exact pending key and locks navigation",
+        "pending challenge has genuinely expired before replay",
+        "native UI exact-key retry replays original v4 receipt",
+        "pending recovery retains 4 working2150 and clears only exact receipt"
+      ],
+      "run_id": "988cd882-b8b7-4bdc-bf7a-d8b3b657bcaf",
+      "ids": [],
+      "commands": [],
+      "pending_key": "40efed25-fa6f-4787-90f9-cecfeab62465",
+      "session_id": "38d20b8e-b2a7-45d6-838d-81e700a99245"
+    }
+  },
+  "assertion_counts": {
+    "seed": 19,
+    "verify": 5,
+    "edge": 25,
+    "recover": 6
+  },
+  "validation": {
+    "exit_codes": {
+      "format": 0,
+      "python_tests": 0,
+      "tests": 0,
+      "analyze": 0,
+      "web": 0,
+      "product_dev_build": 0,
+      "signature_verify": 0
+    },
+    "flutter_pass": 876,
+    "flutter_conditional_skip": 19,
+    "python_pass": 8,
+    "final_diff_check": 0,
+    "final_installer_main_package_rejection": true
+  },
+  "postflight": {
+    "counts": {
+      "sets": 15,
+      "entries": 8,
+      "previews": 12,
+      "receipts": 9,
+      "sessions": 5
+    },
+    "core_receipt_math": [
+      {
+        "version": 1,
+        "working_sets": 5,
+        "volume": "2265.00"
+      },
+      {
+        "version": 2,
+        "working_sets": 5,
+        "volume": "2350.00"
+      },
+      {
+        "version": 3,
+        "working_sets": 4,
+        "volume": "2150.00"
+      },
+      {
+        "version": 4,
+        "working_sets": 4,
+        "volume": "2150.00"
+      }
+    ],
+    "first_three_receipts_unchanged": true,
+    "D2_session_still_version": 2,
+    "expiry": {
+      "expired": true,
+      "expires_at": "2026-12-05T02:56:44.022+00:00",
+      "server_time": "2026-12-05T02:56:44.527914+00:00"
+    },
+    "metadata": {
+      "checks": {
+        "bases": true,
+        "bodies": true,
+        "exercises": true,
+        "migrations": true,
+        "privileges": true,
+        "all_catalog_object_metadata": true
+      },
+      "counts": {
+        "sets": 15,
+        "bases": 4,
+        "entries": 8,
+        "previews": 12,
+        "receipts": 9,
+        "sessions": 5,
+        "exercises": 4,
+        "preferences": 2
+      }
+    }
+  },
+  "apk": {
+    "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d3-native-r3\\noura-workoutdev-4008.apk",
+    "package": "com.example.noura.workoutdev",
+    "version_code": 4008,
+    "sha256": "bb9dea82adc81372927a5480536213ee9a8a68ec8b2775e345ce185f5ebfc79f",
+    "signature_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "installed": true,
+    "entrypoint": "lib/main_workout_dev.dart",
+    "contains_integration_fault_injection": false
+  },
+  "incident": {
+    "status": "ORIGINAL_APP_UNINSTALLED_BY_FLUTTER_FALLBACK_THEN_CHECKPOINT_RESTORED",
+    "runner_default_final_uninstall_disabled_but_install_failure_fallback_still_uninstalled": true,
+    "cause": "Flutter generated listener.dart, bypassing filename-based Gradle suffix; APK com.example.noura v1 triggered downgrade failure and uninstall/retry fallback.",
+    "recovery": {
+      "private_data_verified": false,
+      "restored_apk_sha256": "C831BC407F0BFF3E89203935A7445655C564A9F88998482EC5E1610D535B095B",
+      "snapshot": "default_boot",
+      "version_code": 4003,
+      "no_new_d3_commands": true
+    },
+    "checkpoint": "default_boot, 2026-11-30 22:37:36; the checkpoint loaded at the start of this turn",
+    "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d3-native-r1\\incident-backup\\userdata-qemu.after-runner.qcow2",
+    "backup_sha256": "0301341bf9ec04c33dddd2da5d7c751100dbc4fd28c514ade13415316ab40f38",
+    "private_data_byte_equality_proved": false,
+    "final_original_version": 4003,
+    "current_install_preserves_original_package_metadata": true
+  },
+  "source_sha256": {
+    "lib/main.dart": "9fda46941aae789f943da2be1eedf203e362a7b7f19976f7da8d9ddd3fe06cd4",
+    "lib/main_workout_dev.dart": "e6142ea50cb910fbccdc2c86709c7a2bfa22f520ddb7992bac3b715b18e11acc",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "lib/features/workout/presentation/workout_page.dart": "eba6ae0ea3f9cbcd2f46a0aa7b38ffa1ad0397a8747123311525260cc5d635a4",
+    "android/app/build.gradle.kts": "ae7a4cd7321d1121bfeb689d18535b7e4c5103e882e5aec96f9b769b205955a3",
+    "integration_test/workout_dev_native_test.dart": "55f304543876b426aae9cef64b6df78ac86dd9f73f5f7a7f5fbe89c2e736a2dc",
+    "test/features/workout/workout_page_composition_test.dart": "7097e1b0a3ef2bfb475144efe27a9685727424513e761b6851c6ff100ead664e",
+    "tools/workout_runtime/native_bridge.py": "a0a46a30eaab3825f44e74d681ddf7fdefceb354882d4d62b092f9ac0ad8827a",
+    "tools/workout_runtime/test_native_bridge.py": "93c5c638ec9bc49766a9205cae318d1e6df6317ef1b7c3aab2f0cfa8b855c468",
+    "tools/workout_runtime/install_isolated_apk.ps1": "0b66ea50170e1ff76bf1b3eb42709d5fffbb2b41d4a4e7fbc2d64a4d2aa9dedb"
+  },
+  "guards": {
+    "original": {
+      "changed_existing_files": [],
+      "head_unchanged": true,
+      "index_unchanged": true,
+      "staged_paths": []
+    },
+    "clone": {
+      "changed_existing_files": [
+        "lib/main.dart",
+        "lib/main_workout_runtime.dart",
+        "lib/dev/workout_runtime_binding.dart",
+        "lib/features/workout/presentation/workout_page.dart",
+        "test/dev/workout_runtime_binding_test.dart",
+        "test/runtime/workout_dev_auth_preflight_test.dart",
+        "docs/AI_PROJECT_BOARD.json",
+        "docs/DECISIONS.md",
+        "docs/STATUS.md"
+      ],
+      "head_unchanged": true,
+      "index_unchanged": true,
+      "staged_paths": []
+    }
+  },
+  "evidence_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d3-native-r3",
+  "retention": "All exact test UUIDs/receipts retained. No data cleanup; pending A settled by exact replay and B has no pending. Never reuse these run/key/session IDs for new mutations.",
+  "limits": [
+    "Independent runtime/source/incident review required; no M2 acceptance",
+    "Discarded response is explicit test-only fault injection, not a measured radio/network outage",
+    "Applied receipt replay after real challenge expiry measured; fresh unapplied expired challenge rejection not run",
+    "Configured Auth timebox/inactivity/single-session settings not measured or modified",
+    "All native date-window/cap/warning-boundary combinations and equal-label/different-ID PR fixture not rerun on device",
+    "No visual-accuracy claim; Windows screenshot capture failed; native widget assertions/actions are recorded",
+    "Old app private bytes not independently compared; checkpoint recovery must be reviewed"
+  ],
+  "evidence_sha256": {
+    "before-counts.raw.json": "964e5723fd978d4ba8ba9a82dcd5636e3c44742ab0cc251798dc40a3516537e3",
+    "cold-main-package.txt": "29565017d7436e60347f6583d03d2363c0af2fdc907f874c64170942a23413a9",
+    "cold-native-package.txt": "9956fea73b003bb58039c26b97f66d3678fa6ca405c17cccb0dd4a23a4713405",
+    "core-install.json": "62d361521a893a58fbcbe5a2e5c9f41dcc75eb282d2ccb7caf059259c249c4b3",
+    "edge-analyze.log": "a37e6afa5909c41c10d16d60c1dcbcf226c2550815a0482b6aa1b01f905ad654",
+    "edge-final-checks.json": "0a8f523d3062f0c0191d0b3b6530428bee390291c22b07da3dd5731cb08d2de6",
+    "edge-final-format.log": "14736911bfb68cc76c733e60f680dda5e42d392becf432940469d5464310786b",
+    "edge-final-python.log": "36cce1a52fc3c32aca2a60662b0bc6b5ee2ac4c339629eb671438f37230302c9",
+    "edge-install.json": "b46dfd2c67f2173b0597b722486436af784144ddebe4aa28fc886e83f52bac27",
+    "edge-journal.json": "1ff8482c7fa379adc042ef8e5d50e89857cd28bd29b5c1f14029014bcf05822d",
+    "edge-result.json": "01393af038cbadd78a95aa64ac47151c6cc0d5ecb40fa782664fdaa4768cc4d8",
+    "edge-started.json": "571847c688c107672f6742696b83c498534c303585aa9ee25db26fbc9322473a",
+    "expired-before-recovery.raw.json": "7b0d0adc995404710ffd931cd5f6d23046c781185c4628c6e176c12dc79046be",
+    "final-analyze.log": "3d6449ededba4ffa9773e44b1d54b892791c8cca5b064b892ff459cd95a05273",
+    "final-checks.json": "1d1ec9ea67b0f0ecc230cc4adf3e914464180ef256291016e048b5d09f9aa378",
+    "final-dev-4008-package.txt": "95273f48a5a314965a785c35cee547d710afd9b7da8b4e11fd968161e03c99a1",
+    "final-doc-diff-check.log": "f3d10e478791105dfe7fb63141955ec70ce5b669ab38d8a8644ab7944ab00910",
+    "final-format.log": "644c4471b70c7e5c3e3828d0520704683fc222b4e1e0550d530e67c3c36e605c",
+    "final-installer-negative-regression.txt": "876452e09634caaa26d841058cbfaef2fc338e4d02e325ae0bff79b6bd5d61e8",
+    "final-main-4003-package.txt": "bed0889eebc2eca11b18140bf4965170fbdfb32dc729a6816607253b31a1fd2f",
+    "final-native-assertions.json": "3c9d70c6d39f85501ede1e081e5e52e24510561bdfe4dae6df5df5ead706ff26",
+    "final-native-postflight.raw.json": "12e463ebfba724effa9c4e9fc35a0eec45a3ce29fd0a74795e9d54a131885ba9",
+    "final-python.log": "cdd0faca10b2f554d4bc00bb818455856da5b77f0cb0b0349b9aeadee720b13b",
+    "final-source-guards.json": "6bdcfc3e7f52711a37c37939768b470a67a52dfad03ca0717357ca66ae767f06",
+    "final-tests.log": "8aadebafce9504882eff19e250f2f46c5708b4e12757b3156aa9a1be1927fe5b",
+    "final-web-exit.json": "6b1a9f6f419dc50137ca98e711f74b5a7c8d1b4026d34b98971564702b2aaafc",
+    "final-web.log": "facb053a3f00830f6b3f22e271270be5636b3e55e35e9af4a3ebf9c83d13efa9",
+    "gradle-listener-guard-negative.json": "902733406d791befff1f26169dcd7702c128e099338775233c6170bf9fefc6af",
+    "gradle-listener-guard-negative.log": "decd292772d6b2e66fcd495463688a9c35205e820a0c36b31a63c08fcc5e4e4e",
+    "metadata-parity.json": "766074f28d4fb7c30f7f1f19bd1e394ddd1a521fe7fd0c6e1ac2d02b53d31909",
+    "native-config.json": "a7bf49bbf5b7dc45894537273cd700bb6e31e4b3b0dffad450ce194c46200e08",
+    "native-core-source-hashes.json": "f13bfee3df33f825425f4f7c51c05f9c07bab693e651de3667cdda23773821b5",
+    "native-edge-build-exit.json": "0b04f02b5c1db5c9fc939d8e9328b4d3f4e15b35f31812eda9700e0fbaccf17d",
+    "native-edge-build.log": "5e34c424c8dedf56ce6a21d443bcaaefcf08883e927ba4ca4855c67ef2113c76",
+    "native-edge-source-hashes.json": "b68f382186ee0c6ee512964c819f3edfabc2fef5267a778a02a8fab72ba2a16c",
+    "native-isolated-build-exit.json": "a0418488faf360706e2717e08aa44796f7ac81dadb0a60dd6af026b8c5d0d3b7",
+    "native-isolated-build.log": "ab72feb556185867af57767ccaa4c2f52c7f20a17f879d4c93267a8e9ff9cd93",
+    "native-receipts.raw.json": "7b2730c0dead854f9185a51e431ed313012e1e6ac581e49558b1b8b39136fd78",
+    "pending-before-cold.raw.json": "d5ecae6f4bafc74214ee62dad913cc4f496b5f8f3fbc34a99582036293836b2a",
+    "phase.txt": "5963977da4c2cb333a978aa0daa86f36234831cd8bc416443ca9087268bc8645",
+    "post-exact.raw.json": "996068d2b511e620556c93213cbc65d8b15a5751700dea97e2e442f399a700bc",
+    "post-inventory.raw.json": "0a68aaa1c0fb00fc44a1540c342ac339bb4f2d4d13ebda31b3a083f20f873480",
+    "product-dev-4008-badging.txt": "872dec9e24bb2a51e2a120cc70d13904779c1d327f176467768881e171a5805d",
+    "product-dev-4008-build-exit.json": "d9ea0f4ce3edcca7bd7eb70b31e73d80557a394a953d90e3b30562d67f751311",
+    "product-dev-4008-build.log": "62e988a4c47bfe80d218d8eef6e6ca65d3b5c9ffef6817d705393152d31ad353",
+    "product-dev-4008-install.json": "b36e33ddd277175cda176b6585715378a9d89f434c27db4357f7afcd7d344a12",
+    "product-dev-4008-signature-exit.json": "3096adfaff036f60379153ace276f47e8a65314f7c291aaf96fec2905e4df3c5",
+    "product-dev-4008-signature.txt": "c92a96d967894c2df116c7e85bbb4afa1105faccfb7172eb28b04e3df215e00a",
+    "receipt-snapshot-assertions.json": "18ac760bf1d6580094fa925c32aeb474d85ff25a6812c676d76c4b1c82cce9cc",
+    "recover-framework-summary.txt": "5c19af603dc14682b6c09bdd427e3d8950b73f1efa6d46b1f73e78ce1ba4e703",
+    "recover-journal.json": "ea4bf9bbd2179a9cc6a5c6434aba335d28844839040cef46c6825e4e9833f4cc",
+    "recover-result.json": "dbf256ddec1aed351bcae9d0b1159079f1158c1f2356c5e0d840b42f31e0386a",
+    "recover-started.json": "153d5448179192cce9f1fb61d2a8d3461fdcc365dd00fb0c5c1c4b3b346ee6f8",
+    "seed-journal.json": "799befb63d32a750d93e804051f1de868e5cc7924a1b5bec459845bab2978d37",
+    "seed-result.json": "a1f6c61517e6bd70fb39d043a1b9a85caeaa87c435291b50996547b389cf9075",
+    "seed-started.json": "97fe05c57e914189fe42b9dd9595450d818e1ffb8b2d1e9b051b83d22c217b47",
+    "verify-journal.json": "b28e17449baca2d7289d7f14c505ae2b641037f882a48ba81b655189d5811df1",
+    "verify-result.json": "9122ec2392bae8b50c2deb65e9191292e20ea16876848ee13443180e80a367e1",
+    "verify-started.json": "f6863652a131798ed56e5b4b8710fe3d39d89d19b7ea864408d65044f8fecbb7"
+  },
+  "report_sha256": "a0629e8f6949bbb7639b5e93b2d7af89a67716a40ff874514375a8af2c599d9e",
+  "review_request_sha256": "5f9797fa034037bf16b34d7da06c197471e63f768ab12bfc517a2c2de6109e0f",
+  "emulator_relaunch": "Cold Boot or -no-snapshot-load; retain the older default_boot recovery checkpoint."
+}

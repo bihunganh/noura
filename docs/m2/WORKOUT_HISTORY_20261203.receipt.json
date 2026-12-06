@@ -1,0 +1,113 @@
+{
+  "status": "PASS_HISTORY_APPLICATION_FAKE_GATEWAY",
+  "recorded_at": "2026-12-02T18:29:33.620072+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 2.34,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 5.39,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 46.24,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 75.79,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "test_count": 571,
+  "new_history_tests": 33,
+  "dashboard_tests": {
+    "exit_code": 0,
+    "ran": 23,
+    "skipped": 1
+  },
+  "live_dashboard": {
+    "status": "PASS_LIVE_LOCAL_BOARD",
+    "updated_on": "2026-12-03",
+    "milestone": {
+      "title": "M2 · Workout cốt lõi",
+      "status": "PARTIAL",
+      "note": "Q5 Workout W1–W5 đã chốt. Đã có domain, UI components, controller/pending SQLite, client v2 và controller lịch sử. Foundation qua209 kiểm tra PostgreSQL cục bộ với auth giả; chưa apply dev/RPC/API/app wiring/Android. Review backend độc lập còn mở; M2 chưa nghiệm thu.",
+      "evidence": "docs/m2/WORKOUT_HISTORY_20261203.txt"
+    }
+  },
+  "source_sha256": {
+    "lib/features/workout/application/workout_history_controller.dart": "7bd6854528ba777499be44a9ce9c67ba811383a40e101b965aff26a855626608",
+    "lib/features/workout/domain/workout_summary.dart": "a431fe6e1909d88678b1b147581c2afa5790ed67b0d151bbf6a71781dfa1435f",
+    "test/features/workout/workout_history_controller_test.dart": "012bc07d57771d5c38cc0a46d3113735fab30347cddb948961ab8b85d6463a1c",
+    "docs/m2/WORKOUT_HISTORY_20261203.txt": "06a06957dd8d4ecd046f0ab1bd7eea698a61df5494fcc4bf3fa72715fb169290",
+    "docs/m2/ANTIGRAVITY_WORKOUT_HISTORY_TASK_20261203.txt": "8390353d4b7d3c625ab87af18265580ba748ef068c163b8ea81210266fffc5dd",
+    "docs/STATUS.md": "0a4c0d382846ac0d4a52ce344d331828833de02df9474be764426b30b7b0568f",
+    "docs/DECISIONS.md": "33ade5287b63c6e3f492be905e50201b0910e56be6a3cd37647443a33fd40ccd",
+    "docs/AI_PROJECT_BOARD.json": "a5e6a81220fcc0207b887b1e45909a56e6f378b5f03f8dec209c0e124fb351d8"
+  },
+  "guards": {
+    "original_files_checked": 398,
+    "original_changed": [],
+    "original_status_index_head_branch_match": true,
+    "clone_baseline_changed": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "clone_index_unchanged": true,
+    "staged_paths": [],
+    "prior_workout_source_changed": [
+      "lib/features/workout/domain/workout_summary.dart"
+    ],
+    "prior_workout_source_unchanged": 19,
+    "foundation_sql_unchanged": true,
+    "diff_check_exit_code": 0
+  },
+  "logs_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-history",
+  "log_sha256": {
+    "analyze.log": "50dcb256697549350ec2e7dc0399a19394f2753b479f539b7ab6036aa0823c60",
+    "dashboard-tests.log": "f3a34d87020b7ad59ea0361c84822e651c243fdef6a3a1485f2a77cb1abd45cb",
+    "format.log": "d306440e77ff524a35c28f24b02c26d92a2736164a6f945e85a63c990435cfdd",
+    "tests.log": "201a830ef73a765dfc59c8d3930a4aae78e90822f30c87e65acc7acec5226ffb",
+    "web-build.log": "60c27bf991a3d784fd6e89a081c17930ed27cf0e3550ece4460e99546d51062f"
+  },
+  "history_gateway": "FAKE_TEST_ONLY",
+  "history_snapshot_server_implemented": false,
+  "server_completeness_verified": false,
+  "ui_panel_implemented": false,
+  "app_wired": false,
+  "backend_applied": false,
+  "remote_access": false,
+  "native_verified": false,
+  "m2_runtime_acceptance": false,
+  "antigravity_dispatched": false,
+  "independent_backend_review": "NOT_RUN",
+  "next_gate": "User-relayed history UI task and independent backend review; protected RPC/adapter/app wiring and real Android acceptance remain required"
+}

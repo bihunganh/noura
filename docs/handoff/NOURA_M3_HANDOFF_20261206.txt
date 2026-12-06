@@ -1,0 +1,178 @@
+NOURA — M3 NEW-CHAT HANDOFF — 06/12/2026
+
+START HERE. M2 is OWNER ACCEPTED; M3 implementation was intentionally STOPPED.
+Owner requested acceptance, commit/push and full handoff to a new chat. No M3
+code/schema/provider/route/storage changes were made. Two M3 business decisions
+below are approved. Remaining proposals must not be called approved.
+
+1. Workspace / repository / first intake
+Verified clone: C:/dev/noura-m2-workout-20261202-151651-verified
+Original C:/dev/noura is separate; do not reset/stash/synchronize/overwrite it.
+Repo https://github.com/bihunganh/noura.git; branch feat/ai-workflow-v2, NOT master.
+Get actual branch HEAD/status/remote before action. Final publication commit is
+in the final user reply and local post-push receipt, not a guessed hash here.
+Clone started at cd3d1d0a98e88d2257e62b73ef036f1a9605cb90 with uncommitted accepted
+M0/M1 dependencies; publication includes those sources plus M2 and evidence.
+Master contains weekly reports and has diverged. No force push/master merge/PR
+was requested. Inspect remote advances before reconciling; preserve unknown work.
+If local files unavailable, say so and request files/check results. A Windows
+path/receipt does not prove you read actual source. Read AGENTS.md and active
+PLAN/PRODUCT_SPEC/ACCEPTANCE_CRITERIA/THESIS_SCOPE_V2/STATUS/DECISIONS first.
+Historical archives do not override latest owner instructions. Current owner
+authorized THIS commit/push; no automatic DB apply/cleanup/reset/uninstall,
+production activation, credential extraction or SDK/dependency upgrades.
+
+2. Accepted milestones and limits
+M0/M1 accepted core Android/dev6: normal com.example.noura4003 on Pixel_7;
+docs/M0_M1_NUTRITION_RUNTIME_20261130.md records scope and prior independent review.
+M2 accepted in docs/m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json and .txt.
+Exact accepted FIXED APK SHA256:
+d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142
+Package com.example.noura.workoutdev4008; lib/main_workout_dev.dart; Pixel_7
+hostGPU/no snapshot load-save; noura-dev/dev4/approvedA,B. Old4008/diagnostic4008
+are different hashes. VersionCode alone is not identity. Normal4003 Workout gate,
+production and Web writes remain off/unchanged. Not full-thesis acceptance.
+
+Implemented: fixed-hundredths kg/reps/volume, PR by stable ID/basis/mode/side,
+warmup excluded, immutable snapshots, controllers/SQLite pending, SDK leases,
+server preview/explicit confirm/receipt/replay/version, account timezone/calendar,
+catalog, frame/editor/history/settings UI. Profile -> Tập luyện is entry.
+Context fix retains per-request5s; composite binding budget covers sequential
+reads; ONLY one calendar READ timeout retry. No mutation retry. Host context
+phase15s is not total startup guarantee. Console trace defaults off/debug-only.
+Author898Flutter+2opt-in skips/format216/analyze/Web/APK; fresh non-author agent
+185Flutter+11Python; root isolated PostgreSQL17.12 writer133PASS. Local != live.
+Native4007 core2exercise/edit/delete/pending plus FIXED4008 three installed OS
+coldboots and one real UI640/v1 save/reopen. Not every native fault branch.
+Reviewer was same-system fresh non-author agent, NOT external human/organization.
+Vendor Auth-policy matrix/all-native permutations/real radio outage/legacy-device/
+unapplied-expiry-device/reference fidelity remain explicitly unclaimed.
+
+3. Historical4003 incident and resolved G2 disposition
+Flutter generated main-packagev1; downgrade failed, install fallback uninstalled
+4003. default_boot30/11 checkpoint restored; recovered binary4003 matches
+C831BC407F0BFF3E89203935A7445655C564A9F88998482EC5E1610D535B095B.
+Historical private-byte parity UNPROVED. Checkpoint-to-incident private state
+may be lost/unverified. Owner delegated decision: use recovered checkpoint/binary
+as forward DEV baseline WITH historical exception. Do not reopen G2 as undecided,
+erase incident or claim all private bytes survived. See
+docs/m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.txt/.receipt.json.
+Keep backup/checkpoint and all immutable reports. Fresh backup checksum matched
+9,189,654,528bytes. Do not mount/restore/clear/uninstall or extract credentials.
+Future scoped APK updates: inspect source/APK/package/hash, then guarded direct
+install-r using tools/workout_runtime/install_isolated_apk.ps1. VerifyOnly first.
+Never Flutter test/drive installer against normal app; no -d/uninstall/clear or
+install-and-retry fallback. Reject wrong package BEFORE device mutation.
+
+4. Backend / fixtures / data boundaries
+DEV noura-dev project wuhxwgbhioooibquvbrt, remote Postgres17.11; local PG17.12
+is synthetic. D1 applied five approved Workout proposals; migration names on
+server differ from proposal filenames. Read deployment receipts, do not reapply
+or seed again. Catalog4exercises/4bases. UI allowlist is not backend authorization.
+Backend RLS/active owner/session/profile guards remain authority.
+A UID618d36e7-fbef-4ae2-91f4-48f05e3e9a1e; B5effae06-c2c7-4d3a-b9fe-bec8f25ee050.
+D2 session4e39687c-4d39-4360-8549-eac056f910fbv2.
+D3 core38d20b8e-b2a7-45d6-838d-81e700a99245v4.
+New06/12 session9a4e9f9c-56cf-4fc2-9963-b89eaf44cc12v1,640.00;
+command b769c8e9-0187-4de5-9e90-d00c89f7ee70.
+Last observed counts6sessions/9entries/16sets/13previews/10receipts/2prefs;
+A3completed/10working/5055.00. Timestamped observations, NOT live guarantees.
+Keep fixtures; no cleanup/reset/reusing keys. Ambiguous write retains exact UUID/
+key and receipt reconciliation; do not regenerate/re-send blindly. Legacy pending
+is read-only reconciliation. Normal login UI only, no app-private token extraction.
+Nutrition canonical40 remains40reviewed/0published; dev6gram-only import accepted.
+No extra catalog import/production publish authority from this handoff.
+
+5. M3 scope and APPROVED decisions — do not ask again
+Keep Nutrition,Workout,Progress,AI and Progress Review. M3 covers goal phases,
+weight kg + at least one measurement (waist cm proposed), private photos and
+comparison of two dated milestones. No body-fat/muscle inference/coaching/
+automatic workouts or timelapse as a gate. M4 Review joins all modules by same
+owner/date/phase; M5 AI READ/ANALYZE/ACT; M6 real user/CRUD evaluation remain.
+User explicitly approved:
+Q5-M3-A: NO phase overlap per account, INCLUDING both date endpoints. A phase
+ending12/12 conflicts with another starting12/12; starting13/12 is adjacent.
+Q5-M3-B: ONE metrics record per owner/day; weight and/or waist optional, at least
+one value. Later edit updates that daily record, not a duplicate reading.
+A/B may have same dates independently. No M3 code implements these choices yet.
+
+Still OPEN before implementation: M3 date/timezone binding, future phases/date
+windows (do NOT silently copy Workout/Nutrition365day rule), precision/technical
+caps/warning thresholds, metric version/conflict/idempotency/delete/export,
+phase edit/delete semantics without rewriting underlying history, image format/
+size/count/EXIF/privacy, signed URL TTL/cache, partial upload and delete/retry/
+tombstone behavior. Verify Storage behavior; do not promise metadata deletion
+alone revokes previously issued URLs. No real body images in Git/prompts/logs.
+Q1/Q2 deadline/capacity/GVHD scope differences, Q6 user protocol and AI ACT still
+open. Approval of the two M3 choices is not approval of these remaining rules.
+
+6. First M3 work proposed, NOT executed
+Read owning source/current backend metadata before schema proposal. Draft one
+M3 contract + AC fixture matrix + backend/storage proposal, review first. New
+DB/storage provisioning/apply needs concrete separate scope. Begin deterministic
+phase+daily-metrics domain/controller slice behind closed write gate once rules
+are settled; then private photo rights/TTL/deletion and comparison. M3 is not
+finished at metrics-only. Synthetic fixtures: A70->71kg and80->79cm gives+1kg/-1cm;
+missing fields remain missing, no fake0delta/interpolation. Test inclusive bounds,
+adjacency/overlap races, daily upsert/version conflict, A/B/anon, no/one/two photos.
+AC-P1–P3 and AC-S1/S3 require actual backend/storage/TTL/delete evidence and native
+comparison before acceptance; fakes or SQL role claims alone are insufficient.
+
+7. Codex + Antigravity — separate agents, USER RELAYS TASK/RESULT
+Codex owns business contracts, deterministic calculation/domain, data/API/RLS/
+Storage/access, SDK/session/pending integration, meaningful tests, review and
+acceptance. Antigravity specializes in Flutter PRESENTATION against approved API.
+Never assume ChatGPT/Codex controls or dispatches work to Antigravity.
+Actual workflow: Codex writes task.txt -> user pastes path/content to Antigravity
+-> user returns report/receipt paths -> Codex checks actual source/diff/hashes,
+reruns relevant checks, integrates or returns a scoped fix. Reported counts are
+not your own reruns. A non-author subagent review requires user authorization;
+that is still not an external human reviewer.
+
+UI task must specify exact allowlist (usually widget+widget-test), public API,
+controller ownership, fixtures, locked/loading/empty/error/pending/conflict/read-
+only states and state-provided validation/summary labels. No duplicate business
+parse/validate/summary or UUID/token creation in build; no network/auth/DB calls.
+Caller owns controller; detach listeners on update/dispose, never dispose caller
+controller. Dialog/async results invalidate on session/account/controller change;
+remove only owned route, never pop an unrelated route. No route/provider/shared
+theme/dependency changes unless explicitly allowed. Vietnamese labels, existing
+AppColors/spacing/radii/NouraTheme. Test320/390px, textScale1.0/1.8, touch>=48px,
+focus/keyboard/SemanticsAction.tap and double taps. No visual-fidelity claim without
+real reference images. Templates: docs/m2/ANTIGRAVITY_*TASK*.txt and Codex reviews.
+Return file list/SHA256/diff summary, exact checks/exit/logs, intermediate failures
+and fixes, limits. Use only verified independent workspace, not C:/dev/noura.
+Preserve a recoverable source baseline before another agent edits.
+
+8. Verification / portability / evidence
+From repo: dart format --output=none --set-exit-if-changed .; flutter analyze
+--no-pub; flutter test --no-pub; flutter build web --no-pub. Meaningful code changes
+require appropriate checks. No tooling/dependency upgrades without permission.
+Real runtime tests are opt-in SKIP if not run.17SQL-wire fixtures require
+NOURA_WORKOUT_SQL_FIXTURE pointing to retained local JSON.898+2 was measured WITH
+that fixture; clean clones may skip more. Never manufacture/copy old test results.
+test/supabase/run_workout_writer_postgres.py needs existing PG17bin, creates own
+loopback cluster and stops it in finally; NEVER treat it as live Supabase Auth.
+Discover actual skills/tools in new chat rather than assuming same installation.
+Git blob IDs are portable; raw working-file SHA may vary with CRLF checkout.
+Do not call unexplained raw mismatch MATCH: verify newline/content/version.
+
+Read docs/m2 OWNER_ACCEPTANCE06/12, CLOSURE06/12, NON_AUTHOR_REVIEW06/12,
+CONTEXT_LOAD_FIX+review, D3_NATIVE05/12, D2_RUNTIME_AND_D3_BUILD04/12, D1 apply/
+postflight receipts. Historical progress and pre-F1 pins can differ from later
+versions only when explicitly reconciled. Keep immutable failures and reviews.
+External native evidence/APKs/screenshots/PG fixtures/backup are NOT all in Git:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/
+20261205-m2-context-fix;20261206-m2-closure;20261206-m2-non-author-review;
+20261205-m2-d3-native-r3; incident-backup under r1.
+If inaccessible, request needed evidence; receipts alone do not rerun native tests.
+No credentials or config/dev.json in repository.
+
+9. Dashboard / new chat
+Board docs/AI_PROJECT_BOARD.json: M2 ACCEPTED; M3 PLANNED/new-chat intake.
+tools/noura_dashboard/Start-NouraDashboard.ps1 -RepoPath <verified clone> serves
+loopback8767. An existing server may point at original repo: inspect actual
+project data before trusting it. Do not kill unrelated servers/processes.
+New chat starts with this file and actual workspace checks, then closes remaining
+M3 contract questions. No M3 task was dispatched here. Do not reopen accepted
+M2 scope or the two approved M3 rules as undecided.

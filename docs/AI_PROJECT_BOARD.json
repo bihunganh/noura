@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "NOURA",
-  "updated_on": "2026-11-29",
-  "deadline": "Khoảng tháng 2/2027; ngày chính xác chưa chốt",
+  "updated_on": "2026-12-06",
+  "deadline": "Khoảng tháng 2/2027, chưa chốt ngày; khung 13 tuần chỉ phù hợp hạn cuối tháng 2",
   "scope_source": "docs/THESIS_SCOPE_V2.md",
   "manager": "Phiên quản lý trong chat Codex; chưa nối với một chat ChatGPT bên ngoài",
   "milestones": [
@@ -24,63 +24,102 @@
       "id": "account",
       "title": "Tài khoản và mục tiêu dinh dưỡng",
       "status": "PARTIAL",
-      "note": "Có nền tảng đăng nhập, onboarding và calculator. Quyền dữ liệu hiện hành cần xác minh.",
-      "evidence": "docs/THESIS_SCOPE_V2.md"
+      "note": "A → B → A giữ đúng nhật ký riêng; phiên đăng nhập và dữ liệu giữ sau mở lại app/nâng bản. Quyền Nutrition đã kiểm; tài khoản tổng thể còn theo roadmap.",
+      "evidence": "docs/M0_M1_NUTRITION_RUNTIME_20261130.md"
+    },
+    {
+      "id": "environment",
+      "title": "M0 · Android/backend và hợp đồng",
+      "status": "ACCEPTED",
+      "note": "M0 đã nghiệm thu nền Android4003/noura-dev và hợp đồng/ngày/nguồn6món; quyền A/B và bảo toàn dữ liệu đã kiểm. Phản biện độc lập PASS_CORE_DEV_ANDROID. Không phải toàn bộ backend/production.",
+      "evidence": "docs/ai/evidence/m0-m1-runtime-20261130.acceptance.json"
     },
     {
       "id": "nutrition",
-      "title": "Nutrition · Calories và nhật ký",
-      "status": "PARTIAL",
-      "note": "Nền đọc snapshot/tổng đã qua 342 tests và phản biện độc lập; audit CLI bị chặn do hạn mức. Today/Diary app chính còn placeholder; pilot Android chưa nghiệm thu mới.",
-      "evidence": "docs/NUTRITION_DIARY_READ_FOUNDATION_20261129.md"
+      "title": "M1 · Nutrition app chính",
+      "status": "ACCEPTED",
+      "note": "M1 Android/dev6 đã nghiệm thu: tìm/xem trước/xác nhận lưu, Today/Diary, A/B, tổng chính xác, chống trùng, alias và snapshot bất biến.416tests và phản biện độc lập PASS. Web ghi còn chặn; các module sau chưa làm.",
+      "evidence": "docs/ai/evidence/m0-m1-runtime-20261130.acceptance.json"
     },
     {
       "id": "workout",
-      "title": "Workout · Lịch tập và thành tích",
-      "status": "PLANNED",
-      "note": "Template, session, set/rep/load, PR và tổng hợp hiệu suất chưa triển khai.",
-      "evidence": "docs/THESIS_SCOPE_V2.md"
+      "title": "M2 · Workout cốt lõi",
+      "status": "ACCEPTED",
+      "note": "Owner nghiệm thu Android DEV: .workoutdev4008/exact APK/Pixel_7 hostGPU/noura-dev/dev4. Giữ đầy đủ giới hạn; không production/Web/normal4003 gate. G2 disposition và non-author review đã ghi.",
+      "evidence": "docs/m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json"
     },
     {
       "id": "progress",
-      "title": "Progress · Chỉ số, ảnh và giai đoạn",
+      "title": "M3 · Progress cốt lõi",
       "status": "PLANNED",
-      "note": "Cân nặng, số đo, ảnh riêng tư, goal phases và Progress Review chưa triển khai.",
-      "evidence": "docs/THESIS_SCOPE_V2.md"
+      "note": "Bàn giao chat mới; chưa code M3. Đã chốt phase không chồng ngày (hai biên inclusive) và1bản metrics/ngày, sửa cùng bản. Giữ goal phase/kg/waist/ảnh riêng tư/so sánh2mốc.",
+      "evidence": "docs/handoff/NOURA_M3_HANDOFF_20261206.txt"
+    },
+    {
+      "id": "review",
+      "title": "M4 · Progress Review xuyên module",
+      "status": "PLANNED",
+      "note": "Bắt buộc: cùng owner/date range/phase cho Nutrition, Workout, Progress và ảnh; nêu dữ liệu thiếu. Chưa triển khai; khác dashboard workflow.",
+      "evidence": "docs/ACCEPTANCE_CRITERIA.md"
     },
     {
       "id": "assistant",
-      "title": "AI liên mô-đun",
+      "title": "M5 · AI READ–ANALYZE–ACT",
       "status": "PLANNED",
-      "note": "READ/ANALYZE/ACT dựa trên dữ liệu thật; chưa triển khai.",
-      "evidence": "docs/THESIS_SCOPE_V2.md"
+      "note": "Bắt buộc sau Review: đọc dữ liệu thật, giải thích tổng hợp, ACT tiêu biểu có preview/xác nhận/backend execute. Chưa triển khai AI sản phẩm.",
+      "evidence": "docs/PLAN.md"
+    },
+    {
+      "id": "evaluation",
+      "title": "M6 · Kiểm thử, đánh giá và hồ sơ",
+      "status": "PLANNED",
+      "note": "Chưa có đánh giá mới. Cần Android/permission/AI safety, SUS/CRUD đo thật, báo cáo/hướng dẫn/demo/slide; dự trù 2 tuần và buffer.",
+      "evidence": "docs/PLAN.md"
     }
   ],
   "next_steps": [
     {
-      "title": "Đối chiếu backend sau khi đăng nhập",
-      "note": "Auth phản hồi; cần đăng nhập quản trị để xác minh schema/RLS/RPC. Pixel_7 API36 đã online, bản app hiện hữu được giữ nguyên."
+      "title": "M3 · Tiếp nhận tại chat mới",
+      "note": "Đọc handoff, xác minh branch/HEAD/source, cấu hình và bằng chứng local trước code; không giả đã đọc repo."
     },
     {
-      "title": "Nối Today/Diary vào app chính",
-      "note": "Nền đọc đã kiểm thử/phản biện; còn adapter, vòng đời phiên, giao diện và nghiệm thu Android sau khi xác minh hợp đồng."
+      "title": "M3 · Chốt các hợp đồng còn mở",
+      "note": "Hai Q5 đã chốt không hỏi lại. Còn date/timezone/bounds, thresholds, private image/storage/TTL/deletion/export và version/idempotency."
+    },
+    {
+      "title": "M3 · Codex + Antigravity",
+      "note": "Codex lo nghiệp vụ/data/quyền/tích hợp/review; Antigravity chỉ UI Flutter qua task có allowlist/API/fixtures. User chuyển task và report thủ công."
+    },
+    {
+      "title": "M4 → M5 → M6",
+      "note": "Giữ đủ Progress Review xuyên module, AI READ–ANALYZE–ACT và đánh giá/hồ sơ; chưa triển khai."
     }
   ],
   "attention": [
     {
-      "title": "Trạng thái migration chưa thống nhất",
-      "note": "README Supabase và BACKEND_SCHEMA ghi khác nhau. Cần đối chiếu đúng dự án đang chạy.",
-      "evidence": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md"
+      "title": "Q1/Q2 · Deadline và xác nhận học thuật",
+      "note": "Chưa chốt ngày nộp/capacity. F03/F05/F06/F09/F12 và timelapse trong đề cương rộng hơn core; cần GVHD xác nhận, không tự bỏ bốn module.",
+      "evidence": "docs/THESIS_SCOPE_V2.md"
     },
     {
-      "title": "Hợp đồng sửa khối lượng và ngày",
-      "note": "Backend đọc lại nguồn; SQLite giữ basis đã lưu. Cửa sổ ngày cũng khác nhau. Chưa chốt trước khi tích hợp ghi.",
-      "evidence": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md"
+      "title": "Giới hạn của nghiệm thu M0/M1",
+      "note": "Đã đóng coreAndroid/dev6 qua phản biện độc lập; Web ghi, UI sửa/xóa/món riêng và lỗi mất response thật còn giới hạn. Không suy ra production hoặc nghiệm thu toàn bộ đồ án.",
+      "evidence": "docs/M0_M1_NUTRITION_RUNTIME_20261130.md"
     },
     {
-      "title": "Audit tự động đang bị chặn",
-      "note": "CLI hết hạn mức. Mã đọc đã qua kiểm thử và phản biện riêng; không chuyển log BLOCKED thành ACCEPTED.",
+      "title": "Q4 đã áp dụng · Giới hạn dữ liệu demo",
+      "note": "Owner duyệt riêng6món gram-only cho noura-dev, import/postflight xong; canonical40 giữ40reviewed/0published nguyên hash. Không quyền production hoặc publish cả40; không cần100món.",
+      "evidence": "docs/FOOD_CATALOG_M1_GRAM_ONLY_V1.md"
+    },
+    {
+      "title": "Audit CLI gần nhất còn BLOCKED",
+      "note": "Lượt audit CLI reader lịch sử bị chặn role/quota giữ nguyên. Nghiệm thu M0/M1 mới qua kiểm thử runtime và phản biện riêng, không đổi verdict CLI thành ACCEPTED.",
       "evidence": "docs/NUTRITION_DIARY_READ_FOUNDATION_20261129.md"
+    },
+    {
+      "title": "Giới hạn nghiệm thu M2 và Q5/Q6 còn mở",
+      "note": "M2 ACCEPTED Android DEV, không toàn bộ Auth-policy/native permutations/outage/reference visual. M3 có2quyết định đã chốt; còn hợp đồng khác/Q6/AI ACT. Dữ liệu private4003 trước sự cố chưa chứng minh parity.",
+      "evidence": "docs/m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json"
     }
   ],
   "legacy_runs": [

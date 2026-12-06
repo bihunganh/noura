@@ -329,7 +329,7 @@ void main() {
         AuthStatus.signedInComplete,
       );
       expect(container.read(onboardingControllerProvider).isCompleted, isTrue);
-      expect(find.text('Today foundation ready'), findsOneWidget);
+      expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
     },
   );
 
@@ -354,7 +354,7 @@ void main() {
     expect(container.read(authControllerProvider).isSubmitting, isTrue);
     delayed.complete();
     await tester.pumpAndSettle();
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
 
   testWidgets('completion failure preserves plan and retry succeeds', (
@@ -386,7 +386,7 @@ void main() {
 
     await tapVisible(tester, find.text('Save plan'));
     expect(persistence.calls, 2);
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
 
   testWidgets(
@@ -965,7 +965,7 @@ void main() {
     authentication.emit(const AuthUserSession(userId: 'late-user'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
     expect(container.read(authControllerProvider).errorMessage, isNull);
     expect(
       container.read(authControllerProvider).session.status,
@@ -1710,7 +1710,7 @@ void main() {
     await openSignIn(tester);
     await submitSignIn(tester);
 
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
     expect(
       container.read(authControllerProvider).session.status,
       AuthStatus.signedInComplete,
@@ -1744,6 +1744,6 @@ void main() {
     expect(persistence.calls, 1);
     expect(profile.calls, 1);
     expect(profile.submittedNickname, 'Alex');
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
 }

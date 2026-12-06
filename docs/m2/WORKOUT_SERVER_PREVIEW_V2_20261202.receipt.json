@@ -1,0 +1,115 @@
+{
+  "status": "CHECKS_PASS_CLIENT_PROTOCOL_V2",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 2.4,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 6.3,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 51.59,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 76.71,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "test_count": 531,
+  "new_protocol_tests": 16,
+  "focused_tests": 56,
+  "source_sha256": {
+    "lib/features/workout/application/workout_catalog_option.dart": "d33226bd1f15f8d7116a4db3470393c55de1c3fe1b8e3ec1bdef0fef300ecce1",
+    "lib/features/workout/application/workout_server_preview.dart": "e5d209eb9b8703457a68321d4b3d57672b0695a7a74f6bc1e848889772e225ae",
+    "lib/features/workout/application/workout_session_controller.dart": "e1555a8c35cff99d948db1a552f021b3b701a5f65222dc29207213ae44f380b5",
+    "lib/features/workout/application/workout_session_draft.dart": "3f2b62a081fca6a5280035549048bf07fce0456f941a11ff31cc29a80bdafd2a",
+    "lib/features/workout/application/workout_set_input.dart": "0bc7f08bd1b1cff7506ecd40c0f60dde9c3010c4d4758921bd8611331fa53b02",
+    "lib/features/workout/data/sqlite_workout_command_store.dart": "7fee0397c3c7aefc0c7c3de8ecc74dac1a84b285335b3eee65634198d5104139",
+    "lib/features/workout/data/workout_pending_codec.dart": "fa9eca540a2a1bbc220e7b8294dfb27610ce668da2e883ebf88f18418e53d725",
+    "lib/features/workout/domain/workout.dart": "4470881ea020b14b0c138dd06e3ae51849e131a380bea693d46477aecca01fd8",
+    "lib/features/workout/domain/workout_summary.dart": "f013b559ebb9e5187a210921e733864ee2cfcafe933504edd82066f2e3446352",
+    "lib/features/workout/presentation/widgets/workout_exercise_card.dart": "43c34233ac21cd615b6b88f7e748eea3fcad668ee11ef234b4e0f48590fa7794",
+    "lib/features/workout/presentation/widgets/workout_review_warning_dialog.dart": "16ae8667c327043faa482fe08a137f2aff8c90cf3174506260f364b0f6a0f64b",
+    "lib/features/workout/presentation/widgets/workout_set_row.dart": "d3c4b6c32432e2dde880034b0b66fa2ed7fe9e0e015f580dccb2e9e59accfec9",
+    "test/features/workout/sqlite_workout_command_store_test.dart": "2b8ec85468edc5434653ad840c97fbe81996d422852348418f0bc8455495105c",
+    "test/features/workout/workout_domain_test.dart": "66b3b57428c52e1e798ae5e2fef0a7a42f789b539c537a37b42b78ec0b0f77e4",
+    "test/features/workout/workout_exercise_card_test.dart": "bfd90a990c173c6bd91a399cb8fa9f908efa9b189ce65df467e95ff4cd5114ed",
+    "test/features/workout/workout_review_warning_dialog_test.dart": "5c65e1e03bf790e0c8bd7260207c29aa5145353c3d63d458dd5c8b4a73127f06",
+    "test/features/workout/workout_server_preview_test.dart": "a76fd56d1225c68030f5671b403fc03a2ee0f5e19f7fb4e47c0f80e8fcca3c50",
+    "test/features/workout/workout_session_controller_test.dart": "1cd1060e8142cda154316db95ca08a8f380c0bdd1865cc375dac2a98ae8daf2b",
+    "test/features/workout/workout_set_input_test.dart": "2b41a3a655f2bf37d95a715bf634e5235065fb6f1f8d2f39d3c8f90e52aeba7f",
+    "test/features/workout/workout_set_row_test.dart": "6cbffbadf3ef8ec9066fd09940999aa54ef41cdacaa1a354a48f87972e79e5bb"
+  },
+  "prior_source_files_intentionally_changed": [
+    "lib/features/workout/application/workout_session_controller.dart",
+    "lib/features/workout/application/workout_session_draft.dart",
+    "lib/features/workout/data/sqlite_workout_command_store.dart",
+    "lib/features/workout/data/workout_pending_codec.dart",
+    "test/features/workout/sqlite_workout_command_store_test.dart",
+    "test/features/workout/workout_session_controller_test.dart"
+  ],
+  "new_source_files": [
+    "lib/features/workout/application/workout_catalog_option.dart",
+    "lib/features/workout/application/workout_server_preview.dart",
+    "test/features/workout/workout_server_preview_test.dart"
+  ],
+  "log_sha256": {
+    "analyze.log": "7c6f95d155fc90cb002b6df84239ae124d6370a6b3d9c1ba17dbb3262186e306",
+    "format.log": "828267292c3bc9b3d3f5d2f198d4eae44f0f4c4d826ef0a37fe3c6173897151e",
+    "tests.log": "85b7330944d025ded4de9e7a5ef6fcfa7e26c046c62e154eb303532bbd02591d",
+    "web-build.log": "9d00115995b987c2574774cc988c7df2ca0ac8fbc38d77e54d26bd7cc8f669c1"
+  },
+  "source_original_guard": "PASS",
+  "clone_index_guard": "PASS",
+  "diff_check_exit_code": 0,
+  "wire_versions_supported": [
+    1,
+    2
+  ],
+  "pending_storage_versions_read": [
+    1,
+    2
+  ],
+  "pending_storage_version_emitted": 2,
+  "SQLite_physical_schema_version": 1,
+  "legacy_rows_rewritten_automatically": false,
+  "real_server_issued_tokens": false,
+  "gateway_in_tests": "FAKE",
+  "real_file_sqlite_integration": "PASS_HOST_FFI",
+  "server_implementation_verified": false,
+  "backend_applied": false,
+  "native_verified": false,
+  "m2_runtime_acceptance": false,
+  "independent_review": "NOT_RUN",
+  "next_gate": "Fresh backend preflight, proof mechanism/HTTP/SQL implementation and reviewed apply plan"
+}

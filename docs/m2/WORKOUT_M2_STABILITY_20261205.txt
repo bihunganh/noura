@@ -1,0 +1,85 @@
+NOURA M2 — REPEATED PRODUCT4008 STABILITY ATTEMPT — 2026-12-05
+Verdict: NOT_PASS_RUNTIME_CONTEXT_LOAD_REPRODUCED.
+M2 remains PARTIAL; no acceptance, gate waiver or causal ANR fix claim.
+
+Setup / actual execution
+Existing Pixel_7; installed com.example.noura.workoutdev4008 unchanged.
+SDK emulator C:/Android/Sdk, version37.1.11 from prior logs; host GPU explicitly
+selected.2 separate cold boots, -no-snapshot-load -no-snapshot-save -no-window
+-no-audio. No AVD config edit, checkpoint restore or APK install/uninstall/clear.
+Own emulator processes30412(run1),5692(run2), both gracefully stopped.
+Initial launcher attempted absent user-local emulator path; failed before boot.
+Resolved actual SDK from android/local.properties; no tooling installation.
+Record exact command/process timestamps and renderer logs in external evidence.
+Host samples: run1 FreePhysicalMemory5364504KiB, run2 7178848KiB of16156036KiB;
+samples are different boot stages, not controlled benchmarks. Guest meminfo
+captured run1. Run2 guest wall/uptime samples are limited3one-second samples,
+not proof of clock stability throughout the failing load.
+
+Run1 — RECOVERED_WITH_RETRIES / INPUT_DISCARD_SUPPORTED / NOT_CLEAN_BOOT_PASS
+Session restored to Today. Workout entered unavailable context state; retry1
+also unavailable. Retry2 eventually loaded history2completed/9working/4415.00.
+Selected exact catalog bench-barbell-v1, added1set, entered80kg/8reps through
+Android input. Screenshots confirm both values; set not marked completed.
+Discarded local draft through app explicit dialog; empty editor observed,
+returned to fully loaded history2/9/4415.00. No preview/complete/save clicked.
+Final dumpsys activity lastanr: no ANR since boot. Earlier failed context loads
+remain recorded; do not call this a clean launch or new saved fixture.
+
+Run2 — CONTEXT_UNAVAILABLE / NOT_PASS
+Session restored to Today; entering Workout again failed context loading.
+Retry1 and retry2 did not yield ready context at final settled screenshot.
+Intermediate tree during retry2 had neither ready nor retry (loading); final
+screenshot confirms unavailable, not success. No draft created in run2.
+Final lastanr: no ANR since boot. This does not make the Workout flow pass.
+
+Stop condition / not performed
+Stopped repeated input protocol after reproduced failure, per intake plan.
+Run3 NOT RUN. Product preview/explicit confirm/save/reopen NOT RUN because
+readiness/stability precondition failed. Do not report3/3 or product save PASS.
+
+Read-only diagnostics
+Host443 reachable; keyless REST/auth-health probes401 expected without key.
+Guest DNS resolved hostname; ICMP unanswered is not HTTPS-outage proof.
+Android connectivity reported validated WiFi/cellular; no proxy configured.
+Supabase health check complete/no issues. Endpoint/status-only log aggregates
+showed200 for observed timezone/calendar/profile/catalog requests; no tokens,
+JWT payload values, passwords, raw error/header bodies or auth.sessions read.
+A200 alone is not proof of app parsing, current lease or calendar witness validity.
+Public approved profile checks complete/updated/nickname-shape true. No repair
+or policy/catalog mutation performed. Context failure remains localized only
+to host readiness pipeline, NOT a proven specific timeout/network/clock defect.
+Source review: timezone/calendar binding, local witness guard, profile/catalog
+reads and workspace binding all fail closed to a generic unavailable state.
+Do not weaken lease/date checks or increase timeouts merely on this hypothesis.
+
+UI helper limitations
+One run2 uiautomator dump failed with null root; helper initially read prior XML
+then stdout failed on Windows encoding BEFORE any click. No action based on
+that stale tree occurred. Added success-marker assertion to external helper;
+then recaptured screen. Helper change is external only, not product code.
+Our own /sdcard/noura-stability-ui.xml scratch removed before shutdown.
+
+Preservation and checks
+Remote final15:12:03UTC counts5sessions/8entries/15sets/12previews/9receipts/
+2preferences match before. No new remote Workout writes, confirmed saves or
+previews. Normal4003/package4008 versions/install/update/signatures retained;
+no app-private data accessed.601repo files unchanged before progress-doc update;
+original398intake hashes match; both Git semantic indices match, staged0.
+No stage/commit/push/PR/branch/reset/stash/applyDB. No product code changes.
+No Flutter/full Web rerun for this runtime-and-docs task; earlier check results
+remain historical. Final diff whitespace check recorded separately.
+
+Next actionable diagnosis
+G3 remains OPEN and now includes reproducible context-load failure on host GPU.
+Before another blind retry batch, add narrowly typed, payload-free diagnostic
+observation of load stages in a reviewed DEV candidate: preference/calendar,
+profile-before,catalog,profile-after,workspace binding; distinguish timeout,
+lease invalidation,calendar-witness rejection and contract rejection without
+logging exception text/credentials/IDs/command bodies. Add tests proving stale
+results remain rejected and diagnostic callbacks cannot change outcomes.
+Verify candidate/source/APK/isolation hashes before any install; normal4003
+must remain untouched. Then repeat failing boot/load case and fix the evidenced
+cause; rerun relevant/full checks and the full3boot protocol before save/reopen.
+This is an investigation scope, not a claim diagnosis or code fix is complete.
+G2 incident/private-byte-proof and other coverage/independence gates stay open.

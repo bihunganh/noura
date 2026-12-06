@@ -1,0 +1,27 @@
+NOURA M2 — YÊU CẦU REVIEW ĐỘC LẬP D2/D3 — 05/12/2026
+
+Chỉ review/read-only; chưa cấp quyền ghi DB, đổi Auth, cleanup, build/install,
+stage/commit/push hoặc sửa repo gốc. Không hỏi/lấy password/token để review.
+Đọc WORKOUT_D3_NATIVE_20261205.txt và receipt; D2 report04/12 là evidence riêng.
+Không coi report tự lập là independent approval hoặc PASS_M2.
+
+Ưu tiên review:
+1. Incident Flutter fallback đã uninstall4003 và checkpoint recovery. Xem r1
+incident-package-state/recovery/backup receipt; không chấp nhận claim giữ nguyên
+private data xuyên suốt. Binary khớp nhưng private bytes chưa được so sánh.
+2. Gradle explicit isolation + listener guard + installer allowlist/hash/version
+và các negative regression; installer không được gọi Flutter fallback.
+3. WorkoutPage host-before-listener fix, test fail-before/pass-after, native
+source variants4007 và product4008 khác binary nhưng lib hashes khớp.
+4. Real native SDK/source/gate owner binding; UI AC-W1/W2/W3; snapshots v1..v4.
+5. SQLite pending qua A-B-A/cold boot, injected discarded-success, expiry thật,
+exact replayv4 rồi clear; phân biệt injection và outage thực, applied replay và
+unapplied-expiry rejection chưa đo.
+6. Metadata parity toàn inventory, old Nutrition/profile boundaries, exactUUID
+retention;19skips và các native/Auth matrix gaps phải giữ rõ.
+
+Expected output: verdict bounded (PASS/NEEDS_FIX/BLOCKED), P1/P2 findings kèm
+file:line/evidence, phân biệt source defects, execution incident và deferred
+coverage. Không tự sửa ACCEPTED hay xóa historical failure để đóng review.
+Receipt hiện hành: WORKOUT_D3_NATIVE_20261205.receipt.json.
+Evidence C:\Users\naru miner\AppData\Local\NouraAI\validation\20261205-m2-d3-native-r3

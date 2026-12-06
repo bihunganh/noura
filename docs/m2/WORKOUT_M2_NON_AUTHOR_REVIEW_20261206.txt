@@ -1,0 +1,137 @@
+NOURA M2 - FRESH NON-AUTHOR REVIEW - 06/12/2026 Asia/Saigon
+Verdict: PASS_NON_AUTHOR_BOUNDED_REVIEW_READY_FOR_BOUNDED_OWNER_ACCEPTANCE.
+New P1: 0. New P2: 0. Final owner acceptance: NOT GRANTED.
+This is readiness for the explicitly bounded Android DEV candidate, not full
+production, Web, release, whole-thesis or vendor Auth-policy acceptance.
+
+1. Reviewer identity and scope
+I am a newly assigned same-system subagent with no prior authored work on this
+candidate. I reviewed the source/evidence independently of the author. I am NOT
+an external human reviewer or independent third-party organization. This closes
+the requested fresh non-author agent review condition; it must not be relabeled
+third-party review. Earlier same-author reviews remain correctly disclosed.
+
+Read AGENTS.md, fix report/receipt and prior fix review/receipt, final technical
+review, D3 native report, completion/closure matrices, approved Q5, owning code,
+focused tests and the new delegated G2 disposition. No code/source/progress edit,
+Git operation, DB access/mutation, device operation, real login, credential read,
+installer, SDK/dependency update or cleanup was performed. Only this report and
+its receipt were added in repo; evidence/logs reside in the external directory.
+Flutter local tests may update ordinary generated test caches; no product edit.
+
+2. Pin and historical-drift reconciliation
+539 comparisons across fix, fix review, completion, final review, D3 and bridge
+re-review receipts:531 exact matches and8 EXPECTED historical differences.
+Six are repeated STATUS/DECISIONS/board old pins: completion and fix receipts
+refer to earlier progress-document states. The06/12 review-intake receipt pins
+the later states. Two are D3 pre-F1 bridge source/test pins: the exact newer F1
+source/test pins match later bridge re-review and completion. None is unexplained
+candidate/report/evidence drift.15 later intake/disposition comparisons MATCH.
+Counts are comparisons, not unique artifacts. Immutable historical report and
+external evidence bytes were checked, not rewritten to create artificial MATCH.
+
+Fixed APK and the saved installed-fixed2.apk both hash to:
+d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142.
+Package com.example.noura.workoutdev4008. Same versionCode is not binary equality
+with OLDbb9dea... or diagnostic6685fd...; historical4007 is a separate harness.
+Hash consistency binds evidence; it does not itself prove native behavior.
+
+3. Fresh checks versus inherited checks
+Reviewer ran fresh flutter test --no-pub --reporter expanded on12focused files:
+context loader, timezone gateway, calendar resolver, trace, host, domain, legacy,
+server preview, warning dialog, SDK session source, product wiring, composition.
+185 PASS,0failures. Fresh python -B unittest discover tools/workout_runtime:
+11 PASS. All synthetic/local fixtures, no real auth or remote operations.
+Root concurrently ran local PostgreSQL17.12 writer suite:133 PASS in an isolated
+127.0.0.1 cluster. I read/hash-bound its result and owning unchanged script; this
+is ROOT execution, not a second reviewer SQL rerun or live Supabase acceptance.
+Prior author full898+2opt-in-skips, format216/0changed,analyze/Web/APK results
+are log evidence, not fresh full-suite reruns by this reviewer.
+
+4. Timeout change and safety review
+context_loader.dart:119-126 gives binding requestTimeout*3 for preference plus
+at most two calendar attempts; individual5second limits remain. host_controller
+.dart:174-190 still bounds context load independently15seconds and rejects late
+results with epoch/identity/lease checks. Startup clearing/restore have separate
+bounds: do not claim total startup<=15seconds or guaranteed success at any delay.
+timezone_gateway.dart:96-142 retries only one TimeoutException, fresh client and
+nonce each attempt, lease checked before dispatch/after await and before retry;
+client disposed in finally. HTTP503/malformed witness/stale nonce/owner/zone or
+session changes reject; settings/save/confirmation mutations are not auto-retried.
+calendar_resolver.dart:55-95 retains epoch/serial/identity checks,105-135 wall/
+monotonic lifetime checks. Session source capture/matches checks captured expiry;
+SDK token refresh never swaps credentials under an in-flight lease.
+trace.dart:35-79 accepts only enums+elapsed int, default console disabled except
+explicit debug define; throwing sink cannot alter action. Custom test sink is
+not itself compile-gated; production call sites do not install such a sink.
+No date/timezone fallback, stale witness acceptance or authorization relaxation.
+No valid reproduction of a new P1/P2 defect was found in this change.
+
+5. AC-W1-W3 and core security evidence
+AC-W1: historical native4007 two exercises/working+warmup save and cold reopen,
+plus D2 validation, native partial-draft/invalid-complete and server-warning cancel;
+new fixed4008 normalDEV UI explicitly confirms/saves/reopens80x8=640.00v1.
+The new fixture is one-exercise regression, not a fresh whole two-exercise suite.
+AC-W2: historical actual owner/date/ID read filtering and unchanged full snapshots,
+PR85x5/bodyweight20/left-right separate; fresh domain tests verify rename and
+same-label/different-ID grouping uses stable identity/basis/side/mode. No new
+remote catalog edit was performed; that omission is not a failure of the local
+mandatory identity rule test. No LLM calculation path is involved.
+AC-W3: native2265->2350->2150 via reps edit and set delete; bench3working1865,
+warmup excluded. Exact integer hundredths arithmetic and deterministic PR tie
+order inspected and freshly tested. Delete is set deletion in declared scope.
+Q5 hard caps/date/warnings have domain and SQL support with selected D2/D3
+boundaries. No requirement was invented that every combinatorial case must be
+re-entered on native; no mandatory behavior is waived or mislabeled nativePASS.
+AC-S1: real A/B/anon historical results support bounded Workout ownership/DML
+restrictions and native B positive writes. Writer derives server uid/session_id,
+checks live session/not_after/profile under SHARE locks before write. Synthetic
+session/deadline tests do not prove configured Supabase timebox/inactivity/
+single-session policy behavior; those remain unmeasured and outside this verdict.
+AC-S2: real-commit/discarded-success native durable pending/A-B-A/cold/receipt
+replay-after-expiry are valid bounded native evidence. They are not radio outage.
+Unapplied-expired challenge rejection has SQL evidence; legacy reconciliation
+has six fresh local scenarios with0writes, plus SQL read-only lookup. No native
+legacy-v1/unapplied-expired or comprehensive real outage claim is granted.
+Bridge recursive case-insensitive forbidden-field guard precedes start/journal/
+result persistence at exactF1hashes; freshPython11. This is key-based filtering,
+not arbitrary-value DLP. Normal main gate defaults closed; DEV activation is UI
+policy for Androiddebug/exactDEV/approvedUIDs, not an A/B-only backend ACL.
+
+6. Native/runtime assessment and G3
+Inspected pinned traces, readback/tree metadata and three static images directly:
+save-review-settled.png shows1performed working set/640.00 confirmation;
+save-reopened-values.png shows80.00kg/8reps working/performed; fixed3-after-
+history-wait.png shows settled2completed/9working/4415.00, not loading.
+Fixed2/3/4 lastanr artifacts each report no ANR since boot. Three coldboots with
+fix already installed support bounded hostGPU Pixel_7 readiness; fixed1 is only
+a supplementary post-install launch. No manual business Retry in fixed2/3/4.
+The fixed3 early runner assertion is not a clean runnerPASS; the later settled
+artifact supplies completion evidence. Native flow/selector corrections remain
+visible, not rewritten. Fixed4 total5055 reflects the single new640fixture.
+No fresh native operations occurred in this review. The original software-
+renderer ANR and unknown transport/host latency causes remain historical facts.
+G3 is sufficiently supported for the stated hostGPU bounded candidate and its
+observed flows. This is not a universal ANR root-fix, endurance benchmark or
+forced-timeout-native recovery proof.
+
+7. G2 and remaining acceptance boundary
+Read WORKOUT_4003_RECOVERY_DISPOSITION_20261206.txt and verified its report pin.
+The owner-delegated choice adopts recovered30/11checkpoint/hash-matching4003
+binary as forward DEV baseline, preserving backup/checkpoint and immutable
+incident record. This resolves G2 disposition authority for that forward work.
+It does NOT prove historical private-byte equality or erase actual uninstall.
+Checkpoint-to-incident private state remains unverified/potentially lost. The
+backup rehash is root evidence, not a private-data recovery proof by reviewer.
+No additional destructive recovery or credential extraction is justified.
+
+No reproduced mandatory AC-W1-W3 failure or new P1/P2 blocker prevents presenting
+this exact bounded candidate for owner acceptance. It is ready for that decision.
+Final owner scope acceptance remains pending; this review cannot grant it.
+Keep all explicit unmeasured vendorAuth policies/native permutations/legacy-
+device/unapplied-expiry-device/radio-outage/reference-visual limits in acceptance.
+No production/Web/normal4003 write gate, full-thesis scope reduction or Progress/
+AI/ProgressReview waiver is authorized by this verdict.
+
+External evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m2-non-author-review
+Receipt: docs/m2/WORKOUT_M2_NON_AUTHOR_REVIEW_20261206.receipt.json

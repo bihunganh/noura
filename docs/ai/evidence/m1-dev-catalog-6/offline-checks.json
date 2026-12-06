@@ -1,0 +1,50 @@
+{
+  "status": "PASS_FOR_APPROVED_OFFLINE_MAPPING_AND_V1_VALIDATION",
+  "remote_execution": false,
+  "membership_exact": [
+    "starter-v1-c01",
+    "starter-v1-c02",
+    "starter-v1-c04",
+    "starter-v1-c16",
+    "starter-v1-c26",
+    "starter-v1-c39"
+  ],
+  "all_six_published_at_actual_postapproval_clock": "2026-11-29T09:52:53Z",
+  "parent_raw_and_lf_unchanged": true,
+  "all_24_numeric_tokens_match_accepted_source_ledger": true,
+  "six_nutrition_digests_recomputed_match": true,
+  "no_nutrient_or_source_change": true,
+  "inherited_reviews_preserved": true,
+  "date_precision_mapping_exact": true,
+  "all_inserted_columns_exist_in_reviewed_schema": true,
+  "trusted_admin_guard_before_writes": true,
+  "external_exact_project_verification_required": true,
+  "empty_all_catalog_rows_under_write_lock": true,
+  "exact_all_operational_values_before_commit": true,
+  "no_alias_or_portion_rows": true,
+  "replay_on_nonempty_fails": true,
+  "no_upsert_update_delete_grant_schema": true,
+  "artifact_sha256": {
+    "catalog-six-foods.APPROVED.manifest.v1.json": "b680a5684abf950fb148022edf40896372fe3cac9e9f64ac5bff4eaa54b9733e",
+    "catalog-six-foods.APPROVED.approval.json": "0befe1993844a5eb18102a967de603451015777575a3d4986cc0fad4646b0118",
+    "catalog-six-foods.APPROVED.snapshot.json": "d09d9c0363da969b43218c57f813a06cf2a25a9ef0a3cd3f2fc5bb9cf4b98a66",
+    "catalog-six-foods.APPROVED.import.sql": "a9a54707163888b332c92017fb36f0867b7a41b68aea33188536b8eea3a021a1",
+    "catalog-six-foods.APPROVED.postflight.sql": "3f468b5f87a83030fb87352d86fd3248a1121e977f6ed143f32ed2eefa5a9f18"
+  },
+  "validator": {
+    "exit_code": 0,
+    "structure": "VALID",
+    "errors": 0,
+    "warnings": 3,
+    "release": "READY",
+    "warning_codes": [
+      "coverage.below_soft_target"
+    ],
+    "coverage": {
+      "fitness_basic": 5,
+      "vietnamese": 1,
+      "western": 0
+    },
+    "log_sha256": "d9b7076c73f90d6c7a7e9c2e5ebfa674e4aca258e364e155f510137e76d867bf"
+  }
+}

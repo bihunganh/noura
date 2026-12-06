@@ -1,0 +1,117 @@
+{
+  "status": "NEEDS_FIX_RUNTIME_TOOLING",
+  "date": "2026-12-05 Asia/Saigon",
+  "review_type": "read_only_source_runtime_review_with_prior_D1_authorship_disclosed",
+  "m2_status": "PARTIAL",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P2",
+      "category": "runtime_test_tooling",
+      "file": "tools/workout_runtime/native_bridge.py",
+      "line": 51,
+      "title": "Confirmation fields can be persisted by journal secret filter",
+      "evidence": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\bridge-confirmation-probe.json",
+      "scope": "Synthetic reproducer only; no demonstrated real credential spill. Bridge is stopped. Fix before reuse with real credentials, not proof of a defective product RPC."
+    }
+  ],
+  "execution_incident": {
+    "severity": "P1",
+    "category": "historical_execution_incident",
+    "uninstall_confirmed": true,
+    "package_checkpoint_recovery_supported": true,
+    "full_private_data_equality_proved": false,
+    "source_bug_still_open": false,
+    "acceptance_limitation_still_open": true
+  },
+  "input_report_sha256": "a0629e8f6949bbb7639b5e93b2d7af89a67716a40ff874514375a8af2c599d9e",
+  "input_receipt_sha256": "73141c31ab34e5ba86dca77168e2f4aa3b98006a3eae05143d51d3e581a443b6",
+  "D3_hash_entries_verified": 72,
+  "D2_evidence_entries_verified": 19,
+  "D2_current_source_hashes_matching": 12,
+  "D2_historical_source_difference": [
+    "android/app/build.gradle.kts"
+  ],
+  "native_common_lib_hashes_matching_each": 115,
+  "current_device_connected": false,
+  "checks": [
+    {
+      "name": "python",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/workout_runtime",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.03,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\python.log"
+    },
+    {
+      "name": "focused",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "test",
+        "--no-pub",
+        "test/dev/workout_dev_activation_test.dart",
+        "test/features/workout/workout_page_composition_test.dart",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 6.63,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\focused.log"
+    }
+  ],
+  "reviewer_remote_operations": "SELECT metadata/counts/shared catalog/exact approved fixture snapshots only; no user login/auth tokens/private app data",
+  "report": {
+    "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt",
+    "sha256": "740948f4aae48b8b3131875584fe960fdf6b7ee2b7fedc93f808a9ffc10a3bcf"
+  },
+  "source_sha256": {
+    "lib/main.dart": "9fda46941aae789f943da2be1eedf203e362a7b7f19976f7da8d9ddd3fe06cd4",
+    "lib/main_workout_dev.dart": "e6142ea50cb910fbccdc2c86709c7a2bfa22f520ddb7992bac3b715b18e11acc",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "lib/features/workout/presentation/workout_page.dart": "eba6ae0ea3f9cbcd2f46a0aa7b38ffa1ad0397a8747123311525260cc5d635a4",
+    "android/app/build.gradle.kts": "ae7a4cd7321d1121bfeb689d18535b7e4c5103e882e5aec96f9b769b205955a3",
+    "integration_test/workout_dev_native_test.dart": "55f304543876b426aae9cef64b6df78ac86dd9f73f5f7a7f5fbe89c2e736a2dc",
+    "test/features/workout/workout_page_composition_test.dart": "7097e1b0a3ef2bfb475144efe27a9685727424513e761b6851c6ff100ead664e",
+    "tools/workout_runtime/native_bridge.py": "a0a46a30eaab3825f44e74d681ddf7fdefceb354882d4d62b092f9ac0ad8827a",
+    "tools/workout_runtime/test_native_bridge.py": "93c5c638ec9bc49766a9205cae318d1e6df6317ef1b7c3aab2f0cfa8b855c468",
+    "tools/workout_runtime/install_isolated_apk.ps1": "0b66ea50170e1ff76bf1b3eb42709d5fffbb2b41d4a4e7fbc2d64a4d2aa9dedb"
+  },
+  "all_preexisting_review_source_files_unchanged": 512,
+  "original_intake_manifest_verified": 398,
+  "git_head_branch_index_unchanged": true,
+  "staged_paths": 0,
+  "progress_docs_modified": false,
+  "remote_mutation": false,
+  "device_mutation": false,
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\apk-readonly-badging.json": "4a7889cd97880643919fe4ec76b4981970ed395cdcd4d7d3e74e5e0897d3d4b1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\before.json": "722f549748c5aa8df87f8cd6e5d98a2c2a68d421f69b3e1d2756118a0c0e3cd4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\bridge-confirmation-probe.json": "4e1a65ea56760ab4587e807ae5e6fe427dc6a5d15d59a59ae442223f892f0f88",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\checks.json": "81940cfe9f99390061b31b063bc810a5d40d599bdbf8eb91d9682c773a97afbc",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\device-readonly-metadata.json": "9466699b9f6e6c29b223b7e4ce4a98c34c2591131af3a7162b0218363ccf04b4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\focused.log": "2ec613385e763ae59e41718766bd745d6bce63b22799f2e41e68ce3c7d83581b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\incident-backup-hash.json": "c986b9ec92c8ef8180b0085c8fca2f6c92692cb9731fe98b6ea136584714157e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\python.log": "6a554a31a928a8b52825d61f4e979a58831ac6bc8ce91b8a911793b1849d3bd1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\remote-comparison.json": "8de7236198cbaea580a38b3bfae130dd05a21a834effbe4666c795f784a4452d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\remote-inventory.raw.json": "17eb45b9596262b975417cdb8d5da157e9cc701e779b707da7f0ba11a0b9179b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\remote-runtime-readback.json": "a3a1d74a8ad7aafc044cab3b2dc1a7e3420a597a393e27f86100a11b2ee1e464",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d2-d3-review\\source-function-comparison.json": "510de71531935e10db4b1a24127d1b889f136f73101720e1a8bfca57af920d17"
+  },
+  "not_rerun": [
+    "full Flutter suite",
+    "Web build",
+    "Android build/install",
+    "D2 signed JWT mutations",
+    "native phases",
+    "checkpoint recovery"
+  ]
+}

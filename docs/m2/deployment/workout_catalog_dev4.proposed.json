@@ -1,0 +1,56 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_NOT_SEEDED",
+  "target_project": "wuhxwgbhioooibquvbrt",
+  "catalog_version": "noura-dev4-20261204-v1",
+  "exercise_count": 4,
+  "basis_count": 4,
+  "items": [
+    {
+      "exercise_id": "noura-ex-bench-barbell-v1",
+      "display_name": "Đẩy ngực với thanh đòn",
+      "basis_id": "barbell-total-kg-v1",
+      "basis_label": "Tổng thanh đòn và bánh tạ (kg)",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "bilateral"
+      ]
+    },
+    {
+      "exercise_id": "noura-ex-squat-barbell-v1",
+      "display_name": "Squat với thanh đòn",
+      "basis_id": "barbell-total-kg-v1",
+      "basis_label": "Tổng thanh đòn và bánh tạ (kg)",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "bilateral"
+      ]
+    },
+    {
+      "exercise_id": "noura-ex-row-dumbbell-v1",
+      "display_name": "Kéo tạ đơn một bên",
+      "basis_id": "dumbbell-one-side-kg-v1",
+      "basis_label": "Tạ đơn của bên đang ghi (kg)",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "exercise_id": "noura-ex-pushup-reps-v1",
+      "display_name": "Chống đẩy",
+      "basis_id": "bodyweight-reps-v1",
+      "basis_label": "Chỉ số lần; không quy đổi cân nặng",
+      "load_mode": "repsOnly",
+      "allowed_sides": [
+        "bilateral"
+      ]
+    }
+  ],
+  "load_conventions": [
+    "Thanh đòn: nhập tổng kg gồm thanh và bánh tạ.",
+    "Kéo tạ đơn: ghi từng bên độc lập, không tự nhân đôi kg/reps/volume.",
+    "Chống đẩy: load=null, PR theo reps, volume không áp dụng; không suy ra khối lượng cơ thể."
+  ],
+  "not_training_advice": true
+}

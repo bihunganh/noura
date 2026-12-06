@@ -1,0 +1,154 @@
+{
+  "status": "FIXED_LOCAL_PENDING_RE_REVIEW",
+  "date": "2026-12-05 Asia/Saigon",
+  "m2_status": "PARTIAL",
+  "finding": "F1/P2 from WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt",
+  "input_review_receipt_sha256": "32948fcda011655773ec4e3f707ac5ce847f71071c5438e311cacaddb14f64f9",
+  "changed_source": {
+    "tools/workout_runtime/native_bridge.py": {
+      "before_sha256": "a0a46a30eaab3825f44e74d681ddf7fdefceb354882d4d62b092f9ac0ad8827a",
+      "after_sha256": "d271167e2881594ee797e49400463ff440af0f810ce340deecf8cdcfb9906315"
+    },
+    "tools/workout_runtime/test_native_bridge.py": {
+      "before_sha256": "93c5c638ec9bc49766a9205cae318d1e6df6317ef1b7c3aab2f0cfa8b855c468",
+      "after_sha256": "52298bf8165d74061fb37456f3e3f74da97dae1197743c286f920fa9fe0e5259"
+    }
+  },
+  "python_tests": 11,
+  "flutter_pass": 893,
+  "flutter_runtime_skips": 2,
+  "conditional_sql_fixture_cases_enabled": 17,
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.77,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\format.log",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 8.65,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\analyze.log",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    },
+    {
+      "name": "full_tests",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 59.7,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\full_tests.log",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    },
+    {
+      "name": "web",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 71.78,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\web.log",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    }
+  ],
+  "fail_before": {
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/workout_runtime",
+      "-p",
+      "test_native_bridge.py",
+      "-v"
+    ],
+    "exit_code": 1,
+    "expected_failure": true
+  },
+  "after_probe": [
+    {
+      "key": "confirmation",
+      "http_status": 400,
+      "marker_persisted": false,
+      "previous_bytes_unchanged": true
+    },
+    {
+      "key": "server_confirmation",
+      "http_status": 400,
+      "marker_persisted": false,
+      "previous_bytes_unchanged": true
+    },
+    {
+      "key": "confirmation_token",
+      "http_status": 400,
+      "marker_persisted": false,
+      "previous_bytes_unchanged": true
+    }
+  ],
+  "source_changes": [
+    "tools/workout_runtime/native_bridge.py",
+    "tools/workout_runtime/test_native_bridge.py",
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/STATUS.md"
+  ],
+  "new_files": [
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_REQUEST_20261205.txt"
+  ],
+  "original_intake_manifest_verified": 398,
+  "git_head_branch_semantic_index_unchanged": true,
+  "staged_paths": 0,
+  "Dart_Gradle_SQL_APK_unchanged": true,
+  "remote_operations": [],
+  "device_operations": [],
+  "incident_private_byte_parity": "UNPROVEN_UNCHANGED_LIMITATION",
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "ef84b85f18f9e419d56421ef88a770b7bbacb1b2d02730f0b6e4d001768d5566",
+    "docs/DECISIONS.md": "df86f230ac602a1e3be9c811bebe8093b1f451599150a1c75b7cfaf61ddcdde5",
+    "docs/STATUS.md": "832420ff9f725fcd80c60e6fa3c6ee901cb56b23c961217e57d04827f15047e0",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt": "860c379c7e8ece770b80b02c860d41f3e12127acf6b42366168f2e243de287ec",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_REQUEST_20261205.txt": "baa6fc63297c55c82b298e3100559fb47faf0c74bf9fe5f62769b0c87bd8b644",
+    "tools/workout_runtime/native_bridge.py": "d271167e2881594ee797e49400463ff440af0f810ce340deecf8cdcfb9906315",
+    "tools/workout_runtime/test_native_bridge.py": "52298bf8165d74061fb37456f3e3f74da97dae1197743c286f920fa9fe0e5259"
+  },
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\after-review-probe.json": "26916238711c32619fc0ea697f9e02e628173d9ea1878c64aab9ddb3a496d40a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\analyze.log": "1f76a97c3b218a0284c1b2de1fb093d94256404cf3355d2607f05d9288d7bc22",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\before-fix-regression.json": "4d396448c1ddb04dd01b20e1103b8b83a7ccaffb925ac29f168c2a5aee92b91c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\before-fix-regression.log": "06f451c25929f1bcd41847723782a7cdfe402f46304b8b3def9f56302e54101c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\before.json": "0c5145cf9d2836c1db90971aaf2ffd4a8dc65a61155502d91704ed21fde3e994",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\checks.json": "b2a607ed1101a88fe8bffdaf315f933f1263bcb80614700ec602cc14c6f9018b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\finalize.py": "da2044541d97dd383495656b66bfff05f61936c5858fd51092e93a230fc18c53",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\format.log": "d900759e7d6c6b1195e23cf70508d363145e08e42ecf018d1612b159a0e5940b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\full_tests.log": "928aa4797a73caf51613f0416548f8e33f514e94e4297756fdd23ea270c262a2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\python-tests.json": "6fd392a6b965e3633a80f9e6b7c59fd758cb301106c7912eacbe4cd5e16057cc",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\python-tests.log": "558b76a0e79e239f58de219e2c61c699fb10e49f67713db596a9a3e3725de32d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\run_checks.py": "73becd3a776389866d5ef2ada0f2e9be13f996bfd9413b9a96920af7ea7efdbd",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-fix\\web.log": "444ce3f98ee618da19ede643145da51f608f1f545d838b331409b1173e45554b"
+  }
+}

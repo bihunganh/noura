@@ -1,0 +1,34 @@
+NOURA M2 — TIẾP NHẬN RE-REVIEW WORKOUT WRITER — 04/12/2026
+
+Kết quả: VERIFIED_PASS_WRITER_LOCAL_ONLY; F1/F2 CLOSED_LOCAL; M2 PARTIAL.
+Đã đọc toàn bộ WORKOUT_WRITER_RE_REVIEW_20261204.txt (284 dòng) và receipt.
+59 mục hash đã tính lại:20 source/docs/history,38 evidence và1 report;0 mismatch.
+Không coi số lượng này là59 file duy nhất (writer SQL xuất hiện hai lần).
+Đã đọc kết thúc log format/analyze/focused/full; đối chiếu PostgreSQL result
+status/checks/hash. Đây là tiếp nhận bằng chứng, không phải chạy lại các tests.
+Reviewer chạy878 full Flutter,53 focused,133 SQL nền và141 SQL supplement;
+141 gồm133 nền+8 assertions bổ sung, không cộng thành274 loại test riêng.
+Regression wire F2 lịch sử1/1 PASS theo receipt. Re-review không build Web/Android;
+Web author candidate chỉ được kiểm hash, APK4005 vẫn là source cũ.
+
+Source writer SQL: f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09.
+F1 đóng local cho recheck sau các lock đã biết/trước DML, không hứa COMMIT trước
+hạn session. F2 đóng local cho allowlist receipt stored/wire exact format; known
+v1/v2 vẫn reconcile được, unknown giữ pending. Synthetic SQL/loopback/CodecStore
+không chứng minh signed JWT/PostgREST, refresh/revocation thật hoặc Android restart.
+
+Trước cập nhật, repo gốc398 mục manifest và trạng thái/index khớp intake.
+Clone/repo gốc cùng HEAD cd3d1d0a98e88d2257e62b73ef036f1a9605cb90,
+nhánh feat/ai-workflow-v2, staged0. Không sửa code/SQL hoặc báo cáo lịch sử.
+Chỉ cập nhật STATUS, DECISIONS, AI_PROJECT_BOARD và tạo cặp intake này.
+Hash STATUS/DECISIONS/board trong receipt reviewer mô tả bytes TRƯỚC cập nhật,
+không sửa receipt đó để khớp tài liệu tiến độ mới. Source candidate giữ nguyên.
+
+Production write gate vẫn false. Không query remote trong lượt tiếp nhận;
+không suy applied-state hiện tại từ dữ liệu local. Không apply/seed, cài APK,
+stage/commit/push/PR/checkout/reset/stash. Nutrition, Workout, Progress, AI và
+Progress Review giữ đủ scope. M2 chưa nghiệm thu.
+
+Bước tiếp: soạn kế hoạch dev preflight/apply/test/cleanup/rollback cụ thể,
+exact5 proposal hashes, catalog members/bases và accounts để owner duyệt riêng.
+Chưa thực thi kế hoạch hoặc tự bật ghi từ verdict local này.

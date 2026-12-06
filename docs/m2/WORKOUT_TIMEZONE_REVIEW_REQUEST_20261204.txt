@@ -1,0 +1,31 @@
+NOURA — independent timezone-preference review request — 04/12/2026
+User-relayed request for another Codex backend reviewer; not automatic dispatch.
+Business choice account default is approved. No remote SQL apply is approved.
+
+Review only verified clone C:\dev\noura-m2-workout-20261202-151651-verified.
+Read AGENTS.md, WORKOUT_TIMEZONE_OWNER_DECISION_20261204.txt,
+WORKOUT_TIMEZONE_PREFERENCE_20261204.txt and its receipt. Verify source hashes.
+Inspect proposal supabase/proposals/20261204000100_workout_timezone_preference.sql,
+SDK adapter/test and test/supabase/run_workout_timezone_postgres.py. Match the
+latest 67-check local runtime result/source hash and stopped-cluster evidence.
+Earlier foundation review remains independently required; do not conflate them.
+
+Check private schema/table access, permissive default ACL revocation, RLS defense,
+empty search_path/qualified identifiers, SECURITY INVOKER public wrappers versus
+narrow private SECURITY DEFINER helpers, auth.uid and complete-profile checks,
+profile/row locking, new/existing concurrent CAS, no-op/stale/overflow semantics,
+IANA-name validation/tzdata behavior, account deletion cascade, and absence of
+updates to history/Nutrition. Check no owner parameter or direct client DML bypass.
+Check SDK lease/pinned credentials, unsafe config rejection, response validation,
+mutation uncertainty/session changes and requirement for explicit read-to-reconcile.
+Read-only RPC wrappers use POST transport but are STABLE and perform no writes.
+
+No live JWT/signature/session-revocation/PostgREST enforcement proof is provided.
+No independently reviewed production UI/controller/fresh-default creation hook.
+Check required remote role/schema exposure/migration state before proposing apply.
+Return inspected hashes, findings severity/path/line, missing evidence and verdict
+PASS_PREFERENCE_ONLY or BLOCKED. Passing does not approve remote apply or M2.
+
+Do not edit code, Git stage/commit/push/PR, reset/stash/branch, apply remote DDL/DML,
+seed catalog, access/export credentials or query real user rows. Propose fixes for
+Codex to review. Antigravity remains responsible for Flutter UI; this is backend.

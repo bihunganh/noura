@@ -1,0 +1,104 @@
+NOURA M2 — UI contract preparation v0.1, 02/12/2026
+
+Survey disposition: ACCEPTED_FOR_PLANNING. The revised Antigravity survey
+addresses prior review findings: fixture totals, warning thresholds, reps-only
+coverage, PR scopes, persisted draft semantics and bounded UI file ownership.
+This is acceptance of the UI proposal, not UI implementation, independent source
+review, runtime acceptance or authorization to apply database changes.
+No further UI survey round is required. Antigravity waits for a typed interface
+and an implementation task before editing files.
+
+Authority: owner-approved Q5-W1..W5, adjacent owner decision and fixture.
+Technical design below is a proposal to implement/review, not an existing API.
+Exercise provisioning remains awaiting owner choice; do not silently seed data.
+
+1. Models Codex must provide before the presentation task
+
+WorkoutExerciseOption:
+  exerciseId, displayName, loadMode(externalTotal|repsOnly), basisId, basisLabel,
+  allowedSides(bilateral|left|right). No identity inferred from displayName.
+WorkoutSetDraft:
+  stableSetId, exerciseEntryId, kind(working|warmup), performed,
+  rawLoadText, rawRepsText. Keep incomplete strings while editing; parsing and
+  domain normalization happen outside widgets. Reps-only canonical load=null.
+WorkoutExerciseEntry:
+  stableEntryId, exerciseId, basisId, side, ordered set drafts.
+  The approved per-exercise set cap/warning groups same exerciseId across entries
+  in a session, preventing duplicate entries from bypassing the limit; PR grouping
+  remains exerciseId+basisId+side. Test split-entry and left/right cases.
+WorkoutSessionDraft:
+  sessionId, optional title, workoutDate, timezoneIana, persistedVersion,
+  persistedStatus(draft|completed), ordered entries, hasUnsavedChanges.
+  Reopening a completed session for editing does not mutate persisted status.
+  Save draft of a completed session is an explicit state change with confirmation;
+  never silently demote it on navigation/back. Discard reloads persisted state.
+WorkoutValidationIssue:
+  severity(blocking|warning), stable code, scope(session|exercise|set|field),
+  affected IDs, field if relevant, localized display message.
+WorkoutPreview:
+  normalized command, blocking issues, warnings, optional previewBinding,
+  summary, contractVersion. Preview binding covers operation, payload, expected
+  version, caller session identity and contract version; UI treats it as opaque.
+  Client binding alone is not server authorization. Backend revalidates.
+WorkoutSummary:
+  status, date/timezone, exerciseCount, performedWorkingSets,
+  loadedWorkingSets, repsOnlyWorkingSets, externalVolumeDecimal or null,
+  per-exercise+basis+side metrics and scoped best performances.
+  externalVolume=null when no eligible loaded set exists, not a fabricated zero.
+  Actual zero eligible working sets is a known count, distinguishable from missing
+  data. Warm-up-only completed sessions have no working PR.
+WorkoutPerformance:
+  scope(session|dateRange|allTime), exerciseId+basisId+side, loadMode,
+  loadDecimal nullable, reps, sourceSessionId/setId/date, optional bestRepsByLoad.
+  No 'new PR' badge until prior-state comparison semantics are implemented.
+WorkoutMutationReceipt:
+  operation, commandId, resourceId, newVersion, replayed, contractVersion.
+  Owner derives from authenticated server context, not a client owner argument.
+
+2. State and actions (Codex application layer)
+
+State separates locked, unavailable, loading, ready, saving, validation,
+warningReview, ambiguous and recoverableFailure. Keep persisted data, edit buffer,
+unsaved flag and last confirmed receipt distinct. No stale data across identities.
+Actions: loadHub; createDraft; loadSession; addExercise(optionId,basis,side);
+addSet; duplicateSet; updateSet; removeUnsavedSet; previewSaveDraft;
+previewComplete; confirmPreview(binding); reconcilePending(commandId);
+discardUnsavedChanges; loadSummary. Exercise history and completed delete/edit
+full flows are subsequent bounded tasks, not implicit additions to M2.1.
+
+Guard rules:
+- Draft save accepts incomplete optional fields; malformed present values,
+  invalid ID/mode/owner and caps reject. Specify exact draft DTO vs completed DTO
+  before implementing storage. Complete requires all mandatory fields and >=1
+  performed valid set. No universal two-exercise requirement.
+- Preview edits expire acknowledgements. Hard issues block all submission.
+- All mutations serialize per command; persist pending BEFORE network send.
+  Unknown result locks command/payload; retry/reconcile same key only, no autosend.
+- Auth changes invalidate reads and isolate edit/pending state. Backend lookups,
+  version and idempotency must be checked in one transactional trust boundary.
+- Save draft is explicit. No claim of restart recovery for unsubmitted edits.
+- Back with unsaved edits offers Save/Discard/Stay. For completed session edits,
+  prefer Save changes/Discard/Stay; conversion to draft must be explicit.
+
+3. Bounded implementation sequence
+
+A. Codex: normalized decimal input, deterministic validation/PR/volume/date
+contract and expected fixtures; focused domain tests. No UI/backend apply yet.
+B. Codex: typed application/gateway contract and fakes for tests, state guards,
+pending-command design review. Resolve exercise provisioning before real data.
+C. Antigravity: bounded set-row/exercise-card/warning widgets and their tests
+against the interfaces. Start with this smaller component slice, then session,
+summary and hub. Do not assign all 12 proposed files in one implementation task.
+D. Codex: routes/Today entry, backend/API/RLS design/review and explicit apply
+scope, persistence integration and regression. Runtime follows gate evidence.
+
+Existing runner IMPLEMENT requires a clean checkout. The preserved dirty
+baseline remains intentional. Do not stage/commit/reset/stash, change branch,
+weaken the runner or call it with an assumed clean state to start step A.
+Prepare reviewable files/specs until a baseline/checkpoint workflow is resolved
+within owner-authorized scope. No source code implementation has begun here.
+
+Validation when meaningful application changes occur: required AGENTS checks
+format/analyze/test/Web build plus focused tests and later Android evidence.
+This document-only step validates JSON parsing, source hashes and handoff scope;
+it does not rerun old 416 tests or claim a new runtime PASS.

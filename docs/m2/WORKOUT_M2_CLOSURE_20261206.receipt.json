@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "status": "READY_FOR_BOUNDED_OWNER_ACCEPTANCE",
+  "owner_acceptance_granted": false,
+  "G2": "DECIDED_UNDER_EXPLICIT_OWNER_DELEGATION_WITH_HISTORICAL_EXCEPTION",
+  "private_byte_parity_proved": false,
+  "G3": "TESTED_HOST_GPU_BOUNDARY_SUPPORTED_NOT_UNIVERSAL_ANR_FIX",
+  "non_author_review": "PASS_NON_AUTHOR_BOUNDED_REVIEW_READY_FOR_BOUNDED_OWNER_ACCEPTANCE",
+  "reviewer_level": "fresh same-system non-author agent, not external third party",
+  "new_P1_P2": [],
+  "reviewer_checks": {
+    "flutter": 185,
+    "python": 11
+  },
+  "root_sql": {
+    "passed": 133,
+    "server_stopped": true,
+    "remote": false,
+    "result_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m2-closure\\writer\\cluster-155faf355b5f426aa5b1c391321654d5\\result.json",
+    "result_sha256": "5445df89a400c74024581e96e7fbbf714d013fc465239ebe0815eee7370f5f1a"
+  },
+  "baseline_files_checked": 612,
+  "changed_existing_files": [
+    "docs/ACCEPTANCE_CRITERIA.md",
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/STATUS.md"
+  ],
+  "original398_contents_match": true,
+  "git_observations": {
+    "C:\\dev\\noura-m2-workout-20261202-151651-verified": {
+      "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+      "branch": "feat/ai-workflow-v2",
+      "index": "85a71b49a91289f27cbcfadfa0f57042dafdc0d9947bd5d2cc3fe959250b6a02",
+      "staged": "",
+      "matches_old_git_pin": true
+    },
+    "C:\\dev\\noura": {
+      "head": "1d4ca5dc185af51f332d1fc3fc200ee78eb6e6fa",
+      "branch": "feat/ai-workflow-v2",
+      "index": "da8a3819de5be1f7a4b450a10cab1810160c063b68711999a79edb658db46b1e",
+      "staged": "",
+      "matches_old_git_pin": false
+    }
+  },
+  "original_git_reference_drift": "new week10 reporting commit observed, not made or reverted by this task",
+  "source_changes_this_closure": [],
+  "source_sha256": {
+    "lib/features/workout/data/supabase_workout_host_context_loader.dart": "da640b7b7790906a5995ada04d676cac0c1476e5aabce3004cbd3a39b40792f0",
+    "lib/features/workout/data/supabase_workout_timezone_gateway.dart": "df1c00f90a830b5fca6df5dad0f7dd8c3d681887d20236ffd5ceb7a5423bb119",
+    "lib/features/workout/data/supabase_workout_host_controller.dart": "0ae7b1e433a480d8c7063cc7d31b4855e243aa2f012132c0c26f267bf8035a36",
+    "lib/features/workout/data/workout_calendar_resolver.dart": "af715bc85b196e9274aeaeab59d5481a897923e193d6da55a1f1b2bda32186d6",
+    "lib/features/workout/data/workout_load_trace.dart": "830ba6a1572caace3fb0d256973571886e27d64bf6acf7b00a4935151b233759",
+    "lib/features/workout/data/supabase_workout_session_source.dart": "62645c6547ba8a49f39d6260a8ff64cc2ece48ee92d4d84de704d2f596fa210e",
+    "lib/features/workout/domain/workout.dart": "4470881ea020b14b0c138dd06e3ae51849e131a380bea693d46477aecca01fd8",
+    "lib/features/workout/domain/workout_summary.dart": "a431fe6e1909d88678b1b147581c2afa5790ed67b0d151bbf6a71781dfa1435f",
+    "lib/features/workout/application/workout_session_controller.dart": "174cb04d5c3d84c6ae1992e776609666fe898743f6ed8a62ae10d0adf5bfaef8",
+    "lib/features/workout/application/workout_server_preview.dart": "e5d209eb9b8703457a68321d4b3d57672b0695a7a74f6bc1e848889772e225ae",
+    "lib/features/workout/data/sqlite_workout_command_store.dart": "7fee0397c3c7aefc0c7c3de8ecc74dac1a84b285335b3eee65634198d5104139",
+    "lib/main.dart": "9fda46941aae789f943da2be1eedf203e362a7b7f19976f7da8d9ddd3fe06cd4",
+    "lib/main_workout_dev.dart": "e6142ea50cb910fbccdc2c86709c7a2bfa22f520ddb7992bac3b715b18e11acc",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "android/app/build.gradle.kts": "ae7a4cd7321d1121bfeb689d18535b7e4c5103e882e5aec96f9b769b205955a3",
+    "tools/workout_runtime/native_bridge.py": "d271167e2881594ee797e49400463ff440af0f810ce340deecf8cdcfb9906315",
+    "tools/workout_runtime/test_native_bridge.py": "52298bf8165d74061fb37456f3e3f74da97dae1197743c286f920fa9fe0e5259",
+    "tools/workout_runtime/install_isolated_apk.ps1": "0b66ea50170e1ff76bf1b3eb42709d5fffbb2b41d4a4e7fbc2d64a4d2aa9dedb",
+    "supabase/proposals/20261204000400_workout_writer.sql": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+    "supabase/proposals/20261204000300_workout_reads.sql": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+    "test/supabase/run_workout_writer_postgres.py": "1b38ff4f67d0a8fb0d722c578fdb3ed233d0fc1ab2bd897ca36eab859bdafe46",
+    "integration_test/workout_dev_native_test.dart": "55f304543876b426aae9cef64b6df78ac86dd9f73f5f7a7f5fbe89c2e736a2dc"
+  },
+  "output_sha256": {
+    "docs/STATUS.md": "29f17676b792814693411a36fba533a20d694a1a6229143d7dcd2abc322e1458",
+    "docs/DECISIONS.md": "c833c8bbb5a60233ff8a988932111b99aedf5b013952b59acd0aa8868390c62f",
+    "docs/AI_PROJECT_BOARD.json": "1804701b3f5ab800b96c6e26c08bfc4f03cd76d5344209907cdfb67f239b045c",
+    "docs/PLAN.md": "76ce0bf3a718ce2e6ef90a5cb3fbce209570bbff80d8f377555ef5c40aacbccf",
+    "docs/ACCEPTANCE_CRITERIA.md": "f5b913adb241df31d9d8560f81f97e968d507c8d77a67e9e5683d34fcc154cec",
+    "docs/m2/WORKOUT_M2_CLOSURE_20261206.txt": "4419e024c08129975784efbf2d67ddf7ecd78c2f7a9972d716df97aa0404dbd3",
+    "docs/m2/WORKOUT_M2_CLOSURE_20261206.matrix.json": "11b2e16a333b78ffedfa40784736183e6b550e1589af83addc12714de64046e1",
+    "docs/m2/WORKOUT_M2_ACCEPTANCE_20261206.json": "1be3cbd23fc6ab3bd625fd14fc15f3e6d5251d164c4e8179b575f5ecae442dbb",
+    "docs/m2/WORKOUT_M2_DEV_RUNBOOK_20261206.txt": "2ba6eea8ed6c83297b04fb66356df7ea56ae219429d35bec4a9224d1551bf698",
+    "docs/m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.txt": "2ebaf7a01a5a1db662ec152e37b5a07f73257a4dbb3a424dd29f05a7a1e026eb",
+    "docs/m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.receipt.json": "9af6c336e8dc4857db1c9ee185adf58532ec3efde52a1aaa2d5818f6fcdb1970"
+  },
+  "input_sha256": {
+    "docs/m2/WORKOUT_M2_NON_AUTHOR_REVIEW_20261206.txt": "4fa43ea46961beff552aca0ada3276d2e83a2e9faedc3e4f25804b644dadcf2f",
+    "docs/m2/WORKOUT_M2_NON_AUTHOR_REVIEW_20261206.receipt.json": "a34026d4ee1606a5495d0fc29ab0291b0e7b474ec89e7f517be2e65a17117b65"
+  },
+  "evidence_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m2-closure",
+  "evidence_sha256": {
+    "backup-recheck.json": "1ed674b1f8b7678edcff660ef3b005dbd11144d3ffec32bb61e46be76ef6a491",
+    "before.json": "8eb265fa6c29496f474f95d4b15c4cae8f2ded69303a428e3e7635bfeb123bf8",
+    "diff-check.log": "a45d282063ded80effae38a9d00086ade89deb0f3c6bf80bdfb27ee7dab43f1f",
+    "final-git-observations.json": "56557ecfccd38b0312256b0f367dd64216478bfb884776be9e5170f3df714576",
+    "non-author-review-verified.json": "4cae154dad432eaf43d168500d9416d54a4ce7460297f6cab1a7d4fe37f7ce4a",
+    "runbook-draft.txt": "2ba6eea8ed6c83297b04fb66356df7ea56ae219429d35bec4a9224d1551bf698",
+    "writer-check.json": "62159b862a0e56644e7b389b0558ff036c1f488d37e2b511c64a32a120f85bcf",
+    "writer.log": "1527b8cf9ad808fb257068dbdbc2871c6008a30d2f3e03bbe373b3637b236907"
+  },
+  "remote_mutations": [],
+  "device_operations_this_closure": [],
+  "remaining_decision": "Owner confirms bounded Android DEV acceptance and disclosed limitations; no further G2 approval required"
+}

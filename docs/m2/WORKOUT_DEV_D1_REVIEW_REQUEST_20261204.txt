@@ -1,0 +1,59 @@
+NOURA M2 — INDEPENDENT D1 REMOTE POSTFLIGHT REVIEW REQUEST — 04/12/2026
+
+Owner approved D1 with "ok duyệt triển khai đi" after reviewing five SQL + seed4
+on noura-dev with app write gate OFF. This request is for read-only independent
+postflight, not authorization to change remote/local code, seed, ACL, migration
+history, auth settings, accounts, pending queues or Android installation.
+User manually relays this request/results; do not send to another agent/chat.
+
+Read AGENTS.md and these complete immutable inputs:
+- WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.txt and .receipt.json
+- deployment/workout_dev_deployment.manifest.json, catalog JSON/SQL, AC fixture
+- WORKOUT_WRITER_RE_REVIEW_20261204.txt and .receipt.json
+- WORKOUT_DEV_D1_APPLY_20261204.txt and .receipt.json (current deployment result)
+Evidence outside repo: C:/Users/naru miner/AppData/Local/NouraAI/validation/
+20261204-m2-dev-d1-apply (join this path, not two separate directories).
+Workspace C:/dev/noura-m2-workout-20261202-151651-verified; original C:/dev/noura
+must not change. No stage/commit/push/PR/reset/checkout/stash or dependencies.
+
+Target only noura-dev wuhxwgbhioooibquvbrt (PG17.11); no other project.
+Perform fresh catalog-only/metadata SELECT via Supabase connector; do not select
+real user profiles/session IDs/tokens/diary or authenticate as A/B. Never use
+set_config synthetic auth as real JWT proof. Counts only for new Workout tables.
+Re-read exact catalog4 (public shared tracking data, no user data).
+
+Verify:
+1) report/receipt/proposal source hashes and retained evidence, not just verdict.
+2) five actual server migration versions and each stored SQL byte hash against
+   input manifest; no Nutrition/account migration/function/policy/ACL change.
+3) 8 new tables (5 public/3 private), all RLS; 5 public SELECT policies; owner
+   predicates/composite FKs; no client DML, anon SELECT or private client SELECT.
+4)22 new funcs:8 public INVOKER;9 writer private funcs with only dispatch DEFINER;
+   private preferences/calendar have their separately reviewed definer capabilities.
+   Empty search_path; PUBLIC/anon EXECUTE=false; authenticated only intended
+   wrappers/capabilities, no helper access; compare full body with source.
+5) API schemas public/graphql_public only; three private schemas not exposed.
+   Read-only limit0 API probes are recorded, not a signed JWT runtime pass.
+6) exact4exercises/4bases/revision/labels/sides/modes and zero business rows,
+   previews/receipts/preferences at author postflight; concurrent new rows if
+   observed later must be reported, never deleted or interpreted as author fixture.
+7) calendar failed transport was reconciled with history/object absence and
+   no matching inflight apply before controlled retry; exactly1 calendar migration.
+8) advisor coverage all complete; old warnings8 public definer funcs and leaked
+   password protection predate D1. New info3private RLS/no-policy and3unused
+   indexes expected deny-client metadata/indexes. Do not add policies/grants or
+   drop indexes merely to silence. Record docs_url and any new issue honestly.
+9) app provider remains false and startup has no override; no APK install or
+   real A/B/JWT writes. Flutter878 and four checks are local build evidence only.
+10) immutable original intake398 files/index/status and clone code/history guards.
+
+D1 has no runtime JWT/auth refresh/revoke/native queue acceptance. Local migration
+files remain unchanged; remote history now has13entries and5 proposals still
+outside local migrations. Do not db push/pull/repair; review sync separately.
+Keep all Nutrition/Workout/Progress/AI/Progress Review scope. M2 stays PARTIAL.
+
+Output a NEW report/receipt pair WORKOUT_DEV_D1_INDEPENDENT_REVIEW_20261204.*
+with source/remote metadata/evidence hash bindings, new findings/severity/limits,
+commands actually run and any unavailable check. Preserve historical reports.
+Suggested bounded verdict PASS_D1_DEV_POSTFLIGHT_ONLY or BLOCKED_D1_POSTFLIGHT;
+never grant PASS_M2, D2/D3 approval or change gate from this review.

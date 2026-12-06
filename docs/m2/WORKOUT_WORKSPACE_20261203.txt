@@ -1,0 +1,67 @@
+NOURA M2 — editor/history/auth-model/pending coordination — 03/12/2026
+Scope: standalone application composition, not production app integration.
+
+Implementation
+- application/workout_workspace_controller.dart owns the supplied session and
+  history controllers, exposes immutable view snapshots and navigation/actions.
+  Store/connection ownership remains with the caller; dispose invalidates async
+  results and disposes child controllers, not the durable store.
+- Session controller adds only requiresServerConfirmation getter. The workspace
+  rejects its forTesting local-only constructor. Existing command protocol,
+  calculation, domain, widgets and SQL remain unchanged.
+- test/features/workout/workout_workspace_controller_test.dart: 18 integration
+  cases, including one real file-backed SQLite host FFI close/reopen case.
+
+Binding and privacy
+bindAuth requires AuthStatus.signedInComplete plus a matching nonblank identity
+binding. AuthSessionState alone is not enough. The host must derive that binding
+from its authenticated session lifecycle, never an owner selector or UI string.
+Same binding object/profile notification preserves edits. A new session/lifecycle
+uses a new object, including A-B-A. Future SDK integration must preserve a stable
+binding across a verified same-session token refresh; matching userId alone must
+never collapse distinct login lifecycles. No SDK lifecycle resolver exists here.
+During binding/restore, view masks BOTH child data sets so a new auth identity is
+never paired with old editor/history rows. Old network completions are discarded.
+
+Pending, navigation and save flow
+- Restore queue first; unknown/legacy/queueFailed/cleanupFailed/saving force editor
+  tab, clear history and block new/open/history/filter navigation. Never auto-send
+  a restored command, replace its token/key or discard it due to navigation.
+- begin re-reads durable pending before replacing a session, detecting a command
+  created by another store instance. It cannot overwrite newly discovered pending.
+- Unsaved buffers require explicit discard intent before new/open/history. Leaving
+  for history invalidates preview. Conflict permits only explicit reload of the
+  current session; it does not permit switching to another session/new draft.
+- prepareSave obtains a server-bound preview only; zero mutations. Host must show
+  returned server warnings and require NEW explicit confirmation before confirm.
+- Valid save receipt + successful compare-clear precede history refresh. Cleanup
+  failure keeps navigation blocked; retry performs cleanup only, no new save call.
+- Lost response preserves exact pending. Explicit retry replays same command;
+  expired/legacy semantics remain enforced by the existing controller/server
+  contract. History refresh failure does not turn an acknowledged save ambiguous.
+- Queue read failure exposes unavailable and explicit retryRestore. It never
+  assumes an unreadable queue is empty or clears it automatically.
+
+Evidence
+18 focused tests and full suite600 passed; format/analyze/Web build/diff-check
+all exited0. Final required command results/source hashes are in
+WORKOUT_WORKSPACE_20261203.receipt.json. Seven lint suggestions in the new file
+were fixed before final gates. SQLite test uses a synthetic file in system temp,
+closes/reopens the real database, restores original envelope and explicitly
+reconciles against a fake server receipt. Server receipts/tokens/network and auth
+notifications are synthetic. This is not Android process/restart/JWT evidence.
+
+Boundaries and remaining work
+No route/provider/main/AuthController changes, real SDK binding, real history or
+save gateway, catalog provisioning, backend apply or Android acceptance. The
+client binding/profile gate is not server authorization or a JWT verifier.
+An unavailable real adapter/store still fails closed; no production fake is added.
+No Git stage/commit/push/PR or original-repo change. Independent backend review
+and protected RPC/adapter work remain open. M2 is PARTIAL, not accepted.
+Nutrition, Progress, AI and Progress Review remain required; M0/M1 stays dev6.
+
+Next UI handoff
+ANTIGRAVITY_WORKOUT_WORKSPACE_FRAME_TASK_20261203.txt describes a two-file frame
+that consumes this coordinator and existing history panel, with editor body
+provided by its caller. User relays task/result; no automatic dispatch occurred.
+It is not a complete editor screen or production route/provider implementation.

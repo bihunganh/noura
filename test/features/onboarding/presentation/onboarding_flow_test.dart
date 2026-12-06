@@ -455,7 +455,7 @@ void main() {
 
     await tapVisible(tester, find.text('Create account & save plan'));
     expect(find.text('Save your plan'), findsOneWidget);
-    expect(find.text('Today foundation ready'), findsNothing);
+    expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
     expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
     container.read(authControllerProvider.notifier).clearPendingSignup();
   });
@@ -537,7 +537,7 @@ void main() {
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.byKey(const Key('auth-email')), findsOneWidget);
     expect(find.byKey(const Key('auth-password')), findsOneWidget);
-    expect(find.text('Today foundation ready'), findsNothing);
+    expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
   });
 
   testWidgets('Sign Up validates then opens OTP after a real gateway result', (
@@ -575,7 +575,7 @@ void main() {
     );
     await tapVisible(tester, find.text('Create account'));
     expect(find.text('Check your email'), findsOneWidget);
-    expect(find.text('Today foundation ready'), findsNothing);
+    expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
     expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
     container.read(authControllerProvider.notifier).clearPendingSignup();
   });
@@ -598,7 +598,7 @@ void main() {
       find.text('What should your nutrition plan support?'),
       findsOneWidget,
     );
-    expect(find.text('Today foundation ready'), findsNothing);
+    expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
   });
 
   testWidgets('incomplete direct plan route returns to earliest missing step', (

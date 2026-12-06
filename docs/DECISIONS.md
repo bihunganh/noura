@@ -1,5 +1,81 @@
 # Decision Log
 
+## M2 owner acceptance and M3 chat handoff (2026-12-06)
+
+Owner accepted the exact bounded Android DEV M2 candidate and retained limits;
+see m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json. Later instruction stops M3
+implementation in this chat and explicitly authorizes commit/push and handoff.
+M3 Q5 approved: account phases cannot overlap inclusive dates; one daily metric
+row per owner/day, optional kg/waist with at least one value, edit updates that
+record. Remaining M3 storage/date/warning/contract proposals still need closure.
+No M3 code, schema, provider, route or DB changes made.
+
+## M2 closure readiness and delegated recovery disposition (2026-12-06)
+
+Owner explicitly delegated4003recovery-limit decision. Adopt recovered checkpoint/
+binary as forward DEV baseline with historical exception, never invent parity.
+Retain backup/checkpoint; fresh backup hash matches. Fresh non-author same-system
+agent review PASS/noP1P2 with185Flutter/11Python; root isolatedPG133PASS. G3 is
+supported for bounded hostGPU flows only. Core is ready for bounded owner
+acceptance; Auth-policy/native-combination/outage/visual limitations stay explicit.
+No production activation or final acceptance inferred. See m2/WORKOUT_M2_CLOSURE_20261206.txt
+and m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.txt. No further G2 permission needed.
+
+## Context-load fix review received (2026-12-06)
+
+Received PASS_BOUNDED_CONTEXT_LOAD_FIX_REVIEW, no new P1/P2.339overlapping hash
+comparisons matched before progress updates;608review-baseline files preserved.
+No new source fix required by report. Reviewer96Flutter/11Python are new runs;
+author898/Web/APK remain author evidence. Reviewer relationship is not actual
+non-author independence. Preserve G2 incident, G3 bounded-runtime limits and
+coverage/scope gates; no owner acceptance inferred. Console-only diagnostics
+gating and context-only15s bound must stay precise. See m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_INTAKE_20261206.txt.
+
+## M2 context timeout fix and bounded Android check (2026-12-06)
+
+Natural diagnostic failure identified the5s binding timeout during calendar read.
+Composite binding now permits1preference plus at most2calendar attempts while
+per-HTTP5s and host-context15s bounds remain. Only calendar TimeoutException
+gets one fresh-nonce/current-lease retry; mutation/HTTP/contract errors do not.
+Payload-free debug diagnostics default off and release gated. Three installed
+OS cold boots plus supplementary post-install launch and one new DEV save/reopen
+support this candidate only. New fixture640/v1 retained, old5/8/15rows unchanged.
+The old ANR cause and4003 private-byte limitation remain unresolved; no owner
+acceptance or scope waiver. See m2/WORKOUT_CONTEXT_LOAD_FIX_20261206.txt.
+
+## M2 repeated stability attempt (2026-12-05)
+
+Two host-GPU cold boots had no observed ANR but both had Workout context-load
+failure; first recovered after two retries, second did not. Stop condition
+applied: third boot and new product save/reopen not performed. Do not infer
+clean stability or root fix from absent ANR. Keep G3 open; next diagnosis must
+identify stages with payload-free typed diagnostics without weakening session,
+calendar or snapshot guards. No product source change, install or server writes.
+Evidence: m2/WORKOUT_M2_STABILITY_20261205.txt. G2/coverage stay unresolved.
+
+## M2 final technical review intake (2026-12-05)
+
+Received PASS_BOUNDED_DOSSIER_REVIEW_ACCEPTANCE_PENDING;136 pins matched before
+these progress updates. No new P1/P2; no product changes required by review.
+Reviewer authorship relationship remains explicit. Historical reports/receipts
+are immutable. Host0.9GB remains author observation, not independently pinned
+measurement. G2 owner incident disposition, G3 repeated stability and coverage
+classification remain open. No mandatory acceptance waiver or full M2 approval
+is inferred. Proposed next work is in m2/WORKOUT_M2_FINAL_REVIEW_INTAKE_20261205.txt.
+
+## M2 completion evidence reconciliation (2026-12-05)
+
+F1 is closed for the exact bridge candidate by the supplied re-review; the
+reviewer disclosed authorship relationship, so this is not blind third-party
+review. PLAN/AC edits during completion are attributable to this thread.
+The historical format prose203 is corrected here to actual214files,0changes.
+Host GPU product4008 input/discard smoke had no ANR; software-renderer failure
+is retained with unresolved cause and changed host RAM. No source workaround.
+M2 remains PARTIAL pending final review, preservation-incident disposition and
+explicit bounded-coverage decision. No waiver or acceptance is inferred from
+continued implementation authorization. Nutrition,Workout,Progress,AI and
+Progress Review retain full thesis scope. See m2/WORKOUT_M2_COMPLETION_20261205.txt.
+
 ## Owner-authorized thesis and workflow reconciliation (2026-11-22)
 
 The owner confirmed supervisor-approved full thesis scope and approximately
@@ -274,3 +350,582 @@ independent in-chat review is separately recorded as REVIEWED, never controller
 ACCEPTED. No controller source or validation policy was changed to obtain that
 review. Continue product work within verified scope rather than relaunching the
 same quota-blocked audit repeatedly.
+
+
+## 2026-11-29 — Owner chốt bản cốt lõi đủ bốn module và Progress Review
+
+Đã đối chiếu HEAD cd3d1d0, đề cương DOCX được chủ dự án xác nhận đã duyệt và
+các quyết định phạm vi gần đây trước khi sửa tài liệu. Chỉ dẫn trực tiếp mới
+nhất giữ Nutrition, Workout, Progress và AI trong mục tiêu đồ án; Progress Review
+cùng owner/date range/goal phase và AI có xác nhận là điểm khác biệt trọng tâm.
+Tối ưu chức năng trong mỗi module, không biến Workout/Progress/AI thành mở rộng.
+
+Nutrition: tập món được phép/ghi lượng/tổng ngày. Workout: buổi/bài/kg/reps/sets/
+lịch sử/PR cơ bản. Progress: phase/cân nặng/một số đo/ảnh riêng tư/compare hai
+mốc. Review tổng hợp ba miền, ảnh và dữ liệu thiếu. AI READ dữ liệu thật, ANALYZE
+bản tổng hợp nghiệp vụ, ACT tiêu biểu preview → confirmation → backend execute;
+LLM không tự tính, kiểm quyền hay lưu. Giữ nguyên mọi gate an toàn/privacy/RLS/
+snapshot/provenance/catalog/review và idempotency/xác nhận đã duyệt.
+
+Wearable, Apple Health/Health Connect, barcode, nhà hàng, giáo án tự động,
+huấn luyện cá nhân, ảnh nâng cao và timelapse không là nghiệm thu chính. Không
+chờ 100 món để làm module khác; 40 reviewed/0 published không được hiểu thành
+quyền remote demo/import/publication. F03/F05/F06/F09/F12 có phần độ sâu giảm
+so với đề cương; owner đã chốt hướng, xác nhận GVHD về khác biệt học thuật chưa
+có. File DOCX gốc và lịch sử/receipt được giữ nguyên, không viết lại cho đẹp.
+
+Scope/PRODUCT_SPEC/PLAN/ACCEPTANCE/STATUS/CURRENT_STATE/board và README là bộ
+hiện hành có liên kết; phần trước đối chiếu được lưu nguyên sau ranh giới lịch
+sử. PLAN định nghĩa M0–M6; AC định nghĩa tiêu chí đo được, không là kết quả đã đạt.
+Khung 13 tuần từ 30/11 đến 28/02, 18–22 giờ/tuần, M6 hai tuần và buffer một
+tuần là giả định, chỉ phù hợp hạn cuối tháng 2. Deadline/capacity, điều chỉnh với
+GVHD, hợp đồng snapshot/ngày, dữ liệu demo, PR/phase/số đo/ACT và protocol đánh
+giá là Q1–Q6; không tự chốt thuật toán hay hứa ngày hoàn thành.
+
+Đợt này chỉ sửa tài liệu: không thực thi tác vụ app/DB/Android/catalog/AI runner,
+không đổi controller/dependency/config/runtime/remote, không commit/push/PR/merge.
+Các kết quả test/runtime đã ghi trước đây giữ đúng phạm vi và thời điểm; không
+đổi trạng thái NEEDS_FIX/BLOCKED thành ACCEPTED qua việc lập roadmap.
+
+
+## 2026-11-29 — Tiếp tục M1 bằng màn đọc có trạng thái an toàn
+
+Owner yêu cầu tiếp tục hoàn thiện app theo kế hoạch. Repo có 9 file kế hoạch
+chưa commit; giữ nguyên, không reset/stash/stage/commit hay bypass runner gate.
+Thực hiện slice UI/provider đọc Today/Diary bằng reader đã REVIEWED, source
+production mặc định null đến khi live schema/quyền được xác minh. Không dùng
+fixture hoặc owner pilot thay cho dữ liệu tài khoản thật; không nối đường ghi.
+
+Nghe raw auth để xóa dữ liệu trước khi profile mới resolve, dùng identity/request
+để chặn A→B→A/date/refresh/timeout đến muộn. Năm check đạt với 361 tests, phiên
+phản biện độc lập riêng PASS. Preview bên ngoài repo có nhãn KIỂM THỬ; không
+là nghiệm thu RLS/native hay sự kiện controller ACCEPTED. M0/M1 vẫn PARTIAL.
+Không thay quyết định scope, hợp đồng food/snapshot/ngày, catalog, schema,
+dependencies, config hoặc controller. Cần login Supabase để làm metadata và
+adapter tiếp; thao tác ghi còn chờ Q3/Q4. Chưa commit/push/PR/merge.
+
+
+## 2026-11-29 — Nối đọc Supabase sau đối chiếu metadata giới hạn
+
+Owner đã đăng nhập Dashboard và yêu cầu tiếp tục. Ba SELECT catalog xác nhận
+đúng noura-dev/PG17.11, 11 bảng bật RLS, projection nhật ký/PK và SELECT own phù
+hợp; không suy ra toàn bộ migration/RPC hay nghiệm thu hai tài khoản đã đạt.
+Biên bản mới và báo cáo NUTRITION_DIARY_LIVE_READ_20261129 lưu phạm vi rõ.
+
+Nối adapter đọc ở main.dart, cùng client app, không chuyển phiên/token từ admin.
+Source factory theo từng tải; trang logic dùng một phản hồi đầy đủ, exact count,
+giới hạn 2000, numeric::text. Thiếu/cắt dữ liệu phải lỗi thay vì tổng thiếu; không
+đổi server cap/schema/RPC. Session identity và controller chặn kết quả cũ. SDK
+có thể retry GET, timeout bỏ kết quả chứ không cam kết hủy HTTP đang chạy.
+
+381 tests/format/analyze/Web build PASS, phản biện độc lập PASS; đây là REVIEWED,
+không là CLI ACCEPTED. M0/M1 PARTIAL, cần app-user/native/A-B và Q3/Q4 trước ghi.
+Giữ nguyên scope bốn module, tài liệu lịch sử/receipt, mọi thay đổi chưa commit.
+Không mutation Supabase, catalog/device/config/dependency/controller hoặc Git
+stage/commit/push/PR/merge; kiểm tra config chỉ boolean, không ghi khóa.
+
+
+## 2026-11-29 — Q3 đã chốt, Q4 development 6 món được duyệt và áp dụng
+
+Owner đồng ý app chính theo FOOD_LOGGING_SPEC/Supabase đã duyệt: ngày local
+hôm nay tới 365 ngày trước, UTC envelope ở server; lịch sử cộng snapshot đã lưu,
+sửa món/lượng tạo snapshot mới từ nguồn đang chọn. Pilot SQLite giữ hợp đồng
+riêng, không dùng sai khác pilot để âm thầm sửa SQL. Owner có hai tài khoản thử
+và dữ liệu thử được phép; thông tin đăng nhập vẫn do owner nhập trong app.
+
+Owner duyệt chính sách gram-only và publication/import riêng sáu món cho
+noura-dev, ô gram để trống, không alias/portion mới và canonical40 giữ nguyên.
+FOOD_CATALOG_M1_GRAM_ONLY_V1 ghi giới hạn chính sách có phiên bản. Snapshot
+import_ready/published riêng qua validator RELEASE READY (0errors/3soft-target
+warnings), kiểm token/digest/source và hai phiên kiểm artifact. SQL compact
+SHA256 83135f9c80a84aa826db463cd1f0eff2ca2d9d800f51ef31a4f9718ffba0143c
+đã đối chiếu cả input và clipboard editor trước chạy trên đúng project.
+
+Giao dịch kiểm trusted admin/PG17/RLS/catalog rỗng dưới khóa; INSERT đúng6 và
+so toàn bộ21cột trước COMMIT. SELECT mới sau commit cho catalog6/published6,
+alias0/portion0/RLStrue, digest1018cdd9c67307fbffc2ce1a80e6b94b. Không đổi
+schema/grants/RLS hoặc dữ liệu user. Evidence tại docs/ai/evidence/m1-dev-catalog-6.
+Không coi phê duyệt/import hay APK mở Welcome là nghiệm thu M0/M1; còn phiên
+app/luồng ghi/restart/quyền A-B. Không commit/push/PR/merge.
+
+## 2026-11-30 — Đường ghi Nutrition Android và sửa auth replay
+
+Nối search/nguồn/preview-confirm/log trong app chính; SQLite pending command
+riêng lưu owner/key/payload trước gửi, không tự retry mutation. Ambiguous retry
+giữ cùng key/payload; bearer request được pin theo phiên đã chụp. Web/platform
+chưa có durable pending store chặn ghi rõ ràng, không hạ an toàn để mở demo.
+Không tạo UI sửa/xóa/món riêng trong slice này. Nguồn catalog chỉ gắn cho loại
+catalog; UUID trùng giữa bảng riêng và công khai không được gắn nhầm provenance.
+
+Auth gateway giữ một broadcast stream chung cho lần subscribe muộn, tránh SDK
+replay login cũ khiến Today/Add kẹt chờ profile. Regression SDK thật tái hiện
+before-fix fail và after-fix pass; thêm trường hợp bootstrap lại/chuyển user.
+416 tests, format/analyze/Web/Android build và source review14files PASS; đây
+là REVIEWED riêng, không thay verdict BLOCKED lịch sử của auditCLI/controller.
+
+APKdebug x86_64 version4003 cùng chữ ký4002, giữ firstInstallTime. Native A tìm
+uc ga/chọn c01, gram trống, nhập123.4567g/Bữa1/ngày30-11 rồi xác nhận1lần;
+Today/Diary1log138.3kcal,27.8protein,0.0carb,2.4fat; app restart và cold boot/
+update4003 giữ phiên/số liệu. Không wipe/uninstall/reset app data. Snapshot cũ
+của emulator từng khôi phục APKversion1, nên kiểm lại bằng cold boot không nạp
+snapshot. Đây là cách kiểm chứng, không đổi dependency/toolchain hoặc privacy.
+
+M0/M1 vẫn PARTIAL: đã đăng xuất A chuẩn bị owner đăng nhập B; quyền A/B, exact
+snapshot và các ca backend còn thiếu phải được ghi đúng cấp bằng chứng ở
+M0_M1_NUTRITION_RUNTIME_20261130.md. Không xuất token/password/UUIDowner; log và
+ảnh fixture tổng hợp ở LocalAppData. Không migration/schema/grants/RLSchange,
+không đổi canonical40/đề cương/workflowcontroller, không commit/push/PR/merge.
+
+## 2026-11-30 — Đóng M0/M1 coreAndroid/dev6 qua phản biện cuối
+
+Verdict độc lập PASS_CORE_DEV_ANDROID, không finding chặn mốc. AC-N1–N3 và phần
+an toàn/nềnAndroid liên quan đủ bằng chứng kết hợp unit/widget/SDK, native thật
+A→B→A/restart/coldboot/update, exactDB, RLS và rollback probes. Phản biện yêu
+cầu thêm alias dương tính/snapshot sau đổi nguồn; v3 đã PASS, explicit edit mới
+resnapshot theoQ3; postflight món/alias/receipts đều absent. V2 replay/conflict/
+stale/private-source và cleanup cũng PASS. Lượt lỗi rawMD5/CRLF trước ghi giữ
+nguyên, không relabel; mọi lib/test vẫn đúng nguồn416tests/installedAPK4003.
+
+Đánh dấu M0/M1 ACCEPTED trên board với scope coreAndroid/dev6/noura-dev; không
+phải production, Webwrite hoặc hoàn thành đồ án/AC xuyên module. Giữ các receipt
+PARTIAL/candidate trước verdict và review lịch sử. Acceptance mới tại
+docs/ai/evidence/m0-m1-runtime-20261130.acceptance.json; reviewerartifact có hash
+riêng. WorkflowCLI BLOCKED lịch sử không đổi. M2–M6 vẫn kế hoạch; tiếp theoM2
+Workout và hợp đồngQ5, không tự mở rộng catalog hay bỏ module/gate. Không
+stage/commit/push/PR/merge; không schema/migration/RLS/grants/dependency/controllerchange.
+
+
+## 2026-12-02 — M2 Workout Q5 and isolated domain slice
+
+Owner approved Q5-W1..W5 and the small curated exercise-list approach. See
+`m2/handoff/Q5_OWNER_DECISION_20261202.txt` and `m2/WORKOUT_DOMAIN_20261202.txt`.
+Direct implementation was authorized after independent snapshot/clone verification.
+Work occurs only in the M2 clone; no workflow runner acceptance, clean checkpoint,
+Git publication or database apply is inferred. Deterministic domain and raw-input
+validation precede UI and server integration. M2 runtime acceptance remains open.
+
+
+## 2026-12-02 — Workout standalone application state and command boundary
+
+Implement controller behind injected gateway/durable-store contracts before
+production wiring. Persist pending command before network; compare full replay
+envelope (contract/target/expected version/payload). Unknown responses lock edits
+and retain same command; successful receipt with cleanup failure retries cleanup
+only. Epoch isolation handles A-B-A, and gateway must pin the captured session.
+Partial drafts are distinct from normalized completed domain sessions. Technical
+interfaces are proposals for later adapter/backend review; no DB apply, real
+durability, app-auth binding, native acceptance or runner acceptance inferred.
+See m2/WORKOUT_SESSION_CONTROLLER_20261202.txt.
+
+
+## 2026-12-02 — Separate Workout pending database and strict storage v1
+
+Use Android app-private noura_pending_workout_writes_v1.db separately from all
+Nutrition/pilot data. Persist owner/key/full canonical envelope before network,
+transactional insert-or-identical and compare-clear, strict versioned codec.
+Explicit onConfigure version/schema guard prevents implicit sqflite downgrade
+or use of unrelated/unversioned data; corruption never triggers automatic reset.
+Host file-backed SQLite tests are not native acceptance or proof of encryption.
+Backend proposal still needs server warning confirmation and catalog freshness
+contracts; no real gateway wiring or schema apply is authorized by this slice.
+
+
+## 2026-12-02 — Workout client wire v2 and preserved pending payload v1
+
+Add catalog revision and server-confirmation metadata bound to owner/key/whole
+command/warning signature. Default controller requires confirmed gateway and a
+new explicit confirmation after server preview. Local-only path is annotated
+forTesting and confined to legacy tests. Pending payload2 decodes1 without
+rewriting; physical SQLite schema remains1. Old no-confirmation pending is blocked
+for authenticated reconciliation, not reset. TTL5min/skew30s is a versioned
+technical client policy for server review, not new medical/business approval.
+No backend proof/signing, remote metadata survey, app wiring or DB apply occurs.
+See m2/WORKOUT_SERVER_PREVIEW_V2_20261202.txt and backend contract v0.2.
+
+## 2026-12-03 — Workout foundation stays a non-applied proposal
+
+Prepare seven empty tables with explicit client privilege revocation, owner/catalog
+SELECT policies and private preview/receipt storage outside automatic migrations.
+No RPC, seed or database apply. Cross-row business rules and exact raw precision
+remain future transactional executor responsibilities; static tests cannot prove
+PostgreSQL syntax or RLS. Remote metadata preflight, disposable SQL validation,
+independent review and exact-hash apply authorization remain gates. Dashboard
+recovered: two metadata-only SELECTs verified dev identity/prerequisites, absent
+Workout objects and baseline Nutrition policy/ACL metadata. This does not verify
+the proposed DDL or runtime isolation. Exact executed queries/results retained. See
+m2/WORKOUT_BACKEND_FOUNDATION_20261203.txt.
+
+## 2026-12-03 — Isolated PostgreSQL foundation execution, simulated auth only
+
+Validate unchanged foundation in a new portable PostgreSQL 17.12 cluster outside
+the repo, with loopback/SCRAM and synthetic auth.uid/profiles/claims. Exercise
+atomic rollback, broad default ACL revocation, owner isolation and constraints;
+retain 209-check result and stop the server. No remote apply or catalog seed.
+This is not the remote 17.11 patch, a full Supabase stack, real JWT/API proof or
+independent review. Keep raw precision and cross-row rules as future executor
+requirements. A separate reviewer packet describes the next review gate.
+See m2/WORKOUT_FOUNDATION_POSTGRES_20261203.txt.
+
+## 2026-12-03 — Atomic completed-history publication and explicit exercise scope
+
+Add a standalone history controller with scope/snapshot/count/cursor binding and
+owner isolation, publishing rows/summary only after complete pagination. Defensive
+load bounds produce an explicit failure, not truncated all-time PR. Refresh and
+identity/filter changes clear prior totals; epochs discard stale responses.
+Extend deterministic summary with an optional stable exercise ID filter; PR math
+and Q5 grouping unchanged. Consistent server snapshots and complete nested rows
+remain backend responsibilities, not proven by typed echoes or fake gateways.
+No route, production adapter or database apply. Dashboard records M2 PARTIAL,
+not accepted. See m2/WORKOUT_HISTORY_20261203.txt.
+
+## 2026-12-03 — History UI component review and unambiguous widget keys
+
+Accept Antigravity history panel only after Codex reproduced/fixed duplicate PR
+keys for distinct valid hyphenated exercise/basis IDs. Use the full typed grouping
+record as ValueKey, not a delimiter-concatenated string. Add rendering regression;
+leave domain/controller and backend unchanged. Simplify missing-summary copy for
+users. Component review is not route/auth/native/backend acceptance. See
+m2/WORKOUT_HISTORY_PANEL_REVIEW_20261203.txt and final receipt.
+
+## 2026-12-03 — Workspace coordination before production composition
+
+Compose editor/history under matching complete-profile/session-lifecycle binding;
+mask both child data sets during transitions. Pending and cleanup lock navigation,
+restored commands never auto-send, and history refresh follows receipt+queue clear.
+Re-read queue before a new session; require explicit unsaved-discard and current
+conflict reload. Workspace owns child controllers, not the store. Expose a read-only
+session-controller capability getter to reject its local-only testing constructor.
+Binding models/fake server plus real host SQLite lifecycle tests do not establish
+SDK/JWT/app/native integration. No route/provider/backend apply. See
+m2/WORKOUT_WORKSPACE_20261203.txt and adjacent receipt.
+
+## 2026-12-03 — Public SDK auth events and request-scoped credentials
+
+Add a Workout-only SDK v2 source that waits for a matching public auth event,
+preserves a local identity across same-lifecycle refresh and exposes a pinned
+request lease. Parsed sub/session_id/exp are lifecycle hints, never signature,
+profile or authorization proof. Expiry/recovery/error/closed-stream fail closed;
+SDK client ownership remains with the app. Do not modify shared Nutrition/auth
+flows or upgrade v2. Profile/provider/route and real gateway composition remain
+separate gates; unsigned loopback SDK tests are not live JWT/API acceptance.
+See m2/WORKOUT_SDK_SESSION_20261203.txt and receipt.
+
+## 2026-12-03 — Workspace frame review follows coordinator action availability
+
+Frame read-only presentation must follow !state.canNavigate as well as specific
+busy/pending phases. Session-level queue restoration during begin() can occur
+inside a globally ready workspace; show queue-check progress and block editor
+interaction until it resolves. Regression failed before and passes after fix.
+Frame delegates full editor content and owns no controller/backend lifecycle.
+See m2/WORKOUT_WORKSPACE_FRAME_REVIEW_20261203.txt; M2 remains PARTIAL.
+
+## 2026-12-03 — Central draft operations and application-prepared row fields
+
+Keep ID generation, catalog snapshots/side checks and50/100/500 add/duplicate
+limits in application helpers; never recalculate in UI. Prepare immutable field
+validation in workspace listener. New blank working row starts unperformed (UI
+default only); duplicates preserve raw text/flags. Buffer removal is not persisted
+delete or implicit demotion. Creation needs explicit date/zone and injected UTC
+clock/secure ID factory; old unchanged date still editable. Pending/auth/preview
+guards remain. Real adapters/server must enforce all rules independently. No
+catalog provisioning/route/backend apply. See m2/WORKOUT_EDITOR_ACTIONS_20261203.txt.
+
+
+03/12/2026 — Session editor body review: preserve incoming production panel;
+caller owns workspace lifecycle, date/zone and authorized catalog. Owned dialog
+routes must not dismiss unrelated routes. Additional removal-time test is a
+verification probe, not evidence of a fixed production defect. Component-local
+review does not accept route/provider/backend/native integration or M2.
+
+
+03/12/2026 — WorkoutWorkspaceView composes the reviewed frame/editor with one
+caller-owned controller and owns scrolling/UI progress only. Host resolves
+explicit date/zone synchronously at new-session click; application owns clock,
+IDs and validation. Coalesce queue-check clicks and mask stale owner results.
+No production router/provider/gateway or database apply implied.
+
+
+04/12/2026 — Workout host exclusively binds caller-owned workspace from SDK
+identity + complete profile; fresh protected context must match exact request
+lease and generation. Missing context/date/catalog infrastructure stays locked.
+Riverpod follows actual auth notifier and owns SDK source, not shared client or
+workspace/store. Local lifecycle context is not server authorization evidence.
+No profile timezone schema or provisioning decision inferred; production loader,
+route and backend/native acceptance remain open.
+
+
+04/12/2026 — Context SELECT adapter pins a lease per isolated REST load, reads
+owner profile + joined exact-count catalog + profile recheck, and rejects partial
+results. Three reads are not a serializable global snapshot or write authority.
+Timezone source remains an explicit injected binding: owner choice per-session
+versus persisted default is OPEN; neither is approved by adding adapter code.
+No historical relabeling, schema apply or default production configuration.
+
+
+04/12/2026 — OWNER APPROVED: “chốt mặc định theo tài khoản, tiếp tục đi”.
+Workout uses an account default for new sessions; saved session date/zone stays
+unchanged. Missing default requires explicit choice, no automatic zone. This
+supersedes OPEN source selection in the earlier context contract. Proposed private
+preference table/CAS RPCs and adapter are implemented locally, not applied or
+independently reviewed. Fresh per-creation lookup/settings UI still to wire.
+Business choice does not approve unreviewed SQL deployment or M2 acceptance.
+
+
+04/12/2026 — Settings are independent of workspace buffers. Explicit Save only;
+uncertain/conflict requires read reconciliation and a new selection/action, no
+automatic resend. Verify profile/generation/lease after state notifications before
+dispatch. Connected new-session creation always reads fresh account default with
+async context/scope guards; no fallback to cached zone and no host reset on save.
+UI task prepared for manual Antigravity relay, not implementation/acceptance.
+
+
+04/12/2026 — Timezone settings panel actions bind to exact rendered state and
+observed controller, require mounted/current lifecycle, and reject queued stale
+actions after choice/account changes or unmount. Provider-connected settings entry
+is independent of host readiness and preserves existing draft. No route/startup
+or database deployment/acceptance implied. See panel review receipt.
+
+
+04/12/2026 — Client local-day validation uses a short server-IANA witness, not
+device local date or fixed UTC offset. Nonce-bound read response, conservative
+request-elapsed validity, lease/scope binding and no stale/expired fallback.
+Use one resolver in context/workspace/session factories; async refresh before
+creation/preview. Calendar lookup may invalidate auth synchronously: preview
+publication is guarded against old generation/draft resurrection. New read-only
+SQL remains proposal, not deployment or live acceptance.
+
+
+## M2 product wiring and complete read snapshots (2026-12-04)
+
+The owner requested the next three areas and an open planning dashboard. Startup
+now supplies public configuration to Workout providers; /workout and
+/workout/settings join the existing auth redirect, reached from Profile without
+removing Nutrition, Progress, AI or Progress Review scope. Account-default
+creation and stored-draft date selection share the server calendar resolver.
+Timezone choices are exact IANA IDs returned by the protected server options RPC;
+none is selected automatically. The SQL remains an unapplied proposal.
+
+History is one complete nested SQL-statement snapshot, bounded at1000 sessions,
+then sliced in memory with identity/scope binding and a one-minute lifetime.
+No partial-page PR/volume or fabricated snapshot/count is published. Reads use
+SECURITY INVOKER and existing RLS, with no DML grant or catalog seed. Client
+transport tests and local PostgreSQL role fixtures are distinct evidence.
+
+Product writes remain explicitly unavailable: both editor save actions are
+locked and the concrete read adapter cannot execute any write RPC. It never
+classifies a local failure as a known remote rejection that could clear a pending
+command. Preview/execute/reconciliation still need implementation and independent
+review. This is a bounded read/integration slice, not an approved writer or M2.
+
+Read-only noura-dev metadata and public-key HTTP readiness probes confirmed no
+Workout tables/RPCs and404/PGRST202 on the two new read RPC names. No database
+apply was attempted. Android compile uses installed tools and a public-only
+external config; it does not install over the accepted M0/M1 app, claim native
+queue/runtime proof or waive real JWT/PostgREST/AC-W1–W3. See the source-bound
+WORKOUT_PRODUCT_WIRING_20261204 receipt and independent review request.
+
+
+## M2 protected writer and read-only legacy reconciliation (2026-12-04)
+
+Implement the existing v2 contract as an unapplied writer proposal. Public
+wrappers are SECURITY INVOKER; a narrow private definer derives auth.uid and a
+live auth.sessions row from server claims, locks profile/session rows, and owns
+all mutations. An owner-scoped advisory transaction lock serializes keys; catalog
+SHARE locks and session version checks guard execution. Client table DML remains
+denied. Auth verification at the actual Data API remains a separate acceptance
+gate; local roles/claims cannot prove signatures or remote policy behavior.
+
+Preview writes protected operational challenge metadata only. Proof is bound to
+the exact envelope, owner/key and deterministic warning signature, at most5min.
+An exact immutable receipt is checked before dynamic expiry/catalog/date gates.
+Receipt stores a SHA256 digest of confirmation JSON, not its raw capability or
+any bearer/refresh token. Business replacement and receipt commit atomically.
+Only an exact typed bound known-not-applied response may clear a pending request;
+malformed/transport/auth errors remain ambiguous. No SDK mutation auto-retry.
+
+Add explicit read-only legacy receipt lookup. An absent/malformed/foreign result
+preserves the exact pending row and does not authorize migration or resending.
+An applied exact receipt may clean only its owner/key. Unknown historical receipt
+formats stay blocked. No automatic legacy lookup button/reset/resend is added.
+
+workoutWriteEnabledProvider defaults false; production UI and workspace stay on
+the read-only path until independent review and separately approved deployment.
+No compile flag, account preference or successful local test silently enables it.
+Independent review is PENDING: author self-review and prepared review packet are
+not an independent verdict. The user still relays work/results manually; no
+Antigravity task or another chat was dispatched. See WORKOUT_WRITER_20261204.
+
+
+## M2 writer external review findings F1/F2 (2026-12-04)
+
+Accepted WORKOUT_WRITER_REVALIDATION_REVIEW_20261204 verdict BLOCKED after
+verifying its report hash,19 recorded source hash entries and37 evidence hashes.
+Its disclosed prior-review context is retained; this is not called a blind review.
+Both original independent and revalidation report/receipt pairs remain immutable.
+Passing857 Flutter/99 SQL checks did not cover these two counterexamples.
+
+F1: preserve absolute session deadline semantics at authorization checks. Recheck
+live owner/session/profile after the owner advisory lock, after validation locks,
+and immediately before business DML. Keep SHARE locks and never classify auth
+failure as known-not-applied. This does not promise transaction COMMIT before a
+session deadline. New tests observe an actual lock wait while initially valid,
+then expiry during owner/catalog/session contention,42501 and no mutation/receipt.
+
+F2: allowlist exact stored representations before unwrap: v1 saved-only snapshot;
+v2 saved+64-hex confirmation SHA256, with row contract version matching canonical
+envelope contract. Validate nested saved/draft/entry/set key sets. Unknown fields,
+shape,version or malformed digest fail closed without rewriting receipt. v1
+execution/rebinding is denied; compatibility remains read-only lookup. These are
+proposed local formats, not a claim about deployed historical server receipts.
+
+Successful execute/lookup responses now include explicit receipt_format and
+receipt_contract_version. SDK requires both and validates exact snapshot keys;
+old unversioned applied wire responses are unsupported and preserve pending.
+No physical table migration or silent historical migration is introduced. The
+new wire remains a revision to an unapplied proposal, requiring reviewer approval.
+
+Regression evidence includes old-source failures, new SQL-format fixtures through
+real SDK transport/controller+codec, known v1/v2 positive controls, unknown/mismatch/
+malformed/foreign/absent negatives and account-switch/double-click guards. Synthetic
+SQL claims and loopback HTTP do not prove real JWT/PostgREST or Android durability.
+Production gate remains false and all5 SQL remain unapplied pending re-review.
+
+
+## Workout writer re-review received — local scope only (2026-12-04)
+
+Independent re-review PASS_WRITER_LOCAL_ONLY closes F1/F2 only for the exact
+candidate source hashes. Intake verified all 59 referenced hash entries and
+reviewer result/log contents; this is evidence verification, not a new test run.
+The original BLOCKED reports remain immutable and valid for their old bytes.
+STATUS/board are intentionally updated after verification, so their old hashes
+remain historical snapshots; they do not assert the current docs are unchanged.
+M2 remains PARTIAL and workoutWriteEnabledProvider remains false. Local SQL
+checks and SDK loopback fixtures do not establish signed JWT/PostgREST or native
+Android acceptance. No new deployment permission follows from this review.
+Prepare a separately reviewable dev preflight/apply/test/cleanup plan with exact
+SQL hashes, catalog members/bases, accounts, rollback and postflight before asking
+for approval to mutate remote state. No apply/seed or automatic write-gate change.
+Evidence: m2/WORKOUT_WRITER_RE_REVIEW_20261204.txt and its receipt; intake:
+m2/WORKOUT_WRITER_RE_REVIEW_INTAKE_20261204.txt and its receipt.
+
+
+## Proposed Workout dev rollout package, not deployment approval (2026-12-04)
+
+Read-only remote metadata confirms noura-dev service17.11.0.003, SQL17.11,
+no Workout objects and eight existing migrations at2026-12-04T12:24:58.908697Z.
+The proposed D1 scope pins five independently reviewed SQL proposals and a
+four-exercise/four-basis catalog seed. Catalog members/bases remain proposals
+until owner approval; local140PG and878Flutter/Web checks do not approve data.
+Applying D1 exposes authenticated RPC capabilities to all eligible dev users,
+not only the proposed test accounts. The app save gate staysfalse; timezone
+settings may still save preferences after API deployment. No remote mutations
+or gate changes occurred. D2 real JWT tests/account binding and D3 Android
+installation/activation require separately scoped approval and runtime review.
+Five migrations commit separately; failure requires state reconciliation, not
+blind retry/drop/history repair. Test cleanup must retire resolved keys and
+preserve unresolved pending/receipts. No global cleanup or Nutrition changes.
+See m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.txt and deployment manifest.
+
+
+## Owner-approved D1 dev deployment executed (2026-12-04)
+
+Owner explicitly approved the concrete five pinned SQL proposals plus dev4
+catalog seed on noura-dev, keeping app save gatefalse. Applied through migration
+history; all five stored SQL hashes match inputs. Eight old migrations and old
+Nutrition/account metadata are unchanged. Seed4exercises/4bases exact; no user
+Workout rows/preferences or synthetic receipts were seeded. Calendar transport
+failure was reconciled as not applied before one controlled retry.
+This creates authenticated backend capabilities for all eligible dev profiles,
+not an account allowlist. App timezone settings may now save preferences. D1
+does not approve D2 signed JWT/account writes, Android installation or gate
+activation. Self postflight is not independent acceptance; M2 remainsPARTIAL.
+Local migration files remain unchanged while remote history has13entries;
+review sync separately before any CLI db push/pull/repair. Preserve historical
+DRAFT manifests/receipts byte-for-byte; the new deployment receipt records
+approval/execution. No code, dependencies, Git index or original repo changes.
+Evidence: m2/WORKOUT_DEV_D1_APPLY_20261204.txt and .receipt.json; independent
+read-only request: m2/WORKOUT_DEV_D1_REVIEW_REQUEST_20261204.txt.
+
+
+## D2/D3 runtime approved; new dedicated test accounts selected (2026-12-04)
+
+Owner approved D2/D3 after PASS_D1_DEV_POSTFLIGHT_ONLY, then selected
+Asia/Ho_Chi_Minh for test account defaults. Existing supplied login failed
+with AuthApiException/400/invalid_credentials before any profile or Workout
+write. Credentials were consumed only in a child process environment and
+cleared; no password/token stored in code, account binding, report or logs.
+Owner chose two NEW M2 test accounts through the normal registration flow.
+Owned email verification and complete profiles must precede immutable
+project+UID+run binding; no Auth Admin, fake claims or auth.sessions seeding.
+The read-only binding utility and loopback collector do not enable any product
+write provider. Only noncredential run scope may reach the collector; unknown
+fields/credential keys and replacing a frozen owner are rejected.
+D3 remains dependent on a passing bounded D2 runtime and reviewed, source-bound
+DEV/account activation. Keep the accepted Android4003 app/data intact; no APK
+install, data clear, account reset or production gate activation has occurred.
+Approval is recorded and is not pending again; the current dependency is valid
+new test accounts/verification, not another D2/D3 permission request.
+See m2/WORKOUT_D2_D3_RUNTIME_20261204.txt and receipt. M2 remains PARTIAL.
+
+Owner subsequently could not access email and explicitly requested inspecting
+existing Supabase Authentication accounts for reuse. Read only id/email/confirmed/
+created metadata on noura-dev; five accounts exist, four email-confirmed, including
+the supplied A/B addresses. No password hash, token, auth.sessions or Auth setting
+was read/changed. Confirmed email is not proof of password/profile readiness;
+no additional password attempts against other candidates or account reset.
+The latest dependency is a successful normal login and explicit test-pair binding,
+not necessarily new-account email verification. No account is silently designated
+as disposable M2 data, and no existing Nutrition record is touched.
+
+## M2 D2 real JWT and isolated D3 candidate — 2026-12-04
+
+Owner-approved existing accounts replace the initially proposed new accounts:
+bind the verified A/B UIDs and preserve all pre-existing profile/Nutrition data.
+PASS_D2_CORE_JWT_API is bounded to recorded runtime cases, not full auth-setting
+semantics, Android acceptance or M2 completion. Retain interrupted r2/r3 evidence
+and exact test UUIDs/receipts; reconcile committed preference without resending.
+Keep normal product write provider false. Separate main_workout_dev entry uses
+debug/Android/exact DEV/two verified owners/profile-complete activation and an
+isolated .workoutdev package. APK4006 is prepared/verified but not installed;
+deployment plan section7 requires separate device-install approval. Preserve4003.
+See m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt and receipt for source hashes,
+875 pass/19 conditional skips, remote metadata parity and remaining native cases.
+
+## M2 Android execution and recovery boundary — 2026-12-05
+
+The user approved isolated installation on Pixel_7 and continuation. A generated
+Flutter integration listener bypassed filename-only package isolation; failed
+downgrade installation triggered Flutter's uninstall fallback despite disabling
+final uninstall. This removed original4003. Preserve this incident in evidence.
+Backed up post-incident disk and restored the pre-turn default_boot checkpoint;
+original4003 binary hash/install metadata match, but full private-byte equality
+is unproved. No backend Nutrition/profile recovery mutation was performed.
+Build native APKs separately, inspect package/hash/version, then guarded adb
+install. Require explicit Gradle isolation for listener builds and reject a main
+package before device mutation. Do not use Flutter's automatic install fallback.
+Initialize the Workout auth host before attaching workspace UI listeners; the
+regression fails before and passes after. Native harness reads the mounted view.
+Bounded native AC/core, account switch, cold reopen and edge cases passed. A
+test-only decorator discarded a real committed response; native SQLite retained
+pending through logout/switch/cold boot and exact replay after real expiry cleared
+only the matching receipt. This is explicit injection, not proof of radio outage.
+ProductDEV4008 now uses the normal dev entry without test decorators/bridge;
+normal product gate remains false. Independent source/runtime/incident review
+and remaining coverage are required; M2 remains PARTIAL. See report05/12.
+
+
+## Runtime bridge F1 confirmation filter correction (2026-12-05)
+
+Owner authorized the next bounded repair after the D2/D3 review. Add recursive
+case-insensitive confirmation key rejection before every persistence route.
+Tests prove nested string/map/list rejection, unchanged prior bytes and positive
+native metadata compatibility. Preserve fail-before logs and historical review.
+The filter recognizes forbidden field names; it does not claim to identify all
+sensitive values under arbitrary names. No actual credential or remote mutation
+was used. Eleven Python tests and893Flutter tests passed,2live opt-ins skipped;
+format/analyze/Web passed. Only2Python source files changed; activation, APK,
+Dart/Gradle/SQL/Auth and test records remain untouched.
+F1 is FIXED_LOCAL_PENDING_RE_REVIEW; this author validation is not independent
+approval. The uninstall4003/checkpoint/private-byte limitation and M2PARTIAL
+status remain. See m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt/receipt and
+WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_REQUEST_20261205.txt.

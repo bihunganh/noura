@@ -1,0 +1,180 @@
+NOURA M2 — BÁO CÁO D3 ANDROID / HỒ SƠ REVIEW — 05/12/2026
+
+1. Kết luận hiện hành
+PASS_BOUNDED_D3_NATIVE_REVIEW_REQUIRED. D2 real JWT/API đã có55assertions PASS
+ở report04/12. D3 đã có4 lượt native: core, cold reopen, edge/pending, cold replay.
+Không tự nghiệm thu M2. M2 vẫn PARTIAL, cần review độc lập cả source/runtime và
+sự cố bảo toàn môi trường mô tả tại mục2. Không phải production/release acceptance.
+Các report/receipt04/12 được giữ nguyên làm lịch sử, không sửa verdict cũ.
+
+2. SỰ CỐ QUAN TRỌNG — phải đọc trước khi kết luận bảo toàn dữ liệu
+Trong lượt chạy integration test đầu, tôi dựa vào tên target để thêm suffix.
+Flutter thay target bằng listener.dart; APK thực sinh com.example.noura/version1,
+không phải .workoutdev. Runner cài xuống4003 bị Android từ chối downgrade rồi
+tự gọi adb uninstall bản cũ và retry. --no-uninstall chỉ chặn gỡ cuối test,
+KHÔNG chặn fallback khi install lỗi. Tôi đã dừng runner nhưng gỡ/cài đã xảy ra.
+Đây là sai sót thực thi của tôi; không được ghi lượt này là giữ nguyên4003 xuyên suốt.
+APK sai chưa launch (notLaunched=true), native test chưa vào start/binding,
+không có UUID/command D3 hay ghi Workout từ lần cài sai đó.
+
+Đã giữ bằng chứng package/version1 và sao lưu ảnh đĩa sau sự cố9,189,654,528byte
+trước phục hồi. Backup SHA256:
+0301341bf9ec04c33dddd2da5d7c751100dbc4fd28c514ade13415316ab40f38
+Đã phục hồi default_boot30/11/2026 22:37:36, chính checkpoint đã được nạp khi
+bắt đầu lượt này. 4003 trở lại cùng firstInstall09/09 00:49:53,
+lastUpdate30/11 21:51:24, signer[3b1e4253]. Đã pull APK binary để đối chiếu:
+C831BC407F0BFF3E89203935A7445655C564A9F88998482EC5E1610D535B095B,
+khớp APK4003 nghiệm thu. Không mở nội dung private app data/backup để lấy token.
+KHÔNG có phép so sánh toàn bộ private bytes trước/sau: chỉ xác minh checkpoint,
+package metadata và binary. Reviewer phải xem giới hạn phục hồi này; không suy
+ra đã chứng minh mọi dữ liệu cục bộ trước lượt đều bằng nhau.
+Không có câu lệnh sửa/xóa Nutrition/profile/backend cũ để phục hồi.
+
+3. Chặn tái diễn sự cố
+Gradle nhận property workoutDevelopment rõ ràng; không chỉ đoán filename.
+Target listener.dart thiếu isolation bị GradleException trước khi build app.
+Đã chạy negative regression: gradlew help -Ptarget=.../listener.dart bị chặn.
+Không chạy flutter test/drive trực tiếp lên Android nữa trong lượt này.
+Build APK riêng, kiểm aapt package/version + SHA256 rồi mới adb install -r.
+Script install_isolated_apk.ps1 chỉ nhận com.example.noura.workoutdev4006/7/8,
+đối chiếu original4003 trước/sau, không -d, uninstall, clear, fallback/retry.
+Đã dùng chính APK sai version1 làm negative regression: bị từ chối trước adb.
+Các install4007/4008 sau phục hồi đều giữ nguyên metadata4003 trong lần cài.
+
+4. Account, DEV binding và bí mật
+DEV duy nhất wuhxwgbhioooibquvbrt; owner đã duyệt cài Pixel_7/emulator-5554.
+A hunganh@example.com / 618d36e7-fbef-4ae2-91f4-48f05e3e9a1e.
+B hunganhz@gmail.com / 5effae06-c2c7-4d3a-b9fe-bec8f25ee050.
+Không khẳng định đây là account chưa dùng M0/M1; userb không được dùng ở D3.
+SDK signInWithPassword/getUser/profile là luồng thật, không set synthetic JWT.
+Credential chỉ ở env bộ nhớ của loopback bridge và SDK runtime, không compile
+vào APK/source/report. SDK giữ session bình thường trong storage app test riêng.
+Bridge chỉ127.0.0.1; journal cấm nested password/token/Authorization/confirmation
+fields, start/result bất biến chống chạy lại.8 Python tests gồm4 bridge cases.
+Bridge và adb reverse8898 đã đóng sau khi pending được đối soát.
+Run D3: 988cd882-b8b7-4bdc-bf7a-d8b3b657bcaf; manifest/journal giữ UUID/key trước confirm.
+
+5. Lỗi source và harness đã phát hiện, sửa, kiểm
+Native mở Workout đầu làm ListenableBuilder nhận notify trong child build.
+Root cause: WorkoutPage gắn workspace listener trước khi host được khởi tạo;
+constructor host clear/rebind workspace đồng bộ trong WorkoutConnectedHostPanel.
+Fix: watch host ở WorkoutPage trước khi gắn ListenableBuilder của workspace.
+Test composition bằng client/provider thật nhưng signed-out, không network:
+trước fix fail đúng 'setState() ... during build', sau fix PASS.
+Fixture SDK phải tạo/dispose trong tester.runAsync để không kẹt fake clock.
+Harness đọc autoDispose provider từ ngoài UI còn gặp NoSuchMethodError; đã đổi
+sang lấy controller từ WorkoutWorkspaceView đang hiển thị và chờ đúng widget.
+Không sửa/nâng Riverpod để che lỗi; không tuyên bố đã xác định lỗi thư viện.
+Thông báo WorkoutPage nay phản ánh gate DEV đang mở; normal app vẫn báo chưa mở.
+r1/r2 native failure giữ lại: chỉ xác minh loginA,0ID/0command/0business write.
+
+6. Native core — 19assertions trong seed-result
+App production host/providers, Android SQLite thật, adapter SDK thật.
+Tạo fixture bằng controller theo UUID đã journal; thao tác hoàn thành/xác nhận
+và sửa reps dùng widget thật trên Android. Không phải host widget test thay native.
+AC-W1: v1,5 working,2265.00kg·rep; warmup không cộng working.
+AC-W2: filter bench vẫn giữ snapshot2bài; bench3working/1865.00.
+AC-W3: nhập85x6 trên field UI -> v2/2350.00; bỏ đúng1squat40x5 -> v3,
+4working/2150.00. Queue clear đúng receipt sau từng save.
+Logout khóa gate; B không thấy fixture A; A→B→A mở lại đúngv3.
+Core session: 38d20b8e-b2a7-45d6-838d-81e700a99245.
+
+7. Cold boot lần1 — 5assertions trong verify-result
+Đóng process test, tắt/bật emulator với -no-snapshot-load -no-snapshot-save.
+Không reinstall/clear cho ca reopen. Package4007 và SQLite/auth storage còn.
+SDK tự restore A, getUser xác minh server, không gọi login trong pha verify.
+Mở đúng core UUID giữv3/4working/2150.00; không còn pending.
+Mapping adb reverse phải gắn lại sau boot; các lần chưa có mapping bị connection
+refused trước start/binding và không gửi command. Không coi đó là pass tự động.
+
+8. Native edge — 25assertions trong edge-result
+B positive writes: session chống đẩy riêng, load null, volume N/A, PR20reps.
+Session row trái25x12/phải25x10:2PR riêng,550.00kg·rep, không nhân đôi/gộp bên.
+Completed blank reps bị chặn; cùng dữ liệu lưu draft và reopen còn reps trống.
+Warning300.01kg/31reps có server review; cancel không tạo business session.
+Các ca này gọi production workspace/controller và render native UI; không
+khẳng định mọi field/cancel đều được nhập bằng thao tác tay.
+
+9. Pending, đổi account, cold boot và expiry thật
+Fault decorator CHỈ trong integration test: gọi SDK thật cho update title core,
+server trả successv4, decorator cố ý bỏ response trước khi controller nhận.
+Không phải đo mất sóng mạng thực. Controller chuyển ambiguous; SQLite giữ key
+40efed25-fa6f-4787-90f9-cecfeab62465.
+Server readback trước restart đã có receipt/v4. Logout A→B không xóa queue A;
+B không tải pending A; vềA restore đúng key và khóa tạo/sửa mới.
+Cold boot lần2 giữ pending thật; chờ wall clock, không sửa clock/Auth settings.
+Server xác nhận expired=true lúc 2026-12-05T02:56:44.527914+00:00; expires_at
+2026-12-05T02:56:44.022+00:00 trước khi UI thử lại.
+Nút retry native gửi đúng key/envelope/confirmation cũ; server trả replayv4,
+không mutation mới. Chỉ khi nhận exact receipt mới clear pending; giữ4working/
+2150.00. recover-result có6assertions PASS; native framework ghi All tests passed.
+Đã đo applied receipt replay sau expiry; chưa đo expired challenge CHƯA APPLY.
+
+10. Postflight server và retention
+Global DEV Workout hiện:5sessions/8entries/15sets/9receipts/12previews;
+catalog vẫn4exercises/4bases,2preferences. D2 fixture vẫnversion2.
+Core receipt snapshots v1..v4:2265.00→2350.00→2150.00→2150.00;
+v4 chỉ đổi title do fault test.3receipt cũ byte-structure JSON không đổi khi
+đọc lại. Retry sau cold boot không thêm parent/entry/set/receipt.
+B có2completed sessions +1partial draft mới; warning-cancel không có parent.
+UUID/key exact nằm seed/edge journal và final-native-postflight.raw.json.
+Giữ test records/receipts/defaults/catalog để review; không cleanup/delete/reset.
+Pending A đã settle; B native queue không có pending. Không dùng lại run/key này.
+Schema object inventory toàn bộ public/noura_* khớp independent D1: schemas,
+relations,functions; exact bodies/grants/migrations/catalog cũng khớp.
+Metadata Nutrition/profile không đổi; harness không gọi ghi hai module đó.
+Không xuất/so sánh toàn bộ user rows để suy dữ liệu thật đã được bảo toàn tuyệt đối.
+
+11. Artifact cuối đang cài
+com.example.noura.workoutdev4008, entry lib/main_workout_dev.dart, debug signer.
+SHA256 bb9dea82adc81372927a5480536213ee9a8a68ec8b2775e345ce185f5ebfc79f
+SignerSHA256 c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2.
+Đây là UI DEV bình thường, không entry integration/fault/bridge. Native tests
+dùng variants4007 core/edge; toàn bộ lib hiện hành được pin hashes để đối chiếu
+với4008. Không giả4006/4008 chính là binary harness4007.
+Normal lib/main.dart không truyền write policy, provider defaultfalse.
+EntryDEV chỉ debug Android/exact DEV/2UID/profile complete mới mở gate.
+Giữ default_boot30/11 làm checkpoint phục hồi, không ghi đè snapshot đó.
+Khi mở lại AVD cần Cold Boot/-no-snapshot-load để không nạp lại checkpoint cũ
+và làm mất trạng thái test mới khỏi phiên đang dùng.
+4003 hiện khớp binary/checkpoint và metadata như mục2; sau phục hồi không còn
+cài nhầm/gỡ/clear. Source repo gốc C:/dev/noura243file/head/index không đổi.
+
+12. Validation
+dart format --set-exit-if-changed . PASS; flutter analyze --no-pub PASS.
+flutter test --no-pub876pass/19conditional skips; skips không tính là PASS.
+Python8pass. Web build PASS; native harness4007 và productDEV4008 build PASS.
+apksigner verify PASS. Guard main-package/listener negative regressions PASS.
+Web có warning Wasm/CupertinoIcons; Android có Java native-access/SDK XML warning.
+Không nâng dependency/Flutter/Android tooling để xử lý warning.
+Không claim visual accuracy: Windows capture gặp crop ngoài monitor/no target;
+native widget actions/assertions không thay screenshot/reference review.
+
+13. File source/test thay đổi liên quan
+lib/main.dart
+lib/main_workout_dev.dart
+lib/dev/workout_dev_activation.dart
+lib/features/workout/presentation/workout_page.dart
+android/app/build.gradle.kts
+integration_test/workout_dev_native_test.dart
+test/features/workout/workout_page_composition_test.dart
+tools/workout_runtime/native_bridge.py
+tools/workout_runtime/test_native_bridge.py
+tools/workout_runtime/install_isolated_apk.ps1
+Thêm report/receipt/review-request05/12; cập nhật STATUS/DECISIONS/board.
+Không stage/commit/push/reset/checkout/stash; dirty tree kế thừa giữ lại.
+
+14. Việc reviewer cần chốt / giới hạn còn lại
+- Review incident và khả năng khôi phục checkpoint; chưa có private-byte proof.
+- Review activation/isolation/installer và composition fix với hashes mới.
+- Auth configured timebox/inactivity/single-session chưa đo, không chỉnh settings.
+- Chưa chạy mọi tổ hợp date365/366/future/retained-date,50entries/500sets,
+  100sets/exercise và mọi warning threshold trên native. Local/D2 evidence riêng.
+- Fixture2ID cùng nhãn vẫn local; không đổi catalog chỉ để tạo runtime fixture.
+- Legacy stored-v1 runtime chưa tạo giả để đủ test; network fault là injection
+  một response success, chưa phải toàn bộ mất mạng/malformed response matrix.
+- Chưa acceptance production, release, Web write hoặc toàn M2; không drop scope.
+
+Evidence directory: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261205-m2-d3-native-r3
+Report receipt: WORKOUT_D3_NATIVE_20261205.receipt.json
+Review request: WORKOUT_D2_D3_RUNTIME_REVIEW_REQUEST_20261205.txt

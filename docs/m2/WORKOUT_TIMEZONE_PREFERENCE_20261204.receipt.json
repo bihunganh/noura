@@ -1,0 +1,143 @@
+{
+  "status": "PASS_ACCOUNT_TIMEZONE_LOCAL_ONLY",
+  "recorded_at": "2026-12-03T17:52:58.507966+00:00",
+  "client_date": "2026-12-04 Asia/Saigon",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "business_decision": "Account-scoped default timezone approved by owner; remote apply not approved",
+  "source_sha256": {
+    "supabase/proposals/20261204000100_workout_timezone_preference.sql": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24",
+    "lib/features/workout/data/supabase_workout_timezone_gateway.dart": "e543c4f6fe44ab46391b2a079a6d399f3ba12f488830120007d08c05fba6bea1",
+    "test/features/workout/supabase_workout_timezone_gateway_test.dart": "dc1448d6d248957b63387ae511b4adf4e12c93c7f3500e9ad912e073d3db27fb",
+    "test/supabase/run_workout_timezone_postgres.py": "300638edfe77a84fb42e3d9b0a9d5a5b2738df4c97b2c8726dab9373e658bcc0",
+    "docs/m2/WORKOUT_TIMEZONE_OWNER_DECISION_20261204.txt": "b847365ecd4c698b36f2ee46c6f6146698d467cee351273c07cefb93857fcb06",
+    "docs/m2/WORKOUT_TIMEZONE_PREFERENCE_20261204.txt": "3f762d7ad709e4331324e4954ebd3f3e98dc4b73005e0e5f61fd7c04d8d3307d",
+    "docs/m2/WORKOUT_TIMEZONE_REVIEW_REQUEST_20261204.txt": "217f3368c1861826f98c49732bb09fe1a9436cfa081c10c029c60900c877c5ef",
+    "docs/STATUS.md": "b691ae69a15022b57af1898d77ef9c64069ebc047eee8b3e64f1eea174593cdf",
+    "docs/DECISIONS.md": "754e84c6a157da0c3f4865dfd0219ebcd6bedad32819d36af307e9030c55713e",
+    "docs/AI_PROJECT_BOARD.json": "184afadfca1ea678394542d9dba8da5d89ad83129fbf30f3533c993bc53e1e73"
+  },
+  "focused_tests": 18,
+  "full_tests": 734,
+  "checks": [
+    {
+      "name": "focused",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "test/features/workout/supabase_workout_timezone_gateway_test.dart",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 6.2
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.53
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ],
+      "exit_code": 0,
+      "seconds": 5.96
+    },
+    {
+      "name": "tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 77.29
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ],
+      "exit_code": 0,
+      "seconds": 76.06
+    }
+  ],
+  "postgres_checks": 67,
+  "postgres_result": {
+    "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-preference\\cluster-842433e7130f4865bb6df923950bee69\\result.json",
+    "sha256": "84b14ac0502c77121cf4d170541d0f9e2ef304ec1043724bfd955580a3abd632",
+    "server_stopped": true,
+    "postmaster_pid_absent": true,
+    "version": "postgres (PostgreSQL) 17.12",
+    "proposal_sha256": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24",
+    "remote_access": false,
+    "real_supabase_auth": false
+  },
+  "guards": {
+    "original_changed_paths": [],
+    "original_file_count": 398,
+    "original_status_matches": true,
+    "original_index_matches": true,
+    "clone_index_matches_before": true,
+    "clone_changed_intake_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "prior_workout_files_checked": 42,
+    "prior_workout_changed_files": [],
+    "clone_staged": [],
+    "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "original_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "branch": "feat/ai-workflow-v2",
+    "original_branch": "feat/ai-workflow-v2",
+    "foundation_sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783"
+  },
+  "logs": {
+    "analyze-initial.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-preference\\analyze-initial.log",
+      "sha256": "3446543104dc8188a4480d169c72b462b0ba9d64fd26a46bc95de99b44bf3f25"
+    },
+    "analyze.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-preference\\analyze.log",
+      "sha256": "899a180cee7386aed1dc81d70250c74b2a9953aa3d9b3b93d4a4dc0c1476478c"
+    },
+    "focused.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-preference\\focused.log",
+      "sha256": "85d01e402ac801e5f020f8e84fcc03c8f231bac8b704c5b91ade66c2a6aaf1e1"
+    },
+    "format.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-preference\\format.log",
+      "sha256": "c18b9201392b6ded98f3861f20ffe9111580618cd4bf65b44ba749df4c8b0290"
+    },
+    "tests.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-preference\\tests.log",
+      "sha256": "9f7f92b902ecae50b2a499f3cd5729c716e395b376b1fc3008e408f7904c2876"
+    },
+    "web-build.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-preference\\web-build.log",
+      "sha256": "1cbb7b1e6db6e6f897261fa3749a52554eff86fb2f039b576f9da11f0282b42e"
+    }
+  },
+  "limits": [
+    "Draft SQL only; no remote apply or catalog seed",
+    "Local PostgreSQL synthetic auth, SDK loopback; no real JWT/API/RLS acceptance",
+    "Settings UI/controller and fresh-default async creation hook not wired",
+    "Missing default requires explicit owner choice; no automatic zone",
+    "Saved session dates/zones and current unsaved editor must not be rewritten by preference change",
+    "Independent backend review remains open; packet prepared, not dispatched",
+    "No Git staging/commit/push/PR or original repository edits",
+    "M2 PARTIAL; full Nutrition/Workout/Progress/AI/Progress Review scope retained"
+  ]
+}

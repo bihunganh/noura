@@ -1,0 +1,12 @@
+{
+  "observed_at_utc": "2026-11-30T15:22:42.7741237+00:00",
+  "target": "Pixel_7 API36 APK4003",
+  "owner_label": "A",
+  "query": "khong co mon noura qa 20261130",
+  "visible_result_cards": 0,
+  "guidance": "Generic guidance remains visible: try another name if no results",
+  "no_error_banner": true,
+  "no_mutation": true,
+  "screenshot": "a-search-no-results.png",
+  "no_claim_of_dedicated_empty_label": true
+}

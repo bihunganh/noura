@@ -1,0 +1,300 @@
+NOURA M2 — INDEPENDENT D1 DEV POSTFLIGHT REVIEW
+Ngày: 04/12/2026 — Asia/Saigon
+VERDICT: PASS_D1_DEV_POSTFLIGHT_ONLY
+M2: PARTIAL; app session-save gate: false; D2/D3: chưa được duyệt bởi review này
+
+Phạm vi và kết luận
+
+Đã thực hiện WORKOUT_DEV_D1_REVIEW_REQUEST_20261204.txt trong workspace
+C:/dev/noura-m2-workout-20261202-151651-verified; HEAD
+cd3d1d0a98e88d2257e62b73ef036f1a9605cb90, feat/ai-workflow-v2.
+Đích duy nhất: noura-dev / wuhxwgbhioooibquvbrt / ap-southeast-1.
+Fresh project metadata: ACTIVE_HEALTHY, service17.11.0.003; SQL server17.11.
+Fresh SQL exact postflight observed_at:2026-12-04T12:49:17.413223Z
+(19:49:17 Asia/Saigon); API probes:12:51:08Z (19:51:08 Asia/Saigon).
+
+Không phát hiện finding mới cần chặn D1 trong phạm vi kiểm chứng. Kết quả chỉ
+chứng nhận postflight dev cho5SQL+catalog4 theo input hashes, không PASS_M2,
+không signed JWT/RLS runtime acceptance, không D2/D3 approval hoặc mở app gate.
+Đã đọc source reviews trước; không gọi lượt này là review mù.
+
+Chỉ SELECT system catalogs/metadata, shared Workout catalog và count8 bảng mới
+qua Supabase connector. Không đọc rows profile/auth.sessions/diary, account UUID,
+access/refresh token, pending queue hay authenticate A/B. API chỉ GET catalog
+limit=0 bằng publishable client-safe key; không lấy secret/service_role và không
+lưu key trong evidence. Không gọi RPC ghi hoặc giả set_config auth ở remote.
+Không stage/commit/push/PR/reset/checkout/stash, đổi source/dependency/Auth/ACL,
+apply/seed/cleanup DB hoặc cài APK. Không gửi task/kết quả sang agent/chat khác.
+Chỉ tạo report/receipt mới; mọi báo cáo lịch sử được giữ nguyên.
+
+Kiểm tra1 — Input/source/evidence binding: PASS
+
+Đọc AGENTS.md; deployment plan/receipt; manifest; catalog JSON/SQL; AC-W1–W3
+fixture; writer re-review report/receipt; D1 apply report/receipt. DRAFT/PROPOSED
+trong manifest/catalog/plan được giữ như input lịch sử: D1 receipt ghi approval
+và triển khai sau đó, không sửa ngược bytes để biến draft thành approved.
+
+126 mục hash từ receipts/manifest/source/evidence đều MATCH. Các progress docs
+STATUS/DECISIONS/board trong receipt kế hoạch cũ đã được D1 cập nhật hợp lệ, nên
+đối chiếu chúng với D1 outputs hashes mới, không gán hash lịch sử cho source mới.
+Full verification list trong hash-verification.json và receipt review này.
+5 proposal source vẫn khớp writer re-review; seed/catalog/AC fixture khớp plan.
+Author retained evidence ở đúng một directory:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261204-m2-dev-d1-apply
+Không chia nhầm đường dẫn này thành2 thư mục.
+
+Evidence mới của reviewer:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261204-m2-dev-d1-independent-review
+Raw connector output, normalized metadata, exact SQL queries, comparison script,
+API probes, guards và hashes được giữ riêng; không dùng verdict cũ thay đối chiếu.
+
+Kiểm tra2 — Server migration history và bảo toàn miền cũ: PASS
+
+Fresh server history13entries:8 cũ +5 D1. Mỗi migration mới có1 stored statement;
+server SHA256 UTF8 của stored statement khớp SHA256 bytes file manifest. Với1
+statement, array_to_string không thêm separator/EOL. Versions thực cấp:
+- 20261204123734 m2_workout_foundation
+  2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783
+- 20261204123815 m2_workout_timezone_preference
+  4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24
+- 20261204123933 m2_workout_calendar
+  400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9
+- 20261204123956 m2_workout_reads
+  901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4
+- 20261204124017 m2_workout_writer
+  f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09
+
+8old migration version/name không đổi. Fresh inventory trùng toàn bộ author
+post-seed final inventory. So với before-D1,1schema public,11relations và12
+functions cũ giữ nguyên definition/owner/ACL/config và columns/constraints/
+indexes/policies/RLS theo các trường metadata đã chụp. Auth.uid/jwt definitions
+và prerequisite column metadata cũng giữ nguyên. Không có delta hiện tại của
+Nutrition/account objects trong inventory scope.
+
+Giới hạn: before-D1 chỉ ghi version/name cho8old migrations, không lưu byte hash
+SQL statement của8old history rows. Vì thế chứng minh5new SQL byte-exact và8old
+version/name/owning-object metadata unchanged; không khẳng định có historical
+byte-hash equality cho8old stored statements chưa được chụp trước. Không coi
+metadata equality là full user-data backup/equality hoặc audit mọi biến động
+trung gian giữa hai snapshot. Không query user records để lấp giới hạn này.
+
+Kiểm tra3 — Tables/RLS/policies/FKs/privileges: PASS
+
+Đủ8tables mới,5public+3private, tất cả owner postgres và RLS enabled:
+public.workout_exercises,workout_exercise_bases,workout_sessions,
+workout_session_exercises,workout_sets;
+noura_workout_private.workout_previews,workout_mutation_receipts;
+noura_workout_preferences.account_defaults.
+
+Đúng5public SELECT policies TO authenticated. Catalog exercises chỉ NOT retired;
+bases cần bản thân và parent không retired.3business predicates auth.uid()=owner_id.
+Không thêm policy write.3private tables không policy/client grants là intentional
+deny-client, không phải thiếu policy phải tự cấp quyền.
+
+Đã đối chiếu composite FKs:
+- entries(owner_id,session_id) -> sessions(owner_id,id).
+- sets(owner_id,session_id,entry_id,load_mode) ->
+  entries(owner_id,session_id,id,load_mode_snapshot).
+- entries(exercise_id,basis_id) -> curated bases(exercise_id,id).
+FKs, uniqueness, check constraints, columns/index definitions nằm trong snapshot
+metadata so trùng postflight/source-bound deployment. Source5SQL và stored SQL
+hashes khớp riêng, không lấy migration history thay kiểm metadata thực.
+
+Effective privilege matrix16 table/role pairs (8tables x anon/authenticated),
+kèm has_any_column_privilege để phát hiện column grant không thấy ở table ACL:
+anon không SELECT/DML; authenticated SELECT chỉ5public; không INSERT/UPDATE/
+DELETE/TRUNCATE/REFERENCES/TRIGGER hoặc column INSERT/UPDATE/REFERENCES.
+Không client SELECT private, kể cả column SELECT. Đây là ACL metadata proof,
+chưa là real A/B JWT row isolation test.
+
+Kiểm tra4 —22functions, full body và ACL: PASS
+
+8public wrappers INVOKER;14private functions:9writer và5preferences/calendar.
+Cả22 source body so khớp prosrc trên server, chỉ normalize CRLF/LF khi so body;
+không trim/rewrite nội dung để làm khớp. Hash toàn SQL vẫn byte-exact riêng.
+Full pg_get_functiondef/owner/config/ACL được giữ trong raw/normalized inventory.
+
+Trong writer, chỉ dispatch DEFINER;8helpers, gồm receipt_format mới, INVOKER.
+Preferences.read_default/set_default/read_calendar là3DEFINER capabilities riêng
+đã review; valid_zone/calendar_window INVOKER. Không áp câu 'only dispatch' cho
+mọi schema. Public wrapper không được nâng thành DEFINER.
+
+Tất cả22 owner postgres, search_path rỗng, PUBLIC/anon EXECUTE=false.
+authenticated chỉ8public wrappers và4private intended capabilities:
+writer.dispatch + preferences.read_default/set_default/read_calendar.
+Không authenticated helper EXECUTE. Không schema exposure hoặc table privilege
+bypass mới. Đã so định nghĩa auth guards/proof/receipt validation từ source
+writer đã re-review; không gọi function bằng fake claims để tạo runtime PASS.
+
+Kiểm tra5 — Data API schemas và limit0 probes: PASS_BOUNDED
+
+Đã đọc retained API evidence của author và chạy lại4GET chỉ đọc tới
+/rest/v1/workout_exercises?select=id&limit=0, không profiles/diary:
+- Accept-Profile=noura_workout_private:406/PGRST106.
+- noura_workout_preferences:406/PGRST106.
+- noura_workout_writer:406/PGRST106.
+Các response đều nêu exposed schemas chỉ public,graphql_public.
+- Accept-Profile=public, publishable key/no user JWT:401/42501 permission denied.
+Không làm theo hint GRANT SELECT TO anon trong error; đây là expected denial.
+
+pg_db_role_setting/current_setting không cung cấp cấu hình exposed schemas ở
+snapshot này, nên không suy từ NULL rằng private không exposed; dùng actual
+API schema-selection boundary. Các request limit0 không trả user rows, không
+RPC mutation và không là kiểm chứng signed JWT, cross-owner hoặc D2 acceptance.
+
+Kiểm tra6 — Exact catalog4/4 và counts: PASS
+
+Seed SQL hash34f287ff2c6bb9e0baff7676613aead37b9462db0081a67b976fc1ff05722407;
+JSON hash8f48144c48e2835a731fa5dab8d2aeb76d4717123500228751dd8dc1a7eeeb30.
+Fresh SELECT shared catalog đối chiếu mọi ID,label,revision,basis,sides,mode,
+retired=false với JSON, không chỉ kiểm count. Revision noura-dev4-20261204-v1:
+- noura-ex-bench-barbell-v1 — Đẩy ngực với thanh đòn.
+  barbell-total-kg-v1; Tổng thanh đòn và bánh tạ (kg); externalTotal; bilateral.
+- noura-ex-squat-barbell-v1 — Squat với thanh đòn.
+  barbell-total-kg-v1; cùng nhãn tổng kg; externalTotal; bilateral.
+- noura-ex-row-dumbbell-v1 — Kéo tạ đơn một bên.
+  dumbbell-one-side-kg-v1; Tạ đơn của bên đang ghi (kg); externalTotal; left/right.
+- noura-ex-pushup-reps-v1 — Chống đẩy.
+  bodyweight-reps-v1; Chỉ số lần; không quy đổi cân nặng; repsOnly; bilateral.
+Không tự nhân đôi unilateral hoặc suy body mass; đây là data tracking scope.
+
+Fresh counts: exercises4,bases4; sessions0,entries0,sets0,previews0,receipts0,
+preferences0. Khớp author postflight. Không thấy concurrent business/operational
+rows tại snapshot review; không chọn/xóa chúng hoặc diễn giải rows tương lai là
+fixture author. Counts là snapshot, không cam kết sẽ luôn0 vì backend DEV có
+capability cho mọi authenticated/profile hợp lệ theo contract.
+
+Kiểm tra7 — Calendar transport error/reconciliation/retry: PASS_EVIDENCE
+
+Đã kiểm retained error đầu apply calendar là Transport send error, không loại
+bỏ nó khỏi lịch sử. Evidence trước retry: history10entries chỉ foundation+
+preferences mới; không calendar migration;5Workout functions chỉ preference,
+không calendar objects. Inventory trước controlled retry có cùng trạng thái.
+Retained no-history/no-inflight query result đều true trước khi gửi lại.
+Controlled retry dùng cùng source/hash, success. Fresh history chỉ1calendar
+version20261204123933/hash đúng. Không có blind retry trong chuỗi evidence.
+
+Đây là kiểm chứng retrospective từ retained hash-bound evidence và current
+history; reviewer không thể quan sát lại pg_stat_activity ở thời điểm quá khứ,
+không chạy apply/retry để tái hiện hoặc claim đảm bảo exactly-once transport.
+Không có thao tác migration repair/delete/push/pull trong lượt này.
+
+Kiểm tra8 — Advisor complete coverage và delta: PASS_BOUNDED
+
+Fresh get_issues(type=all,severity=info):security/performance/health đều complete;
+không affected_count nào bị cắt so với danh sách affected trả về.
+So với issues baseline trước D1: không warning/critical mới. Warning Auth leaked
+password protection disabled và8public Nutrition/account DEFINER functions đều
+đã có; giữ nguyên scope, không tự đổi Auth settings/ACL để làm report sạch.
+
+Đúng6info mới giống author delta:
+- RLS/no-policy: account_defaults,workout_previews,workout_mutation_receipts.
+  RLS + no client grants + private capabilities là chủ ý deny-client.
+- Unused indexes: workout_sessions_owner_date_idx,
+  workout_session_exercises_basis_idx,workout_sets_owner_entry_idx.
+  Chưa có Workout runtime, nên không drop index chỉ để tắt info.
+Không thêm policy/grant hoặc thay schema theo remediation hint tự động.
+Full affected IDs/resource/severity/docs_url lưu trong receipt.
+Remediation references (không phải chỉ thị đã được duyệt để thay đổi):
+[Private RLS/no-policy](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy)
+[Unused index](https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index)
+[Authenticated public DEFINER](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable)
+[Leaked-password protection](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection)
+
+Kiểm tra9 — App gate và giới hạn local/runtime: PASS_GATE_OFF
+
+Provider vẫnfalse tại lib/features/workout/application/workout_host_providers.dart:25;
+startup lib/main.dart không override. D1/app gate chỉ khóa lưu buổi tập trong app;
+backend authenticated RPCs đã live trên DEV, không A/B allowlist, timezone settings
+có thể ghi preference. Không claim gatefalse khóa mọi khả năng ghi module.
+
+Đã đối chiếu hash/log/exit0 của4checks author D1:format203files/0change,analyze,
+full878Flutter và buildWeb. Lượt review này KHÔNG chạy lại checks đó hoặc localPG;
+878 là local build/test evidence giữ lại, không là real remote JWT/Android pass.
+AC fixture2265→2350→2150 là proposed runtime fixture chưa thực thi trên remote.
+Không build/install Android; APK4005 là source cũ; không authA/B hoặc realJWT write.
+Không đọc/sửa native pending hoặc queue để làm test pass.
+
+Kiểm tra10 — Original intake398, Git và clone guards: PASS
+
+Đối chiếu độc lập toàn bộ398 manifest entries từ intake-verification.json với
+C:/dev/noura: present/absent và bytes SHA256 giữ nguyên; semantic index/status
+khớp guard trước D1, HEAD/branch giữ baseline. Không suy chỉ từ Git status vì
+untracked file content có thể đổi mà status không đổi.
+
+Clone before-D1 source manifest chỉ khác3progress docs đã được author D1 cập nhật
+đúng scope:STATUS/DECISIONS/AI_PROJECT_BOARD; output hashes khớp D1 receipt mới.
+Code/test/proposals/input plan/review lịch sử không đổi. Local migration files
+vẫn8 và giữ hashes trước; remote history13,5proposals vẫn nằm ngoài local migrations.
+Không db push/pull/repair hoặc tự đồng bộ timestamps/history.
+
+Guard đầu/cuối lượt review đối chiếu396files lib/test/supabase/docs của clone,
+243files cùng nhóm của original; không đổi nội dung các file đã có, HEAD/index
+bytes/status giữ nguyên trước khi bổ sung2file review. Original398 intake check
+là kiểm riêng bao gồm các root/source paths ngoài nhóm guard243. Không nhầm hai
+phạm vi này hoặc coi metadata snapshot là dữ liệu người dùng đã được backup.
+
+Findings, giới hạn và kết luận
+
+Không có finding mới có severity yêu cầu chặn D1 trong scope. Các warning/info
+advisor được ghi ở kiểm tra8, không bị che thành 'không có cảnh báo'. Không có
+check D1 bắt buộc nào unavailable; kiểm historical no-inflight và preservation
+chỉ mạnh bằng retained baseline snapshot, đã nêu đúng giới hạn ở kiểm tra2/7.
+
+Chưa thực hiện/không chứng nhận: signed A/B/anon JWT runtime row isolation,
+Auth refresh/revoke/timebox/inactivity/single-session, remote preview/confirm/
+execute/replay/error recovery với accounts bind riêng, native queue restart/
+process death, AndroidAC-W1–W3 và runtime independent postflight.
+Không cấp quyền D2/D3, mở gate, sửa migration sync hoặc cleanup từ báo cáo này.
+
+Giữ Nutrition,Workout,Progress,AI và Progress Review trong scope. M2 PARTIAL.
+VERDICT: PASS_D1_DEV_POSTFLIGHT_ONLY.
+
+INPUT HASH BINDINGS
+
+AGENTS.md
+  SHA256 f93c280ecf7355289953cc154cc0ce67951ef9d1898e8891925b83468dd733ad
+docs/m2/WORKOUT_DEV_D1_REVIEW_REQUEST_20261204.txt
+  SHA256 3cdfdb7b32d6be6ddb91b08b8d4bf0dfcf39b40b43f1df709dddce0320f4072a
+docs/m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.txt
+  SHA256 ee64e58289a4c03ffb31b02d26eea70f3bd6f53696a3ccfcbb9b3bd731215275
+docs/m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.receipt.json
+  SHA256 14b298e6a8e7edf6dd8f29243afbad5ca99c1086159ce9078c283d307705e2f5
+docs/m2/deployment/workout_dev_deployment.manifest.json
+  SHA256 c9bb6a42ac92ece0d8509c3b1f0031c4123b391a176ec8791dfef9054c10c51b
+docs/m2/deployment/workout_catalog_dev4.proposed.json
+  SHA256 8f48144c48e2835a731fa5dab8d2aeb76d4717123500228751dd8dc1a7eeeb30
+docs/m2/deployment/workout_catalog_dev4.proposed.sql
+  SHA256 34f287ff2c6bb9e0baff7676613aead37b9462db0081a67b976fc1ff05722407
+docs/m2/deployment/workout_ac_w1_w3.proposed.json
+  SHA256 a7aaa17dd59a565a125d03b9517fea1fa8e230160e0db73ecd1691715768590a
+docs/m2/WORKOUT_WRITER_RE_REVIEW_20261204.txt
+  SHA256 69da19dfb8741262f4a39dee0157880cb054081bf78b6b2fff18e944a41e778b
+docs/m2/WORKOUT_WRITER_RE_REVIEW_20261204.receipt.json
+  SHA256 b88e84a4eef6679699dbd889a69c622c10c785aec92501c45fac97ce8067223d
+docs/m2/WORKOUT_DEV_D1_APPLY_20261204.txt
+  SHA256 0da98ed323e5d7cd3f198f7ad14118eeeb13888cf57c12659c06d673cecd614f
+docs/m2/WORKOUT_DEV_D1_APPLY_20261204.receipt.json
+  SHA256 851a6acd6ae0e462e68f0483fd1b7ce8eeb6fac02a0727b98065619bde0fcb51
+lib/features/workout/application/workout_host_providers.dart
+  SHA256 db7672558ff2bfcc715379d5b01fe672f7e040ae36ed4ed2275cd55341847fb3
+lib/main.dart
+  SHA256 5776d3bc30843074702c5daa5fd3d2d89dd5c10e3e13efdd74eb7d24fe9018c5
+supabase/proposals/20261202000100_workout_foundation.sql
+  SHA256 2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783
+supabase/proposals/20261204000100_workout_timezone_preference.sql
+  SHA256 4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24
+supabase/proposals/20261204000200_workout_calendar.sql
+  SHA256 400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9
+supabase/proposals/20261204000300_workout_reads.sql
+  SHA256 901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4
+supabase/proposals/20261204000400_workout_writer.sql
+  SHA256 f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09
+
+COMMANDS/OPERATIONS ACTUALLY RUN
+
+Supabase connector: get_project(id=wuhxwgbhioooibquvbrt); get_issues(project_id=same,type=all,severity=info); execute_sql x3 SELECTs (full text in queries.json); get_project_url/get_publishable_keys for client-safe limit0 probes. No other project.
+HTTP: GET /rest/v1/workout_exercises?select=id&limit=0 x4; Accept-Profile private3/public; no user Authorization bearer.
+Local: Get-Content inputs; SHA256 receipt/evidence verification; python compare_metadata.py; normalized calendar/API verification; source/semantic-index/status/intake398 guards. No Flutter/PG build/test rerun this review.
+Checks results: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-m2-dev-d1-independent-review\comparison-summary.json; C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-m2-dev-d1-independent-review\supplemental-verification.json
+Guard: {"clone": {"checked_files": 396, "changed_files": [], "head_unchanged": true, "branch": "feat/ai-workflow-v2", "index_bytes_unchanged": true, "semantic_index_unchanged": true, "status_unchanged_before_reports": true, "staged_paths": []}, "original": {"checked_files": 243, "changed_files": [], "head_unchanged": true, "branch": "feat/ai-workflow-v2", "index_bytes_unchanged": true, "semantic_index_unchanged": true, "status_unchanged_before_reports": true, "staged_paths": []}}

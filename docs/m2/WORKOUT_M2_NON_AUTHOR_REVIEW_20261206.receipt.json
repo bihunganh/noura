@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06 Asia/Saigon",
+  "verdict": "PASS_NON_AUTHOR_BOUNDED_REVIEW_READY_FOR_BOUNDED_OWNER_ACCEPTANCE",
+  "acceptance_granted": false,
+  "new_P1": [],
+  "new_P2": [],
+  "reviewer_relationship": "Fresh same-system non-author subagent, no prior candidate authorship; NOT external human/third-party",
+  "bounded_scope": "Android DEV/noura-dev/dev4/Pixel_7 hostGPU/.workoutdev4008 FIX d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142/approvedA-B",
+  "fresh_flutter_passed": 185,
+  "fresh_python_passed": 11,
+  "fresh_checks": [
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/workout/supabase_workout_host_context_loader_test.dart",
+        "test/features/workout/supabase_workout_timezone_gateway_test.dart",
+        "test/features/workout/workout_calendar_resolver_test.dart",
+        "test/features/workout/workout_load_trace_test.dart",
+        "test/features/workout/workout_host_controller_test.dart",
+        "test/features/workout/workout_domain_test.dart",
+        "test/features/workout/workout_legacy_receipt_test.dart",
+        "test/features/workout/workout_server_preview_test.dart",
+        "test/features/workout/workout_review_warning_dialog_test.dart",
+        "test/features/workout/supabase_workout_session_source_test.dart",
+        "test/features/workout/workout_product_wiring_test.dart",
+        "test/features/workout/workout_page_composition_test.dart"
+      ],
+      "exit": 0,
+      "seconds": 14.157430410385132
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/workout_runtime",
+        "-p",
+        "test_*.py"
+      ],
+      "exit": 0,
+      "seconds": 2.838988780975342
+    }
+  ],
+  "root_local_sql_evidence_only": {
+    "passed": 133,
+    "reference": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m2-non-author-review\\root-writer-reference.json",
+    "reviewer_reran": false,
+    "remote": false
+  },
+  "pin_checks": {
+    "historical_comparisons": 539,
+    "exact_matches": 531,
+    "expected_historical_differences": 8,
+    "unexplained": 0,
+    "later_intake_disposition_comparisons": 15,
+    "later_matches": 15
+  },
+  "source_sha256": {
+    "lib/features/workout/data/supabase_workout_host_context_loader.dart": "da640b7b7790906a5995ada04d676cac0c1476e5aabce3004cbd3a39b40792f0",
+    "lib/features/workout/data/supabase_workout_timezone_gateway.dart": "df1c00f90a830b5fca6df5dad0f7dd8c3d681887d20236ffd5ceb7a5423bb119",
+    "lib/features/workout/data/supabase_workout_host_controller.dart": "0ae7b1e433a480d8c7063cc7d31b4855e243aa2f012132c0c26f267bf8035a36",
+    "lib/features/workout/data/workout_calendar_resolver.dart": "af715bc85b196e9274aeaeab59d5481a897923e193d6da55a1f1b2bda32186d6",
+    "lib/features/workout/data/workout_load_trace.dart": "830ba6a1572caace3fb0d256973571886e27d64bf6acf7b00a4935151b233759",
+    "lib/features/workout/data/supabase_workout_session_source.dart": "62645c6547ba8a49f39d6260a8ff64cc2ece48ee92d4d84de704d2f596fa210e",
+    "lib/features/workout/domain/workout.dart": "4470881ea020b14b0c138dd06e3ae51849e131a380bea693d46477aecca01fd8",
+    "lib/features/workout/domain/workout_summary.dart": "a431fe6e1909d88678b1b147581c2afa5790ed67b0d151bbf6a71781dfa1435f",
+    "lib/features/workout/application/workout_session_controller.dart": "174cb04d5c3d84c6ae1992e776609666fe898743f6ed8a62ae10d0adf5bfaef8",
+    "lib/features/workout/application/workout_server_preview.dart": "e5d209eb9b8703457a68321d4b3d57672b0695a7a74f6bc1e848889772e225ae",
+    "lib/features/workout/data/sqlite_workout_command_store.dart": "7fee0397c3c7aefc0c7c3de8ecc74dac1a84b285335b3eee65634198d5104139",
+    "lib/main.dart": "9fda46941aae789f943da2be1eedf203e362a7b7f19976f7da8d9ddd3fe06cd4",
+    "lib/main_workout_dev.dart": "e6142ea50cb910fbccdc2c86709c7a2bfa22f520ddb7992bac3b715b18e11acc",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "android/app/build.gradle.kts": "ae7a4cd7321d1121bfeb689d18535b7e4c5103e882e5aec96f9b769b205955a3",
+    "tools/workout_runtime/native_bridge.py": "d271167e2881594ee797e49400463ff440af0f810ce340deecf8cdcfb9906315",
+    "tools/workout_runtime/test_native_bridge.py": "52298bf8165d74061fb37456f3e3f74da97dae1197743c286f920fa9fe0e5259",
+    "tools/workout_runtime/install_isolated_apk.ps1": "0b66ea50170e1ff76bf1b3eb42709d5fffbb2b41d4a4e7fbc2d64a4d2aa9dedb",
+    "supabase/proposals/20261204000400_workout_writer.sql": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+    "supabase/proposals/20261204000300_workout_reads.sql": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+    "test/supabase/run_workout_writer_postgres.py": "1b38ff4f67d0a8fb0d722c578fdb3ed233d0fc1ab2bd897ca36eab859bdafe46",
+    "integration_test/workout_dev_native_test.dart": "55f304543876b426aae9cef64b6df78ac86dd9f73f5f7a7f5fbe89c2e736a2dc"
+  },
+  "input_sha256": {
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_20261206.txt": "ee7601e75fc5e41ba15c0164cc16a6625023a93b9067c34b9bc9f4263a7b28cd",
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_20261206.receipt.json": "6fb7a21738e34882fce251c87beccbc6c0a8ac86f31a039dc5c303664dac5a62",
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_20261206.txt": "0f640a0c326caeca2352aee75f4108616cc38977221eea95c3ab40d01e58be0d",
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_20261206.receipt.json": "f41a4fa22df27bdd91dab4afade20c76e8b9e1f152f2129bd92ab82b2f9819a2",
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_INTAKE_20261206.txt": "f14b3d29cd8d032a12886b5d599043692de9f8df455c16aa55ea9bd92a613d9c",
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_INTAKE_20261206.receipt.json": "98db46018adb6bbdc6192a414871dfb6f20d44e86332455e682041f0f72e4861",
+    "docs/m2/WORKOUT_M2_FINAL_REVIEW_20261205.txt": "430425b6f6a2bce6097783217c128f8e810c191909cbe5a71a87dbe6286b9e6d",
+    "docs/m2/WORKOUT_M2_FINAL_REVIEW_20261205.receipt.json": "45787852016641f126e1bad3fa44ba41af9b13a2621352693c986a3f96001889",
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.txt": "a0629e8f6949bbb7639b5e93b2d7af89a67716a40ff874514375a8af2c599d9e",
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.receipt.json": "73141c31ab34e5ba86dca77168e2f4aa3b98006a3eae05143d51d3e581a443b6",
+    "docs/m2/WORKOUT_M2_COMPLETION_20261205.matrix.json": "9978ccd3226eb494f4570cbc4bbde98a9c94bd7ac06de738d31f04e12ec0bc87",
+    "docs/m2/WORKOUT_M2_CLOSURE_20261206.matrix.json": "11b2e16a333b78ffedfa40784736183e6b550e1589af83addc12714de64046e1",
+    "docs/m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.txt": "2ebaf7a01a5a1db662ec152e37b5a07f73257a4dbb3a424dd29f05a7a1e026eb",
+    "docs/m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.receipt.json": "9af6c336e8dc4857db1c9ee185adf58532ec3efde52a1aaa2d5818f6fcdb1970"
+  },
+  "criteria": [
+    {
+      "id": "AC-W1.core",
+      "assessment": "SUPPORTED_BOUNDED",
+      "evidence": "Native4007 seed19/cold5; two exercises,5working/2265; fixed4008 UI preview-confirm-save-reopen80x8/640 single-exercise regression",
+      "limit": "4007 harness and fixed4008 are different binaries; not fresh full two-exercise4008 rerun"
+    },
+    {
+      "id": "AC-W1.validation/warnings",
+      "assessment": "SUPPORTED_MULTILAYER",
+      "evidence": "D2 signedJWT fractional reps/hard cap rejection; native incomplete completed/partial draft and300.01kg31reps/cancel; local domain/preview/dialog/SQL edge tests",
+      "limit": "Not every combination entered manually on native"
+    },
+    {
+      "id": "AC-W2.history/PR",
+      "assessment": "SUPPORTED_MULTILAYER",
+      "evidence": "Historical D2/D3 owner/date/stable-ID filters,full two-exercise snapshots,PR85x5 and bodyweight20/left-right550; fresh domain rename/equal-label ID separation",
+      "limit": "Equal-label remote/native rename fixture absent; local test meaningfully verifies deterministic ID rule"
+    },
+    {
+      "id": "AC-W3.math",
+      "assessment": "SUPPORTED_MULTILAYER",
+      "evidence": "Native2265->2350->2150 with set deletion; bench1865/3working; fresh deterministic domain tests",
+      "limit": "Delete means set removal, no whole-session delete API in declared M2"
+    },
+    {
+      "id": "Q5.bounds",
+      "assessment": "SUPPORTED_LOCAL_SQL_WITH_SELECTED_RUNTIME",
+      "evidence": "Fresh domain boundaries plus root fresh133 SQL result;365/366/future/retained date,50entries500sets100/exercise,strict warning thresholds",
+      "limit": "All native permutations unmeasured; not needed to invent an extra combinatorial acceptance criterion"
+    },
+    {
+      "id": "AC-S1.workout",
+      "assessment": "SUPPORTED_BOUNDED_RUNTIME_AUTH_POLICY_LIMIT_RETAINED",
+      "evidence": "Historical realJWT55 + separate anon13 + native B positive writes and cross-owner absence; backend session/not_after/profile guards",
+      "limit": "Live configured timebox/inactivity/single-session semantics not measured, no vendor Auth policy acceptance granted"
+    },
+    {
+      "id": "AC-S2.pending/legacy/expiry",
+      "assessment": "SUPPORTED_BOUNDED_NATIVE_AND_LOCAL_SQL",
+      "evidence": "Realcommit/discarded-success response leaves SQLite pending;A-B-A/cold/exact replayafterexpiry clears receipt; local legacy six scenarios; SQL unapplied-expired rejection",
+      "limit": "No native legacy-v1/unapplied-expired or true radio-outage comprehensive matrix"
+    },
+    {
+      "id": "AC-S2.bridge",
+      "assessment": "PASS_EXACT_SOURCE_NON_AUTHOR_REVIEW",
+      "evidence": "Recursive forbidden-key guard before all three persistence routes;freshPython11; exactF1sourcepins",
+      "limit": "Key filter not arbitrary-value DLP; no claim current bridge reran historical native"
+    },
+    {
+      "id": "AC-E1/G2",
+      "assessment": "DISPOSED_EXPLICIT_HISTORICAL_EXCEPTION",
+      "evidence": "Read new delegated recovery disposition with immutable incident evidence and backup checksum record",
+      "limit": "Historical4003uninstall occurred;private-byte equality unproved/potential checkpoint-to-incident data loss remains"
+    },
+    {
+      "id": "G3",
+      "assessment": "SUPPORTED_BOUNDED_HOST_GPU_CONFIGURATION",
+      "evidence": "Fixed4008 already installed coldboots2/3/4:context/historywithoutmanualretry80x8discard;lastanrnoANR;newUIsave/reopen",
+      "limit": "No universal ANR/stability/transport-root-cause proof; no forced native timeout recovery injection"
+    },
+    {
+      "id": "non_author_review",
+      "assessment": "SATISFIED_SAME_SYSTEM_FRESH_AGENT",
+      "evidence": "New reviewer agent with no prior authorship of candidate implementation; independent source/evidence reasoning and fresh local tests",
+      "limit": "Same-system subagent; not external human or third-party review"
+    }
+  ],
+  "findings": [],
+  "G2": "DISPOSED_FORWARD_BASELINE_EXPLICIT_HISTORICAL_EXCEPTION_PRIVATE_PARITY_UNPROVED",
+  "G3": "SUPPORTED_BOUNDED_HOSTGPU_CONFIGURATION_NOT_UNIVERSAL_ANR_ROOT_FIX",
+  "non_author_gate": "SATISFIED_FRESH_SAME_SYSTEM_AGENT_NOT_EXTERNAL_THIRD_PARTY",
+  "remaining_acceptance": "Owner final bounded scope acceptance; declared unmeasured policy/native/outage/visual claims remain ungranted",
+  "reviewer_operations": {
+    "code_changes": false,
+    "progress_doc_changes": false,
+    "git_operations": false,
+    "db_operations": false,
+    "device_operations": false,
+    "credential_access": false,
+    "sdk_dependency_changes": false
+  },
+  "preexisting_files_checked": 531,
+  "preexisting_changed_during_review": [],
+  "report_sha256": "4fa43ea46961beff552aca0ada3276d2e83a2e9faedc3e4f25804b644dadcf2f",
+  "evidence_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m2-non-author-review",
+  "evidence_sha256": {
+    "apk-check.json": "331c143e6104ccab36f3a2497aa69bd25a382df868cdda03c1f81b969563c295",
+    "before-source-docs.json": "dbda565d579aa971c181be3be3aef3cb7dd34c02cef55df013815b8d92855d21",
+    "criteria-assessment.json": "83843dec6be3aa239b873fbd1d8933d46f0994549fcb6f08932d57e372e982e4",
+    "focused.log": "4336dc8e150dc68522331c538ce07fbd30855bf775c8db7d75a476a5b97f5ea7",
+    "fresh-checks.json": "badee6c0082a4d125985081dbd2203dc744de2b909b2dbbd24ec9c5c650fcb47",
+    "later-pin-check.json": "5d7db3904aa8b71fd14d33d9f71c286d09f8331621e81ee774d08c9915318939",
+    "pin-check.json": "ab1451c6e0ce096ecbb94b5f91dc52e1796665d48059b0e5a9bac4c52ae6a928",
+    "preservation-check.json": "021d8e4a62fe12d1b7f3c4851a678a62ced1f26576113f5741b00afa16a2d971",
+    "python.log": "b6e076af64ea29f56eef64226e9be2765426b5dfc9013654beb3babcf453bf81",
+    "root-writer-reference.json": "a4238cbe6b065f270ad2dea6dcc6984ef622fc7a265caeddabb2b1074ff0782a"
+  }
+}

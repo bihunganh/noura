@@ -1,0 +1,1864 @@
+{
+  "verdict": "PASS_D1_DEV_POSTFLIGHT_ONLY",
+  "client_date": "2026-12-04 Asia/Saigon",
+  "recorded_at": "2026-12-04T12:55:43.543836+00:00",
+  "review_type": "independent_readonly_remote_postflight_with_retained_baselines",
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "target": {
+    "id": "wuhxwgbhioooibquvbrt",
+    "ref": "wuhxwgbhioooibquvbrt",
+    "organization_id": "hoddaevmpfravgcakqpc",
+    "organization_slug": "hoddaevmpfravgcakqpc",
+    "name": "noura-dev",
+    "region": "ap-southeast-1",
+    "status": "ACTIVE_HEALTHY",
+    "database": {
+      "host": "db.wuhxwgbhioooibquvbrt.supabase.co",
+      "version": "17.11.0.003",
+      "postgres_engine": "17",
+      "release_channel": "ga"
+    },
+    "created_at": "2026-08-15T16:50:21.049727Z"
+  },
+  "m2_status": "PARTIAL",
+  "app_session_save_gate": false,
+  "backend_dev_authenticated_capabilities_live": true,
+  "D2_D3_approval": false,
+  "findings": [],
+  "input_sha256": {
+    "AGENTS.md": "f93c280ecf7355289953cc154cc0ce67951ef9d1898e8891925b83468dd733ad",
+    "docs/m2/WORKOUT_DEV_D1_REVIEW_REQUEST_20261204.txt": "3cdfdb7b32d6be6ddb91b08b8d4bf0dfcf39b40b43f1df709dddce0320f4072a",
+    "docs/m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.txt": "ee64e58289a4c03ffb31b02d26eea70f3bd6f53696a3ccfcbb9b3bd731215275",
+    "docs/m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.receipt.json": "14b298e6a8e7edf6dd8f29243afbad5ca99c1086159ce9078c283d307705e2f5",
+    "docs/m2/deployment/workout_dev_deployment.manifest.json": "c9bb6a42ac92ece0d8509c3b1f0031c4123b391a176ec8791dfef9054c10c51b",
+    "docs/m2/deployment/workout_catalog_dev4.proposed.json": "8f48144c48e2835a731fa5dab8d2aeb76d4717123500228751dd8dc1a7eeeb30",
+    "docs/m2/deployment/workout_catalog_dev4.proposed.sql": "34f287ff2c6bb9e0baff7676613aead37b9462db0081a67b976fc1ff05722407",
+    "docs/m2/deployment/workout_ac_w1_w3.proposed.json": "a7aaa17dd59a565a125d03b9517fea1fa8e230160e0db73ecd1691715768590a",
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_20261204.txt": "69da19dfb8741262f4a39dee0157880cb054081bf78b6b2fff18e944a41e778b",
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_20261204.receipt.json": "b88e84a4eef6679699dbd889a69c622c10c785aec92501c45fac97ce8067223d",
+    "docs/m2/WORKOUT_DEV_D1_APPLY_20261204.txt": "0da98ed323e5d7cd3f198f7ad14118eeeb13888cf57c12659c06d673cecd614f",
+    "docs/m2/WORKOUT_DEV_D1_APPLY_20261204.receipt.json": "851a6acd6ae0e462e68f0483fd1b7ce8eeb6fac02a0727b98065619bde0fcb51",
+    "lib/features/workout/application/workout_host_providers.dart": "db7672558ff2bfcc715379d5b01fe672f7e040ae36ed4ed2275cd55341847fb3",
+    "lib/main.dart": "5776d3bc30843074702c5daa5fd3d2d89dd5c10e3e13efdd74eb7d24fe9018c5",
+    "supabase/proposals/20261202000100_workout_foundation.sql": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+    "supabase/proposals/20261204000100_workout_timezone_preference.sql": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24",
+    "supabase/proposals/20261204000200_workout_calendar.sql": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+    "supabase/proposals/20261204000300_workout_reads.sql": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+    "supabase/proposals/20261204000400_workout_writer.sql": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09"
+  },
+  "retained_hash_verification": [
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.txt",
+      "expected": "ee64e58289a4c03ffb31b02d26eea70f3bd6f53696a3ccfcbb9b3bd731215275",
+      "actual": "ee64e58289a4c03ffb31b02d26eea70f3bd6f53696a3ccfcbb9b3bd731215275",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\deployment\\workout_ac_w1_w3.proposed.json",
+      "expected": "a7aaa17dd59a565a125d03b9517fea1fa8e230160e0db73ecd1691715768590a",
+      "actual": "a7aaa17dd59a565a125d03b9517fea1fa8e230160e0db73ecd1691715768590a",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\deployment\\workout_catalog_dev4.proposed.json",
+      "expected": "8f48144c48e2835a731fa5dab8d2aeb76d4717123500228751dd8dc1a7eeeb30",
+      "actual": "8f48144c48e2835a731fa5dab8d2aeb76d4717123500228751dd8dc1a7eeeb30",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\deployment\\workout_catalog_dev4.proposed.sql",
+      "expected": "34f287ff2c6bb9e0baff7676613aead37b9462db0081a67b976fc1ff05722407",
+      "actual": "34f287ff2c6bb9e0baff7676613aead37b9462db0081a67b976fc1ff05722407",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\deployment\\workout_dev_deployment.manifest.json",
+      "expected": "c9bb6a42ac92ece0d8509c3b1f0031c4123b391a176ec8791dfef9054c10c51b",
+      "actual": "c9bb6a42ac92ece0d8509c3b1f0031c4123b391a176ec8791dfef9054c10c51b",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\analyze.log",
+      "expected": "1dd310c8095b48461a66743e85aa9376b97bd6fa6f71a2bb589d3a42523154f9",
+      "actual": "1dd310c8095b48461a66743e85aa9376b97bd6fa6f71a2bb589d3a42523154f9",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\before.json",
+      "expected": "4ac7e29482d65bb8e3f2e181f8ca4eddb5ece6662be081b7325593c497983f65",
+      "actual": "4ac7e29482d65bb8e3f2e181f8ca4eddb5ece6662be081b7325593c497983f65",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\checks.json",
+      "expected": "ca73db5512fe73b219d98279b24656339dfde634819e2e77437e396f47b7c456",
+      "actual": "ca73db5512fe73b219d98279b24656339dfde634819e2e77437e396f47b7c456",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\expanded_local_seed_runner.py.txt",
+      "expected": "86408c75ca5db7c4f7fff4fe93e36192e92919b0c739d34f356ff67f1ea5a17b",
+      "actual": "86408c75ca5db7c4f7fff4fe93e36192e92919b0c739d34f356ff67f1ea5a17b",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\finalize.py",
+      "expected": "d20b5a2c9fe6f0100f30abe0fa57f86b5b52158acf9c15d1f0de12091566bde6",
+      "actual": "d20b5a2c9fe6f0100f30abe0fa57f86b5b52158acf9c15d1f0de12091566bde6",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\format.log",
+      "expected": "47a1a5a59b7b290fa01c2a5b5a0a144d2e4c56fb6419ffe4087a297a6d9d2df1",
+      "actual": "47a1a5a59b7b290fa01c2a5b5a0a144d2e4c56fb6419ffe4087a297a6d9d2df1",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\full_tests.log",
+      "expected": "64679f681a593d5b87efeef87e7067ddc85f03923b5539be88d28031626082d5",
+      "actual": "64679f681a593d5b87efeef87e7067ddc85f03923b5539be88d28031626082d5",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\remote-readonly-preflight.json",
+      "expected": "b62650c40951014c2ccb8f4bb865c0b3f015a613fc25a21cfa61d29f6e79e133",
+      "actual": "b62650c40951014c2ccb8f4bb865c0b3f015a613fc25a21cfa61d29f6e79e133",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\remote-readonly-preflight.raw.json",
+      "expected": "c46f45b5003820aa13f4299b2503a11b1d2b9c3a419cfa525d085135361def85",
+      "actual": "c46f45b5003820aa13f4299b2503a11b1d2b9c3a419cfa525d085135361def85",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\run_checks.py",
+      "expected": "cae8f311060b7b37c457061fa2765ee361e9634d71590bbc0b7cf643d253d160",
+      "actual": "cae8f311060b7b37c457061fa2765ee361e9634d71590bbc0b7cf643d253d160",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\validate_seed.py",
+      "expected": "137d11c27da03f76cd2f9e813e3a13aaa2d776af0d0ef99e81b261a76e8b8d37",
+      "actual": "137d11c27da03f76cd2f9e813e3a13aaa2d776af0d0ef99e81b261a76e8b8d37",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\web.log",
+      "expected": "bbe1bfe67c85c738e45b6ff43b69b22967e54ecd92455cc8c81c8ea553b16aea",
+      "actual": "bbe1bfe67c85c738e45b6ff43b69b22967e54ecd92455cc8c81c8ea553b16aea",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json",
+      "expected": "e09f1b612e317b2a96d06e5ea20aff5d45bbd64b19362345fc1e37767c9163df",
+      "actual": "e09f1b612e317b2a96d06e5ea20aff5d45bbd64b19362345fc1e37767c9163df",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\initdb-1f24502438a34339a160318e16164bce.log",
+      "expected": "856b9358c1c156a4b2d77d819f8e742a8ac74595b889df53eb0b350de1e2d805",
+      "actual": "856b9358c1c156a4b2d77d819f8e742a8ac74595b889df53eb0b350de1e2d805",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\initdb.log",
+      "expected": "856b9358c1c156a4b2d77d819f8e742a8ac74595b889df53eb0b350de1e2d805",
+      "actual": "856b9358c1c156a4b2d77d819f8e742a8ac74595b889df53eb0b350de1e2d805",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\pg_ctl-553726a19b524ea1bb558c02370fb7fb.log",
+      "expected": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818",
+      "actual": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\pg_ctl-cd762908e5504bc59f293f0b0e90a281.log",
+      "expected": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb",
+      "actual": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\postgres-90b994d335f14859ba29f5d9bce4e0a0.log",
+      "expected": "143c9bedaaea8a8cd33e47ee7b24f7a3a37ac8f63f9cad4351d8fe9d0124cc02",
+      "actual": "143c9bedaaea8a8cd33e47ee7b24f7a3a37ac8f63f9cad4351d8fe9d0124cc02",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\postgres.log",
+      "expected": "8064f5ff2961617c549b020230cda99f98874ee462719ce8a69be9f9f25cbc62",
+      "actual": "8064f5ff2961617c549b020230cda99f98874ee462719ce8a69be9f9f25cbc62",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\receipt-format-fixtures.json",
+      "expected": "6b528ce4712963740729a39ec309b2e5f3cbcda5796666de905cd074a3e22f0e",
+      "actual": "6b528ce4712963740729a39ec309b2e5f3cbcda5796666de905cd074a3e22f0e",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_DEPLOYMENT_PLAN_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\result.json",
+      "expected": "07cc60c5b8d6f19ea8211acf528930f3d82a8d0113a9478800f97e20e3d50d95",
+      "actual": "07cc60c5b8d6f19ea8211acf528930f3d82a8d0113a9478800f97e20e3d50d95",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\AI_PROJECT_BOARD.json",
+      "expected": "4b6a04ac804c91b53edaff8b6089d49d1847c789a84310af5611170cce4c0348",
+      "actual": "4b6a04ac804c91b53edaff8b6089d49d1847c789a84310af5611170cce4c0348",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\DECISIONS.md",
+      "expected": "9d752c9f5d7331d726b4750be95be91dffe97ade1cd246599d2c8c4be64fd592",
+      "actual": "9d752c9f5d7331d726b4750be95be91dffe97ade1cd246599d2c8c4be64fd592",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\STATUS.md",
+      "expected": "8d34e94f274a2b100ffbb902905e592477f49698d72cc3f27b3ee441e8f48690",
+      "actual": "8d34e94f274a2b100ffbb902905e592477f49698d72cc3f27b3ee441e8f48690",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_DEV_D1_APPLY_20261204.txt",
+      "expected": "0da98ed323e5d7cd3f198f7ad14118eeeb13888cf57c12659c06d673cecd614f",
+      "actual": "0da98ed323e5d7cd3f198f7ad14118eeeb13888cf57c12659c06d673cecd614f",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "outputs_sha256",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_DEV_D1_REVIEW_REQUEST_20261204.txt",
+      "expected": "3cdfdb7b32d6be6ddb91b08b8d4bf0dfcf39b40b43f1df709dddce0320f4072a",
+      "actual": "3cdfdb7b32d6be6ddb91b08b8d4bf0dfcf39b40b43f1df709dddce0320f4072a",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\advisor-delta-assessment.json",
+      "expected": "9d2d2a4534fd6668f5b3f1f52d8541109e7a8f82bccf5df22a9e890dda4ab613",
+      "actual": "9d2d2a4534fd6668f5b3f1f52d8541109e7a8f82bccf5df22a9e890dda4ab613",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\analyze.log",
+      "expected": "1dd310c8095b48461a66743e85aa9376b97bd6fa6f71a2bb589d3a42523154f9",
+      "actual": "1dd310c8095b48461a66743e85aa9376b97bd6fa6f71a2bb589d3a42523154f9",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\api-exposed-schemas-table.json",
+      "expected": "ad4f1a37f510ec8caf91cb74a727953436d2c03212544506fc3a0e9ebc6c5c41",
+      "actual": "ad4f1a37f510ec8caf91cb74a727953436d2c03212544506fc3a0e9ebc6c5c41",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\api-exposed-schemas.json",
+      "expected": "58cdfd8fa0e118bd6751adebfcc46310ed352e964b31879daea1015c6dafe792",
+      "actual": "58cdfd8fa0e118bd6751adebfcc46310ed352e964b31879daea1015c6dafe792",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\api-readonly-postflight.json",
+      "expected": "4dcb133cf6037a9486354a45bef9646251647f7eae27be2b33c5c2f3e1be5401",
+      "actual": "4dcb133cf6037a9486354a45bef9646251647f7eae27be2b33c5c2f3e1be5401",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\apply-1-foundation.json",
+      "expected": "dbe0bad670ba068d01f94720f1d27d3fe1fbf90739f3a19fbff90e061946a4e2",
+      "actual": "dbe0bad670ba068d01f94720f1d27d3fe1fbf90739f3a19fbff90e061946a4e2",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\apply-2-preference.json",
+      "expected": "0c4dce766d23c7766609f07c120061c77cf6f7d09cfa17d9ec1817707efd8382",
+      "actual": "0c4dce766d23c7766609f07c120061c77cf6f7d09cfa17d9ec1817707efd8382",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\apply-3-calendar-confirmed-retry.json",
+      "expected": "41060e8f7c0fe2fa7da88fa6137844cf90af9374bbe2d0106476cdc963b11206",
+      "actual": "41060e8f7c0fe2fa7da88fa6137844cf90af9374bbe2d0106476cdc963b11206",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\apply-3-calendar.json",
+      "expected": "16104b1564cee50de107eeabd2db1970cac86ad6bd71ddd61e5a7538b009aa93",
+      "actual": "16104b1564cee50de107eeabd2db1970cac86ad6bd71ddd61e5a7538b009aa93",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\apply-4-reads.json",
+      "expected": "fad8920e1b2924db302ee1c940160709ea874c2d161b1d9624859fdb66d4a89b",
+      "actual": "fad8920e1b2924db302ee1c940160709ea874c2d161b1d9624859fdb66d4a89b",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\apply-5-writer.json",
+      "expected": "da2c5bec3a50a4d8fd93e62241d98d08490322cc7e210ceec9c7859c36b622e4",
+      "actual": "da2c5bec3a50a4d8fd93e62241d98d08490322cc7e210ceec9c7859c36b622e4",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\before-seed-counts.json",
+      "expected": "0d436a9e7bf089a94ea5bb2948909e391d083e63b8a572c5669379004c375735",
+      "actual": "0d436a9e7bf089a94ea5bb2948909e391d083e63b8a572c5669379004c375735",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\before.json",
+      "expected": "bd98c11e4a6363a5b6d5feae676f39f23c5b3d70461cc25eca637b345fa70564",
+      "actual": "bd98c11e4a6363a5b6d5feae676f39f23c5b3d70461cc25eca637b345fa70564",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\calendar-ambiguous-reconciliation.json",
+      "expected": "f704f048da8c6a8f81ef7cea52c577cf01c372c3055a6abf257714f8241eb4da",
+      "actual": "f704f048da8c6a8f81ef7cea52c577cf01c372c3055a6abf257714f8241eb4da",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\calendar-before-confirmed-retry-inventory.json",
+      "expected": "da66ac03a87af23e73b97f75d61d050e3d6a6415258451fe68e29982109ef646",
+      "actual": "da66ac03a87af23e73b97f75d61d050e3d6a6415258451fe68e29982109ef646",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\calendar-no-history-no-inflight.json",
+      "expected": "073f14b4b82a7b288a5cae632c19e45b1b6d68affa7c5c3afa5c2d313a9b7d9d",
+      "actual": "073f14b4b82a7b288a5cae632c19e45b1b6d68affa7c5c3afa5c2d313a9b7d9d",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\checks.json",
+      "expected": "554c66d01a5001e9aa9e822fb5b7e7f87a22407071e94e1d294dabd124711711",
+      "actual": "554c66d01a5001e9aa9e822fb5b7e7f87a22407071e94e1d294dabd124711711",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\deployment-summary.json",
+      "expected": "48c4a4ab117128d0ad0fcb81cc48bbc51d2e5b62c3b2f86c548ce3551dc0eaa2",
+      "actual": "48c4a4ab117128d0ad0fcb81cc48bbc51d2e5b62c3b2f86c548ce3551dc0eaa2",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\final-remote-state-history.json",
+      "expected": "6a824c996aee9c3913f40efc21e697ffe8016ae862da89f917eaf145b14d6975",
+      "actual": "6a824c996aee9c3913f40efc21e697ffe8016ae862da89f917eaf145b14d6975",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\final-table-effective-privileges.json",
+      "expected": "f4727dcc26d4ededdf37a9638f6bd3792c66d9b5ee2f9a29320307ad88e1464f",
+      "actual": "f4727dcc26d4ededdf37a9638f6bd3792c66d9b5ee2f9a29320307ad88e1464f",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\finalize.py",
+      "expected": "f6bb55c8bc3b4386ae0e0c40e8580f1cf2ce59e4ce1455eca93ad3894454d1f4",
+      "actual": "f6bb55c8bc3b4386ae0e0c40e8580f1cf2ce59e4ce1455eca93ad3894454d1f4",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\format.log",
+      "expected": "f5219ea438bf6ab7dc278f4897a0797ed22dbf0adfa18a6c38248a08a3ef3427",
+      "actual": "f5219ea438bf6ab7dc278f4897a0797ed22dbf0adfa18a6c38248a08a3ef3427",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\full_tests.log",
+      "expected": "c56877691efe9e96920fb739e506fbea19d0fc68c22bd3d3be8a5e83f06b1a60",
+      "actual": "c56877691efe9e96920fb739e506fbea19d0fc68c22bd3d3be8a5e83f06b1a60",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\issues-after-schema.json",
+      "expected": "f9077be75014253e193eda68dab85df362f281bcb3c1febdd97cf02df802f040",
+      "actual": "f9077be75014253e193eda68dab85df362f281bcb3c1febdd97cf02df802f040",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-1-foundation-checks.json",
+      "expected": "468cae6762ebaaad89a0c23b87a08a4f4ed981500f1503f4b7c79f0387c6c892",
+      "actual": "468cae6762ebaaad89a0c23b87a08a4f4ed981500f1503f4b7c79f0387c6c892",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-1-foundation-inventory.json",
+      "expected": "bb1ec9a748b8b0d4989fe54173469263e536d6683f422122f3d2b329018cc9aa",
+      "actual": "bb1ec9a748b8b0d4989fe54173469263e536d6683f422122f3d2b329018cc9aa",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-2-preference-inventory.json",
+      "expected": "9d26881d17a9017c2017294317b8925dec6942eef1339f4552f85cea800bd095",
+      "actual": "9d26881d17a9017c2017294317b8925dec6942eef1339f4552f85cea800bd095",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-3-calendar-inventory.json",
+      "expected": "7f4b058df2bab6923cc4519f9359d435cd9dcbb45c526e4cd26a2d92a1a2b831",
+      "actual": "7f4b058df2bab6923cc4519f9359d435cd9dcbb45c526e4cd26a2d92a1a2b831",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-4-reads-inventory.json",
+      "expected": "6d26ef7f5764c12c397c0a1afd8a22e3ed0ff96bdfc3ed0c9ef25bd01452b978",
+      "actual": "6d26ef7f5764c12c397c0a1afd8a22e3ed0ff96bdfc3ed0c9ef25bd01452b978",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-5-function-bodies-migration-hashes.json",
+      "expected": "2914e6f6578e62dad1dd58224f3bb9028949cd68d98c4d21b67e18239cbde873",
+      "actual": "2914e6f6578e62dad1dd58224f3bb9028949cd68d98c4d21b67e18239cbde873",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-5-writer-inventory.json",
+      "expected": "dd00653db8935587792dfa5a6f2024649030168e2c47e2302f164840e34cc5a9",
+      "actual": "dd00653db8935587792dfa5a6f2024649030168e2c47e2302f164840e34cc5a9",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-seed-catalog.json",
+      "expected": "fde95e0534b41bdcac3e60807ecebfa4eb2eb7b19c1eea03c145a4a987b0774d",
+      "actual": "fde95e0534b41bdcac3e60807ecebfa4eb2eb7b19c1eea03c145a4a987b0774d",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-seed-counts.json",
+      "expected": "4d5462a3525e9870514d58e295035804aacd108b999f68b2431cb3e9c3a2c44e",
+      "actual": "4d5462a3525e9870514d58e295035804aacd108b999f68b2431cb3e9c3a2c44e",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\post-seed-final-inventory.json",
+      "expected": "f19f7ce0a969ad1ce7595bdd3be950da733e4c20fe54a8c6e2ad52e609947258",
+      "actual": "f19f7ce0a969ad1ce7595bdd3be950da733e4c20fe54a8c6e2ad52e609947258",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\pre-apply-foundation.json",
+      "expected": "59162c2203b058447b77c9eb15341ae57aaec77a85cf21ffd0688996a2eabaa1",
+      "actual": "59162c2203b058447b77c9eb15341ae57aaec77a85cf21ffd0688996a2eabaa1",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\preflight.raw.json",
+      "expected": "fdfc9e050edebc087bbbe0d77a66c56af2da401373fc428a06a0d2c5a5bda07d",
+      "actual": "fdfc9e050edebc087bbbe0d77a66c56af2da401373fc428a06a0d2c5a5bda07d",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\run_checks.py",
+      "expected": "b4b5c96062f60f89259d0a7adc05c9ee27bacf3877f66a54fc12ecb0e819dbfa",
+      "actual": "b4b5c96062f60f89259d0a7adc05c9ee27bacf3877f66a54fc12ecb0e819dbfa",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\seed-result.json",
+      "expected": "678b9ade198501fb071cab3c5b6a7e94db2f4655690e723284d6ac3b9e4fecf7",
+      "actual": "678b9ade198501fb071cab3c5b6a7e94db2f4655690e723284d6ac3b9e4fecf7",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\verification-summary.json",
+      "expected": "3030436c12b360d7d38c7bd0a862e1a747785c4406dc1bcd353120ca9104e6d2",
+      "actual": "3030436c12b360d7d38c7bd0a862e1a747785c4406dc1bcd353120ca9104e6d2",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_DEV_D1_APPLY_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\web.log",
+      "expected": "27a029baf2aea53e015947cd36328dac901bdfc4d406a689384aaff2efe33abf",
+      "actual": "27a029baf2aea53e015947cd36328dac901bdfc4d406a689384aaff2efe33abf",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\after-guard.json",
+      "expected": "4935de27bccf849bb05a5e09bc656eef67e5a749ced3aa725acea95cb4919d51",
+      "actual": "4935de27bccf849bb05a5e09bc656eef67e5a749ced3aa725acea95cb4919d51",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\analyze.log",
+      "expected": "5f5f8355b51b4e9cf94e403ce40736bab8bd828683cb5bd2bd37f3e8865a08be",
+      "actual": "5f5f8355b51b4e9cf94e403ce40736bab8bd828683cb5bd2bd37f3e8865a08be",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\author-artifacts-verified.json",
+      "expected": "e5dfa364b53adaea2f63b3419cefddb216c06ce51c4f01d406817712cbb5e293",
+      "actual": "e5dfa364b53adaea2f63b3419cefddb216c06ce51c4f01d406817712cbb5e293",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\before.json",
+      "expected": "44211a1626a0f61dae423a1ce5beb0821e4e626acfb27a43adacf1708fd48e3c",
+      "actual": "44211a1626a0f61dae423a1ce5beb0821e4e626acfb27a43adacf1708fd48e3c",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\checks.json",
+      "expected": "03bfa93d1aa2877db3515031afed7ec6d2b220fa5171a8c8feae9a7d4cd2d10a",
+      "actual": "03bfa93d1aa2877db3515031afed7ec6d2b220fa5171a8c8feae9a7d4cd2d10a",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\final-source-guards.json",
+      "expected": "b5efc445a4b0ffce4560fc49fff797aaa12bdaab330ad3b82af235210c6956cb",
+      "actual": "b5efc445a4b0ffce4560fc49fff797aaa12bdaab330ad3b82af235210c6956cb",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\flutter-before.json",
+      "expected": "fc7fdb21710925475267d19e47d95a92d07f2c25308786b90f56d3648a685b8c",
+      "actual": "fc7fdb21710925475267d19e47d95a92d07f2c25308786b90f56d3648a685b8c",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\focused.log",
+      "expected": "2e3cee0b8f28c154340739d67aac7f5a0ea58d20de59f5d9aaba5505cf216a56",
+      "actual": "2e3cee0b8f28c154340739d67aac7f5a0ea58d20de59f5d9aaba5505cf216a56",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\format.log",
+      "expected": "04e474b3620a4fe6ccd049c23d24c3e7c09aa4dfbb9f86ea7f18b4e200c68368",
+      "actual": "04e474b3620a4fe6ccd049c23d24c3e7c09aa4dfbb9f86ea7f18b4e200c68368",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\full_tests.log",
+      "expected": "e891286bcc78e523c96b1832755712ff678e0bd1549b62cb85857b94e6d7f4f3",
+      "actual": "e891286bcc78e523c96b1832755712ff678e0bd1549b62cb85857b94e6d7f4f3",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\hash-verification.json",
+      "expected": "b0a4029b6c863d99686bcdf304c37a077f4fb5d5d5cabe553c5904384e369e39",
+      "actual": "b0a4029b6c863d99686bcdf304c37a077f4fb5d5d5cabe553c5904384e369e39",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent_sdk_probe_test.dart",
+      "expected": "f5af0c3d140af8bcca17cb579c62f7841175edf70eaa8c2795acec07797395ca",
+      "actual": "f5af0c3d140af8bcca17cb579c62f7841175edf70eaa8c2795acec07797395ca",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\report-body.txt",
+      "expected": "9d81b0b9791aee30f2e4b55e08466612caadcadfd3742f86b1f9d40152ad073c",
+      "actual": "9d81b0b9791aee30f2e4b55e08466612caadcadfd3742f86b1f9d40152ad073c",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\reviewer_probes.py",
+      "expected": "b74976396209b2e926d732fdff2a7dcf41dad9914118581f3857ac4ad50518ae",
+      "actual": "b74976396209b2e926d732fdff2a7dcf41dad9914118581f3857ac4ad50518ae",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\run_original_f2_regression.py",
+      "expected": "6987b46ec7f9de2d9b8caffd011bcf9fed39edc44ad592bd09b3a528ac8764ed",
+      "actual": "6987b46ec7f9de2d9b8caffd011bcf9fed39edc44ad592bd09b3a528ac8764ed",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\run_validation.py",
+      "expected": "3238b5e49daab7d843ebd9f36adcbf9d56a65ce8244b2e0912c5ded5fe02c3b3",
+      "actual": "3238b5e49daab7d843ebd9f36adcbf9d56a65ce8244b2e0912c5ded5fe02c3b3",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\sdk-probe-result.json",
+      "expected": "cd35f90c3e73633f699dbad3cfeaacc64f58ab2674da6c43cc53354c7bee630b",
+      "actual": "cd35f90c3e73633f699dbad3cfeaacc64f58ab2674da6c43cc53354c7bee630b",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\sdk-probe.log",
+      "expected": "c06e755ae3bd0a0e426be39be0da76d7bc6e52bdc6c1f0a125e07493b1fc864c",
+      "actual": "c06e755ae3bd0a0e426be39be0da76d7bc6e52bdc6c1f0a125e07493b1fc864c",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\write_report.py",
+      "expected": "7e0cd378a92c0bcb92a595ef0c41dc15c6eb4aa9233f706f9adfcd3b38510db2",
+      "actual": "7e0cd378a92c0bcb92a595ef0c41dc15c6eb4aa9233f706f9adfcd3b38510db2",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\dart-wire-fixture.json",
+      "expected": "7897d0af3d8d5d06fa05a863fd8610e48764c8b144139ec958a6d0c9db8c71d3",
+      "actual": "7897d0af3d8d5d06fa05a863fd8610e48764c8b144139ec958a6d0c9db8c71d3",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\initdb-de3cba5bc0b743eca10474d911b52ab7.log",
+      "expected": "4e5804f9abe950d4ec64e833304a658f8afcd92266cc770b2d4cf87f77a0e3cc",
+      "actual": "4e5804f9abe950d4ec64e833304a658f8afcd92266cc770b2d4cf87f77a0e3cc",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\initdb.log",
+      "expected": "4e5804f9abe950d4ec64e833304a658f8afcd92266cc770b2d4cf87f77a0e3cc",
+      "actual": "4e5804f9abe950d4ec64e833304a658f8afcd92266cc770b2d4cf87f77a0e3cc",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\pg_ctl-baa46a0e71a74bbda32c7f4cdde1e925.log",
+      "expected": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb",
+      "actual": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\pg_ctl-d8374b29e5064883a030e177439e7491.log",
+      "expected": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818",
+      "actual": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\postgres-6c987cdb9d064c5fa97d7d1cd6525a98.log",
+      "expected": "143c9bedaaea8a8cd33e47ee7b24f7a3a37ac8f63f9cad4351d8fe9d0124cc02",
+      "actual": "143c9bedaaea8a8cd33e47ee7b24f7a3a37ac8f63f9cad4351d8fe9d0124cc02",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\postgres.log",
+      "expected": "275bdbb1e317fad1ea5a0083a56259b817f2a7c14f94f61b1bd7f518d373df98",
+      "actual": "275bdbb1e317fad1ea5a0083a56259b817f2a7c14f94f61b1bd7f518d373df98",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\receipt-format-fixtures.json",
+      "expected": "412e954769efb6bcf958911518e2f6a23ec9d35d28caf903258e349c50eaad70",
+      "actual": "412e954769efb6bcf958911518e2f6a23ec9d35d28caf903258e349c50eaad70",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\result.json",
+      "expected": "853d3f2cdb534a94b7a29b7da817c6ca62599ca5348792e7e1b747d472e27198",
+      "actual": "853d3f2cdb534a94b7a29b7da817c6ca62599ca5348792e7e1b747d472e27198",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\independent\\cluster-f2a1730aad814ed38fadf5441e858f44\\reviewer-probes.json",
+      "expected": "1890469a8ed6cb67a138678fdef086a10abd34616867a9b39a0648afa40c0b5b",
+      "actual": "1890469a8ed6cb67a138678fdef086a10abd34616867a9b39a0648afa40c0b5b",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\baseline\\cluster-6e0c9d8a5942493eb498d2c3daf2ea1f\\dart-wire-fixture.json",
+      "expected": "ce19193c814be7a82ae303dd151df41b90942aa9da63108245cbae7ba2954c83",
+      "actual": "ce19193c814be7a82ae303dd151df41b90942aa9da63108245cbae7ba2954c83",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\baseline\\cluster-6e0c9d8a5942493eb498d2c3daf2ea1f\\initdb-a005b838395d4c46af5e4e4bd24c17cb.log",
+      "expected": "786b9ff99b9d2aafd57ac4ace25b972a3f915855c86ab5004386a5022175eb8b",
+      "actual": "786b9ff99b9d2aafd57ac4ace25b972a3f915855c86ab5004386a5022175eb8b",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\baseline\\cluster-6e0c9d8a5942493eb498d2c3daf2ea1f\\initdb.log",
+      "expected": "786b9ff99b9d2aafd57ac4ace25b972a3f915855c86ab5004386a5022175eb8b",
+      "actual": "786b9ff99b9d2aafd57ac4ace25b972a3f915855c86ab5004386a5022175eb8b",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\baseline\\cluster-6e0c9d8a5942493eb498d2c3daf2ea1f\\pg_ctl-e063fe4bbdb343079daa90ea7664f556.log",
+      "expected": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818",
+      "actual": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\baseline\\cluster-6e0c9d8a5942493eb498d2c3daf2ea1f\\pg_ctl-f872d6fc7b544912aa9479695c72acb9.log",
+      "expected": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb",
+      "actual": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\baseline\\cluster-6e0c9d8a5942493eb498d2c3daf2ea1f\\postgres-87041ce04fd8486685b258a58f9238bb.log",
+      "expected": "143c9bedaaea8a8cd33e47ee7b24f7a3a37ac8f63f9cad4351d8fe9d0124cc02",
+      "actual": "143c9bedaaea8a8cd33e47ee7b24f7a3a37ac8f63f9cad4351d8fe9d0124cc02",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\baseline\\cluster-6e0c9d8a5942493eb498d2c3daf2ea1f\\postgres.log",
+      "expected": "b8638919e59f680496504e844f6e0f87ce578c688327bdce285248caa096c381",
+      "actual": "b8638919e59f680496504e844f6e0f87ce578c688327bdce285248caa096c381",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\baseline\\cluster-6e0c9d8a5942493eb498d2c3daf2ea1f\\receipt-format-fixtures.json",
+      "expected": "cf616ec0ce20e2271ae64f39e7876fc84d52afb0c6a33ad969021d55a7f3db36",
+      "actual": "cf616ec0ce20e2271ae64f39e7876fc84d52afb0c6a33ad969021d55a7f3db36",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "evidence_sha256",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-rereview\\baseline\\cluster-6e0c9d8a5942493eb498d2c3daf2ea1f\\result.json",
+      "expected": "b5f6a364a73b56e581cf7cdda8705ed12c9afa74144ff0d7ffab0de8f14d5de2",
+      "actual": "b5f6a364a73b56e581cf7cdda8705ed12c9afa74144ff0d7ffab0de8f14d5de2",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261204000400_workout_writer.sql",
+      "expected": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+      "actual": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\lib\\features\\workout\\data\\supabase_workout_read_gateway.dart",
+      "expected": "774bd398b13583421178a99b24ee734678167738ab7219882185e42ea3fc0071",
+      "actual": "774bd398b13583421178a99b24ee734678167738ab7219882185e42ea3fc0071",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\lib\\features\\workout\\data\\supabase_workout_write_gateway.dart",
+      "expected": "0f67dc2034623450e9840c6907d017502e01cff0c494bd5651c1e054c40ba6d3",
+      "actual": "0f67dc2034623450e9840c6907d017502e01cff0c494bd5651c1e054c40ba6d3",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\test\\features\\workout\\supabase_workout_write_gateway_test.dart",
+      "expected": "6c0c3b20a2263cdea71c15098c1ce9bbf2e57cd804ab036d8db9867a319d74a3",
+      "actual": "6c0c3b20a2263cdea71c15098c1ce9bbf2e57cd804ab036d8db9867a319d74a3",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\test\\features\\workout\\workout_receipt_sql_pipeline_test.dart",
+      "expected": "1220fbedd00350815083c45647b83727162cbdbb9041e701418681dba0bf77f1",
+      "actual": "1220fbedd00350815083c45647b83727162cbdbb9041e701418681dba0bf77f1",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\test\\supabase\\run_workout_writer_postgres.py",
+      "expected": "1b38ff4f67d0a8fb0d722c578fdb3ed233d0fc1ab2bd897ca36eab859bdafe46",
+      "actual": "1b38ff4f67d0a8fb0d722c578fdb3ed233d0fc1ab2bd897ca36eab859bdafe46",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261202000100_workout_foundation.sql",
+      "expected": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+      "actual": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261204000100_workout_timezone_preference.sql",
+      "expected": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24",
+      "actual": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261204000200_workout_calendar.sql",
+      "expected": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+      "actual": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261204000300_workout_reads.sql",
+      "expected": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+      "actual": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "source",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261204000400_workout_writer.sql",
+      "expected": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+      "actual": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+      "match": true
+    },
+    {
+      "receipt": "WORKOUT_WRITER_RE_REVIEW_20261204",
+      "group": "report",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_WRITER_RE_REVIEW_20261204.txt",
+      "expected": "69da19dfb8741262f4a39dee0157880cb054081bf78b6b2fff18e944a41e778b",
+      "actual": "69da19dfb8741262f4a39dee0157880cb054081bf78b6b2fff18e944a41e778b",
+      "match": true
+    },
+    {
+      "receipt": "manifest",
+      "group": "proposal",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261202000100_workout_foundation.sql",
+      "expected": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+      "actual": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+      "match": true
+    },
+    {
+      "receipt": "manifest",
+      "group": "proposal",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261204000100_workout_timezone_preference.sql",
+      "expected": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24",
+      "actual": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24",
+      "match": true
+    },
+    {
+      "receipt": "manifest",
+      "group": "proposal",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261204000200_workout_calendar.sql",
+      "expected": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+      "actual": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+      "match": true
+    },
+    {
+      "receipt": "manifest",
+      "group": "proposal",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261204000300_workout_reads.sql",
+      "expected": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+      "actual": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+      "match": true
+    },
+    {
+      "receipt": "manifest",
+      "group": "proposal",
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\supabase\\proposals\\20261204000400_workout_writer.sql",
+      "expected": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+      "actual": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+      "match": true
+    }
+  ],
+  "fresh_metadata_verification": {
+    "status": "PASS_METADATA_COMPARISON",
+    "observed_at": "2026-12-04T12:49:17.413223+00:00",
+    "postgres": "17.11",
+    "migration_hashes_match": 5,
+    "migration_count": 13,
+    "calendar_versions": [
+      {
+        "name": "m2_workout_calendar",
+        "version": "20261204123933",
+        "sql_sha256": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+        "statement_count": 1
+      }
+    ],
+    "old_inventory_unchanged": {
+      "schemas": 1,
+      "relations": 11,
+      "functions": 12
+    },
+    "new_inventory_counts": {
+      "schemas": 3,
+      "functions": 22,
+      "relations": 8
+    },
+    "new_policies": {
+      "public.workout_sets": {
+        "workout_sets_select": {
+          "qual": "(( SELECT auth.uid() AS uid) = owner_id)",
+          "check": null,
+          "roles": [
+            "authenticated"
+          ],
+          "command": "SELECT"
+        }
+      },
+      "public.workout_sessions": {
+        "workout_sessions_select": {
+          "qual": "(( SELECT auth.uid() AS uid) = owner_id)",
+          "check": null,
+          "roles": [
+            "authenticated"
+          ],
+          "command": "SELECT"
+        }
+      },
+      "public.workout_exercises": {
+        "workout_exercises_select": {
+          "qual": "(NOT retired)",
+          "check": null,
+          "roles": [
+            "authenticated"
+          ],
+          "command": "SELECT"
+        }
+      },
+      "public.workout_exercise_bases": {
+        "workout_bases_select": {
+          "qual": "((NOT retired) AND (EXISTS ( SELECT 1\n   FROM workout_exercises e\n  WHERE ((e.id = workout_exercise_bases.exercise_id) AND (NOT e.retired)))))",
+          "check": null,
+          "roles": [
+            "authenticated"
+          ],
+          "command": "SELECT"
+        }
+      },
+      "public.workout_session_exercises": {
+        "workout_entries_select": {
+          "qual": "(( SELECT auth.uid() AS uid) = owner_id)",
+          "check": null,
+          "roles": [
+            "authenticated"
+          ],
+          "command": "SELECT"
+        }
+      }
+    },
+    "new_constraints": {
+      "public.workout_sets": {
+        "workout_sets_pkey": "PRIMARY KEY (id)",
+        "workout_sets_check": "CHECK (load_mode = 'repsOnly'::text AND load_kg IS NULL OR load_mode = 'externalTotal'::text AND (load_kg IS NULL OR load_kg > 0::numeric AND load_kg <= 1000::numeric))",
+        "workout_sets_kind_check": "CHECK (kind = ANY (ARRAY['working'::text, 'warmup'::text]))",
+        "workout_sets_reps_check": "CHECK (reps >= 1 AND reps <= 1000)",
+        "workout_sets_load_kg_check": "CHECK (load_kg IS NULL OR (load_kg::text <> ALL (ARRAY['NaN'::text, 'Infinity'::text, '-Infinity'::text])))",
+        "workout_sets_position_check": "CHECK (\"position\" >= 0 AND \"position\" <= 99)",
+        "workout_sets_load_mode_check": "CHECK (load_mode = ANY (ARRAY['externalTotal'::text, 'repsOnly'::text]))",
+        "workout_sets_session_id_entry_id_position_key": "UNIQUE (session_id, entry_id, \"position\")",
+        "workout_sets_owner_id_session_id_entry_id_load_mode_fkey": "FOREIGN KEY (owner_id, session_id, entry_id, load_mode) REFERENCES workout_session_exercises(owner_id, session_id, id, load_mode_snapshot) ON DELETE CASCADE"
+      },
+      "public.workout_sessions": {
+        "workout_sessions_pkey": "PRIMARY KEY (id)",
+        "workout_sessions_title_check": "CHECK (title = btrim(title) AND char_length(title) <= 160)",
+        "workout_sessions_status_check": "CHECK (status = ANY (ARRAY['draft'::text, 'completed'::text]))",
+        "workout_sessions_owner_id_fkey": "FOREIGN KEY (owner_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "workout_sessions_version_check": "CHECK (version >= 1)",
+        "workout_sessions_owner_id_id_key": "UNIQUE (owner_id, id)",
+        "workout_sessions_timezone_iana_check": "CHECK (timezone_iana = btrim(timezone_iana) AND char_length(timezone_iana) >= 1 AND char_length(timezone_iana) <= 160)"
+      },
+      "public.workout_exercises": {
+        "workout_exercises_pkey": "PRIMARY KEY (id)",
+        "workout_exercises_id_check": "CHECK (id ~ '^[a-z0-9][a-z0-9._-]{0,159}$'::text)",
+        "workout_exercises_display_name_check": "CHECK (display_name = btrim(display_name) AND char_length(display_name) >= 1 AND char_length(display_name) <= 160)",
+        "workout_exercises_catalog_version_check": "CHECK (catalog_version = btrim(catalog_version) AND char_length(catalog_version) >= 1 AND char_length(catalog_version) <= 160)"
+      },
+      "public.workout_exercise_bases": {
+        "workout_exercise_bases_pkey": "PRIMARY KEY (exercise_id, id)",
+        "workout_exercise_bases_id_check": "CHECK (id = btrim(id) AND char_length(id) >= 1 AND char_length(id) <= 160)",
+        "workout_exercise_bases_load_mode_check": "CHECK (load_mode = ANY (ARRAY['externalTotal'::text, 'repsOnly'::text]))",
+        "workout_exercise_bases_exercise_id_fkey": "FOREIGN KEY (exercise_id) REFERENCES workout_exercises(id) ON DELETE RESTRICT",
+        "workout_exercise_bases_basis_label_check": "CHECK (basis_label = btrim(basis_label) AND char_length(basis_label) >= 1 AND char_length(basis_label) <= 160)",
+        "workout_exercise_bases_allowed_sides_check": "CHECK (array_ndims(allowed_sides) = 1 AND cardinality(allowed_sides) >= 1 AND cardinality(allowed_sides) <= 3 AND array_position(allowed_sides, NULL::text) IS NULL AND allowed_sides <@ ARRAY['bilateral'::text, 'left'::text, 'right'::text] AND cardinality(allowed_sides) = (('bilateral'::text = ANY (allowed_sides))::integer + ('left'::text = ANY (allowed_sides))::integer + ('right'::text = ANY (allowed_sides))::integer))"
+      },
+      "public.workout_session_exercises": {
+        "workout_session_exercises_pkey": "PRIMARY KEY (id)",
+        "workout_session_exercises_side_check": "CHECK (side = ANY (ARRAY['bilateral'::text, 'left'::text, 'right'::text]))",
+        "workout_session_exercises_position_check": "CHECK (\"position\" >= 0 AND \"position\" <= 49)",
+        "workout_session_exercises_session_id_position_key": "UNIQUE (session_id, \"position\")",
+        "workout_session_exercises_load_mode_snapshot_check": "CHECK (load_mode_snapshot = ANY (ARRAY['externalTotal'::text, 'repsOnly'::text]))",
+        "workout_session_exercises_owner_id_session_id_fkey": "FOREIGN KEY (owner_id, session_id) REFERENCES workout_sessions(owner_id, id) ON DELETE CASCADE",
+        "workout_session_exercises_exercise_id_basis_id_fkey": "FOREIGN KEY (exercise_id, basis_id) REFERENCES workout_exercise_bases(exercise_id, id) ON DELETE RESTRICT",
+        "workout_session_exercises_display_name_snapshot_check": "CHECK (display_name_snapshot = btrim(display_name_snapshot) AND char_length(display_name_snapshot) >= 1 AND char_length(display_name_snapshot) <= 160)",
+        "workout_session_exercises_catalog_version_snapshot_check": "CHECK (catalog_version_snapshot = btrim(catalog_version_snapshot) AND char_length(catalog_version_snapshot) >= 1 AND char_length(catalog_version_snapshot) <= 160)",
+        "workout_session_exercises_owner_id_session_id_id_load_mode__key": "UNIQUE (owner_id, session_id, id, load_mode_snapshot)"
+      },
+      "noura_workout_private.workout_previews": {
+        "workout_previews_pkey": "PRIMARY KEY (id)",
+        "workout_previews_check": "CHECK (expires_at > issued_at AND expires_at <= (issued_at + '00:05:00'::interval))",
+        "workout_previews_owner_id_fkey": "FOREIGN KEY (owner_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "workout_previews_contract_version_check": "CHECK (contract_version = 'noura-workout-v2'::text)",
+        "workout_previews_warning_signature_check": "CHECK (octet_length(warning_signature) >= 2 AND octet_length(warning_signature) <= 262144 AND jsonb_typeof(warning_signature::jsonb) = 'array'::text)",
+        "workout_previews_canonical_envelope_check": "CHECK (octet_length(canonical_envelope) >= 2 AND octet_length(canonical_envelope) <= 1048576 AND jsonb_typeof(canonical_envelope::jsonb) = 'object'::text)",
+        "workout_previews_owner_id_command_key_key": "UNIQUE (owner_id, command_key)"
+      },
+      "noura_workout_preferences.account_defaults": {
+        "account_defaults_pkey": "PRIMARY KEY (owner_id)",
+        "account_defaults_owner_id_fkey": "FOREIGN KEY (owner_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "account_defaults_version_check": "CHECK (version >= 1 AND version <= 2147483647)",
+        "account_defaults_timezone_iana_check": "CHECK (timezone_iana = btrim(timezone_iana) AND char_length(timezone_iana) >= 1 AND char_length(timezone_iana) <= 160)"
+      },
+      "noura_workout_private.workout_mutation_receipts": {
+        "workout_mutation_receipts_pkey": "PRIMARY KEY (owner_id, command_key)",
+        "workout_mutation_receipts_owner_id_fkey": "FOREIGN KEY (owner_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "workout_mutation_receipts_operation_check": "CHECK (operation = 'save_session'::text)",
+        "workout_mutation_receipts_contract_version_check": "CHECK (contract_version = ANY (ARRAY['noura-workout-v1'::text, 'noura-workout-v2'::text]))",
+        "workout_mutation_receipts_original_response_check": "CHECK (jsonb_typeof(original_response) = 'object'::text AND octet_length(original_response::text) <= 1048576)",
+        "workout_mutation_receipts_canonical_envelope_check": "CHECK (octet_length(canonical_envelope) >= 2 AND octet_length(canonical_envelope) <= 1048576 AND jsonb_typeof(canonical_envelope::jsonb) = 'object'::text)"
+      }
+    },
+    "function_bodies": [
+      {
+        "function": "noura_workout_preferences.calendar_window",
+        "path": "supabase/proposals/20261204000200_workout_calendar.sql",
+        "normalized_body_sha256": "e75a51a73da3d2463f6f32681fbdab955fd4da796a6d13a22adbd459c579ffa6",
+        "match": true
+      },
+      {
+        "function": "noura_workout_preferences.read_calendar",
+        "path": "supabase/proposals/20261204000200_workout_calendar.sql",
+        "normalized_body_sha256": "cb7336b39cbef832065446a09d4ca8e12e7f9cf43a2919b17a2a20d7b4f619c2",
+        "match": true
+      },
+      {
+        "function": "noura_workout_preferences.read_default",
+        "path": "supabase/proposals/20261204000100_workout_timezone_preference.sql",
+        "normalized_body_sha256": "80b2165c279b52dae8079e1302a77efb184eaeaa1c180fe4332c5e0f631aa3f8",
+        "match": true
+      },
+      {
+        "function": "noura_workout_preferences.set_default",
+        "path": "supabase/proposals/20261204000100_workout_timezone_preference.sql",
+        "normalized_body_sha256": "46b62962cc7c8bbb59407148e4f29548312a810995ea345d4a8d3b004c9f3cc4",
+        "match": true
+      },
+      {
+        "function": "noura_workout_preferences.valid_zone",
+        "path": "supabase/proposals/20261204000100_workout_timezone_preference.sql",
+        "normalized_body_sha256": "e0660d9866988d576e4408ed49f15436fa4b6a7e53490660f2e4ae4752ec787d",
+        "match": true
+      },
+      {
+        "function": "noura_workout_writer.dispatch",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "dea16c80fcd79f4d5eb3d4eef8f1cfa360818ebc829d17a7cd639e1ed333129e",
+        "match": true
+      },
+      {
+        "function": "noura_workout_writer.owner",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "61b011a63f1ed4c2329dec0c1de266de123a538b3bd08fc18f5ced914d3a8651",
+        "match": true
+      },
+      {
+        "function": "noura_workout_writer.proof",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "3f0df4eca8fbb6dc875124c85379e289efc31812282135bd3595424a5dec0f60",
+        "match": true
+      },
+      {
+        "function": "noura_workout_writer.receipt_format",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "441157ff86c9b99ba271744e88088d3110066aaa3abaccfcdff317116766edf2",
+        "match": true
+      },
+      {
+        "function": "noura_workout_writer.shape",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "2f2541992ddd504caa671562323f0c809623c3e6265834b42de386b1059c0358",
+        "match": true
+      },
+      {
+        "function": "noura_workout_writer.signature",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "d3392f98998d5c0966f170e48a70ccdc0140d5d4cb57098d273372af6d8b1edf",
+        "match": true
+      },
+      {
+        "function": "noura_workout_writer.uid_text",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "1f5e06ed0356b31eb9b315642aab80627f46d4798ed5732db27bdf0765729cb3",
+        "match": true
+      },
+      {
+        "function": "noura_workout_writer.validate",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "83f94352e78d294f0b8ae7bdffb9743b68c16e58c0254fa95eab7ae6650baaae",
+        "match": true
+      },
+      {
+        "function": "noura_workout_writer.warning",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "9385e85e2116ad3b448b3ad88d1b3a4ef7ef6deaaad13684fe265b4812c87839",
+        "match": true
+      },
+      {
+        "function": "public.execute_workout_session",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "6e9a2c9d354b4416814950b89d4b751d0dfd8100f62c128b8526cb457c7bf177",
+        "match": true
+      },
+      {
+        "function": "public.lookup_workout_receipt",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "d6794e3f531fd6c6e84b65c62fb5c0b59f6c33c788e8cbb8a62c9f178b3f2e3d",
+        "match": true
+      },
+      {
+        "function": "public.preview_workout_session",
+        "path": "supabase/proposals/20261204000400_workout_writer.sql",
+        "normalized_body_sha256": "a376006ea7762a9688bc143fd3d6e1d1920eea588771b2c1c2e29c022a677d29",
+        "match": true
+      },
+      {
+        "function": "public.read_workout_calendar",
+        "path": "supabase/proposals/20261204000200_workout_calendar.sql",
+        "normalized_body_sha256": "82820b30563f5d3d2208e95077270a34d3cf07ca67e7b9154a972bb4ae813a6b",
+        "match": true
+      },
+      {
+        "function": "public.read_workout_snapshot",
+        "path": "supabase/proposals/20261204000300_workout_reads.sql",
+        "normalized_body_sha256": "af37f62560e20ad288b29d4b39cb692f99f4d3b43ac186dd63d072179a9ea78a",
+        "match": true
+      },
+      {
+        "function": "public.read_workout_timezone",
+        "path": "supabase/proposals/20261204000100_workout_timezone_preference.sql",
+        "normalized_body_sha256": "dbcecdfc2f8a8c2a580e4a2326d81e6d036c749100c89ee50f90921e514c2ce2",
+        "match": true
+      },
+      {
+        "function": "public.read_workout_timezone_options",
+        "path": "supabase/proposals/20261204000300_workout_reads.sql",
+        "normalized_body_sha256": "8d0348748f3d9b64fb93cc608f7c86ada08bfebab0b13f9076231f215a13fae5",
+        "match": true
+      },
+      {
+        "function": "public.set_workout_timezone",
+        "path": "supabase/proposals/20261204000100_workout_timezone_preference.sql",
+        "normalized_body_sha256": "2eba27c40870ec260a67bb1d0d148c8f5938fb2d8cc82b01785d2a614b5e978d",
+        "match": true
+      }
+    ],
+    "table_effective_privileges": [
+      {
+        "role": "anon",
+        "table": "noura_workout_preferences.account_defaults",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "authenticated",
+        "table": "noura_workout_preferences.account_defaults",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "anon",
+        "table": "noura_workout_private.workout_mutation_receipts",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "authenticated",
+        "table": "noura_workout_private.workout_mutation_receipts",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "anon",
+        "table": "noura_workout_private.workout_previews",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "authenticated",
+        "table": "noura_workout_private.workout_previews",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "anon",
+        "table": "public.workout_exercise_bases",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "authenticated",
+        "table": "public.workout_exercise_bases",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": true,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "anon",
+        "table": "public.workout_exercises",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "authenticated",
+        "table": "public.workout_exercises",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": true,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "anon",
+        "table": "public.workout_session_exercises",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "authenticated",
+        "table": "public.workout_session_exercises",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": true,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "anon",
+        "table": "public.workout_sessions",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "authenticated",
+        "table": "public.workout_sessions",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": true,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "anon",
+        "table": "public.workout_sets",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": false,
+        "column_update": false,
+        "column_references": false
+      },
+      {
+        "role": "authenticated",
+        "table": "public.workout_sets",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false,
+        "trigger": false,
+        "truncate": false,
+        "references": false,
+        "column_insert": false,
+        "column_select": true,
+        "column_update": false,
+        "column_references": false
+      }
+    ],
+    "counts": {
+      "sets": 0,
+      "bases": 4,
+      "entries": 0,
+      "previews": 0,
+      "receipts": 0,
+      "sessions": 0,
+      "exercises": 4,
+      "preferences": 0
+    },
+    "catalog_exact": true,
+    "auth_helpers_columns_unchanged": true,
+    "advisor_coverage": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ],
+    "advisor_delta": {
+      "rls_enabled_no_policy_noura_workout_preferences_account_defaults": {
+        "check": "rls_enabled_no_policy",
+        "severity": "info",
+        "resource": {
+          "type": "table",
+          "name": "account_defaults",
+          "schema": "noura_workout_preferences"
+        },
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+      },
+      "rls_enabled_no_policy_noura_workout_private_workout_mutation_receipts": {
+        "check": "rls_enabled_no_policy",
+        "severity": "info",
+        "resource": {
+          "type": "table",
+          "name": "workout_mutation_receipts",
+          "schema": "noura_workout_private"
+        },
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+      },
+      "rls_enabled_no_policy_noura_workout_private_workout_previews": {
+        "check": "rls_enabled_no_policy",
+        "severity": "info",
+        "resource": {
+          "type": "table",
+          "name": "workout_previews",
+          "schema": "noura_workout_private"
+        },
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+      },
+      "unused_index_public_workout_session_exercises_workout_session_exercises_basis_idx": {
+        "check": "unused_index",
+        "severity": "info",
+        "resource": {
+          "type": "table",
+          "name": "workout_session_exercises",
+          "schema": "public"
+        },
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index"
+      },
+      "unused_index_public_workout_sessions_workout_sessions_owner_date_idx": {
+        "check": "unused_index",
+        "severity": "info",
+        "resource": {
+          "type": "table",
+          "name": "workout_sessions",
+          "schema": "public"
+        },
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index"
+      },
+      "unused_index_public_workout_sets_workout_sets_owner_entry_idx": {
+        "check": "unused_index",
+        "severity": "info",
+        "resource": {
+          "type": "table",
+          "name": "workout_sets",
+          "schema": "public"
+        },
+        "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index"
+      }
+    },
+    "original_intake_entries_verified": 398,
+    "original_intake_manifest_sha256": "39dc80d0257e67844423358a7b8fba0e354a4d9b4ade4c5f91ebf4090bb8e8da",
+    "clone_changes_since_D1_before": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "local_migrations": 8,
+    "app_gate": false
+  },
+  "supplemental_verification": {
+    "calendar_reconciliation": {
+      "transport_error_retained": true,
+      "before_retry_migrations": 10,
+      "before_retry_workout_functions": 5,
+      "no_calendar_objects": true,
+      "no_history": true,
+      "no_inflight": true,
+      "fresh_calendar_migration_count": 1
+    },
+    "api_limit0_probes": [
+      {
+        "observed_at": "2026-12-04T12:51:08.509Z",
+        "schema": "noura_workout_private",
+        "method": "GET",
+        "path": "workout_exercises?select=id&limit=0",
+        "http_status": 406,
+        "body": {
+          "code": "PGRST106",
+          "details": null,
+          "hint": "Only the following schemas are exposed: public, graphql_public",
+          "message": "Invalid schema: noura_workout_private"
+        }
+      },
+      {
+        "observed_at": "2026-12-04T12:51:08.599Z",
+        "schema": "noura_workout_preferences",
+        "method": "GET",
+        "path": "workout_exercises?select=id&limit=0",
+        "http_status": 406,
+        "body": {
+          "code": "PGRST106",
+          "details": null,
+          "hint": "Only the following schemas are exposed: public, graphql_public",
+          "message": "Invalid schema: noura_workout_preferences"
+        }
+      },
+      {
+        "observed_at": "2026-12-04T12:51:08.601Z",
+        "schema": "noura_workout_writer",
+        "method": "GET",
+        "path": "workout_exercises?select=id&limit=0",
+        "http_status": 406,
+        "body": {
+          "code": "PGRST106",
+          "details": null,
+          "hint": "Only the following schemas are exposed: public, graphql_public",
+          "message": "Invalid schema: noura_workout_writer"
+        }
+      },
+      {
+        "observed_at": "2026-12-04T12:51:08.603Z",
+        "schema": "public",
+        "method": "GET",
+        "path": "workout_exercises?select=id&limit=0",
+        "http_status": 401,
+        "body": {
+          "code": "42501",
+          "details": null,
+          "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.workout_exercises TO anon;",
+          "message": "permission denied for table workout_exercises"
+        }
+      }
+    ],
+    "composite_fk_verified": true,
+    "server_versions_match_apply_receipt": true,
+    "author_local_checks_hash_verified_not_rerun": {
+      "format": {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\format.log",
+        "sha256": "f5219ea438bf6ab7dc278f4897a0797ed22dbf0adfa18a6c38248a08a3ef3427",
+        "tail": "Formatted 203 files (0 changed) in 1.30 seconds.",
+        "exit_code": 0
+      },
+      "analyze": {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\analyze.log",
+        "sha256": "1dd310c8095b48461a66743e85aa9376b97bd6fa6f71a2bb589d3a42523154f9",
+        "tail": "No issues found! (ran in 3.3s)",
+        "exit_code": 0
+      },
+      "full_tests": {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\full_tests.log",
+        "sha256": "c56877691efe9e96920fb739e506fbea19d0fc68c22bd3d3be8a5e83f06b1a60",
+        "tail": "00:52 +878: All tests passed!",
+        "exit_code": 0
+      },
+      "web": {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-apply\\web.log",
+        "sha256": "27a029baf2aea53e015947cd36328dac901bdfc4d406a689384aaff2efe33abf",
+        "tail": "√ Built build\\web",
+        "exit_code": 0
+      }
+    }
+  },
+  "guards": {
+    "clone": {
+      "checked_files": 396,
+      "changed_files": [],
+      "head_unchanged": true,
+      "branch": "feat/ai-workflow-v2",
+      "index_bytes_unchanged": true,
+      "semantic_index_unchanged": true,
+      "status_unchanged_before_reports": true,
+      "staged_paths": []
+    },
+    "original": {
+      "checked_files": 243,
+      "changed_files": [],
+      "head_unchanged": true,
+      "branch": "feat/ai-workflow-v2",
+      "index_bytes_unchanged": true,
+      "semantic_index_unchanged": true,
+      "status_unchanged_before_reports": true,
+      "staged_paths": []
+    }
+  },
+  "commands": {
+    "connector": [
+      "get_project target-only",
+      "get_issues all/info",
+      "execute_sql SELECT inventory",
+      "execute_sql SELECT preflight metadata",
+      "execute_sql SELECT migration hashes/body/privileges/Workout counts/catalog",
+      "get_project_url",
+      "get_publishable_keys"
+    ],
+    "http": "four GET workout_exercises select=id limit=0 with schema-selection; no user JWT",
+    "sql_queries": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\queries.json",
+    "local": "read/hash/compare_metadata.py/guards only"
+  },
+  "not_performed": [
+    "remote DDL/DML/ACL/settings/account/seed/cleanup changes",
+    "real user rows/session IDs/tokens/diary SELECT",
+    "A/B authentication or signed JWT writes",
+    "synthetic auth set_config remote",
+    "Flutter/localPG checks rerun",
+    "Android build/install/native pending changes",
+    "Git mutations/migration sync"
+  ],
+  "limits": [
+    "Before-D1 eight old migration history rows had version/name but not stored-SQL byte hashes; preservation bounded to captured metadata",
+    "Calendar no-inflight is retrospective retained evidence; fresh history checked",
+    "Metadata snapshots are not full user-data backups/equality or proof of no transient intermediate change",
+    "No real signed JWT/Auth refresh/revoke/native queue/Android acceptance"
+  ],
+  "report": {
+    "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_DEV_D1_INDEPENDENT_REVIEW_20261204.txt",
+    "sha256": "d538bf1c48dc09133963bbd32bccdf80e124aaa91044884cda50a8e1c7868b4f"
+  },
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\api-limit0-probes.json": "50399dbd29211904b241aac543d777dc5318dd524947fe4623fa66f8a71f7de0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\author-before-inventory_before.json": "806266596d6c9a6a84fc040b4678aea7276802e731ee04396ee3704f16f9aae4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\author-before-issues_before.json": "c877e3373cd6e86f4bf507af288259df8a765affb75bfab2c656c8dc0f7fc140",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\author-before-preflight.json": "f9b95343aebc28542fea58715c1178935b49864f50356b492df306d328162fe6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\author-final-remote-state-history.json": "45ba1dcdb9d43efe3ce58fb23505da6852ea2f7d34a150ea1df2caafe8461e2a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\author-final-table-effective-privileges.json": "8b0159d3157cdf25949cca0164ead487cbc63d9c5219adf80819952d8a24f8ee",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\author-post-5-function-bodies-migration-hashes.json": "3e3ddf9e0faa709e32a967e08765c2c452c93cd71991267e27b546d7341e449a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\author-post-seed-final-inventory.json": "c0ef16f7433e74051b37e3ac6c6662e5217cb9e2eba0e522e78e1cc49e312dab",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\before.json": "8f304be55661bf489114938cecc5cab3a8a08a042f7b151b50327b49cf478428",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\calendar-apply-3-calendar-confirmed-retry.json": "8614f35bb4d871e35731afc222b62621c3ba3a1655450427e415d3b6417bf229",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\calendar-apply-3-calendar.json": "7e699e645d9139b1859344cc00ecaa8fc0be4ef56b588f7d8d6c90260c527a28",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\calendar-calendar-ambiguous-reconciliation.json": "4bde28981f69d36da658e1ad6ffbe1b85e5be1f94fd8cdd57ad6970d88a5dba7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\calendar-calendar-before-confirmed-retry-inventory.json": "599f02c2ba8f2efcf09acfc041de3c72baed1ed15a80178e8ac17531a8f911d7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\calendar-calendar-no-history-no-inflight.json": "02ca41bcac36f7d4a6273a468aa72676d8924189fa3564af317809932c5a0253",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\compare_metadata.py": "232f358102efe508dbdfd070413a31dc784b31edd29ada49df2fd177014ae9f4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\comparison-summary.json": "cf32093893857157ca39267a53ea757254f7a1907e9a2370fd9b2990f300f45d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\exact.json": "66f838edb809631c311c17b2fba1155aad0f7ca3ca7d121e5026015c71264b3b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\exact.raw.json": "53c960f3c554b938f106aec3ba362b98d14569030e2f8a430ff34d417cde52eb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\final-source-guards.json": "fcfec873f4c66a33277f9eaa7fe089f41c5b5d459c6acfc879cc7bf571e7f57d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\hash-verification.json": "7483ab9140b979dd3a3df58340c7bf963fb69a66704b144f5ac80a1b657c31cc",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\inventory.json": "c0ef16f7433e74051b37e3ac6c6662e5217cb9e2eba0e522e78e1cc49e312dab",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\inventory.raw.json": "caa53e22493df4c21f62ed868ae7754180e35fb37ada54ce84fa290cfc874ff1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\issues.json": "feaaa0abedfa0f33b39bef0c5b9091f0e31daa509ce693ebe500dda1dc1442f4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\issues.raw.json": "9ebf2140fb0b14d1938f5dadf38de01984ad260a8dc9920215d84d1ead0cd6ed",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\metadata_helpers.py": "172697f992a9fc38eddc5564343bb9b6253433d89a73031bb168e46f43d19b07",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\preflight.json": "9eef4f4f422239f5c02a309fab3e48f14092f201e54f9acc70f5f0c58653d8fe",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\preflight.raw.json": "be5694aa9d568b105c6552576bc749376f1f3893c8237a2c1a06ed58c90f8481",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\project.json": "355698f328a826fb78e0ddeb49066df584efd99dfbf23e2efd92fd9e40f113f8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\project.raw.json": "484ebbf5681ad63ff8f454d2e009ff7d6894c4ed3134464e3d9a5752484407f5",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\queries.json": "d5a58d782c1e87d26ca99e35143c83fb659b5c79c4249a295623cdc2ce583dff",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\report-body.txt": "97aef5b5e8d2ccd5b1125f97e0bb8d74d0b48aabbbcdddfe01825e0398e3a551",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\supplemental-verification.json": "1b7ea7266542121cf043a3b028c3d017033c6354bedc982aa35fd52f569595c0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-d1-independent-review\\write_report.py": "f8c1c68f1ad5e5a209df47e987e2f1a5f52749c679ba370a4e9058c8e62a4939"
+  }
+}

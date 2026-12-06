@@ -1,0 +1,7 @@
+NOURA Q5 Workout decision — 02/12/2026 (Asia/Saigon)
+
+User reply: “chốt, tôi có cần cài đặt gì với anti gravity để bắt đầu thực hiện workflow không?”
+
+Interpretation: owner approves Q5-W1 through Q5-W5 as drafted in NOURA_M2_TIEP_NHAN_VA_Q5_DRAFT.txt, with workout-fixtures.proposed.json as expected test data. This is an owner business decision for Workout, not a GVHD academic approval or runtime acceptance. Technical Q5-W6 still requires schema/API/security review; Q5 for Progress, phase overlap and AI ACT remains open.
+
+This note is outside C:\dev\noura. Record the approved contract in docs/DECISIONS.md only after snapshot and independent workspace verification. Do not change the source repository during intake.

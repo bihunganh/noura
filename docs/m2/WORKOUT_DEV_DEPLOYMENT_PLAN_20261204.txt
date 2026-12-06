@@ -1,0 +1,244 @@
+NOURA M2 — KẾ HOẠCH DEV DEPLOYMENT v1 — 04/12/2026
+TRẠNG THÁI: DRAFT / CHỜ OWNER DUYỆT RIÊNG; CHƯA APPLY, CHƯA SEED.
+
+1. Kết quả chuẩn bị và ranh giới quyền
+
+Đích duy nhất: noura-dev / wuhxwgbhioooibquvbrt / ap-southeast-1.
+Không production, health_ai hoặc repo gốc C:/dev/noura. Clone làm việc:
+C:/dev/noura-m2-workout-20261202-151651-verified.
+PASS_WRITER_LOCAL_ONLY đóng F1/F2 cho source hash đã review; không cấp quyền
+triển khai và không là PASS_M2. User vừa cho phép chuẩn bị bước kế tiếp; các
+thao tác ghi remote vẫn cần duyệt gói cụ thể này theo ranh giới đã thống nhất.
+Không stage/commit/push/PR/reset/checkout/stash, nâng dependencies hoặc cài APK.
+Antigravity chỉ UI Flutter; Codex phụ trách contract/data/quyền/tích hợp/review.
+Chủ dự án chuyển task/kết quả bằng tay, không tự gửi sang agent khác.
+Nutrition, Workout, Progress, AI và Progress Review giữ đủ scope.
+
+2. Preflight chỉ đọc ĐÃ CHẠY trong lượt chuẩn bị
+
+Thời điểm server: 2026-12-04T12:24:58.908697+00:00 (19:24:58 Asia/Saigon).
+Project API metadata: ACTIVE_HEALTHY; service17.11.0.003; SQL server17.11.
+Không có schema noura_workout*, bảng public.workout_* hoặc RPC Workout.
+8 migration hiện hành là core profile/onboarding/Nutrition/nickname, không M2.
+auth.sessions.id/user_id UUID, not_after timestamptz; profiles.id UUID,
+nickname text, onboarding_completed_at/updated_at timestamptz; auth.uid/jwt
+INVOKER. authenticated có SELECT profiles. pgcrypto1.3, uuid-ossp1.1.
+Đã giữ baseline public table ACL/RLS và policies (chỉ metadata, không user rows).
+Chưa kiểm bằng JWT thật, Data API exposed schemas/config, real auth/session
+settings hoặc khả năng PostgREST resolve RPC; metadata không thay runtime proof.
+Đây là snapshot tại thời điểm trên; PHẢI làm lại ngay trước mỗi pha apply.
+SQL và raw/normalized tool results ở evidence directory ghi trong receipt.
+
+3. Nội dung duyệt PHA D1 — schema + catalog dev; gate app vẫn OFF
+
+Phạm vi đề nghị duyệt: apply tuần tự5 proposal exact bytes/hashes sau qua
+Supabase apply_migration (DDL có migration history), rồi chạy1 seed dữ liệu4bài
+qua execute_sql. Không dùng execute_sql để né migration history cho DDL.
+Chưa tạo migration file local; timestamp history do service cấp sau khi apply.
+Nếu sau này cần sync migration file, dùng CLI migration new theo --help rồi
+đối chiếu exact SQL, không bịa timestamp hoặc tự repair history.
+Mỗi proposal có BEGIN/COMMIT riêng: KHÔNG là một transaction gộp cả5/seed.
+Nếu pha sau lỗi, pha trước có thể đã commit. Không chạy lại mù sau timeout;
+đối chiếu history/object definitions/ACL với hash manifest để xác định trạng thái.
+Không sửa proposal đã review để tiện apply. Collision => dừng/reconcile/re-review.
+
+1. supabase/proposals/20261202000100_workout_foundation.sql
+   SHA256 2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783
+   Migration operation name: m2_workout_foundation
+2. supabase/proposals/20261204000100_workout_timezone_preference.sql
+   SHA256 4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24
+   Migration operation name: m2_workout_timezone_preference
+3. supabase/proposals/20261204000200_workout_calendar.sql
+   SHA256 400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9
+   Migration operation name: m2_workout_calendar
+4. supabase/proposals/20261204000300_workout_reads.sql
+   SHA256 901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4
+   Migration operation name: m2_workout_reads
+5. supabase/proposals/20261204000400_workout_writer.sql
+   SHA256 f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09
+   Migration operation name: m2_workout_writer
+
+Seed đề xuất: docs/m2/deployment/workout_catalog_dev4.proposed.sql
+SHA256 34f287ff2c6bb9e0baff7676613aead37b9462db0081a67b976fc1ff05722407
+Manifest: docs/m2/deployment/workout_dev_deployment.manifest.json.
+Cả JSON catalog,5 SQL và seed đều được pin trong manifest; thay bytes => chưa
+được bao phủ bởi phê duyệt cũ và cần review/chốt lại phạm vi đổi.
+
+Tác động quyền PHẢI hiểu khi duyệt D1:
+5 bảng public có SELECT/RLS:2 catalog dùng chung,3 business owner-scoped.
+Private tables không client SELECT/DML. Không thêm client table DML grants.
+Có8 public RPC wrappers (timezone read/set, calendar, snapshot, timezone options,
+preview,execute,lookup). Public wrappers INVOKER; các private capability có
+DEFINER được review và auth guard, search_path rỗng/ACL hẹp như proposal.
+ACL authenticated áp dụng cho MỌI tài khoản đủ profile hợp lệ trên noura-dev,
+không có allowlist A/B. Profile/owner guard và live session guard riêng ở writer.
+Duyệt D1 đồng nghĩa chấp nhận khả năng ghi Workout trực tiếp bằng RPC với JWT
+hợp lệ trên DEV, dù workoutWriteEnabledProvider trong app vẫnfalse. Gate UI
+không phải permission boundary backend. Settings múi giờ của app dev hiện có
+cũng có thể lưu preference khi API đã tồn tại; gate này chỉ khóa lưu buổi tập,
+không khóa mọi ghi thuộc module. Nếu muốn backend chỉ cho A/B, dừng
+D1 và sửa thiết kế/SQL, kiểm thử và review độc lập lại trước apply.
+Không đổi bảng/RLS/RPC/history cũ Nutrition, canonical40, dev6 hoặc profiles.
+Không yêu cầu nâng SDK/DB; giữ supabase_flutter2.17.2 và lockfile hiện có.
+
+4. Catalog4 — đề xuất cụ thể, CHƯA PHẢI quyết định đã duyệt
+
+Revision chung: noura-dev4-20261204-v1.4 exercises/4 bases, retired=false.
+a) noura-ex-bench-barbell-v1 | Đẩy ngực với thanh đòn
+   basis barbell-total-kg-v1; externalTotal; bilateral.
+   Nhập tổng kg gồm thanh đòn và bánh tạ; không kg mỗi bên.
+b) noura-ex-squat-barbell-v1 | Squat với thanh đòn
+   basis barbell-total-kg-v1; externalTotal; bilateral; cùng quy ước tổng kg.
+c) noura-ex-row-dumbbell-v1 | Kéo tạ đơn một bên
+   basis dumbbell-one-side-kg-v1; externalTotal; left/right.
+   Tải của quả tạ bên đang ghi; hai entry tách bên; không tự nhân đôi reps/volume.
+d) noura-ex-pushup-reps-v1 | Chống đẩy
+   basis bodyweight-reps-v1; repsOnly; bilateral; load null, volume N/A,
+   PR theo reps; không suy khối lượng cơ thể hoặc thêm tạ vào mode này.
+Đây là định danh ghi chép, không hướng dẫn kỹ thuật hay chương trình tập.
+Seed yêu cầu admin, đủ schema/writer và catalog rỗng; khóa2 bảng rồi INSERT
+trong1 transaction. Không upsert, không override/revive bài cũ; chạy lại phải lỗi.
+JSON kề SQL chứa chính xác nhãn basis/allowed sides để owner/reviewer kiểm tra.
+
+5. D1 thực thi SAU KHI được duyệt — checklist chặn tiến pha
+
+D1.0 Rehash input/re-review receipt, xác minh repo/index/head và fresh metadata.
+Kiểm project/ref/service version, current_user=postgres, auth/profile columns và
+helper definitions; tất cả tên object/functions/overload/types/index/policy trong
+proposal không collision;8 migration nền không drift bất thường. Kiểm settings
+exposed schemas/public API, private schemas KHÔNG exposed. Không tự sửa cấu hình.
+Chụp baseline DDL/ACL/policies/function definitions cho Nutrition/profile và
+migration history; dữ liệu người dùng không xuất vào repo/log. Có cơ chế backup
+phục hồi của dev do owner xác nhận nếu cần; không giả định plan có PITR miễn phí.
+D1.1 Apply foundation; verify7 tables, constraints/FK/RLS/indexes/5 policies và
+đúng grants; business/operational rows rỗng; dừng nếu sai.
+D1.2 Apply timezone preference; verify account_defaults/private ACL/RLS + RPC.
+D1.3 Apply calendar; verify3 funcs mới, IANA resolver, nonce/TTL và auth guard.
+D1.4 Apply reads; verify snapshot/options funcs và full-snapshot semantics.
+D1.5 Apply writer; verify9 private funcs+3 wrappers; dispatch only DEFINER trong
+writer schema, helpers INVOKER; PUBLIC/anon no EXECUTE; authenticated chỉ dispatch
+và wrappers. Preferences/calendar có DEFINER riêng; không áp câu only dispatch
+cho toàn bộ hệ thống. Không cấp thêm quyền để chữa test fail.
+D1.6 Run security/performance advisors, so sánh baseline cũ/mới; issue mới thuộc
+M2 cần giải quyết, không quy mọi cảnh báo cũ thành lỗi slice. Record remediation.
+D1.7 Chỉ seed exact catalog sau khi postflight schema đạt; xác minh exact4/4,
+nhãn/modes/sides/revision/retired. Không seed user sessions, dates, preview/receipt.
+D1.8 Lưu receipt mới: history versions service thực cấp, source SQL hash và
+pg_get_functiondef/ACL/RLS/constraints đã đọc lại. So sánh M0/M1 metadata với trước.
+Gate app vẫnfalse; không build/ship app có gate true trong D1.
+Nếu API cache chưa thấy RPC: chẩn đoán; chỉ schema-reload notification có ghi nhận
+trong scope deploy, không workaround qua service_role trong Flutter hay expose private.
+
+6. PHA D2 — real JWT/API; CHƯA DUYỆT BẰNG D1
+
+Đề xuất2 tài khoản test riêng M2-A/M2-B (không tái dùng/reset account M0/M1).
+Chưa tạo và chưa gán UUID. Owner đăng nhập2 account thử có profile hợp lệ qua
+luồng chuẩn; ghi binding immutable project+UID+purpose trước bất kỳ test ghi.
+Không yêu cầu gửi password/access/refresh token trong chat hoặc repo; JWT do SDK
+lấy khi đăng nhập và chỉ ở memory/runtime. Không dùng synthetic set_config để
+gọi đó là real JWT proof; không tạo/hijack auth.sessions hoặc chỉnh profile thật.
+Anon dùng publishable/client-safe key, không JWT user; không tạo account anon mới.
+D2 chỉ được bắt đầu khi có approval riêng hoặc owner duyệt rõ D2 và account
+binding đã xác minh. Không bật gate app toàn cục để thay permission proof.
+API client dùng provider/adapter hiện có, không auto retry write. Runtime harness
+nếu chưa có sẽ được chuẩn bị/review local trước, không bịa rằng đã kiểm API thật.
+
+Ma trận tối thiểu có expected outcome và before/after row/receipt counts:
+- Context/catalog/timezone/calendar bằng JWT A/B; A set default không đổi B;
+  chưa chọn default phải yêu cầu chọn, không tự gán Vietnam/UTC/device.
+- JWT A preview/confirm/execute và reopen đúng A; JWT B không đọc được A qua
+  table, snapshot,receipt; giả owner/cross payload không lộ A/không mutation.
+- Anon không đọc/ghi Workout private/business và không execute capabilities;
+  authenticated direct table INSERT/UPDATE/DELETE denied kể cả owner.
+- Same key+exact proof/envelope chỉ1 mutation/receipt; timeout không biết kết quả
+  giữ pending; lookup/read-only reconcile, không new key/blind resend.
+- Wrong proof/unknown receipt format/malformed response giữ pending; absence
+  không tự xóa/reset; runtime legacy positive chỉ trên dữ liệu v1 được duyệt,
+  không tự tạo/hợp thức hóa stored legacy receipt trên remote để đủ test.
+- Expected-version race1 thắng; stale catalog/date/warning hard bounds rejected.
+- Session hết hạn/revoked/đổi account sau preview không ghi/clear pending sai;
+  semantics refresh/timebox/inactivity/single-session thực đo riêng, không suy
+  toàn bộ đã pass từ auth.sessions.not_after. Không sửa Auth settings để ép test.
+- Snapshot/ACL postflight bảo toàn Nutrition; không đọc/xóa diary thật để thử.
+
+7. PHA D3 — Android AC-W1..W3; CHƯA DUYỆT BẰNG D1
+
+Sau D2 PASS và scope account được duyệt, mới chuẩn bị native build source-bound
+mới bằng toolchain sẵn có; chạy4 required Flutter checks. APK4005 không là binary
+của candidate đã sửa. Trước install cần approval thiết bị/update riêng, đối chiếu
+package/signature/source/hash giữ app data. Không uninstall/clear data/cài tooling.
+Write gate chỉ mở trong build/dev host được review/bind đúng project và accounts;
+thiết kế activation còn phải review, không đổi Provider false toàn cục im lặng.
+
+Fixture D=ngày server ở múi giờ account owner chọn. IDs UUID mới sinh và ghi vào
+run manifest, không dùng title/date làm khóa cleanup. Không đổi ngày/múi giờ cũ.
+AC-W1: A tạo completed session2 bài bench+squat. Bench working80x8,80x10,85x5;
+bench warmup20x10; squat working40x5,40x5.5 performed working,2265.00kg·rep,
+bench PR85x5; best reps ở80kg=10. Reopen/app restart/cold boot giữ đúng snapshot.
+AC-W2: filter exerciseId bench phải giữ đủ session snapshot; summary theo scope
+bench=3working/1865.00, PR85x5; A→B→A không lẫn dữ liệu. Hai ID trùng nhãn không
+gộp PR (local fixture có sẵn; không sửa catalog dev chỉ để chứng minh tên trùng).
+AC-W3: all-scope5working/2265.00; sửa85x5→85x6 thành2350.00; bỏ1 squat40x5 còn
+4working/2150.00; bản trước bất biến trong receipt, summary mới cập nhật. Bodyweight
+ở session riêng load=null, PR reps, không thêm volume; row left/right PR tách bên.
+Reps lẻ/âm/null complete bị từ chối; draft partial được giữ. Cảnh báo>300kg,
+>30reps,>10working/exercise,>40/session,>50000kg·rep phải review+confirm, cancel0
+business mutation. Cửa sổ today..today-365 inclusive;366ngày/future bị từ chối,
+retained old date được giữ theo contract. Hard cap50entries/500sets/100perexercise.
+Restart khi pending/ambiguous, logout/switch user và mất response phải có bằng
+chứng native hoặc ghi rõ ca chưa chạy. Không dùng widget test thay lifecycle.
+Kết thúc cần independent runtime review/postflight; không tự đổi M2 thành ACCEPTED.
+
+8. Cleanup, quarantine và phục hồi — không xóa mù
+
+D1 chỉ tạo schema/catalog, mặc định giữ để D2/D3 tiếp tục; không cleanup/drop DB
+ngay sau apply. Nếu fail lúc apply: dừng phase tiếp, record phần đã commit,
+giữ gate appfalse. Không xóa migration history hoặc reapply mù SQL đã commit.
+Nếu cần ngăn RPC ghi mới: proposal emergency quarantine chỉ revoke EXECUTE trên
+public.execute_workout_session/preview_workout_session, public.set_workout_timezone
+và private writer.dispatch/preferences.set_default khỏi PUBLIC/anon/authenticated,
+trong transaction mới, readback ACL; chỉ sau owner duyệt thao tác recovery cụ thể.
+Không đổi quyền Nutrition, không drop schema CASCADE; direct caller capabilities
+phải được revoke cùng public wrappers, không chỉ ẩn nút hoặc public function.
+
+Sau D2/D3, test records được theo dõi theo allowlisted UID+session UUID+command
+UUID trong manifest. Chỉ cleanup sau đối soát pending/receipt: A/B không còn
+pending chưa rõ, before snapshots của default đã có, không khóa/veto account khác.
+Chụp final assertions rồi chỉ xóa exact test sets/entries/sessions/previews/receipts
+và hoàn trả default test đúng before value/version theo kế hoạch cụ thể được duyệt.
+Không dùng LIKE title/date, truncate, toàn owner hoặc xóa auth user để cascade.
+Receipt đã xóa => key cũ không còn chứng cứ replay: không dùng lại run/key/session;
+retire manifest và chặn resend từ mọi native queue trước cleanup. Nếu pending
+chưa đối soát hoặc không chứng minh all queues resolved => GIỮ receipt/test data,
+không ép cleanup; owner chốt retention ở approval D2/D3. Không tự gỡ local pending.
+Không delete4 catalog nếu đã được tham chiếu; không xóa account/profile/Nutrition.
+Schema rollback full là kế hoạch riêng có diff/dependencies/data export/approval;
+không coi inverse DROP là rollback an toàn khi đã có người dùng ghi Workout.
+Postflight: exact test IDs đã xử lý, unrelated baselines không đổi, appgatefalse,
+bao nhiêu private metadata giữ lại phải ghi rõ. Mọi anomaly dừng và báo owner.
+
+9. Tiêu chí nhận gói chuẩn bị
+
+Manifest5SQL khớp re-review; raw preflight/receipt có hash; catalog JSON khớp SQL;
+kiểm seed trên cluster local tổng hợp gồm repeat failure và permissions, không
+áp remote. Source app/5 SQL/review history/repo gốc giữ nguyên. Tài liệu tiến độ
+cập nhật đúng DRAFT, không giả approved/applied. Chỉ xin duyệt D1 sau khi hoàn tất
+các kiểm này; D2/D3 và activation tiếp tục là gate riêng.
+
+Tài liệu chính thống đã kiểm ngày04/12 (không tự nâng phiên bản):
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/database/functions.md
+https://supabase.com/changelog/supabase-flutter-v3
+https://supabase.com/changelog/tzdata-local-time-vancouver-edmonton-casablanca
+v3 SDK và thay đổi CLI chỉ liên quan nếu upgrade; lockfile2.17.2 giữ nguyên.
+Service17.11.0.003 là thông tin metadata, không thay test IANA runtime ở D2.
+
+Fixture máy đọc: docs/m2/deployment/workout_ac_w1_w3.proposed.json.
+Đã kiểm số học integer hundredths:2265.00→2350.00→2150.00 và bench1865.00.
+Chưa chạy các ca fixture này bằng tài khoản/Android thật.
+
+KẾT QUẢ CHUẨN BỊ ĐÃ CHẠY: local PG17.12 PASS140 checks (133 writer +7 seed),
+cluster stopped. Format203files/0change, analyze, full Flutter878 với fixture
+SQL mới và build Web đều exit0. Logs/hash ở receipt của kế hoạch. Seed/checks
+chỉ local synthetic; không gọi đó là real API/Android proof. Không đổi app/SQL
+đã review. Chỉ đề xuất dữ liệu catalog và tài liệu rollout mới.

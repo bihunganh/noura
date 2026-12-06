@@ -1,0 +1,85 @@
+NOURA M2 — timezone settings state and fresh creation defaults — 04/12/2026
+Scope: application/provider/creation integration + manual UI handoff. M2 PARTIAL.
+
+Sources
+New application/workout_timezone_settings_controller.dart and matching test.
+Modified application/workout_host_providers.dart; data/supabase_workout_host_controller.dart;
+data/supabase_workout_timezone_gateway.dart (interface + overrides only);
+presentation/widgets/workout_host_panel.dart and workout_workspace_view.dart;
+existing workout_workspace_view_test.dart extended. Paths under lib/features/
+workout and test/features/workout. Domain, pending store, protocol, SQL unchanged.
+
+Settings lifecycle
+WorkoutTimezoneSettingsController observes SDK identity + complete-profile auth.
+State locked/loading/missing/ready/saving/conflict/uncertain/failed. Immutable
+preference/selection/message, canSelect/canSave. No default guess, writes during
+build, autosave on selection or SDK ownership. Provider can operate before a ready
+workspace, allowing first-time choice outside the locked Workout host.
+Explicit saveSelection only; coalesce clicks, block reload/selection while saving.
+Conflict/uncertainty disable further saves until explicit read-only reload; returned
+snapshot resets selection, not auto-resending old intent. A read is not a durable
+receipt proving an earlier timed-out operation never applies; subsequent explicit
+save still uses current version CAS. Static errors only; auth/profile/session
+rotation masks snapshots and ignores old read/save replies. Dispose detaches only
+its listeners, not shared SDK/auth/gateway. No reference to workspace reset.
+
+Implementation regression fixed before final validation
+A listener could invalidate profile during the saving-state notification before
+capture/dispatch. New regression failed with fake gateway writes=1 (expected0).
+Added current generation/profile/lease checks immediately before gateway calls;
+regression now passes. Equivalent read-dispatch invalidation is tested too.
+No real API write occurred; this was a new-code synthetic test finding.
+
+Fresh creation
+WorkspaceView accepts optional async resolveNewSessionDefaults and creationScope.
+It holds creation lock while reading and checks controller notifications, operation
+and dependency scope after await. Read failure never falls back to cached defaults.
+Scope change, A->B, unmount/controller change discard old reply without replacing
+editor. Existing generic synchronous API retained for standalone composition.
+Host freshCreationDefaults reads zone using captured lease, rechecks identity,
+profile, context, lease and workspace readiness, resolves local date in that zone
+and returns a record. It does not publish a new host context or reset drafts.
+ConnectedHostPanel ALWAYS supplies fresh reader through timezone gateway provider;
+missing gateway fails closed, no cached/default fallback. Direct HostPanel optional
+reader remains for legacy component harnesses; product callers must supply reader.
+Gateway dependency replacement invalidates a pending creation through creationScope
+without resetting the workspace. Settings save does not replace the gateway or
+reset host; current buffer and historical date/zone remain unchanged.
+
+Evidence
+24 focused tests =13 settings/host integration tests (including connected entry)
++11 workspace-view widget tests (8 existing +3 new);16 additional tests relative
+to previous734 baseline.
+Synthetic installed SDK sessions, fake gateway/store/profile only. Tests cover
+missing/default choice, safe read failure, explicit single-save, editor identity
+preserved, uncertain/conflict/read reconciliation, known rejection, A->B/same-owner
+rotation, disposal/provider auth bridge, fresh timezone/day resolution, unsaved
+creation guard, asynchronous response invalidation/scope replacement and no fallback.
+Connected-entry widget test proves fresh account default beats cached context,
+gateway replacement preserves editor and missing gateway has no fallback. Its
+first run needed real SDK timer work inside runAsync rather than fake widget time;
+no production timer change was made.
+13 style fixes confined to changed/new files; final commands/logs/hashes/guards
+are in matching receipt.
+Final gates: focused24/24, full750/750, format0, analyze0, Web build0.
+Existing CupertinoIcons/Wasm notices remain nonblocking. Web build is current
+main app; new settings UI/route is not implemented or enabled.
+No SQL change; prior67 PostgreSQL proof remains separately
+scoped and is not claimed as rerun or live Supabase evidence here.
+
+UI handoff
+ANTIGRAVITY_WORKOUT_TIMEZONE_SETTINGS_TASK_20261204.txt defines exactly two new
+UI/test files, controller + Map<zone,friendly label>, all phase rules, explicit
+Save/read reconciliation, privacy/a11y/layout. This panel is NOT implemented yet.
+User relays task/results manually; no automatic Antigravity dispatch. Codex reviews
+and composes the UI after return. No reference-image accuracy/native acceptance.
+
+Limits / next
+No settings panel, production route/startup overrides, persisted registry/timezone
+date resolver or real API/RLS/Android acceptance. Missing dependencies stay closed.
+Source code ready for configured caller, but product workflow is not enabled.
+Foundation/preferences SQL still unapplied; independent backend review remains
+open. No DB apply/seed, Git stage/commit/push/PR, dependencies/tooling changes or
+original C:\dev\noura edits. Nutrition, Workout, Progress, AI and Progress Review
+remain required. Owner account-default choice remains approved, no new business
+choice or remote SQL deployment is implied by this integration.

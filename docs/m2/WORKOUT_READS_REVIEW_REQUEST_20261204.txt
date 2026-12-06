@@ -1,0 +1,52 @@
+NOURA M2 — yêu cầu review độc lập phần đọc và kết nối sản phẩm, 04/12/2026
+
+Workspace: C:\dev\noura-m2-workout-20261202-151651-verified
+Baseline: feat/ai-workflow-v2 / cd3d1d0a98e88d2257e62b73ef036f1a9605cb90.
+Đọc AGENTS.md; không sửa repo gốc, stage/commit/push/PR hoặc apply/seed DB.
+Đây là yêu cầu review; chưa có kết quả độc lập và chưa có quyền apply.
+
+Chủ dự án chuyển file này và kết quả trở lại bằng tay. Không có cơ chế tự gửi
+việc cho Antigravity. Antigravity chuyên UI Flutter; Codex phụ trách nghiệp vụ,
+hợp đồng, dữ liệu/quyền, tích hợp, review và nghiệm thu. Review SQL/API nên gửi
+một phiên Codex độc lập, không coi báo cáo Antigravity UI là review backend.
+
+Đọc cùng WORKOUT_PRODUCT_WIRING_20261204.txt và receipt tương ứng. Hash hiện tại
+của toàn bộ file thay đổi và log được ghi trong receipt, không dùng hash lịch sử
+để xác nhận một file đã thay đổi. Đọc Q5_OWNER_DECISION_20261202.txt, hợp đồng
+backend v0.1/v0.2, các packet foundation/preferences và báo cáo calendar.
+
+Phạm vi review
+1. Bốn SQL đề xuất trong supabase/proposals: foundation 20261202000100,
+   preferences 20261204000100, calendar 20261204000200, reads 20261204000300.
+   Tất cả CHƯA APPLY. Reads chỉ thêm hai hàm SECURITY INVOKER; kiểm default
+   PUBLIC EXECUTE, profile/auth gate, auth.uid ownership, grants/RLS không mở DML.
+2. read_workout_snapshot: count, session và mọi child phải cùng một SQL statement
+   snapshot; history chỉ completed, lọc bài bằng EXISTS và giữ đủ bài còn lại.
+   >1000 phải lỗi toàn bộ; JSON aggregate không chịu page limit PostgREST. Kiểm
+   timestamp, position order, stored name/revision, decimal string, draft nulls.
+3. SupabaseWorkoutReadGateway: pin token trong request, kiểm lease sau response,
+   scope/owner/nonce/count, nested validation và thứ tự ổn định trước công bố;
+   cache snapshot tối đa hai, một phút, xóa khi nguồn phiên thay đổi; không retry.
+   Không coi nonce hay owner echo là bằng chứng kiểm JWT/RLS. Đối chiếu SQL thật.
+4. Startup/provider/route: config public, queue SQLite riêng Android, cùng một
+   source/calendar resolver giữa context, tạo buổi, date picker và prepareSave.
+   Signed-out/incomplete không mở hai route. Chọn ngày dùng múi giờ draft, không
+   timezone thiết bị; refresh trước/sau picker, bỏ kết quả cũ khi thay ngữ cảnh.
+5. Nút lưu production đang khóa rõ ràng: adapter KHÔNG triển khai RPC preview/
+   execute/reconcile. Không được suy ra capability ghi chỉ từ interface. Các
+   pending cũ được giữ; không biến lỗi cục bộ thành known-not-applied rồi xóa.
+6. Đọc kết quả PostgreSQL, HTTP giả lập, API readiness và Android build riêng.
+   PostgreSQL dùng auth giả; HTTP test không xác minh JWT; remote RPC 404 và
+   metadata không có Workout xác nhận blocker, không là PASS quyền. APK build
+   không phải chạy Android/AC-W1–W3. Không cài đè APK hoặc đọc dữ liệu riêng.
+
+Trả về: hash đã đọc, finding theo mức độ/file/dòng, giới hạn bằng chứng và verdict
+PASS_READS_WIRING_ONLY hoặc BLOCKED. Không tự sửa để che finding hoặc bỏ gate.
+PASS phần đọc không là PASS writer, M2, catalog seed hay quyền apply.
+
+Đường tiếp theo sau review
+Hoàn thiện/review RPC preview-confirm-execute và reconciliation receipt cũ;
+review chính xác thành viên/basis catalog; preflight đích/migration/ACL/hash và
+kế hoạch apply/test/cleanup cụ thể để chủ dự án duyệt. Sau apply riêng mới chạy
+A/B/anon JWT/PostgREST và Android source-bound AC-W1–W3, bảo toàn Nutrition.
+Giữ đủ Nutrition, Workout, Progress, AI và Progress Review.

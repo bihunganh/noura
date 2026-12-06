@@ -1,0 +1,80 @@
+NOURA M2 — Supabase SDK session source and request lease — 03/12/2026
+Scope: SDK adapter building block, not production route/provider integration.
+
+Files
+lib/features/workout/data/supabase_workout_session_source.dart
+test/features/workout/supabase_workout_session_source_test.dart
+All previous Workout application/domain/components and Nutrition sources unchanged.
+The workspace-frame files were absent at intake; no UI task was dispatched.
+
+SDK/source verification
+Read installed supabase_flutter2.17.2, supabase2.16.1 and gotrue2.27.2 source from
+package_config, plus current official auth-event/session docs and changelog.
+SDK v3 breaking changes were reviewed; no dependency/SDK upgrade was performed.
+Use public onAuthStateChange with onError/onDone; never internal sync/event APIs.
+
+Local lifecycle binding
+- Constructor stays closed until a public SDK event matches current SDK session.
+  Late replay cannot replace a newer session or briefly unlock password recovery.
+- A consistent sub/user.id, UUID-shaped session_id and integer unexpired exp are
+  local lifecycle hints. Parsing them does NOT verify signature/revocation, user
+  profile completion, RLS, permission or an auth.sessions database row.
+- A new owner/session_id or observed signout invalidates prior identity objects.
+  Verified-shape same-lifecycle token refresh retains the identity object so the
+  future host can preserve edits. The local scope key is random opaque material,
+  not access/refresh token, JWT claims or server authorization.
+- Malformed/expired/oversized tokens fail closed. Expiry invalidates idle bindings
+  with a timer; capture additionally checks current SDK state/expiry immediately,
+  including before queued async SDK events have been delivered.
+- Stream failure clears the identity, exposes unavailable and requires a valid
+  subsequent event or explicit recheck. Closed SDK stream cannot be reopened by
+  recheck. Password-recovery context stays blocked across recheck.
+- dispose cancels timers/subscription and invalidates leases without signing out,
+  changing SDK options, disposing the shared client or modifying Nutrition auth.
+
+Request lease contract for the future gateway
+capture(identity) requires the EXACT active identity object, not a copied owner/
+session-key pair. Lease holds the SDK access token captured for that request.
+Refresh does not silently swap that token under a pending command. The original
+token's own expiry still invalidates its lease even if a refreshed session is valid.
+Before dispatch, use lease.accessToken as the exact Authorization Bearer header.
+After await, require lease.isCurrent before publishing any response. The gateway
+must also pin the SDK HTTP lifecycle, prevent automatic mutation retries/token
+exchange, classify ambiguous outcomes correctly and obey controller epoch rules.
+This source does NOT perform HTTP/RPC, set headers, implement an adapter, attest
+profile state or prove actual backend authorization. Server must verify JWT and
+owner/permission for every operation; never trust client scope key/parsed claims.
+Never persist, log or serialize a lease, token, SDK Session or AuthState object.
+
+Tests and evidence
+Final format/analyze/full suite623/Web build/diff-check passed with exit0.
+23 focused tests use the installed real SDK classes and a synthetic loopback
+HTTP server, with unsigned synthetic credentials. They exercise public SDK
+setInitialSession, refreshSession, signOut and recovery flow. No live project
+requests, real auth credentials or remote database mutation occur.
+Cases: cold/late bootstrap, real SDK refresh callback and pinned old token,
+same-owner new lifecycle, A-B-A/queued events, signout, idle timer expiry, token
+shape/claims bounds, SDK stream failure/recheck/close, password recovery including
+late mount without ready flash, foreign copied identity, disposal, and no extra
+event emitted into the pre-existing shared SupabaseAuthenticationGateway.
+An early stream-error test fixture actually triggered SDK signedOut (missing
+session). It was corrected to exercise the SDK's malformed-response stream-error
+path. Three brace suggestions and one unnecessary import were corrected before
+the final gates. See WORKOUT_SDK_SESSION_20261203.receipt.json for final evidence.
+
+Boundaries and next work
+The source is not registered in main/Riverpod/routes or bound to the workspace.
+Actual profile-resolution freshness and SDK lifecycle must be joined explicitly
+in production composition; do not manufacture binding from userId alone or reuse
+a stale complete-profile model on a new login. Future gateways must consume the
+lease and then be tested against real authorized endpoints. No fake production
+gateway/profile fallback is added. No native/real JWT/API/RLS/M2 acceptance.
+Independent backend review, protected RPCs, adapter, catalog item review, editor/
+workspace UI frame and Android AC-W1..W3 remain open. M2 remains PARTIAL.
+No original-repo/Git publication/database apply or dependency changes.
+
+Primary references
+https://supabase.com/docs/reference/dart/auth-onauthstatechange
+https://supabase.com/docs/guides/auth/sessions
+https://supabase.com/changelog.md
+https://supabase.com/changelog/supabase-flutter-v3

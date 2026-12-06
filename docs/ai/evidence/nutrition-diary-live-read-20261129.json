@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-29",
+  "status": "REVIEWED",
+  "scope": "Bounded authenticated Supabase diary read adapter and normal startup wiring; not live/native acceptance",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "baseline_status": [
+    " M README.md",
+    " M docs/ACCEPTANCE_CRITERIA.md",
+    " M docs/AI_PROJECT_BOARD.json",
+    " M docs/DECISIONS.md",
+    " M docs/PLAN.md",
+    " M docs/PRODUCT_SPEC.md",
+    " M docs/STATUS.md",
+    " M docs/THESIS_SCOPE_V2.md",
+    " M docs/ai/CURRENT_STATE.md",
+    " M lib/app/router/app_router.dart",
+    " M test/app/router/auth_routing_test.dart",
+    " M test/app/splash_lifecycle_test.dart",
+    " M test/features/auth/presentation/auth_onboarding_routing_loop_test.dart",
+    " M test/features/onboarding/presentation/onboarding_flow_test.dart",
+    " M test/widget_test.dart",
+    "?? docs/NUTRITION_DIARY_UI_PREP_20261129.md",
+    "?? docs/ai/evidence/nutrition-diary-ui-20261129.json",
+    "?? lib/features/nutrition_diary/application/",
+    "?? lib/features/nutrition_diary/presentation/",
+    "?? test/features/nutrition_diary/nutrition_diary_controller_test.dart",
+    "?? test/features/nutrition_diary/nutrition_diary_screen_test.dart"
+  ],
+  "source_sha256": {
+    "lib/main.dart": "3cecd6372f1146658c1cde337d55973a099b4ce10d86b6f1edb34f348e925cc1",
+    "lib/features/nutrition_diary/application/nutrition_diary_controller.dart": "1ddb9f6347a23f57d27545152851f2484789435310aecdcd2cd5fe4fd12a75af",
+    "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart": "ad009005b18b8593d283ed224c87718d0d14744836b0babd4f9d5d278400ce54",
+    "test/features/nutrition_diary/nutrition_diary_controller_test.dart": "755fc5391572342bb71abcfabd6c374524448d6223beaaa2aba6253882094d12",
+    "test/features/nutrition_diary/nutrition_diary_screen_test.dart": "02d8ae413bb5234baf445ec285d857464eb4e1b571454ce716d71f793d49e210",
+    "test/features/nutrition_diary/supabase_nutrition_diary_source_test.dart": "483bf5661d6c9f32a4a7960c8d48abfaf5d044f182813e015be85e7e4988774c"
+  },
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0
+    },
+    {
+      "name": "tests",
+      "exit_code": 0
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0
+    },
+    {
+      "name": "diff-check",
+      "exit_code": 0
+    }
+  ],
+  "flutter_tests": 381,
+  "new_tests_since_ui_slice": 20,
+  "focused_tests": 51,
+  "format_files": 131,
+  "log_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261129-diary-live-read",
+  "log_sha256": {
+    "format.log": "a10ba616d99c48c6304c434cb233856e2573468106d595c8fa1bec64249c430b",
+    "analyze.log": "7a0b17ee04f53854a1fb65e0cfde90c310ea40c9d702142ada29b37381104dfd",
+    "tests.log": "23c78bcf6c0ad49a883dee63413ba8d7c1a8218fe3325fc5ba7aa5b1dcedbae4",
+    "web-build.log": "832134454339ee205df7e47fd1eb26530d44928d5cde7fe7e6ffc7e33a624739",
+    "diff-check.log": "c8786ce08ee5d3a4866ea0ba5f7b2ff9bba905d7d8100a90423e20d9202f2745",
+    "focused.log": "9535e781c960d2fdd12f4641e61d698be54eae7cb52b3a67d08de8a4da79cd62",
+    "focused-first.log": "d9109f5249559fe6efda78d933612debdf855c0f60b1088199e12134c3315905",
+    "checks.json": "44891a7c282380333e825bcadd81befc09c5b715cde27f34752a0ab26a4a2cdb"
+  },
+  "native_independent_review": {
+    "reviewer_identifier": "codex-native-independent-reviewer:/root/nutrition_ui_reviewer",
+    "reviewed_at_utc": "2026-11-29T04:07:53.7792229Z",
+    "repository": "C:\\dev\\noura",
+    "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "verdict": "PASS",
+    "findings": [],
+    "scope": "Read-only independent source review of the six-file authenticated Nutrition diary read-adapter slice and normal main.dart factory bootstrap; prior Today/Diary UI work remains separately reviewed.",
+    "source_sha256": {
+      "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart": "ad009005b18b8593d283ed224c87718d0d14744836b0babd4f9d5d278400ce54",
+      "lib/features/nutrition_diary/application/nutrition_diary_controller.dart": "1ddb9f6347a23f57d27545152851f2484789435310aecdcd2cd5fe4fd12a75af",
+      "lib/main.dart": "3cecd6372f1146658c1cde337d55973a099b4ce10d86b6f1edb34f348e925cc1",
+      "test/features/nutrition_diary/nutrition_diary_controller_test.dart": "755fc5391572342bb71abcfabd6c374524448d6223beaaa2aba6253882094d12",
+      "test/features/nutrition_diary/nutrition_diary_screen_test.dart": "02d8ae413bb5234baf445ec285d857464eb4e1b571454ce716d71f793d49e210",
+      "test/features/nutrition_diary/supabase_nutrition_diary_source_test.dart": "483bf5661d6c9f32a4a7960c8d48abfaf5d044f182813e015be85e7e4988774c"
+    },
+    "checks_verified": {
+      "method": "Read-only inspection of six sources/tests plus relevant reader/config/local SDK implementation, followed by direct inspection of final implementer-run logs and checks.json; reviewer did not execute tests or contact backend.",
+      "source_binding": "Captured exact current six-file SHA256 values after final checks. Implementer confirmed no Dart source edits since final check launch; source matches inspected implementation.",
+      "format": "PASS: 131 files, 0 changed",
+      "analyze": "PASS: No issues found",
+      "tests": "PASS: 381 tests, All tests passed",
+      "web_build": "PASS: normal lib/main.dart, 46.0 seconds, Wasm dry run succeeded",
+      "diff_check": "PASS: checks.json exit_code 0, line-ending warnings only",
+      "command_exit_codes": "All five checks.json entries have exit_code 0",
+      "log_sha256": {
+        "format.log": "a10ba616d99c48c6304c434cb233856e2573468106d595c8fa1bec64249c430b",
+        "analyze.log": "7a0b17ee04f53854a1fb65e0cfde90c310ea40c9d702142ada29b37381104dfd",
+        "tests.log": "23c78bcf6c0ad49a883dee63413ba8d7c1a8218fe3325fc5ba7aa5b1dcedbae4",
+        "web-build.log": "832134454339ee205df7e47fd1eb26530d44928d5cde7fe7e6ffc7e33a624739",
+        "diff-check.log": "c8786ce08ee5d3a4866ea0ba5f7b2ff9bba905d7d8100a90423e20d9202f2745",
+        "checks.json": "44891a7c282380333e825bcadd81befc09c5b715cde27f34752a0ab26a4a2cdb",
+        "focused.log": "9535e781c960d2fdd12f4641e61d698be54eae7cb52b3a67d08de8a4da79cd62",
+        "focused-first.log": "d9109f5249559fe6efda78d933612debdf855c0f60b1088199e12134c3315905"
+      },
+      "source_review": [
+        "One complete successful response per load supplies cached logical pages; fresh factory source for each reload/date prevents reuse of old server snapshots. SDK may retry GET attempts on transient failure.",
+        "GET selects only saved projection, casts all five decimals to text, filters owner/date, requests exact count and orders by unique id. Reader validates every row and duplicate id.",
+        "Count must equal returned rows and remain between 0 and 2000. Backend row caps fail closed. Local PostgREST 2.9.1 parser uses count! so missing/unknown count fails, including empty responses.",
+        "Adapter checks authenticated user plus identical SDK Session before/after response and cached pages; controller independently rejects late or changed generations.",
+        "Factory construction is within controller try/catch; failed construction/read has recoverable sanitized failed state.",
+        "Normal bootstrap injects same initialized Supabase client into auth and source factory, preserving missing/invalid config gate and no synthetic fallback.",
+        "Loopback SDK tests cover request shape/auth, 0/100/101/2000 rows, truncation/count/type failure, bad owner/date/duplicate/decimal, A-B-A, cache boundaries and permission errors. Existing controller and widget coverage remains intact."
+      ]
+    },
+    "limitations": [
+      "PASS is independent native in-chat code review only; no CLI ACCEPTED event or dirty-worktree gate bypass.",
+      "Reviewer did not independently inspect live administrative metadata; root-reported schema/RLS metadata is context, not a live two-user authorization test.",
+      "No app-authenticated read runtime test, live cross-user/anonymous RLS test, Android/native run, persistence/restart acceptance or completed M0/M1 claim.",
+      "Loopback tests use synthetic sessions/data and prove SDK/adapter contract behavior only; they do not prove remote policy enforcement.",
+      "Normal app still requires its own authenticated session; browser administrative authentication is not reused.",
+      "No writes, migrations, grants/policies, database/catalog data, ignored configuration or device state changed by reviewer.",
+      "Existing successful Web build reports missing CupertinoIcons font warning.",
+      "Pre-existing dirty planning documents and prior UI changes preserved; only this external review artifact written."
+    ]
+  },
+  "metadata_evidence": "docs/ai/evidence/supabase-diary-read-metadata-20261129.json",
+  "metadata_sha256": "b264c75d34bb31aa63fae9a46d3f6bd02d8119de091ee22d4cb70160138e1c38",
+  "read_contract": {
+    "one_complete_successful_response_per_load": true,
+    "server_may_retry_failed_gets": true,
+    "max_rows": 2000,
+    "logical_page_size": 100,
+    "exact_count_required": true,
+    "truncation_is_failure": true,
+    "decimal_transport": "PostgREST column::text; reader validates canonical fixed-four values",
+    "refresh": "fresh source per load; no cross-load cache or disk persistence"
+  },
+  "limitations": [
+    "No real app-user REST request/two-user RLS test or Android run in this slice",
+    "Browser admin authentication does not sign in the application",
+    "Server cap may reject days below 2000; cap not changed",
+    "Existing controller timeout suppresses results; does not cancel an in-flight HTTP request",
+    "Catalog search/write still gated by Q3/Q4; M0/M1 PARTIAL",
+    "Independent native review PASS is not CLI ACCEPTED; historical BLOCKED record unchanged",
+    "Normal Web build has no dev defines; build success is not configured runtime acceptance",
+    "Existing CupertinoIcons font warning remains"
+  ],
+  "no_changes": [
+    "SQL/migrations/RLS/grants/data/catalog/manifest",
+    "device/app data",
+    "dependencies/runtime configuration/workflow controller",
+    "Git index/HEAD/remotes/commit/push/PR/merge",
+    "historical evidence/reports"
+  ],
+  "preservation_verification": {
+    "head_unchanged": true,
+    "index_empty": true,
+    "existing_files_unchanged": 338,
+    "changed_existing_this_slice": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md",
+      "docs/ai/CURRENT_STATE.md",
+      "lib/features/nutrition_diary/application/nutrition_diary_controller.dart",
+      "lib/main.dart",
+      "test/features/nutrition_diary/nutrition_diary_controller_test.dart",
+      "test/features/nutrition_diary/nutrition_diary_screen_test.dart"
+    ],
+    "new_files_this_slice": [
+      "docs/NUTRITION_DIARY_LIVE_READ_20261129.md",
+      "docs/ai/evidence/nutrition-diary-live-read-20261129.json",
+      "docs/ai/evidence/supabase-diary-read-metadata-20261129.json",
+      "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart",
+      "test/features/nutrition_diary/supabase_nutrition_diary_source_test.dart"
+    ],
+    "historical_documents_preserved": 7,
+    "source_hashes_match_independent_review": true,
+    "report_local_links_valid": 8,
+    "board_statuses_preserved": true,
+    "decisions_append_only": true
+  },
+  "dashboard_verification": {
+    "url": "http://127.0.0.1:8767/",
+    "warnings": 0,
+    "M0": "PARTIAL",
+    "M1": "PARTIAL",
+    "note_contains_latest_381_tests": true,
+    "new_controller_run_created": false
+  }
+}

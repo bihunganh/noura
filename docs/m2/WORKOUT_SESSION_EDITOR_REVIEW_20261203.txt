@@ -1,0 +1,44 @@
+NOURA M2 — Antigravity session editor review — 03/12/2026
+Verdict: PASS_COMPONENT_LOCAL; M2 remains PARTIAL.
+
+Intake
+Both incoming files matched the user-reported SHA256 values:
+panel b66bcbeb0de9f5e9cf60fd29277d5d8caca484296297dd3a4fb85f962feec687
+test 7af2f021af635ce4b74c08858cede820d1bd0de816a7e00797c2dbaa00f00480
+Previous editor-actions receipt source hashes matched before review.
+
+Review scope
+Read task, panel and tests against workspace/draft/catalog/preview contracts.
+Panel owns listeners/title buffer/dialog routes, not workspace controller.
+Uses prepared field snapshots and existing cards; raw input remains application
+validated. UI does not calculate PR/volume or calendar windows.
+Explicit preview confirmation required even without warnings; completed->draft
+has a separate approval. Pending states disable editing; global auth masks data.
+Owned dialog route removal preserves unrelated routes above it on logout.
+Synthetic catalog options in tests are fixtures, not provisioning approval.
+
+Additional verification
+Added a ninth widget test for an edit attempted during owned-route removal.
+The first version incorrectly required that late edit be accepted: it failed
+because the draft was already discarded and the edit was rejected (false), NOT
+because an accepted edit was lost. The corrected test checks that any accepted
+edit survives, or that an edit after draft closure is rejected.
+A provisional notification-epoch change was withdrawn. Production panel restored
+byte-for-byte to incoming SHA256. No confirmed production defect from this probe;
+no claim of a failing-before/passing-after production fix.
+
+Final validation: format0, analyze0, focused9/9, full660/660, Web build0.
+See matching receipt for commands and source/log hashes.
+Known build notices: existing CupertinoIcons/Wasm dry-run notices, if reported.
+No visual-reference accuracy claim, real auth/API/RLS or Android acceptance.
+No existing domain/application/data/SQL/dependency change. Only incoming UI test
+extended, new review documentation and three planning/status documents updated.
+No original repository edits, Git staging/commit/push/PR or DB apply/catalog seed.
+
+Next slice
+Compose frame + reviewed editor in a caller with explicit date/zone/catalog
+inputs and tested controller ownership. This remains a bounded composition task;
+production route/provider/profile-SDK binding and protected RPC/gateway require
+separate integration and real API checks. Independent backend review remains open.
+User manually relays Antigravity tasks/results; Codex owns integration/review.
+Nutrition, Workout, Progress, AI and Progress Review remain required.

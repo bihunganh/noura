@@ -1,0 +1,90 @@
+{
+  "status": "CHECKS_PASS_APPLICATION_SLICE",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "checks": [
+    {
+      "name": "settled-format",
+      "exit_code": 0,
+      "seconds": 2.09,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "settled-analyze",
+      "exit_code": 0,
+      "seconds": 6.98,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "settled-tests",
+      "exit_code": 0,
+      "seconds": 54.27,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "settled-web-build",
+      "exit_code": 0,
+      "seconds": 77.11,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "test_count": 491,
+  "new_controller_tests": 24,
+  "source_sha256": {
+    "lib/features/workout/application/workout_session_controller.dart": "36a7fdb0fdfc9b7b81973be7f71a06d9ccb76087da86610a13cdffefe1f75f27",
+    "lib/features/workout/application/workout_session_draft.dart": "0c32910a8be568bedac77ed028a3b94f2487ee6203a22fdad764c7a6fad4bdf6",
+    "lib/features/workout/application/workout_set_input.dart": "0bc7f08bd1b1cff7506ecd40c0f60dde9c3010c4d4758921bd8611331fa53b02",
+    "lib/features/workout/domain/workout.dart": "4470881ea020b14b0c138dd06e3ae51849e131a380bea693d46477aecca01fd8",
+    "lib/features/workout/domain/workout_summary.dart": "f013b559ebb9e5187a210921e733864ee2cfcafe933504edd82066f2e3446352",
+    "lib/features/workout/presentation/widgets/workout_review_warning_dialog.dart": "16ae8667c327043faa482fe08a137f2aff8c90cf3174506260f364b0f6a0f64b",
+    "lib/features/workout/presentation/widgets/workout_set_row.dart": "d3c4b6c32432e2dde880034b0b66fa2ed7fe9e0e015f580dccb2e9e59accfec9",
+    "test/features/workout/workout_domain_test.dart": "66b3b57428c52e1e798ae5e2fef0a7a42f789b539c537a37b42b78ec0b0f77e4",
+    "test/features/workout/workout_review_warning_dialog_test.dart": "5c65e1e03bf790e0c8bd7260207c29aa5145353c3d63d458dd5c8b4a73127f06",
+    "test/features/workout/workout_session_controller_test.dart": "ae69ab80154b5aff2ea03128806bf5cedb17efe92e69eef11db8ba7b2ae35ac0",
+    "test/features/workout/workout_set_input_test.dart": "2b41a3a655f2bf37d95a715bf634e5235065fb6f1f8d2f39d3c8f90e52aeba7f",
+    "test/features/workout/workout_set_row_test.dart": "6cbffbadf3ef8ec9066fd09940999aa54ef41cdacaa1a354a48f87972e79e5bb"
+  },
+  "log_sha256": {
+    "analyze.log": "62a384c8c7df947cb730bcea3a84c339ff9d6597be3d03e2d888df1957b46c74",
+    "final-analyze.log": "899a180cee7386aed1dc81d70250c74b2a9953aa3d9b3b93d4a4dc0c1476478c",
+    "final-format.log": "5920b58a102f00b15109d4977096bf691f3317cf0e398baa87e9992f7d48f976",
+    "final-tests.log": "12b55b5ab55f2ad88ae37932c0994c50092243ea77d117e5f8fee292ecf725ca",
+    "format.log": "406c6ba80e28e971e96a7428af408fe540d53ea3bd6cadb9941fdf79144a8095",
+    "settled-analyze.log": "76bc6a20bd7726a4a9388e9c7423a13f7b7764f9df4cdf952603ba321e417faa",
+    "settled-format.log": "a601f57d6bdf557ad31909c0981b9f31cd79e14b762729ced2cf8e4a99d6d293",
+    "settled-tests.log": "384de10fd4b0760c5b0bf7360121fa62bac59a6fe33fb4450445405237c6925d",
+    "settled-web-build.log": "3ef54e37bf3d7759eac4484bb135e1ddf7c2c3043dab0a34d078506cd5623192",
+    "tests.log": "cec735e0f6af6279b42dad346ee9bd04bc2605dd2b43384a124beb2362ae3901",
+    "web-build.log": "4f195dd0819a1c3d6aefe5dab5b317289f47deb8df7dc407475746ee773ff5a5"
+  },
+  "source_original_unchanged": true,
+  "prior_domain_and_widget_source_unchanged": true,
+  "clone_index_unchanged": true,
+  "diff_check_exit_code": 0,
+  "initial_lint_failure_preserved": true,
+  "independent_review": "NOT_RUN",
+  "real_gateway": "NOT_IMPLEMENTED",
+  "real_durable_store": "NOT_IMPLEMENTED",
+  "auth_and_route_wiring": "NOT_IMPLEMENTED",
+  "backend_apply": false,
+  "native_acceptance": false,
+  "m2_runtime_acceptance": false,
+  "next_ui_task": "docs/m2/ANTIGRAVITY_EXERCISE_CARD_TASK_20261202.txt"
+}

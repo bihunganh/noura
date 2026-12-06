@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "status": "ACCEPTED_BOUNDED_ANDROID_DEV",
+  "owner_accepted": true,
+  "acceptance_json_sha256": "cff112947785280a05f39c79f3b265c25c7a2ba37f26f9d395e413ae1cd31874",
+  "source_sha256": {
+    "lib/features/workout/data/supabase_workout_host_context_loader.dart": "da640b7b7790906a5995ada04d676cac0c1476e5aabce3004cbd3a39b40792f0",
+    "lib/features/workout/data/supabase_workout_timezone_gateway.dart": "df1c00f90a830b5fca6df5dad0f7dd8c3d681887d20236ffd5ceb7a5423bb119",
+    "lib/features/workout/data/supabase_workout_host_controller.dart": "0ae7b1e433a480d8c7063cc7d31b4855e243aa2f012132c0c26f267bf8035a36",
+    "lib/features/workout/data/workout_calendar_resolver.dart": "af715bc85b196e9274aeaeab59d5481a897923e193d6da55a1f1b2bda32186d6",
+    "lib/features/workout/data/workout_load_trace.dart": "830ba6a1572caace3fb0d256973571886e27d64bf6acf7b00a4935151b233759",
+    "lib/features/workout/data/supabase_workout_session_source.dart": "62645c6547ba8a49f39d6260a8ff64cc2ece48ee92d4d84de704d2f596fa210e",
+    "lib/features/workout/domain/workout.dart": "4470881ea020b14b0c138dd06e3ae51849e131a380bea693d46477aecca01fd8",
+    "lib/features/workout/domain/workout_summary.dart": "a431fe6e1909d88678b1b147581c2afa5790ed67b0d151bbf6a71781dfa1435f",
+    "lib/features/workout/application/workout_session_controller.dart": "174cb04d5c3d84c6ae1992e776609666fe898743f6ed8a62ae10d0adf5bfaef8",
+    "lib/features/workout/application/workout_server_preview.dart": "e5d209eb9b8703457a68321d4b3d57672b0695a7a74f6bc1e848889772e225ae",
+    "lib/features/workout/data/sqlite_workout_command_store.dart": "7fee0397c3c7aefc0c7c3de8ecc74dac1a84b285335b3eee65634198d5104139",
+    "lib/main.dart": "9fda46941aae789f943da2be1eedf203e362a7b7f19976f7da8d9ddd3fe06cd4",
+    "lib/main_workout_dev.dart": "e6142ea50cb910fbccdc2c86709c7a2bfa22f520ddb7992bac3b715b18e11acc",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "android/app/build.gradle.kts": "ae7a4cd7321d1121bfeb689d18535b7e4c5103e882e5aec96f9b769b205955a3",
+    "tools/workout_runtime/native_bridge.py": "d271167e2881594ee797e49400463ff440af0f810ce340deecf8cdcfb9906315",
+    "tools/workout_runtime/test_native_bridge.py": "52298bf8165d74061fb37456f3e3f74da97dae1197743c286f920fa9fe0e5259",
+    "tools/workout_runtime/install_isolated_apk.ps1": "0b66ea50170e1ff76bf1b3eb42709d5fffbb2b41d4a4e7fbc2d64a4d2aa9dedb",
+    "supabase/proposals/20261204000400_workout_writer.sql": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+    "supabase/proposals/20261204000300_workout_reads.sql": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+    "test/supabase/run_workout_writer_postgres.py": "1b38ff4f67d0a8fb0d722c578fdb3ed233d0fc1ab2bd897ca36eab859bdafe46",
+    "integration_test/workout_dev_native_test.dart": "55f304543876b426aae9cef64b6df78ac86dd9f73f5f7a7f5fbe89c2e736a2dc"
+  },
+  "input_sha256": {
+    "docs/m2/WORKOUT_M2_CLOSURE_20261206.receipt.json": "2a3ed35e83311975574395142e38c39c45946b7be1e8c320d3271bab9b6a2a97",
+    "docs/m2/WORKOUT_M2_NON_AUTHOR_REVIEW_20261206.txt": "4fa43ea46961beff552aca0ada3276d2e83a2e9faedc3e4f25804b644dadcf2f",
+    "docs/m2/WORKOUT_M2_NON_AUTHOR_REVIEW_20261206.receipt.json": "a34026d4ee1606a5495d0fc29ab0291b0e7b474ec89e7f517be2e65a17117b65",
+    "docs/m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.receipt.json": "9af6c336e8dc4857db1c9ee185adf58532ec3efde52a1aaa2d5818f6fcdb1970"
+  },
+  "m3_business_choices_only": {
+    "phase_overlap": "not allowed inclusive endpoints per owner",
+    "metrics": "one owner/day record, optional weight and/or waist, edit updates same record"
+  },
+  "m3_implementation_performed": false,
+  "publication_authorized": true,
+  "code_changed_for_acceptance": false,
+  "not_accepted": [
+    "production",
+    "Web writes",
+    "normal4003 Workout activation",
+    "entire thesis",
+    "unmeasured vendor Auth policies/native/outage/visual matrix"
+  ]
+}

@@ -1,0 +1,89 @@
+NOURA M2 — Codex review of Antigravity survey, 02/12/2026
+Status: survey useful; revisions required before UI implementation.
+Owner approved Q5-W1..W5. See adjacent Q5_OWNER_DECISION_20261202.txt and
+NOURA_M2_TIEP_NHAN_VA_Q5_DRAFT.txt. Fixture expected values are approved inputs
+for subsequent tests; runtime remains NOT_RUN. Technical API contract pending.
+
+Workspace: C:\dev\noura-m2-workout-20261202-151651-verified
+The three intake files now reside in docs/m2/handoff, within this workspace.
+This document records Codex's integration choices and proposed technical design;
+it does not expand Antigravity's authorized write scope.
+
+Answers to the survey questions:
+1. Read the three adjacent handoff files. No external folder access is needed.
+   The original filename/fixture approval_status remains proposed as historical
+   evidence; the later owner decision is its approval binding. Do not interpret
+   historical wording as asking the owner to approve Q5 again.
+2. Use Today card -> /workouts, keeping Add food and existing nav behavior.
+   Codex owns Today insertion, route constants and auth guards, including nested
+   session paths. Antigravity owns only later explicitly named Workout widgets
+   and widget tests. Router/Nutrition/core files are outside that UI write scope.
+3. Proposed technical design: explicit Save draft and Complete, no autosave on
+   each keystroke. Editing is unsaved until Save draft succeeds; leaving with
+   changes prompts Save / Discard changes / Stay. A draft may be incomplete;
+   server validates its shape, caps and owner. Completion validates all required
+   fields. Continue means last successfully persisted draft, never a claim that
+   unsubmitted text survived restart. Completed summaries exclude drafts.
+   Durable pending commands, replay and auth isolation are Codex's responsibility.
+   Do not implement persistence or show success with a fake gateway. This design
+   awaits application/data contract review before production UI wiring.
+4. One row = one stable-ID set; duplicate creates one new row. No bulk set-count
+   input in the first UI slice. Two exercises are an AC fixture, not a minimum
+   required to complete every user's workout. Completion needs a valid performed
+   set; only eligible working sets contribute to PR/working-set summaries.
+5. Exercise source is not settled in the approved Q5. First UI can consume typed
+   exercise options from Codex/fakes in tests. Do not create a catalog, rename API
+   or free-text identity scheme. Catalog provisioning/custom creation and rename
+   UX need a bounded technical/product proposal. Same name never merges IDs.
+6. Bodyweight is explicit reps-only mode, load=null; volume N/A and PR reps.
+   External load is >0kg, max two decimals; accept decimal comma or point without
+   thousands separators. Show total external load and side/equipment basis.
+   Do not default null to zero or infer bodyweight from profile.
+7. UI receives structured warnings plus opaque validation/preview binding from
+   Codex. A boolean alone is insufficient: acknowledge exact payload+contract
+   version, expire acknowledgement after changes, backend revalidate at submit.
+   Warnings may be session/exercise/set level, not only per set. Hard validation
+   errors cannot be bypassed by acknowledgement. Render reasons from contract.
+8. Domain provides PR, best reps by load and scope labels. Summary shows session
+   working sets/volume and session best performance; all-time PR must be labelled
+   separately and supplied explicitly. History can show all-time vs filtered PR.
+   Do not call a set a 'new PR' merely because it equals the all-time maximum;
+   achievement semantics require a defined prior comparison and domain output.
+9. Workout date window is separately approved by Q5-W5: local today..today-365,
+   inclusive. Historical retained dates remain editable in place. Include
+   edit/delete in the full M2 plan, but not all in the first UI implementation
+   task. Removing the last performed valid set must offer draft or confirmed
+   session deletion rather than leave an invalid completed session.
+10. Leave shared core widgets unchanged in the initial UI slice. List missing
+    localization hooks for a separate Codex-owned change if needed. Reuse existing
+    tokens/components; do not copy all shared widgets just to change tooltips.
+
+Required corrections to the proposal:
+- The two-exercise fixture is 5 working sets and 2265kg·rep. Exercise A alone is
+  3 working sets/1865kg·rep; exercise B is 2/400. Keep labels and examples aligned.
+- Use kg·rep for volume load, with explanation. Reps-only volume is N/A; summaries
+  disclose loaded vs reps-only coverage. Missing/unavailable is not numeric zero.
+- The proposed warning threshold for load is >300kg. 250kg is not a load-warning
+  fixture. Use 300.01kg or another field exceeding its own approved threshold.
+- A draft with only warm-up can display no working PR. A completed session still
+  needs a performed valid set. Do not equate 'no working PR' with an invalid
+  warm-up-only session or enforce two exercises as a universal rule.
+- Include performed/unperformed, load mode, equipment/basis and side labels so
+  calculations cannot mix incompatible entries. Widgets do no PR/volume math.
+- Colour contrast and responsiveness are design targets until measured on the
+  implemented screens; source token names alone do not prove accessibility.
+
+Next Antigravity task: READ ONLY revised survey.
+Read this file and adjacent contract/fixture/decision. Return only revised
+screen/state descriptions and exact proposed Workout presentation/test file
+list, noting unresolved exercise provisioning. Do not edit code, router,
+Nutrition, shared widgets, domain/controller/data, database or dependencies.
+No build/test/runner/launcher execution for this survey. Do not run the absolute
+C:\dev\noura examples in docs/ai/README.md. Codex will provide typed contracts
+and a bounded implementation task after domain/application preparation.
+
+Review limits: Codex verified all 398 baseline file bytes and initial Git status
+before adding these handoff documents; Antigravity's claimed read-only behavior
+is consistent with the observed baseline. Tool execution history was supplied
+as user-pasted text, not independently observed. No UI implementation or runtime
+acceptance is claimed. No source repository changes were made.

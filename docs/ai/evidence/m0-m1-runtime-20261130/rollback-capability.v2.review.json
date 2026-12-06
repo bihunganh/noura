@@ -1,0 +1,50 @@
+{
+  "reviewer_identifier": "codex-native-independent-reviewer:/root/nutrition_ui_reviewer",
+  "verdict": "PASS_PREPARED_V2_EXACT_DIGEST_GUARD",
+  "findings": [],
+  "remote_execution_performed": false,
+  "original_probe_preserved_sha256": "54914826b39cb0f21b7a11db8c788aa5caa61843d8b3c1a55ca65082bcf4d3d8",
+  "original_probe_status": "Root reports stopped at preflight contract guard before writes; explicit rollback issued. No failed probe is relabelled as pass.",
+  "v2_file": "rollback-capability.READWRITE.v2.sql",
+  "v2_sha256": "8016d5bd37199d1ab0935f32b9fd0789d58ac5f3f1dc1e78a6f73d3402ea5a72",
+  "v2_characters": 8947,
+  "change_scope": "Only replace five exact LF prosrc MD5 pins with independently reproducible exact current CRLF MD5 pins and add explanatory header. Every transaction/role/data-scope/rollback guard and RPC call unchanged.",
+  "byte_form_proof": {
+    "delete_food_log_entry": {
+      "original_LF_body_md5": "02b9d6cf2b275539711ec37b13475208",
+      "exact_current_CRLF_body_md5": "f78e63a1992794695355ca96da8a18a1",
+      "local_pure_LF_to_CRLF_reproduction_matches": true
+    },
+    "log_food_entry": {
+      "original_LF_body_md5": "9f8620f3b6a796ace9fa48540d3e04b4",
+      "exact_current_CRLF_body_md5": "4d3f51f1946832a0a03c35614353449c",
+      "local_pure_LF_to_CRLF_reproduction_matches": true
+    },
+    "save_user_food": {
+      "original_LF_body_md5": "d301f299b94279891ee8c721fec56f8f",
+      "exact_current_CRLF_body_md5": "1d8e7d2fb048d2e784bf002c88014d8a",
+      "local_pure_LF_to_CRLF_reproduction_matches": true
+    },
+    "search_foods": {
+      "original_LF_body_md5": "feb107fa843165f9c344cc6aece97b39",
+      "exact_current_CRLF_body_md5": "38eafdc36912536965908d83c9dc38da",
+      "local_pure_LF_to_CRLF_reproduction_matches": true
+    },
+    "update_food_log_entry": {
+      "original_LF_body_md5": "21e6c1f29b55a53cd11ddec4fb71a57e",
+      "exact_current_CRLF_body_md5": "c5f5d4f289a4abc9390b8cb1e7164378",
+      "local_pure_LF_to_CRLF_reproduction_matches": true
+    }
+  },
+  "server_guard_method": "md5(prosrc) must equal one exact current raw digest per named unique function; no normalization, alternate acceptance or gate bypass.",
+  "root_live_evidence": "Parent reports raw current hashes plus LF-normalized equality for all five; owner/security-definer/unique-overload/empty-search-path metadata checked.",
+  "postflight_file": "rollback-capability.POSTFLIGHT.READONLY.sql",
+  "postflight_sha256": "ff80e5531e4c833596272291e5ba5854bfac0fa6de6d5c10701908e343688d97",
+  "postflight_characters": 798,
+  "limits": [
+    "No database or device action executed by this reviewer.",
+    "Root must independently review v2/hash and actual target before execution.",
+    "The original failed preflight remains immutable historical evidence.",
+    "Successful runtime and cleanup evidence must be captured separately; this is prepared offline review only."
+  ]
+}

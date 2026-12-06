@@ -1,0 +1,185 @@
+{
+  "status": "PASS_F1_LOCAL_RE_REVIEW",
+  "date": "2026-12-05 Asia/Saigon",
+  "m2_status": "PARTIAL",
+  "finding": {
+    "id": "F1",
+    "original_severity": "P2",
+    "status": "CLOSED_FOR_EXACT_SOURCE_HASHES"
+  },
+  "source_sha256": {
+    "tools/workout_runtime/native_bridge.py": "d271167e2881594ee797e49400463ff440af0f810ce340deecf8cdcfb9906315",
+    "tools/workout_runtime/test_native_bridge.py": "52298bf8165d74061fb37456f3e3f74da97dae1197743c286f920fa9fe0e5259"
+  },
+  "reviewer_relationship": "Same thread previously implemented original bridge/D2/D3; current candidate was not modified here. Not blind/third-party-independent review.",
+  "input_hash_verification": {
+    "groups": {
+      "sources": {
+        "entries": 2,
+        "mismatches": []
+      },
+      "outputs": {
+        "entries": 7,
+        "mismatches": []
+      },
+      "evidence": {
+        "entries": 13,
+        "mismatches": []
+      }
+    },
+    "review_receipt_pin_matches": true,
+    "author_changed_preexisting_files": [
+      "tools/workout_runtime/native_bridge.py",
+      "tools/workout_runtime/test_native_bridge.py",
+      "docs/ACCEPTANCE_CRITERIA.md",
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md"
+    ],
+    "additional_document_drift_vs_author_before": [
+      "docs/ACCEPTANCE_CRITERIA.md",
+      "docs/PLAN.md"
+    ],
+    "attribution_not_established": true
+  },
+  "new_checks": {
+    "python": {
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/workout_runtime",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 3.5,
+      "methods": 11,
+      "real_runtime_env_removed": true
+    },
+    "http_probe": {
+      "status": "PASS",
+      "transport": "synthetic loopback ephemeral port; not8898",
+      "phases": [
+        "seed",
+        "verify",
+        "edge",
+        "recover"
+      ],
+      "routes": [
+        "start",
+        "journal",
+        "result"
+      ],
+      "keys": [
+        "confirmation",
+        "server_confirmation",
+        "CoNfIrMaTiOn",
+        "prefix_confirmation_suffix",
+        "confirmation_token",
+        "password",
+        "access_token",
+        "AUTHORIZATION",
+        "proof"
+      ],
+      "value_shapes": [
+        "string",
+        "map without forbidden child",
+        "list/map without forbidden child"
+      ],
+      "placements": [
+        "root object",
+        "nested map",
+        "nested map/list",
+        "root list",
+        "32 map/list layers"
+      ],
+      "negative_HTTP_requests": 3240,
+      "all_negative_status": 400,
+      "absence_or_exact_byte_checks": 3240,
+      "positive_native_metadata_writes": 12,
+      "GET_credential_requests": 0,
+      "real_credentials_used": false,
+      "one_F1_finding_not_independent_native_runs": true
+    }
+  },
+  "nonblocking_notes": [
+    {
+      "id": "N1",
+      "severity": "P3",
+      "type": "documentation_metric",
+      "blocking_F1": false,
+      "file": "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt",
+      "detail": "Prose says format203 files; pinned format.log says214/0changed."
+    },
+    {
+      "id": "N2",
+      "severity": "observation",
+      "type": "baseline_document_drift",
+      "blocking_F1": false,
+      "files": [
+        "docs/ACCEPTANCE_CRITERIA.md",
+        "docs/PLAN.md"
+      ],
+      "attribution": "Not established; outside exact2Python scope."
+    }
+  ],
+  "historical_validation_only": {
+    "format_actual_files": 214,
+    "format_prose_files": 203,
+    "flutter_pass": 893,
+    "runtime_opt_in_skips": 2,
+    "conditional_SQL_fixture_cases": 17,
+    "full_flutter_rerun_by_reviewer": false,
+    "Web_build_rerun_by_reviewer": false,
+    "fail_before_log_failures": 88,
+    "fail_before_test_methods": 7
+  },
+  "preservation": {
+    "preexisting_hashes_checked": 518,
+    "original_intake_entries": 398,
+    "original_intake_mismatches": [],
+    "progress_docs_modified": false,
+    "product_source_modified": false,
+    "staged_paths": 0,
+    "remote_operations": [],
+    "device_operations": [],
+    "real_credentials_read": false
+  },
+  "unresolved_acceptance_limits": [
+    "Historical uninstall4003 incident/private-byte parity remains unproven",
+    "Native/Auth/visual/production/legacy coverage remains as prior review",
+    "Key-name filter is not complete secret/DLP detection",
+    "Current native binary/server/device not revalidated; no rerun of real writes"
+  ],
+  "input_reports_sha256": {
+    "docs/m2/WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt": "740948f4aae48b8b3131875584fe960fdf6b7ee2b7fedc93f808a9ffc10a3bcf",
+    "docs/m2/WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.receipt.json": "32948fcda011655773ec4e3f707ac5ce847f71071c5438e311cacaddb14f64f9",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt": "860c379c7e8ece770b80b02c860d41f3e12127acf6b42366168f2e243de287ec",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.receipt.json": "f57d77149b7d7606e693e42c52253ebb019aa2f0a8db92b7b776ea83039cf454",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_REQUEST_20261205.txt": "baa6fc63297c55c82b298e3100559fb47faf0c74bf9fe5f62769b0c87bd8b644"
+  },
+  "report": {
+    "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.txt",
+    "sha256": "874d7e948464b85155ea67c57b474cd7bba17793be92582751c12951afef9742"
+  },
+  "evidence_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-bridge-confirmation-re-review",
+  "evidence_sha256": {
+    "after-checks.json": "891e7040187469f3fdbe3eaf60b7789fdc6b8f12e8e9925805074ab472f0cbeb",
+    "before.json": "2cfa2dc3af56a9fc3cc23ff9a37642d0dd9964f5f4846f5cf24c5d1dc7f8e7bd",
+    "independent-http-probe.json": "1e7a9e942766615fcca1dfbb3080f6eab1968a53e0085095592b1bedb5a7e22c",
+    "input-hash-verification.json": "9c213e0c1edb5d092a1951bffcf0096dc6211ca726f51525b0bfd90074227b6c",
+    "original-intake-check.json": "da2377dc2f92befdd05d45598db994abce23d549339469f8f8ebdf45507c3e37",
+    "python-tests.json": "32cefb40ba75f897cf6f9c4e0ecb74272efbb14a5a9d3d38a71066b54cb79b14",
+    "python-tests.log": "7e00725425ca22ca474039dc5551745e576aaeabbf1d714b999099981171ac9b",
+    "review_checks.py": "186fa13e08faf33b0bf4936daa93d72a5ac9c755fdaa8f16b5bf842dd128f72c",
+    "write_review.py": "e1d1af12585f76acd04d812ad7b67994cd6b4ef95f01bb2abcb1495187c4b382",
+    "diff-check.log": "baadedef755f50e9aba48a9ae03e9922278f49c0e23eb100654603455d001dd9"
+  },
+  "final_diff_check_exit_code": 0
+}

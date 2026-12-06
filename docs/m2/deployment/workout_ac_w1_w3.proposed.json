@@ -1,0 +1,92 @@
+{
+  "status": "PROPOSED_RUNTIME_FIXTURE_NOT_EXECUTED",
+  "timezone": "explicit owner-selected account default; never inferred",
+  "date": "D from fresh server calendar for that zone",
+  "ids": "fresh UUIDs bound to owner/run manifest before write; no placeholder sent to RPC",
+  "AC-W1": {
+    "exercises": [
+      {
+        "id": "noura-ex-bench-barbell-v1",
+        "basis": "barbell-total-kg-v1",
+        "side": "bilateral",
+        "working": [
+          [
+            "80.00",
+            8
+          ],
+          [
+            "80.00",
+            10
+          ],
+          [
+            "85.00",
+            5
+          ]
+        ],
+        "warmup": [
+          [
+            "20.00",
+            10
+          ]
+        ]
+      },
+      {
+        "id": "noura-ex-squat-barbell-v1",
+        "basis": "barbell-total-kg-v1",
+        "side": "bilateral",
+        "working": [
+          [
+            "40.00",
+            5
+          ],
+          [
+            "40.00",
+            5
+          ]
+        ]
+      }
+    ],
+    "expected": {
+      "working_sets": 5,
+      "volume_kg_reps": "2265.00",
+      "bench_pr": [
+        "85.00",
+        5
+      ]
+    }
+  },
+  "AC-W2": {
+    "bench_filter_expected": {
+      "working_sets": 3,
+      "volume_kg_reps": "1865.00",
+      "pr": [
+        "85.00",
+        5
+      ],
+      "best_reps_at_80": 10
+    },
+    "must_preserve_full_session_snapshot": true,
+    "account_switch": "A -> B -> A; B never sees A"
+  },
+  "AC-W3": {
+    "edit": [
+      "85.00",
+      5,
+      6
+    ],
+    "after_edit": {
+      "working_sets": 5,
+      "volume_kg_reps": "2350.00"
+    },
+    "then_delete_squat_one_set": [
+      "40.00",
+      5
+    ],
+    "after_delete": {
+      "working_sets": 4,
+      "volume_kg_reps": "2150.00"
+    },
+    "bodyweight": "separate session, load null, reps PR, volume N/A",
+    "unilateral": "separate left/right entries and PR groups; no implicit doubling"
+  }
+}

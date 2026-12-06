@@ -1,0 +1,56 @@
+NOURA M2.1e — Workout pending SQLite adapter, 02/12/2026
+
+New code: data/workout_pending_codec.dart and sqlite_workout_command_store.dart;
+new tests: test/features/workout/sqlite_workout_command_store_test.dart.
+No existing domain/controller/widget source changed. Adapter is not yet wired
+into the app; only injected temporary file-backed FFI databases were opened.
+No real app Nutrition/pilot/Workout database or Supabase was opened or modified.
+
+Production default: Android app-private noura_pending_workout_writes_v1.db,
+one row per owner containing key and versioned command payload; no session token
+or credential. New database has only the pending table plus platform metadata.
+SQLite synchronous=FULL requested; this is a local durability mechanism, not
+native power-loss/device or encrypted-at-rest certification. Data is plaintext
+in app-private storage. Use one app-owned store lifetime; close only when idle.
+Default on unsupported hosts reports non-durable and fails closed. Injected opens
+are for tests/controlled composition and must supply actual durable storage.
+
+Atomic save: same owner+key+complete canonical envelope is idempotent; another
+key or envelope rejects without overwrite. Different owners stay partitioned.
+Conditional clear: absent succeeds; different key or corrupt record rejects;
+remove only exact owner/key within transaction. Multiple independent connections
+were tested with competing keys: one winner, no last-writer overwrite.
+
+Codec storage v1: closed fields, strict scalar/enums and exact canonical command,
+owner/key binding, UTC local creation context, byte cap1MiB and field/count bounds.
+Canonical server-command envelope is unchanged through close/reopen. Raw comma
+input becomes canonical decimal text on restore; no unsubmitted-edit recovery is
+claimed. Incomplete draft null fields and reps-only null load remain absent.
+Historical commands retain original date/version for explicit replay. Unknown
+storage/contract versions, malformed data, extra fields and duplicate keys fail
+closed with static errors; no automatic deletion/reset or raw payload logging.
+
+Version guard: sqflite without an explicit guard was observed loading a newer
+schema during the first focused test. Added onConfigure validation BEFORE
+version transitions: only empty v0 or exact v1 schema allowed; newer, unversioned
+nonempty and unexpected schema rejected while retaining data/user_version.
+Transient open errors may retry; corruption cannot be fixed by resetting data.
+
+16 tests cover file persistence/reopen, partial/reps-only/Unicode round trips,
+replay envelope equality, owner and compare-clear, SQL parameters, cross-adapter
+race, transient open, corruption retention, newer/unexpected schema preservation,
+strict codec and payload bounds, private schema and controller reconstruction
+after a simulated lost backend response. The latter uses REAL host SQLite but
+a FAKE gateway: one simulated resource, explicit same-command replay, no autosend.
+It is not an Android restart or real HTTP fault-injection test.
+
+Required final checks and source hashes are recorded in adjacent receipt. Initial
+schema failure is preserved as a structured observation, not invented raw log.
+No dependency/toolchain changes, Git history/index changes or source-repo edits.
+Backend contract v0.1 is drafted separately. It identifies server warning-binding
+and catalog-freshness DTO gaps that must close before real write integration.
+No remote migration/apply authorization or M2 acceptance is inferred.
+
+Final gate: format/analyze/full test/Web build PASS; 515 total tests,16 new.
+Original repository, clone index and prior code unchanged; diff check PASS.
+Source-bound receipt: WORKOUT_PENDING_STORE_20261202.receipt.json.

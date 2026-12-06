@@ -1,0 +1,86 @@
+NOURA M2 — account default timezone persistence — 04/12/2026
+Scope: proposed protected storage/RPC + SDK adapter, local verification only.
+Owner business choice is APPROVED; SQL remains NOT APPLIED, M2 PARTIAL.
+
+New files
+supabase/proposals/20261204000100_workout_timezone_preference.sql
+lib/features/workout/data/supabase_workout_timezone_gateway.dart
+test/features/workout/supabase_workout_timezone_gateway_test.dart
+test/supabase/run_workout_timezone_postgres.py
+Decision: WORKOUT_TIMEZONE_OWNER_DECISION_20261204.txt.
+
+Data/security design (requires independent review before remote apply)
+Separate private noura_workout_preferences schema/table account_defaults: owner
+FK to profiles, timezone_iana, monotonic integer version and updated_at. No seed,
+no automatic first timezone. No changes to profiles or Workout foundation tables.
+RLS enabled and client table privileges revoked even under permissive defaults.
+Exposed read/set RPC wrappers are SECURITY INVOKER; narrow private helpers are
+SECURITY DEFINER with empty search_path, fully qualified relations, auth.uid owner
+and complete-profile checks. They need privilege to access the private table;
+no direct client DML is granted. Only the two helpers are callable by authenticated
+role; validator/internal table are inaccessible. This is a deliberate privilege
+boundary, not a claim that definer helpers obey caller RLS automatically.
+Functions derive owner only from auth.uid, never client-supplied owner IDs.
+Public wrappers grant authenticated only; PUBLIC/anon execution revoked.
+Schema must remain unexposed in Data API configuration at deployment.
+
+Validation/write semantics
+Server validates exact named zone from pg_timezone_names (UTC or slash-based
+IANA name), excludes posix/right trees, rejects arbitrary offsets/abbreviations.
+Setter locks complete profile and current preference, expected_version=0 for
+creation or current version for update. Concurrent CAS has one winner. Identical
+zone at matching version is no-op; stale version conflicts, no blind replay.
+Integer exhaustion is explicit error. A lost response must be reconciled by read
+and another explicit user choice/save; no automatic mutation retry.
+No receipt/idempotency claim for preference writes. This is separate from Workout
+session preview/confirmation/execution protocol, not a bypass for session writes.
+SQL reads/writes no workout_sessions, diary or historical snapshot table.
+
+SDK adapter
+Isolated REST client pins lease token, static sanitized errors, deadline/no retry.
+Read parses owner/version/null shape; unconfigured is version0/zone null/time null.
+readBinding can feed context loader's timezoneForLease callback directly, bound to
+exact identity. New session date resolver remains authoritative and injected.
+Save sends only chosen zone + expected version, validates response zone/version
+and masks stale-session result. Unknown response, malformed success or timeout
+flags mayHaveWritten; current owner must read to reconcile. Does not sign in/out,
+modify shared SDK headers, guess a zone, update local drafts or configure startup.
+
+Evidence
+67 actual PostgreSQL17.12 checks in a new disposable numeric-loopback cluster:
+ACL/RLS/anonymous denial, missing/incomplete owner, zone validation, CAS/no-op,
+concurrent initial/update race one-winner, overflow, ownership isolation, cascade,
+proposal guards and unchanged synthetic Workout/Nutrition sentinels. Cluster
+stopped. Simulated auth roles/claims only, not Supabase JWT/PostgREST acceptance.
+18 installed SDK/HTTP-loopback tests: missing default, account readBinding feeding
+existing context adapter, mutation payload, no-op/version advance, known rejection,
+unknown/timeout uncertainty and read reconciliation, malformed response, stale
+snapshot/identity/zone validation, account switch after dispatch and strict reads.
+Initial six style lints were corrected before final gates. Sources/logs and final
+Flutter gate counts are in matching receipt.
+Final: focused18/18, full734/734, format0, analyze0, Web build0; PostgreSQL67/67.
+Existing CupertinoIcons/Wasm dry-run notices remain nonblocking. Web build
+validates current main app; preference adapter/UI is not installed in its route.
+Independent review packet: WORKOUT_TIMEZONE_REVIEW_REQUEST_20261204.txt.
+
+Next integration / material limits
+Settings controller must present unconfigured/loaded/saving/conflict/uncertain
+states and invalidate on auth change before UI is handed to Antigravity. UI must
+save only after explicit choice, never during build or as automatic onboarding.
+Read the account default freshly BEFORE creating each new session; current host
+context is a load-time snapshot and existing synchronous view callback is not yet
+a fresh-preference creation flow. Add a guarded async creation hook without
+resetting/rewriting an unsaved current session. Do not refresh/reset the entire
+host automatically after settings change if it would discard the editor buffer.
+Default read/write source, settings UI, fresh-creation hook, authoritative timezone
+resolver, product route/startup, real API/RLS/Android remain unconfigured/unaccepted.
+Independent foundation + new SQL backend review remains open. No remote SQL apply,
+catalog provisioning, Git stage/commit/push/PR or source repo edits.
+Nutrition, Workout, Progress, AI and Progress Review scope retained.
+No automatic Antigravity dispatch; user relays task/result when UI contract ready.
+
+References consulted
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/database/functions
+https://www.postgresql.org/docs/17/view-pg-timezone-names.html
+Existing installed SDK kept; no dependencies or Android tooling installed.

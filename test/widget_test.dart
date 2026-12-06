@@ -96,7 +96,7 @@ void main() {
     final context = tester.element(find.byType(Scaffold).first);
     expect(Theme.of(context).brightness, Brightness.light);
     expect(Theme.of(context).scaffoldBackgroundColor, AppColors.background);
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
 
   testWidgets('app shell shows every main navigation destination', (
@@ -122,25 +122,28 @@ void main() {
     );
   });
 
-  testWidgets('main destinations open their placeholder pages', (tester) async {
-    await pumpNouraApp(tester);
+  testWidgets(
+    'nutrition destinations and remaining placeholders open correctly',
+    (tester) async {
+      await pumpNouraApp(tester);
 
-    await tester.tap(find.text('Diary'));
-    await tester.pumpAndSettle();
-    expect(find.text('Diary foundation ready'), findsOneWidget);
+      await tester.tap(find.text('Diary'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('nutrition-diary-page')), findsOneWidget);
 
-    await tester.tap(find.text('Progress'));
-    await tester.pumpAndSettle();
-    expect(find.text('Progress foundation ready'), findsOneWidget);
+      await tester.tap(find.text('Progress'));
+      await tester.pumpAndSettle();
+      expect(find.text('Progress foundation ready'), findsOneWidget);
 
-    await tester.tap(find.text('Profile'));
-    await tester.pumpAndSettle();
-    expect(find.text('Profile foundation ready'), findsOneWidget);
+      await tester.tap(find.text('Profile'));
+      await tester.pumpAndSettle();
+      expect(find.text('Profile foundation ready'), findsOneWidget);
 
-    await tester.tap(find.text('Today').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Today foundation ready'), findsOneWidget);
-  });
+      await tester.tap(find.text('Today').last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
+    },
+  );
 
   testWidgets('tab body and selected indicator use the shared motion system', (
     tester,
@@ -164,7 +167,7 @@ void main() {
     );
     expect(opacity.opacity, inInclusiveRange(0.88, 1));
     await tester.pumpAndSettle();
-    expect(find.text('Diary foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-diary-page')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -196,12 +199,12 @@ void main() {
   ) async {
     await pumpNouraApp(tester);
 
-    final todayText = find.text('Today foundation ready');
+    final todayText = find.byKey(const Key('nutrition-today-page'));
     final originalElement = tester.element(todayText);
     await tester.tap(find.text('Diary'));
     await tester.pumpAndSettle();
-    final offstageToday = find.text(
-      'Today foundation ready',
+    final offstageToday = find.byKey(
+      const Key('nutrition-today-page'),
       skipOffstage: false,
     );
     expect(offstageToday, findsOneWidget);
@@ -222,9 +225,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Add'));
     await tester.pumpAndSettle();
-    expect(find.text('Add food foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-add-page')), findsOneWidget);
 
-    await tester.tap(find.text('Back to app'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.text('Progress foundation ready'), findsOneWidget);
     expect(
@@ -234,19 +237,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('central Add opens its placeholder and back restores the shell', (
+  testWidgets('central Add opens food logging and back restores the shell', (
     tester,
   ) async {
     await pumpNouraApp(tester);
 
     await tester.tap(find.text('Add'));
     await tester.pumpAndSettle();
-    expect(find.text('Add food foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-add-page')), findsOneWidget);
     expect(find.text('Today'), findsNothing);
 
-    await tester.tap(find.text('Back to app'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
     expect(find.text('Today'), findsWidgets);
   });
 

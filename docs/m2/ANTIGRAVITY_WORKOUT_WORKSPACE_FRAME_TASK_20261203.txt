@@ -1,0 +1,60 @@
+NOURA M2 — workspace frame composition UI — 03/12/2026
+User-relayed task. Antigravity: Flutter UI. Codex: business/data/permissions,
+integration/review/acceptance. No automatic task dispatch.
+Workspace: C:\dev\noura-m2-workout-20261202-151651-verified ONLY.
+
+Read AGENTS.md, WORKOUT_WORKSPACE_20261203.txt, workspace/session/history
+controllers and existing WorkoutHistoryPanel. All existing files are read-only.
+Create ONLY:
+lib/features/workout/presentation/widgets/workout_workspace_frame.dart
+test/features/workout/workout_workspace_frame_test.dart
+
+Widget WorkoutWorkspaceFrame required parameters:
+controller: WorkoutWorkspaceController
+exerciseLabels: Map<WorkoutExerciseKey,String>
+editorBuilder: Widget Function(BuildContext, WorkoutWorkspaceState,
+                              WorkoutWorkspaceController)
+onNewSession: VoidCallback
+Optional Key. Caller owns controller lifecycle; frame must not dispose it.
+Use controller notifications (e.g. AnimatedBuilder); no SDK/auth/DB/provider/route.
+
+Frame scope: Vietnamese header, history/editor navigation and state/action shell.
+Ready history uses existing WorkoutHistoryPanel with state.history and supplied
+labels. Retry calls controller.refreshHistory(); open calls openSession(id).
+New-session button delegates onNewSession once, only when navigation is permitted.
+Editor body is supplied by editorBuilder: this task does NOT create a full editor,
+catalog selector or session factory. It must not invent IDs/dates/session data.
+Invoke editorBuilder only in ready/editor view. When editor is busy/pending,
+render its body read-only (IgnorePointer/ExcludeFocus or equivalent) plus status.
+
+Global locked/restoring/unavailable suppress both old editor/history content.
+Unavailable offers explicit retryRestore; restoring uses progress, never zeros.
+Pending phases saving/ambiguous/queueFailed/cleanupFailed/legacyPending block tabs,
+new/open/filter navigation. Show safe Vietnamese text from state.editor.message
+or phase defaults; never stringify tokens/commands/owners/errors. Explicit retry
+button calls retryPending only for ambiguous/queueFailed/cleanupFailed and locks
+on tap while awaiting. LegacyPending has no resend/clear/reset button. Conflict
+offers current-session reload only after explicit discard confirmation, using
+openSession(currentDraft.id, discardUnsaved:true), not a new session/write.
+
+Unsaved navigation: request explicit discard before switching history/opening.
+For new-session callback, if unsaved show a notice asking to resolve editor edits;
+do not implicitly clear state or manufacture a new draft. No external onNewSession
+call while unsaved. Do not implement route pop handling in this standalone frame.
+For any discard/reload dialog, temporarily observe controller notifications. ANY
+controller change while awaiting invalidates the dialog action; after it returns,
+require mounted + still-current + explicit approval before invoking discard=true.
+Never apply an old dialog answer after signout/account/session change, edit,
+pending or disposal. Remove temporary listeners even on cancel/unmount/error.
+No save/confirmation bypass in frame; editorBuilder's host will own prepare,
+display server-reviewed warnings and fresh explicit confirm separately.
+
+Tests with synthetic gateways/auth-model bindings: global phases suppress old
+body, controller ownership/listener replacement/unmount, history open stable ID,
+unsaved cancel/approve, account change while dialog open invalidates old answer,
+pending blocks actions, legacy no retry, cleanup-only retry, conflict reload,
+new callback once/disabled while unsaved, 320/390 widths/text1/1.8, touch>=48px
+and actionable enabled/disabled semantics. No fake gateway in production widget.
+Run format/analyze/full test/Web build and return logs/hashes for Codex review.
+No Git publication/stage, dependency upgrade, original-repo edit, DB apply/seed,
+native-tool install or production/M2 acceptance claim. Do not broaden file scope.

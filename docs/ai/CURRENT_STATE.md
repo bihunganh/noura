@@ -1,3 +1,21 @@
+# Trạng thái điều hành NOURA — 06/12/2026
+
+M0/M1 accepted coreAndroid/dev6; M2 accepted BOUNDED AndroidDEV by owner.
+Read ../m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json and ../STATUS.md.
+Next work is M3 in a NEW chat; this chat stopped M3 before any code/schema work.
+Read ../handoff/NOURA_M3_HANDOFF_20261206.txt first, verify actual local/remote.
+Two M3 decisions: no inclusive phase overlap; one daily owner metrics record.
+Codex owns business/data/access/integration/review; Antigravity owns scoped UI.
+User explicitly authorized commit/push for this handoff; do not apply old
+historical stage/commit prohibition to that authorized publication. No automatic
+DB migration, production enablement, reset/cleanup or native uninstall authority.
+Keep full Nutrition,Workout,Progress,AI,Progress Review. M3–M6 unimplemented.
+Historical4003 recovery exception and all M2 limits remain; never fabricate parity.
+
+<!-- NOURA_HISTORY_START: docs/ai/CURRENT_STATE.md -->
+<details>
+<summary>Bản trước đối chiếu phạm vi ngày 29/11/2026 — lưu nguyên văn để truy vết, không điều hành kế hoạch hiện tại</summary>
+
 # Current state — 2026-11-29
 
 ## Nền đọc nhật ký đã kiểm tra; audit CLI còn bị chặn — 2026-11-29
@@ -151,3 +169,5 @@ exit0. See ai/QA_WORKFLOW_V2_20261128.md and its settled evidence for exact sour
 hashes/session IDs. Earlier NEEDS_FIX/BLOCKED runs remain historical failures;
 this result accepts the bounded workflow, not Android/backend/product readiness.
 Only result documentation was finalized after the frozen-source audit.
+
+</details>

@@ -1,0 +1,27 @@
+NOURA M2.1d — Codex source/component review, 02/12/2026
+
+Reviewed workout_exercise_card.dart and its widget tests. Both supplied hashes
+match actual files. No blocking findings; no code changes by Codex.
+
+Confirmed typed callback identities, raw text forwarding, existing set-row reuse,
+caller-provided validation, disabled controls and missing-validation placeholders.
+Keyed outer Padding and row preserve controller/text/cursor state during reorder.
+Tests exercise real semantics tap actions, disabled state, repeated display names,
+320/390 widths and 1.8 text scaling. No PR/volume math or persistence in widgets.
+
+Codex reran 8 widget tests: PASS. Formatting and diff check: PASS. Actual local
+Antigravity logs confirm analyze clean, full suite 499 tests PASS and Web build
+complete. Source hashes remained unchanged, so no full-suite/build repetition
+was needed for this review. Intermediate task-202 failure is preserved alongside
+final logs in the external evidence directory. See adjacent receipt for hashes.
+
+Original repository bytes/status and clone index are unchanged. Prior Workout
+source hashes match the previous controller receipt. No domain/application edits.
+This is REVIEWED_COMPONENT_CHECKS_PASS, not owner visual approval, full-screen
+integration, real persistence/RLS, Android TalkBack or M2 runtime acceptance.
+Web retains its existing Cupertino font warning. Native ergonomics/contrast
+remain for integrated Android review.
+
+Next Codex work: durable pending adapter and backend contract review, followed
+by session-screen integration. No corrective Antigravity task required for card.
+Evidence: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261202-m2-exercise-card-review

@@ -49,4 +49,8 @@ abstract final class AppRoutes {
 
   static const profileName = 'profile';
   static const profilePath = '/profile';
+  static const workoutName = 'workout';
+  static const workoutPath = '/workout';
+  static const workoutSettingsName = 'workout-settings';
+  static const workoutSettingsPath = '/workout/settings';
 }

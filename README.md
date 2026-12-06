@@ -1,5 +1,49 @@
 # NOURA
 
+NOURA là đồ án ứng dụng Android giao diện tiếng Việt liên kết **Nutrition,
+Workout, Progress và AI** theo người dùng, thời gian và goal phase. Điểm trọng
+tâm là Progress Review đa miền và AI READ–ANALYZE–ACT có xác nhận; backend/nghiệp
+vụ tính toán, kiểm quyền và lưu dữ liệu. Web hỗ trợ phát triển. Hạn khoảng
+tháng 2/2027 chưa có ngày cụ thể; không còn kế hoạch nutrition-only/tháng 11.
+
+## Tài liệu đang điều hành
+
+- [Phạm vi và đối chiếu đề cương](docs/THESIS_SCOPE_V2.md).
+- [Đặc tả bản cốt lõi](docs/PRODUCT_SPEC.md).
+- [Milestone M0–M6, phụ thuộc và thời gian giả định](docs/PLAN.md).
+- [Tiêu chí nghiệm thu đo được](docs/ACCEPTANCE_CRITERIA.md).
+- [Trạng thái và bằng chứng](docs/STATUS.md), [quyết định](docs/DECISIONS.md),
+  [board dự án](docs/AI_PROJECT_BOARD.json).
+
+## Hiện trạng có giới hạn
+
+Nutrition app chính đã tìm món → gram → preview/xác nhận → lưu Supabase và
+Today/Diary thật.416tests/format/analyze/Web/Androidbuild và source review PASS.
+Pixel_7/4003 đã kiểm A→B→A/restart/coldboot/update, exact snapshots và quyền/
+replay backend với postflight hoàn tác. M0/M1 coreAndroid/dev6 đã nghiệm thu
+qua verdict độc lập PASS_CORE_DEV_ANDROID; [report](docs/M0_M1_NUTRITION_RUNTIME_20261130.md). Web write
+còn chặn. Workout M2 đã nghiệm thu bounded Android DEV06/12 theo
+[receipt](docs/m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json); Progress/Review/AI
+chưa triển khai. [Bàn giao M3/chat mới](docs/handoff/NOURA_M3_HANDOFF_20261206.txt). AuditCLI BLOCKED lịch sử
+giữ nguyên, không phải verdict của kiểm chứng runtime mới.
+
+Q3 đã chốt ngày/snapshot app chính theo Supabase. Q4 cho phép riêng sáu món
+gram-only noura-dev, import/postflight xong; canonical40 reviewed/unpublished
+giữ nguyên. Không cần 100 món và không suy ra quyền production. Wearable/Health
+Connect/Apple Health/barcode/nhà hàng/giáo án tự động/ảnh nâng cao/timelapse là
+hướng sau đồ án; bốn module chính giữ nguyên.
+
+Khung 13 tuần đến cuối tháng 2 là ước lượng có điều kiện, gồm 2 tuần đánh giá/
+hồ sơ và 1 tuần buffer; chi tiết/giả định/điểm cần GVHD xác nhận trong PLAN/scope.
+Các lệnh và mốc cũ bên dưới được giữ để tham khảo; chúng không tự cấp quyền chạy
+runtime, sửa dữ liệu hay phủ quyết phạm vi mới nhất.
+
+<!-- NOURA_HISTORY_START: README.md -->
+<details>
+<summary>Bản trước đối chiếu phạm vi ngày 29/11/2026 — lưu nguyên văn để truy vết, không điều hành kế hoạch hiện tại</summary>
+
+# NOURA
+
 NOURA is an English-language, international calorie and meal tracker with stronger Vietnamese-food coverage. It is a solo graduation project targeting November 2026, developed on Flutter Web first and validated on Android before release.
 
 ## Current state
@@ -103,3 +147,5 @@ Tests use injected gateways and require neither Supabase credentials nor network
 Never put private service credentials in the Flutter client; keep them in backend secrets.
 
 See `docs/PLAN.md` and `docs/STATUS.md` before starting work.
+
+</details>

@@ -1,0 +1,137 @@
+NOURA M2 — REVIEW D2/D3 SOURCE / RUNTIME / INCIDENT — 05/12/2026
+VERDICT: NEEDS_FIX_RUNTIME_TOOLING
+M2: PARTIAL. Không PASS_M2/production/release hoặc quyền rerun/install/cleanup.
+
+1. Kết luận chính
+Bằng chứng 55D2 assertions và D3 native core/cold/edge/replay hỗ trợ các kết quả
+đã mô tả, trong phạm vi từng harness/variant. Không thấy finding mới chặn nghiệp
+vụ writer trong source/hashes được xem; có1findingP2 trong bridge dùng credential
+thật, cần sửa trước khi tái dùng bridge. Báo cáo native không bị biến thành sai
+chỉ vì finding này; không được dùng nó để suy full acceptance.
+Sự cố gỡ4003 là execution incident nghiêm trọng riêng, đã xảy ra và không thể
+xóa bằng một lần build PASS sau đó. Checkpoint/binary recovery có bằng chứng;
+private-byte preservation xuyên suốt CHƯA được chứng minh. Không thể đóng giới
+hạn đó chỉ bằng sửa code; owner cần xử lý/chấp nhận ranh giới phục hồi khi chốt
+nghiệm thu. Review này không yêu cầu/lấy password, JWT hoặc private app data.
+
+2. Finding source cần sửa — F1/P2
+Vị trí: tools/workout_runtime/native_bridge.py:49–56, đặc biệt line51;
+test thiếu ca tương ứng: tools/workout_runtime/test_native_bridge.py:41–44.
+Report WORKOUT_D3_NATIVE_20261205.txt mục4 nói journal cấm nested confirmation
+fields. Nhưng safe() chỉ blacklist password/token/authorization/proof; không có
+confirmation. Với đúng URL journal/run, POST
+  {nested:[{confirmation:synthetic-marker}]}
+hoặc key server_confirmation trả200 và ghi marker xuống seed-journal.json.
+Control confirmation_token bị400 và không ghi marker mới. Đã tái hiện qua chính
+HTTPServer subprocess từ test utility, bind loopback ephemeral, credential hoàn
+toàn synthetic; không dùng bridge8898/SDK/tài khoản thật hoặc DB mutation.
+Do bridge viết JSON trước result, một caller ghi nhầm capability dưới key
+confirmation dạng chuỗi có thể đưa giá trị nhạy cảm vào evidence/journal; nested
+fields cũng qua. Không khẳng định proof object hiện hành có token field sẽ qua
+filter: token/proof keys đúng là bị chặn. Không tìm bằng chứng bí mật thật đã bị
+rò trong lượt D3; bridge hiện đã đóng theo report và không có device kết nối.
+Đề nghị dùng exact allowed journal schema hoặc chặn cả confirmation ở mọi depth,
+đồng thời negative tests cho string/map/list nesting và bảo toàn file cũ khi reject.
+Sửa/bổ sung test ở implementation turn, không sửa report lịch sử hay dữ liệu cũ.
+Retest Python/guard, rồi review lại exact hashes; không phải rerun account writes
+hay native install để chứng minh việc chặn key này.
+
+3. Incident riêng — execution P1, không gán thành defect sản phẩm còn mở
+Evidence r1/native-seed.log ghi INSTALL_FAILED_VERSION_DOWNGRADE, rồi
+Uninstalling old version... và cài APK chính version1. incident-package-state
+xác nhận com.example.noura/version1, notLaunched=true và firstInstall mới.
+Vì vậy yêu cầu giữ4003/private data đã bị vi phạm ở thời điểm đó. --no-uninstall
+không ngăn install-failure fallback của runner trong lượt thực tế đã ghi log.
+Không tự tái hiện uninstall/restore hoặc chạy Flutter drive/native test.
+Đã tính lại hash backup qcow2 9,189,654,528bytes sau incident, khớp
+0301341bf9ec04c33dddd2da5d7c751100dbc4fd28c514ade13415316ab40f38.
+Backup là SAU sự cố, không phải chứng cứ pre-uninstall private bytes. File list
+checkpoint có timestamps/phục hồi, APK4003 pull khớp binary nghiệm thu và package
+metadata phục hồi hỗ trợ recovery có giới hạn. Review không mount/đọc backup.
+Không có complete pre-state private manifest để so sánh tất cả dữ liệu. Cũng
+không có crash-safe proof rằng mọi private state trên emulator bằng nhau xuyên
+sự cố. Receipt/report đã công khai đúng giới hạn này; phải giữ nguyên.
+
+4. Isolation, activation và composition
+Đã đọc Gradle, installer, main/DEV entry, activation, page và test composition.
+Gradle property workoutDevelopment tách việc nhận listener khỏi tên entry gốc;
+listener thiếu explicit isolation bị chặn theo source và negative log đã giữ.
+Suffix áp dụng debug; không suy blanket isolation cho mọi Gradle build type.
+Installer inspect/hash/package trước adb, chỉ .workoutdev4006/7/8, direct install-r,
+không -d/uninstall/clear/retry. Negative log dùng chính APK sai version1 đã reject.
+Không chạy build/Gradle/install regression mới trong lượt read-only này.
+Đã aapt badging lại3APK: core4007,edge4007,product4008 đều .workoutdev; hash của
+3file khớp install receipts.115lib hashes core và edge đều khớp current source;
+core harness integration file cũ khác currentedge đúng phạm vi được công bố,
+không coi current harness đã là bytes chạy core. Product4008 là entryUI khác,
+không coi nó là binary của native integration harness/fault decorator4007.
+Normal main() không truyền policy; default providerfalse. DEV debug Android,
+exact noura-dev URL,2UID allowlist + profile complete mới mở UI gate. Đây là UI
+scope, không thay backend JWT/RLS authorization và không phải gate OFF ở app DEV.
+Composition host-before-listener fix phù hợp trace lỗi. Before-fix log có
+setState/markNeedsBuild during build; signed-out composition test chạy MỚI PASS.
+Không thấy secret credential được hardcode vào source10files đã xem.
+
+5. D2/D3 evidence và readback độc lập mới
+D3:72hash entries (source10,evidence59,report/request2,productAPK1) đều MATCH.
+D2:r4 evidence19 đều MATCH;12/13source hashes còn khớp, Gradle là bản lịch sử
+đã đổi được D3 hash bao phủ. Không gọi reportD2 cũ là source Gradle hiện hành.
+Đã đọc đủ reportD2/D3/reviewrequest, full D2 harness825lines và native856lines.
+55D2 là assertions đo bởi author, không phải55lượt rerun của reviewer.
+4native phases19/5/25/6 assertions đúng source/result; làm fixture bằng controller,
+UI confirm/reps edit/retry dùng widget thật. Xóa set gọi controller trực tiếp;
+warning cancel và một số edge inputs không được mô tả là tap tay toàn bộ.
+Fault discard-success chỉ có trong integration file; không là đo mất sóng thật.
+
+Fresh SELECT project noura-dev tại2026-12-05T03:08:48.671408Z:
+5sessions,8entries,15sets,9receipts,12previews,2preferences; catalog4/4.
+Core UUID38d20b8e-b2a7-45d6-838d-81e700a99245 completedv4,4working/2150.00.
+D2 UUID4e39687c-4d39-4360-8549-eac056f910fb vẫnv2.
+Đã tự tính lại integer hundredths từ receipt snapshots: v1=5/2265.00,
+v2=5/2350.00,v3=4/2150.00,v4=4/2150.00;3receipt snapshots cũ khớp JSON đã lưu.
+Fresh toàn inventory public/noura_* khớp D1 về schemas/relations/functions,
+bao gồm metadata Nutrition/profile;22function bodies khớp proposals hiện tại,
+PUBLIC/anon EXECUTE vẫnfalse. Đây là metadata parity, không so toàn user rows.
+Chỉ SELECT exact fixture IDs/shared catalog/counts hoặc metadata; không đọc JWT,
+password, auth.sessions rows hay private dữ liệu app. Không cleanup/quarantine.
+
+6. Chạy MỚI và không chạy
+MỚI: Python8/8; focused activation+composition6/6; bridge synthetic adversarial
+probe; aapt3artifacts; source/evidence/APK/9.19GBbackup hash; remote readback và
+inventory/function-body comparisons. Commands/logs/hash ở receipt kề báo cáo.
+Author full-suite876PASS/19conditional skips, analyze/format/Web/native build
+chỉ được đọc log/hash, KHÔNG gọi đó là reviewer rerun.19skip=17SQL-fixture cases
+và2opt-in runtime tests; không được cộng vàoPASS. Không build lại Web/Android.
+ADB devices hiện rỗng. Không boot emulator, không launch app để review. Vì thế
+không xác nhận lại current installed package/storage/queue trên thiết bị trong
+lượt này; chỉ artifact/hash + native runtime evidence lịch sử. Không đọc app-private
+SQLite/auth store. Cold reopen/replay evidence có trước, reviewer không rerun.
+Không đổi schema/Auth/session settings để ép auth test; không refresh/signout
+session thật. Không gọi source mocks/synthetic bridge thành real JWT acceptance.
+
+7. Deferred coverage còn phải giữ rõ
+Configured timebox/inactivity/single-session; expired unapplied challenge;
+full native date/caps/warning matrix; equal-label different-ID PR runtime;
+legacy stored-v1 runtime; full outage/malformed-response matrix; visual/reference
+và production/Web write chưa có trong scope evidence này. Không phải mọi ca
+trong danh sách đều defect đang có; đó là coverage chưa đo cần acceptance scope.
+D2 real session refresh/revoked lookup và D3 applied receipt replay after expiry
+không tự chứng minh mọi auth/network case. Giữ test IDs/defaults/receipts đúng
+retention, không resend run/key/session hoặc xóa pending để tạo trạng thái sạch.
+
+8. Hành động tiếp theo cho implementer
+Sửa F1 bridge + tests và gửi report/receipt hash mới cho re-review; không cần
+uninstall/build/install hoặc DB mutation. Tách incident disposition/giới hạn
+private data khỏi kết quả code. Chưa chốtPASS_M2. Review này không tự vá source,
+đổi STATUS/DECISIONS/board, hay đổi historical verdict để làm finding biến mất.
+
+9. Guard và giới hạn tính độc lập
+Đây là reviewer có đọc lịch sử; cùng thread đã chuẩn bị D1 trước đây, không phải
+blind review hoặc một third-party hoàn toàn chưa tham gia dự án. Các readback,
+probe và check ghi MỚI ở trên có evidence riêng. D2/D3 được thực hiện ở phiên
+khác theo báo cáo đầu vào. Nếu owner yêu cầu reviewer ở phiên hoàn toàn tách biệt,
+gói này vẫn có thể chuyển tiếp để họ đối chiếu, không thay yêu cầu đó bằng nhãn.
+Source512files và Git HEAD/branch/semantic index/status clone/gốc giữ nguyên trước
+khi tạo2file review mới. Original398intake manifest khớp. Không stage/commit/push/
+PR/reset/checkout/stash, dependencies, device hoặc server mutation.
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261205-m2-d2-d3-review.

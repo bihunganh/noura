@@ -1,0 +1,53 @@
+NOURA M2 — FINAL REVIEW INTAKE / REMAINING GATES — 2026-12-05
+Status: PASS_BOUNDED_DOSSIER_REVIEW_ACCEPTANCE_PENDING received and verified.
+M2 remains PARTIAL_PENDING_FINAL_GATES; owner acceptance NOT granted.
+
+Verified before changing progress docs:136 entries, all MATCH, including final
+report/input completion receipt,14 reviewer evidence,3 APK and117 completion
+pins. Both repos HEAD/branch/semantic index match; staged0. No product edits,
+remote operations, device operations or rerun checks were needed for intake.
+Fresh reviewer Python11/focused6 are reviewer runs; author893/2skip/Web are
+pinned earlier author runs. No new P1/P2 source/dossier finding.
+Reviewer disclosed original bridge/D2D3 authorship: not blind/third-party review.
+Review historical report, receipt and completion artifacts remain immutable.
+
+Clarification of host memory provenance:
+Reviewer could not independently reconstruct the prior host0.9GB observation
+from pinned before-samples. Treat it as author observation, not independently
+verified measurement. Host-GPU3.1GB sample is supported. No causal renderer
+or memory diagnosis follows from this comparison. Earlier ANR remains recorded.
+
+Next work proposal — not an approved scope reduction:
+G3: establish repeatable supported emulator configuration using existing4008,
+host GPU and recorded host/guest memory. Suggested bounded stability criterion:
+3 separate cold boots without snapshot load/save; each restores session, fully
+loads history, creates local draft, enters80kg/8reps and discards via dialog;
+0 app/system ANRs in each observed flow. Then measure one approved DEV
+preview/explicit confirm/save/reopen flow separately with exact fixture readback,
+no duplicate retries/keys and no normal4003 change. Count duration and results;
+3 runs are a bounded criterion, not universal stability or root-cause proof.
+If failure recurs, retain failure and diagnose before any acceptance request.
+No such new runs are claimed by this intake document.
+
+Coverage: keep outstanding cases open, classify each against actual acceptance
+requirements before any deferral: auth timebox/inactivity/single-session;
+native caps/date/threshold combinations; unapplied expiry; legacy-v1 runtime;
+real outage/malformed response; equal-label/different-ID runtime; visual reference.
+No mandatory criterion is waived by the bounded review. If a runtime fixture
+requires new catalog/account/server policy, prepare exact scope first; do not
+seed or change Auth settings merely to complete a table.
+
+Owner-only G2 disposition, still PENDING:
+Record whether DEV work may be evaluated using the recovered4003 checkpoint/
+binary baseline despite absent historical private-byte equality proof. Approval
+would acknowledge that proof cannot be reconstructed, not assert equality, erase
+the incident, or authorize cleanup/uninstall/production. It is separate from
+final acceptance, which must wait for required tests and supported scope.
+
+Review independence: if the two-session workflow requires non-author reviewer,
+relay the existing package to a genuinely non-author session. A fresh title or
+same-thread verdict does not supply independence. No agent dispatched a chat.
+
+Scope proposal remains Android DEV/noura-dev/dev4/Pixel_7/.workoutdev4008/approved
+A/B only; not approved as acceptance here. Nutrition,Workout,Progress,AI and
+Progress Review remain in the thesis. Normal/production write gate unchanged.

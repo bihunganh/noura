@@ -1,0 +1,135 @@
+Ran list M2 handoff documents
+Analyzed CODEX_UI_SURVEY_REVIEW_20261202.txt:L1-89
+Analyzed NOURA_M2_TIEP_NHAN_VA_Q5_DRAFT.txt:L1-277
+Analyzed Q5_OWNER_DECISION_20261202.txt:L1-7
+Analyzed workout-fixtures.proposed.json:L1-296
+
+### 1. Tài liệu đã đọc (chỉ đọc, không sửa mã nguồn)
+
+Đã đọc đầy đủ 4 tệp trong `docs/m2/handoff/`:
+- [CODEX_UI_SURVEY_REVIEW_20261202.txt](file:///C:/dev/noura-m2-workout-20261202-151651-verified/docs/m2/handoff/CODEX_UI_SURVEY_REVIEW_20261202.txt)
+- [Q5_OWNER_DECISION_20261202.txt](file:///C:/dev/noura-m2-workout-20261202-151651-verified/docs/m2/handoff/Q5_OWNER_DECISION_20261202.txt) (chủ dự án đã chốt `Q5-W1..W5` và fixture expected; runtime vẫn `NOT_RUN`, `Q5-W6` & API contract đang chờ hoàn thiện)
+- [NOURA_M2_TIEP_NHAN_VA_Q5_DRAFT.txt](file:///C:/dev/noura-m2-workout-20261202-151651-verified/docs/m2/handoff/NOURA_M2_TIEP_NHAN_VA_Q5_DRAFT.txt)
+- [workout-fixtures.proposed.json](file:///C:/dev/noura-m2-workout-20261202-151651-verified/docs/m2/handoff/workout-fixtures.proposed.json)
+
+Không có thay đổi tệp, không chạy Git/build/test/runner/launcher.
+
+---
+
+### 2. Đề xuất UI Workout bản hiệu chỉnh (tiếng Việt, theo Q5-W1..W5 & phản hồi Codex)
+
+#### Ranh giới sở hữu & phạm vi
+- **Codex phụ trách:** thẻ vào Workout trên `Today` → `/workouts` (giữ nguyên `Add food` và bottom nav 5 tab hiện có), route constants/auth guards (gồm các route lồng nhau của session/summary), `domain/application/data`, durable pending commands, replay, auth isolation, và các shared core widget hiện có.
+- **Antigravity phụ trách (ở task UI có giới hạn sau khi Codex cấp typed contract):** chỉ các file trong `lib/features/workout/presentation/` và `test/features/workout/`. Widget **không** tự tính PR, volume load, ngưỡng cảnh báo hay lưu trữ giả.
+- **Tách pha UI:**
+  - **M2.1 (lát UI đầu tiên):** tạo / tiếp tục bản nháp đã lưu thành công, ghi buổi tập (working/warm-up, performed/unperformed, external_total vs reps_only, side/basis), cảnh báo đa tầng có ràng buộc payload, hoàn thành & mở lại, tổng kết & PR.
+  - **M2.2 (lát tiếp theo sau khi mở contract tương ứng):** sửa/xóa đầy đủ trên buổi completed (gồm luồng bỏ hiệp thực hiện cuối cùng) và màn lịch sử lọc khoảng ngày theo bài tập.
+
+#### Luồng màn hình đã hiệu chỉnh
+
+1. **Trung tâm Tập luyện — `WorkoutHubScreen`** (điểm đích của `/workouts`, không hiện bottom nav ở các màn tác vụ con):
+   - **Banner `Tiếp tục buổi tập` (nếu có draft đã lưu thành công):** hiển thị tên buổi, `workout_date` (`dd/MM/yyyy`), múi giờ buổi, và nhãn rõ `"Bản nháp đã lưu gần nhất"` — không bao giờ khẳng định dữ liệu chưa bấm lưu còn giữ sau khởi động lại. Draft luôn tách khỏi tổng kết completed.
+   - **Tạo buổi mới (`WorkoutSessionCreateSheet`):** tiêu đề (tùy chọn), chọn ngày `workout_date` trong cửa sổ Q5-W5 đã duyệt (`hôm nay` đến `365 ngày trước`, bao gồm hai biên, không cho tương lai), hiển thị múi giờ mặc định từ thiết bị (backend xác thực).
+   - **Danh sách buổi đã hoàn thành:** mỗi thẻ hiển thị ngày, trạng thái hoàn thành, số hiệp chính (kèm phân tách có tải / tự trọng nếu hỗn hợp), tổng khối lượng tải ngoài `kg·rep` (hoặc `N/A`), chạm để mở `WorkoutSummaryScreen` hoặc mở lại buổi.
+
+2. **Ghi / Tiếp tục / Mở lại buổi tập — `WorkoutSessionScreen`**:
+   - **Không autosave theo từng phím gõ.** Có 2 thao tác tường minh:
+     - **`Lưu nháp` (`Save draft`):** cho phép bản nháp chưa hoàn chỉnh (server kiểm tra cấu trúc, giới hạn số lượng và owner).
+     - **`Hoàn thành buổi tập` (`Complete`):** xác thực toàn bộ trường bắt buộc và yêu cầu **≥ 1 hiệp đã thực hiện hợp lệ** theo contract. (Yêu cầu 2 bài là fixture AC-W1–W3, **không** ép mọi buổi người dùng phải đủ 2 bài.)
+   - **Rời màn hình khi có thay đổi chưa lưu:** hiện hộp thoại 3 lựa chọn: **`Lưu nháp`** / **`Bỏ thay đổi`** / **`Ở lại`**.
+   - **Danh sách bài tập (`WorkoutExerciseCard`):**
+     - Hiển thị tên bài gắn với `exerciseId` ổn định (hai ID cùng tên không bao giờ gộp), cùng nhãn **chế độ tải** (`Tải ngoài` / `Tự trọng — chỉ đếm số lần`), **cơ sở thiết bị (`basis`)**, và **bên thực hiện (`Hai bên` / `Trái` / `Phải`)** để không trộn các mục không tương thích.
+     - Ghi chú ngắn về quy ước tải ngoài: tổng tải ngoài của 1 lần lặp (thanh đòn gồm thanh + đĩa; 2 tạ đơn cùng lúc nhập tổng 2 quả; unilateral ghi từng bên riêng, không tự nhân đôi reps).
+   - **Mỗi hàng = 1 hiệp có ID ổn định (`WorkoutSetRow`):**
+     - Nút **`Nhân bản hiệp`** tạo đúng **1 hàng mới** (1 set ID mới); **không** có ô nhập hàng loạt số hiệp ở lát M2.1.
+     - Các thành phần trên 1 hiệp (kết hợp màu + icon + chữ, không chỉ dùng màu):
+       - Toggle **`Hiệp chính`** vs **`Khởi động`** (`working` / `warmup`).
+       - Toggle/checkbox **`Đã thực hiện`** vs **`Chưa thực hiện`** (`performed: true/false`); hiệp chưa thực hiện có nhãn rõ `"Chưa tính vào tổng kết & PR"`.
+       - Ô **`Tải ngoài (kg)`** khi `load_mode == external_total`: nhận `> 0` đến `1000`, tối đa 2 chữ số thập phân, chấp nhận dấu `,` hoặc `.`, **không** chấp nhận dấu phân cách hàng nghìn hoặc số mũ, không tự làm tròn đầu vào (ví dụ `12.345` báo lỗi từ chối). Nút bước nhanh `-/+` mặc định `0.25 kg` nhưng vẫn cho nhập trực tiếp tới `0.01 kg`.
+       - Khi `load_mode == reps_only` (bodyweight): ẩn/khóa ô kg và hiển thị nhãn tường minh **`Tự trọng (chỉ đếm số lần)`**, `load = null` (không mặc định `0`, không suy từ cân nặng hồ sơ).
+       - Ô **`Số lần (reps)`**: chỉ số nguyên `1..1000` (ví dụ `8.5` hoặc `1001` báo lỗi từ chối).
+   - **Xử lý bỏ hiệp thực hiện cuối cùng ở buổi đã hoàn thành (cho phạm vi edit/delete M2):** không cho lưu buổi completed rỗng; mở hộp thoại chọn **`Chuyển về bản nháp`** hoặc **`Xóa buổi tập` (có xác nhận)**.
+
+3. **Kiểm tra cảnh báo giá trị bất thường — `WorkoutReviewWarningDialog`**:
+   - **Lỗi chặn cứng (hard validation):** thiếu trường, giá trị âm/không hữu hạn, sai mode/basis, quá 2 số lẻ, reps không nguyên, vượt trần (`> 1000 kg`, `> 1000 reps`, `> 100 hiệp/bài`, `> 500 hiệp/buổi`, `> 50 bài/buổi`) → từ chối toàn lệnh, không partial-save, **không thể bỏ qua bằng xác nhận cảnh báo**.
+   - **Cảnh báo đa tầng từ contract (Q5-W4, chỉ cảnh báo khi `>` ngưỡng, bằng ngưỡng không cảnh báo):**
+     - Hỗ trợ đồng thời cảnh báo ở **3 cấp**: cấp **Buổi tập** (ví dụ `> 40 hiệp chính/buổi`, `> 50000 kg·rep/buổi`), cấp **Bài tập** (`> 10 hiệp chính/bài`), và cấp **Hiệp** (`> 300 kg` — ví dụ fixture **`300.01 kg`**, không dùng `250 kg`; hoặc `> 30 reps` — ví dụ `31`).
+     - UI hiển thị đúng lý do từ contract, nhóm theo cấp Buổi / Bài / Hiệp.
+     - Xác nhận **`Xác nhận vẫn lưu`** gửi lại **opaque validation/preview binding** (gắn đúng payload + contract version do Codex cấp), không dùng một cờ boolean đơn lẻ. Mọi chỉnh sửa sau đó lập tức làm hết hạn xác nhận cũ và yêu cầu kiểm tra lại.
+
+4. **Tổng kết buổi tập & PR — `WorkoutSummaryScreen`**:
+   - **Số liệu bám sát fixture 2 bài đã duyệt (`fixture-session-a`):**
+     - Tổng buổi: **`5 hiệp chính`**, **`2265 kg·rep`** (`volume load = Σ tải ngoài (kg) × số lần`), **`2 bài tập`** (hiệp khởi động `20 × 10` không cộng vào tổng).
+     - Bài A (`ex-a`, `external_total`, `bilateral`): **`3 hiệp chính`**, **`1865 kg·rep`**, thành tích tốt nhất / PR tải cao nhất **`85 kg × 5`**, chỉ số riêng **`Tốt nhất ở 80 kg: 10 lần`** (không e1RM).
+     - Bài B (`ex-b`, `external_total`, `bilateral`): **`2 hiệp chính`**, **`400 kg·rep`**, **`20 kg × 10`**.
+   - **Công bố độ phủ chế độ tải & đơn vị `kg·rep`:**
+     - Luôn giải thích ngắn `kg·rep` là khối lượng tải ngoài (`tương ứng "kg volume"` trong AC).
+     - Nếu buổi có cả hiệp có tải và tự trọng (ví dụ fixture `bodyweight-addition`: `7 hiệp chính = 5 có tải ngoài + 2 tự trọng`), hiển thị rõ: **`Khối lượng tải ngoài: 2265 kg·rep (tính trên 5 hiệp có tải; 2 hiệp tự trọng: N/A)`**, kèm **`PR tự trọng: 12 lần`** tách riêng khỏi PR `kg`.
+     - Giá trị thiếu/không áp dụng hiển thị **`N/A`** hoặc **`Chưa có dữ liệu`**, không biến thành số `0`.
+   - **Phân biệt phạm vi PR & nhãn thành tích:**
+     - Tách rõ **`Thành tích tốt nhất trong buổi`** với **`PR toàn lịch sử`** (chỉ hiển thị khi domain trả về tường minh kèm nhãn phạm vi).
+     - **Không** tự gắn nhãn `"PR mới"` chỉ vì bằng mức cao nhất lịch sử; chỉ hiển thị nhãn thành tích khi domain trả kết quả so sánh trước/sau rõ ràng.
+   - **Trường hợp chỉ có hiệp khởi động:** bản nháp chỉ có khởi động hiển thị `0 hiệp chính`, `Chưa có PR hiệp chính`; không đánh đồng `"chưa có PR hiệp chính"` là `"buổi tập không hợp lệ"`.
+   - **Nút hành động:** **`Mở lại buổi tập`** và quay về danh sách.
+
+5. **Lịch sử & PR theo bài tập — `WorkoutExerciseHistoryScreen` (M2.2):**
+   - Lọc theo `exerciseId` + `basis` + `side` và khoảng ngày bao gồm hai ngày biên; tách rõ **`PR trong khoảng đã chọn`** và **`PR toàn lịch sử`** (lọc khoảng không reset PR lịch sử, khớp fixture `date-range`: khoảng `02/12..03/12` → `6 hiệp chính / 2445 kg·rep / PR 90×2` vs toàn lịch sử `7 hiệp chính / 2545 kg·rep / PR 100×1`).
+
+---
+
+### 3. Trạng thái UI bắt buộc & Mục tiêu đáp ứng / tiếp cận
+
+| Trạng thái | Hành vi UI (dùng lại core widgets hiện có, không sửa core) |
+|---|---|
+| **Locked** | `NouraEmptyState(icon: Icons.lock_outline_rounded)`; xóa sạch dữ liệu cũ ngay khi sign-out hoặc đổi tài khoản `A → B → A`. |
+| **Unavailable / Demo chưa nối backend** | `NouraEmptyState(tone: NouraFeedbackTone.information)`; **không** hiển thị số `0` giả hoặc báo `"Đã lưu"` thành công với fake gateway. |
+| **Loading** | `NouraEmptyState(isLoading: true)` khi tải trang; ẩn số liệu cũ của phiên/tài khoản trước. |
+| **Saving / Completing** | `NouraPrimaryButton(isLoading: true)` giữ nguyên chiều cao `52 px`, khóa thao tác chống double-submit. |
+| **Empty** | Phân biệt rõ: Hub chưa có buổi nào / Buổi chưa có bài / Bộ lọc ngày không có kết quả / Chưa có hiệp chính (`Chưa có PR hiệp chính`, không báo lỗi). |
+| **Validation / Multi-level Warning** | Lỗi cứng: inline `errorText` + `NouraInlineMessage(tone: error)` (`liveRegion: true`). Cảnh báo mềm: badge `AppColors.warning` + hộp thoại xác nhận gắn opaque binding. |
+| **Recoverable Error / Ambiguous Timeout** | Lỗi tải: `Semantics(liveRegion: true)` + `NouraEmptyState(tone: error)` thông báo đã làm sạch + nút `Thử lại`. Lỗi lưu: giữ bản nháp chưa mất dữ liệu. Timeout mơ hồ: khối phục hồi theo đúng mẫu `NutritionAddScreen` (`Chưa xác định kết quả lưu` + `Xác minh / gửi lại cùng yêu cầu`). |
+
+- **Mục tiêu thiết kế responsive & accessibility (cần đo/kiểm chứng trực tiếp trên màn hình sau khi triển khai, không xem việc dùng token có sẵn là bằng chứng đã đạt):**
+  - Thiết kế chuẩn `390 px`, kiểm thử mục tiêu ở `320`, `360`, `390`, `412 px` và khung `480 px` desktop (`NouraResponsiveFrame` + `NouraPage` `420 px`).
+  - Ở `< 360 px` hoặc `textScaler > 1.35`: `WorkoutSetRow` xếp dọc ô `Tải ngoài (kg)` và `Số lần (reps)` 100% chiều rộng; chip chế độ/loại hiệp/cảnh báo đặt trong `Wrap`; `NouraMetricSummary` tự xếp dọc.
+  - Mục tiêu vùng chạm ≥ `48 × 48` logical px cho mọi nút/toggle/chip/xóa; tương phản mục tiêu WCAG AA (≥ 4.5:1 chữ thường, ≥ 3:1 chữ lớn/UI) cần đo trên màn hình thực.
+  - Thứ tự focus bàn phím hợp lý, đệm `viewInsets.bottom` khi mở bàn phím số Android, tôn trọng `disableAnimationsOf(context)`, semantics tiếng Việt rõ cho từng hiệp (`loại hiệp + trạng thái thực hiện + chế độ tải + giá trị`).
+
+---
+
+### 4. Điểm chưa chốt về Exercise Provisioning (ghi nhận rõ)
+
+- **Nguồn bài tập (`exercise provisioning`), tạo bài tùy chỉnh, và UX đổi tên bài chưa được chốt trong Q5.**
+- Trong lát UI đầu tiên (M2.1), `WorkoutExercisePickerSheet` **chỉ tiêu thụ danh sách lựa chọn bài tập có kiểu dữ liệu (`typed options`)** do Codex truyền qua controller (và fake trong widget test), gồm `exerciseId`, `displayName`, `loadMode`, `basisLabel`, `sideOptions`.
+- **Không** tự tạo danh mục cứng, **không** dùng tên nhập tay làm định danh, **không** tạo API đổi tên, và **không** gộp hai bài khác `exerciseId` dù trùng tên.
+
+---
+
+### 5. Danh sách tệp đề xuất thuộc phạm vi viết của Antigravity (chỉ Presentation & Widget Tests)
+
+#### Lát UI đầu tiên (M2.1 — sau khi Codex cấp typed contract)
+- **Presentation (`lib/features/workout/presentation/`):**
+  1. `lib/features/workout/presentation/workout_hub_screen.dart`
+  2. `lib/features/workout/presentation/workout_session_screen.dart`
+  3. `lib/features/workout/presentation/workout_summary_screen.dart`
+  4. `lib/features/workout/presentation/widgets/workout_exercise_card.dart`
+  5. `lib/features/workout/presentation/widgets/workout_set_row.dart`
+  6. `lib/features/workout/presentation/widgets/workout_exercise_picker_sheet.dart`
+  7. `lib/features/workout/presentation/widgets/workout_review_warning_dialog.dart`
+  8. `lib/features/workout/presentation/widgets/workout_session_create_sheet.dart`
+- **Widget tests (`test/features/workout/`):**
+  9. `test/features/workout/workout_hub_screen_test.dart`
+  10. `test/features/workout/workout_session_screen_test.dart`
+  11. `test/features/workout/workout_summary_screen_test.dart`
+  12. `test/features/workout/workout_responsive_a11y_test.dart`
+
+#### Lát UI tiếp theo (M2.2 — chỉ mở khi Codex hoàn tất contract sửa/xóa đầy đủ & lịch sử khoảng ngày)
+- **Presentation (`lib/features/workout/presentation/`):**
+  13. `lib/features/workout/presentation/workout_exercise_history_screen.dart`
+  14. `lib/features/workout/presentation/widgets/workout_delete_or_draft_dialog.dart`
+- **Widget tests (`test/features/workout/`):**
+  15. `test/features/workout/workout_exercise_history_screen_test.dart`
+
+#### Ghi chú phần ngoài phạm vi ghi của Antigravity (để Codex xử lý riêng)
+- **Không chạm** `app_routes.dart`, `app_router.dart`, `app_shell.dart`, `nutrition_diary_screen.dart`, `domain/application/data`, hoặc shared core widgets trong lát UI này.
+- **Đề xuất hook bản địa hóa tách riêng (do Codex quyết định ở bước riêng):** thêm tham số tùy chọn `backTooltip` cho [noura_page.dart](file:///C:/dev/noura-m2-workout-20261202-151651-verified/lib/core/widgets/noura_page.dart) (mặc định `'Back'`) và `loadingSemanticValue` cho [noura_buttons.dart](file:///C:/dev/noura-m2-workout-20261202-151651-verified/lib/core/widgets/noura_buttons.dart) (mặc định `'Loading'`) để màn tiếng Việt đọc TalkBack nhất quán mà không sao chép widget dùng chung.

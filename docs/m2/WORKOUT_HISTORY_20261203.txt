@@ -1,0 +1,73 @@
+NOURA M2 — completed history application slice — 03/12/2026
+Implementation scope: local typed controller and summary filtering, not M2 acceptance.
+
+Changed application/domain files
+- application/workout_history_controller.dart: scope, gateway/page contract,
+  immutable state and async history controller. No production gateway or route.
+- domain/workout_summary.dart: optional stable exerciseId scope, explicitly retained
+  in summary; filters matching exercises without rebuilding invalid projections
+  of completed sessions. Existing PR math, grouping and tie rules unchanged.
+- test/features/workout/workout_history_controller_test.dart: 33 new tests.
+
+Behavior
+Completed sessions only. Inclusive paired from/to dates or explicit all-time;
+optional stable exercise ID. Historical reads have no 365-day write cutoff.
+Owner and scope must match on every page, with exact requested cursor, unchanged
+snapshot ID/declared total, bounded page size and unique sessions/cursors.
+Ordering is date descending, createdAt descending, stable session ID ascending.
+Foreign owner, draft, out-of-scope, duplicate, out-of-order, truncated or changed
+pages fail closed, instead of being silently filtered or summed.
+
+Rows and summary are published together only after final count matches declared
+total. Loading exposes a progress count but no partial rows/PR/volume. Refresh,
+scope change and signout immediately clear old visible rows/totals. An epoch and
+identity-object binding discard superseded A-B-A, filter and dispose responses.
+Timeouts and failures show static localized messages, never raw backend errors.
+Missing gateway/session is unavailable/locked, with no synthetic success fallback.
+
+Technical support bounds, NOT new business caps
+Default 50 sessions/page (configurable1..100), 100 pages, 1000 sessions, 15seconds
+per request and 60seconds per whole load. Exceeding a bound displays failure and
+asks for a narrower range; never label a truncated all-time PR as complete.
+Read-only futures may finish after a timeout; their results are not published.
+
+Fixture checks
+Original two-exercise fixture: 5 working sets/2265kg·rep; ex-a filter returns
+3/1865 and PR85x5. Change a-1 reps8->9 gives1945 for ex-a. Removing a-3 gives
+2/1440 and PR80x10. Removing the session on refresh yields complete empty state.
+This consumes fake read results; it does NOT execute edit/delete RPCs. Mixed
+loaded/reps-only coverage is preserved, with bodyweight volume N/A. Two pages
+are never presented as complete until their final validated page arrives.
+
+New tests cover scope validation/boundaries and old read dates, exercise ID
+filtering, multi-page completion, empty versus error, owner/scope/cursor/snapshot/
+count/order/truncation failures, A-B-A, scope races, edit/delete refresh, request
+and whole-load timeout, failed refresh, reentrant signout, dispose, transport
+limits, immutable result list and error redaction. Test gateways are fake only.
+
+Verification and limits
+Final format/analyze/571 Flutter tests/Web build/diff-check passed. Dashboard
+unittest ran23 cases (one skipped), and the live local API returned date03/12,
+M2 PARTIAL. Board changes correct stale planning text, not historical CLI results.
+See WORKOUT_HISTORY_20261203.receipt.json for final command results/source hashes.
+Three new-file brace lint findings were fixed before final validation.
+No source repo edits, dependency upgrade, Git stage/commit/push/PR, remote SQL,
+catalog import or running PostgreSQL cluster in this slice.
+
+Gateway semantics remain a technical proposal for the backend/adapter review.
+A real backend must supply an actually consistent authorized snapshot/count and
+complete nested sets, not simply echo metadata. The controller cannot detect a
+lying/incomplete source that falsifies both count and content. Supabase JWT,
+PostgREST, snapshot expiry/concurrency, real nested pagination and app-auth
+integration remain unverified. No server snapshot implementation was added.
+Draft history/loading is outside this completed-performance list and still uses
+the session editor contract; this slice does not make drafts count toward PR.
+
+Workflow
+ANTIGRAVITY_WORKOUT_HISTORY_TASK_20261203.txt provides a concrete two-file UI
+panel task for the user to relay to Antigravity. No automatic dispatch or panel
+implementation is claimed. Codex retains integration/data/review ownership.
+Independent backend review remains open as recorded in the foundation packet.
+Next work includes the history UI, protected backend executor/adapter, app wiring
+and Android AC-W1..W3 evidence. Nutrition, Progress, AI and Progress Review remain
+in scope; M0/M1 acceptance remains Android/dev6 only.

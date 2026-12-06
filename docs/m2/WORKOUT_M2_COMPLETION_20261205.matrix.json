@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-05 Asia/Saigon",
+  "milestone": "M2 Workout",
+  "status": "PARTIAL_PENDING_FINAL_GATES",
+  "acceptance_granted": false,
+  "candidate_scope": "Proposed bounded Android DEV: noura-dev/dev4,Pixel_7,.workoutdev4008,approvedA/B; not production/Web or normal4003 write activation",
+  "criteria": [
+    {
+      "id": "AC-W1.core",
+      "requirement": "Core2bài/working-warmup/lưu và mở lại",
+      "status": "NATIVE_EVIDENCE_SUPPORTED_PENDING_FINAL_REVIEW",
+      "documents": [
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.receipt.json"
+      ],
+      "tests_or_source": [
+        "integration_test/workout_dev_native_test.dart",
+        "test/features/workout/workout_session_editor_panel_test.dart"
+      ],
+      "evidence_summary": "v1=5working/2265.00; cold reopen v3=4/2150.00",
+      "limitations": "D3 được đo ở4007harness; product4008 khác binary; không fresh rerun trong ma trận"
+    },
+    {
+      "id": "AC-W1.validation",
+      "requirement": "Kg/reps/draft partial/complete invalid",
+      "status": "MULTILAYER_EVIDENCE_SUPPORTED",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_set_input_test.dart",
+        "test/features/workout/workout_domain_test.dart",
+        "test/supabase/run_workout_writer_postgres.py"
+      ],
+      "evidence_summary": "Fractional reps/hard cap rejected D2; blank complete rejected/draft reopen native",
+      "limitations": "Không mọi validation combo được nhập tay trên native"
+    },
+    {
+      "id": "AC-W1.warnings",
+      "requirement": "Preview/server warnings/explicit confirm/cancel",
+      "status": "MULTILAYER_EVIDENCE_SUPPORTED",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_review_warning_dialog_test.dart",
+        "test/features/workout/workout_server_preview_test.dart"
+      ],
+      "evidence_summary": "300.01kg/31reps review; cancel0business parent; exact receipt cleanup",
+      "limitations": "Threshold aggregate caps cólocal/SQL; không đủ mọi tổ hợp native"
+    },
+    {
+      "id": "AC-W2.history",
+      "requirement": "Lọc owner/date/ID, không cắt snapshot",
+      "status": "MULTILAYER_EVIDENCE_SUPPORTED",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_history_controller_test.dart",
+        "test/features/workout/supabase_workout_read_gateway_test.dart"
+      ],
+      "evidence_summary": "Bench filter giữ2bài snapshot;3working/1865; B không thấy A",
+      "limitations": "Date boundary matrix chủ yếu local/SQL; D2/D3 datescope có giới hạn"
+    },
+    {
+      "id": "AC-W2.pr",
+      "requirement": "PRload-then-reps, stable IDs/basis/side/mode",
+      "status": "MULTILAYER_EVIDENCE_SUPPORTED",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_domain_test.dart"
+      ],
+      "evidence_summary": "D2 benchPR85x5; D3 bodyweightPR20; left/right2PR/550.00",
+      "limitations": "Rename/equal-label-different-ID fixture local; không đổi catalog dev để giả runtime"
+    },
+    {
+      "id": "AC-W3.math",
+      "requirement": "Working count/volume bỏ warmup; edit/delete recompute",
+      "status": "NATIVE_EVIDENCE_SUPPORTED_PENDING_FINAL_REVIEW",
+      "documents": [
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_domain_test.dart",
+        "test/features/workout/workout_history_controller_test.dart"
+      ],
+      "evidence_summary": "2265.00→2350.00→2150.00;4working cuối; receipts bất biến",
+      "limitations": "Delete là xóa1set, không có API xóa toàn buổi trong scope M2 đã công bố"
+    },
+    {
+      "id": "Q5.bounds",
+      "requirement": "365day/retained-date/caps/warning thresholds",
+      "status": "LOCAL_SQL_SUPPORTED_NATIVE_MATRIX_INCOMPLETE",
+      "documents": [
+        "docs/m2/WORKOUT_WRITER_RE_REVIEW_20261204.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_domain_test.dart",
+        "test/features/workout/workout_calendar_resolver_test.dart",
+        "test/supabase/run_workout_writer_postgres.py"
+      ],
+      "evidence_summary": "inclusive365/50entries/500sets/100perexercise; strictwarning boundaries",
+      "limitations": "Không suy local syntheticPG17.12 thành mọi runtime/Auth case remote17.11"
+    },
+    {
+      "id": "AC-S1.workout",
+      "requirement": "Real A/B/anon, directDML denied, replay/version",
+      "status": "BOUNDED_RUNTIME_EVIDENCE_SUPPORTED",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/runtime/workout_dev_d2_test.dart"
+      ],
+      "evidence_summary": "D2 signedJWT55assertions; anon13deny separate; B native positive writes",
+      "limitations": "Configured Auth timebox/inactivity/single-session chưa đo; không sửa Auth settings"
+    },
+    {
+      "id": "AC-S2.pending",
+      "requirement": "Durable SQLite, A-B-A/coldboot/receipt-before-clear",
+      "status": "BOUNDED_NATIVE_EVIDENCE_SUPPORTED",
+      "documents": [
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "integration_test/workout_dev_native_test.dart",
+        "test/features/workout/sqlite_workout_command_store_test.dart"
+      ],
+      "evidence_summary": "Discarded real success leaves pending; samekey replayv4 afterexpiry clears exact receipt",
+      "limitations": "Fault injection không phải outage radio; expired unapplied/legacy-v1 matrix chưa đo"
+    },
+    {
+      "id": "AC-S2.bridge",
+      "requirement": "Không persist confirmation trong journal",
+      "status": "SOURCE_BOUND_RE_REVIEW_PASSED",
+      "documents": [
+        "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt",
+        "docs/m2/WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt",
+        "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.txt"
+      ],
+      "tests_or_source": [
+        "tools/workout_runtime/native_bridge.py",
+        "tools/workout_runtime/test_native_bridge.py"
+      ],
+      "evidence_summary": "Forbidden keys all3routes/all depth400, oldbytes unchanged;11PythonPASS",
+      "limitations": "Reviewer relationship disclosed; key filter is not arbitrary-value DLP. No native rerun required for this key guard."
+    },
+    {
+      "id": "AC-E1.preservation",
+      "requirement": "Package isolation/provenance và bảo toàn môi trường",
+      "status": "INCIDENT_RECOVERY_LIMITATION_UNRESOLVED",
+      "documents": [
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt",
+        "docs/m2/WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt"
+      ],
+      "tests_or_source": [
+        "android/app/build.gradle.kts",
+        "tools/workout_runtime/install_isolated_apk.ps1"
+      ],
+      "evidence_summary": "Checkpoint/binary4003 recovery supported; actualfallback uninstall recorded",
+      "limitations": "Full private-byte preservation xuyên sự cố chưa được chứng minh; không tự chấp nhận thay owner"
+    }
+  ],
+  "blocking_gates": [
+    {
+      "id": "G2",
+      "description": "Resolve/dispose preservation incident at acceptance; private-byte equality is unproved and cannot be fabricated by tests",
+      "state": "UNRESOLVED_ACCEPTANCE_LIMITATION"
+    },
+    {
+      "id": "G3",
+      "description": "Host GPU cold boot product4008 local edit80kg/8reps and explicit draft discard: no ANR since boot. Software-renderer input-dispatch ANR remains historical; host free RAM also changed, so causality/root fix unproved. Not a fresh native save/replay rerun.",
+      "state": "BOUNDED_MITIGATION_OBSERVED_REVIEW_REQUIRED"
+    }
+  ],
+  "test_levels_are_explicit": true,
+  "historical_failures_preserved": true,
+  "reference_sha256": {
+    "android/app/build.gradle.kts": "ae7a4cd7321d1121bfeb689d18535b7e4c5103e882e5aec96f9b769b205955a3",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt": "860c379c7e8ece770b80b02c860d41f3e12127acf6b42366168f2e243de287ec",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_REQUEST_20261205.txt": "baa6fc63297c55c82b298e3100559fb47faf0c74bf9fe5f62769b0c87bd8b644",
+    "docs/m2/WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt": "740948f4aae48b8b3131875584fe960fdf6b7ee2b7fedc93f808a9ffc10a3bcf",
+    "docs/m2/WORKOUT_D2_D3_RUNTIME_REVIEW_REQUEST_20261205.txt": "5f9797fa034037bf16b34d7da06c197471e63f768ab12bfc517a2c2de6109e0f",
+    "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt": "73d408ef5d224c6e3a9d7b13fcd287ec4af14d84348f5e8e0204e385cbc69418",
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.receipt.json": "73141c31ab34e5ba86dca77168e2f4aa3b98006a3eae05143d51d3e581a443b6",
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.txt": "a0629e8f6949bbb7639b5e93b2d7af89a67716a40ff874514375a8af2c599d9e",
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_20261204.txt": "69da19dfb8741262f4a39dee0157880cb054081bf78b6b2fff18e944a41e778b",
+    "docs/m2/handoff/Q5_OWNER_DECISION_20261202.txt": "3776bdb0b7a0bf8ce3ce2f0be76ca047181a9f2f3e07a5ad2c4d35f785591562",
+    "integration_test/workout_dev_native_test.dart": "55f304543876b426aae9cef64b6df78ac86dd9f73f5f7a7f5fbe89c2e736a2dc",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "lib/main.dart": "9fda46941aae789f943da2be1eedf203e362a7b7f19976f7da8d9ddd3fe06cd4",
+    "lib/main_workout_dev.dart": "e6142ea50cb910fbccdc2c86709c7a2bfa22f520ddb7992bac3b715b18e11acc",
+    "test/features/workout/sqlite_workout_command_store_test.dart": "2b8ec85468edc5434653ad840c97fbe81996d422852348418f0bc8455495105c",
+    "test/features/workout/supabase_workout_read_gateway_test.dart": "10e4a2eacc397a173bf3b72645b9f91b6a1dc82a1d222de15697555a6f051ccc",
+    "test/features/workout/workout_calendar_resolver_test.dart": "7fa79490a2f016da911b3b919ba5455adf6c899c1b36b6e33e894e945143ffd2",
+    "test/features/workout/workout_domain_test.dart": "66b3b57428c52e1e798ae5e2fef0a7a42f789b539c537a37b42b78ec0b0f77e4",
+    "test/features/workout/workout_history_controller_test.dart": "012bc07d57771d5c38cc0a46d3113735fab30347cddb948961ab8b85d6463a1c",
+    "test/features/workout/workout_review_warning_dialog_test.dart": "5c65e1e03bf790e0c8bd7260207c29aa5145353c3d63d458dd5c8b4a73127f06",
+    "test/features/workout/workout_server_preview_test.dart": "a76fd56d1225c68030f5671b403fc03a2ee0f5e19f7fb4e47c0f80e8fcca3c50",
+    "test/features/workout/workout_session_editor_panel_test.dart": "5d9116efcd5875f31c1ad77ca1ba74c839b1d8e851fa34f0b6a1b0d422d74ca7",
+    "test/features/workout/workout_set_input_test.dart": "2b41a3a655f2bf37d95a715bf634e5235065fb6f1f8d2f39d3c8f90e52aeba7f",
+    "test/runtime/workout_dev_d2_test.dart": "6c9cd072017bf668361d7991f3208cd5b856df0d3f92d0633cbef7702b242ffb",
+    "test/supabase/run_workout_writer_postgres.py": "1b38ff4f67d0a8fb0d722c578fdb3ed233d0fc1ab2bd897ca36eab859bdafe46",
+    "tools/workout_runtime/install_isolated_apk.ps1": "0b66ea50170e1ff76bf1b3eb42709d5fffbb2b41d4a4e7fbc2d64a4d2aa9dedb",
+    "tools/workout_runtime/native_bridge.py": "d271167e2881594ee797e49400463ff440af0f810ce340deecf8cdcfb9906315",
+    "tools/workout_runtime/test_native_bridge.py": "52298bf8165d74061fb37456f3e3f74da97dae1197743c286f920fa9fe0e5259",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.txt": "874d7e948464b85155ea67c57b474cd7bba17793be92582751c12951afef9742",
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.receipt.json": "7fd6e3bec2363afdfedd3c2c6c92d01d8e79671f85ff608e4cce0963cd8164b8"
+  },
+  "deferred_coverage_not_reclassified_as_pass": [
+    "configuredAuthtimebox/inactivity/single-session",
+    "allnativeboundarycombinations",
+    "freshunappliedchallengeexpiry",
+    "legacyreceiptv1runtime",
+    "fullrealoutage/malformedmatrix",
+    "equal-label-runtimefixture",
+    "referencevisualfidelity"
+  ],
+  "requires_scope_decision_for_deferred_coverage": true,
+  "fresh_native_ui_smoke": {
+    "device": "Pixel_7/emulator-5554",
+    "package": "com.example.noura.workoutdev",
+    "version_code": 4008,
+    "installed_new_apk": false,
+    "existing_session_restored_without_credential_entry": true,
+    "history_observed": {
+      "sessions": 2,
+      "working_sets": 9,
+      "external_volume": "4415.00"
+    },
+    "local_actions": [
+      "new unsaved draft",
+      "catalog bench selected",
+      "one bench set added",
+      "80kg entered via Android input"
+    ],
+    "preview_or_confirm_clicked": false,
+    "outcome": "ANR_OBSERVED_NOT_PASS",
+    "anr_reason": "Input dispatching timed out; waited5015ms for KeyEvent",
+    "root_cause": "UNRESOLVED",
+    "original4003_metadata_before_ui": "verified; after check recorded in receipt"
+  },
+  "closed_gates": [
+    {
+      "id": "G1",
+      "state": "PASS_F1_LOCAL_RE_REVIEW",
+      "scope": "Exact2Python candidate hashes; same-thread original-bridge/D2D3 author relationship disclosed by reviewer; not blind/third-party-independent",
+      "report": "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.txt",
+      "verification": "18hash entries matched at intake"
+    }
+  ],
+  "nonblocking_review_notes": {
+    "format_count": "Historical fix prose203 is inaccurate; pinned format.log says214/0changes. Preserve history; future reports use log value.",
+    "PLAN_AC_drift": "Changes made in this thread during interrupted completion task; attributable via completion/before.json baseline and tool records; no Python candidate drift."
+  },
+  "host_gpu_comparison": {
+    "renderer": "host GPU Intel Iris Xe",
+    "cold_boot_without_snapshot_load_or_save": true,
+    "new_install": false,
+    "outcome": "BOUNDED_INPUT_AND_LOCAL_DISCARD_PASS",
+    "visible_values": {
+      "kg": 80,
+      "reps": 8
+    },
+    "preview_or_save_clicked": false,
+    "lastanr": "no ANR has occurred since boot",
+    "post_discard": "empty editor observed; switched history; screenshot captured while loading, not proof of final loaded history",
+    "remote_counts_unchanged": {
+      "sessions": 5,
+      "entries": 8,
+      "sets": 15,
+      "previews": 12,
+      "receipts": 9,
+      "preferences": 2,
+      "core_version": 4
+    },
+    "confounder": "host free RAM about3.1GB vs0.9GB previous run; root cause not isolated",
+    "emulator_stopped_gracefully": true
+  }
+}

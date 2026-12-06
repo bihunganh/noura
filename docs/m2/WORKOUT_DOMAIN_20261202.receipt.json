@@ -1,0 +1,89 @@
+{
+  "status": "CHECKS_PASS_DOMAIN_SLICE",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "owner_authorization": "OK CHOT, TRIEN KHAI DI; direct implementation after snapshot gate",
+  "source_repo_unchanged": true,
+  "baseline_files_changed_in_clone": [
+    "docs/DECISIONS.md",
+    "docs/STATUS.md"
+  ],
+  "new_code_hashes": {
+    "lib/features/workout/application/workout_set_input.dart": "0bc7f08bd1b1cff7506ecd40c0f60dde9c3010c4d4758921bd8611331fa53b02",
+    "lib/features/workout/domain/workout.dart": "4470881ea020b14b0c138dd06e3ae51849e131a380bea693d46477aecca01fd8",
+    "lib/features/workout/domain/workout_summary.dart": "f013b559ebb9e5187a210921e733864ee2cfcafe933504edd82066f2e3446352",
+    "test/features/workout/workout_domain_test.dart": "66b3b57428c52e1e798ae5e2fef0a7a42f789b539c537a37b42b78ec0b0f77e4",
+    "test/features/workout/workout_set_input_test.dart": "2b41a3a655f2bf37d95a715bf634e5235065fb6f1f8d2f39d3c8f90e52aeba7f"
+  },
+  "index_unchanged": true,
+  "runtime_acceptance": false,
+  "backend_applied": false,
+  "independent_review": "NOT_RUN",
+  "antigravity_task": "docs/m2/ANTIGRAVITY_SET_WIDGETS_TASK_20261202.txt",
+  "limits": [
+    "No Supabase API/RLS or timezone database validation",
+    "No persisted workouts or native restart evidence",
+    "UI task is handed through user; no submission claimed",
+    "Exercise list members are proposed, not published data"
+  ],
+  "checks": [
+    {
+      "name": "final-format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.81
+    },
+    {
+      "name": "final-analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 10.64
+    },
+    {
+      "name": "final-tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 76.98
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 124.83
+    }
+  ],
+  "test_count": 454,
+  "new_tests": 38,
+  "log_sha256": {
+    "analyze-retry.log": "c15834bd57eccba193a58c380e03032eaf2d5777e9615cd6b79c5f6d8c0a7d75",
+    "analyze.log": "b4deaa97da4642263de0277a859246f9dc4e446b16ba063f3a105224fe33962a",
+    "diff-check.log": "9f6e278c5f27ac38f4b38ce8bef3c21a112196d328c321cf9e8994392fbae2f3",
+    "final-analyze.log": "892b8181632dda8911290a8824c4d1e1c08575bd76f02368f7ebff398eec13a7",
+    "final-format.log": "8a213faadcb1523b21537b1cd19aa687df61a42040b8856ed65cb20f973be09f",
+    "final-tests.log": "5f9965b951aa8fae47522094e7b63f23dabc6419e2aa53f66589d6a55f385ace",
+    "format.log": "a22d48a89735ca92f4735546ead8249e0d4f602fc5143448d8614fd4241550e1",
+    "tests.log": "3658c812ee18996df5c0482fbb7914e792478f99fc667f03f5d6c257abc885e4",
+    "web-build.log": "2ba8d426495a83c1de0c4ff2994a35df51310c1aabadccf73ecae77201656809"
+  },
+  "diff_check_exit_code": 0,
+  "original_analyze_failure_preserved": true,
+  "ui_implementation": "NOT_STARTED",
+  "exercise_provisioning": "SMALL_CURATED_APPROACH_SELECTED_MEMBERS_NOT_APPLIED"
+}

@@ -1,0 +1,86 @@
+NOURA M2 — FINAL BOUNDED HANDOFF — 06/12/2026
+Status: READY_FOR_BOUNDED_OWNER_ACCEPTANCE.
+Technical core ready; final owner acceptance NOT yet recorded.
+
+Scope presented for acceptance
+Android debug com.example.noura.workoutdev4008, entry main_workout_dev.dart,
+APK d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142,
+Pixel_7 hostGPU/no snapshot load-save, noura-dev/dev4/approved A/B.
+Normal4003 Workout write gate, production and Web writes remain unchanged/off.
+Not whole-thesis acceptance. Nutrition,Workout,Progress,AI and Progress Review
+scope remains intact; later milestones are not silently removed or accepted.
+
+Completed gates
+G1/F1 exact bridge source guard reviewed; no mutation retry or secret-field
+persistence introduced. Context timeout fix preserved per-request5s and host
+context-phase15s guards, one timeout-only calendar read retry, no write retry.
+G2: under explicit owner delegation, adopt recovered4003 checkpoint/binary as
+forward DEV baseline WITH historical exception. Backup9,189,654,528bytes freshly
+rehashes to0301341b...40f38. Preserve checkpoint, backup and incident history.
+No restoration, clear, uninstall, speculative merge or credential extraction.
+Full pre/post private-byte equality remains UNPROVED; possible lost private
+state is not relabeled restored. This closes decision authority, not that proof.
+G3: three OS cold boots with fixed APK already installed completed load/input/
+discard/history without manual business Retry or ANR in those observed flows.
+One extra post-install launch and one real UI preview/explicit confirm/save/
+reopen640/v1 supported. No universal ANR root cause/long-term benchmark claim.
+Non-author gate: fresh agent with NO prior authored work reviewed source and
+artifacts, no newP1/P2. Same-system subagent, not external human/organization.
+Verdict PASS_NON_AUTHOR_BOUNDED_REVIEW_READY_FOR_BOUNDED_OWNER_ACCEPTANCE.
+Root independently verified48report/source/input/evidence pins from this review.
+
+Core criteria / test layers
+AC-W1: historical4007 two-exercise working/warmup native save/reopen + D2 real
+API validation and server warnings; fixed4008 fresh single-exercise save/reopen.
+AC-W2: real owner/date/exercise-ID filtering plus deterministic PR and stable
+ID/basis/mode/side grouping; fresh domain rename/same-label tests. No remote
+catalog mutation required to pretend a new rename scenario occurred.
+AC-W3: native2265->2350->2150 recomputation; deterministic fixed-hundredths math,
+warmup excluded; new80x8 fixture640. Current evidence A3completed/10working/
+5055.00. Actual server observations are timestamped, not a claim of a new read.
+SQL/caps/date/warnings boundaries tested at owning domain/localSQL layers with
+selected real API/native cases. No mandatory core behavior waived. Do not invent
+an extra requirement that every combinatorial permutation be retyped on device.
+AC-E1 preservation has the explicit owner-delegated historical exception above;
+it is not an unconditional historical preservation PASS.
+
+Fresh closing checks
+Root isolated local PostgreSQL17.12 writer suite133PASS, cluster stopped in
+finally. This includes expired-unapplied preview rejection, caps/date limits,
+replay/concurrency, revoked session and session deadline checks. NEVER remote;
+synthetic DB claims are not configured Supabase Auth-policy runtime evidence.
+Fresh non-author reviewer185Flutter+11Python PASS. Historical author candidate
+checks898Flutter+2opt-in-skips/format216/analyze/Web/APK remain source-bound;
+not falsely described as fresh full reruns by reviewer. No product changes in
+this closure step; no reason to rerun whole898/Web after progress-doc updates.
+
+Explicit limitations retained in proposed acceptance
+Vendor-configured Auth timebox/inactivity/single-session policy behavior remains
+unmeasured: no full acceptance of those settings. Real signedJWT A/B/anon and
+revocation evidence remains bounded to paths actually tested.
+Unapplied-expiry and legacy reconciliation have SQL/local proof, not new native
+fixtures. Actual commit/discarded-response pending replay is not radio outage.
+No complete real-outage/malformed native matrix, all-native boundary permutation
+matrix or reference-image fidelity claim. No fake PASS or retrospective edits.
+These limitations are recorded in WORKOUT_M2_ACCEPTANCE_20261206.json and must
+remain in final bounded acceptance; expanding scope requires additional tests.
+
+Preservation and delivery
+No source/dependency/SDK/schema/Auth policy change in closure. No remote data
+mutation, native operation or cleanup in this step. New fixture06/12 remains:
+9a4e9f9c-56cf-4fc2-9963-b89eaf44cc12, completedv1,640.00. Prior5/8/15rows
+were checked unchanged in fix/review evidence; not a fresh server check here.
+Original C:/dev/noura intake398file contents still match. Clone HEAD/index
+remain pinned, staged0. Original HEAD is now1d4ca5dc185af51f332d1fc3fc200ee78eb6e6fa,
+with5added week10report files outside the M2 clone. Reflog records a report
+commit/amend; this closure did not perform it and does not attribute its actor.
+Original Git state is DIFFERENT from old pin, not an unchanged-Git PASS; its
+398intake contents still match. No reset/overwrite or synchronization attempted.
+Both staged0. This task issued no stage/commit/push/PR/checkout/reset/stash.
+Historical reports/receipts and before-fix failures remain immutable.
+
+Delivered: this report/receipt, acceptance ledger, reviewed layered matrix,
+G2 disposition/receipt, fresh non-author report/receipt and DEV operator runbook.
+Five progress docs updated with links/status; no product/UI files changed.
+Final decision left: owner confirms this bounded DEV acceptance boundary. This
+is separate from delegated G2; no further G2 confirmation is requested.

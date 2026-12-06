@@ -1,0 +1,61 @@
+NOURA M2.1b — implement bounded Flutter components
+
+Open ONLY C:\dev\noura-m2-workout-20261202-151651-verified (Local mode).
+Read AGENTS.md, docs/m2/WORKOUT_DOMAIN_20261202.txt, approved handoff Q5,
+lib/features/workout/domain/workout.dart and
+lib/features/workout/application/workout_set_input.dart. Existing code is
+read-only context. Codex will not write the four files assigned below while
+this task is in progress. User relays task/results; no bridge is assumed.
+
+Create only these four files (must not already exist at start):
+1. lib/features/workout/presentation/widgets/workout_set_row.dart
+2. lib/features/workout/presentation/widgets/workout_review_warning_dialog.dart
+3. test/features/workout/workout_set_row_test.dart
+4. test/features/workout/workout_review_warning_dialog_test.dart
+
+WorkoutSetRow public API:
+- input: WorkoutSetInput
+- validation: WorkoutSetValidation (passed from application, not computed widget)
+- enabled: bool; label: String
+- onLoadChanged(String), onRepsChanged(String), onKindChanged(WorkoutSetKind),
+  onPerformedChanged(bool), onDuplicate(), onDelete() callbacks.
+Use named required parameters except enabled default true. Add optional Key.
+Render Vietnamese labels, input strings, field errors and passed warning text.
+Hide kg field in repsOnly mode; state clearly that volume is N/A. No local
+parser, PR/volume math, gateway or persistence. Never auto-fill empty numeric
+fields or silently change mode; raw text is controlled by the caller.
+Use stable TextField keys based on input.id and field name. Preserve cursor
+on parent rebuild, update displayed text when caller replaces value, dispose
+controllers and honor enabled=false for ALL actions. Kind/performed controls
+announce state, use labels/icons as well as colour. Duplicate emits one callback
+only; caller creates ID. Include delete/duplicate controls with tooltips.
+Use existing tokens; adapt at 320/390 width and text scale 1/1.8, scroll/Wrap
+where necessary. No overflow; min 48px tap targets and focusable controls.
+
+WorkoutReviewWarningDialog public API:
+- warnings: List<WorkoutIssue>; onEdit(); onConfirm(); busy: bool default false.
+Render scope session/exercise/set and resource ID with localized reasons. Two
+actions: Quay lại chỉnh sửa / Xác nhận vẫn lưu. Callback only; do not invent a
+boolean confirmation API or preview token. Parent owns exact preview binding,
+expiry and backend revalidation. Block actions while busy. Dialog supports
+scrolling/large text; do not imply that confirmation bypasses blocking errors.
+
+Tests: callback payloads, no mutation on build/rebuild, controlled text refresh,
+empty fields remain empty, reps-only hides load, errors/warnings supplied by
+contract, enabled/busy locks, duplicate exactly one callback, both dialog actions,
+scope labels, 320/390 widths and 1.8 text scaling, readable semantics.
+Use fakes only inside tests. No false 'saved' state or real network/database.
+
+Do not edit domain/application/data, router/Today/Nutrition/auth/shared widgets,
+pubspec/lockfiles, workflow/agent config or the existing baseline. No Git writes,
+branch changes, commits, DB/emulator/launcher execution or dependency upgrades.
+Do not invoke runner IMPLEMENT on this dirty baseline or run absolute source
+repo launcher examples. If a required interface is missing, report it rather
+than changing the read-only contract.
+
+Run required checks per AGENTS.md after implementation: format (only your files
+first, then dart format --set-exit-if-changed .), flutter analyze, flutter test,
+flutter build web. Return exact commands/exit codes/log paths and all four files'
+SHA256, unresolved issues and diff. Screenshot/Android evidence only if actually
+observed; component tests alone are not native acceptance. Do not alter unrelated
+files to fix environment errors. No additional feature scope.

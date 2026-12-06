@@ -1,0 +1,219 @@
+{
+  "status": "PASS_METADATA_SURVEY_ONLY",
+  "recorded_at": "2026-12-02T17:53:55.881491+00:00",
+  "project_ref": "wuhxwgbhioooibquvbrt",
+  "project_title": "noura-dev | bihunganh's Org | Supabase",
+  "project_url": "https://supabase.com/dashboard/project/wuhxwgbhioooibquvbrt",
+  "method": "Observed SQL Editor UI; exact editor text verified via select-all/copy before Run; JSON cell read from DOM",
+  "queries": [
+    {
+      "sql": "SELECT jsonb_build_object('database', current_database(), 'role', current_user, 'postgres_version', current_setting('server_version'), 'profiles_exists', to_regclass('public.profiles') IS NOT NULL, 'auth_uid_exists', to_regprocedure('auth.uid()') IS NOT NULL, 'builtin_uuid_exists', to_regprocedure('pg_catalog.gen_random_uuid()') IS NOT NULL, 'private_schema_exists', EXISTS(SELECT 1 FROM pg_catalog.pg_namespace WHERE nspname = 'noura_workout_private'), 'relations', (SELECT coalesce(jsonb_agg(jsonb_build_object('schema', n.nspname, 'name', c.relname, 'kind', c.relkind, 'rls', c.relrowsecurity) ORDER BY n.nspname,c.relname), '[]'::jsonb) FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE (n.nspname='public' AND (starts_with(c.relname,'workout_') OR c.relname IN ('profiles','nutrition_profiles','nutrition_targets','catalog_foods','catalog_food_aliases','catalog_food_portions','user_foods','user_food_aliases','user_food_portions','food_log_entries','food_mutation_receipts'))) OR n.nspname='noura_workout_private'), 'workout_functions', (SELECT coalesce(jsonb_agg(jsonb_build_object('schema',n.nspname,'name',p.proname,'arguments',pg_catalog.pg_get_function_identity_arguments(p.oid),'security_definer',p.prosecdef,'config',p.proconfig,'definition_md5',md5(pg_catalog.pg_get_functiondef(p.oid)))), '[]'::jsonb) FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid=p.pronamespace WHERE p.prokind='f' AND ((n.nspname='public' AND starts_with(p.proname,'workout_')) OR n.nspname='noura_workout_private')), 'profiles_id', (SELECT jsonb_agg(jsonb_build_object('type',data_type,'udt',udt_name,'nullable',is_nullable)) FROM information_schema.columns WHERE table_schema='public' AND table_name='profiles' AND column_name='id'), 'profiles_constraints', (SELECT jsonb_agg(jsonb_build_object('name',conname,'kind',contype,'definition',pg_get_constraintdef(oid))) FROM pg_catalog.pg_constraint WHERE conrelid=to_regclass('public.profiles') AND contype IN ('p','u')), 'migration_history_exists', to_regclass('supabase_migrations.schema_migrations') IS NOT NULL, 'timezones', (SELECT jsonb_agg(name) FROM pg_catalog.pg_timezone_names WHERE name IN ('Asia/Ho_Chi_Minh','Etc/UTC'))) AS workout_metadata_preflight;",
+      "sha256_utf8": "70be57110e8baefbe9ba2fd3bcb98b4b6b209c663f68d2c3b303acfb8293806c",
+      "result": {
+        "role": "postgres",
+        "database": "postgres",
+        "relations": [
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "catalog_food_aliases",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "catalog_food_portions",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "catalog_foods",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "food_log_entries",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "food_mutation_receipts",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "nutrition_profiles",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "nutrition_targets",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "profiles",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "user_food_aliases",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "user_food_portions",
+            "schema": "public"
+          },
+          {
+            "rls": true,
+            "kind": "r",
+            "name": "user_foods",
+            "schema": "public"
+          }
+        ],
+        "timezones": [
+          "Etc/UTC",
+          "Asia/Ho_Chi_Minh"
+        ],
+        "profiles_id": [
+          {
+            "udt": "uuid",
+            "type": "uuid",
+            "nullable": "NO"
+          }
+        ],
+        "auth_uid_exists": true,
+        "profiles_exists": true,
+        "postgres_version": "17.11",
+        "workout_functions": [],
+        "builtin_uuid_exists": true,
+        "profiles_constraints": [
+          {
+            "kind": "p",
+            "name": "profiles_pkey",
+            "definition": "PRIMARY KEY (id)"
+          }
+        ],
+        "private_schema_exists": false,
+        "migration_history_exists": true
+      }
+    },
+    {
+      "sql": "SELECT jsonb_build_object('policies', (SELECT coalesce(jsonb_agg(jsonb_build_object('schema',schemaname,'table',tablename,'name',policyname,'roles',roles,'cmd',cmd,'definition_md5',md5(coalesce(qual,'') || '|' || coalesce(with_check,''))) ORDER BY schemaname,tablename,policyname),'[]'::jsonb) FROM pg_catalog.pg_policies WHERE schemaname='noura_workout_private' OR (schemaname='public' AND (starts_with(tablename,'workout_') OR tablename IN ('profiles','food_log_entries','food_mutation_receipts')))), 'privileges', (SELECT coalesce(jsonb_agg(jsonb_build_object('role',r.rolname,'schema',n.nspname,'table',c.relname,'select',has_table_privilege(r.oid,c.oid,'SELECT'),'insert',has_table_privilege(r.oid,c.oid,'INSERT'),'update',has_table_privilege(r.oid,c.oid,'UPDATE'),'delete',has_table_privilege(r.oid,c.oid,'DELETE')) ORDER BY r.rolname,n.nspname,c.relname),'[]'::jsonb) FROM pg_catalog.pg_roles r CROSS JOIN pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE r.rolname IN ('anon','authenticated') AND c.relkind IN ('r','p') AND ((n.nspname='public' AND (starts_with(c.relname,'workout_') OR c.relname IN ('profiles','food_log_entries','food_mutation_receipts'))) OR n.nspname='noura_workout_private')), 'migration_columns',(SELECT jsonb_agg(jsonb_build_object('column',column_name,'type',data_type) ORDER BY ordinal_position) FROM information_schema.columns WHERE table_schema='supabase_migrations' AND table_name='schema_migrations')) AS workout_security_preflight;",
+      "sha256_utf8": "200835b36c469bec24fc58e90712014ae7553e1ee31ceba01fed4395bdc5c055",
+      "result": {
+        "policies": [
+          {
+            "cmd": "SELECT",
+            "name": "food_log_entries_select_own",
+            "roles": [
+              "authenticated"
+            ],
+            "table": "food_log_entries",
+            "schema": "public",
+            "definition_md5": "a1fc7aa105a1b503f03297d4c928519f"
+          },
+          {
+            "cmd": "SELECT",
+            "name": "profiles_select_own",
+            "roles": [
+              "authenticated"
+            ],
+            "table": "profiles",
+            "schema": "public",
+            "definition_md5": "b3158818130bc2650ee2c7bd09b38a45"
+          }
+        ],
+        "privileges": [
+          {
+            "role": "anon",
+            "table": "food_log_entries",
+            "delete": false,
+            "insert": false,
+            "schema": "public",
+            "select": false,
+            "update": false
+          },
+          {
+            "role": "anon",
+            "table": "food_mutation_receipts",
+            "delete": false,
+            "insert": false,
+            "schema": "public",
+            "select": false,
+            "update": false
+          },
+          {
+            "role": "anon",
+            "table": "profiles",
+            "delete": false,
+            "insert": false,
+            "schema": "public",
+            "select": false,
+            "update": false
+          },
+          {
+            "role": "authenticated",
+            "table": "food_log_entries",
+            "delete": false,
+            "insert": false,
+            "schema": "public",
+            "select": true,
+            "update": false
+          },
+          {
+            "role": "authenticated",
+            "table": "food_mutation_receipts",
+            "delete": false,
+            "insert": false,
+            "schema": "public",
+            "select": false,
+            "update": false
+          },
+          {
+            "role": "authenticated",
+            "table": "profiles",
+            "delete": false,
+            "insert": false,
+            "schema": "public",
+            "select": true,
+            "update": false
+          }
+        ],
+        "migration_columns": [
+          {
+            "type": "text",
+            "column": "version"
+          },
+          {
+            "type": "ARRAY",
+            "column": "statements"
+          },
+          {
+            "type": "text",
+            "column": "name"
+          }
+        ]
+      }
+    }
+  ],
+  "ddl_dml_executed": false,
+  "user_rows_read": false,
+  "proposal_sql_executed": false,
+  "runtime_rls_verified": false,
+  "full_migration_history_read": false,
+  "notes": [
+    "Supabase generic warning acknowledged only after exact SELECT text verification.",
+    "Prepared transaction-wrapped preflight file was not executed; two UI SELECT variants above were executed.",
+    "Prior loader blocker resolved. No schema apply or catalog import."
+  ]
+}

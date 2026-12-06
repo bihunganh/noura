@@ -1,0 +1,118 @@
+NOURA M2 — RE-REVIEW F1/P2 BRIDGE CONFIRMATION — 05/12/2026
+VERDICT: PASS_F1_LOCAL_RE_REVIEW (bounded; same-thread review).
+F1/P2: CLOSED cho đúng2source hashes dưới đây. M2 vẫn PARTIAL.
+
+1. Phạm vi và quan hệ reviewer/implementer
+Đã đọc đầy đủ fix report/request/receipt, review NEEDS_FIX_RUNTIME_TOOLING cũ
+và receipt,2Python candidate files và các log/chứng cứ sửa F1.
+Đây là lượt review source read-only + kiểm local synthetic, không sửa candidate.
+Cùng thread này trước đây đã triển khai bridge gốc và D2/D3. Vì vậy không gọi
+đây là blind review hay reviewer thứ ba độc lập hoàn toàn; đóng F1 kỹ thuật có
+evidence chạy mới, nhưng không thay yêu cầu owner muốn review ở phiên tách biệt.
+Không spawn/gửi task tự động; owner có thể chuyển gói thủ công.
+
+2. Exact candidate được re-review
+tools/workout_runtime/native_bridge.py
+SHA256 d271167e2881594ee797e49400463ff440af0f810ce340deecf8cdcfb9906315
+tools/workout_runtime/test_native_bridge.py
+SHA256 52298bf8165d74061fb37456f3e3f74da97dae1197743c286f920fa9fe0e5259
+Khớp after_sha256 trong fix receipt. Before hashes khớp2source bị F1 của review
+cũ; không dùng hash cũ để tuyên bố candidate mới đã chạy native.
+Đã xác minh2candidate source hashes,7outputs hashes và13evidence hashes: tất
+cả MATCH; pin input review receipt cũng MATCH. Không sửa historical NEEDS_FIX.
+
+3. Vì sao F1 đóng trong phạm vi này
+native_bridge.py:46–59 parse rồi duyệt đệ quy trước mọi persistence branch.
+Line52 kiểm substring password/token/authorization/proof/confirmation với
+k.lower(); line53–54 duyệt list, vì vậy không chỉ kiểm object tầng ngoài.
+Tên confirmation/server_confirmation/mixed-case bị chặn cả khi value là string,
+map không chứa forbidden child hoặc list/map. Không dựa vào token/proof bên trong
+để vô tình chặn ca confirmation; đó là lỗ hổng đã đo trong review trước.
+Khi safe=false, trả400 ở line59 trước open('x') start/result và write_text journal
+ở lines60–73. Payload bị từ chối không tạo file và không đổi evidence bytes cũ.
+Docstring tuyệt đối 'never logs secrets' đã bỏ; tên key bị chặn không đồng nghĩa
+nhận diện mọi secret được ngụy trang trong arbitrary value/tên khác.
+Không có P1/P2 mới trong2source files thuộc phạm vi F1 đã kiểm.
+
+4. Chạy MỚI bởi lượt re-review này
+Command:
+  python -B -m unittest discover -s tools/workout_runtime -p test_*.py -v
+11methods PASS:7native bridge +4binding collector. Không tính81subcases thành
+81test methods hoặc native sessions. Môi trường subprocess đã bỏ NOURA_ và
+SUPABASE_ variables/opt-ins trước khi cài dữ liệu synthetic cho server test.
+
+Probe riêng, không gọi helper tạo payload của candidate test:
+  python -B <evidence>/review_checks.py
+HTTPServer của candidate chạy subprocess loopback port0, không dùng8898.
+4phases seed/verify/edge/recover ×3routes start/journal/result.
+9key forms: confirmation,server_confirmation,CoNfIrMaTiOn,
+prefix_confirmation_suffix,confirmation_token,password,access_token,
+AUTHORIZATION,proof.3value shapes không dùng forbidden child để che lấp finding.
+5placements: root object,nested map,nested map/list,root list,32map/list layers.
+Đo cả chưa có file và file đã tồn tại:3240negative HTTP requests đều400,
+3240absence/exact-byte assertions PASS, marker không lưu.12positive native
+metadata writes PASS, giữ IDs/checks/pending_key/pending_expires_at như input.
+Đây là ma trận synthetic của1finding, KHÔNG là3240native/runtime runs.
+Probe riêng không GET credential endpoint; unit test GET chỉ dùng synthetic env.
+Tất cả subprocess server đã terminate/wait, chỉ temp test files được thu hồi.
+
+5. Fail-before và author validation — chỉ đọc/hash, không nhận là rerun mới
+before-fix-regression.log giữ Ran7tests/FAILED(failures=88), command exit1.
+Đó là81subcases + assertions bổ sung cho cùng1finding; không phải88defects.
+after-review-probe.json có3key đều400/markerfalse/bytesunchanged; hash MATCH.
+Author Python11PASS, Flutter893PASS/2runtime opt-in skips, format/analyze/Web
+exit0 được đối chiếu log/receipt hashes.17SQL-fixture cases được bật bằng dữ liệu
+local như run_checks.py; không rerun140PG hoặc gọi fixture thành remote proof.
+Lượt này KHÔNG chạy lại Flutter full suite, Web build, Gradle, native hoặc APK.
+Không cần build/install/native mutation để chứng minh thay đổi bộ lọc key.
+
+6. Ghi chú tài liệu và baseline, không chặn kết luận F1
+N1/P3 — fix report mục4 ghi 'Format203Dart files', nhưng format.log được pin
+hash thực ghi 'Formatted214files (0changed)'. Exit0 và source hashes không bị
+ảnh hưởng; nên đối chiếu số liệu khi tổng hợp báo cáo sau. Giữ nguyên report/log
+lịch sử trong lượt này, không sửa evidence để khớp lời văn.
+
+N2/baseline observation — so current workspace với before.json của author:
+ngoài2Python +3progress docs đã kê khai, docs/PLAN.md và
+docs/ACCEPTANCE_CRITERIA.md cũng khác hash baseline trước sửa. Không đủ evidence
+quy thay đổi này cho người sửa F1 hay cho thời điểm nào; không quy là defect
+candidate2Python.7outputs/13evidence pin của fix receipt vẫn MATCH. Vì vậy chỉ
+chứng nhận exact candidate hashes; không khẳng định toàn workspace hiện chỉ có
+đúng5file thay đổi kể từ author-before. Hai docs ngoài scope không được sửa/review
+nghiệp vụ ở lượt này. Ghi đủ hashes/drift ở input-hash-verification.json.
+Preflight script ban đầu dừng vì assert chỉ5changes; sau khi ghi nhận drift docs,
+chỉ nới assertion baseline cho docs, không nới HTTP400/byte guard hoặc source hashes.
+
+7. Bảo toàn trong lượt review
+518preexisting source/doc files đã chụp hash trước checks giữ nguyên.
+Repo gốc398intake manifest entries đều khớp; HEAD/branch/semantic index/status
+clone/gốc giữ nguyên trong checks, staged0. Chỉ tạo2report/receipt mới ở docs/m2
+và evidence/script synthetic ngoài repo. Không đổi STATUS/DECISIONS/board,
+Dart/Gradle/SQL/SDK/activation/normal gate/dependency hoặc dữ liệu lịch sử.
+Không dùng Supabase connector/query/Auth/credential thật, không ADB/device
+inventory/boot/build/install/uninstall/restore/clear/cleanup dữ liệu thật.
+Không đọc app-private SQLite/auth store hoặc nội dung ảnh đĩa backup.
+Không suy current device/server state từ log cũ.
+
+8. Những việc KHÔNG được đóng bởi PASS này
+Sự cố execution gỡ4003, recovery checkpoint và chưa chứng minh full private
+bytes giữ nguyên là giới hạn acceptance riêng; bản sửa confirmation không đóng nó.
+D2/D3 native measurements và APK4008 cũ pin bridge trước sửa; đây không phải
+native rerun với bridge mới. GET credential routing/network/default port/SDK
+và pending codec không đổi, không được cấp acceptance mới trong scope này.
+Filter chỉ theo tên key; không phải DLP/allowlist schema hoàn chỉnh và không
+chứng minh mọi secret trá hình, mọi input độ sâu vô hạn hoặc mọi DoS case.
+Coverage Auth timebox/inactivity/single-session, expired unapplied challenge,
+full native boundaries/outage/malformed-response/legacy/visual/production/Web
+write còn như review cũ. Giữ đủ Nutrition,Workout,Progress,AI,Progress Review.
+Không tự PASS_M2, cleanup test IDs/receipts/defaults, hoặc cho phép resend keys.
+
+9. Kết luận và bước tiếp
+Đóng F1/P2 ở exact hashes mục2: PASS_F1_LOCAL_RE_REVIEW.
+Không còn blocker F1 yêu cầu sửa source để xử lý confirmation key đã tái hiện.
+Owner có thể tổng hợp kết luận này cùng review D2/D3 cũ; nếu cần reviewer độc lập
+hoàn toàn thì chuyển gói sang phiên khác. Incident disposition/coverage/acceptance
+phải chốt riêng, không dùng PASS local để vượt các gate đó.
+
+Evidence: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261205-m2-bridge-confirmation-re-review
+Receipt: WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.receipt.json

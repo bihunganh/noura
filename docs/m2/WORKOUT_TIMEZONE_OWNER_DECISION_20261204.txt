@@ -1,0 +1,14 @@
+NOURA — account-default Workout timezone owner decision — 04/12/2026
+Owner reply: “chốt mặc định theo tài khoản, tiếp tục đi”.
+
+Approved business behavior
+Account-scoped persisted default timezone for new Workout sessions. Each saved
+session retains its own date/timezone/audit; changing default never shifts history.
+User explicitly chooses/saves the initial default. No device, Vietnam or UTC
+fallback is implied. Missing preference remains unconfigured.
+
+This supersedes the OPEN timezone-source choice in context-read contract v0.1.
+Per-session explicit override was discussed as a possible UI option but is not
+implemented or accepted as a shipped feature by this backend slice.
+Approval does not apply SQL to dev/production, provision catalog, accept APIs or
+Android, waive independent backend review or authorize Git publication.

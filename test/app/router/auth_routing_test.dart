@@ -50,7 +50,7 @@ void main() {
     WidgetTester tester, {
     required String location,
     required AuthViewState resolvedState,
-    required String expectedText,
+    required Finder expectedDestination,
     int? selectedIndex,
     String nicknameDraft = 'Noura user',
   }) async {
@@ -83,12 +83,12 @@ void main() {
     );
     await tester.pump();
     expect(find.byKey(const Key('splash-brand')), findsOneWidget);
-    expect(find.text(expectedText), findsNothing);
+    expect(expectedDestination, findsNothing);
 
     authState = resolvedState;
     refresh.value++;
     await tester.pumpAndSettle();
-    expect(find.text(expectedText), findsOneWidget);
+    expect(expectedDestination, findsOneWidget);
     if (selectedIndex != null) {
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
@@ -97,6 +97,53 @@ void main() {
     }
   }
 
+  for (final path in [AppRoutes.workoutPath, AppRoutes.workoutSettingsPath]) {
+    testWidgets('signed out cannot open $path', (tester) async {
+      await pumpRoute(
+        tester,
+        location: path,
+        authState: const AuthViewState(
+          session: AuthSessionState(status: AuthStatus.signedOut),
+        ),
+      );
+      expect(find.text('Fuel your progress.'), findsOneWidget);
+    });
+    testWidgets(
+      'complete bootstrap restores $path safely without configured backend',
+      (tester) async {
+        await pumpBootstrapResolution(
+          tester,
+          location: path,
+          resolvedState: const AuthViewState(
+            session: AuthSessionState(
+              status: AuthStatus.signedInComplete,
+              userId: 'user-1',
+              nickname: 'Noura user',
+            ),
+          ),
+          expectedDestination: find.text(
+            path == AppRoutes.workoutPath ? 'Tập luyện' : 'Múi giờ tập luyện',
+          ),
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+    testWidgets('incomplete bootstrap cannot open $path', (tester) async {
+      await pumpBootstrapResolution(
+        tester,
+        location: path,
+        resolvedState: const AuthViewState(
+          session: AuthSessionState(
+            status: AuthStatus.signedInIncomplete,
+            userId: 'user-1',
+          ),
+        ),
+        expectedDestination: find.text(
+          'What should your nutrition plan support?',
+        ),
+      );
+    });
+  }
   testWidgets('bootstrap shows loading without flashing Welcome', (
     tester,
   ) async {
@@ -161,7 +208,7 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedText: 'Diary foundation ready',
+      expectedDestination: find.byKey(const Key('nutrition-diary-page')),
       selectedIndex: 1,
     );
   });
@@ -178,7 +225,7 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedText: 'Progress foundation ready',
+      expectedDestination: find.text('Progress foundation ready'),
       selectedIndex: 3,
     );
   });
@@ -192,7 +239,7 @@ void main() {
       resolvedState: const AuthViewState(
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
-      expectedText: 'Fuel your progress.',
+      expectedDestination: find.text('Fuel your progress.'),
     );
   });
 
@@ -208,7 +255,9 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedText: 'What should your nutrition plan support?',
+      expectedDestination: find.text(
+        'What should your nutrition plan support?',
+      ),
     );
   });
 
@@ -224,7 +273,7 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedText: 'Today foundation ready',
+      expectedDestination: find.byKey(const Key('nutrition-today-page')),
       selectedIndex: 0,
     );
   });
@@ -284,7 +333,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
 
   testWidgets('intro launch intent does not survive a completed session', (
@@ -325,7 +374,7 @@ void main() {
     );
     refresh.value++;
     await tester.pumpAndSettle();
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
 
     authState = const AuthViewState(
       session: AuthSessionState(status: AuthStatus.signedOut),
@@ -349,7 +398,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
 
   testWidgets('incomplete session cannot enter completed shell', (
@@ -385,7 +434,7 @@ void main() {
     );
 
     expect(find.text('What should we call you?'), findsOneWidget);
-    expect(find.text('Today foundation ready'), findsNothing);
+    expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
   });
 
   testWidgets('saved nickname bypasses both nickname routes', (tester) async {
@@ -402,7 +451,7 @@ void main() {
       nicknameDraft: '',
     );
 
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
     expect(find.text('What should we call you?'), findsNothing);
   });
 

@@ -1,0 +1,133 @@
+{
+  "status": "PASS_CONTEXT_ADAPTER_SDK_LOOPBACK",
+  "recorded_at": "2026-12-03T17:35:31.354035+00:00",
+  "client_date": "2026-12-04 Asia/Saigon",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "source_sha256": {
+    "lib/features/workout/data/supabase_workout_host_context_loader.dart": "0cd36e109567220ffac75a65a0f28c8959d738c54c5b02a1d5ae33edae092609",
+    "test/features/workout/supabase_workout_host_context_loader_test.dart": "b029ee887aa525c1102b267948a7ebe3d8835f0c86c7bb382a82dd33a6c92906",
+    "docs/m2/WORKOUT_CONTEXT_LOADER_20261204.txt": "ef0b750cabb2cebcd6397a5812963b3ef6a476836c5c662c968b4b71238ace4a",
+    "docs/m2/WORKOUT_CONTEXT_READ_CONTRACT_V01_20261204.txt": "c328de1df2bdee50394df639e2cd3640aa1a356437c631867535f488b802d815",
+    "docs/STATUS.md": "1e52f6e6365d92cad830a5ce171574cd6f3f5fc682d630b54a0322da8293ab36",
+    "docs/DECISIONS.md": "4424244e6d45eadb6753da219c9cbf3ee667fceff32d7e1ebcae482e4e853061",
+    "docs/AI_PROJECT_BOARD.json": "bd1dc315e60903cb020f98a05f30cffccbb891203c7e73caeaeda2fb41fb9e8e"
+  },
+  "focused_tests": 35,
+  "full_tests": 716,
+  "checks": [
+    {
+      "name": "focused",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "test/features/workout/supabase_workout_host_context_loader_test.dart",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 5.24
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.1
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ],
+      "exit_code": 0,
+      "seconds": 4.8
+    },
+    {
+      "name": "tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 52.68
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ],
+      "exit_code": 0,
+      "seconds": 71.9
+    }
+  ],
+  "guards": {
+    "original_changed_paths": [],
+    "original_file_count": 398,
+    "original_status_matches": true,
+    "original_index_matches": true,
+    "clone_index_matches_before": true,
+    "clone_changed_intake_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "prior_workout_files_checked": 40,
+    "prior_workout_changed_files": [],
+    "clone_staged": [],
+    "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "original_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "branch": "feat/ai-workflow-v2",
+    "original_branch": "feat/ai-workflow-v2",
+    "foundation_sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783"
+  },
+  "logs": {
+    "analyze-initial.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-context-loader\\analyze-initial.log",
+      "sha256": "e4eaacae666e4ae932d7660674e6f6a809e2ad68e77830393fdcb8edbfc7991d"
+    },
+    "analyze.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-context-loader\\analyze.log",
+      "sha256": "8f349dd5b95547546c63cb7cc5e514438c1b90c7ff71bf0a6856c791bbb8fdaa"
+    },
+    "focused.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-context-loader\\focused.log",
+      "sha256": "e494074c7fb6a6a1f8b15f879ded664342da2eca951a3fda7e2ec64eaf1b2803"
+    },
+    "format.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-context-loader\\format.log",
+      "sha256": "1b15ca1bd35f73129beb5f87b1ec48986243d19c7563c7b623659dba057ac170"
+    },
+    "tests.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-context-loader\\tests.log",
+      "sha256": "32ec8c610b655e3e9e2901324e43a10b744512657655ffd0d5098544b13a006c"
+    },
+    "web-build.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-context-loader\\web-build.log",
+      "sha256": "ae962acfc2549a6a12632ee9191c5711ad4fe86b3874f6affbe342100200feea"
+    }
+  },
+  "documentation_consulted": [
+    "https://supabase.com/changelog.md",
+    "https://supabase.com/docs/reference/dart/select"
+  ],
+  "limits": [
+    "Installed SDK + Dart VM loopback HTTP; signatures/RLS not enforced by fake server",
+    "Actual catalog tables follow unapplied foundation proposal; no live remote metadata query in this slice",
+    "No production provider/startup wiring; timezone source choice still OPEN",
+    "Profile recheck is not atomic cross-table snapshot or write authority",
+    "No historical relabeling; snapshot labels remain for future history adapter",
+    "No remote DB apply/seed or Git staging/commit/push/PR",
+    "No independent backend review, real JWT/API/Android or browser CORS acceptance",
+    "M2 PARTIAL; full required module scope retained",
+    "No automatic Antigravity dispatch"
+  ]
+}

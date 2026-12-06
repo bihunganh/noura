@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-30",
+  "recorded_at_utc": "2026-11-30T22:19:21.0967185+07:00",
+  "status": "RUNTIME_VERIFIED_AWAITING_INDEPENDENT_ACCEPTANCE_REVIEW",
+  "scope": "Approved six-food Nutrition core on Pixel_7 Android4003 and noura-dev; not production or full thesis acceptance",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "dirty_source": true,
+  "source_review": {
+    "verdict": "PASS",
+    "reviewer": "codex-native-independent-reviewer:/root/nutrition_ui_reviewer",
+    "review_artifact_sha256": "8ADF858B91C09183F85B0C21E47B3EFB61628A6659EC50C137B720929EAB6D67",
+    "source_sha256": {
+      "lib/features/nutrition_diary/domain/nutrition_food.dart": "6ee593473fccaafa5fc7a025e9b3ea46fea1065e4aa2cb68254bffc1bff59d1e",
+      "lib/features/nutrition_diary/data/supabase_nutrition_food_gateway.dart": "7f54597d6359d8ba13cfec56bca235b72ae48c9811cf58898b4ec28bc0baa4b9",
+      "lib/features/nutrition_diary/data/sqlite_nutrition_pending_store.dart": "3d954228024fadbbabb19be841f7231c6abe3b2114fb5dd5512de3f7493a3702",
+      "lib/features/nutrition_diary/application/nutrition_add_controller.dart": "0688a2104d133ea86870ae8023b23b27a7556c8b03aa4c5009aaa9c52b44e849",
+      "lib/features/nutrition_diary/presentation/nutrition_add_screen.dart": "5b43f0f28ba32accf88f5065e877b7ad98a7bb4c4a9ea317e61581ed4bf333be",
+      "lib/main.dart": "50b2c72dd789c748cc6491c320a428e322047a5ec90009e499226c1fd5282a22",
+      "lib/app/router/app_router.dart": "ca6ec420351610c68323a169ded8e3b65742bb2fd3a224bb62c85e21b1d7f895",
+      "test/widget_test.dart": "01f818855c53836ea69c912b1c58039d006c650a347fb02ad1dc09e8397bffc5",
+      "test/features/nutrition_diary/nutrition_add_controller_test.dart": "0ec3acc97957552bddda0caf38eb261cd1d752da5a89dc04b4008614a09d99d0",
+      "test/features/nutrition_diary/sqlite_nutrition_pending_store_test.dart": "c619019929e38eb13f27a970a4d46daa07b70b79885d645c5aac387ce84a8e0a",
+      "test/features/nutrition_diary/supabase_nutrition_food_gateway_test.dart": "28efbc6d699f03fdc5fa1ee69123854084dfdc68ca9b55c966f68db0491a9373",
+      "test/features/nutrition_diary/nutrition_add_screen_test.dart": "a7a540789246aa902eec0d1a40d4226de9220b0db94136be02417e83c9f7814a",
+      "lib/features/auth/data/supabase_authentication_gateway.dart": "3456d9b8939f36fe0af9a901c55d83539e15117b23113a7525d1b5f7baaea547",
+      "test/features/nutrition_diary/supabase_session_late_mount_test.dart": "afad35d646b7e73215f99d1145c8a9cf855a4709f6eba7849d36b427c35158c6"
+    },
+    "builds_were_pending_at_review_snapshot": true,
+    "builds_verified_separately_after_review": true
+  },
+  "checks": [
+    {
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "exit_code": 0,
+      "name": "tests"
+    },
+    {
+      "exit_code": 0,
+      "name": "web-build"
+    },
+    {
+      "exit_code": 0,
+      "name": "android-build"
+    },
+    {
+      "exit_code": 0,
+      "name": "diff-check"
+    }
+  ],
+  "flutter_tests": 416,
+  "format_files": 141,
+  "log_sha256": {
+    "final-analyze.log": "F36B1AE73BFEB9D3BC97851C1394E973B740BCF1A05DB1479ADF69623A888B18",
+    "final-android-build.log": "AADF0C30187AB1E3A6D831052FD53B434F2C84CC3330FD6B5099A654307B2FD0",
+    "final-diff-check.log": "1D15F0267372CD61A3BD8D1A0A85E534D6C07FE832F090D99896A1242DB0D111",
+    "final-format.log": "FB5771E0FDD1968A159CDBC600D96E7CA7CBD823DBED5B87A83199F377178563",
+    "final-tests.log": "FCBF0C996A3F39E709AC89FC7260BDA4F346881589C011B6F87B1784715D3404",
+    "final-web-build.log": "D2C3978BEC8BE692926B4EACA107C982DD83778315FB817BF0ECD022CBE7BA2D"
+  },
+  "android_build": {
+    "observed_at": "2026-11-30T21:51:07.1323818+07:00",
+    "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "dirty_source": true,
+    "entrypoint": "lib/main.dart",
+    "config_project": "noura-dev",
+    "build_number": 3,
+    "version_code": 4003,
+    "abi": "x86_64",
+    "apk_sha256": "C831BC407F0BFF3E89203935A7445655C564A9F88998482EC5E1610D535B095B",
+    "source_receipt": "final-source-before-docs.json",
+    "checks": "final-checks.json",
+    "source_matches": true
+  },
+  "installed_apk": {
+    "recorded_at_utc": "2026-11-30T22:18:18.4311907+07:00",
+    "version_code": 4003,
+    "apk_sha256": "C831BC407F0BFF3E89203935A7445655C564A9F88998482EC5E1610D535B095B",
+    "installed_apk_equals_verified_build": true,
+    "read_apk_only_no_private_app_data": true
+  },
+  "native_a": {
+    "recorded_at": "2026-11-30T21:55:56.3244558+07:00",
+    "package": "com.example.noura",
+    "version_code": 4003,
+    "target": "Pixel_7 API36 x86_64",
+    "owner_label": "A",
+    "diary_date": "2026-11-30",
+    "observed_entries": 1,
+    "display_kcal": "138.3",
+    "display_protein": "27.8",
+    "display_carb": "0.0",
+    "display_fat": "2.4",
+    "cold_boot_no_snapshot_load": true,
+    "app_update_preserved_session_and_displayed_entry": true,
+    "first_install_time": "2026-09-09 00:49:53",
+    "signer_matches_4002": true,
+    "apk_build_receipt": "android-4003-build.json",
+    "screenshot": "a-today-4003-after-coldboot-and-update.png",
+    "exact_db_not_yet_verified": true,
+    "account_b_not_yet_verified": true,
+    "after_observation": "Signed out A through Profile; waiting owner manual B login",
+    "no_app_data_clear_or_uninstall": true
+  },
+  "native_b": {
+    "recorded_at_utc": "2026-11-30T22:05:07.8719828+07:00",
+    "version_code": 4003,
+    "target": "Pixel_7 API36 x86_64",
+    "owner_label": "B",
+    "diary_date": "2026-11-30",
+    "before_entries": 0,
+    "search_query": "uc ga",
+    "search_catalog_results": 2,
+    "selected_catalog": "starter-v1-c01",
+    "quantity_grams_entered": "234.5678",
+    "meal_kind": "meal",
+    "meal_number": 1,
+    "confirmation_clicks": 1,
+    "save_success_message_observed": true,
+    "today_diary_entries": 1,
+    "display_kcal": "262.7",
+    "display_protein": "52.8",
+    "display_carb": "0.0",
+    "display_fat": "4.5",
+    "app_restart_preserved_session_and_one_entry": true,
+    "a_fixture_not_visible_in_b_day": true,
+    "exact_db_not_yet_verified": true,
+    "after_observation": "Signed out B for manual return to A",
+    "screenshots": [
+      "b-today-before-log.png",
+      "b-preview-4003.png",
+      "b-diary-4003.png",
+      "b-today-after-restart.png"
+    ]
+  },
+  "native_a_b_a": {
+    "observed_at_utc": "2026-11-30T22:10:07.1400278+07:00",
+    "version_code": 4003,
+    "sequence": "A -> B -> A",
+    "manual_logins_by_owner": true,
+    "returned_a_today_diary_entries": 1,
+    "a_display": {
+      "kcal": "138.3",
+      "fat": "2.4",
+      "protein": "27.8",
+      "carb": "0.0"
+    },
+    "b_distinct_display": {
+      "kcal": "262.7",
+      "fat": "4.5",
+      "protein": "52.8",
+      "carb": "0.0"
+    },
+    "a_did_not_show_b_fixture": true,
+    "historical_date_checked": "2026-11-29",
+    "historical_observation": "Existing one cooked-chicken100g entry;165.0kcal/31.0protein/0.0carb/3.6fat; not created or altered this turn",
+    "historical_empty_not_assumed": true,
+    "returned_today": "2026-11-30",
+    "no_additional_write": true,
+    "no_credentials_captured": true,
+    "screenshots": [
+      "a-today-after-b-to-a.png",
+      "a-diary-after-b-to-a.png",
+      "a-historical-20261129.png"
+    ]
+  },
+  "rls_sql_claims": {
+    "observed_at_utc": "2026-11-30T22:08:13.2633491+07:00",
+    "project": "noura-dev",
+    "reference": "wuhxwgbhioooibquvbrt",
+    "script": "rls-two-account.READONLY.BOUND.sql",
+    "script_and_editor_sha256": "4744739e47db6c2fb363929c04909afa3de8cfc60815570112d41b39d7585030",
+    "method": "SQL sheet in authenticated Supabase Dashboard; source and selected editor clipboard hashes matched before Run; results observed through UI",
+    "transaction": "REPEATABLE READ READ ONLY; ends ROLLBACK",
+    "observed_row_count": 1,
+    "visible_summary": {
+      "simulated_a_isolated": true,
+      "simulated_b_isolated": true,
+      "authenticated_empty_claims_28000": true,
+      "anon_diary_42501": true
+    },
+    "all_preflight_and_do_assertions_completed": true,
+    "other_assertions_in_script": [
+      "Distinct actual fixture owners and IDs",
+      "A/B profile own1 cross0; catalog6",
+      "No authenticated table or column direct-write grants",
+      "No authenticated receipt SELECT",
+      "Anon profile and search denied42501"
+    ],
+    "actual_b_jwt_rest_targeted_cross_owner_test": false,
+    "mutation_tested_in_this_probe": false,
+    "no_remote_data_change": true,
+    "no_raw_owner_ids_output": true
+  },
+  "exact_snapshots": {
+    "observed_at_utc": "2026-11-30T22:14:47.4191998+07:00",
+    "status": "PASS",
+    "project": "noura-dev",
+    "reference": "wuhxwgbhioooibquvbrt",
+    "script": "snapshot-two-account.READONLY.sql",
+    "script_and_editor_sha256": "5d5b93d1eb8013ca4415bbbaf289fcafd1f869296b5c54b2e5081243cdb4b033",
+    "transaction": "REPEATABLE READ READ ONLY; ROLLBACK",
+    "observed_rows": [
+      {
+        "label": "A",
+        "date": "2026-11-30",
+        "meal_kind": "meal",
+        "meal_number": 1,
+        "grams": "123.4567",
+        "kcal": "138.2715",
+        "protein": "27.7778",
+        "carb": "0.0000",
+        "fat": "2.3827"
+      },
+      {
+        "label": "B",
+        "date": "2026-11-30",
+        "meal_kind": "meal",
+        "meal_number": 1,
+        "grams": "234.5678",
+        "kcal": "262.7159",
+        "protein": "52.7778",
+        "carb": "0.0000",
+        "fat": "4.5272"
+      }
+    ],
+    "date_grams_all_macros_source_basis_meal_distinct_owner_checks_all_true": true,
+    "whole_day_aggregate_claimed": false,
+    "no_raw_ids_or_tokens_output": true,
+    "observation_method": "Structured transcription of visible SQL sheet rows; horizontal scrolling exposed exact numeric fields and equality booleans"
+  },
+  "rollback_capability": {
+    "observed_at_utc": "2026-11-30T22:17:57.1004009+07:00",
+    "status": "PASS_WITH_ROLLBACK_POSTFLIGHT",
+    "project": "noura-dev",
+    "reference": "wuhxwgbhioooibquvbrt",
+    "script": "rollback-capability.READWRITE.v2.sql",
+    "script_and_editor_sha256": "8016d5bd37199d1ab0935f32b9fd0789d58ac5f3f1dc1e78a6f73d3402ea5a72",
+    "method": "Observed Supabase SQL sheet, exact script and editor clipboard hash matched before execution",
+    "transaction": "REPEATABLE READ READ WRITE; explicit ROLLBACK, no COMMIT",
+    "simulated_sql_claims": true,
+    "actual_jwt_targeted_cross_owner_rest_test": false,
+    "observed_results": {
+      "simulated_claims_probe_pass": true,
+      "private_search_isolated": true,
+      "cross_owner_log_rejected": true,
+      "same_payload_replay": true,
+      "changed_payload_rejected": true,
+      "stale_update_rejected": true,
+      "only_new_row_updated_deleted": true,
+      "persisted_fixtures_catalog_unchanged": true
+    },
+    "assertions": [
+      "Only a newly created synthetic B-private food and newly created A log touched",
+      "A cannot read/search/log B private source; P0002",
+      "Same payload same key returns same resource and replayed true, exactly one row",
+      "Changed payload same key rejects23505",
+      "Own newly-created log update version1->2; staleversion1 rejectsPT409",
+      "Only new log deleted, delete replay succeeds",
+      "Original persisted A/B fixtures and complete catalog unchanged",
+      "Exactly4 success receipts; rejected calls leave no receipts"
+    ],
+    "postflight": {
+      "script_sha256": "ff80e5531e4c833596272291e5ba5854bfac0fa6de6d5c10701908e343688d97",
+      "editor_hash_verified": true,
+      "trusted_admin_readonly_guard": true,
+      "synthetic_food_absent": true,
+      "probe_receipts_absent": true,
+      "separate_transaction": true
+    },
+    "original_failure": "rollback-capability-v1-failure.json",
+    "raw_md5_pin_vs_lf_source": "All5 observed rawCRLF digests independently reproduced from local LF bodies; v2 retains exact raw pins",
+    "no_schema_grant_rls_catalog_change": true,
+    "no_existing_diary_row_updated_or_deleted": true,
+    "no_raw_owner_ids_or_tokens_output": true
+  },
+  "anonymous_rest": {
+    "no_private_rows_or_credentials_recorded": true,
+    "recorded_at_utc": "2026-11-30T14:33:47.2628444Z",
+    "project": "noura-dev",
+    "results": [
+      {
+        "resource": "profiles",
+        "error_code": "42501",
+        "denied": true,
+        "method": "GET",
+        "http_status": 401
+      },
+      {
+        "resource": "food_log_entries",
+        "error_code": "42501",
+        "denied": true,
+        "method": "GET",
+        "http_status": 401
+      },
+      {
+        "resource": "catalog_foods",
+        "error_code": "42501",
+        "denied": true,
+        "method": "GET",
+        "http_status": 401
+      },
+      {
+        "resource": "food_mutation_receipts",
+        "error_code": "42501",
+        "denied": true,
+        "method": "GET",
+        "http_status": 401
+      },
+      {
+        "resource": "search_foods",
+        "error_code": "42501",
+        "denied": true,
+        "method": "POST_READ_ONLY_RPC",
+        "http_status": 401
+      }
+    ],
+    "caller": "anonymous_client_key_only"
+  },
+  "decisions": {
+    "q3": "Owner approved Supabase local365-day/saved history snapshot/current source on future edit; pilot independent",
+    "q4": "Owner approved separate six-food gram-only development import; blank grams; no aliases or portions; canonical40 unchanged",
+    "import_evidence": "docs/ai/evidence/m1-dev-catalog-6/postflight.json"
+  },
+  "preservation": {
+    "history_suffixes": {
+      "README.md": "7389D9604C596AD25D5B8A69A95B908635DD1AF4A582317B09572EDF699D5421",
+      "docs/THESIS_SCOPE_V2.md": "8CA81A86FDF1177DF64B3C667ACE90725F1A7AE892ACB8D9815B184F78C4D313",
+      "docs/PRODUCT_SPEC.md": "0C292A6DD085EF76BA18FB8AFEBE1A2973FD1E0B578C5E2D1D7F8C99842C26E6",
+      "docs/PLAN.md": "3C61ADD050F508337BD0CEF09D13A56B9A4D1DFB734C74071D776FEDFB4A26B7",
+      "docs/STATUS.md": "31EA1118DADFD7683829FAA833DF1B2E4926DDA21FD3A4D5C3FF0C9DD35745F3",
+      "docs/ACCEPTANCE_CRITERIA.md": "8E270B9B9E2F305045AADFAA56E2711222B3C3CAD27153B214D84FC27DD11DFE",
+      "docs/ai/CURRENT_STATE.md": "8C14B3C15A98C5988E4D2D61773C4B09B095978C72B3B9C25E53E8F7A425ACD2"
+    },
+    "source_files_unchanged": true,
+    "canonical40_unchanged": true,
+    "proposal_unchanged": true,
+    "board_json_valid": true
+  },
+  "prior_partial_receipt": "docs/ai/evidence/m0-m1-runtime-20261130.json",
+  "artifact_directory": "docs/ai/evidence/m0-m1-runtime-20261130/",
+  "external_artifact_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261130-m0m1-runtime",
+  "limits": [
+    "No induced lost-response timeout on physical native HTTP path; controller/widget/realSDK loopback durability and ambiguity tests plus backend replay probe cover those branches separately",
+    "Backend adversarial tests use simulated authenticated SQL claims, not extracted user JWT targeted cross-owner REST",
+    "Web write intentionally disabled until durable pending store support; Android primary scope",
+    "No edit/delete/custom food creation UI; backend probe exercises only newly created transaction-local test rows",
+    "No Workout/Progress/Review/product AI, full AC-S1/S3/E1/E2/E3, production or release claim",
+    "Original CLI audit remains BLOCKED and original failed preflight probe retained"
+  ],
+  "no_git_stage_commit_push_pr_merge": true,
+  "no_dependency_migration_schema_grant_rls_controller_changes": true,
+  "strict_alias_snapshot_supplement": {
+    "observed_at_utc": "2026-11-30T22:28:33.6769474+07:00",
+    "status": "PASS_WITH_ROLLBACK_POSTFLIGHT",
+    "project": "noura-dev",
+    "reference": "wuhxwgbhioooibquvbrt",
+    "script": "rollback-capability.READWRITE.v3.sql",
+    "script_and_editor_sha256": "45d82bcaa626138220c7a4ede82ad3fbeef4b7faf2c2dff9b5ca59e678ace459",
+    "method": "Supabase SQL sheet; exact source and editor clipboard digests verified before Run; result columns observed through UI",
+    "transaction": "REPEATABLE READ READ WRITE; ROLLBACK; no COMMIT",
+    "observed_results": {
+      "b_private_alias_found": true,
+      "a_private_alias_hidden": true,
+      "private_source_changed_v1_to_v2": true,
+      "entire_old_log_unchanged_until_explicit_edit": true,
+      "old_snapshot_retained_v1_values": true,
+      "explicit_edit_resnapshots_v2_source": true,
+      "native_fixtures_catalog_unchanged": true,
+      "four_expected_receipts": true,
+      "actual_jwt_rest_test": false
+    },
+    "assertions": [
+      "Unique alias positive match_rank3 before any log: not canonical/recency match",
+      "A cannot search or read B private alias",
+      "Only newly created Bfood/log used",
+      "V1log75g ->75kcal/15carb/7.5protein/0.75fat sourceversion1",
+      "Only new source changed toversion2/doubledbasis; entire savedlog exactly unchanged",
+      "Explicit edit only newlog createsversion2 ->150kcal/30carb/15protein/1.5fat",
+      "Existing persisted A/B fixtures, catalog and catalogalias0/portion0 unchanged"
+    ],
+    "postflight": {
+      "script_and_editor_sha256": "4184d98311a06134fa44dc7cce8a5bc7e493d7b03cb82d8ca90a62cebf9aece6",
+      "separate_trusted_admin_readonly_transaction": true,
+      "food_absent": true,
+      "alias_absent": true,
+      "receipts_absent": true
+    },
+    "no_schema_grant_rls_catalog_change": true,
+    "no_existing_diary_or_private_food_row_changed": true,
+    "no_raw_owner_ids_or_tokens_output": true
+  },
+  "temporal_receipt_note": "Earlier native/source-review/partial receipts preserve their recorded-at pending flags; current combined result includes later B, exact DB, v2/v3 backend and cleanup proofs. Old receipts were not rewritten."
+}

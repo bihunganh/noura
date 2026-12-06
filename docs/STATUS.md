@@ -1,3 +1,330 @@
+M2 OWNER ACCEPTED (06/12): ACCEPTED_BOUNDED_ANDROID_DEV. Exact scope/limits in
+m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json; no production/Web/normal4003 gate.
+M3 is NOT implemented here. Owner requested a new chat; two Q5 decisions are
+recorded (no inclusive phase overlap; one daily metrics row). Next action is
+handoff intake in the new chat, not more M3 code in this chat. See
+handoff/NOURA_M3_HANDOFF_20261206.txt. User authorized commit/push of this bundle.
+The ready/partial records below remain immutable historical evidence.
+
+M2 closure (06/12): READY_FOR_BOUNDED_OWNER_ACCEPTANCE; technical core ready.
+Fresh non-author agent review PASS/noP1P2,185Flutter+11Python; root133localPGPASS.
+G2 đã quyết theo owner ủy quyền: recovered baseline + ngoại lệ lịch sử rõ ràng,
+backup/checkpoint giữ nguyên; KHÔNG chứng minh private-byte parity. G3 đủ cho
+candidate hostGPU đã kiểm, không universal ANR fix. Các giới hạn Auth/native/
+outage/visual giữ trong ledger, không tự PASS. Chưa có final owner acceptance.
+Xem m2/WORKOUT_M2_CLOSURE_20261206.txt/receipt, ACCEPTANCE json và DEV_RUNBOOK.
+Source/DB/device không đổi trong bước closure; mốc dưới giữ làm lịch sử.
+
+M2 context-fix review intake (06/12): PASS_BOUNDED_CONTEXT_LOAD_FIX_REVIEW,
+P1/P2 mới0;339lượt hash đối chiếu đều khớp (các nhóm có file trùng).
+Reviewer chạy mới96Flutter+11Python PASS; không full898/Web/native rerun.
+Bản sửa timeout đạt review kỹ thuật có giới hạn, không yêu cầu sửa code thêm.
+Reviewer có authorship trước, chưa đáp ứng independent non-author gate.
+M2 PARTIAL_PENDING_FINAL_GATES: G2/private-byte-proof, coverage/scope và bounded
+runtime disposition còn mở. Không tự owner acceptance hay universal ANR fix.
+Lượt tiếp nhận chỉ hash/Git/doc; không code/DB/device. Xem m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_INTAKE_20261206.txt/receipt.
+Các trạng thái chờ review và pins của docs tiến độ bên dưới thuộc lịch sử.
+
+M2 context-load fix (06/12): FIXED_LOCAL_AND_BOUNDED_ANDROID_VERIFIED_REVIEW_REQUIRED.
+Đã tái hiện binding timeout~5s; sửa budget chuỗi đọc và chỉ retry1calendar read
+TimeoutException, không retry mutation/HTTP rejection; guards phiên/ngày giữ nguyên.
+898Flutter+2runtime skips,216format/analyze/Web/APK PASS; Python11PASS06/12.
+Fixed APK d1482180...cb142, .workoutdev4008 (khác hash bản4008cũ). Ba cold boots
+khi đã cài sẵn fix tải/nhập80x8/bỏ nháp/history đạt không manual retry/ANR;
+1lượt mở sau cài bổ sung. Đã preview-confirm1lần/lưu/mở lại fixture mới640,v1.
+A hiện3completed/10working/5055; server6/9/16/13/10/2; mọi5/8/15row cũ giữ hash.
+Original398files/index/staged0/normal4003metadata khớp. M2 PARTIAL; cần non-author
+review, G2/private-byte-proof và coverage/scope chưa tự đóng. Không root-fix ANR.
+Xem m2/WORKOUT_CONTEXT_LOAD_FIX_20261206.txt/receipt và review request06/12.
+Các mốc và số liệu dưới là lịch sử trước fixture mới, không được sửa hồi tố.
+
+M2 runtime stability (05/12): NOT_PASS_RUNTIME_CONTEXT_LOAD_REPRODUCED.
+Đã chạy2cold boots host GPU với product DEV4008, không ANR trong hai lượt;
+nhưng Workout chưa tải được context: lượt1 phục hồi sau2retry rồi nhập80/8,
+bỏ nháp và history2/9/4415; lượt2 vẫn unavailable sau2retry. Dừng theo điều kiện
+failure; lượt3 và save/reopen CHƯA CHẠY. Counts server không đổi; không code,
+APK install hay DB mutation. M2 PARTIAL; G3 còn mở, G2 không được tự đóng.
+Xem m2/WORKOUT_M2_STABILITY_20261205.txt/receipt. Các mốc dưới là lịch sử.
+
+M2 final-review intake (05/12): PASS_BOUNDED_DOSSIER_REVIEW_ACCEPTANCE_PENDING,
+không P1/P2 mới;136hash entries MATCH trước khi cập nhật docs này. F1 CLOSED.
+Reviewer có authorship trước, không gọi là independent/blind. G2 incident4003,
+G3 stability và coverage/scope còn mở; M2 PARTIAL, owner chưa nghiệm thu.
+Ghi chú host0.9GB là observation author, không có pinned before-sample đủ để
+reviewer tái dựng; không root-cause proof. Xem m2/WORKOUT_M2_FINAL_REVIEW_INTAKE_20261205.txt.
+Các mốc dưới là lịch sử; hash của docs tiến độ trong receipt cũ thuộc mốc cũ.
+
+M2 completion dossier (05/12; F1 CLOSED / bounded UI mitigation): đã đối chiếu
+re-review PASS_F1_LOCAL_RE_REVIEW và18mục hash; reviewer công khai quan hệ
+cùng thread tác giả bridge/D2D3, không gọi là blind/third-party review.
+Product DEV4008: host GPU nhập80kg/8reps, bỏ nháp qua dialog, lastanr không ANR.
+Software-renderer ANR trước đó giữ nguyên; RAM host cũng đổi, chưa chứng minh
+nguyên nhân duy nhất. Không preview/save mới; counts dev5/8/15/12/9/2, corev4.
+M2 PARTIAL_PENDING_FINAL_GATES: cần xử lý giới hạn incident4003/private-byte
+parity và chốt coverage tồn; không tự nghiệm thu hoặc bật normal/production.
+Xem m2/WORKOUT_M2_COMPLETION_20261205.txt, receipt và matrix.
+Các mốc dưới là lịch sử, bao gồm trạng thái chờ re-review cũ.
+
+M2.2d (05/12; bridge F1/P2 FIXED_LOCAL_PENDING_RE_REVIEW): đã tái hiện
+confirmation/server_confirmation lọt journal rồi sửa recursive filter trước
+mọi file write.11Python, format/analyze/full893PASS+2runtime skips/Web PASS.
+17SQL-fixture cases local đã bật; không DB/native/ADB/install hay140PG rerun.
+Review NEEDS_FIX cũ giữ nguyên; chờ đối chiếu2source hashes mới. M2 PARTIAL,
+incident gỡ4003/private-byte parity và các coverage gaps vẫn giữ riêng.
+Xem m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt/receipt và gói re-review.
+
+M2.2c (05/12): D3 native bounded core/AC-W1–W3, A-B-A, cold reopen,
+reps-only/sides/partial draft/warning cancel và pending cold replay sau expiry
+đã PASS theo receipt mới. Product DEV4008 .workoutdev đang cài; normal gatefalse.
+876Flutter pass+19conditional skips/8Python/Web/APK PASS. M2 vẫn PARTIAL;
+chờ independent runtime/source/incident review, không tự acceptance.
+QUAN TRỌNG: runner đầu sinh main-packagev1 và fallback uninstall4003. Đã backup
+ảnh đĩa/restore checkpoint default_boot, binary4003 hash khớp nghiệm thu và
+metadata khôi phục; chưa chứng minh toàn private bytes. Không ghi là giữ nguyên
+4003 xuyên suốt. Đường cài sau đã dùng explicit isolation + guarded adb install.
+Xem m2/WORKOUT_D3_NATIVE_20261205.txt/receipt và review request05/12.
+Các mốc dưới là lịch sử.
+
+M2.2c (04/12): PASS_D2_CORE_JWT_API có giới hạn, JWT A/B thật; AC-W1/W2,
+replay/version race/direct-DML/RLS/revocation đã đo. Hai account hiện có được
+owner cho phép, giữ Nutrition/profile; binding immutable. D3 APK debug4006
+com.example.noura.workoutdev đã build/verify, CHƯA CÀI/CHƯA NATIVE; app4003 nguyên.
+Normal write gatefalse; dev activation chỉ Android debug/exact DEV/two UID.
+Format/analyze/Web/APK PASS; Flutter875pass+19skip, Python4pass. M2 PARTIAL;
+chờ independent runtime/activation review và approval thiết bị riêng trước cài.
+Xem m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt/receipt. Các mốc dưới là lịch sử.
+
+M2.2c (04/12; D1 independent PASS; owner đã duyệt D2/D3): đã xác minh
+PASS_D1_DEV_POSTFLIGHT_ONLY và tiếp nhận quyền kiểm JWT/API + Android. Chốt test
+timezone Asia/Ho_Chi_Minh. Anon Data API13/13 denied đúng quyền. SDK auth preflight
+A gặp400 invalid_credentials trước profile/Workout write. Sau đề xuất tạo2account
+mới, user yêu cầu đọc Authentication hiện có vì chưa xem mail được:5accounts,
+4confirmed, gồmA/B đã cung cấp; chờ đăng nhập đúng và binding UID riêng.
+Có utility binding chỉ đọc, collector local không nhận credentials và regression
+9Flutter+4Python. Format/analyze/full887 PASS (1runtime auth test opt-in skip trong
+full suite)/Web PASS. Đây không phải PASS_D2/D3. Pixel_7 boot được, app4003 giữ
+nguyên; chưa build/install Android hoặc mở appgate. M2 PARTIAL; xem
+m2/WORKOUT_D2_D3_RUNTIME_20261204.txt/receipt. Các mốc dưới là lịch sử.
+
+M2.2b (04/12; D1 đã apply/dev, self-postflight PASS): owner duyệt5SQL+catalog4;
+đã apply đúng hashes trên noura-dev17.11, history13=8cũ+5mới.8bảng RLS,22func
+và4bài/4bases exact; bảng buổi tập/queue metadata server còn0 tại postflight.
+Nutrition/account metadata cũ không đổi; private schemas không exposed.
+Format/analyze/full878/Web PASS mới; không rerun local140PG hoặc signed JWT.
+App save gatefalse, M2 PARTIAL; chờ independent D1 postflight rồi scopeD2/D3.
+Xem m2/WORKOUT_DEV_D1_APPLY_20261204.txt/receipt và gói review mới.
+
+M2.2a (04/12; kế hoạch dev DRAFT/CHỜ DUYỆT): đã preflight metadata chỉ đọc
+đúng noura-dev17.11,0 object Workout,8 migration nền. Gói có exact5 SQL hashes,
+catalog4bài/4bases đề xuất, fixtureAC-W1–W3, pha apply/API/Android và cleanup.
+Local seed + writer140PG, format/analyze/full878/Web PASS; không remote apply.
+D1 cần owner duyệt riêng schema+seed; quyền RPC authenticated không chỉ A/B.
+App write gatefalse, M2 PARTIAL; chưa JWT/API/native acceptance. Xem
+m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.txt và receipt.
+
+M2.1z (04/12; re-review PASS_WRITER_LOCAL_ONLY): đã đọc toàn bộ report mới và
+xác minh 59 mục hash (20 source/docs/history,38 evidence,1 report) đều MATCH.
+Reviewer đóng F1/F2 CLOSED_LOCAL cho đúng source candidate; không có finding mới.
+Lượt reviewer chạy mới: Flutter878, focused53, SQL133 baseline và141 supplement
+(141 gồm133 nền +8 assertions, không cộng thành274 test riêng); format/analyze PASS.
+Web không build lại trong re-review; log author candidate đã được đối chiếu hash.
+M2 vẫn PARTIAL, production write OFF; chưa apply/seed hoặc nghiệm thu JWT/API/
+Android thật. BLOCKED source cũ giữ nguyên. Bước tiếp: chuẩn bị kế hoạch dev
+preflight/apply/test/cleanup với catalog cụ thể để owner duyệt riêng, chưa thực thi.
+Xem m2/WORKOUT_WRITER_RE_REVIEW_20261204.txt/receipt và báo cáo tiếp nhận tương ứng.
+
+M2.1y (04/12; Flutter878/SQL133/format/analyze/Web PASS): đã tiếp nhận và xác minh review/revalidation
+BLOCKED (19 source-hash entries,37 evidence hashes). Tái hiện F1/F2 trước sửa;
+đã sửa kiểm session sau chờ lock/trước DML và allowlist receipt stored/wire format.
+SQL133, focused53 và full878 PASS tại máy; kết quả/log/hash ở receipt mới.
+Giữ nguyên cả4 file review cũ. Finding là FIX_CANDIDATE_PENDING_RE_REVIEW,
+không tự đổi verdict độc lập thành PASS. Production write OFF;5 SQL chưa apply.
+M2 PARTIAL; xem m2/WORKOUT_WRITER_REVIEW_FIXES_20261204.txt/receipt và gói re-review.
+
+M2.1x (04/12; Flutter857/PG99/format/analyze/Web/Androidbuild4005 PASS): đã triển khai đề xuất
+writer preview/execute/receipt lookup và adapter SDK không tự retry. Receipt lưu
+hash proof, không lưu bearer hay token xác nhận thô. Đối chiếu legacy chỉ đọc giữ
+pending khi thiếu/sai biên nhận. Production write gate vẫn OFF; 5 SQL chưa apply.
+Tự rà soát đã làm; review độc lập/JWT/PostgREST/Android thật còn chờ. M2 PARTIAL.
+Xem m2/WORKOUT_WRITER_20261204.txt/receipt và WORKOUT_WRITER_REVIEW_REQUEST_20261204.txt.
+Các dòng bên dưới là lịch sử; trạng thái writer “chưa triển khai” đã được thay thế
+bằng implementation cục bộ, chưa được duyệt để bật trên app.
+
+M2.1w (04/12; Flutter825/PG38/format/analyze/Web/Androidbuild4004 PASS): đã nối
+startup/provider/queue, Profile → Workout/settings có auth gate; date picker dùng
+múi giờ draft + lịch server; adapter đọc full snapshot, paging cục bộ có hạn.
+Production khóa cả hai nút lưu vì writer preview/execute/reconcile chưa triển khai.
+4 SQL vẫn chưa apply/seed. noura-dev metadata hiện0 bảng/RPC Workout; read RPC
+404/PGRST202. Android mới build bằng SDK sẵn có, chưa cài đè hoặc nghiệm thu.
+M2 PARTIAL; xem m2/WORKOUT_PRODUCT_WIRING_20261204.txt và receipt. Báo cáo cũ
+bên dưới là lịch sử; mục route/startup đã được bổ sung trong slice này.
+
+M2.1v (04/12; PG48/Flutter789/format/analyze/Web PASS): có SQL read-only calendar, SDK nonce binding, witness ngày theo
+IANA có hạn và hook refresh trước tạo/preview;48 PostgreSQL cục bộ PASS.
+Chưa apply DB hoặc bật startup/route/API/Android thật; M2 PARTIAL.
+Xem m2/WORKOUT_CALENDAR_20261204.txt và receipt.
+
+M2.1u (04/12; format/analyze/test764/Web PASS): panel múi giờ Antigravity đã review, hash khớp; sửa callback Lưu
+cũ sau đổi lựa chọn/tài khoản/unmount.12 panel +2 provider-entry tests PASS.
+Có connected settings entry độc lập host; chưa route/startup/API/Android thật.
+M2 PARTIAL; xem m2/WORKOUT_TIMEZONE_PANEL_REVIEW_20261204.txt/receipt.
+
+M2.1t (04/12; format/analyze/test750/Web PASS): settings controller/provider và fresh-default creation hook đã
+nối; 24 focused tests PASS, trong đó16 tests mới. Không reset bản nháp khi lưu
+mặc định; UI panel chờ Antigravity theo task mới. Chưa startup/route/DB/API/Android.
+M2 PARTIAL; xem m2/WORKOUT_TIMEZONE_SETTINGS_20261204.txt/receipt.
+
+M2.1s (04/12; PG67/Flutter734/format/analyze/Web PASS): chủ dự án chốt mặc định múi giờ theo tài khoản. Có SQL đề xuất
+riêng + RPC adapter read/save/readBinding; 67 PostgreSQL và 18 SDK tests PASS.
+SQL chưa apply; settings UI/controller, fresh-default creation hook và API/Android
+thật còn mở. M2 PARTIAL; xem m2/WORKOUT_TIMEZONE_PREFERENCE_20261204.txt/receipt.
+
+M2.1r (04/12; format/analyze/test716/Web PASS): đã có context SELECT adapter với token pinned, exact-count catalog
+và profile recheck; 35 tests SDK/HTTP cục bộ PASS. Múi giờ vẫn chờ chốt nguồn,
+catalog schema chưa apply/seed; chưa bật route/startup hoặc nghiệm thu API thật.
+M2 PARTIAL; xem m2/WORKOUT_CONTEXT_LOADER_20261204.txt, contract và receipt.
+
+M2.1q (04/12; format/analyze/test681/Web PASS): host lifecycle nối SDK + notifier auth/profile qua Riverpod,
+khóa cho tới khi context đúng phiên có date/zone/catalog; 13 tests riêng PASS.
+Provider/panel có sẵn nhưng chưa route/startup/protected loader thật. M2 PARTIAL.
+Xem m2/WORKOUT_HOST_LIFECYCLE_20261204.txt và receipt.
+
+M2.1p (03/12; format/analyze/test668/Web PASS): frame + editor đã ghép trong WorkoutWorkspaceView; caller cấp
+ngày/múi giờ/catalog, sở hữu controller; 8 integration widget tests PASS.
+Chưa route/provider/profile-SDK binding/backend/API/Android; M2 PARTIAL.
+Xem m2/WORKOUT_WORKSPACE_VIEW_20261203.txt và receipt.
+
+M2.1o (03/12; format/analyze/test660/Web PASS): session-editor body đã review cục bộ; hash bàn giao khớp,
+source UI giữ nguyên, bổ sung test thứ9 cho thời điểm đóng owned dialog.
+M2 vẫn PARTIAL; chưa caller/route/provider thật/backend/API/Android.
+Xem m2/WORKOUT_SESSION_EDITOR_REVIEW_20261203.txt và receipt.
+
+M2.1n (03/12; format/analyze/test651/Web PASS): đã có editor commands thêm/xóa bài/hiệp, nhân đôi, raw fields,
+tên/ngày và cache validation cho UI.18 tests mới PASS; chặn cap/ID/pending,
+giữ retained-date và preview invalidation. Chưa CRUD backend hoặc full editor UI.
+Xem m2/WORKOUT_EDITOR_ACTIONS_20261203.txt, receipt và task editor body cho UI.
+
+M2.1m (03/12): workspace frame đã được Antigravity trả và Codex review. Đã sửa
+UI chưa khóa editor khi đọc lại queue tạo buổi; 10 frame tests PASS sau sửa.
+Xem m2/WORKOUT_WORKSPACE_FRAME_REVIEW_20261203.txt và receipt kiểm tra cuối.
+Chưa editor hoàn chỉnh, profile/SDK/provider/route thật hoặc backend/native.
+
+M2.1l (03/12): đã có nguồn phiên SDK v2 và request lease pin token cho gateway
+tương lai. 23 ca SDK/HTTP loopback đạt; bootstrap chờ event khớp, xử lý refresh,
+recovery/expiry/error/đổi phiên. Chưa nối profile/provider/route hoặc API thật.
+Xem m2/WORKOUT_SDK_SESSION_20261203.txt và receipt. Hai file frame UI còn chưa có.
+
+M2.1k (03/12): đã có lớp điều phối editor/history với auth model và pending.
+18 ca tích hợp đạt, gồm file SQLite đóng/mở lại; pending chặn điều hướng và
+lịch sử chỉ refresh sau receipt+dọn queue. Chưa SDK auth thật/provider/route.
+Xem m2/WORKOUT_WORKSPACE_20261203.txt, receipt và task workspace frame cho UI.
+
+M2.1j (03/12): Antigravity đã trả panel lịch sử. Codex review tái hiện và sửa
+lỗi trùng widget key giữa các cặp ID hợp lệ; 11 panel tests PASS sau sửa.
+Xem m2/WORKOUT_HISTORY_PANEL_REVIEW_20261203.txt và receipt kiểm tra cuối.
+Chưa route/provider/auth/API hoặc nghiệm thu Android/M2.
+
+M2.1i (03/12): đã có controller lịch sử completed, scope ID bài/khoảng ngày và
+summary theo scope. Chỉ công bố PR/volume khi đủ trang; chặn kết quả cũ A-B-A,
+trang thiếu/trùng/sai snapshot. 33 tests mới dùng fake gateway; chưa API/app/UI.
+Xem m2/WORKOUT_HISTORY_20261203.txt, receipt và task UI chuyển Antigravity.
+
+M2.1h (03/12): foundation giữ nguyên hash, đã chạy 209 kiểm tra trên PostgreSQL
+17.12 cục bộ với role/claim và dữ liệu giả. Hai cluster thử nghiệm đã dừng.
+538 Flutter tests/format/analyze/Web PASS; chưa apply dev, chưa RPC/JWT/API thật.
+Review độc lập còn mở. Xem m2/WORKOUT_FOUNDATION_POSTGRES_20261203.txt và receipt.
+
+M2.1g (03/12): đã chuẩn bị đề xuất foundation SQL ngoài migrations và preflight
+metadata READ ONLY. Dashboard đã truy cập lại được: đúng noura-dev, PostgreSQL
+17.11, chưa có object Workout; đã ghi baseline policy/quyền bằng hai SELECT.
+Chưa apply/RPC/seed. Static SQL checks không thay PostgreSQL/RLS runtime proof.
+Xem m2/WORKOUT_BACKEND_FOUNDATION_20261203.txt và receipt kèm theo.
+
+M2.1f: client contract v2 đã có catalog revision và server preview/confirmation
+được bind với command; default controller yêu cầu capability server, pending
+payload2 đọc lại1 và giữ byte cũ. Chưa có server thật/HTTP adapter hoặc app wiring.
+Xem m2/WORKOUT_SERVER_PREVIEW_V2_20261202.txt và WORKOUT_BACKEND_CONTRACT_V02.txt.
+
+M2.1e: đã triển khai pending-store SQLite Workout riêng và codec version1,
+kiểm thử bằng file SQLite tạm trên host; chưa nối app và chưa chứng thực Android.
+Xem m2/WORKOUT_PENDING_STORE_20261202.txt. Hợp đồng backend v0.1 đang đề xuất,
+cần đóng warning binding/catalog freshness trước real gateway; chưa apply DB.
+
+M2.1d: thẻ bài tập của Antigravity đã qua Codex source/component review,
+không finding chặn; 8 widget tests chạy lại PASS. Full suite 499 tests và Web
+build có log thực tế, hash source khớp. Xem m2/WORKOUT_EXERCISE_CARD_REVIEW_20261202.txt.
+Chưa nghiệm thu màn Workout tích hợp, persistence/backend hoặc Android.
+
+M2.1c ngày 02/12: đã có controller độc lập cho draft/preview/confirm/pending,
+chặn gửi lặp, timeout và A→B→A; chưa nối app-auth, SQLite hay Supabase.
+Xem [báo cáo controller](m2/WORKOUT_SESSION_CONTROLLER_20261202.txt) và receipt.
+
+# M2 Workout — cập nhật 02/12/2026
+
+Đang triển khai trong clone M2 đã kiểm chứng. Q5-W1–W5 và hướng danh mục bài tập
+nhỏ đã được owner chốt; domain/model/validation/PR/volume và set-input contract
+đã có code cùng tests. Xem [báo cáo lát domain](m2/WORKOUT_DOMAIN_20261202.txt).
+M2 chưa nghiệm thu runtime: UI, API/RLS, persist/restart Android, sửa/xóa đầy đủ
+và kiểm quyền còn mở. M0/M1 giữ phạm vi Android/dev6; các mốc Progress, Review
+và AI vẫn bắt buộc. Kết quả ngày 30/11 bên dưới được giữ nguyên theo thời điểm.
+
+# Trạng thái dự án NOURA — 30/11/2026
+
+
+UI components M2.1b đã có bốn file từ Antigravity. Codex review phát hiện và sửa
+lỗi thiếu action cho trình đọc màn hình ở hai toggle; regression đã tái hiện
+before-fix và PASS after-fix. Xem [review components](m2/WORKOUT_WIDGETS_CODEX_REVIEW_20261202.txt)
+và receipt kèm theo để biết kết quả kiểm tra cuối. Chưa có màn Workout tích hợp.
+
+## Kết quả mới nhất
+
+**M0/M1 ACCEPTED_CORE_DEV_ANDROID — đã qua phản biện độc lập cuối.**
+Nutrition app chính đã search/preview-confirm/log/Today/Diary thật trên Pixel_7
+API36/APK4003/noura-dev, dùng6món gram-only được duyệt.416tests, format/analyze,
+Web/Androidbuild/source review14files PASS. A→B→A, apprestart/coldboot/update,
+exact snapshots4decimals, RLS/anon và probe replay/stale/private-source hoàn tác
+đã PASS. [Report/ma trận/giới hạn](M0_M1_NUTRITION_RUNTIME_20261130.md),
+[receipt cuối](ai/evidence/m0-m1-runtime-20261130.final.json).
+
+Hai ca backend do phản biện yêu cầu đã PASS: positive alias chỉ đúng owner và
+snapshot cũ không đổi khi sửa nguồn; explicit edit mới resnapshot theo nguồn mới.
+Probev3 và postflight hoàn tác sạch; verdict PASS_CORE_DEV_ANDROID, không finding
+chặn mốc. [Quyết định nghiệm thu](ai/evidence/m0-m1-runtime-20261130.acceptance.json).
+
+| Phần | Kết quả đúng phạm vi |
+|---|---|
+| NativeA |123.4567g→138.2715kcal exact; hiển thị138.3.1log giữ qua apprestart/coldboot/update4003 |
+| NativeB |234.5678g→262.7159kcal exact; hiển thị262.7.1log giữ qua restart; không thấy mụcA |
+| A→B→A/ngày | VềA1log138.3, không lẫnB; ngày29 có dữ liệu cũ riêng, về30 đúng |
+| Quyền/backend | SQLclaimsown1/cross0; private-source denied; anonREST401/42501; replay cùng key1row, conflict23505/stalePT409; rollback+postflight sạch |
+| Provenance | InstalledAPKhash bằng build4003; cùng chữ ký/firstInstallTime. NguồnLF/remoteCRLF được đối chiếu đúng |
+
+Q3 đã chốt ngày local365/snapshot theo Supabase, pilot riêng. Q4 dev6 đã duyệt/
+import/postflight; canonical40 giữ40reviewed/0published và nguyên hash. Không
+quyền production/publish cả40; không chờ100món để làm module khác.
+
+## Giới hạn và tiếp theo
+
+Web write chặn tới khi có durable pending store; chưa UI sửa/xóa/tạo món riêng.
+Không gây mất response thật trên native; test các lớp và backend riêng được
+ghi rõ. AC-S3, AC-S1/E1 xuyên module, ảnh, usability/performance vẫn chờ M6.
+M2Workout/M3Progress/M4Review/M5AI/M6 chưa triển khai. M0/M1 đã đóng, bàn giao
+nền cho M2 rồi M3; chuẩn bị hợp đồngQ5, không tự bỏ module/gate.
+
+Workflow/dashboard ACCEPTED riêng; auditCLI cũ BLOCKED giữ nguyên, review nguồn
+mới không biến thành runnerACCEPTED. Khung30/11/2026–28/02/2027,18–22giờ/tuần,
+2tuầnM6+1tuầnbuffer vẫn là giả định; Q1/Q2/Q5/Q6 còn mở, không hỏi lạiQ3/Q4.
+
+HEADcd3d1d0a98e88d2257e62b73ef036f1a9605cb90; nguồn bẩn được gắn hash. Giữ các
+thay đổi chưa commit/historicalsuffix/receipt cũ, kể cả probelỗi trước khi ghi.
+Có code/updateAPK/dev6import/fixtureA-B và probehoàntác trong scope được phép;
+không sửa dependencies/migration/schema/RLS/grants/canonical40/đềcương/
+workflowcontroller. Không reset/stash/stage/commit/push/PR/merge.
+
+<!-- NOURA_HISTORY_START: docs/STATUS.md -->
+<details>
+<summary>Bản trước đối chiếu phạm vi ngày 29/11/2026 — lưu nguyên văn để truy vết, không điều hành kế hoạch hiện tại</summary>
+
 # Project Status
 
 ## Nền đọc nhật ký đã kiểm tra; audit CLI còn bị chặn — 2026-11-29
@@ -779,3 +1106,5 @@ exit0. See ai/QA_WORKFLOW_V2_20261128.md and its settled evidence for exact sour
 hashes/session IDs. Earlier NEEDS_FIX/BLOCKED runs remain historical failures;
 this result accepts the bounded workflow, not Android/backend/product readiness.
 Only result documentation was finalized after the frozen-source audit.
+
+</details>

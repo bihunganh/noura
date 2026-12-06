@@ -76,12 +76,12 @@ void main() {
 
       await tester.pump(const Duration(milliseconds: 1200));
       expect(find.byKey(const Key('splash-brand')), findsOneWidget);
-      expect(find.text('Today foundation ready'), findsNothing);
+      expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
 
       final readinessCompletedAt = tester.binding.clock.now();
       lookup.complete(true);
       await tester.pumpAndSettle();
-      expect(find.text('Today foundation ready'), findsOneWidget);
+      expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
       expect(find.byKey(const Key('splash-brand')), findsNothing);
       expect(
         tester.binding.clock.now().difference(readinessCompletedAt),

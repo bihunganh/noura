@@ -1,0 +1,57 @@
+NOURA M2 — Workout workspace composition — 03/12/2026
+Scope: caller-owned, scrollable frame/editor composition, not a production route.
+
+New sources
+lib/features/workout/presentation/widgets/workout_workspace_view.dart
+test/features/workout/workout_workspace_view_test.dart
+
+API
+WorkoutWorkspaceView requires controller, catalog, exerciseLabels,
+newSessionDefaults and chooseDate. Host owns controller lifecycle/auth binding,
+authorized catalog reads and label snapshots. View owns only its UI listener and
+creation progress/error state; never disposes controller, binds auth or fetches.
+WorkoutNewSessionDefaults contains explicit date and timezoneIana, resolved by
+host synchronously on the user click (not at view construction, no UI clock).
+Application owns ID factory, UTC audit, approved date window and durable queue.
+
+Behavior
+Frame + reviewed editor share exactly the same controller. View owns scrolling;
+place under a bounded Scaffold/SafeArea, do not nest in another unbounded scroll.
+Host chooseDate is passed to editor's existing guarded chooser.
+Create only if ready/canNavigate/no unsaved changes. Duplicate clicks coalesce
+through the entire queue check; pointer/focus disabled while creating.
+A synchronous defaults callback that changes workspace context invalidates click.
+Controller swap/unmount and masked auth transitions invalidate view completion;
+underlying caller-owned controller operations still follow their own epoch guard.
+No claim that unmount cancels the caller's legitimate application operation.
+Defaults errors are redacted; failed creation produces a static recoverable
+message, which is cleared on masked auth/context changes.
+No implicit unsaved discard or automatic save/complete/demotion. Editor retains
+server preview and NEW explicit approval; history remains frame-controlled.
+
+Evidence
+8 new widget integration tests use synthetic gateway/auth/store, testing fresh
+host date/zone, editor chooser/raw title, unsaved new-session block, double-click
+with delayed queue plus A->B, redacted defaults errors/retry, synchronous callback
+logout, controller replacement/unmount, 320/390 at text1.8 and explicit save draft
+preview0writes -> approval1write -> navigation to history.
+Initial test setup needed nonconst catalog construction, explicit signed-out
+auth state, releasing gated store before awaiting rebinding, and pumping auth
+UI before finding a button. These were test setup fixes, not production findings.
+Final gates: format0, analyze0, focused8/8, full668/668, Web build0.
+Existing CupertinoIcons/Wasm dry-run notices do not fail Web build.
+Commands, source/log hashes and repo guards are in matching receipt.
+
+Limits / next integration
+Host must resolve current trusted profile date/zone and authorize catalog before
+mounting; a placeholder defaults factory/catalog is not production integration.
+No router/provider/profile-SDK binding or real gateway/RPC added. Existing domain,
+application, data, reviewed UI parts, SQL and dependencies are unchanged.
+No DB apply/catalog import, Git stage/commit/push/PR or original repository edits.
+No real JWT/PostgREST/RLS/native/Android or visual-reference acceptance.
+Independent backend review remains open. M2 remains PARTIAL.
+Nutrition, Workout, Progress, AI and Progress Review remain required.
+
+Next: profile/session-SDK lifecycle host with fail-closed catalog/date readiness;
+production gateway/RPC only through reviewed contracts and independent backend
+review. Real API/Android acceptance remains separate. No Antigravity task dispatched.

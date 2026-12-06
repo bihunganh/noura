@@ -9,14 +9,21 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
   SupabaseAuthenticationGateway(this._client);
 
   final SupabaseClient _client;
+  // The SDK replays its current auth state to every upstream subscriber.
+  // Share one subscription so late-mounted feature controllers receive only
+  // future transitions, after AuthController has consumed the initial replay.
+  late final Stream<AuthUserSession?> _sessionChanges = _client
+      .auth
+      .onAuthStateChange
+      .map((event) => _mapSession(event.session))
+      .asBroadcastStream();
 
   @override
   AuthUserSession? get currentSession =>
       _mapSession(_client.auth.currentSession);
 
   @override
-  Stream<AuthUserSession?> get sessionChanges =>
-      _client.auth.onAuthStateChange.map((event) => _mapSession(event.session));
+  Stream<AuthUserSession?> get sessionChanges => _sessionChanges;
 
   @override
   Future<SignUpOutcome> signUp({

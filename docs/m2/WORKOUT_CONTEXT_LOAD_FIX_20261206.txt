@@ -1,0 +1,137 @@
+NOURA M2 — CONTEXT LOAD TIMEOUT FIX — 06/12/2026 Asia/Saigon
+Verdict: FIXED_LOCAL_AND_BOUNDED_ANDROID_VERIFIED_REVIEW_REQUIRED.
+M2 remains PARTIAL. No owner acceptance or production activation granted.
+Workspace: C:/dev/noura-m2-workout-20261202-151651-verified
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261205-m2-context-fix
+Work/checks began05/12 and native continuation finished06/12; no source changes
+between final candidate checks/build and the06/12 native verification.
+
+1. Failure identified and limits of causal claim
+Earlier stock4008 stability attempt failed context loading in2cold boots;
+no ANR in those runs. Added opt-in payload-free tracing and reproduced a
+natural failure on diagnostic APK6685fd854a370a83a34c3489fb9a2eff169e91a00c91d65adeb82531e423dcd6.
+Repeated-load trace: binding timeout5016ms; calendarRead rejected5014ms.
+The next load succeeded. Native failure is tied to the5second load deadline,
+not to missing catalog/profile data or a confirmed calendar-contract violation.
+The underlying transport/host reason for that latency is NOT proven. The
+calendar exception was redacted; native trace does not independently classify
+every inner transport exception. Do not infer a universal network/GPU diagnosis.
+
+Code inspection found binding's single5second deadline wrapped sequential
+preference + calendar RPCs. Each HTTP attempt already has its own5second limit.
+A transient calendar read timeout was terminal with no bounded read recovery.
+Three regression cases fail on pre-fix logic: sequential binding work exceeding
+one request budget; first calendar read timeout then success; bounded retry/
+account switch. Fail-before log retained. Intermediate retry enum compilation
+error retained in regression-after.log; corrected run regression-after2.log
+passes83focused tests. Do not count intermediate failure as a final pass.
+
+2. Changes
+- Context loader composite binding budget is requestTimeout*3:1preference read
+  plus at most2calendar attempts. Individual HTTP5second limits are unchanged.
+  Host retains its independent15second context-load bound (not a claim the
+  entire startup including clearing/workspace is limited to15seconds).
+- Calendar reader retries ONLY one TimeoutException on read_workout_calendar.
+  Each attempt uses a fresh client/nonce and checks the current captured lease.
+  First client is disposed before the next attempt. HTTP rejection, malformed
+  witness, stale nonce, owner/zone mismatch and session change remain failures.
+- Settings/save/confirmation RPCs are unchanged and never automatically retried.
+  No token swap, fallback date/timezone, relaxed witness/RLS/snapshot checks.
+- Closed step/outcome enums + elapsed milliseconds provide debug-only tracing,
+  enabled explicitly by NOURA_WORKOUT_DIAGNOSTICS in this DEV APK. No error
+  strings, credentials, identifiers, command bodies or confirmations reach it.
+  Throwing diagnostic sink cannot override action result/failure (unit tested).
+  Normal builds default to diagnostics off; release logging is compile-gated off.
+- Calendar resolver/host only gain trace observations; calendar/lease guards
+  remain intact. Main/dev activation policy, UI/domain/SQL/dependencies unchanged.
+
+Modified existing code/test files(6):
+lib/features/workout/data/supabase_workout_host_context_loader.dart
+lib/features/workout/data/supabase_workout_host_controller.dart
+lib/features/workout/data/supabase_workout_timezone_gateway.dart
+lib/features/workout/data/workout_calendar_resolver.dart
+test/features/workout/supabase_workout_host_context_loader_test.dart
+test/features/workout/supabase_workout_timezone_gateway_test.dart
+New files(2):
+lib/features/workout/data/workout_load_trace.dart
+test/features/workout/workout_load_trace_test.dart
+Exact8source hashes in candidate-source.json and delivery receipt.
+
+3. Candidate checks
+Final candidate: format216files/0changed, analyze0issues, Flutter898PASS with
+2real-runtime opt-in skips, Web build exit0, debug APK build exit0.
+17SQL-wire fixture cases enabled; not a fresh140PG or separate signedJWT55run.
+Python11PASS additionally captured06/12. Existing SDK XML/font/update warnings
+were not addressed by upgrading dependencies/tooling. No native Flutter test/
+drive installer used. Tests preserve HTTP503/no-mutation-retry behavior and
+reject account change; synthetic timeout recovery was measured via local HTTP.
+No forced timeout recovery was injected into the fixed native APK; successful
+native runs alone do not prove every fault branch. No code changes after build.
+
+4. APK and bounded native verification
+Fixed APK SHA256:
+d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142
+Package com.example.noura.workoutdev, debug4008, main_workout_dev.dart,
+exact noura-dev/public client config, existing approvedA SDK session.
+VersionCode4008 is reused; distinguish OLD product, diagnostic and FIXED APKs
+by exact hash. Old APK artifacts/receipts preserved; same number is not equality.
+Guarded installer verified package/hash before direct adb install-r, no downgrade,
+uninstall/clear/fallback. Normal4003 metadata checked across both DEV updates.
+Final installed APK hash matches FIXED artifact. No app-private data extraction.
+
+Pixel_7 hostGPU, no snapshot load/save, headless/noaudio. fixed1 was first cold
+app launch after installing the fix WITHIN that boot; supplementary evidence.
+Three subsequent OS cold boots with fix ALREADY installed: fixed2,fixed3,fixed4.
+Each restored SDK session, loaded history without manual Retry, created a local
+bench draft, entered80kg/8reps, explicitly discarded via dialog and returned to
+loaded history. Last-ANR checks: no ANR since each boot. Host/guest memory and
+renderer logs retained; these are bounded flows, not a benchmark/universal fix.
+Baseline history4415.00 in fixed1/2/3; fixed4 history5055.00 because the one
+new approved DEV fixture below had already been saved. No extra save in fixed4.
+
+Automation limitations retained, not classified as product defects:
+initial bench display-label mismatch fixed to visible stable exerciseID;
+startup uiautomator null-root stopped BEFORE clicks, fresh-tree polling used;
+fixed3 history assertion occurred during loading, later read-only settled tree/
+screenshot completed verification; history does not show title, so reopen was
+corrected to visible stable sessionID. No clean-run claim for all runner exits.
+No business Retry was pressed in fixed2/3/4. Post-install fixed1 resumed its
+local input flow after selector correction within the same boot.
+
+5. Fresh native preview / explicit confirm / save / reopen
+Created one NEW test fixture, not edits to prior sessions:
+Title M2 context fix 20261206 80x8
+Session9a4e9f9c-56cf-4fc2-9963-b89eaf44cc12
+Command b769c8e9-0187-4de5-9e90-d00c89f7ee70
+Preview429d5c30-f99f-4b67-bfd7-f97d262c1bb9, expected_version0,target completed.
+Before confirmation: native dialog displayed1performed working set and640.00;
+preview IDs/expiry journaled via read-only metadata, no proof/token read.
+One explicit confirm click, journal written BEFORE click; no automatic resend.
+Receipt created03:29:42UTC06/12. New sessionv1, exact80kg/8reps/working/performed.
+Returned through profile/Workout/history and reopened the VISIBLE stable session
+ID, verifying80.00kg/8reps in editor. History3completed/10working/5055.00.
+This single-exercise regression is NOT a fresh full2exercise AC-W1 suite.
+
+Read-only server postflight:6sessions/9entries/16sets/13previews/10receipts/
+2preferences. Core remainsv4; new fixturev1. All5prior session,8entry,15set
+row fingerprints unchanged. No SQL mutation/schema/seed/Auth policy change,
+cleanup or test-data deletion. New fixture is intentionally retained.
+Admin SELECT corroborates this exact fixture; it is not fresh cross-owner RLS
+acceptance. SDK UI save is real, not fake JWT/harness receipt.
+
+6. Preservation / handoff status
+Original C:/dev/noura398intake files still match; both repos HEAD/branch/index
+semantics unchanged, staged0. No stage/commit/push/PR/checkout/reset/stash.
+Baseline existing files changed only6code/tests plus3progress docs after checks;
+all other preexisting files/historical reports/receipts remain unchanged.
+Normal4003 metadata matches its pre-install baseline at final postflight;
+only runtime signature-object handle ignored, signer content retained.
+This does NOT repair historical D3 uninstall or prove full private-byte parity.
+No old checkpoint was loaded/restored; only own emulators stopped gracefully.
+
+Context timeout fix is ready for non-author source/runtime evidence review.
+G3 has new bounded stability evidence; old software-renderer ANR root cause
+is still unknown. G2 incident disposition, coverage/scope and genuine reviewer
+independence remain open. No owner acceptance inferred. Normal/production gate
+unchanged; no M3/Progress/AI/Progress Review scope removed or silently waived.
+See WORKOUT_CONTEXT_LOAD_FIX_REVIEW_REQUEST_20261206.txt for manual handoff.

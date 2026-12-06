@@ -1,0 +1,139 @@
+NOURA M2.1w — product configuration, complete reads and runtime readiness
+04/12/2026 Asia/Saigon — M2 PARTIAL, LOCAL READ/WIRING ONLY
+
+Workspace C:\dev\noura-m2-workout-20261202-151651-verified
+Branch feat/ai-workflow-v2, HEAD cd3d1d0a98e88d2257e62b73ef036f1a9605cb90.
+Intake rechecked:17 hashes in the prior calendar receipt matched before editing;
+both indexes had0 staged paths. Source/index/original guards and final commands,
+logs, source hashes and APK provenance are in the matching receipt.
+
+1. Product configuration — implemented, real backend acceptance pending
+main.dart supplies the existing validated public Supabase config to Workout.
+Provider factories join the real SDK session source, isolated read adapter,
+timezone/calendar services, protected context loader, server-confirmation-required
+editor, history controller and app-scope Android SQLite queue. Missing config
+short-circuits without initializing SDK/auth or installing a fake store. The
+queue is not disposed on route/settings transitions; no Nutrition database opens.
+Web has no durable Workout write capability and no in-memory production fallback.
+
+/workout and /workout/settings join the existing protected-route/auth bootstrap
+rules. Profile adds a Tập luyện action while preserving its sign-out action and
+existing navigation destinations. Startup creates no Workout request until a
+Workout entry is observed. Locked/incomplete auth cannot enter either route.
+Back navigation is blocked while draft edits or pending commands need resolution;
+the page explains how to discard edits or resolve pending. Account logout still
+masks data through the existing SDK/auth binding.
+
+Settings is accessible independently of a ready Workout host. The server returns
+the allowed pg_timezone_names IANA identifiers; labels display those exact IDs,
+without invented UTC offsets or an automatically selected Vietnam/device default.
+Saving the account default remains an explicit settings action using CAS and
+reconciliation. It does not rewrite an existing draft or historical session.
+After first setup an unavailable host can be retried explicitly.
+
+The production date chooser captures the exact draft/controller/session, refreshes
+calendar in that draft's stored timezone, exposes today..today-365 inclusive and
+an unchanged retained historical date, and refreshes again after selection.
+It reads civil year/month/day fields, never converts device midnight to UTC.
+Changes during async work invalidate the result; server midnight/lease expiry
+does not fall back to device time. Existing editor guards remain in force.
+
+2. Session/history gateway — reads implemented; writer still unavailable
+New proposal supabase/proposals/20261204000300_workout_reads.sql is OUTSIDE
+migrations and NOT APPLIED. It depends on the foundation/preferences proposals.
+No catalog seed, table DML, security-definer function or expanded table grant.
+Both public functions are SECURITY INVOKER with empty search_path and explicit
+REVOKE PUBLIC/anon before authenticated EXECUTE. Profile gate and auth.uid owner
+predicates supplement existing table RLS; the API accepts no caller owner.
+
+read_workout_snapshot(uuid,date,date,text,uuid) takes nullable session_id, paired
+history dates, optional exercise ID and a required nonce. A specific session can
+be draft/completed; history is completed only. Exercise filtering uses EXISTS:
+all exercises/sets remain in a matching session. Foreign/missing ID produces an
+empty snapshot; the load adapter fails closed instead of inventing an empty draft.
+History is ordered date DESC, server created_at DESC, session ID ASC. Entry/set
+arrays use stored positions. Display name, catalog revision and audit timestamps
+come from storage; retired/renamed current catalog never relabels old entries.
+
+One SQL statement selects/counts/aggregates ALL nested data with one MVCC snapshot.
+At1001 sessions it raises54000; there is no first-page summary or hidden child
+pagination. The JSON aggregate is a scalar RPC response, not Data API row paging.
+Nested load uses fixed-two-place decimal strings; draft null inputs are retained.
+This is a bounded complete-snapshot design, not an unbounded history service;
+larger histories must narrow scope or use a later reviewed snapshot protocol.
+
+Wire response: protocol_version=noura-workout-read-v1, owner_id, request_nonce,
+session_id, scope{status:completed,from,to,exercise_id}, total_sessions, sessions.
+Each saved row has owner_id,version,status,created_at,draft. Draft/entry/set JSON
+matches WorkoutSessionDraft.toJson with a required stored catalog_version.
+read_workout_timezone_options() returns noura-workout-zones-v1, owner_id and zones;
+requires complete authenticated profile and excludes posix/right/abbreviation IDs.
+
+SupabaseWorkoutReadGateway uses an isolated SDK REST client with captured bearer,
+no retry, request timeout and lease validation before/after transport. It checks
+protocol/nonce/owner/scope/count, types/bounds, UTC audit/date, decimal exactness,
+catalog revision, complete completed sets, stable order and duplicate IDs before
+publishing. A complete snapshot is sliced locally; max2 cached snapshots, at most
+1minute with monotonic time, identity/scope bound, cleared on SDK source changes.
+No raw errors, token, caller-selectable owner or private receipt is rendered.
+Nonce and echoed metadata are binding checks, NOT evidence of JWT verification.
+
+Writer limitation is explicit: preview/save/saveConfirmed perform NO HTTP write.
+Both production Save Draft and Complete buttons are disabled; local edits and
+discard still work. Availability changes invalidate owned dialogs/stale callbacks.
+The adapter never throws a false known-not-applied remote rejection that would
+clear an older pending command. Durable legacy/ambiguous rows remain preserved.
+Concrete RPC preview/confirm-execute and receipt reconciliation are still required;
+the confirmed interface alone is not a deployed or functional write capability.
+
+3. Actual API and Android readiness — partial evidence, acceptance BLOCKED
+At2026-12-04T02:32:40.661272Z read-only metadata on noura-dev,
+wuhxwgbhioooibquvbrt, PostgreSQL17.11:0 public Workout tables and0 targeted Workout
+RPCs;11 public baseline tables,11 with RLS. No real account/user rows were read.
+At02:39:07Z two public-key anonymous HTTP readiness probes returned404/PGRST202
+for read_workout_snapshot and read_workout_timezone_options. This confirms missing
+backend, not successful anonymous denial or A/B JWT/RLS isolation. No remote write,
+DB apply, catalog provisioning, token extraction or authentication recovery.
+
+Existing SDK C:\Android\Sdk has android-36/build-tools36 and Pixel_7 plus
+Noura_B_Smoke_20261030 AVD definitions. No device was connected in adb inventory.
+Android compilation uses the installed SDK; no tooling/dependencies were upgraded.
+Final debug APK build4004 uses main.dart and external public-only noura-dev config;
+see receipt for exact artifact/hash, command, timing and source provenance.
+No APK install/update, emulator data reset, real-account sign-in or M0/M1 data
+replacement was performed. Build is compile/package evidence only: native queue
+restart, A/B auth, actual writes and AC-W1–W3 remain untested for M2.
+
+Verification
+36 new Flutter tests:24 SDK/loopback HTTP adapter tests,6 product wiring/date
+picker tests,6 protected routing/bootstrap cases. Focused62/62 and full825/825
+PASS; final format/analyze/Web/Android gate results and log hashes are authoritative
+in receipt. Existing editor regression tests retained; no tests removed.
+38 PostgreSQL17.12 checks use a fresh loopback-only disposable cluster, simulated
+auth roles/claims and synthetic fixtures. They cover grants/profile/owner, foreign
+ID, nonce, nested exact data, stored audit/revision, dates/filter/order, >1000
+failure, preserved Nutrition/Workout sentinels and reapply guard. Cluster stopped.
+These checks are not real Supabase Auth, JWT, PostgREST or independent review.
+
+Initial verification found a Dart test helper declaration-order compile error and
+brace-style lints; fixed in the affected test/source before final gates. Earlier
+Android compile without public configuration is not the final configured artifact.
+Existing Java native-access/SDK XML and CupertinoIcons/Wasm notices are logged;
+successful build exits do not imply those tools were upgraded or runtime accepted.
+
+Next concrete gate
+WORKOUT_READS_REVIEW_REQUEST_20261204.txt bundles the four SQL proposals and source
+review scope. A separate Codex review is still pending. The user relays tasks and
+results manually; nothing was sent to Antigravity or another chat automatically.
+Antigravity specializes in Flutter UI; Codex owns business/contracts/data/rights,
+integration, review and acceptance. Do not mark this packet as review PASS.
+Finish/review the protected writer and legacy receipt reconciliation; review exact
+catalog members/bases; only then present exact hashes and a dev apply/test/cleanup
+plan for separate approval. Actual A/B/anon JWT/PostgREST and Android AC-W1–W3
+follow that approved deployment. Four unapplied proposals are not an apply request.
+Nutrition, Workout, Progress, AI and Progress Review remain in project scope.
+
+Documentation consulted for SDK RPC/resource aggregation:
+https://supabase.com/changelog.md
+https://supabase.com/docs/reference/dart/rpc
+https://docs.postgrest.org/en/stable/references/api/resource_embedding.html

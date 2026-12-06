@@ -1,0 +1,97 @@
+NOURA M2 — server IANA calendar and bounded client resolver — 04/12/2026
+Scope: read-only SQL proposal, SDK transport, date witness and caller hooks.
+M2 PARTIAL; no remote apply or live API/RLS/native acceptance.
+
+New implementation
+supabase/proposals/20261204000200_workout_calendar.sql
+lib/features/workout/application/workout_calendar.dart
+lib/features/workout/data/workout_calendar_resolver.dart
+Extended existing timezone RPC adapter, provider/date dependencies, connected host
+creation and workspace preview refresh hook. Added calendar tests/local PG runner.
+Existing foundation and timezone preference SQL are unchanged.
+
+Server contract
+read_workout_calendar(p_timezone_iana text,p_request_nonce uuid) has no owner or
+client-clock input. Public wrapper SECURITY INVOKER; narrow private read helper
+SECURITY DEFINER with explicit auth.uid/complete-profile check and empty path.
+Time source statement_timestamp; conversions use installed PostgreSQL IANA tzdata.
+Pure calendar_window(zone,instant) is private/owner-only for deterministic tests;
+authenticated/anon cannot request a chosen server instant. No table writes.
+Response version noura-workout-calendar-v1, owner, exact zone, today, issued_at,
+valid_until and exact echoed request nonce. New secure random UUID per SDK request
+rejects old cached/replayed JSON even without assuming device/server clocks agree.
+No change to existing preference-helper ACLs; no seed or updates to saved sessions.
+
+Date-window algorithm and limits
+At most300 UTC whole-second points over the next<=5minutes are checked. End
+witness BEFORE first changed local date, starting from current partial second.
+IANA/tzdata offsets/transitions/civil boundaries use whole-second resolution;
+PostgreSQL does not implement leap seconds. Never assume a day lasts24hours or
+that casting ambiguous midnight picks its first occurrence. This covers repeated
+midnight and dateline/skipped dates within the bounded interval. Constant work
+bound; production performance not measured. Database tzdata version must be
+reviewed at deployment, not assumed identical to this local17.12 installation.
+
+SDK/client witness
+Isolated pinned-token RPC, no implicit retry, static failure text. Verify protocol,
+owner/zone/nonce, explicit UTC timestamps, exact calendar date and0<duration<=5min.
+Resolver starts monotonic and UTC-wall elapsed measurement BEFORE request; whole
+round trip consumes validity, rejecting already-expired responses. It never
+compares device calendar date to server date or infers offsets. Expiry is strict
+at boundary. Backwards clocks, >2second wall/monotonic disagreement (including
+suspension), expired original lease or identity rotation reject cache use. The
+wall reading is only an interval/discontinuity check, not a date source.
+Latest request per zone wins; an older response/error cannot evict a newer value.
+Unknown/expired/failed sample has no UTC/device/stale fallback. Dispose detaches
+source listener and stops local watch; shared SDK/client stays caller-owned.
+This witness is only a synchronous client-validation hint, NOT server write
+permission, revocation proof, or an executor substitute. Server preview/execution
+must independently validate date/zone/owner/current permissions.
+
+Integration
+Concrete timezone gateway also implements calendar gateway. Providers derive
+calendar service/date resolver when configured; no gateway => no date fallback.
+Connected creation refreshes account default + server calendar before creating.
+Dependency scope compares (gateway,resolver) by value, invalidating changed
+providers without cancelling merely because an equivalent record was rebuilt.
+Context-loader configuration must use resolver.accountBinding +todayForTimezone.
+Session controller must use the SAME resolver.todayForTimezone; workspace must
+supply refreshCalendar: resolver.refreshForIdentity for async refresh before local
+preview/server preview. Hook validates unchanged identity/draft/tab after await;
+network failure/intervening edits leave buffer intact and send no server preview.
+Date chooser must refresh the stored draft's zone before applying changes; no
+automatic rewriting of existing date/zone is installed. No product route/startup
+configuration is added by this slice.
+
+Regression fixed
+Calendar lookup can synchronously discover auth expiry. A new test invalidates
+session inside today callback: old preview catch resurrected invalid/old-draft
+state after activate(null), expected locked. Failed before, passes after binding
+preview to generation/identity/draft/persisted snapshot before publishing success
+or error (also guards injected ID factory). No claim of real UI/JWT/RLS leak.
+
+Evidence
+48 PostgreSQL17.12 checks in disposable loopback cluster: permission/prerequisite/
+profile/nonce constraints, server statement time, private chosen-time helper denial,
+Vietnam/Tokyo/UTC midnight, New York DST, Havana repeated midnight, Lord Howe half-
+hour shift, Apia skipped date; every returned interval sampled for constant local
+date. Workout/Nutrition synthetic sentinels unchanged, preference APIs preserved.
+Cluster stopped; auth roles/claims simulated, no real Supabase/JWT proof.
+Dart tests cover missing/expired cache, request RTT, backwards/forward/sleep clocks,
+stale/concurrent refreshes, session rotation, disposal, malformed lifetimes,
+preview refresh/failure/edit guards, nonce/owner/zone/version/date/UTC validation,
+no retry, and existing connected creation/settings pipeline. Final counts and
+source/log hashes are in matching receipt. Final gates: focused56/56, full789/789
+(25new tests), format0, analyze0, Web build0, PostgreSQL48/48/stopped.
+Existing CupertinoIcons/Wasm notices remain nonblocking. Web build covers the
+current main app, not real calendar API or product-route execution.
+No dependencies/tooling upgraded.
+
+Remaining
+Independent backend review of foundation/preference/calendar proposals; configured
+calendar/context/workspace factories, date chooser, protected session/history
+adapters, reviewed options/route/startup and actual API/JWT/RLS/Android tests.
+No DB apply/seed, Git stage/commit/push/PR, original repo edits or automatic
+Antigravity dispatch. Nutrition, Workout, Progress, AI and Progress Review retained.
+References checked: https://supabase.com/changelog.md and
+https://www.postgresql.org/docs/17/functions-datetime.html .

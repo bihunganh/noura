@@ -1,0 +1,26 @@
+[
+  {
+    "exit_code": 0,
+    "name": "format"
+  },
+  {
+    "exit_code": 0,
+    "name": "analyze"
+  },
+  {
+    "exit_code": 0,
+    "name": "tests"
+  },
+  {
+    "exit_code": 0,
+    "name": "web-build"
+  },
+  {
+    "exit_code": 0,
+    "name": "android-build"
+  },
+  {
+    "exit_code": 0,
+    "name": "diff-check"
+  }
+]

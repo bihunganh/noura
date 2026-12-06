@@ -1,0 +1,115 @@
+NOURA M2 — D2/D3 RUNTIME START + ACCOUNT PREFLIGHT — 04/12/2026
+STATUS: D2_PARTIAL_AUTH_REQUIRED; D3_PENDING_D2; M2_PARTIAL
+Owner approval D2/D3: received, not waiting for permission again.
+
+1. Scope and actual progress
+Owner: "ok duyệt D2/D3 tiếp tục triển khai" after independent D1 postflight PASS.
+Target remains noura-dev/wuhxwgbhioooibquvbrt. Test timezone explicitly chosen:
+Asia/Ho_Chi_Minh. Original C:/dev/noura and accepted Android4003 preserved.
+D2 authenticated business writes require normal SDK login, complete profiles and
+immutable project+two distinct UID+run binding. D3 depends on a passing bounded
+D2 and reviewed DEV/account activation. Global product write provider remainsfalse.
+
+2. Checks actually run
+- Verified19 input hashes of the D1 independent receipt/report.
+- Fresh before/after metadata SELECT:13 migrations,22body definitions/catalog
+  unchanged; exercises4/bases4, sessions/entries/sets/previews/receipts/preferences0.
+- Real Data API anon matrix13/13 denied401/42501:5public table SELECT limit0 and
+ 8public RPCs (including set-default, preview, execute and lookup). No user JWT,
+  no synthetic claims. Permission-denied POSTs did not create business metadata.
+- Normal Dart SDK auth preflight used supplied login in process environment only.
+  First A attempt failed before profile/Workout access. One diagnostic rerun
+  confirmed AuthApiException400/invalid_credentials. No further A password retry,
+  no B login attempt. Typed code/status retained; no SDK error text/headers/tokens.
+  Temporary credential env vars removed in finally. Credentials never written
+  to source/config/collector/binding/report/log; do not record them in future.
+- Owner initially selected two new test accounts, then could not access email
+  and explicitly requested checking existing Supabase Authentication accounts.
+  Read only id/email/email_confirmed/created metadata:5accounts,4confirmed;
+  the supplied A/B addresses already exist and are confirmed. No password hashes,
+  tokens, auth.sessions rows or Auth settings read/changed. An existing confirmed
+  email does not establish correct password or complete profile readiness.
+- Pixel_7 booted headless using existing Android tooling. emulator-5554 reports
+  package com.example.noura/version4003, unchanged install/update/signature fields.
+  No APK built/installed, uninstall/data clear, app-private DB/token extraction
+  or old app launch/test write. Package metadata is not a full app-data backup.
+
+3. Local implementation prepared
+New read-only utility lib/main_workout_runtime.dart uses separate SupabaseClient
+instances with in-memory credentials, normal getUser verification and owner-scoped
+profile checks. No singleton/product provider override or Workout write API call.
+It refuses other projects, non-debug/non-Web usage, missing run UUID, duplicate
+owners or missing test-account confirmation. Choice Asia/Ho_Chi_Minh is explicit
+for this run, not an app/device fallback. Password inputs clear after each attempt.
+The browser utility was visually inspected: correct dev target/timezone and
+sign-in/confirm disabled before explicit account confirmation. No visual fidelity
+claim against product references; it is a test utility, not Antigravity product UI.
+
+lib/dev/workout_runtime_binding.dart serializes only project/run/purpose/A/B UIDs/
+timezone/explicit test-purpose confirmation. It is LOCAL scope, never JWT authority.
+Server-side authorization remains unchanged. Account scope is immutable per run.
+
+Loopback binding collector on127.0.0.1:8895 accepts only exact noncredential JSON
+shape from the approved local origin. Unknown/credential fields, wrong target,
+run/zone, duplicate identities and replacing a frozen pair are rejected. File path
+is operator-supplied, never taken from the request. Client tokens/passwords never
+reach the sink. Local Origin checks do not turn this file into server auth proof;
+subsequent runtime must compare actual SDK identities with the frozen UID pair.
+
+Opt-in real SDK auth preflight test skips unless explicit runtime approval/env
+is present. It performs no Workout writes or profile creation. Normal signup/
+onboarding/email verification must be completed through the application.
+No Auth Admin, auth.users INSERT, fake session seeding, password reset or automatic
+email-confirm bypass was used. No disposable-account assumption is made for
+other existing users; select and bind the test pair before any Workout mutation.
+
+4. Validation
+-9focused Flutter binding tests PASS; collector4Python tests PASS.
+-Required checks fresh: format0 (203existing+new source files checked), analyze0,
+ full887PASS with1opt-in real-auth test skipped in the broad suite; Webbuild0.
+ Full suite includes retained local SQL fixture, not actual remote business writes.
+-The opt-in REAL auth attempt FAILED as recorded above; do not erase that failure
+ or call887tests a D2 JWT acceptance. Skip exists to stop ordinary test invocations
+ from doing live login without explicit credentials/scope.
+-5SQL,8local migration files, pubspec/lock, production main and default gate remain
+ unchanged. Only3progress docs updated plus new isolated utilities/tests/report.
+ No Git stage/commit/push/PR/reset/stash/checkout or dependency upgrades.
+
+5. Continuing work and missing dependency
+Registration/login app is served locally on127.0.0.1:8896 against the exact DEV
+project; product save gate remainsOFF. Separate binding utility:127.0.0.1:8894.
+Use normal sign-in for a confirmed existing account whose password is known,
+or normal signup/OTP for owned emails when mailbox access is available. Never
+recover credentials from DB or silently change/reset another account to unblock.
+
+After two successful logins: confirm dedicated test purpose, record immutable
+project/UID/run binding and before-state, then prepare/review actual D2 adapter/
+controller matrix and durable command journal before Workout writes. Current
+preparation implements account binding/preflight, not the entire authenticated
+D2 mutation harness. Continue D2 isolation/replay/race/warnings/date/refresh/revoke
+checks with actual signed JWTs, preserve pending on ambiguity, then review exact
+DEV/account activation and source-bound Android build/install for D3 AC-W1–W3/
+native queue restart. Do not skip these steps because D2/D3 approval exists.
+
+Do not reset/seed/delete existing user data, reuse unresolved command keys, change
+Nutrition/account contracts, or install over4003 before concrete source/device/
+account preservation checks. No automatic cleanup of previews/receipts or pending.
+Nutrition,Workout,Progress,AI and Progress Review stay in scope; M2 PARTIAL.
+
+No PASS_D2/PASS_D3/PASS_M2 or production activation is granted by this receipt.
+Current actual blocker: a successful normal login and explicitly selected UID pair.
+
+COMMAND/LOG BINDINGS
+
+format C:/flutter/bin/dart.bat format --output=none --set-exit-if-changed .
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-m2-d2-d3-runtime\format.log
+SHA256 40b5d3285b2eb2b2ae844c361c25765d1e5b732cae3c2af63dd8bfcd5afd6bcd
+analyze C:/flutter/bin/flutter.bat analyze --no-pub
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-m2-d2-d3-runtime\analyze.log
+SHA256 0e31dd9e3068a1fa63284421f670bb172b8a690ee6a37fea32788a5bc4d409d3
+full_tests C:/flutter/bin/flutter.bat test --no-pub --reporter expanded
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-m2-d2-d3-runtime\full_tests.log
+SHA256 32bc6bfd887dbd49fc319b67c8b1723a5661c790a95d529559c5184f8e19d738
+web C:/flutter/bin/flutter.bat build web --no-pub
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-m2-d2-d3-runtime\web.log
+SHA256 6c0b0c28646aa170de4072097a6b9d5d07fc3524dd849924953c098d49a556c1
