@@ -1,0 +1,275 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "gprs/report.schema.json",
+    "title": "GPRS reports/week-XX/report.yaml",
+    "type": "object",
+    "required": [
+        "schema_version",
+        "project_id",
+        "week",
+        "report",
+        "tasks",
+        "declaration"
+    ],
+    "properties": {
+        "schema_version": {
+            "type": "string",
+            "enum": [
+                "1.0"
+            ]
+        },
+        "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+        },
+        "week": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+        },
+        "draft": {
+            "type": "boolean"
+        },
+        "period": {
+            "type": "object",
+            "properties": {
+                "start": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10,
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "end": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10,
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "phase": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                }
+            }
+        },
+        "retrospective": {
+            "type": "object",
+            "required": [
+                "written_at",
+                "reason"
+            ],
+            "properties": {
+                "written_at": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10,
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                },
+                "sources": {
+                    "type": "array",
+                    "maxItems": 30,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                    }
+                }
+            }
+        },
+        "report": {
+            "type": "object",
+            "required": [
+                "summary"
+            ],
+            "properties": {
+                "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                }
+            }
+        },
+        "tasks": {
+            "type": "array",
+            "maxItems": 60,
+            "items": {
+                "type": "object",
+                "required": [
+                    "task_id",
+                    "status",
+                    "self_reported_progress"
+                ],
+                "properties": {
+                    "task_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20,
+                        "pattern": "^W[0-9]{2}-[TS][0-9]{2}$"
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "not_started",
+                            "in_progress",
+                            "completed",
+                            "blocked"
+                        ]
+                    },
+                    "self_reported_progress": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                    },
+                    "result": {
+                        "type": "object",
+                        "properties": {
+                            "description": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 4000
+                            },
+                            "metrics": {
+                                "type": "object",
+                                "maxProperties": 50,
+                                "additionalProperties": {
+                                    "oneOf": [
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "value",
+                                                "unit"
+                                            ],
+                                            "properties": {
+                                                "value": {
+                                                    "type": "number"
+                                                },
+                                                "unit": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 30
+                                                }
+                                            },
+                                            "additionalProperties": false
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "evidence_ids": {
+                        "type": "array",
+                        "maxItems": 50,
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 20,
+                            "pattern": "^E-W[0-9]{2}-[0-9]{3}$"
+                        }
+                    }
+                }
+            }
+        },
+        "learning": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+                "type": "object",
+                "required": [
+                    "topic"
+                ],
+                "properties": {
+                    "topic": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                    },
+                    "application": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                    }
+                }
+            }
+        },
+        "blockers": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+                "type": "object",
+                "required": [
+                    "description",
+                    "support_required"
+                ],
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                    },
+                    "attempted_solution": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                    },
+                    "support_required": {
+                        "type": "boolean"
+                    }
+                }
+            }
+        },
+        "ai_usage": {
+            "type": "object",
+            "properties": {
+                "log_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "^ai-logs/week-[0-9]{2}\\.yaml$"
+                }
+            }
+        },
+        "next_week": {
+            "type": "object",
+            "properties": {
+                "proposed_tasks": {
+                    "type": "array",
+                    "maxItems": 30,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                    }
+                }
+            }
+        },
+        "declaration": {
+            "type": "object",
+            "required": [
+                "evidence_is_authentic",
+                "ai_usage_disclosed"
+            ],
+            "properties": {
+                "evidence_is_authentic": {
+                    "type": "boolean"
+                },
+                "ai_usage_disclosed": {
+                    "type": "boolean"
+                }
+            }
+        }
+    }
+}

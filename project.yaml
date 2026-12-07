@@ -24,4 +24,4 @@ assessment:
 resources:
   setup_guide: README.md
   architecture: docs/ARCHITECTURE.md
-  mvp_scope: docs/THESIS_SCOPE_V2.md
+  mvp_scope: docs/mvp-scope.md

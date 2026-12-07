@@ -1,0 +1,117 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "gprs/ai-log.schema.json",
+    "title": "GPRS ai-logs/week-XX.yaml",
+    "type": "object",
+    "required": [
+        "schema_version",
+        "week",
+        "sessions"
+    ],
+    "properties": {
+        "schema_version": {
+            "type": "string",
+            "enum": [
+                "1.0"
+            ]
+        },
+        "week": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+        },
+        "sessions": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "date",
+                    "tool",
+                    "purpose",
+                    "assistance_type",
+                    "contribution_summary",
+                    "student_verification"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20,
+                        "pattern": "^AI-W[0-9]{2}-[0-9]{3}$"
+                    },
+                    "date": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 10,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    },
+                    "tool": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "purpose": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                    },
+                    "task_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20,
+                        "pattern": "^W[0-9]{2}-[TS][0-9]{2}$"
+                    },
+                    "affected_files": {
+                        "type": "array",
+                        "maxItems": 100,
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 255
+                        }
+                    },
+                    "assistance_type": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 13,
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "explanation",
+                                "brainstorming",
+                                "debugging",
+                                "code_generation",
+                                "code_review",
+                                "refactoring",
+                                "testing",
+                                "documentation",
+                                "writing",
+                                "translation",
+                                "data_analysis",
+                                "research",
+                                "other"
+                            ]
+                        }
+                    },
+                    "contribution_summary": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                    },
+                    "student_verification": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 30,
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
