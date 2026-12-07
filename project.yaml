@@ -7,6 +7,7 @@ project:
 student:
   github_username: bihunganh
 repository:
+  default_branch: master
   source_directory: lib
 schedule:
   total_weeks: 14
