@@ -1,3 +1,56 @@
+# NOURA — hồ sơ MVP và hướng dẫn kiểm chứng
+
+NOURA là đồ án ứng dụng di động Flutter theo dõi dinh dưỡng, tập luyện và tiến trình thể chất, với hướng Progress Review/AI tích hợp. Hồ sơ cập nhật09/12/2026; các mốc đạt dưới đây chỉ áp dụng phạm vi DEV được ghi trong receipt, không phải nghiệm thu toàn MVP của GVHD.
+
+## Xem gói minh chứng
+
+- [Tình trạng sáu mục MVP](docs/MVP_EVIDENCE_STATUS_20261209.md).
+- [Bảng đối chiếu đề cương](docs/proposal-compliance.md).
+- [Kịch bản demo và phần video còn thiếu](defense/demo-script.md).
+- [Bảng số đo](evidence/mvp/results/README.md), [CSV snapshot](evidence/mvp/results/nutrition-snapshot-check.csv), [CSV test](evidence/mvp/results/test-summary.csv).
+- [Dữ liệu thử và provenance](evidence/mvp/data/README.md), [ảnh giao diện](evidence/mvp/screenshots/), [log kiểm tra](evidence/mvp/logs/).
+- [Báo cáo tuần1–10](reports/); tuần10 có bổ sung hồi cố ngày09/12 từ receipt M2 ngày06/12.
+
+M0/M1 đã đạt core Android DEV; M2 đã đạt bounded Android DEV trên app/entrypoint riêng. M3 vẫn PARTIAL, chưa nghiệm thu ảnh/native; Review và AI sản phẩm chưa có nghiệm thu. **Chưa có một video demo thật hoặc APK được nghiệm thu chạy end-to-end toàn phạm vi.** Full Flutter M3 ngày09/12 ghi1404PASS/25SKIP/1FAIL; file đó chạy riêng31PASS. Không bỏ kết quả FAIL khi công bố.
+
+## Tái lập bảng kết quả và kiểm tra báo cáo
+
+```powershell
+python scripts/reproduce_results.py
+python scripts/reproduce_results.py --check
+python -m pip install pyyaml jsonschema
+python scripts/validate_submission.py --reports
+```
+
+Hai lệnh đầu không cần mạng hay secret; tính lại bảng đối chiếu từ các input/quan sát đã lưu và kiểm SHA256. Chúng không chạy lại Android/Supabase hoặc đo hiệu năng mới. Workflow GitHub `Validate report and evidence` kiểm schema và khả năng tái lập CSV; không phải CI nghiệm thu ứng dụng Flutter.
+
+## Chạy source đúng phiên bản
+
+Nhánh `master` hiện phục vụ hồ sơ báo cáo và source nền cũ; chưa đồng bộ toàn bộ tiến độ M3 local. Để xem baseline M2 đã được checkpoint, clone vào thư mục mới, không đổi nhánh/restore trên checkout đang có công việc dở:
+
+```powershell
+git clone https://github.com/bihunganh/noura.git noura-demo
+git -C noura-demo checkout --detach baa327057527ba9c3648e0a270e02e3f05b132f7
+cd noura-demo
+flutter pub get
+flutter devices
+```
+
+Tạo cấu hình DEV local từ `config/dev.example.json`, dùng URL và publishable client key của môi trường được phép; không commit config thật. Không nhập PAT, Storage secret hoặc service-role key vào app. Chọn device ID được `flutter devices` liệt kê rồi chạy:
+
+```powershell
+flutter run -d <device-id> -t lib/main_workout_dev.dart --dart-define-from-file=config/dev.json
+```
+
+Entry point trên là Workout DEV riêng; đối chiếu [receipt M2](evidence/mvp/results/m2-owner-acceptance-20261206.json) trước khi diễn. Không coi fresh clone tự có backend/fixture được cấp phép hoặc tự chạy migrations. [Receipt Nutrition](docs/M0_M1_NUTRITION_RUNTIME_20261130.md) ràng buộc nguồn local/hash và APK4003 của lượt30/11; clone M2 không phải bằng chứng đã thử lại Nutrition trên cùng APK.
+
+Flutter dùng `lib/` và `test/`. Bộ kiểm tra cấu trúc tổng quát của mẫu GPRS yêu cầu `src/`/`tests/`, nên vẫn cần GVHD/LMS xác nhận profile mobile phù hợp; không tạo thư mục giả để nhận PASS. Config `web_application` là giá trị mẫu xuất từ LMS, chưa tự đổi loại đánh giá.
+
+## Tài liệu README lịch sử
+
+<details>
+<summary>Nội dung README trước khi bổ sung hồ sơ09/12 — giữ để truy vết, không dùng làm trạng thái mới nhất</summary>
+
 # NOURA
 
 NOURA is an English-language, international calorie and meal tracker with stronger Vietnamese-food coverage. It is a solo graduation project targeting November 2026, developed on Flutter Web first and validated on Android before release.
@@ -103,3 +156,5 @@ Tests use injected gateways and require neither Supabase credentials nor network
 Never put private service credentials in the Flutter client; keep them in backend secrets.
 
 See `docs/PLAN.md` and `docs/STATUS.md` before starting work.
+
+</details>

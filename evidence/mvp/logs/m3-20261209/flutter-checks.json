@@ -1,0 +1,38 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "C:/flutter/bin/dart.bat",
+      "--suppress-analytics",
+      "format",
+      "--output=none",
+      "--set-exit-if-changed",
+      "."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "analyze",
+    "command": [
+      "C:/flutter/bin/flutter.bat",
+      "--suppress-analytics",
+      "--no-version-check",
+      "analyze",
+      "--no-pub"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "test",
+    "command": [
+      "C:/flutter/bin/flutter.bat",
+      "--suppress-analytics",
+      "--no-version-check",
+      "test",
+      "--no-pub",
+      "--reporter",
+      "expanded"
+    ],
+    "exit_code": 1
+  }
+]

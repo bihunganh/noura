@@ -21,3 +21,12 @@ sessions:
       runtime chưa được đưa vào commit report.
     student_verification:
       - 'Em đã rà soát và chốt nội dung báo cáo; các kết quả kỹ thuật được đối chiếu theo receipt trong manifest.'
+  - id: AI-W10-002
+    date: '2026-12-09'
+    tool: 'ChatGPT/Codex'
+    purpose: 'Bổ sung hồi cố báo cáo tuần10 từ receipt M2 ngày06/12; ngày hỗ trợ là09/12, không phân bổ thành hoạt động trong tuần10.'
+    task_id: W10-S03
+    assistance_type: [documentation, writing]
+    contribution_summary: 'Em dùng AI đối chiếu thêm workspace M2, bổ sung receipt và sửa nhận định thiếu trong bản báo cáo trước; không thay ngày thực hiện của minh chứng.'
+    student_verification:
+      - 'Trạng thái M2 được đối chiếu theo receipt owner acceptance ngày06/12; giữ rõ phạm vi và giới hạn.'

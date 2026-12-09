@@ -1,0 +1,33 @@
+00:00 +0: loading C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura/test/features/progress/progress_context_diagnostics_test.dart
+00:00 +0: ordinary SDK accepts configured PostgreSQL UTC wire, observer only reports candidate
+00:01 +1: runner deadline is observed separately from SDK acceptance
+00:01 +2: retained PG17 SQL context fixture passes unchanged SDK timestamp decoding
+00:01 +3: actual SDK rejects protocol binding mismatch with fixed enum only
+00:01 +4: actual SDK rejects action binding mismatch with fixed enum only
+00:01 +5: actual SDK rejects owner_id binding mismatch with fixed enum only
+00:01 +6: actual SDK rejects request_nonce binding mismatch with fixed enum only
+00:01 +7: actual SDK/context candidate distinguish extra envelope field
+00:01 +8: actual SDK/context candidate distinguish context not map
+00:01 +9: actual SDK/context candidate distinguish context extra field
+00:01 +10: actual SDK/context candidate distinguish boolean version
+00:01 +11: actual SDK/context candidate distinguish bad timezone
+00:01 +12: actual SDK/context candidate distinguish calendar missing field
+00:01 +13: actual SDK/context candidate distinguish timestamp not UTC
+00:01 +14: actual SDK/context candidate distinguish nonpositive TTL
+00:01 +15: actual SDK/context candidate distinguish oversized TTL
+00:01 +16: actual SDK/context candidate distinguish future issued relative to client
+00:02 +17: actual SDK/context candidate distinguish expired at client
+00:02 +18: actual SDK/context candidate distinguish invalid today
+00:02 +19: unconfigured SDK null differs from SR runner missing calendar
+00:02 +20: valid SDK version2 differs from SR UTC/version1 policy
+00:02 +21: observer RAM cap does not reject valid SDK response or log length/hash
+00:02 +22: disposal failure distinguishable from valid envelope/calendar
+00:02 +23: same-owner session replacement distinguishes public scope invalidation
+00:02 +24: stale scope before dispatch stays zero-request and notObserved
+00:02 +25: malformed JSON is redacted with no raw FormatException
+00:02 +26: HTTP500 body not retained or interpreted as clock failure
+00:02 +27: redirect never reaches DEV and only one loopback request is seen
+00:02 +28: deadline no response retains no raw exception and never retries
+00:02 +29: remote factory, different backend and reuse blocked before I/O
+00:02 +30: pure classifier rejects monotonic exhaustion without advancing real clock
+00:03 +31: All tests passed!

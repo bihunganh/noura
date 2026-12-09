@@ -1,5 +1,6 @@
 schema_version: '1.0'
 week: 10
+# Bổ sung09/12 theo receipt M2 ngày06/12.
 evidence:
   - id: E-W10-001
     task_id: W10-S01
@@ -31,3 +32,8 @@ evidence:
     type: research_note
     path: docs/FOOD_CATALOG_M1_GRAM_ONLY_V1.md
     description: 'Quy tắc/phạm vi danh mục gram-only được duyệt cho M1 dev.'
+  - id: E-W10-007
+    task_id: W10-S03
+    type: test_report
+    path: evidence/mvp/results/m2-owner-acceptance-20261206.json
+    description: 'Bổ sung hồi cố09/12: owner acceptance M2 ngày06/12 trong phạm vi Android DEV có giới hạn.'

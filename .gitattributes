@@ -1,2 +1,9 @@
 tools/food_catalog/vendor/postgresql/unaccent.rules -text
 tools/food_catalog/vendor/postgresql/POSTGRESQL_COPYRIGHT -text
+
+# Preserve copied historical evidence bytes and stable generated CSVs.
+evidence/mvp/** -text
+evidence/mvp/logs/** -text
+evidence/mvp/results/*.json -text
+evidence/mvp/results/*.txt -text
+evidence/mvp/results/*.csv text eol=lf

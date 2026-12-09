@@ -1,4 +1,5 @@
 schema_version: '1.0'
+# Bổ sung hồi cố ngày09/12/2026: đối chiếu thêm workspace M2, không sửa ngày lập gốc.
 project_id: DATN-K64-SV105
 week: 10
 period:
@@ -14,6 +15,7 @@ retrospective:
     minh chứng hồi cố. Receipt ghi source đã được hash nhưng ở trạng thái dirty;
     commit này công bố báo cáo/receipt, không đưa mã nguồn runtime lên master.
   sources:
+    - 'Bổ sung09/12: evidence/mvp/results/m2-owner-acceptance-20261206.json, workspace M2/source checkpoint baa3270.'
     - 'Receipt runtime ghi ngày 2026-11-30 trên source local, baseline cd3d1d0; source_sha256 được lưu trong receipt.'
     - 'docs/M0_M1_NUTRITION_RUNTIME_20261130.md'
     - 'docs/ai/evidence/m0-m1-runtime-20261130.acceptance.json'
@@ -27,8 +29,10 @@ report:
     gram-only đã duyệt; 416 test, format/analyze, Web/Android build và source
     review đạt. Em cũng đối chiếu các ca chuyển tài khoản A/B, khởi động lại và
     một số kiểm tra quyền/backend theo receipt. Hoạt động được chứng thực tập
-    trung ở 30/11; em không gán thêm việc cho các ngày không có dấu vết. M2
-    Workout chưa được triển khai; Q5 còn cần chốt.
+    trung ở 30/11. Bổ sung hồi cố09/12 sau khi đọc workspace M2 mới: receipt06/12
+    xác nhận M2 Workout ACCEPTED_BOUNDED_ANDROID_DEV trên app workoutdev4008 riêng.
+    Kết luận M2 chưa triển khai trong bản trước chưa phản ánh workspace này.
+    Không suy ra hai module đã được nghiệm thu cùng một APK tích hợp.
 tasks:
   - task_id: W10-S01
     title: 'Hoàn tất kiểm tra runtime M0/M1 Nutrition trên Android dev'
@@ -58,14 +62,29 @@ tasks:
     result:
       description: >-
         Em lưu báo cáo runtime, receipt nghiệm thu và bằng chứng backend/catalog
-        theo manifest. Kế hoạch ghi M2 Workout là mốc tiếp theo; định nghĩa PR,
-        đơn vị, bài tập bodyweight và ngưỡng cảnh báo ở Q5 vẫn cần làm rõ trước
-        khi thành logic sản phẩm.
+        theo manifest. Checkpoint30/11 ghi M2 là mốc tiếp theo; bổ sung09/12 đối
+        chiếu receipt06/12 ở workspace mới xác nhận M2 đã đạt phạm vi Android DEV
+        có giới hạn, nên không giữ kết luận M2 chưa triển khai cho cuối tuần10.
       metrics: {}
     evidence_ids:
       - E-W10-004
       - E-W10-005
       - E-W10-006
+  - task_id: W10-S03
+    title: 'Hoàn thành Workout M2 trong phạm vi Android DEV có giới hạn'
+    status: completed
+    self_reported_progress: 100
+    result:
+      description: >-
+        Bổ sung hồi cố ngày09/12 theo receipt ngày06/12: M2 được owner chấp nhận
+        ACCEPTED_BOUNDED_ANDROID_DEV, package com.example.noura.workoutdev,
+        APK4008, entrypoint lib/main_workout_dev.dart. Phạm vi, giới hạn từng cấp
+        test và các phần chưa kích hoạt được giữ trong receipt; không phải nghiệm
+        thu production, Web write, normal4003 gate hoặc xác nhận của GVHD.
+      metrics:
+        workout_apk_version: 4008
+    evidence_ids:
+      - E-W10-007
 learning:
   - topic: 'Phân biệt kết quả kiểm thử theo môi trường và phạm vi nghiệm thu'
     application: >-
@@ -77,12 +96,13 @@ learning:
       catalog hiện tại.
 blockers:
   - description: >-
-      Q5 cho Workout M2 còn mở: định nghĩa PR, đơn vị, xử lý bài bodyweight và
-      ngưỡng cảnh báo bất thường.
+      Bản báo cáo ban đầu chỉ dựa checkout cũ, chưa bao phủ tiến độ ở workspace
+      M2 mới. Tại checkpoint30/11 Q5 còn mở; receipt06/12 đã chấp nhận M2 theo
+      phạm vi và quyết định cụ thể. Các mốc chưa tích hợp vẫn phải kiểm riêng.
     attempted_solution: >-
-      Em ghi nhận Q5 trong kế hoạch và chuẩn bị fixture/đề xuất; chưa tự chọn quy
-      tắc để đưa vào runtime.
-    support_required: true
+      Em bổ sung receipt M2 ngày06/12 vào báo cáo ngày09/12, phân biệt lịch sử
+      checkpoint với kết quả cuối tuần; không tự tuyên bố toàn MVP đạt.
+    support_required: false
   - description: >-
       Receipt M0/M1 ghi nhận source local đã hash nhưng dirty_source=true. Commit
       tuần này đưa report và receipt lên master; source code của runtime chưa nằm
@@ -95,9 +115,8 @@ ai_usage:
   log_path: ai-logs/week-10.yaml
 next_week:
   proposed_tasks:
-    - 'Chốt Q5 cho Workout M2 trước khi triển khai quy tắc phụ thuộc quyết định.'
-    - 'Rà soát cách đồng bộ source runtime đã nghiệm thu vào baseline GitHub trước khi bắt đầu M2 trên nhánh mặc định.'
-    - 'Chuẩn bị hợp đồng dữ liệu, fixture và phạm vi UI M2; chưa coi đây là runtime hoàn thành.'
+    - 'Bổ sung09/12 theo kết quả06/12: tiếp tục M3 Progress trên baseline M2 đã nghiệm thu có giới hạn.'
+    - 'Giữ rõ ranh giới source runtime với master báo cáo; kiểm chứng tích hợp và các phần còn thiếu trước khi đóng toàn MVP.'
 declaration:
   evidence_is_authentic: true
   ai_usage_disclosed: true

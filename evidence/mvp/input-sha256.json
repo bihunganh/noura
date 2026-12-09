@@ -1,0 +1,7 @@
+{
+  "evidence/mvp/data/nutrition-fixtures.json": "18d94db00543a953bf2e1fa6926a4057a1fa16522d7b062168e0071c442874a1",
+  "docs/ai/evidence/m0-m1-runtime-20261130/snapshot-exact-observed.json": "1dfbcf20a6d7bb660a46f1305c77c8f11c0f6ca4a15dd4d9b3094ec78718325a",
+  "docs/ai/evidence/m1-dev-catalog-6/manifest.v1.json": "b680a5684abf950fb148022edf40896372fe3cac9e9f64ac5bff4eaa54b9733e",
+  "docs/ai/evidence/m0-m1-runtime-20261130.final.json": "6bf8aeea3e5747ee7ffd6d0bd56dc73e87b34e1979c15a844f550892b7837532",
+  "evidence/mvp/results/m3-diagnosis-receipt-20261209.json": "1115b1fe8ffdfe360cf82f9fa92b424ca6381d62208996514046d9440e04acb9"
+}

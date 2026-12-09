@@ -1,0 +1,15 @@
+test_200_does_read_payload_so_zero_reads_is_not_a_broken_stub (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_200_does_read_payload_so_zero_reads_is_not_a_broken_stub) ... ok
+test_400_does_not_touch_even_invalid_or_secret_bearing_body (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_400_does_not_touch_even_invalid_or_secret_bearing_body) ... ok
+test_MCP_retained_error_does_not_authorize_reauth_or_determine_status (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_MCP_retained_error_does_not_authorize_reauth_or_determine_status) ... ok
+test_closed_PRE_and_POST_outcome_exists_and_does_not_prove_key_or_absence (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_closed_PRE_and_POST_outcome_exists_and_does_not_prove_key_or_absence) ... ok
+test_frozen_404_PRE_is_accepted_without_body_but_POST_is_rejected (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_frozen_404_PRE_is_accepted_without_body_but_POST_is_rejected) ... ok
+test_frozen_Broker_keeps_first_evaluation_and_raises_policy_Stop (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_frozen_Broker_keeps_first_evaluation_and_raises_policy_Stop) ... ok
+test_frozen_bridge_mislabels_durable_rejection_without_replaying_transport (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_frozen_bridge_mislabels_durable_rejection_without_replaying_transport) ... ok
+test_no_arbitrary_error_text_or_secret_is_forwarded (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_no_arbitrary_error_text_or_secret_is_forwarded) ... ok
+test_synthetic_probe_has_no_socket_or_provider_client (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_synthetic_probe_has_no_socket_or_provider_client) ... ok
+test_three_different_error_causes_collapse_to_same_retained_observation (test_d1_bucket_mcp_diagnostic_offline_v01.Tests.test_three_different_error_causes_collapse_to_same_retained_observation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.249s
+
+OK

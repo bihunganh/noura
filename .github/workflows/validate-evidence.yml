@@ -1,0 +1,27 @@
+name: Validate report and evidence
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'reports/**'
+      - 'evidence/**'
+      - 'ai-logs/**'
+      - 'schemas/**'
+      - 'scripts/**'
+      - 'docs/ai/evidence/**'
+      - 'project.yaml'
+      - '.github/workflows/validate-evidence.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  report-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyyaml jsonschema
+      - run: python scripts/validate_submission.py --reports
+      - run: python scripts/reproduce_results.py --check

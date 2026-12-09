@@ -1,0 +1,101 @@
+{
+  "captured_on": "2026-12-09",
+  "scope": "historical evidence copied without rerunning app/backend",
+  "files": [
+    {
+      "path": "evidence/mvp/logs/nutrition-20261130/final-format.log",
+      "sha256": "fb5771e0fdd1968a159cdbc600d96e7ca7cbd823dbed5b87a83199f377178563",
+      "original_filename": "final-format.log"
+    },
+    {
+      "path": "evidence/mvp/logs/nutrition-20261130/final-analyze.log",
+      "sha256": "f36b1ae73bfeb9d3bc97851c1394e973b740bcf1a05db1479adf69623a888b18",
+      "original_filename": "final-analyze.log"
+    },
+    {
+      "path": "evidence/mvp/logs/nutrition-20261130/final-tests.log",
+      "sha256": "fcbf0c996a3f39e709ac89fc7260bda4f346881589c011b6f87b1784715d3404",
+      "original_filename": "final-tests.log"
+    },
+    {
+      "path": "evidence/mvp/logs/nutrition-20261130/final-web-build.log",
+      "sha256": "d2c3978bec8be692926b4eaca107c982dd83778315fb817bf0ecd022cbe7ba2d",
+      "original_filename": "final-web-build.log"
+    },
+    {
+      "path": "evidence/mvp/logs/nutrition-20261130/final-android-build.log",
+      "sha256": "aadf0c30187ab1e3a6d831052fd53b434f2c84cc3330fd6b5099a654307b2fd0",
+      "original_filename": "final-android-build.log"
+    },
+    {
+      "path": "evidence/mvp/logs/m3-20261209/format.log",
+      "sha256": "4746aa9bd894b392dc68b7f6046909270c8b459570f6149b833a5aa06f03011d",
+      "original_filename": "format.log"
+    },
+    {
+      "path": "evidence/mvp/logs/m3-20261209/analyze.log",
+      "sha256": "c4f624cdd5f2ba71bd595e9bf9ea9b8d69d022402a4700a3610af4e5d6437489",
+      "original_filename": "analyze.log"
+    },
+    {
+      "path": "evidence/mvp/logs/m3-20261209/test.log",
+      "sha256": "f05f7f3fb5eb3370f9baf360923bc8d42110f98a6fb788ca3ade3bcfc28aaded",
+      "original_filename": "test.log"
+    },
+    {
+      "path": "evidence/mvp/logs/m3-20261209/context-diagnostic-isolated.log",
+      "sha256": "b186d328f74f3249d8527a7944907ed3087b2c6a3567bef5642f532defee9f77",
+      "original_filename": "context-diagnostic-isolated.log"
+    },
+    {
+      "path": "evidence/mvp/logs/m3-20261209/web.log",
+      "sha256": "7584e84455489f6968db02e332b6f3ed45e2c8275818de75a6b791f1258a57ca",
+      "original_filename": "web.log"
+    },
+    {
+      "path": "evidence/mvp/logs/m3-20261209/python-tests-confirmed.log",
+      "sha256": "557adcc463b46b5e922a8ba15be4fab47350ab0f4ea425d97a51b8e933305517",
+      "original_filename": "python-tests-confirmed.log"
+    },
+    {
+      "path": "evidence/mvp/logs/m3-20261209/flutter-checks.json",
+      "sha256": "ef9141a1f256550013051a57d04ad361da33ef006ef24c3a7f83c0be732c5ca1",
+      "original_filename": "flutter-checks.json"
+    },
+    {
+      "path": "evidence/mvp/logs/m3-20261209/followup-checks.json",
+      "sha256": "a267c89bcb6b8f8a509be0c726be6faf9581a3b9215b5b64794b21b864248581",
+      "original_filename": "followup-checks.json"
+    },
+    {
+      "path": "evidence/mvp/results/m3-diagnosis-receipt-20261209.json",
+      "sha256": "1115b1fe8ffdfe360cf82f9fa92b424ca6381d62208996514046d9440e04acb9",
+      "original_filename": "PROGRESS_M3_BUCKET_MCP_OFFLINE_V01_20261209.receipt.json"
+    },
+    {
+      "path": "evidence/mvp/results/m3-diagnosis-report-20261209.txt",
+      "sha256": "b5f297e0eb15c91401210fe8ec7c33d3f239b8e96bab6dc8b61417fe88be91be",
+      "original_filename": "PROGRESS_M3_BUCKET_MCP_OFFLINE_DIAGNOSIS_V01_20261209.txt"
+    },
+    {
+      "path": "evidence/mvp/results/m3-d1v07-run-report-20261209.txt",
+      "sha256": "e1f5f17d7dcfe338ac198dbc455d91f405d076e94abf4f886dfc8f2b81c2e401",
+      "original_filename": "PROGRESS_M3_D1_V07_RETRY1_RUN_REPORT_20261209.txt"
+    },
+    {
+      "path": "evidence/mvp/results/m2-owner-acceptance-20261206.json",
+      "sha256": "cff112947785280a05f39c79f3b265c25c7a2ba37f26f9d395e413ae1cd31874",
+      "original_filename": "WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json"
+    },
+    {
+      "path": "evidence/mvp/screenshots/a-today-after-b-to-a.png",
+      "sha256": "4b0a85137ff10713409e5904b276a3b444f47883013382cc6193ec1f0ab8999c",
+      "original_filename": "a-today-after-b-to-a.png"
+    },
+    {
+      "path": "evidence/mvp/screenshots/a-diary-after-b-to-a.png",
+      "sha256": "a323c9dfb82393fb1a5ae256c8187ec0c4aa31f9f5b06cba5f6c6b9dbc15024c",
+      "original_filename": "a-diary-after-b-to-a.png"
+    }
+  ]
+}

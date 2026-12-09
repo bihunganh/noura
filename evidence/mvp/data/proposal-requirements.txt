@@ -1,0 +1,74 @@
+Nguồn: NOURA_De_cuong_DATN_hoan_chinh.docx
+SHA256 file gốc: 9719cc640be297edba10216748f1a5114a88c19ba51032983e0360c6ed05b8c2
+Trích yêu cầu phục vụ đối chiếu, không xác nhận đề cương đã được GVHD duyệt.
+
+4. Yêu cầu chức năng
+Mã
+Nhóm chức năng
+Mô tả
+F01
+Tài khoản và hồ sơ
+Đăng ký/đăng nhập, hồ sơ cơ bản, mục tiêu và đơn vị đo; cập nhật/xóa dữ liệu thuộc tài khoản.
+F02
+Nutrition diary
+Tìm thực phẩm, chọn serving/khối lượng, ghi theo bữa, xem tổng calories và macro theo ngày.
+F03
+Món ăn và công thức
+Tạo món/công thức cá nhân từ nhiều nguyên liệu; tái sử dụng trong các lần ghi sau.
+F04
+Mục tiêu dinh dưỡng
+Lưu mục tiêu do người dùng chọn hoặc giá trị ước lượng; hiển thị rõ nguồn và trạng thái “ước lượng”.
+F05
+Lịch tập
+Tạo/sửa/xóa template buổi tập và sắp xếp theo ngày; người dùng tự quyết định chương trình.
+F06
+Workout logging
+Ghi bài tập, warm-up/working set, reps, weight, RPE/RIR, ghi chú và thời gian nghỉ.
+F07
+Phân tích hiệu suất
+Lịch sử theo bài, PR, volume load, tổng số working sets và so sánh giai đoạn.
+F08
+Body progress
+Ghi cân nặng/số đo; biểu đồ xu hướng; cho phép sửa/xóa bản ghi.
+F09
+Progress photos
+Chụp/tải ảnh trước-nghiêng-sau, hướng dẫn căn khung, so sánh, timeline và timelapse.
+F10
+AI - READ
+Trả lời câu hỏi dựa trên dữ liệu thật: macro còn lại, buổi tập gần nhất, PR, số ảnh theo khoảng thời gian.
+F11
+AI - ANALYZE
+Tổng hợp và mô tả xu hướng; nêu dữ liệu thiếu; tránh khẳng định quan hệ nhân quả.
+F12
+AI - ACT
+Soạn nhật ký thực phẩm/buổi tập/lịch hoặc yêu cầu tạo timelapse; preview -> confirm -> execute.
+F13
+Kiểm tra bất thường
+Cảnh báo input chênh lệch lớn so với lịch sử, ví dụ 800 kg thay vì 80 kg, trước khi lưu.
+F14
+Xuất và xóa dữ liệu
+Cho phép người dùng xem, xuất hoặc xóa dữ liệu cá nhân theo phạm vi triển khai.
+F15
+Goal phase
+Tạo giai đoạn mục tiêu có ngày bắt đầu/kết thúc, mục tiêu và ghi chú; liên kết các bản ghi theo khoảng thời gian.
+F16
+Progress Review
+Tổng hợp nutrition adherence, workout performance, body metrics và ảnh trong cùng giai đoạn; nêu rõ dữ liệu thiếu.
+
+5. Yêu cầu phi chức năng
+Mã
+Yêu cầu
+NF01 - Bảo mật
+Xác thực; phân quyền theo chủ sở hữu; không công khai ảnh; hạn chế quyền truy cập; không ghi bí mật/API key trong ứng dụng.
+NF02 - Riêng tư
+Xin đồng ý rõ ràng; thu thập tối thiểu; hỗ trợ xóa; tách metadata và tệp ảnh; không dùng ảnh để chấm điểm cơ thể.
+NF03 - Tin cậy
+Các phép tính định lượng do backend xác định; lưu nguồn dữ liệu; xử lý lỗi mạng; tránh ghi trùng khi người dùng gửi lại yêu cầu.
+NF04 - Hiệu năng
+Các thao tác CRUD cốt lõi phản hồi mục tiêu dưới 2 giây trong môi trường thử nghiệm; AI/timelapse có trạng thái đang xử lý.
+NF05 - Khả dụng
+Giao diện tiếng Việt, đơn vị kg/g/kcal, thao tác ghi nhanh, thông báo lỗi cụ thể, hỗ trợ sửa trước và sau khi lưu.
+NF06 - Khả năng mở rộng
+Tách module, API rõ ràng; có thể bổ sung wearable, nguồn dữ liệu thực phẩm Việt Nam và nhà cung cấp LLM khác.
+NF07 - Kiểm thử
+Có unit test cho phép tính, integration test cho API, permission test, AI scenario test và user acceptance test.

@@ -1,0 +1,9 @@
+sample,grams,metric,unit,expected,observed_2026_11_30,absolute_error,match
+A,123.4567,kcal,kcal,138.2715,138.2715,0.0000,true
+A,123.4567,protein,g,27.7778,27.7778,0.0000,true
+A,123.4567,carb,g,0.0000,0.0000,0.0000,true
+A,123.4567,fat,g,2.3827,2.3827,0.0000,true
+B,234.5678,kcal,kcal,262.7159,262.7159,0.0000,true
+B,234.5678,protein,g,52.7778,52.7778,0.0000,true
+B,234.5678,carb,g,0.0000,0.0000,0.0000,true
+B,234.5678,fat,g,4.5272,4.5272,0.0000,true

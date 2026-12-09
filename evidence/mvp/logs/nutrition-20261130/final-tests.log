@@ -1,0 +1,418 @@
+00:00 +0: loading C:/dev/noura/test/app/router/auth_routing_test.dart
+00:00 +0: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +1: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +2: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +3: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +4: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +5: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +6: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +7: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +8: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +9: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +10: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +11: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +12: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +13: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +14: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +15: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +16: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +17: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:01 +18: C:/dev/noura/test/app/router/auth_routing_test.dart: bootstrap shows loading without flashing Welcome
+00:02 +19: C:/dev/noura/test/app/splash_lifecycle_test.dart: splash appears immediately with the approved main mascot
+00:02 +20: C:/dev/noura/test/core/config/supabase_config_test.dart: configuration-required UI renders without throwing
+00:02 +21: C:/dev/noura/test/core/config/supabase_config_test.dart: configuration-required UI renders without throwing
+00:02 +22: C:/dev/noura/test/app/splash_lifecycle_test.dart: early readiness cannot bypass the 800 ms minimum
+00:03 +23: C:/dev/noura/test/app/router/auth_routing_test.dart: completed bootstrap preserves Diary deep link and tab
+00:04 +24: C:/dev/noura/test/app/splash_lifecycle_test.dart: late readiness leaves splash immediately without another delay
+00:04 +25: C:/dev/noura/test/app/splash_lifecycle_test.dart: late readiness leaves splash immediately without another delay
+00:04 +26: C:/dev/noura/test/app/splash_lifecycle_test.dart: late readiness leaves splash immediately without another delay
+00:04 +27: C:/dev/noura/test/app/splash_lifecycle_test.dart: late readiness leaves splash immediately without another delay
+00:04 +28: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:04 +29: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +30: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +31: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +32: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +33: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +34: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +35: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +36: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +37: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +38: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +39: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +40: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +41: C:/dev/noura/test/core/theme/ui_foundation_test.dart: primary and outlined buttons expose stable loading states
+00:05 +42: C:/dev/noura/test/features/auth/application/auth_controller_test.dart: successful completion cancels resend cooldown ticks
+00:05 +43: C:/dev/noura/test/app/router/auth_routing_test.dart: signed-out session may enter the public intro route
+00:05 +44: C:/dev/noura/test/app/router/auth_routing_test.dart: signed-out session may enter the public intro route
+00:05 +45: C:/dev/noura/test/app/router/auth_routing_test.dart: signed-out session may enter the public intro route
+00:05 +46: C:/dev/noura/test/app/router/auth_routing_test.dart: signed-out session may enter the public intro route
+00:05 +47: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +48: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +49: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +50: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +51: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +52: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +53: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +54: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +55: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +56: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +57: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +58: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:05 +59: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:06 +60: C:/dev/noura/test/core/theme/ui_foundation_test.dart: input theme distinguishes focus error and disabled borders
+00:06 +61: C:/dev/noura/test/app/router/auth_routing_test.dart: completed session skips the intro and opens Today
+00:06 +62: C:/dev/noura/test/app/router/auth_routing_test.dart: completed session skips the intro and opens Today
+00:06 +63: C:/dev/noura/test/app/router/auth_routing_test.dart: completed session skips the intro and opens Today
+00:06 +64: C:/dev/noura/test/core/theme/ui_foundation_test.dart: long empty and inline error states remain readable at 360 px
+00:06 +65: C:/dev/noura/test/app/router/auth_routing_test.dart: intro launch intent does not survive a completed session
+00:06 +66: C:/dev/noura/test/app/router/auth_routing_test.dart: intro launch intent does not survive a completed session
+00:06 +67: C:/dev/noura/test/core/theme/ui_foundation_test.dart: layered branded scene remains reachable with scaled copy
+00:07 +68: C:/dev/noura/test/app/router/auth_routing_test.dart: completed session skips public flow and opens Today
+00:07 +69: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:07 +70: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:07 +71: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:07 +72: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:08 +73: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:08 +74: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:08 +75: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +76: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +77: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +78: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +79: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +80: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +81: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +82: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +83: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +84: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +85: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +86: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +87: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +88: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:09 +89: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signed-out plan CTA preserves draft and opens Sign Up
+00:12 +90: C:/dev/noura/test/features/food_logging/food_diary_widget_test.dart: failed save keeps input and supports retry without duplicate entry
+00:12 +91: C:/dev/noura/test/features/food_logging/food_diary_widget_test.dart: failed save keeps input and supports retry without duplicate entry
+00:12 +92: C:/dev/noura/test/features/food_logging/food_diary_widget_test.dart: failed save keeps input and supports retry without duplicate entry
+00:13 +93: C:/dev/noura/test/features/food_logging/food_diary_widget_test.dart: failed save keeps input and supports retry without duplicate entry
+00:14 +94: C:/dev/noura/test/features/food_logging/food_diary_widget_test.dart: failed save keeps input and supports retry without duplicate entry
+00:14 +95: C:/dev/noura/test/features/food_logging/food_diary_widget_test.dart: failed save keeps input and supports retry without duplicate entry
+00:15 +96: C:/dev/noura/test/features/food_logging/historical_date_widget_test.dart: 2020 diary -> add food -> choose valid date explicitly before saving
+00:15 +97: C:/dev/noura/test/features/food_logging/historical_date_widget_test.dart: 2020 diary -> add food -> choose valid date explicitly before saving
+00:16 +98: C:/dev/noura/test/features/food_logging/historical_date_widget_test.dart: 2020 diary -> add food -> choose valid date explicitly before saving
+00:17 +99: C:/dev/noura/test/features/food_logging/historical_date_widget_test.dart: 2020 diary -> add food -> choose valid date explicitly before saving
+00:17 +100: C:/dev/noura/test/features/food_logging/historical_date_widget_test.dart: 2020 diary -> add food -> choose valid date explicitly before saving
+00:18 +101: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:18 +102: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:18 +103: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:19 +104: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:19 +105: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:19 +106: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:19 +107: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:19 +108: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:19 +109: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:20 +110: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:21 +111: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:21 +112: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:21 +113: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:21 +114: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:21 +115: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:21 +116: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:21 +117: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:21 +118: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:22 +119: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:22 +120: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:22 +121: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:22 +122: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:22 +123: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:22 +124: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:22 +125: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: Android catalog failure/retry preserves SQLite history and blocks partial catalogs
+00:23 +126: C:/dev/noura/test/features/food_logging/historical_date_widget_test.dart: new log window boundary 2026-10-29
+00:23 +127: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: completion failure preserves plan and retry succeeds
+00:23 +128: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +129: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +130: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +131: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +132: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +133: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +134: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +135: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +136: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +137: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +138: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +139: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +140: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +141: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +142: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +143: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +144: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:24 +145: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:25 +146: C:/dev/noura/test/features/food_logging/local_catalog_pilot_test.dart: pilot selection requires explicit grams and displays original qualifier
+00:25 +147: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: Sign In account flow walks Goal Nickname Sign In on Back
+00:26 +148: C:/dev/noura/test/features/food_logging/historical_date_widget_test.dart: view edit and confirmed delete retained 2020 log preserve date and basis
+00:26 +149: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: Sign In account flow browser Back walks through Nickname
+00:27 +150: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +151: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +152: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +153: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +154: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +155: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +156: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +157: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +158: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +159: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +160: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +161: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +162: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +163: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +164: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +165: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:27 +166: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +167: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +168: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +169: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +170: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +171: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +172: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +173: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +174: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +175: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +176: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +177: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:28 +178: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:29 +179: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:30 +180: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: unconfigured production route shows no fake zero totals
+00:30 +181: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: unconfigured production route shows no fake zero totals
+00:30 +182: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: unconfigured production route shows no fake zero totals
+00:30 +183: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: unconfigured production route shows no fake zero totals
+00:31 +184: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: unconfigured production route shows no fake zero totals
+00:31 +185: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: unconfigured production route shows no fake zero totals
+00:31 +186: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: unconfigured production route shows no fake zero totals
+00:31 +187: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: unconfigured production route shows no fake zero totals
+00:32 +188: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: date picker clamps captured date after local clock moves
+00:32 +189: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: date picker clamps captured date after local clock moves
+00:32 +190: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: date picker clamps captured date after local clock moves
+00:32 +191: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: date picker clamps captured date after local clock moves
+00:32 +192: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: date picker clamps captured date after local clock moves
+00:32 +193: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: date picker clamps captured date after local clock moves
+00:32 +194: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: Today and Diary share totals, date and the loaded snapshot
+00:32 +195: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: Today and Diary share totals, date and the loaded snapshot
+00:32 +196: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: Today and Diary share totals, date and the loaded snapshot
+00:33 +197: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: Today and Diary share totals, date and the loaded snapshot
+00:33 +198: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: Today and Diary share totals, date and the loaded snapshot
+00:33 +199: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +200: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +201: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +202: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +203: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +204: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +205: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +206: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +207: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +208: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +209: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +210: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +211: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +212: C:/dev/noura/test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:33 +213: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: historical day stays selected when switching tabs
+00:33 +214: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: invalid sign-in remains visible and loading ends
+00:34 +215: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: failure is sanitized; retry distinguishes an empty day
+00:34 +216: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +217: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +218: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +219: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +220: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +221: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +222: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +223: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +224: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +225: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:35 +226: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: four invalid sign-ins keep email, focus and password recovery
+00:36 +227: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: canceling date selection preserves the query and date
+00:36 +228: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: canceling date selection preserves the query and date
+00:36 +229: C:/dev/noura/test/features/nutrition_diary/nutrition_diary_screen_test.dart: canceling date selection preserves the query and date
+00:36 +230: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: unknown AuthException and generic error restore the form
+00:37 +231: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: unknown AuthException and generic error restore the form
+00:37 +232: C:/dev/noura/test/features/nutrition_diary/supabase_session_late_mount_test.dart: future SDK switch/refresh still clears both features until profile resolves
+00:37 +233: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: synchronous gateway exception restores the form
+00:37 +234: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: synchronous gateway exception restores the form
+00:37 +235: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: synchronous gateway exception restores the form
+00:37 +236: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: synchronous gateway exception restores the form
+00:37 +237: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: synchronous gateway exception restores the form
+00:37 +238: C:/dev/noura/test/features/onboarding/application/onboarding_controller_test.dart: enforces target-weight direction for weight management
+00:37 +239: C:/dev/noura/test/features/onboarding/application/onboarding_controller_test.dart: allows no target for maintenance and body-composition goals
+00:37 +240: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: HTTP 429 restores form with sanitized rate-limit message
+00:37 +241: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: HTTP 429 restores form with sanitized rate-limit message
+00:37 +242: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: HTTP 429 restores form with sanitized rate-limit message
+00:37 +243: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: HTTP 429 restores form with sanitized rate-limit message
+00:37 +244: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: HTTP 429 restores form with sanitized rate-limit message
+00:38 +245: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:38 +246: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:38 +247: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:38 +248: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +249: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +250: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +251: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +252: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +253: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +254: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +255: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +256: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +257: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +258: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +259: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +260: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +261: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +262: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +263: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +264: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: sign-in timeout restores form and permits retry
+00:39 +265: C:/dev/noura/test/features/onboarding/domain/daily_plan_calculator_test.dart: DailyPlanCalculator v2 macros reconciles rounded macros with calories within rounding tolerance
+00:39 +266: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: double click during active sign-in reaches gateway once
+00:39 +267: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: double click during active sign-in reaches gateway once
+00:39 +268: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: double click during active sign-in reaches gateway once
+00:39 +269: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: double click during active sign-in reaches gateway once
+00:40 +270: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:40 +271: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:40 +272: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:40 +273: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:40 +274: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:40 +275: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:40 +276: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:42 +277: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:42 +278: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:43 +279: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:43 +280: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro pages use approved scenes, paging, and page semantics
+00:43 +281: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:43 +282: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:44 +283: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:44 +284: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:44 +285: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:45 +286: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:45 +287: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:45 +288: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:46 +289: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:46 +290: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: shows inline validation without attempting persistence
+00:47 +291: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: browser Back is lifecycle-safe for all Sign In errors
+00:47 +292: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: double Continue does not duplicate nickname navigation
+00:47 +293: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: double Continue does not duplicate nickname navigation
+00:47 +294: C:/dev/noura/test/features/profile/presentation/nickname_setup_page_test.dart: remains scrollable above a keyboard inset on a narrow screen
+00:47 +295: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: browser Back is lifecycle-safe after Sign In timeout
+00:48 +296: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro remains scrollable at Size(390.0, 844.0) and 1.6x text
+00:48 +297: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: goal reveals only the selected focus subgoals
+00:48 +298: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: goal reveals only the selected focus subgoals
+00:48 +299: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: browser Back during pending Sign In ignores late failure
+00:48 +300: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: goal Continue requires both focus and matching subgoal
+00:49 +301: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: goal Continue requires both focus and matching subgoal
+00:49 +302: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: goal Continue requires both focus and matching subgoal
+00:49 +303: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: goal Continue requires both focus and matching subgoal
+00:49 +304: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: goal Continue requires both focus and matching subgoal
+00:49 +305: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: goal Continue requires both focus and matching subgoal
+00:49 +306: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: goal Continue requires both focus and matching subgoal
+00:49 +307: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro remains scrollable at Size(844.0, 390.0) and 1.5x text
+00:50 +308: C:/dev/noura/test/features/onboarding/presentation/intro_carousel_test.dart: intro remains scrollable at Size(844.0, 390.0) and 1.5x text
+00:50 +309: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +310: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +311: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +312: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +313: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +314: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +315: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +316: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +317: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +318: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +319: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +320: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +321: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:50 +322: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +323: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +324: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +325: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +326: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +327: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +328: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +329: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +330: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +331: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +332: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +333: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +334: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +335: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +336: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +337: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +338: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +339: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +340: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +341: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +342: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +343: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +344: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +345: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +346: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +347: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +348: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +349: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +350: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +351: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +352: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +353: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +354: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +355: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +356: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +357: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:51 +358: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:52 +359: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: lose weight requires a lower target weight
+00:52 +360: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: timeout and rate-limit errors are scoped to their visits
+00:53 +361: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: maintenance permits an empty target without inventing one
+00:53 +362: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: maintenance permits an empty target without inventing one
+00:54 +363: C:/dev/noura/test/widget_test.dart: NouraApp starts with the light theme and app shell
+00:54 +364: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: failed Sign In opened from Sign Up pops once to Sign Up
+00:54 +365: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: body composition shows optional target context
+00:55 +366: C:/dev/noura/test/widget_test.dart: app shell shows every main navigation destination
+00:55 +367: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: failed Sign In browser Back pops once to Sign Up
+00:55 +368: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: resistance frequency appears only for body composition
+00:56 +369: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: resistance frequency appears only for body composition
+00:56 +370: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: resistance frequency appears only for body composition
+00:56 +371: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: resistance frequency appears only for body composition
+00:57 +372: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: Sign Up error browser Back reaches Daily Plan safely
+00:57 +373: C:/dev/noura/test/widget_test.dart: rapid tab switching settles on the latest branch without blanks
+00:57 +374: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: weight management hides resistance frequency
+00:57 +375: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: weight management hides resistance frequency
+00:58 +376: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: weight management hides resistance frequency
+00:58 +377: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: OTP failure stays in Verify and clears on a new valid flow
+00:58 +378: C:/dev/noura/test/widget_test.dart: central Add opens food logging and back restores the shell
+00:58 +379: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: back and forward retain body and resistance choices
+00:59 +380: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: back and forward retain body and resistance choices
+00:59 +381: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: back and forward retain body and resistance choices
+00:59 +382: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: back and forward retain body and resistance choices
+00:59 +383: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: back and forward retain body and resistance choices
+00:59 +384: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: back and forward retain body and resistance choices
+01:00 +385: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: resend failure root router Back has no lifecycle mutation
+01:00 +386: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: weight plan uses weight hierarchy and account gate
+01:00 +387: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: leaving during OTP prevents a late failure leak
+01:00 +388: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: leaving during OTP prevents a late failure leak
+01:01 +389: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: leaving during OTP prevents a late failure leak
+01:01 +390: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: leaving during OTP prevents a late failure leak
+01:01 +391: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: Sign Up back returns to Daily Plan with state intact
+01:01 +392: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: resend failure clears and a later resend succeeds
+01:01 +393: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: resend failure clears and a later resend succeeds
+01:02 +394: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: Sign Up validates then opens OTP after a real gateway result
+01:02 +395: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: late Sign In failure cannot contaminate a later visit
+01:02 +396: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: valid Sign In submits without fake success notice
+01:03 +397: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: late Sign Up failure cannot contaminate a later visit
+01:03 +398: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: late Sign Up failure cannot contaminate a later visit
+01:03 +399: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: late Sign Up failure cannot contaminate a later visit
+01:03 +400: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: rapid branded-route changes settle without duplicate navigation
+01:03 +401: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: onboarding completion error is absent after re-entry
+01:04 +402: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: signup renders safe server copy for an Auth HTTP 500
+01:04 +403: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: onboarding completion error browser Back is lifecycle-safe
+01:04 +404: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: onboarding completion error browser Back is lifecycle-safe
+01:04 +405: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: onboarding completion error browser Back is lifecycle-safe
+01:04 +406: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: Welcome is overflow-free at 390.0x844.0
+01:04 +407: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: complete-user sign-in reaches Today
+01:04 +408: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: complete-user sign-in reaches Today
+01:04 +409: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: complete-user sign-in reaches Today
+01:04 +410: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: complete-user sign-in reaches Today
+01:04 +411: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: complete-user sign-in reaches Today
+01:04 +412: C:/dev/noura/test/features/onboarding/presentation/onboarding_flow_test.dart: body-composition plan is overflow-free at 390.0x844.0
+01:04 +413: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signup OTP path still persists draft and reaches Today
+01:05 +414: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signup OTP path still persists draft and reaches Today
+01:05 +415: C:/dev/noura/test/features/auth/presentation/auth_onboarding_routing_loop_test.dart: signup OTP path still persists draft and reaches Today
+01:05 +416: All tests passed!

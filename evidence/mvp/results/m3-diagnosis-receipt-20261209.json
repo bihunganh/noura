@@ -1,0 +1,128 @@
+{
+  "DEV_requests": 0,
+  "Flutter_write_gate": false,
+  "Git": [
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/m3-completion-20261207",
+      "diff_check_exit": 0,
+      "index_empty": true,
+      "repo": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura"
+    },
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/ai-workflow-v2",
+      "diff_check_exit": 0,
+      "index_empty": true,
+      "repo": "C:\\dev\\noura-m2-workout-20261202-151651-verified"
+    }
+  ],
+  "M3": "PARTIAL",
+  "SQL_apply": 0,
+  "Storage_create": 0,
+  "clock_TTL_change": false,
+  "credential_read": false,
+  "date": "2026-12-09",
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\MCP-offline-replay.json": "65540800e845bb09e154d72b71f162c6a4d85a8e8773bc3f1c59a72d15f49493",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\MCP-offline-replay.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\MCP-source-anchors.json": "837d3a3d8a2aaa797a6e9badf6092b79ed2dda45345b7cdacfff400d7b0de15c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\analyze.log": "c4f624cdd5f2ba71bd595e9bf9ea9b8d69d022402a4700a3610af4e5d6437489",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\before.json": "a006dc2727c82d6da1be5f7ed3004ca1ce8446b2be936f7f503902969541f0b9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\context-diagnostic-isolated.log": "b186d328f74f3249d8527a7944907ed3087b2c6a3567bef5642f532defee9f77",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\final-verification.json": "d47c10ebe2629a13e31a98b04af408a092aa80e73c5c331c4c9d55f4da4acd44",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\finalize_diagnosis.py": "ce890734dd730ad910881b4589236debe8e81dacc149f11cf0810b5ed9f9ec82",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\flutter-checks.json": "ef9141a1f256550013051a57d04ad361da33ef006ef24c3a7f83c0be732c5ca1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\followup-checks.json": "a267c89bcb6b8f8a509be0c726be6faf9581a3b9215b5b64794b21b864248581",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\format.log": "4746aa9bd894b392dc68b7f6046909270c8b459570f6149b833a5aa06f03011d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\offline-observations.json": "2bb0f4aa15574af10c67af19708b093ea1869246ef659429d640ea644f2aeae3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\public-source-notes.json": "e5f6dbf6c7a3724a4fb3da12c6afd14fe758f69acc0e400c654ecd54c96f81ec",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\python-tests-confirmed.log": "557adcc463b46b5e922a8ba15be4fab47350ab0f4ea425d97a51b8e933305517",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\python-tests-final.log": "abc26e497722d59c6478a2d8e612fee33210c7559be7743b52bb1e2e97279669",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\python-tests.log": "76d26a93ca531b908aadb9d68352cda24e26f538ffc72c6a7314eec2093a5693",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\rolling-before\\AI_PROJECT_BOARD.json": "3df914963a9f45f53b27a0b85d319625897ecb70a947b44ab0ec7eda54854f5a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\rolling-before\\DECISIONS.md": "6afad53886b6d8149ac81737744758f5add4cf1615ee657c6a8350740a8efb63",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\rolling-before\\PLAN.md": "490b41a96b03f011da36aa9712f401843e88f81b56619c43df7972b052714a47",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\rolling-before\\STATUS.md": "d8d6db32e95e3c5be8baff1b16d0488c894c63057e46ff3c95e9788a5fb04fb1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\test.log": "f05f7f3fb5eb3370f9baf360923bc8d42110f98a6fb788ca3ade3bcfc28aaded",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-bucket-mcp-offline-v01\\web.log": "7584e84455489f6968db02e332b6f3ed45e2c8275818de75a6b791f1258a57ca"
+  },
+  "fixtures_objects": 0,
+  "historical_claim_reuse": false,
+  "historical_reference_sha256": {
+    "C:\\Python314\\python.exe": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-437OMWI7.js": "5b15632f719157b0bfcd7317b6413ae3491c80233d2932c4e6ec44c41f1dbeb3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-437OMWI7.js.map": "277fadc9de04d4ba2d406f8e39bb1542727f1134736cf94b51fcc5183b7ce874",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-ZH2Y2BRY.js": "057da941ea47f7c929379234117b8825d208a51cbede42024e390722472b7f97",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-ZH2Y2BRY.js.map": "18806beb8ff1d20e68e9a618a62712f66409de350ea75fdb257c1be18d7786eb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\package.json": "9d5305f330e1d770d3179ab7b4f91e32831fe8d4bca5fb6c1f10f7880e7b2079",
+    "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe": "d8f182560210d43baaf767d482ad1dc1207372522e91413b9d5e515a875e552d"
+  },
+  "kind": "NOURA_BUCKET_MCP_OFFLINE_DIAGNOSIS_V01_RECEIPT",
+  "next_live_start_approved": false,
+  "original_runtime_count": 341,
+  "outputs_sha256": {
+    "docs/m3/CODEX_PROGRESS_M3_BUCKET_MCP_OFFLINE_REVIEW_V01_20261209.txt": "17e9cec29544ecf61b73e7b8bc0c07228052de2e6d847fe357c3bb9e935dd7dc",
+    "docs/m3/PROGRESS_M3_BUCKET_MCP_OFFLINE_DIAGNOSIS_V01_20261209.txt": "b5f297e0eb15c91401210fe8ec7c33d3f239b8e96bab6dc8b61417fe88be91be",
+    "docs/m3/PROGRESS_M3_BUCKET_MCP_OFFLINE_RESULTS_V01_20261209.json": "3ccee96c1366044a2d12264c9c627f60b97b64b664a2ab12e04b984374831b3d",
+    "tools/progress_runtime/d1_bucket_mcp_diagnostic_offline_v01.py": "336fb3228dc6797bdb9896db695b54868bddca1fd4ca82259e4ec3ef3c4ffd0f",
+    "tools/progress_runtime/d1_mcp_error_replay_offline_v01.mjs": "7520113dc09ede4d0a52d38808716f9304191364a9bb20d2945837589bb453e3",
+    "tools/progress_runtime/test_d1_bucket_mcp_diagnostic_offline_v01.py": "a0a12a347356ba3abaa791b9862eb1372df7098fcca8d14099ac63b2ad3701a6"
+  },
+  "preserved_external_count": 500,
+  "preserved_source_count": 934,
+  "preserved_source_map_sha256": "a006dc2727c82d6da1be5f7ed3004ca1ce8446b2be936f7f503902969541f0b9",
+  "privilege_elevation": 0,
+  "real_Auth": 0,
+  "review_independent": false,
+  "rolling_docs_sha256_not_historical_repin": {
+    "docs/AI_PROJECT_BOARD.json": "c24216a3b9974ed66743aa36c981db3864a56e741832afa920a9e85600e1f58c",
+    "docs/DECISIONS.md": "721acacc09c9267d33d3664911855818d9675773c83e644e22ef4c6ae3740fd0",
+    "docs/PLAN.md": "41461df17e2cc41ba45dbaf1a6553476d711c4553391cb4420e2f07b122042bf",
+    "docs/STATUS.md": "f75ce30b3ac742bc3b68b81ef6b536bd60787ce3395ccb5906686cba78b45e46"
+  },
+  "run_receipt_sha256": "bd4cd81c8404567ea58814e22f8594d7b67442ce4dfbeffcee25bd1dcf35f628",
+  "runtime_fix_implemented": false,
+  "self_excluded": true,
+  "status": "DIAGNOSIS_COMPLETE_WITH_REMOTE_CAUSES_UNRESOLVED_AND_FULL_SUITE_LIMIT",
+  "tests": {
+    "Node_checks": {
+      "failed": 0,
+      "passed": 10
+    },
+    "Python": {
+      "failed": 0,
+      "log": "python-tests-confirmed.log",
+      "passed": 10
+    },
+    "Web": {
+      "exit": 0,
+      "known_font_warning": true
+    },
+    "analyze": {
+      "exit": 0,
+      "issues": 0
+    },
+    "format": {
+      "changed": 0,
+      "exit": 0,
+      "files": 290
+    },
+    "full_Flutter": {
+      "cause_proven": false,
+      "exit": 1,
+      "failed": 1,
+      "failing_file": "test/features/progress/progress_context_diagnostics_test.dart",
+      "line": 144,
+      "passed": 1404,
+      "pinned_timeout_ms": 200,
+      "skipped": 25
+    },
+    "isolated_context_file": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 31
+    }
+  },
+  "timezone": "Asia/Saigon"
+}

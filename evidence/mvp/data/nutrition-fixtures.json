@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic_amounts_from_approved_20261130_observations",
+  "food_key": "starter-v1-c01",
+  "contains_personal_data": false,
+  "cases": [
+    {
+      "label": "A",
+      "grams": "123.4567"
+    },
+    {
+      "label": "B",
+      "grams": "234.5678"
+    }
+  ]
+}

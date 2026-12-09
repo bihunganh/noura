@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "kind": "NOURA_MVP_SUPPORTING_EVIDENCE",
+  "assembled_on": "2026-12-09",
+  "not_a_weekly_report_schema": true,
+  "evidence": [
+    {
+      "id": "MVP-001",
+      "type": "external_artifact",
+      "path": "evidence/mvp/copy-provenance.json",
+      "sha256": "a698a232ea9fdf5bd28bfc878c95070a731ea3aa9529ea55be83674fa0018c2e"
+    },
+    {
+      "id": "MVP-002",
+      "type": "dataset_metadata",
+      "path": "evidence/mvp/data/nutrition-fixtures.json",
+      "sha256": "f5b74b5336f505a40b88e820cfe0bde640b0b47f5f2635ff2d964154b9fbe4d1"
+    },
+    {
+      "id": "MVP-003",
+      "type": "dataset_metadata",
+      "path": "evidence/mvp/data/proposal-requirements.txt",
+      "sha256": "601371a4966840973656e026f3bc63874e9ed0c089b392776d3414f42f23ad46"
+    },
+    {
+      "id": "MVP-004",
+      "type": "dataset_metadata",
+      "path": "evidence/mvp/data/README.md",
+      "sha256": "d9ebc70f99452020e684b31da6562b13557c8d7ce4a98ff4802217c1cb73203c"
+    },
+    {
+      "id": "MVP-005",
+      "type": "external_artifact",
+      "path": "evidence/mvp/demo/README.md",
+      "sha256": "aab9970597f937777a23a5af57c21633200b2328006df7ae1da1aed9d42d6cc8"
+    },
+    {
+      "id": "MVP-006",
+      "type": "external_artifact",
+      "path": "evidence/mvp/input-sha256.json",
+      "sha256": "d612fe39b53dee1369ac948e2e34496e56b66ed05782b3dd63560123cafaaa11"
+    },
+    {
+      "id": "MVP-007",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/m3-20261209/analyze.log",
+      "sha256": "c4f624cdd5f2ba71bd595e9bf9ea9b8d69d022402a4700a3610af4e5d6437489"
+    },
+    {
+      "id": "MVP-008",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/m3-20261209/context-diagnostic-isolated.log",
+      "sha256": "b186d328f74f3249d8527a7944907ed3087b2c6a3567bef5642f532defee9f77"
+    },
+    {
+      "id": "MVP-009",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/m3-20261209/flutter-checks.json",
+      "sha256": "ef9141a1f256550013051a57d04ad361da33ef006ef24c3a7f83c0be732c5ca1"
+    },
+    {
+      "id": "MVP-010",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/m3-20261209/followup-checks.json",
+      "sha256": "a267c89bcb6b8f8a509be0c726be6faf9581a3b9215b5b64794b21b864248581"
+    },
+    {
+      "id": "MVP-011",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/m3-20261209/format.log",
+      "sha256": "4746aa9bd894b392dc68b7f6046909270c8b459570f6149b833a5aa06f03011d"
+    },
+    {
+      "id": "MVP-012",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/m3-20261209/python-tests-confirmed.log",
+      "sha256": "557adcc463b46b5e922a8ba15be4fab47350ab0f4ea425d97a51b8e933305517"
+    },
+    {
+      "id": "MVP-013",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/m3-20261209/test.log",
+      "sha256": "f05f7f3fb5eb3370f9baf360923bc8d42110f98a6fb788ca3ade3bcfc28aaded"
+    },
+    {
+      "id": "MVP-014",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/m3-20261209/web.log",
+      "sha256": "7584e84455489f6968db02e332b6f3ed45e2c8275818de75a6b791f1258a57ca"
+    },
+    {
+      "id": "MVP-015",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/nutrition-20261130/final-analyze.log",
+      "sha256": "f36b1ae73bfeb9d3bc97851c1394e973b740bcf1a05db1479adf69623a888b18"
+    },
+    {
+      "id": "MVP-016",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/nutrition-20261130/final-android-build.log",
+      "sha256": "aadf0c30187ab1e3a6d831052fd53b434f2c84cc3330fd6b5099a654307b2fd0"
+    },
+    {
+      "id": "MVP-017",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/nutrition-20261130/final-format.log",
+      "sha256": "fb5771e0fdd1968a159cdbc600d96e7ca7cbd823dbed5b87a83199f377178563"
+    },
+    {
+      "id": "MVP-018",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/nutrition-20261130/final-tests.log",
+      "sha256": "fcbf0c996a3f39e709ac89fc7260bda4f346881589c011b6f87b1784715d3404"
+    },
+    {
+      "id": "MVP-019",
+      "type": "test_report",
+      "path": "evidence/mvp/logs/nutrition-20261130/final-web-build.log",
+      "sha256": "d2c3978bec8be692926b4eaca107c982dd83778315fb817bf0ecd022cbe7ba2d"
+    },
+    {
+      "id": "MVP-020",
+      "type": "external_artifact",
+      "path": "evidence/mvp/results/m2-owner-acceptance-20261206.json",
+      "sha256": "cff112947785280a05f39c79f3b265c25c7a2ba37f26f9d395e413ae1cd31874"
+    },
+    {
+      "id": "MVP-021",
+      "type": "external_artifact",
+      "path": "evidence/mvp/results/m3-d1v07-run-report-20261209.txt",
+      "sha256": "e1f5f17d7dcfe338ac198dbc455d91f405d076e94abf4f886dfc8f2b81c2e401"
+    },
+    {
+      "id": "MVP-022",
+      "type": "external_artifact",
+      "path": "evidence/mvp/results/m3-diagnosis-receipt-20261209.json",
+      "sha256": "1115b1fe8ffdfe360cf82f9fa92b424ca6381d62208996514046d9440e04acb9"
+    },
+    {
+      "id": "MVP-023",
+      "type": "external_artifact",
+      "path": "evidence/mvp/results/m3-diagnosis-report-20261209.txt",
+      "sha256": "b5f297e0eb15c91401210fe8ec7c33d3f239b8e96bab6dc8b61417fe88be91be"
+    },
+    {
+      "id": "MVP-024",
+      "type": "experiment_result",
+      "path": "evidence/mvp/results/nutrition-snapshot-check.csv",
+      "sha256": "6af73cf43c6d4c890068e800d86b7c32f181a276f98836ff728e664d1931481b"
+    },
+    {
+      "id": "MVP-025",
+      "type": "external_artifact",
+      "path": "evidence/mvp/results/README.md",
+      "sha256": "65bdd3866471fe18e35075b191e9d6387009c58b8fd51e6ffcb3a7b0f7bc8cb4"
+    },
+    {
+      "id": "MVP-026",
+      "type": "experiment_result",
+      "path": "evidence/mvp/results/test-summary.csv",
+      "sha256": "ef63c76079166626707f258d73d08515ee8c7498a2e8a010189bc5c9e2844b54"
+    },
+    {
+      "id": "MVP-027",
+      "type": "screenshot",
+      "path": "evidence/mvp/screenshots/a-diary-after-b-to-a.png",
+      "sha256": "a323c9dfb82393fb1a5ae256c8187ec0c4aa31f9f5b06cba5f6c6b9dbc15024c"
+    },
+    {
+      "id": "MVP-028",
+      "type": "screenshot",
+      "path": "evidence/mvp/screenshots/a-today-after-b-to-a.png",
+      "sha256": "4b0a85137ff10713409e5904b276a3b444f47883013382cc6193ec1f0ab8999c"
+    }
+  ],
+  "missing": [
+    "real_demo_video",
+    "fully_integrated_MVP_runtime_acceptance",
+    "current_full_Flutter_green_run",
+    "SUS_and_CRUD_performance_measurements"
+  ],
+  "historical_observations_not_rerun": true
+}
