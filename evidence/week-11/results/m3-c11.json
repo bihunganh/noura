@@ -1,0 +1,101 @@
+{
+  "scope": "Android DEV • Pixel_7/emulator-5554 • noura-dev • C11",
+  "apk_sha256": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+  "result": {
+    "passed": 18,
+    "failed": 0,
+    "not_run": 0
+  },
+  "cases": [
+    {
+      "id": "M3A01",
+      "name": "Exact final candidate admission and authorized startup",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A02",
+      "name": "Authenticated owner/session",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A03",
+      "name": "Phase inclusive boundaries",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A04",
+      "name": "Metrics create/edit/reopen",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A05",
+      "name": "JPEG preview/cancel",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A06",
+      "name": "Two dated private saves",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A07",
+      "name": "Compare after process restart",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A08",
+      "name": "A/B/anon isolation",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A09",
+      "name": "No sign/upsert/copy/move",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A10",
+      "name": "RAM viewer lifetime",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A11",
+      "name": "Confirmed deletion/slot",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A12",
+      "name": "Lost upload/finalize ACK",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A13",
+      "name": "Lost remove ACK",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A14",
+      "name": "Session replacement/late callback",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A15",
+      "name": "Upload-delete race",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A16",
+      "name": "Concurrent final slot",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A17",
+      "name": "Review contract/missing endpoint",
+      "status": "PASS"
+    },
+    {
+      "id": "M3A18",
+      "name": "Offline/restart pending",
+      "status": "PASS"
+    }
+  ]
+}

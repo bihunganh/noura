@@ -1,0 +1,39 @@
+{
+  "status": "PASS_BOUNDED_M34_ANDROID_DEV_R1_R6_D3_DEFERRED",
+  "apk_sha256": "bfc2d17ed21ad7a10810f39cf540789f3901db659558763e00a56971c414d41c",
+  "validation": {
+    "format_unchanged": 406,
+    "analyze": "clean after offline package resolution",
+    "focused_passed": 1214,
+    "all_passed": 2227,
+    "all_skipped": 25,
+    "web": "built, CupertinoIcons warning",
+    "variant_dry_run_pass": [
+      "normal",
+      "candidate"
+    ],
+    "variant_dry_run_rejected": [
+      "collision",
+      "wrong-entry"
+    ],
+    "stale_phase_route": "one additional local widget probe passed, no DEV phase edit",
+    "scenarios": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "account_cycle": "A-B-A",
+    "restart": "A reselected C11",
+    "sign_out": "Welcome",
+    "ui_records": 38,
+    "required": 116,
+    "excluded": 30,
+    "sql_range_checks": 8,
+    "calendar_hold_seconds": 314.57,
+    "m1_max_days": 31
+  },
+  "verdict": "CLOSED_BOUNDED_ANDROID_DEV_6003_D3_DEFERRED"
+}

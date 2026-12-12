@@ -1,0 +1,18 @@
+schema_version: '1.0'
+week: 11
+evidence:
+- id: E-W11-001
+  task_id: W11-S01
+  type: test_report
+  path: evidence/week-11/results/m3-c11.json
+  description: Theo dõi tiến trình cá nhân trên Android DEV
+- id: E-W11-002
+  task_id: W11-S02
+  type: test_report
+  path: evidence/week-11/results/m34-6003.json
+  description: Tích hợp và kiểm tra sáu tình huống đọc Progress Review
+- id: E-W11-003
+  task_id: W11-S03
+  type: test_report
+  path: evidence/week-11/results/verification.json
+  description: Rà soát kết quả kiểm thử và bổ sung minh chứng đồ án

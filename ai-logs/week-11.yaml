@@ -1,0 +1,51 @@
+schema_version: '1.0'
+week: 11
+sessions:
+- id: AI-W11-001
+  date: '2026-12-12'
+  tool: Codex
+  purpose: Theo dõi tiến trình cá nhân trên Android DEV
+  task_id: W11-S01
+  affected_files:
+  - lib/features/progress/
+  - test/features/progress/
+  assistance_type:
+  - code_generation
+  - testing
+  contribution_summary: AI hỗ trợ lập trình và kiểm thử luồng số đo, giai đoạn và ảnh.
+  student_verification:
+  - Căn cứ đối chiếu là evidence/week-11/results/m3-c11.json. Chưa ghi nhận xác nhận thủ công riêng của
+    sinh viên đối với bản tổng hợp này.
+- id: AI-W11-002
+  date: '2026-12-12'
+  tool: Codex
+  purpose: Tích hợp và kiểm tra sáu tình huống đọc Progress Review
+  task_id: W11-S02
+  affected_files:
+  - lib/features/progress_review/
+  - docs/m34/
+  assistance_type:
+  - code_review
+  - code_generation
+  - testing
+  contribution_summary: AI hỗ trợ tích hợp, rà soát cách tính và kiểm tra sáu tình huống.
+  student_verification:
+  - Căn cứ đối chiếu là evidence/week-11/results/m34-6003.json. Chưa ghi nhận xác nhận thủ công riêng
+    của sinh viên đối với bản tổng hợp này.
+- id: AI-W11-003
+  date: '2026-12-12'
+  tool: Codex
+  purpose: Rà soát kết quả kiểm thử và bổ sung minh chứng đồ án
+  task_id: W11-S03
+  affected_files:
+  - reports/week-11/report.yaml
+  - reports/week-11/report.md
+  - evidence/week-11/manifest.yaml
+  assistance_type:
+  - writing
+  - documentation
+  - testing
+  contribution_summary: AI đối chiếu biên nhận, chạy kiểm tra và soạn báo cáo tuần.
+  student_verification:
+  - Căn cứ đối chiếu là evidence/week-11/results/verification.json. Chưa ghi nhận xác nhận thủ công riêng
+    của sinh viên đối với bản tổng hợp này.

@@ -1,0 +1,21 @@
+{
+  "source_commit": "657cc0906e51799adea439a99a98112f0d21cc34",
+  "report_package": "3c07c0b68e09580816d1751fc17d0b6767d946e7",
+  "source_inputs_checked": 445,
+  "m3_evidence_files_checked": 135,
+  "offline_6003": {
+    "cases": 8,
+    "repeat_views": 3,
+    "ordered_pairs": 3,
+    "rejected_errors": 7
+  },
+  "publication": {
+    "analyze": "pass",
+    "format_files": 406,
+    "flutter_passed": 2227,
+    "flutter_skipped": 25,
+    "web": "built with CupertinoIcons warning",
+    "android_rerun": "no",
+    "branch": "feat/m34-android-dev-week11"
+  }
+}
