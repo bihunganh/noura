@@ -1,0 +1,13 @@
+{
+  "kind": "NOURA_SR2_OFFLINE_PACKAGE_V1",
+  "live_permitted": false,
+  "proposal_sha256": "d3a4fe7fe9b6be07f2a9ec1b2a0c86d1cbc6f590a327ff07361bd97623e21ebb",
+  "source_sha256": {
+    "tools/progress_runtime/sr2_offline_contract.py": "aaf37a776e39470015fc1ee0e82448956cb935036e720ebf94b3511c5d32df73",
+    "tools/progress_runtime/test_sr2_offline_contract.py": "78370a377b59b75225f20d407b5510ba2abb75f955e53d6d9147cfa7e4e06b60",
+    "docs/m3/PROGRESS_M3_SR2_OFFLINE_PROPOSAL_20261207.json": "d3a4fe7fe9b6be07f2a9ec1b2a0c86d1cbc6f590a327ff07361bd97623e21ebb",
+    "docs/m3/PROGRESS_M3_SR2_OFFLINE_CONTRACT_20261207.txt": "b8ebf3e2242dfc854444a82e8d48623dab0013e76e212f31613e698b9d81c4eb"
+  },
+  "frozen_runtime_packet_sha256": "ed24fa157f063afed7adc0883a88d272bfdb8176baf0885f55533eb6c9e09956",
+  "frozen_reader_wrapper_sha256": "18942af9d94fbce7a72bfced0901858302731e35b2c2f19e80ae541959fe9034"
+}

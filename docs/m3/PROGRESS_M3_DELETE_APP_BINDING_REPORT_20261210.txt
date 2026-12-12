@@ -1,0 +1,71 @@
+NOURA M3 — DELETE/PENDING APP BINDING — 10/12/2026
+VERDICT: OFFLINE INTEGRATION PASS; M3 PARTIAL, NOT ANDROID ACCEPTANCE.
+
+Implemented
+Added deletion controller/provider binding on ProgressPage. Production closed
+write gate returns before SDK/client/journal IO. Existing SDK runtime is reused.
+Added explicit local pending inspection, tracked and gated before/after await;
+constructor/listener/build never auto-inspects, sends, reconciles or opens images.
+Restored pending is hidden before media becomes available. Explicit confirmation
+hides target locally before SDK dispatch; pending/error/NULL never unhides, clears,
+rekeys or resends. Reconcile retains the original durable command. Typed verified
+DELETED is the only completion. Per-owner quarantine survives stale host/reload
+and runtime disable for binding lifetime; held media/in-flight payloads revoked.
+ProgressController local photo-selection revocation preserves exact metric/phase
+draft and comparison. Old Review references and async success cannot overwrite
+new form/session; old finally cannot clear a newer busy operation. Page keeps
+binding alive; SDK/SQLite disposal stays with the owning runtime provider.
+
+Confirmation UI bounded re-review: 14 Antigravity +3 Codex regression tests PASS.
+Original widget/test/report/receipt and 10 evidence logs unchanged. UI fix is
+mounted through existing draft-submission provider, gate closed. Codex did not
+author that UI, but authored SDK/controller/integration: not independent whole-M3
+review. See CODEX_PROGRESS_CONFIRMATION_UI_FIX_REREVIEW_20261210.txt.
+
+Scope / baseline
+Four existing source files changed additively: progress_photo_deletion.dart,
+progress_photo_delete_runtime.dart, progress_controller.dart, progress_page.dart.
+Four new Dart files: deletion controller/provider and two focused test files.
+Raw before bytes + before/after hashes retained; 1301 other inputs unchanged.
+No historical pins/claims/receipt rewritten. Old SDK receipt now has two explicit
+current-source transitions; prior photo-entry receipt has one Page transition.
+Their historical evidence/receipt bytes still match. Root dependencies/tooling,
+manager documents, original checkout and index untouched. Branch/HEAD retained.
+New 47-file UI baseline covers current integration, not a repin of old packages.
+
+Verification (exact commands/exits in evidence final-exits.json and rerun files)
+- dart --suppress-analytics format --output=none --set-exit-if-changed .:
+  exit0,336 files,0changed.
+- flutter --suppress-analytics --no-version-check analyze --no-pub: exit0,0issues.
+- Focused expanded test invocation: 88PASS/0FAIL/0SKIP =18 controller +3 app +
+  17 confirmation +50 SDK deletion. Loopback/file SQLite and deterministic futures.
+- Default full flutter test --no-pub --reporter expanded: exit1,
+  1630PASS/25SKIP/1FAIL, existing progress_context_diagnostics_test.dart 200ms
+  HTTP fixture. Expected configuredCandidate, actual notObserved; socket teardown
+  exception. Failure preserved, not relabeled PASS or spliced with focused runs.
+- Unmodified context test file alone concurrency1:31PASS. Complete full suite
+  rerun --concurrency=2: exit0,1631PASS/25SKIP/0FAIL. SAME572 frozen source/config
+  inputs throughout both runs. Load sensitivity plausible, root cause not proven.
+- Node media/photo suite:246PASS/0FAIL. No server/SQL changes in this slice.
+- flutter build web --no-pub:exit0, existing CupertinoIcons font warning.
+- Previous53 local PostgreSQL checks remain prior SDK evidence, NOT rerun here.
+Initial analyze infos/unused import were fixed before final source freeze.
+No APK build/install/ADB, physical Storage delete or real user data tested.
+
+UI next / manual relay
+ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_TASK_20261210.txt is ready for owner relay,
+not delivered. Exactly4NEW outputs allowed; standalone deletion section +test+
+report+receipt. 47 pinned current sources read-only. No app/source/provider/theme
+or historical file changes. Owner returns outputs for Codex review/mount.
+UI consumes controller state; explicit inspect/select/confirm/reconcile only,
+no local busy ownership, auto IO, secrets/images or pending reset. Own obsolete
+selector closes without popping unrelated dialogs. No new product permission.
+
+Remaining / delivery risk
+Deletion widget/review/mount; actual provider/worker/host authority and reviewed
+backend deployment; exact Android APK, save/reopen, two-date comparison, A reads
+A photos, B/anon denied, TTL and verified absence after deletion. NULL-status
+crash pending needs explicit reviewed disposition, never silent clearing.
+0 DEV/Auth/key/hosted SQL/Storage/object/device calls; Dart/native gates FALSE.
+No visual-reference fidelity claim, no 24h deletion SLA or all-copy erasure claim.
+10/12 M3 target HIGH RISK; 15/12 core deadline unchanged. M3/AC-P/S not accepted.

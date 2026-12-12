@@ -1,0 +1,143 @@
+NOURA M3 — D2 CONSOLE / POSTFLIGHT — GÓI OFFLINE ĐỂ DUYỆT — 10/12/2026
+CHƯA ĐƯỢC DUYỆT INPUT/START. Không phải retry hoặc sửa receipt D1/D2 cũ.
+
+1. Quyền và thay đổi
+Giữ nghiệp vụ/PH01–PH08, pins/claim/receipt lịch sử và mọi runtime gate đóng.
+Gói này nối console với binding D2 đã review, giữ đúng 14 caller slots/7 MCP/
+7 HTTPS, tối đa 2 mutation: một migration sáu SQL và bucket private rỗng.
+Không Auth, fixture/object, worker/endpoint deploy, expose media API, bật build/
+gate, nâng quyền, đổi clock/TTL, cài/chạy thiết bị hoặc rollback/drop.
+Chỉ supabase_noura_scoped. Token sẵn có chỉ dùng đúng scope, không rotate/nâng.
+
+Runtime mới gồm media_dev_d2_console.py/.ps1, config_transport.py và
+postflight.py; giữ nguyên toàn bộ lớp nối/observer/SQL cũ. Source packet và
+postflight plan mới tham chiếu hash gói cũ; không repin trường lịch sử.
+
+2. Chưa cần nhập key trong lượt review này
+Default và --check chỉ kiểm source/executable pins, không tạo claim/listener/
+console hoặc hỏi input. Không có owner grant thật kèm gói. Mọi effectful mode
+phải đọc authorization metadata MỚI tại LOCALAPPDATA/NouraAI/validation/
+m3-d2-authorizations/<new-run-UUID4>.json. Không nhận provider key ở metadata,
+argv/environment/file/chat. Chỉ console child được thu hai key trong RAM.
+
+Grant ngoài phải có đúng kind D2_OPERATING_EXPLICIT_OWNER_START_V01, SHA packet
+vận hành, console_approved=true/execution_approved=true và base_grant đúng schema
+D2_EXPLICIT_OWNER_START_V01. Base grant gắn run/input UUID4 mới, target noura-dev,
+SHA channel packet/manifest cũ, mode FIXED_TLS, đủ cờ approval/M2 idle tới hết
+postflight/guarded permission attempt và issued/expires tối đa 3600s.
+Đây là định dạng chuẩn bị; không tự mint grant hoặc coi review là owner start.
+
+3. Luồng console hai pha khi có duyệt start riêng sau này
+Operator chạy lâu dài với --operate --run-id <UUID>; kiểm nguồn/executable/
+grant trước khi tạo operating claim, DPAPI control caps và run/input claims.
+Control seal và pipe auth là capability local ngẫu nhiên, khác provider keys.
+Chuỗi đã tiêu thụ không được prepare/open lại. Mọi lỗi giữ nguyên bytes/claim.
+
+Wrapper chỉ tạo cửa sổ nhìn thấy ở LaunchConsole đã được grant cho phép. Child
+không bị capture output. Kiểm PID/start ticks/executable của PowerShell console
+và controller trước worker. Named pipe dùng authkey và kernel peer PID. Operator
+ghi connection-intent một lần trước connect, xác minh đúng worker PID và ghi
+controller-connected. Worker chỉ bắt đầu reader sau proof này; lỗi connect
+không mở input lại. Input giữ tối đa3600s, READY30s, execution1800s, preflight300s;
+không gia hạn vì postflight. Parent chết/hold hết thì child kết thúc.
+
+Console lấy Management PAT project-scoped config READ trước, Storage server key
+đúng DEV sau; reader getpass/TTY, không echo fallback, không trim/repair. Không
+cần Management WRITE. Chỉ paste khi thấy đúng hidden prompt. READY chưa chứng
+minh key đúng với provider. Không có request DEV tự động khi nhập xong.
+
+Control stream của operator KHÔNG dùng TTY/echo và KHÔNG nhận credentials;
+chỉ nhận JSON metadata/MCP observations đã được phép. Input stream phải giữ
+mở tới hết postflight. CLI không echo dòng lỗi, args sai hoặc raw MCP body.
+
+Host đã kiểm: exec_command thông thường đóng stdin ngay, KHÔNG chạy --operate
+trực tiếp bằng đường đó. Dùng module media_dev_d2_operator_host.mjs trong Node
+REPL hiện có để giữ child stdin giữa các tool calls. Module chỉ bọc stream
+metadata của cùng controller Python, không dispatch provider/MCP, không giữ
+key, không retry/spawn lại. Environment child lấy từ snapshot whitelist đãpin,
+không kế thừa environment/secrets/proxy của REPL. Trước start vẫn phải check
+packet/executables và có owner grant hợp lệ; start(runUUID) mới mở console.
+Giữ object session tới hết finish/close. Host/reset/child/timeout mất thì giữ
+claim/bytes, không tạo session/run mới tự động. Hold3600s là trần input, không
+cam kết host REPL sẽ tồn tại đủ3600s khi bị reset.
+
+4. Chính xác 14 thao tác, operator dispatch MCP rõ ràng
+Thứ tự manifest cũ: PROJECT_PRE, NAMESPACE_PRE, AUDIT_PRE, REST_CONFIG_PRE,
+STORAGE_CONFIG_PRE, BUCKET_PRE, APPLY_BUNDLE, BUCKET_CREATE, PROJECT_POST,
+NAMESPACE_POST, AUDIT_POST, REST_CONFIG_POST, STORAGE_CONFIG_POST, BUCKET_POST.
+READY local -> PROJECT_PRE mới -> BIND -> các PRE còn lại -> hai mutation chỉ
+khi đủ preconditions -> POST. Không thêm get_project để thử, bucket verify,
+query privilege probe, Auth hoặc thao tác ngoài danh sách.
+
+Control actions: connect/status/bind/request/mcp-outcome/http/assess/finish/close.
+request tạo INTENT duy nhất và DTO cố định cho MCP; console không tự gọi MCP.
+Output control chỉ có query SHA/reference thay vì in toàn SQL/rows. Operator
+lấy đúng query từ package.request_arguments(slot), kiểm SHA và gọi đúng scoped
+tool ngay khi metadata còn mới. Phải ghi mcp-outcome từ đúng invocation đó;
+không dùng output cũ hoặc chạy lại query để lấy kết quả đẹp hơn. http chỉ được
+dùng cho slot HTTPS, tự ghi intent/dispatch và outcome đã lọc. Actor operator
+là một tiến trình giữ PID/pipe suốt run, không tạo controller mới mỗi lệnh.
+
+Preflight vẫn stage0 đúng namespace34/accounts A/B M2, schema/config nguyên,
+media/schema/policy/bucket đích chưa có. HTTP400 giữ nguyên; chỉ semantic
+NoSuchBucket404 mới hợp lệ. Unknown/masked/freshness fail: ngừng normal/writes,
+chỉ các POST chưa dùng. Executor/SQL guard thực tế có thể từ chối; không nâng
+quyền hoặc sửa guard để ép chạy. Không sửa/xóa dữ liệu để tái tạo stage0.
+
+5. Bảo vệ cấu hình có thể chứa secret
+Observer cũ băm full config; adapter vận hành mới chọn các trường non-secret
+trước khi observer đọc/băm: REST db_schema/db_extra_search_path; Storage limit,
+object_versioning và migrationVersion. Full response trước/sau chỉ so sánh
+trong RAM của worker, xuất boolean full_config_unchanged_in_RAM. Không lưu
+hoặc hash JWT secret/unknown config fields. Giữ cả yêu cầu full config parity:
+selected hash bằng nhau nhưng RAM parity thiếu/false vẫn không được kết luận.
+Cache RAM được clear cùng keys khi child đóng; không tuyên bố secure zeroize.
+Không phục dựng hoặc sửa những full hashes của lượt cũ.
+
+6. Postflight mới — không dựa riêng vào success
+Trước khi bỏ raw MCP response trong RAM, operator tạo projection đã lọc, ký và
+fsync ở thư mục console riêng; không thêm file vào journal cũ hoặc sửa OUTCOME.
+So sánh namespace/schema/accounts/migrations: namespace34 nguyên hash, aliases
+đúng, lịch sử cũ nguyên, đúng1migration D2 mới, chỉ bucket count0->1, media vắng
+->có. Audit yêu cầu đúng27function/body hashes/header/ACL/owner/definer/language,
+schemas service-only,7table RLS/client ACL đóng,9relations gốc nguyên, columns/
+type/notnull/default của3table mới khớp nguồn, count visibility chứng minh,
+runtime1rowfalse/sáu bảng0, deny policies nguyên, bucket private STANDARD/
+DISABLED/JPEG/5MiB/lifecycle NULL/0object và non-media invariant không đổi.
+REST/Storage selected config và full RAM parity phải khớp PRE/POST.
+
+POSTFLIGHT_PLAN JSON liệt kê nguồn/baseline/expected columns và function header
+fingerprints. Header comparator đã thử với9pg_get_functiondef lịch sử; không
+gọi đây là chứng minh guard/bundle đã được Postgres parse/apply.
+
+Ba checklist thủ công BẮT BUỘC: đối chiếu columns/default của3table mới; toàn
+bộ constraints/indexes; inventory relation chính xác, không thiếu/dư object.
+Đối chiếu raw AUDIT_POST mới với6SQL đãpin trong chính invocation được duyệt,
+trước khi bỏ raw khỏi RAM. Không tạo thêm read để bù việc chưa review.
+Signoff phải có đúng binding run_id/claim_sha256/operating_packet_sha256,
+post_catalog_sha256 của projection thực tế và ba bool true đúng tên trong
+postflight.MANUAL. Metadata này là kết quả review của operator, không phải
+độc lập hay quyền mở gate. Không đủ dữ kiện thì không ký; giữ UNVERIFIED.
+assess không signoff chỉ PENDING_MANUAL_TABLE_CATALOG_REVIEW; không auto PASS.
+finish ghi assessment bất biến một lần; sau đó close child/pipe. Đạt chỉ được
+gọi D2_INFRASTRUCTURE_VERIFIED_DISABLED, không accepted M3/Android.
+
+7. Failure, exit và archive
+Không tự retry request/mutation/console hoặc input claim đã dùng. Outcome ghi
+trước ACK; ACK mất thì đọc local outcome, không gọi provider lại. Raw child
+output/exception/key không được log. Exit metadata chỉ từ đúng console parent;
+cho ghi postflight local sau expiry, không cấp quyền DEV mới.
+--archive-assess chỉ đọc caps/claims/events/projections/signoff đã ký; không
+khởi tạo Journal hoạt động, mở console, thu key hay dispatch sau expiry. Event
+rách/HMAC sai/source drift/missing projection => UNVERIFIED hoặc stop, không
+replay/repair. Nếu mất key/kênh và còn POST thiếu, báo phần chưa xác minh;
+không tự xin nhập lại hay nới budget. Giữ M2 idle tới khi postflight kết thúc
+hoặc chủ dự án quyết định cách xử lý phần UNRESOLVED.
+
+8. Kiểm chứng offline và giới hạn
+Tests dùng grants/keys/responses tổng hợp trong Temp, DPAPI chỉ bảo vệ control
+caps. Probe PowerShell thật chạy ẩn qua nhánh Probe, không tạo cửa sổ input.
+Chưa nhập key thật/DEV/Auth/SQL/Storage/device; chưa nghiệm thu terminal UX thật,
+quyền MCP/DDL/TLS provider hoặc Android. Chưa deploy host/worker/normalizer.
+Codex author review; không có independent reviewer. M3 PARTIAL,10/12 HIGH RISK.
+Phê duyệt gói này không tự chạy; chỉ mở lượt start sau khi owner duyệt riêng.

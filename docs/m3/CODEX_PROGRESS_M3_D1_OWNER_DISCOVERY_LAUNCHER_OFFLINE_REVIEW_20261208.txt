@@ -1,0 +1,113 @@
+NOURA M3 — OWNER DISCOVERY LAUNCHER OFFLINE REVIEW
+2026-12-08 Asia/Saigon — PASS_BOUNDED_OFFLINE_PREPARATION
+Live start NOT approved. No DEV reads/Auth/privilege/SQL/fixture/Storage action.
+Author/self-review, not independent approval or Supabase attestation.
+
+Scope and provenance
+Owner authorized building/reviewing offline launcher for proposed3readonly
+requests only. Implementation C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura,
+feat/m3-completion-20261207, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Original C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2,
+same HEAD. Both indexes empty, existing caller dirty work preserved.684prior
+source/doc files and5old pin manifests unchanged;341original runtime sources,
+126external evidence/4tools,20consumed D1 and102settled SR2 run files unchanged.
+23additional external proof/authorization files pinned and preserved. No old
+query/classifier/recorder/package/receipt replaced; no dependencies/tools upgraded.
+No Git stage/commit/push, credentials, device or clock/TTL operation.
+
+New deliverables (7files)
+tools/progress_runtime/d1_owner_discovery_launcher_v01.py
+tools/progress_runtime/test_d1_owner_discovery_launcher_v01.py
+docs/m3/PROGRESS_M3_D1_OWNER_DISCOVERY_ACTIVATION_REVIEW_PACKET_20261208.txt
+docs/m3/PROGRESS_M3_D1_OWNER_DISCOVERY_ACTIVATION_PACKAGE_20261208.json
+docs/m3/CODEX_PROGRESS_M3_D1_OWNER_DISCOVERY_LAUNCHER_OFFLINE_REVIEW_20261208.txt
+docs/m3/PROGRESS_M3_D1_OWNER_DISCOVERY_LAUNCHER_SOURCE_CAPSULE_20261208.json
+docs/m3/CODEX_PROGRESS_M3_D1_OWNER_DISCOVERY_LAUNCHER_OFFLINE_REVIEW_20261208.receipt.json
+Only4existing operational docs updated: STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD.
+Five new docs and4operational docs mirrored to original checkout for handoff;
+Python stays in implementation checkout. No old docs/m3 artifact overwritten.
+
+Concrete package awaiting separate start
+Planned run25f2b6b2-6bef-4e90-a0a9-358fed76bf05 matches unclaimed original proposal.
+Exact3calls: get_project PRE, pinned owner-capability execute_sql, get_project POST.
+Project noura-dev/wuhxwgbhioooibquvbrt only; ordinary postgres principal, no
+user Auth or admin key prompt. Query SHA
+431cf004ee809e47a38075a81c061c1e5aebc89c74b237dd7ffcad990c6bf52f unchanged.
+Auth0/SQLapply0/StorageHTTP0/fixture0/retry0, no DDL permission probe/advisor.
+Manifest owner_start_approved=false. No true production start file/claim created.
+Native owner=false is not treated as a proven policy DDL denial. Existing
+supautils classifier returns a declaration CANDIDATE/INCOMPLETE/UNVERIFIED only;
+no discovery result grants D1 execution or upgrades PH01–PH08/M3 acceptance.
+
+Review conclusions
+- Before CLI action, verifies684protected inputs,3new required source hashes,
+  disjoint maps,23external proofs, old runtime/SR2/D1 hashes, query/proposal hash
+  and both Git checkouts. No arbitrary query/project/host/tool parameter.
+- Default --check/--plan perform local reads only. No automatic remote MCP/HTTP
+  client, Auth/key input, Storage/DDL/privilege-changing path exists. Operator
+  transfers exact generated MCP envelope; returned tool definitions are data,
+  never executed/evaluated. Existing original SDK unwrap only parses JSON.
+- Separate owner start must bind final package SHA/run/scope/statement and
+  <=30m validity. Claim binds authorization file SHA; renewal/edit cannot reopen
+  claim. Exclusive directory/claim/DPAPI seal and fsynced intent consume a slot
+  before external invocation. Same slot or same start cannot be retried.
+- Requests and replies bind fixed tool/arguments, run/package/claim/request hashes.
+  Recoding request and dispatched digest cannot substitute a different query.
+  HMAC/DPAPI are local integrity; genuine MCP provenance depends on trusted
+  Codex/operator. No claim of provider signature or verified CREATE POLICY.
+- Callback JSON bounded64KiB, duplicate keys/nonfinite values rejected. Typed
+  project/role/target/setting allowlists, exact healthy project, server timestamp
+  <=5m old and <=30s future enforced. Raw GUC/settings/response/error bodies not
+  written to receipts. Config values retained only as hashes/declaration summary.
+- Native owner false and absent settings are recordable observations, not parser
+  failure or mutation authorization. Invalid identity/shape/tool error creates
+  sealed rejected+unknown records with fixed redacted status and raw hash.
+  Oversize input uses explicitly labeled first65537byte hash, never full raw
+  response hash. Invalid JSON byte hash is separately distinguished.
+- Failed PRE blocks capability read; unused POST remains available, including
+  after authorization expiry. Once POST dispatches, no ordinary request follows.
+  No retry/refresh/extra query or automated permission repair/role change.
+- Finalizer needs attempted terminal POST with reply/rejected evidence. Complete
+  three sealed replies in order/no unknown =>DISCOVERY_COMPLETE_DECLARATIONS_ONLY;
+  otherwise DISCOVERY_STOPPED_OR_UNRESOLVED. Every result has deployment_pass=false,
+  mutation_permitted=false and gatefalse. Exclusive assessment seals outcome and
+  locks every later request/callback. Partial crash does not permit auto repair.
+
+Validation in this task
+1. python -m unittest discover -s tools/progress_runtime
+   -p test_d1_owner_discovery_launcher_v01.py -v:25PASS/0FAIL/0SKIP.
+   Actual CLI modes/private stdin + real local Windows DPAPI, fake provider data
+   and synthetic-only authorization/run paths in owned TEMP. Full3call lifecycle,
+   complete-unverified observations, native owner false, order/POST fence, errors/
+   timeout, no retry, source/query/request/receipt tamper, immutable settled run,
+   stale/future timestamps, no secret echo, input limit/hash basis, expired start
+   and authorization renewal rejection covered. Synthetic run ID differs from
+   actual proposed ID; no production admission file generated by tests.
+2. python tools/progress_runtime/d1_owner_discovery_launcher_v01.py --check:PASS,
+   requests_max3, owner_startfalse, live_requests0. Real run/permit paths absent.
+3. Dart format --output=none --set-exit-if-changed .:290files/0changed.
+4. Flutter analyze --no-pub:0issues/exit0.
+5. Full Flutter test --no-pub --reporter expanded:1405PASS/25SKIP/0FAIL.
+6. Flutter build web --no-pub:exit0. Existing Cupertino font notice and wasm
+   dry-run advice unchanged; no unrelated dependency/assets modification.
+7. Source/evidence/Git/UTF8/JSON/new-file whitespace/diff checks PASS. All required
+   commands use pinned toolchain/no-pub, live/secret env opt-ins stripped.
+Query/classifier remain unchanged. Prior9localPG checks are historical evidence
+preserved from preceding task, not rerun or counted as new hosted verification.
+No failed tests in this task. First22unit PASS, expanded24CLI tests PASS, then
+25PASS after review clarified truncated input-hash provenance; all logs retained.
+
+Evidence
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1-owner-discovery-launcher-v01
+before.json, unit-first.log/unit-final.log/unit-reviewed.log,
+format.log/analyze.log/test.log/web.log/flutter_results.json,
+preservation-pre-docs.json and final verification. Source capsule/receipt bind
+outputs/evidence; no provider raw row body or user/admin credential obtained.
+
+Limits and next action
+No actual MCP/DEV discovery chain exercised; fresh project/owner/GUC/capability
+remain unverified. Ready FOR OWNER START REVIEW using activation packet/package.
+Separate explicit start is necessary before any of the3DEV reads; no terminal
+credential step needed. Even successful discovery cannot retry consumed D1v2,
+apply either SQL or create bucket. Those require later reviewed D1 source/
+manifest/start. Gate/read/config/media remain disabled/null; M3 PARTIAL.

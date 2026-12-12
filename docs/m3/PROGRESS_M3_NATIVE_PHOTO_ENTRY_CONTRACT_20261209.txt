@@ -1,0 +1,85 @@
+NOURA M3 — NATIVE PICKER / PHOTO ENTRY INTEGRATION — OFFLINE CONTRACT
+Owner approved offline native picker + SDK/journal integration and UI task prep.
+No DEV/Auth/SQL/Storage/device install/run or runtime gate opening authority.
+PH01–PH08/one-metric-per-day/nonoverlap decisions remain unchanged.
+
+NATIVE PICKER
+ProgressPhotoPickerPlugin registers through one minimal MainActivity change.
+No dependency/manifest/Gradle/permission change. Android33+ ACTION_PICK_IMAGES;
+older Android ACTION_OPEN_DOCUMENT with JPEG/PNG filters. Select one existing
+image only, no camera/library scan. Accept only returned content:// grant; no
+caller URI/path/filename/owner/token enters channel, no persistable permission.
+Read selected provider data via cancellable read-only asset descriptor in worker,
+not UI thread. No original file/cache/bucket write. Header/CRC/dimension checks
+and10MiB+1 bounded stream buffer; reject >20million pixels. JPEG/PNG framing
+checks are defense in depth, not full server normalization. Raw data only in RAM.
+Native channel methods pick/cancel take only request_id. Result null for cancel,
+otherwise exact request_id+bytes. Native gate independently defaults FALSE;
+no channel argument/method enables it. Mere registration starts no picker/I/O.
+Human picker wait has no15s timer; account/dispose/context expiry cancels its own
+request. A canceled external picker is not forcibly dismissed; old callback is
+ignored and another native launch waits for the outstanding result to settle.
+Provider READ is capped by15s response watchdog; cancellation closes signal/stream
+off UI thread. A non-cooperative provider may leave ONE blocked worker until it
+settles; do not claim synchronous I/O termination or erasure of all OS copies.
+No unbounded worker/thread growth or second read while that worker is occupied.
+
+DART LOCAL PREVIEW
+NativeProgressPhotoPicker is separately gated before MethodChannel; synthetic
+tests inject a mock channel, never an enabled DEV/native runtime. Request nonce
+suppresses old callbacks/finally after replacement. Malformed/stale bytes clear.
+ProgressPickedPhoto owns original RAM bytes and a decoded local image. Before
+frame decode ImageDescriptor checks <=20M pixels and JPEG/PNG signature. Require
+single frame; preview longest edge<=1024 without upscaling. Server's approved
+normalizer remains authoritative for EXIF/orientation/metadata/size/hash policy.
+clonePreview() gives WIDGET-owned ui.Image clone; widget disposes it on replacement
+and unmount. Never dispose controller image/read/log original/cache MemoryImage.
+Controller revocation clears its original and decoded image. Clones/screenshots/
+GPU/VM/provider copies cannot all be erased by the controller; do not claim that.
+
+PHOTO ENTRY SERVICE
+ProgressPhotoEntryController wraps caller-owned ProgressController, picker and
+ProgressPhotoEntryUpload. SdkProgressPhotoEntryUpload delegates to the existing
+ProgressPhotoUploadRuntime with durable staging; no reimplementation of SDK save.
+Providers are additive/unmounted. While write gate false they create no runtime,
+SDK source/context, DB or native request; default state locked and existing gate
+label remains visible. Native gate must ALSO be reviewed before future activation.
+
+Explicit pick -> fresh account calendar -> system selection -> local preview.
+Default date comes from server calendar.today, never device clock/EXIF. User may
+set a valid explicit ProgressDate; no new phase/date/quota policy. Confirm requires
+explicit true, same scope/snapshot/form, fresh calendar, matching timezone and
+preference version before SDK submission. Changed context before SDK gives a local
+failure/reselect, not a write. Calendar timer invalidates stale local selection.
+Only current-context APPLIED displays success; unknown/rejected/exception after
+SDK handoff becomes pending and releases original image RAM. Explicit reconcile
+needs no image and never re-picks/re-submits. No local clear/retire/purge API.
+Snapshot/phase selection/metrics draft/session changes invalidate local photo
+intent, release originals and suppress late success/busy effects. Existing metric
+draft is never discarded by this service. New same-owner session is a new binding.
+No auto reload after photo save: it would discard another local draft. Existing
+explicit Progress reload refreshes saved photo choices; final host mounting must
+coordinate any later refresh safely. No claim that app currently shows saved DEV
+photos from this unmounted service.
+Caller owns SDK/runtime/picker lifetimes. Entry.dispose removes listeners/timer
+and cancels its own selection; provider disposes its picker and separately closes
+owned SDK runtime. It does not dispose injected Progress/client/source.
+
+CURRENT PROOF
+Real local decoder + controller + existing SDK/real SQLite file integration;
+unknown upload, close/reopen and same-ID recovery without a second send. Native
+policy compiled/run on existing JDK with synthetic streams. Separate Android debug
+diagnostic APK compiled OFFLINE from a byte snapshot, classes/manifest inspected;
+no current build/APK history overwritten. APK is native compile proof ONLY: its
+Dart entry is existing offline diagnostic, not new photo UI/entry integration.
+No UI/device/actual grant/real Auth/Storage acceptance. See RESULTS/receipt for
+exact counts and input/source hashes; do not stitch these into runtime acceptance.
+
+SOURCE TRANSITION / NEXT
+Only prior source changed: MainActivity plugin registration. Old bytes archived,
+old pins/receipt bytes unchanged; new baseline records before/after explicitly.
+All existing SDK/UI/controller/domain/SQL/dependencies remain unchanged. Use new
+PHOTO_ENTRY_UI task/pins for owner manual relay. No app mount by Antigravity.
+Still need widget delivery/review/mount, deployed host/admission/codec+SQL delta,
+native activation/device tests, early-unclaimed-job disposition, delete/absence/
+retention and exact Android save/reopen/compare/A-B-anon/TTL/delete. M3 PARTIAL.

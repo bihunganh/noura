@@ -1,0 +1,155 @@
+NOURA M3 - issuedAfterObserverClock offline analysis / next diagnostic proposal
+Date: 2026-12-07. Status: OFFLINE_ANALYSIS_COMPLETE / PROPOSAL_AWAITING_OWNER_APPROVAL.
+M3 PARTIAL. Flutter/ordinary SDK write gate remains false.
+
+1. Authority and preserved baseline
+Owner authorized offline analysis and a concrete proposal only. This task performs
+no DEV metadata/clock query, App Auth, PostgREST, clock/timezone/TTL change, fixture,
+Storage, native-device action, automatic retry, commit or push. Loopback synthetic
+SDK tests are local and do not log in to Supabase.
+Repository: C:/dev/noura-m2-workout-20261202-151651-verified.
+Branch feat/ai-workflow-v2, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7;
+inherited working changes retained, index empty. Before editing project-status
+docs, all295 source pins, failed-clock16 files, latest clock42 files,49 external
+evidence pins and all8 latest receipt output pins matched. Preserve consumed
+capsules, claims, activation flags, raw results and historical ledgers verbatim.
+The four evolving project docs may advance; their old receipt hashes remain
+historical snapshots, not retroactively rewritten current-state hashes.
+
+2. What is established by the owning sources and existing live evidence
+Diagnostic run14e530f5 observed a genuine SDK context response at SRQ05: HTTP200,
+candidate issuedAfterObserverClock, sdk_outcome rejected, runner_policy notReached.
+The old tap reads its observer clock after UTF8/JSON decoding; it is not the exact
+network receive instant or the SDK's private clock read. Its candidate proves
+parsed issued_at > that observer reading, after preceding shape/binding/time/TTL
+checks. It does not validate later today/date rules or record the numeric delta.
+Raw times/body/error were deliberately discarded and cannot be recovered now.
+
+Actual production gateway: lib/features/progress/data/supabase_progress_gateway.dart
+context() captures a lease and starts Stopwatch, awaits _rpc (including dispose
+and lease checks), then calls _context. _context parses issued/until, reads its
+own _clock().toUtc(), and rejects if ANY of ttl<=0, ttl>5minutes, now<issued,
+remaining<=0 or monotonic budget<=0. Later date/calendar construction and final
+lease validation can also fail. Generic ProgressSdkFailure does not name a branch.
+There is no positive future-issued allowance: even +1us satisfies now<issued.
+The clock function is an existing public constructor parameter; context-only
+source inspection predicts exactly one gateway clock callback after time parsing
+for a configured, otherwise well-shaped frame, zero for earlier failures/null
+calendar. This prediction must be rechecked by pins and offline tests before any
+future instrumented run. No production gateway edit is proposed.
+
+progressWireTime in application/progress_protocol.dart requires UTC Z/+00:00,
+1..6 fractional digits when present, valid date/time and round-trip seconds.
+Actual pinned parser tests retain123456us for both supported UTC suffixes.
+Pinned SQL proposal progress_api_v01.sql calls calendar_at(zone,clock_timestamp());
+issued_at retains stamp; date_trunc('second',stamp) affects the upper expiry bound,
+not issued_at. Flooring expiry can shorten TTL; it does not round issued forward.
+This is offline deployed-source evidence, not a new DB-definition inspection.
+
+3. Later clock capture does not close the historical cause
+Consumed cf3e4efe run has three valid samples and normal exact34/Storage0 postflight.
+Server-minus-client padded intervals (seconds) are CP01[-0.121370,+0.746392],
+CP02[-0.132699,+1.839760], CP03[-0.095507,+1.098513]. All include0: INCONCLUSIVE.
+Neither synchronized clocks nor a nonzero stable offset is proved. The100ms
+engineering pad belongs only to that measurement classification, never SDK/JWT/
+TTL tolerance. Unpadded CP03 positive4.493ms is not a posthoc live SDK cause.
+These later admin-path samples cannot reconstruct an earlier SDK response's
+times, its private clock value, lifecycle, elapsed budget or actual failure branch.
+Do not average RTT/2, intersect samples, shrink the approved margin or add samples.
+
+4. Offline verification completed in this task
+Fixtures IT01..IT12 exercise the actual frozen SDK through one literal-loopback
+context request per case and the existing independent observer, with synthetic
+local sessions only. IT13/IT14 exercise the actual parser. All14 tests PASS.
+Notable counterexamples: IT04 observer future-issued but SDK accepts when its
+later injected reading equals issued; IT05 observer configured but SDK rejects
+when its own synthetic reading is earlier. IT03 rejects a1us future issue;
+IT12 stops before an invalid today date can be classified. All expected gateway
+clock callback counts matched, and every SDK test dispatched exactly one RPC.
+Fixed synthetic readings demonstrate logic, not that any real clock stepped,
+quantized or had this offset. Operating-system clock accuracy/resolution, actual
+server/client skew and the historical rejection branch remain NOT_ESTABLISHED.
+No dependency/runtime/Flutter source or SQL changed; full product suites are not
+rerun for this documentation/fixture packet. New targeted loopback tests are
+kept with their log outside Git, separate from immutable runtime evidence.
+
+5. Proposed next step: direct context timing, not another generic clock batch
+APPROVAL B1 REQUESTED: build and author-review a separate offline-only helper,
+runner/controller/launcher packet using the existing pinned gateway constructor
+clock hook, existing packages and a new guarded HTTP tap. No Auth/DEV permission
+follows from B1. Keep all old consumed runners/capsules immutable. New entry must
+reject live start and have no run ID/claim until separate activation is approved.
+
+Purpose: on one new genuine SDK context call, compare issued_at with BOTH the
+post-decode observer reading and the exact unmodified clock value returned to
+the SDK. A pass-through hook calls DateTime.now().toUtc() once, records that SAME
+value in RAM, then returns it without adjustment, retry, delay or fallback. Only
+gateway clock is wrapped; Auth/session-source clocks remain unchanged. No private
+SDK fork, alternate accept/reject implementation or mutation-enabled factory.
+Instrumentation adds overhead, so this is an instrumented future observation,
+not a recreation of the old SR attempt. Callback timing/arity are source-bound.
+
+Proposed data: T0 before dispatch, O after decode at old observer boundary, G the
+clock value actually returned into _context, I=issued, U=until, plus continuous
+same-process monotonic brackets. Raw UTC dates/timestamps/body/nonce/tokens/IDs
+stay RAM-only. Persist only a strict derived allowlist: I-O, I-G, G-O, U-I, U-G,
+wall/monotonic durations, callback count, scope/dispose/status/outcome enums and
+presence/quality flags. Exact signed integer microseconds, no midpoint/offset
+estimate, raw body hash, JWT claims, exception/stack or credential serialization.
+Future I-G>0 means the frozen now<issued predicate is true on that returned value
+if one valid hook invocation is bound to that parsed context. It is a sufficient
+condition for rejection, not proof it was the sole cause or the historical cause.
+Clock absent/multiple, invalid shape, lost binding or arithmetic overflow produce
+unavailable/inconsistent diagnostic fields; never fabricate zero or infer success.
+SDK accepted plus a valid positive I-G is an inconsistency requiring stop/review.
+SDK rejection with I-G<=0 remains unlocalized; no automatic tolerance/TTL fix.
+
+6. Proposed future live budget; NOT authorized or built by this packet
+APPROVAL B2 LATER: only after B1 build/offline tests/review and a separately sealed
+run/start manifest, fresh metadata and explicit owner approval with M2 idle.
+Use correct existing M2 account A UID618d36e7-fbef-4ae2-91f4-48f05e3e9a1e only.
+Keep B UID5effae06-c2c7-4d3a-b9fe-bec8f25ee050 in preservation metadata, with no B
+credentials, login or context request. A-only is a NEW proposed narrower scope,
+not a rerun or completion of the18-request SR matrix. M2 A may need login again.
+Secret credential input local only; reject non-A alias locally before dispatch.
+
+Fixed maximum App schedule, sequential and one-shot:
+ITQ01 A password login; ITQ02 A getUser and exact UID verification;
+ITQ03 gateway.context(A) once; ITQ04 own verified A local-scope logout once.
+Maximum4 requests =3 Auth +1 context RPC; no refresh/retry/snapshot/lookup/preview/
+execute. On error skip remaining core work, allow only the reserved own verified
+logout slot, then bounded admin postflight. A204 logout is request acceptance,
+not access-token revocation proof. Unknown token ownership prevents cleanup and
+is reported; do not send logout with an unverified/mismatched session.
+Admin maximum4 reads, ordered project-pre / exact34-pre then exact34-post /
+project-post; no extra clock SELECT. Fresh pinned metadata must verify exact34,
+schema/ACL/account flags, A/B identity bindings, prefsUTC/version1, healthy DEV,
+photos0/buckets0, same existing freshness oracle. No current metadata was fetched.
+Unknown dispatched-operation outcome blocks more calls until separately reviewed;
+known response/SDK rejection can proceed to prebudgeted cleanup/postflight. Do
+not retry a consumed claim. Preserve all actual requests, cleanup and uncertainty.
+
+7. Build/review acceptance before B2 can even be considered
+Real pinned gateway+SDK loopback tests must cover all14 fixtures, exact pass-through
+value and clock invocation binding, missing/multiple callbacks, no fabricated
+fields, malformed/overflow/oversize/redirection, wrong A/UID/session/stale lease,
+cleanup ownership, counters/timeouts/unknown outcome, one-shot persistence,
+output/secret allowlists, source drift and pre/post exact34 oracles. Transport
+guard must block all routes outside the proposed4, implicit Auth refresh/retry,
+and all B/write/Storage requests. Verify no raw frames/credentials/timestamps in
+any log/result/error artifact. Offline launcher must never prompt/send real Auth.
+Use same production SDK factory, timeout15s, retries disabled; retain existing
+freshness and TTL checks. Final build packet must pin sources/fixtures, specify
+bounded local watchdogs and exclusive new claim/root, then run repository-required
+format/analyze/full Flutter tests/Web build for meaningful runtime changes.
+Review here is author self-review, not independent acceptance.
+
+8. Unchanged decisions vs proposals
+APPROVED AND STILL ENFORCED: gate closed; consumed evidence preserved; no clock/
+TTL/settings changes, no fixtures/Storage/native action; M3 PARTIAL. Historical
+R0/W1/recovery/SR ledgers and NP NOT_RUN stay unchanged.
+PROPOSED ONLY: B1 separate offline build; B2 new A-only4-request diagnostic;
+new numerical timing evidence policy and pass-through hook instrumentation.
+Current manifest has live_permitted=false, Auth_allowed=false, run_id=null.
+No runner, live activation, terminal or new claim is created by this task.
+See PROGRESS_M3_ISSUED_TIME_MANIFEST_20261207.json, FIXTURES and receipt.

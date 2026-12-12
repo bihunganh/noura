@@ -1,0 +1,292 @@
+{
+  "status": "R0_SCOPE_CONFIRMED_RUNNER_OFFLINE_PREPARED_REAL_R0_NOT_RUN",
+  "date": "2026-12-06",
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "owner_statement": "Chốt scope R0 cơ bản 7 case, dùng A/B M2; chấp nhận có thể phải đăng nhập lại M2. Tiếp tục chuẩn bị runner theo manifest, giữ gate đóng, chưa ghi fixture hay tạo Storage.",
+  "account_scope_confirmed": true,
+  "m2_session_impact_accepted": true,
+  "current_instruction": "Prepare runner; no live start performed",
+  "manifest": "docs/m3/PROGRESS_M3_R0_RUNNER_MANIFEST_20261206.json",
+  "manifest_sha256": "808b8da7958ac9b60a12dca6ced568376ea568e896f31b8b103c68fb8e83cdac",
+  "source_pins_verified": 26,
+  "source_sha256": {
+    "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.receipt.json": "d0999f76a53178ea08e8e38451addbaea1e96614fc7a0fb1f6f7645df5abb440",
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.txt": "a0629e8f6949bbb7639b5e93b2d7af89a67716a40ff874514375a8af2c599d9e",
+    "docs/m3/PROGRESS_M3_JWT_POSTGREST_CASES_20261206.json": "355b7a12b55bbdfce7c9bb1497fcf157004631891101b988a4ca6ad5407f7705",
+    "docs/m3/PROGRESS_M3_JWT_POSTGREST_PLAN_20261206.txt": "f6754f7efc655f48ab81c69f5011dd32a68f79296be1dfebe8b0f8c53e12345a",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.json": "fbf8125a1023a980600f57cdb87c00f5bdcf6cdd98ada120dc138a4c80fe396b",
+    "docs/m3/fixtures/progress_api_schema_v01.json": "7c8cfcf98e9e108f238530c02f7098f34d7d89af69f5ee6b4e319280edd0ea4a",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "lib/features/progress/application/progress_controller.dart": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+    "lib/features/progress/application/progress_pending.dart": "d98ca7e01b846dd51cc7d232ff83235bf696422d262c08e71722ad2c0cdae6df",
+    "lib/features/progress/application/progress_protocol.dart": "ddad7a26c43d694e4331d3cabf729a1371030dc6efa03b48eb2353b60c5a3184",
+    "lib/features/progress/data/sqlite_progress_pending_store.dart": "0c947b4cfe1f4af32825573acc95ee39006aa6149ab22674f7dd61ba113b449e",
+    "lib/features/progress/data/supabase_progress_gateway.dart": "a933ac9e4f63188740703f1e657cb95c4e50b3600185a9f2c24cb6bb678eff7c",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "lib/features/workout/data/supabase_workout_session_source.dart": "62645c6547ba8a49f39d6260a8ff64cc2ece48ee92d4d84de704d2f596fa210e",
+    "pubspec.lock": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+    "pubspec.yaml": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+    "supabase/proposals/progress_api_postflight_v01.sql": "2229d0f643862242e3c359583765932e1fd5eecdf1fdfd0a2976e22e95ca932f",
+    "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+    "test/features/progress/progress_r0_runner_test.dart": "5e4d19f3367b0001c24eb0d4e7d48deeb516ea152793818271ca8af5a563b98f",
+    "test/runtime/progress_r0_live_test.dart": "fd63339f6eedf5c7fe039ffbfb3b3b776b22544b0f259f78f880a31472d459a3",
+    "test/runtime/support/progress_r0_runner.dart": "130c87ba6d7416c0be964c09a697829077a71e4e46c54dbb5211d05e7e745540",
+    "tools/progress_runtime/README.md": "02198d942f332f11619d5f6200525468a2e168d165b4e5677e6b374301db4cb6",
+    "tools/progress_runtime/r0_metadata.READONLY.sql": "feeb236a8053818397f1724528200a7b550982b7d5602d50ceb161d3e154ce2f",
+    "tools/progress_runtime/r0_runner.py": "7cff2f7defbfc88e69fb1b0358df553789c496b97b54fedf4a47a8a877f73d42",
+    "tools/progress_runtime/test_r0_runner.py": "cccf3d0dcf50edad7806a5dd6233abf3ff03e4ff5958854762b84edaf3256ded",
+    "tools/progress_runtime/validate_r0_metadata_local.py": "c2ea64c180ccbf32309533956c7d06b8edfe50a6bc3683e43f32bece2f53264d"
+  },
+  "request_caps": {
+    "auth": 6,
+    "postgrest": 33,
+    "login_per_role": 1,
+    "timeout_seconds": 15,
+    "core_timebox_minutes": 20,
+    "cleanup_local_only": true
+  },
+  "live_run": {
+    "executed": false,
+    "new_credentials_read": false,
+    "old_credentials_or_auth_session_inventory_read": false,
+    "remote_auth_or_rest_or_management_db_requests": false,
+    "fixture_writes": 0,
+    "storage_operations": 0,
+    "device_operations": 0,
+    "ordinary_sdk_mutation_gate": false,
+    "flutter_write_gate": false,
+    "runtime_cases_original28_not_run": true,
+    "deferred": [
+      "R07",
+      "R08",
+      "R09",
+      "W1"
+    ]
+  },
+  "one_shot": {
+    "launcher_claim_exclusive": true,
+    "dart_entry_started_exclusive": true,
+    "no_automatic_retry_or_rekey": true,
+    "raw_child_stdout_stderr_persisted": false,
+    "credentials_child_environment_only": true,
+    "interrupt_timeout_target": "Only spawned PID/tree, never process name",
+    "cleanup_never_assumed_after_interrupt": true
+  },
+  "r10": "Independent fresh admin metadata after finished_at required; synthetic/empty snapshot alone cannot PASS",
+  "final_validation": {
+    "checks": [
+      {
+        "name": "r0_python",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/progress_runtime",
+          "-p",
+          "test_r0_runner.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 1.03,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\r0_python.log",
+        "log_sha256": "0f7fbee94a650034497d19a5bd9cf88b9d53dc9d60ae299e16f0527ee2d23f8c"
+      },
+      {
+        "name": "r0_package",
+        "command": [
+          "python",
+          "-B",
+          "tools/progress_runtime/r0_runner.py",
+          "--check"
+        ],
+        "exit_code": 0,
+        "seconds": 0.55,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\r0_package.log",
+        "log_sha256": "5b685f46dab0e131f55f2f64704ee34e908ee2280edb9e8b91cbfa3b328e840e"
+      },
+      {
+        "name": "r0_offline_flutter",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded",
+          "test/features/progress/progress_r0_runner_test.dart"
+        ],
+        "exit_code": 0,
+        "seconds": 11.92,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\r0_offline_flutter.log",
+        "log_sha256": "1a49979629dd070e4e8be4096b52ccee7a253b875c94676fd73a9eaf3d4858bf"
+      },
+      {
+        "name": "format",
+        "command": [
+          "C:\\flutter\\bin\\dart.bat",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit_code": 0,
+        "seconds": 7.43,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\format.log",
+        "log_sha256": "d7f3fe52c6704b02d7afe69a181eaac15bcfa4ccba0bfc9f6a52f0a238d01d44"
+      },
+      {
+        "name": "analyze",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "seconds": 15.72,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\analyze.log",
+        "log_sha256": "e8e35a706006b7c70d77d7b5b90950e39353201e71e562ce18b35cafb0112256"
+      },
+      {
+        "name": "full_flutter",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded"
+        ],
+        "exit_code": 0,
+        "seconds": 123.59,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\full_flutter.log",
+        "log_sha256": "1e7c0a7c8857ba72f9eff25b6c9f5963a53e99c707d8a9cd353f868b60343ff2"
+      },
+      {
+        "name": "web",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "seconds": 166.65,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\web.log",
+        "log_sha256": "da203f2f159d1efac69bfac7589e9fc5e692b99ebcebf06afe3ba7398ddac05d"
+      },
+      {
+        "name": "fixture_oracle",
+        "command": [
+          "python",
+          "-B",
+          "tools/progress_contract/validate_m3_fixture.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.26,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\fixture_oracle.log",
+        "log_sha256": "5c9364cc7ded9e0a7fb4394e1d0d15d22a94fb2fbc20e7fd9f6c0ecad6d51043"
+      },
+      {
+        "name": "diff_check",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "seconds": 0.29,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\diff_check.log",
+        "log_sha256": "e2ce7ee4f2a3d0dede67f51d95e9d9aa3130c0b8997cf8320d64851dc4527344"
+      }
+    ],
+    "new_offline_flutter_tests": 12,
+    "python_tests": 20,
+    "full_flutter_passed": 1084,
+    "runtime_opt_in_skipped": 3,
+    "live_entry_skipped_in_full_suite": true,
+    "format_files": 234,
+    "format_changed": 0,
+    "analyzer_issues": 0,
+    "offline_fixture_oracle": 61,
+    "retained_m2_sql_wire_cases": 17,
+    "retained_fixture_is_not_fresh_m2_runtime": true,
+    "known_web_warning": "Existing missing CupertinoIcons font warning; Web exit0"
+  },
+  "local_pg_metadata": {
+    "scope": "Synthetic new loopback PG17.12, not DEV/JWT",
+    "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\cluster-9785022007c54c0cb16504d03dedf258\\result.json",
+    "result_sha256": "48aeabcc6e904a1f6df26aafda934c8bcce6b37cf3d135e093639e2d09cab494",
+    "passed": 6,
+    "cluster_stopped": true,
+    "sql_result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\cluster-9785022007c54c0cb16504d03dedf258\\r0-metadata-result.json",
+    "sql_result_sha256": "281483b6e42d591652c6959072a640499a9e06608a9a634f0affabb389ff6fa1",
+    "metadata_sql_remote_executed": false
+  },
+  "intermediate_issues": [
+    "Test assertion falsely matched GET /previews as a write; corrected RPC-path predicate, production route guard unchanged",
+    "Live-entry FileMode API compile diagnostic corrected to actual File.create(exclusive:true) + write-only handle; no test removed",
+    "Brace/unused import diagnostics corrected"
+  ],
+  "source_preservation": {
+    "baseline": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-runner\\before-source-sha256.json",
+    "baseline_sha256": "023763fe57d7ddd98c1774161f43eb98b6f4b6005309eb75bfdb627391ed66da",
+    "baseline_files": 690,
+    "unchanged_baseline_files": 686,
+    "modified_existing": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md"
+    ],
+    "new_files": [
+      "docs/m3/PROGRESS_M3_R0_RUNNER_20261206.receipt.json",
+      "docs/m3/PROGRESS_M3_R0_RUNNER_20261206.txt",
+      "docs/m3/PROGRESS_M3_R0_RUNNER_MANIFEST_20261206.json",
+      "test/features/progress/progress_r0_runner_test.dart",
+      "test/runtime/progress_r0_live_test.dart",
+      "test/runtime/support/progress_r0_runner.dart",
+      "tools/progress_runtime/README.md",
+      "tools/progress_runtime/r0_metadata.READONLY.sql",
+      "tools/progress_runtime/r0_runner.py",
+      "tools/progress_runtime/test_r0_runner.py",
+      "tools/progress_runtime/validate_r0_metadata_local.py"
+    ],
+    "all_prior_app_sdk_domain_ui_tests_sql_and_evidence_unchanged": true,
+    "git_index_empty": true,
+    "original_workspace_not_accessed": true,
+    "dependencies_unchanged": true
+  },
+  "future_start_inputs": [
+    "Fresh management get_project plus readonly metadata SQL receipts (<5min)",
+    "M2 idle confirmation",
+    "Local hidden input for client-safe key and A/B email/password",
+    "Explicit --live invocation for exact pinned run ID; consent for account/session scope already given"
+  ],
+  "limitations": [
+    "Real R0 cases not run; no Auth/JWT/PostgREST acceptance",
+    "Metadata artifacts are operator/MCP-provided evidence, not signed server attestations",
+    "No nonempty A/B isolation/W1/native/M3/AC-P-S acceptance",
+    "No non-author review/subagent",
+    "No tool/dependency upgrades or commit/push"
+  ],
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "3d3e3eaed5b918b9f3ab7a020fe37ab6cc31de5f36f9d7b1beac5273be163247",
+    "docs/DECISIONS.md": "f95c2c0dbcc5020f228f3b92f58b8703378a7e5cf6df39e8bd2c927c4491a96a",
+    "docs/PLAN.md": "498197f24cf661eb5a1e98d5e7def59e5c6f22c526072418c4d0556f6400338f",
+    "docs/STATUS.md": "e87fa33872b6eb195b7ca083ea78df18b608f9bb5a04a039e16fdd5da0340eaa",
+    "docs/m3/PROGRESS_M3_R0_RUNNER_20261206.txt": "7e3b8421ae89bddc5871f0f2320470fec212a1ab43bc157ecbbef2105c871a31",
+    "docs/m3/PROGRESS_M3_R0_RUNNER_MANIFEST_20261206.json": "808b8da7958ac9b60a12dca6ced568376ea568e896f31b8b103c68fb8e83cdac",
+    "test/features/progress/progress_r0_runner_test.dart": "5e4d19f3367b0001c24eb0d4e7d48deeb516ea152793818271ca8af5a563b98f",
+    "test/runtime/progress_r0_live_test.dart": "fd63339f6eedf5c7fe039ffbfb3b3b776b22544b0f259f78f880a31472d459a3",
+    "test/runtime/support/progress_r0_runner.dart": "130c87ba6d7416c0be964c09a697829077a71e4e46c54dbb5211d05e7e745540",
+    "tools/progress_runtime/README.md": "02198d942f332f11619d5f6200525468a2e168d165b4e5677e6b374301db4cb6",
+    "tools/progress_runtime/r0_metadata.READONLY.sql": "feeb236a8053818397f1724528200a7b550982b7d5602d50ceb161d3e154ce2f",
+    "tools/progress_runtime/r0_runner.py": "7cff2f7defbfc88e69fb1b0358df553789c496b97b54fedf4a47a8a877f73d42",
+    "tools/progress_runtime/test_r0_runner.py": "cccf3d0dcf50edad7806a5dd6233abf3ff03e4ff5958854762b84edaf3256ded",
+    "tools/progress_runtime/validate_r0_metadata_local.py": "c2ea64c180ccbf32309533956c7d06b8edfe50a6bc3683e43f32bece2f53264d"
+  },
+  "self_excluded_from_outputs": "docs/m3/PROGRESS_M3_R0_RUNNER_20261206.receipt.json"
+}

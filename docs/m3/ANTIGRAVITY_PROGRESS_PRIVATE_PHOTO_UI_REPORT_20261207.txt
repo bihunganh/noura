@@ -1,0 +1,113 @@
+NOURA M3 — ANTIGRAVITY REPORT: STANDALONE PRIVATE PHOTO PANEL
+Date: 2026-12-07 (Asia/Saigon)
+Status: HANDOFF_FOR_CODEX_REVIEW (MANUAL_USER_RELAY_ONLY; NOT INTEGRATED, NOT ACCEPTED)
+
+1. Workspace, Git Provenance, and Source Pins
+- Resolved workspace: C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura
+- Branch: feat/m3-completion-20261207
+- Base HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7 (caller-owned dirty M3 work preserved untouched)
+- Original frozen C:/dev checkout was NOT accessed or mutated for this task.
+- Task file: docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_TASK_20261207.txt
+  (SHA-256: 700e1dcf2f8266212a0e169a48e2a7c7c87cfbfb0bb767ef041f06b77ec869c5)
+- Media access decision read: docs/m3/PROGRESS_M3_MEDIA_ACCESS_DECISION_20261207.txt
+  (SHA-256: 362bfe47b841576df107d4159ae0442de88d73903c40744011697c38d3b565ea)
+- Private media UI API read: docs/m3/PROGRESS_M3_PRIVATE_MEDIA_UI_API_20261207.txt
+  (SHA-256: e9c92aca23fdc92874730c85db7fb853cd6bfa60974fa658cbc75417a2ac3f36)
+- Source pin manifest: docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_SOURCE_PINS_20261207.json
+  - Pre-edit verification: 55/55 read-only pins MATCH (0 mismatches); all 4 allowlist files verified ABSENT.
+  - Post-edit verification: 55/55 read-only pins MATCH (0 mismatches).
+- No git clean/stage/commit/push/stash/reset/checkout; no pub/dependency/lockfile changes;
+  no Auth/DEV/Storage/device/emulator execution; no subagents spawned.
+
+2. Exact Editable Allowlist & Output Inventory (4 NEW files only)
+1) lib/features/progress/presentation/widgets/progress_private_photo_panel.dart
+   - SHA-256: 2cb9efcb48a2730ad582d1cf6a45b59a3bdef9b203b3cc50352ec3db58b7ab66
+   - Size: 27,421 bytes (781 lines)
+2) test/features/progress/progress_private_photo_panel_test.dart
+   - SHA-256: ff8020c929be8808875f6f4dce21906b670858a18012dbec9ac0b8e6fa8af3ea
+   - Size: 41,798 bytes (1,199 lines)
+3) docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_REPORT_20261207.txt
+   - SHA-256 recorded in sibling receipt JSON (`outputs_sha256`).
+4) docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_REPORT_20261207.receipt.json
+   - Self-excluded from `outputs_sha256`; its own SHA-256 is delivered in chat alongside the report paths.
+
+Allowlist & diff audit:
+- Exactly 4 new files created under the allowlist; 0 edits outside the allowlist.
+- Domain/application/data, fixtures, existing ProgressLocalPanel, routes/providers/shell/main,
+  shared widgets/theme, SQL, dependencies/lockfiles, Android/tooling, and project docs
+  (STATUS/DECISIONS/PLAN/AI_PROJECT_BOARD/etc.) were untouched (55/55 read-only pins match).
+- `git diff --check` exited with code 0.
+
+3. Implementation Summary (`ProgressPrivatePhotoPanel`)
+- Public widget signature:
+  `const ProgressPrivatePhotoPanel({required this.controller, super.key});`
+- Ownership & controller contract:
+  - Caller owns `ProgressPrivateMediaController` lifecycle and binding; widget subscribes in `initState`, detaches/reattaches on `didUpdateWidget` controller replacement, detaches on `dispose`, and never disposes the borrowed controller.
+  - Never calls `bind`, `selectPair`, or any read/load on mount/rebind/build.
+  - Reads `controller.state` THEN `controller.bindingIdentity` together (`_readController`) on every notification/build/callback so silent revocation or rebinding updates the opaque token consistently.
+  - Clears local dropdown selections and evicts all widget-owned `MemoryImage` providers on EVERY `bindingIdentity` change (including same-owner new session with identical scope/snapshot/metadata) and on controller replacement/dispose.
+  - Uses controller `state.phase` / `state.canLoad` directly for busy/error state (no independent UI busy flag).
+  - Async `_handleLoadPair` checks `mounted`, `identical(widget.controller, observed)`, and `identical(afterBinding, observedBinding)` after `await` before touching local state.
+- Image lifecycle, selective cache eviction & privacy boundaries:
+  - Retains owned `MemoryImage` provider references keyed by `frame.cacheIdentity` (`_ownedProviders`).
+  - Uses `ValueKey<Object>(frame.cacheIdentity)` and `gaplessPlayback: false` on each `Image` widget; preserves original aspect ratio via `BoxFit.contain`.
+  - Immediately hides and selectively evicts ONLY widget-owned `MemoryImage` providers (`PaintingBinding.instance.imageCache.evict(provider, includeLive: true)` + `provider.evict()`) on local selection drift, expiry, lock, loading, error, binding change, controller replacement, or unmount — NEVER calls global `imageCache.clear()`.
+  - Image dates and semantics labels come strictly from `frame.photo.date.value`, never from newly edited dropdown selections while old frames exist.
+  - Decode errors render a safe Vietnamese placeholder (`errorBuilder`) without surfacing raw bytes, exception details, or URLs.
+  - Persistent read-only Vietnamese notice (`readOnlyNoticeKey`); no upload/delete/save actions, no network/Auth/Storage/file IO, and no metric/body inference text.
+- Layout & accessibility:
+  - Displays the two dated ready photos side-by-side (`Row`, `sideBySideLayoutKey`) when width >= 560 and textScale < 1.5, and stacked vertically (`Column`, `verticalLayoutKey`) on narrow screens (320px/390px) or large text scales (1.8x).
+  - Vietnamese labels and semantics throughout; >= 48px touch targets on dropdowns and load button; real `SemanticsAction.tap` verified; zero overflow at 320px/390px x 1.0/1.8 textScale.
+
+4. Documented Stable Keys (`ProgressPrivatePhotoPanel.*`)
+- `readOnlyNoticeKey`: Key('progress-private-photo-read-only')
+- `lockedKey`: Key('progress-private-photo-locked')
+- `unavailableKey`: Key('progress-private-photo-unavailable')
+- `emptyKey`: Key('progress-private-photo-empty')
+- `contentKey`: Key('progress-private-photo-content')
+- `loadingKey`: Key('progress-private-photo-loading')
+- `errorMessageKey`: Key('progress-private-photo-error')
+- `selectionChangedNoticeKey`: Key('progress-private-photo-selection-changed')
+- `firstPhotoDropdownKey`: Key('progress-private-photo-first-select')
+- `secondPhotoDropdownKey`: Key('progress-private-photo-second-select')
+- `loadPairButtonKey`: Key('progress-private-photo-load-pair')
+- `pairContainerKey`: Key('progress-private-photo-pair')
+- `sideBySideLayoutKey`: Key('progress-private-photo-side-by-side')
+- `verticalLayoutKey`: Key('progress-private-photo-vertical')
+- `photoCardKey(index)`: ValueKey<String>('progress-private-photo-card:$index')
+- `photoDateLabelKey(index)`: ValueKey<String>('progress-private-photo-date:$index')
+- `photoDecodeErrorKey(cacheIdentity)`: ValueKey<(String, Object)>(('progress-private-photo-decode-error', cacheIdentity))
+
+5. Intermediate Failures and Fixes
+- None during Flutter validation: format check, static analysis, and all 317 Progress tests (including all 11 new widget tests) passed on the first run.
+- Minor tooling note: invoking `dart` directly via Python `subprocess.run` on Windows required `C:\flutter\bin\dart.bat` (resolved immediately with exit 0).
+
+6. Final Validation Commands, Exit Codes, Counts, and Log Paths
+1) Format check (2 allowed Dart files only):
+   - Command: `dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_private_photo_panel.dart test/features/progress/progress_private_photo_panel_test.dart`
+   - Exit code: 0 (`Formatted 2 files (0 changed) in 0.08 seconds.`)
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\private_photo_format_20261207.log`
+   - Log SHA-256: 1e25178eac43b70802c17e14b9bcf29736885eae72b8c64167e9f70c1b579fae
+2) Static analysis:
+   - Command: `flutter --suppress-analytics --no-version-check analyze --no-pub`
+   - Exit code: 0 (`No issues found! (ran in 8.6s)`)
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-252.log`
+   - Log SHA-256: b75f81a14ac472109275243756ea46fedb1277ae77ef6469204ad858f69f16de
+3) Progress test suite (`--concurrency=1`):
+   - Command: `flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded --concurrency=1 test/features/progress`
+   - Exit code: 0 (`01:28 +317: All tests passed!`)
+   - Counts: 317 passed (306 existing Progress tests + 11 new `progress_private_photo_panel_test.dart` widget tests), 0 failed, 0 skipped.
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-253.log`
+   - Log SHA-256: 5bb41955e89ccd5bb2ed99f17d9c2439d2c2dffcb3f5cdaad93ff6dc9197b31a
+4) Git diff hygiene:
+   - Command: `git -C "C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura" diff --check`
+   - Exit code: 0
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\private_photo_diff_check_20261207.log`
+   - Log SHA-256: 4fe7ff90e44c0158f1fc36b22651f2db7a2e0af880fa322269403ecc73572e59
+
+7. Explicit Limitations
+- Standalone offline read/compare widget only; NOT wired into app routes, providers, or shell.
+- Uses synthetic color JPEG fixtures (`test/fixtures/progress_private_media_ui_v01.json`) in widget tests ONLY.
+- No real backend, Auth, JWT, Storage, server TTL/cache, image normalization/EXIF stripping, upload/delete/export, or native Android/device proof is claimed.
+- No visual-fidelity claim is made against reference images.
+- M3 and AC-P1..P3 / AC-S1..S3 remain NOT accepted; Codex will independently verify hashes, review behavior/regressions, and integrate separately.

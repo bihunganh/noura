@@ -1,0 +1,88 @@
+NOURA M3 — PHOTO ENTRY UI, CODEX REVIEW AND CLOSED-GATE APP INTEGRATION
+09/12/2026, Asia/Saigon. M3 PARTIAL, not native/live acceptance.
+
+Reviewer independence
+Codex did not author the delivered widget/test or change Antigravity's four
+outputs. This is non-author review of THAT bounded UI delivery, not independent
+review of the underlying controller/SDK/backend that Codex authored. No subagent.
+Owner manually supplied report/receipt; no tool message to Antigravity.
+
+Delivered source identity
+Widget 2865e38f6ab2546c271754fa970ab1468c272edf7aff2c8c0171dfd506a8a7dc.
+Widget test 77d9a07dc02bd186391e6fc0f80d8ad49473d97b9291b68ac947a8474e18db06.
+Report d8132639e75ceff27e158aa21210b0fc821d00f9d256b5a1aad5e76363d1e8f2.
+Receipt f0887b352366768f6ff72517de09f1164113b7ac62ce1543cd1b85a44ebd4525.
+All42 source pins,3 receipt output hashes, receipt's out-of-band SHA and13
+intermediate/final log hashes MATCH before integration. Historical pins/receipt
+bytes unchanged. Canceled/failed Antigravity runs remain canceled/failed.
+
+Scope reviewed
+Controller is caller-owned; widget detaches listeners on replacement/unmount
+and never disposes injected services. Busy/outcome comes from controller state;
+no independent UI async owner or success. Date edits remain local user gestures,
+invalid text revokes stale preview and prevents pick/confirm; binding reset
+clears text without controller calls during build. Inline confirmation requires
+visible preview/date/current state. Unknown/pending only permits explicit lookup,
+not clear/new-key/resend. No automatic action on mount/build/rebind.
+
+RawImage holds a widget-owned clone, not original bytes or global image cache.
+Retired clones are disposed after frame; active clone is disposed on unmount.
+Controller replacement/session invalidation removes stale preview. Labels state
+local unsaved preview, account date/timezone and future JPEG metadata removal.
+Gate label is exact; actions absent while closed. No URLs/keys/paths/EXIF exposed.
+Responsive/hit-target/semantics tests are evidence of bounded widget behavior,
+not reference-image fidelity or Android PhotoPicker/runtime verification.
+
+Checks actually rerun by Codex before integration
+Format2 delivered files EXIT0,0changed.
+Focused new widget + native-picker/entry-controller/SDK integration:38PASS,
+0FAIL/0SKIP on unchanged delivered hashes. No code issue requiring UI revision
+found in the bounded review. Antigravity's560 Progress PASS is checked against
+its exact log hash, not represented as a separate Codex rerun.
+
+Earlier concurrent check
+The earlier backend slice's whole-repo run had format1 and full1556PASS/25SKIP/
+1FAIL on this test while it changed. That evidence remains in the backend
+receipt. Later focused checks or a new full run do NOT rewrite that old result.
+Antigravity identified/fixed expect() inside the asynchronous test upload fake;
+its final test records values and asserts from the test body. Final source hash
+was verified and rerun here. No claim of a failure in the final delivered source
+is made from the earlier mixed-source run.
+
+App integration
+Only pre-existing source changed: presentation/progress_page.dart, four additive
+lines (two imports, provider watch, ProgressPhotoEntrySection). Existing provider
+owns controller/picker/runtime lifecycle. Default write gate rejects before
+SDK/context/journal/native calls. No provider/route/shell/domain/SDK/native/gate,
+dependency or Antigravity output change. UI follows local metrics panel and
+precedes existing private-photo viewing/comparison section.
+Raw Page backup and before/after SHA recorded in NEW review evidence; original
+42pin manifest is not repinned.41 pinned sources remain exact; Page is a recorded
+intentional transition AFTER the delivered baseline was fully verified. A new
+validation snapshot covers app integration. Old D1 packages are not replayed.
+
+Three new app integration tests PASS: actual mounted Page with gates closed
+performs zero native/SDK calls through signout/A→B; synthetic active preview
+is removed on A→B and same-owner new scope without implicit upload/reconcile.
+Tests use existing synthetic ports/real local decoder only, not real accounts.
+Final full checks, source identity and any cleanup transition are recorded in
+the matching APP_INTEGRATION_REPORT/RESULTS/receipt; do not infer pending checks.
+
+Limits
+No device install/run, ADB, DEV/Auth/SQL/Storage/key entry or gate change. Backend
+erasure is separately sealed offline (220Node/39localPG), not live object proof.
+No actual app photo save/read/delete, native persistence/private A/B/anon/TTL
+acceptance or M3/AC-P/S accepted. Hosting/provider-contract enforcement, reviewed
+deployment, typed delete/pending and concrete Android product APK QA remain.
+
+Final validation continued into early10/12/2026 (Asia/Saigon)
+Full suite on fixed549-source snapshot:1560PASS/25SKIP/0FAIL, EXIT0. Initial
+analyze found one unnecessary dart:typed_data import in Codex's NEW app test.
+After the full suite, removed ONLY that import/blank line; no production source
+or test logic changed. Raw before/after hashes retained. Final whole format322/
+0changed, analyze0issues and all3 app tests PASS. No unnecessary second full run
+for import-only cleanup; do not describe its input as the post-cleanup test hash.
+Web build of the actual mounted Page PASS, existing CupertinoIcons warning.
+No source change during full validation; final source differs ONLY by the
+documented unused test import cleanup. Original UI delivery still byte-identical.
+See PROGRESS_M3_PHOTO_ENTRY_APP_INTEGRATION_REPORT_20261210.txt and receipt.

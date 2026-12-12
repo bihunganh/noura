@@ -1,0 +1,141 @@
+NOURA M3 — MINIMUM PRIVILEGE PROPOSAL / POSTFLIGHT v3 OFFLINE REVIEW
+2026-12-08 Asia/Saigon — PASS_BOUNDED_OFFLINE_PREPARATION
+No DEV start or M3 acceptance. Author/self-review; not independent review.
+
+Owner authorized offline minimum-privilege proposal and postflight recorder
+repair, preserving pins/evidence, closed gate; no Auth/elevation/SQL apply/
+fixture/Storage. This task performed only local/source checks, public official
+documentation research, synthetic tests and NEW disposable local PostgreSQL.
+No hosted project read/query, credential prompt, authorization/start or retry.
+
+Provenance and preservation
+Implementation C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+feat/m3-completion-20261207; original C:/dev/noura-m2-workout-20261202-151651-verified,
+feat/ai-workflow-v2. Both HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, empty
+indexes; caller dirty work preserved.674prior scoped inputs unchanged (671D1
+prepared inputs +3stopped-result docs),5old pin manifests,341original runtime/
+126external/4tools and102SR2 run files unchanged. All20consumed D1 files,
+authorization and external settled evidence unchanged. Old adapter/query/SQL,
+policy, source pins and result receipts not patched. No dependencies upgraded,
+Git stage/commit/push or device activity.
+
+Correction to earlier interpretation
+Actual D1v2 owner predicate false remains historical evidence and a valid reason
+for the PINNED v2 runner to stop. It did NOT establish a real CREATE POLICY
+permission failure, because no DDL was attempted. Supabase's current official
+KB documents policy management by postgres, and upstream supautils documents
+policy_grants as a table-specific policy exception without ownership transfer.
+The referenced upstream configuration includes both Storage tables. Public
+documentation/source is not a noura-dev loaded-capability attestation. New
+proposal corrects the interpretation without rewriting old evidence or granting
+any rights. Full references appear in minimum-privilege proposal.
+
+Concrete new deliverables (10files)
+tools/progress_runtime/d1_postflight_offline_v03.py
+tools/progress_runtime/test_d1_postflight_offline_v03.py
+tools/progress_runtime/d1_owner_capability_v03.READONLY.sql
+tools/progress_runtime/test_d1_owner_capability_v03_postgres.py
+docs/m3/PROGRESS_M3_D1_MINIMUM_PRIVILEGE_PROPOSAL_20261208.txt
+docs/m3/PROGRESS_M3_D1_OWNER_DISCOVERY_PROPOSAL_20261208.json
+docs/m3/PROGRESS_M3_D1_OWNER_POSTFLIGHT_SOURCE_CAPSULE_20261208.json
+docs/m3/PROGRESS_M3_D1_POSTFLIGHT_V3_FROZEN_REPLAY_20261208.json
+docs/m3/CODEX_PROGRESS_M3_D1_OWNER_POSTFLIGHT_OFFLINE_REVIEW_20261208.txt
+docs/m3/CODEX_PROGRESS_M3_D1_OWNER_POSTFLIGHT_OFFLINE_REVIEW_20261208.receipt.json
+Only4existing operational docs updated: STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD.
+Six new docs and4operational docs mirrored to original checkout. New tools stay
+in implementation checkout. No old docs/m3 output overwritten.
+
+Least-privilege proposal (PENDING, not approved for DEV)
+Retain existing postgres principal. First propose3readonly calls: projectPRE,
+one pinned catalog/GUC discovery query, projectPOST. Auth0/SQLapply0/Storage0/
+fixture0/retry0/keyinput0. All start flagsfalse; no live launcher provided.
+Read only owner/RLS/client membership and allowlisted registered GUC/version/
+preload metadata. Query is fully pg_catalog-qualified; no session setting
+changes, passwords/Auth rows, file access or DDL rollback probe.
+Classifier requires exact two-table policy coverage, matching registered
+internal-version and protected policy GUC metadata, library preload, no pending
+restart and safe targets. Custom user GUCs/missing data/wildcards/partial scope
+do not prove capability. Output is DECLARED_POLICY_CAPABILITY_CANDIDATE at most,
+never mutation permission or actual DDL success. Retain failed native owner
+predicate separately; never flip it to true. Do not request/change owner roles,
+superuser, membership, provider GUCs, SECURITY DEFINER wrappers or new keys.
+If capability remains unknown, prepare a supported-platform inquiry for owner
+review; no message/ticket sent. Later discovery start/admission and later D1
+runner/manifest/start remain separately reviewed work, not authority from this task.
+
+Postflight repair (NEW OFFLINE observer/writer only)
+- Structural/canonical validation preserved, actual failed owner/RLS/client
+  predicates retained as typed false values. Their receipt can be an observation
+  of failure; never operational acceptance. No flag coercion or freshness permit.
+- Namespace uses unchanged original owning SDK oracle without depending on a
+  successful audit receipt. Exact known infrastructure delta only; changed
+  content, schema, migration or alias cannot be hidden by equal row count.
+- Uninterpretable input produces a bounded hash/status, not raw body or PASS.
+  Complete ledger plus newer POST timestamps and full catalog/namespace equality
+  needed for unchanged-baseline observation. Any mutation dispatch -> reconciliation,
+  even if commit was not acknowledged. Every result keeps deployment_pass=false
+  and mutation_permitted=false. No network/dispatch/credentials/admission API.
+- Historical CLI replay verifies source capsule, all20frozen D1 file hashes,
+  old local HMAC and actual six request bindings/three accepted receipt seals.
+  It derives from the frozen supplemental assessment; original raw audit bodies
+  were not persisted and are NOT reprocessed or reconstructed. Artifact explicitly
+  states raw_reply_replayed=false, is_operational_receipt=false, old_run_reopened=false.
+- Fixed new report output is exclusive create+fsync, no user output path, no
+  overwrite, no writes into consumed roots. Old receipts/unknown marker/finalizer
+  remain untouched. New observer is not wired into the live pinned v2 runner.
+- Derived report retains its original source-capsule SHA. That exact capsule is
+  archived outside the repo as source-capsule-at-derived-report.json. Later
+  harmless discovery identifier qualification / clearer candidate field naming
+  were repinned only in the NEW current capsule; derived report never overwritten.
+  Current receipt verifies both archived provenance and current sources.
+
+Validation actually completed in this task
+1. python -m unittest discover -s tools/progress_runtime
+   -p test_d1_postflight_offline_v03.py -v:25PASS/0FAIL/0SKIP, final unit-reviewed.log.
+   Covers failed typed predicates, unchanged/malformed/drifting/out-of-order
+   audit, missing/duplicate ledger, any mutation ambiguity, exact SDK oracle,
+   capability declarations/partial coverage/custom-GUC/unsafe graph, frozen
+   hash tamper and exclusive durable report writer. No old file altered by tests.
+2. python tools/progress_runtime/test_d1_owner_capability_v03_postgres.py:
+   9checksPASS, final postgres-qualified.log. Actual localPG17 executes discovery
+   and pinned audit as nonowner BYPASSRLS role, verifies fake GUC cannot attest
+   library, new observer records actual owner-false/RLS-false while old guard
+   still stops, and readonly queries leave owners/tables/policies unchanged.
+   No supautils installed or emulated as real; actual hosted policy capability
+   remains UNVERIFIED. All3disposable clusters (including failed fixture setup)
+   stopped, stopped.json verified; no prior cluster reused/reset.
+3. --check:PASS; --write-derived:created exactly one NEW offline JSON. Old20files
+   byte-identical afterward,0hosted requests, namespace34 retained as historical
+   evidence, not new DEV reads. No new authorization/claim/terminal/key input.
+4. Dart format --output=none --set-exit-if-changed .:290files/0changed.
+5. Flutter analyze --no-pub:0issues/exit0.
+6. Full Flutter test --no-pub --reporter expanded:1405PASS/25SKIP/0FAIL.
+7. Flutter build web --no-pub:exit0. Existing Cupertino font notice and wasm
+   dry-run advice remain; no assets/dependency change to silence unrelated notices.
+8. SHA/JSON/UTF8/new-file whitespace/Git diff checks and old source/evidence
+   preservation PASS; no SDK/Auth opt-ins injected into test/build environment.
+
+Intermediate failures retained
+First local PG fixture omitted USAGE/SELECT for the synthetic observer and audit
+failed permission check. Fixture-only minimal reads added to NEW local test DB;
+no owner membership/DDL rights added, no DEV changes. Initial22unit tests passed.
+After adding durable writer/time/count checks, a local preparation helper used
+Windows default cp1252 to read Vietnamese UTF8 and aborted before refreshing the
+NEW capsule. Two frozen-source tests failed, CLI checks rejected before writing.
+Explicit UTF8 and refreshed new capsule restored25PASS. Final qualified query
+and current candidate field naming verified again; no failed evidence deleted.
+
+Evidence root
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1-owner-postflight-v03
+Final cluster pg-1af3e7666b8540f08fce60dc57f82a75,9checks,stopped.
+before.json, archived capsule, unit-reviewed.log, postgres-qualified.log,
+format/analyze/test/web.log, flutter_results.json, preservation checks.
+Receipt binds new outputs/evidence; no admin key or raw provider body in reports.
+
+Limits / next step
+No fresh DEV owner/GUC information or actual supautils hook test, elevation,
+Auth, SQL apply, fixture, Storage or Android/native validation. Proposal3calls
+is not executable live authorization. Before DEV reads, prepare/review explicit
+discovery admission/start; before any mutation, new D1 source/manifest and start.
+Do not resume/retry consumed D1v2 or change old gate/pins. PH01–PH08 unchanged;
+M3 PARTIAL; no AC-P/S acceptance or claim that elevated privilege is required.

@@ -1,0 +1,44 @@
+{
+  "kind": "NOURA_M3_PHOTO_POLICY_DEV_MANIFEST_REVIEW_RECEIPT_V1",
+  "status": "PASS_BOUNDED_PREPARATION_PENDING_OWNER_REVIEW",
+  "manifest_executable": false,
+  "new_files": [
+    "docs/m3/PROGRESS_M3_PHOTO_POLICY_REVIEW_20261207.txt",
+    "docs/m3/PROGRESS_M3_DEV_RPC_STORAGE_RUNBOOK_20261207.txt",
+    "docs/m3/PROGRESS_M3_DEV_RPC_STORAGE_MANIFEST_20261207.json",
+    "supabase/proposals/progress_media_storage_deny_v01.sql",
+    "docs/m3/CODEX_PROGRESS_M3_PHOTO_POLICY_DEV_MANIFEST_REVIEW_20261207.txt",
+    "docs/m3/PROGRESS_M3_PHOTO_POLICY_DEV_SOURCE_CAPSULE_20261207.json",
+    "docs/m3/CODEX_PROGRESS_M3_PHOTO_POLICY_DEV_MANIFEST_REVIEW_20261207.receipt.json"
+  ],
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_PHOTO_POLICY_REVIEW_20261207.txt": "bb12f51258cea4480c728a25f1934a6cd67afe1f8b4c8b7f24850123be305461",
+    "docs/m3/PROGRESS_M3_DEV_RPC_STORAGE_RUNBOOK_20261207.txt": "ee85d7175cf10d094b7348f8e257f91785b8387d27f2d3f065fec3f5bb955968",
+    "docs/m3/PROGRESS_M3_DEV_RPC_STORAGE_MANIFEST_20261207.json": "913760d26517576f98b82555588163fef960dfbabed3a54af7ffdb089ab5ee3e",
+    "supabase/proposals/progress_media_storage_deny_v01.sql": "564fb71f79514acccf60f336141e57a7ec5a793eb3ff81b95aafe9e87a970397",
+    "docs/m3/CODEX_PROGRESS_M3_PHOTO_POLICY_DEV_MANIFEST_REVIEW_20261207.txt": "0eb97ef51a6c0f65d4fa56f10d69a60585d896f669de410188fadc296cc460d4",
+    "docs/m3/PROGRESS_M3_PHOTO_POLICY_DEV_SOURCE_CAPSULE_20261207.json": "64dc5283c0996f04d4167979e57d95511d3d5986e3bc95a52fd471fb7fffad31"
+  },
+  "receipt_excludes_self": true,
+  "old_sources_preserved": 627,
+  "static_checks_passed": 29,
+  "SQL_runtime_executed": false,
+  "hosted_DEV_Auth_Storage_requests": 0,
+  "Flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "evidence_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-photo-policy-dev-manifest-v1",
+  "operational_docs_sha256": {
+    "docs/STATUS.md": "ab31369f9d87c726a0700cf0b5c3e884dc7697ffa2af15ee517cb8936248c915",
+    "docs/PLAN.md": "a54e7c39d050ee1f2fb5b2c76f55b4482fcff257996018599ba1c91442efe398",
+    "docs/DECISIONS.md": "d4423173d99702ba3987b1fbf806ea10f56eab58211b432a37143b07638808a9",
+    "docs/AI_PROJECT_BOARD.json": "337000006d09030f82813ab9f9002c12d1a1e97aec3ba6a2e6cae03045fb973b"
+  },
+  "known_blockers": [
+    "owner policy disposition",
+    "real SDK SR2 old schema baseline",
+    "new deny SQL runtime review",
+    "provision executor and API capability",
+    "exact request schedule/admin/migration capsule",
+    "fresh owner execution start"
+  ]
+}

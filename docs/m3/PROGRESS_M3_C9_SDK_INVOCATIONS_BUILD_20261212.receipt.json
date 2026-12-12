@@ -1,0 +1,223 @@
+{
+  "status": "PARTIAL_C9_BUILT_NOT_INSTALLED_NOT_RUN",
+  "date": "2026-12-12",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c9-sdk-invocations-build\\noura-progress-C9-5002-x86_64.apk",
+    "apk_sha256": "f10ff6e7015bebe87e83e0fef9ccdc33f51a29f81fa847534bb8872491ef5f60",
+    "size_bytes": 132298285,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c9-sdk-invocations-build\\source.json",
+  "source_receipt_sha256": "064b59dc6b8fab7f83dc61f4c63aed2c8d8ebe9956a3c8fe698c81efdb16ace5",
+  "source_inputs": 385,
+  "source_rechecked_after_build": true,
+  "build_helper": "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C9_20261212\\prepare_c9.py",
+  "build_helper_sha256": "afc55c4c713a16a85c04bee71628bcb2a8530673780b86e214f2b45b9e496e49",
+  "build_count": 1,
+  "method": "Cached Gradle9.1 offline/debug/native/x86_64/one worker; exact C8 config+existing flags, sole added EXTENDED_QA=true; no install/run.",
+  "preparation_manifest": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\docs\\m3\\PROGRESS_M3_C9_PREPARATION_REVIEW_20261212.json",
+  "preparation_manifest_sha256": "ce860f5cbfeeefb844ea723cbe30c399f98cd9227c68bf21de000423db8b7cb6",
+  "source_changes": [
+    "lib/dev/progress_candidate_qa_probes.dart",
+    "lib/dev/progress_candidate_qa_shell.dart",
+    "lib/features/progress/data/progress_candidate_faults.dart"
+  ],
+  "new_sources": [
+    "lib/core/config/progress_candidate_qa_targets.dart",
+    "lib/dev/progress_candidate_qa_fixture.dart",
+    "lib/dev/progress_candidate_qa_scenarios.dart",
+    "lib/dev/progress_candidate_extended_qa_panel.dart"
+  ],
+  "new_tests": [
+    "test/features/progress/progress_candidate_extended_qa_test.dart",
+    "test/features/progress/progress_candidate_extended_qa_panel_test.dart"
+  ],
+  "tests": {
+    "full_pass": 1830,
+    "skip": 25,
+    "focused_sdk": 32,
+    "enabled_ui": 2
+  },
+  "validation": [
+    {
+      "name": "format-root",
+      "argv": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit": 1
+    },
+    {
+      "name": "format-source",
+      "argv": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "lib",
+        "test"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "analyze",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "tests",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--concurrency=2"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "web",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "qa-enabled-ui",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--dart-define=NOURA_PROGRESS_CANDIDATE_QA_LAUNCHER=true",
+        "--dart-define=NOURA_PROGRESS_CANDIDATE_EXTENDED_QA=true",
+        "test/features/progress/progress_candidate_extended_qa_panel_test.dart",
+        "test/features/progress/progress_candidate_qa_shell_test.dart",
+        "--reporter",
+        "expanded"
+      ],
+      "exit": 0
+    }
+  ],
+  "gates": {
+    "sdk": false,
+    "legacy": false
+  },
+  "backend_preflight": {
+    "sdk": false,
+    "bucket": {
+      "private": true,
+      "versioning": "DISABLED"
+    },
+    "legacy": false,
+    "new_ids": [
+      {
+        "id": "80603184-4690-4782-8c67-a313b93c1e8f",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "231a65be-8811-4e69-aa9f-0204717413fc",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "5dab73e6-9456-4ca1-86d5-363de8ef0d4f",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "e23cf163-5a5d-4dc6-b725-d7a774779d71",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "5eabf7fd-a648-4ae1-9ac2-cefbd2ade154",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "4a33d8ea-9f01-4a59-8891-a70a86d5e9ad",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "9a1dccac-64b8-4ae9-b6f7-dc53bf1e5118",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "6aeb3cf2-0037-4a11-9cb7-7f2429cfa0b0",
+        "objects": 0,
+        "photo_rows": 0
+      }
+    ],
+    "protected": {
+      "id": "9da4e77a-1835-4447-87a5-349de7b9de23",
+      "sha": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+      "bytes": 5106,
+      "state": "ready",
+      "version": 3
+    },
+    "observed_utc": "2026-12-11T18:22:07.712004+00:00",
+    "new_days_rows": 0,
+    "protected_objects": 1
+  },
+  "fixed_targets_manifest": "docs/m3/PROGRESS_M3_C9_FIXED_TARGETS_20261212.json",
+  "runtime_plan": "docs/m3/PROGRESS_M3_C9_SDK_INVOCATION_PLAN_20261212.md",
+  "C8_android_evidence": "docs/m3/PROGRESS_M3_C8_RUNTIME_20261212.receipt.json",
+  "runtime": "C9 NOT installed/run; exact SHA approval still required by owner request. C8 remains installed; do not transfer C8 Android results to C9.",
+  "backend_mutation": false,
+  "get_project_calls": 0,
+  "extra_infrastructure_cost_vnd": 0,
+  "dependency_or_tool_upgrade": false,
+  "limitations": [
+    "Local SDK tests use loopback fake HTTP; no hosted Storage acceptance.",
+    "Held read tests late failure/cancellation, not replayed successful bytes.",
+    "Prefix-held is not server wire ordering proof.",
+    "Race unknown writer may retain03Dec pending/slot.",
+    "Root formatter existing generated Windows path failure.",
+    "Full18/M4/offline-write/runtime negative gaps remain."
+  ],
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c9-sdk-invocations-build",
+  "evidence_sha256": {
+    "apk.json": "7a1ecad0b0db2ba521c6ad99e32aac934798f386f0ccc91873db9ae9d9239292",
+    "final-backend.json": "2143ad0337cbd721ede6ab7e70a64a0b872c10b0e24a1dc508239e0dba9605ec",
+    "gradle.log": "0207ff61cf91521bd0ac37b89132e4ca8dd7283f127183dfac537887911e5571",
+    "noura-progress-C9-5002-x86_64.apk": "f10ff6e7015bebe87e83e0fef9ccdc33f51a29f81fa847534bb8872491ef5f60",
+    "source.json": "064b59dc6b8fab7f83dc61f4c63aed2c8d8ebe9956a3c8fe698c81efdb16ace5"
+  }
+}

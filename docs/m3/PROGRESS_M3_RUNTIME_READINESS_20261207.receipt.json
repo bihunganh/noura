@@ -1,0 +1,81 @@
+{
+  "status": "OFFLINE_MODEL_PASS_SR_CONSUMED_STOPPED_WITH_EXACT34_POSTFLIGHT",
+  "date": "2026-12-07",
+  "sdk_wrapper_sha256": "18942af9d94fbce7a72bfced0901858302731e35b2c2f19e80ae541959fe9034",
+  "source_pin_count": 246,
+  "source_pins_match": true,
+  "protected_baseline_files": 802,
+  "existing_edits": [
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/STATUS.md",
+    "docs/m3/PROGRESS_M3_SDK_READ_RUNNER_20261207.json"
+  ],
+  "new_files": [
+    "docs/m3/PROGRESS_M3_NATIVE_TARGET_PROPOSAL_20261207.json",
+    "docs/m3/PROGRESS_M3_RUNTIME_READINESS_20261207.txt",
+    "docs/m3/PROGRESS_M3_SDK_READ_RESULTS_20261207.json",
+    "docs/m3/PROGRESS_M3_SDK_READ_RESULT_20261207.receipt.json",
+    "docs/m3/PROGRESS_M3_SDK_READ_RESULT_20261207.txt",
+    "docs/m3/PROGRESS_M3_SDK_READ_START_20261207.json",
+    "docs/m3/PROGRESS_M3_SDK_READ_START_20261207.receipt.json",
+    "tools/progress_runtime/README_NATIVE_CHECKPOINTS.md",
+    "tools/progress_runtime/progress_native_checkpoints.py",
+    "tools/progress_runtime/test_progress_native_checkpoints.py"
+  ],
+  "native_model": {
+    "status": "MODEL_VALIDATED_NOT_NATIVE_PASS",
+    "checkpoints": 28,
+    "process_stops": 6,
+    "orderly_reboots": 1,
+    "process_instances": 8,
+    "runtime_cases": {
+      "NP01": "NOT_RUN",
+      "NP02": "NOT_RUN",
+      "NP03": "NOT_RUN",
+      "NP04": "NOT_RUN",
+      "NP05": "NOT_RUN",
+      "NP06": "NOT_RUN",
+      "NP07": "NOT_RUN",
+      "NP08": "NOT_RUN"
+    },
+    "Auth_requests": 0,
+    "DEV_RPC_requests": 0,
+    "physical_power_loss_proven": false,
+    "limits": [
+      "Pure model, not ADB capture",
+      "PID absence/boot IDs must come from future authorized capture",
+      "No native runtime acceptance from this assessor"
+    ]
+  },
+  "Python_unique_PASS": 174,
+  "Python_log_sha256": "d989d18a89b1bca21de5b1a2f4d86deb8ecee84561af1d6faa0420fb4b01839e",
+  "native_device_operations": 0,
+  "fixture_writes": 0,
+  "Storage_operations": 0,
+  "flutter_write_gate": false,
+  "SR_result_receipt_sha256": "3f2ee060156ead3123db146c42effda78dd9a059b94780a66f510fcf9638ae68",
+  "scope_of_Auth": "Explicit owner-approved consumed SR only; retry NOT authorized",
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "57ce73d964a74920012fb5664a3b7b16c3aca1a246c346a89f6be4d197be7bd3",
+    "docs/DECISIONS.md": "3b817a6a50ddf5c50b1f48ee92c7c40f7731c1c45da7d6775ec4828d1d8c6594",
+    "docs/PLAN.md": "1f024d7752d78d7b9e15c884249d665b72cdcb606295ab1e165a9b6f04460142",
+    "docs/STATUS.md": "b615ac2e16f9b3ea12ef6733bb1f25e41fcb93f094e00b061cc8e4387670bbc6",
+    "docs/m3/PROGRESS_M3_NATIVE_TARGET_PROPOSAL_20261207.json": "ef23d2e3971652686a87ea7535f6150be23372c84c82b5b986658fa875c81148",
+    "docs/m3/PROGRESS_M3_RUNTIME_READINESS_20261207.txt": "86c93c5cdc34bb5d3bc2b8a32538dddf08ed594ce9383adf4c018158c9b22975",
+    "docs/m3/PROGRESS_M3_SDK_READ_RESULTS_20261207.json": "3ed1ed7324dd5783ed14e8eed2ec5d51f37ff7b6cae7220734b038f398a15a75",
+    "docs/m3/PROGRESS_M3_SDK_READ_RESULT_20261207.receipt.json": "3f2ee060156ead3123db146c42effda78dd9a059b94780a66f510fcf9638ae68",
+    "docs/m3/PROGRESS_M3_SDK_READ_RESULT_20261207.txt": "4cdec7567487145a0774438ad22fbe6ef51681e6d5c9ce3fb14b2b4b262ac5cb",
+    "docs/m3/PROGRESS_M3_SDK_READ_RUNNER_20261207.json": "18942af9d94fbce7a72bfced0901858302731e35b2c2f19e80ae541959fe9034",
+    "docs/m3/PROGRESS_M3_SDK_READ_START_20261207.json": "ae21768bcd22102aac0cb77c38e1f22565c3a6717afa0f5e90c087344b07bcbb",
+    "docs/m3/PROGRESS_M3_SDK_READ_START_20261207.receipt.json": "039c7c9daeca11a7aaf039418b0e4ce078a21ecf2f923e01fb72f3e88c1dd19d",
+    "tools/progress_runtime/README_NATIVE_CHECKPOINTS.md": "bba65bf51c66f990677c896ec15da03280e1b8be4cbb619b392d015b7592a7c0",
+    "tools/progress_runtime/progress_native_checkpoints.py": "9f029c5ee6c4f5b34efe7df9211c32c27c5f2d50198fc9cbab2f82c830739e6f",
+    "tools/progress_runtime/test_progress_native_checkpoints.py": "65858008c963f5cd84882c4b30d831c9b4828970514d2276e500bd0cab653886"
+  },
+  "receipt_self_excluded": true,
+  "M3": "PARTIAL",
+  "new_native_PASS": false,
+  "fresh_Flutter_suite": "NOT_RERUN_PYTHON_DOCS_ONLY"
+}

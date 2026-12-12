@@ -1,0 +1,106 @@
+{
+  "status": "M3_PARTIAL_C3_BUILT_RUNTIME_PENDING",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c3-photo-fix-build\\noura-progress-C3-5002-x86_64.apk",
+    "apk_sha256": "6642df5ac0cfc87f3116f1499a0c243d2dd2f70c8c21362b44264b1348b267af",
+    "size_bytes": 132187474,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c3-photo-fix-build\\source.json",
+  "source_receipt_sha256": "f1c696372ca2055639837df0c709485bc39cfdb6b249e4693ce62565d541855c",
+  "source_delta": {
+    "changed": {
+      "docs/AI_PROJECT_BOARD.json": {
+        "c1": "d1bb4fe51ff033e7fb8c6eb97c3a1aa44418563e41c06939fa3e0d072e3ed12c",
+        "c3": "f33a3f948180fa50196d37a1d82680c6ac2340e1ef4f6dc460443948224dbb90"
+      },
+      "docs/DECISIONS.md": {
+        "c1": "607ed9c36a8c6d6d0d755eec6101a285c7bd39ce89fde0732e7a655fd493571f",
+        "c3": "32e979fa3bc18153550156a547e2a93ea4303581ab5fe95f075daa5dd02681e1"
+      },
+      "docs/STATUS.md": {
+        "c1": "2fccaec80a8e771b8e8adac5838ec4e13eaa34882a442022a4baaa77e63d9477",
+        "c3": "7d44ce59179d8fbdbb6437f2097460f8fb9c09d5aad931c72a14e47faf92f37f"
+      },
+      "lib/features/progress/data/progress_candidate_http.dart": {
+        "c1": "562f6b935cbe17184e85783210688af6c04f2b73c4922fa0a92c9a038c7f888e",
+        "c3": "62a99bd9e9c55023e92ac6d1186544d25f8bc18728fd74822264023de1078a3c"
+      },
+      "lib/features/progress/data/progress_native_photo_picker.dart": {
+        "c1": "e2523527a91086f319b5fa1955025bbbb91abcac844d803eb855521ecc5b6c22",
+        "c3": "e54c2e9266cd69c68eafbe0d716a43cbb655fd688946d8dfcbc03a27d8d70d62"
+      },
+      "lib/features/progress/data/progress_normalized_photo_picker.dart": {
+        "c1": "484272680ec9271f4e9925a187e89c2e2e0514a19baa3834fc09b247ba22d461",
+        "c3": "0f69aa77ada11062f79417745a3cc0091d62535b55cd2a6d6fb7fb37799f205a"
+      },
+      "test/features/progress/progress_candidate_http_test.dart": {
+        "c1": "4682b857d2459918dfa7680c56df944124d895ae603458dfabf984cef2bd4aa5",
+        "c3": "92fd7fea53c1e8b92bd5ad914013cbcb53e8cc7291c72d108cc8ccbfef1e3f84"
+      }
+    },
+    "additional_test_pin": {
+      "test/features/progress/progress_normalized_photo_picker_test.dart": "4d64170e68684a37b77faa2bf0a7875bec8eb05e4ce52193c3d476ba450d0f2d"
+    }
+  },
+  "C2_android_receipt": "docs/m3/PROGRESS_M3_C2_RUNTIME_20261211.receipt.json",
+  "root_causes": [
+    "Native JPEG includes APP2 marker226 length472, descriptor rejects it",
+    "Platform MethodChannel byte buffers can be unmodifiable, fillRange throws UnsupportedError"
+  ],
+  "fixes": [
+    "Copy native picker bytes to owned mutable application buffer",
+    "Strip APP1-APP15 and COM from reencoded native JPEG, preserve structural and scan bytes, validate with existing strict descriptor",
+    "Native normalizer returns owned sanitized JPEG, temporary mutable buffers wiped"
+  ],
+  "limits": [
+    "Borrowed platform buffers may be read-only; their engine-managed copies cannot be wiped by application code",
+    "C3 Android not run; whole M3 and full18-case acceptance pending"
+  ],
+  "validation": {
+    "focused_photo_tests": 15,
+    "full_flutter_pass": 1745,
+    "skipped": 25,
+    "failed": 0,
+    "analyze": "PASS",
+    "web": "PASS_EXISTING_FONT_ADVISORY",
+    "source_format": "358_FILES_0_CHANGED",
+    "root_format": "GENERATED_WINDOWS_PATH_FAILURE"
+  },
+  "log_sha256": {
+    "analyze.log": "cfefd724862975596a632c9b9cd29f9073d6faf0788a78eba7b3d97572c40a62",
+    "format-root.log": "087d5e357e5b5092fd0fcd4c08b0b0e9a6bd1840c7c87ae6973a4d9d1fbe8bbe",
+    "format-source.log": "f13ec384fdbb009d8e26eb590cf56519c8866dcbf678a822239caf871bcce50d",
+    "tests.log": "ab82756185b29fcc5745f4cf4f765d70c9e35baaf9e730488146cb506058a2db",
+    "web.log": "83208ae2bb349ea2c0c68369d23e86f8cfd693401b0640d9386556768ff0cab6"
+  },
+  "backend_sdk_gate": false,
+  "backend_legacy_gate": false,
+  "fixture_photos": 0,
+  "fixture_objects": 0,
+  "C3_runtime_approval": "REQUESTED_EXACT_SHA"
+}

@@ -16,10 +16,12 @@ class NouraApp extends ConsumerStatefulWidget {
   const NouraApp({
     super.key,
     this.router,
+    this.progressCandidateLanding = false,
     this.minimumSplashDuration = const Duration(milliseconds: 800),
   });
 
   final GoRouter? router;
+  final bool progressCandidateLanding;
   final Duration minimumSplashDuration;
 
   @override
@@ -45,6 +47,7 @@ class _NouraAppState extends ConsumerState<NouraApp> {
     _router =
         widget.router ??
         createAppRouter(
+          progressCandidateLanding: widget.progressCandidateLanding,
           readOnboarding: () => ref.read(onboardingControllerProvider),
           readNicknameDraft: () => ref.read(nicknameDraftControllerProvider),
           readAuth: _readAuthForNavigation,

@@ -1,0 +1,50 @@
+{
+  "kind": "NOURA_M3_C1_PREPARATION_CHECKPOINT_RECEIPT",
+  "at_utc": "2026-12-10T17:08:15.540898+00:00",
+  "status": "APPROVED_PREPARATION_WAITING_UI_COMPLETION_REVIEW",
+  "manifest_sha256": "e9a135636f97fec11165a3481bfe609ecc454cada5df93f331e240f224617277",
+  "prior_QA_receipt_sha256": "9b546a27c5bf2f06630059c139f1049c9079cdb30a555eb2cfcdca21baee6ec2",
+  "C1_unchanged_inputs": 95,
+  "C1_unexpected_input_changes": [],
+  "UI_readonly_pins": 8,
+  "UI_unexpected_readonly_changes": [],
+  "UI_files_observed_in_flight_not_reviewed": true,
+  "UI_report_received": false,
+  "UI_receipt_received": false,
+  "Codex_source_edits": 0,
+  "tests_rerun": false,
+  "git_diff_check_exit": 0,
+  "index_empty": true,
+  "rolling_docs_original_bytes_preserved_as_suffix": {
+    "STATUS.md": true,
+    "PLAN.md": true
+  },
+  "config_content_reads": 0,
+  "MCP_requests": 0,
+  "Auth_Storage_SQL_requests": 0,
+  "fixture_object_writes": 0,
+  "builds": 0,
+  "device_calls": 0,
+  "gate_changed": false,
+  "gate_remote_state_refreshed": false,
+  "R1_D2_replay": false,
+  "Android_acceptance": false,
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c1-preparation",
+  "evidence_sha256": {
+    "git-diff-check.log": "0162782f4745463578a679b193d265dbbb165aed95d4658f8c12257996f82ebc",
+    "git-index-before.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git-status-before.txt": "4361f7fc55e8b2bd275629ddd1a1631ded23a592499c3e286699de92c7d827a4",
+    "owner-approval.json": "85ec5bfddbee714c7b393f05faa327dfe13b9023a45e8377f2120d2519ee2686",
+    "pin-verification.json": "cc70fe27f6f8bcb90df4ea7c17e94c8ac425224b8a6c60d6f89c925471d2dee9",
+    "PLAN.md.before": "9629e78c83ea0a8dd1c491c9196f5e7f3547f82b503435e8486a21c5bb48ec01",
+    "STATUS.md.before": "c2250a9df06e1528cabd00757e7306a4a0f632ec21ec75baa8710ddd15eafff9",
+    "ui-before\\test\\features\\progress\\progress_local_panel_test.dart": "8f5f923ca5cc428e180c0407a3f4b8597b50eacf494d4401485839cf7834cf8c",
+    "ui-before\\lib\\features\\progress\\presentation\\progress_page.dart": "cd4085be6882502bb66951f243955197de00c158d8af6156af159db5582742fe",
+    "ui-before\\lib\\features\\progress\\presentation\\widgets\\progress_local_panel.dart": "b122e60707f6e6d635305ba6c3a9a74b80dc1b6e7c9f4b6adb281cec660b3353"
+  },
+  "outputs_sha256": {
+    "docs/STATUS.md": "2fccaec80a8e771b8e8adac5838ec4e13eaa34882a442022a4baaa77e63d9477",
+    "docs/PLAN.md": "9ec853b21232fed406fcf9a308dc3dd37a0c8e587f9d58f3d1ed556dd53378a6",
+    "docs/m3/PROGRESS_M3_C1_PREPARATION_CHECKPOINT_20261211.txt": "2083f176fc1a5d06e66f3edf6a5d945d9f579a6ab65bb21d80ec0eb6724d8555"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "kind": "M4_LOCAL_MODULE_ADAPTER_PREP_V01",
+  "contract": "noura-review-local-v03",
+  "checked_at": "2026-12-10T04:03:45.1804914Z",
+  "branch": "feat/m4-review-20261210",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "scope": "New isolated module-port adapters/fixture tests only. M3 read-only; no app wiring, SDK transport, real-data calls or commit/push.",
+  "prior_record": "docs/m4/M4_APPROVED_V03_SOURCE_CHECK_20261210.json",
+  "pinned_copies": [
+    {
+      "path": "docs/ACCEPTANCE_CRITERIA.md",
+      "sha256": "448528145e3e64770d9e8691764584804746e71870020e36f6bd07a733eb8747",
+      "matches": true
+    },
+    {
+      "path": "docs/DELIVERY_PLAN_20261215.md",
+      "sha256": "988f2584b817b039289ead0502ff8b1960a89a17aebe3f5062db3f24c1213efc",
+      "matches": true
+    },
+    {
+      "path": "lib/features/progress/domain/progress.dart",
+      "sha256": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "matches": true
+    },
+    {
+      "path": "lib/features/workout/domain/workout.dart",
+      "sha256": "c72d13ba2be1a46c576da124bf4e337bbc2173f5c4ea5acb3e107758718670e5",
+      "matches": true
+    },
+    {
+      "path": "lib/features/workout/domain/workout_summary.dart",
+      "sha256": "bbf0b4cde5f00be2e6edc118ef92b123484710140bb0e6360377f9d5676be3d2",
+      "matches": true
+    },
+    {
+      "path": "lib/features/nutrition_diary/domain/nutrition_diary_read.dart",
+      "sha256": "96498c0987ca127a5c1019cc95c3a1b20801a04fab87c458a0a83fdb3bbb7a7a",
+      "matches": true
+    },
+    {
+      "path": "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart",
+      "sha256": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574",
+      "matches": true
+    },
+    {
+      "path": "lib/features/food_logging/domain/food_diary.dart",
+      "sha256": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d",
+      "matches": true
+    },
+    {
+      "path": "docs/m4/REVIEW_M4_DATA_HANDOFF_V00_20261208.txt",
+      "sha256": "d240ab070e713a2bdcac2a8bed3d05997660feae84c0671a0ec9c53b3f171c11",
+      "matches": true
+    },
+    {
+      "path": "docs/m4/REVIEW_M4_MOCK_FIXTURES_V00_20261208.json",
+      "sha256": "5ffe52cd0f3bffa0b2b6ee390fef5e49ab6bc553f777063ca61f2520aafcf30e",
+      "matches": true
+    }
+  ],
+  "existing_v03_code_test_count": 10,
+  "existing_v03_code_tests": "UNCHANGED",
+  "m3_inspected_sources_after": [
+    {
+      "path": "lib/features/progress/domain/progress.dart",
+      "inspected_sha256": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "after_sha256": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "unchanged": true
+    },
+    {
+      "path": "lib/features/progress/application/progress_controller.dart",
+      "inspected_sha256": "cddf6bebd64f7a3ebfbbd733d0386d5281654a9f2fff9f5721d68eca78f637b5",
+      "after_sha256": "cddf6bebd64f7a3ebfbbd733d0386d5281654a9f2fff9f5721d68eca78f637b5",
+      "unchanged": true
+    },
+    {
+      "path": "lib/features/progress/application/progress_review_projection.dart",
+      "inspected_sha256": "cac4d47bf3f33151bf4cc7b084a6125eade987b89552f741fa1ca9d6c96a299a",
+      "after_sha256": "cac4d47bf3f33151bf4cc7b084a6125eade987b89552f741fa1ca9d6c96a299a",
+      "unchanged": true
+    }
+  ],
+  "owning_m1_m2_sources": [
+    {
+      "path": "lib/features/nutrition_diary/data/nutrition_diary_reader.dart",
+      "sha256": "2b623815467ae379f75b172577619ce84806246a7c781164195c76b4eacc595c"
+    },
+    {
+      "path": "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart",
+      "sha256": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574"
+    },
+    {
+      "path": "lib/features/nutrition_diary/domain/nutrition_diary_read.dart",
+      "sha256": "96498c0987ca127a5c1019cc95c3a1b20801a04fab87c458a0a83fdb3bbb7a7a"
+    },
+    {
+      "path": "lib/features/workout/application/workout_history_controller.dart",
+      "sha256": "e41e0b177354aaeb70734b4221a4a3ef315f79eaeda0fe2a56ed82efeb5aa52d"
+    },
+    {
+      "path": "lib/features/workout/application/workout_session_controller.dart",
+      "sha256": "174cb04d5c3d84c6ae1992e776609666fe898743f6ed8a62ae10d0adf5bfaef8"
+    },
+    {
+      "path": "lib/features/workout/data/supabase_workout_read_gateway.dart",
+      "sha256": "8dd0d32235a94684b01c06f1729ad1ef9fa5822739bf9b46efc9cfe69caa9687"
+    },
+    {
+      "path": "lib/features/workout/domain/workout.dart",
+      "sha256": "c72d13ba2be1a46c576da124bf4e337bbc2173f5c4ea5acb3e107758718670e5"
+    },
+    {
+      "path": "lib/features/workout/domain/workout_summary.dart",
+      "sha256": "bbf0b4cde5f00be2e6edc118ef92b123484710140bb0e6360377f9d5676be3d2"
+    }
+  ],
+  "m4_code_and_tests": [
+    {
+      "path": "test/features/progress_review/review_test_support.dart",
+      "sha256": "03e1ba6e90377c5ab44600d737b437add51f95703f7cf55312c82c281c9dbb03"
+    },
+    {
+      "path": "test/features/progress_review/review_approved_contract_test.dart",
+      "sha256": "5a4636ee496d410fa47cf2e789a0a232455ea6764b76cb739b0afefea3be4ff9"
+    },
+    {
+      "path": "test/features/progress_review/progress_review_test.dart",
+      "sha256": "6909a81dccf59dc523c0bae0c1191558a1fd81485c0615e0cf23625199665451"
+    },
+    {
+      "path": "test/features/progress_review/progress_review_regression_test.dart",
+      "sha256": "50b9ea0cce3289b5ad8f88e4ff222a5ebf047a29186fb701c51b9a8243d2248c"
+    },
+    {
+      "path": "test/features/progress_review/progress_review_page_test.dart",
+      "sha256": "3a853be752a5e52b3f36844573da7d90249a4297e8bceeb0e1bdeeea9e2072c1"
+    },
+    {
+      "path": "test/features/progress_review/module_review_source_test.dart",
+      "sha256": "85bd605c30f52c3eb13c4792ea0d68c25ffa3098bf7e4247062b5d72faa62958"
+    },
+    {
+      "path": "test/features/progress_review/module_adapter_fixtures.dart",
+      "sha256": "7d6ced1679c53ff08b8d80795ef0f462b4e75c0cdfd018a10b513eea048baef5"
+    },
+    {
+      "path": "lib/features/progress_review/application/review_controller.dart",
+      "sha256": "aec7d03175e4d2737a8ea74374be089775a1f55100544a823d3a63172b87ad0b"
+    },
+    {
+      "path": "lib/features/progress_review/presentation/review_nutrition_format.dart",
+      "sha256": "e129c871563ddcb94f69cb714903cb4030afb85e456883fe5518c4a942313c68"
+    },
+    {
+      "path": "lib/features/progress_review/presentation/progress_review_page.dart",
+      "sha256": "fd4d5287cbc0e9cf5b070131686d609ffcf0f969a849d0b5a3bf05eec8ccb7d0"
+    },
+    {
+      "path": "lib/features/progress_review/data/mock_review_source.dart",
+      "sha256": "bbaf15e2a0f7ba9e8506f7cf90e13ec73d3aed7eda8ff8e40bc36c854f0ac7db"
+    },
+    {
+      "path": "lib/features/progress_review/data/module_review_source.dart",
+      "sha256": "efed3754df42b44e4c19ef9526a5c5205ee033c6b3af702ce239be0110b86cc7"
+    },
+    {
+      "path": "lib/features/progress_review/domain/progress_review.dart",
+      "sha256": "c77f751e3f770929ea8c377d25e3d78310ae66b5cf1db0e190e96efc5a7965c1"
+    }
+  ],
+  "module_app_native_dependency_diff": [],
+  "validation": {
+    "format": "230 files, 0 changed",
+    "analyze": "PASS",
+    "m4_pass": 88,
+    "m4_unit": 74,
+    "m4_widget": 14,
+    "new_adapter_tests": 44,
+    "full_pass": 969,
+    "full_skip": 19,
+    "web": "PASS with existing font warning",
+    "real_integration": "NOT_RUN_NOT_AUTHORIZED",
+    "adherence": "DEFERRED"
+  }
+}

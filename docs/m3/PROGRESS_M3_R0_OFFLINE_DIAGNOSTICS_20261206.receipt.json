@@ -1,0 +1,270 @@
+{
+  "status": "OFFLINE_DIAGNOSTICS_VERIFIED_HISTORICAL_LIVE_CAUSE_UNDETERMINED",
+  "date": "2026-12-06",
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "owner_statement": "Ok tiếp tục bổ sung chẩn đoán offline để tìm nguyên nhân dừng sau login. Giữ gate đóng, chưa chạy Auth lại, không ghi fixture hay tạo Storage.",
+  "diagnostic_version": "noura-r0-diagnostic-v1",
+  "fields": [
+    "version",
+    "actor",
+    "stage",
+    "reason"
+  ],
+  "same_http200_stop_synthetic_causes": 9,
+  "real_historical_root_cause": "UNDETERMINED",
+  "historical_cleanup_A": "NOT_CONFIRMED",
+  "source_and_validation": {
+    "source_baseline_count": 712,
+    "changed_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md",
+      "test/features/progress/progress_r0_runner_test.dart",
+      "test/runtime/support/progress_r0_runner.dart",
+      "tools/progress_runtime/README.md",
+      "tools/progress_runtime/r0_runner.py",
+      "tools/progress_runtime/test_r0_runner.py"
+    ],
+    "added_files_before_receipt": [
+      "docs/m3/PROGRESS_M3_R0_DIAGNOSTIC_OFFLINE_20261206.json",
+      "docs/m3/PROGRESS_M3_R0_OFFLINE_DIAGNOSTICS_20261206.txt"
+    ],
+    "other_baseline_files_unchanged": 703,
+    "immutable_run_evidence_count": 11,
+    "old_claims_and_reports_unchanged": true,
+    "offline_source_pins_matched": 28,
+    "checks": [
+      {
+        "name": "offline_package",
+        "command": [
+          "C:/Python314/python.exe",
+          "-B",
+          "tools/progress_runtime/r0_runner.py",
+          "--manifest",
+          "docs/m3/PROGRESS_M3_R0_DIAGNOSTIC_OFFLINE_20261206.json",
+          "--check"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "passed": true,
+        "seconds": 0.21,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\offline_package.log",
+        "log_sha256": "09ef9e2bca168d909b6ae5e6f6eb302734ae10661f0272c64ccde78f1e1774fe"
+      },
+      {
+        "name": "offline_bootstrap",
+        "command": [
+          "C:/Python314/python.exe",
+          "-B",
+          "tools/progress_runtime/r0_runner.py",
+          "--manifest",
+          "docs/m3/PROGRESS_M3_R0_DIAGNOSTIC_OFFLINE_20261206.json",
+          "--check-bootstrap"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "passed": true,
+        "seconds": 3.66,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\offline_bootstrap.log",
+        "log_sha256": "a57738adbbdff57cb960870f0ddb78a4a79710e7735822420396056946d0d372"
+      },
+      {
+        "name": "offline_live_rejected",
+        "command": [
+          "C:/Python314/python.exe",
+          "-B",
+          "tools/progress_runtime/r0_runner.py",
+          "--manifest",
+          "docs/m3/PROGRESS_M3_R0_DIAGNOSTIC_OFFLINE_20261206.json",
+          "--live"
+        ],
+        "exit_code": 2,
+        "expected_exit": 2,
+        "passed": true,
+        "seconds": 0.21,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\offline_live_rejected.log",
+        "log_sha256": "6fb0a2d489354ad07924e484d277fa9bee7af14f89f0432bafbc3f72c29f946b"
+      },
+      {
+        "name": "claimed_retry2_pins_reject",
+        "command": [
+          "C:/Python314/python.exe",
+          "-B",
+          "tools/progress_runtime/r0_runner.py",
+          "--manifest",
+          "docs/m3/PROGRESS_M3_R0_RUNNER_RETRY2_20261206.json",
+          "--check"
+        ],
+        "exit_code": 2,
+        "expected_exit": 2,
+        "passed": true,
+        "seconds": 0.1,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\claimed_retry2_pins_reject.log",
+        "log_sha256": "0022d080d2a0472efe95c2e262e9c54f6e7495ddac6aca9d81f617aeb0b101b8"
+      },
+      {
+        "name": "python",
+        "command": [
+          "C:/Python314/python.exe",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/progress_runtime",
+          "-p",
+          "test_r0_runner.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "passed": true,
+        "seconds": 0.45,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\python.log",
+        "log_sha256": "7ddf440532bbd6320dae6999cea89200505b42cfa02e283c4d9a646893f4e4d4"
+      },
+      {
+        "name": "format",
+        "command": [
+          "C:/flutter/bin/dart.bat",
+          "--suppress-analytics",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "passed": true,
+        "seconds": 2.07,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\format.log",
+        "log_sha256": "32234fe8d03fab40d4de0aaa5ce0806fcb7bc528f0aedc8b5388e65775f02c3f"
+      },
+      {
+        "name": "analyze",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "passed": true,
+        "seconds": 6.67,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\analyze.log",
+        "log_sha256": "73b3057771df1f4ec32f726f8a51888b2c52b7aeb8fcace0e442b1f4a05326aa"
+      },
+      {
+        "name": "full_flutter",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "passed": true,
+        "seconds": 65.79,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\full_flutter.log",
+        "log_sha256": "5d18caf6edf70b37c481bcd512c8db3f85872f1a65d347bc432e866432d1d507"
+      },
+      {
+        "name": "web",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "passed": true,
+        "seconds": 72.88,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\web.log",
+        "log_sha256": "0fb97298925c4be3a723af52d9ee307261913a65f4d9c3ab616af9a65e986b9c"
+      },
+      {
+        "name": "fixture_oracle",
+        "command": [
+          "C:/Python314/python.exe",
+          "-B",
+          "tools/progress_contract/validate_m3_fixture.py"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "passed": true,
+        "seconds": 0.06,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\fixture_oracle.log",
+        "log_sha256": "5c9364cc7ded9e0a7fb4394e1d0d15d22a94fb2fbc20e7fd9f6c0ecad6d51043",
+        "final_audit_correction": "Validate actual JSON instead of incorrect literal PASS marker; no rerun"
+      },
+      {
+        "name": "final_diff_check",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "passed": true
+      }
+    ],
+    "full_flutter_passed": 1095,
+    "runtime_skipped": 3,
+    "r0_loopback_passed": 23,
+    "python_passed": 24,
+    "offline_oracle_cases": 61,
+    "new_live_auth_or_metadata": false,
+    "flutter_write_gate": false,
+    "fixture_writes": 0,
+    "storage_operations": 0,
+    "known_warning": "Existing CupertinoIcons font warning, Web exit0"
+  },
+  "source_before_sha256": "99c7d732505b7e1cdefaa401fd7de05864c7a92c8aa56d78c1967a9c6012fd63",
+  "immutable_before_sha256": "8336209d9c11ad22428240c6729d91f7b4fdccf28d5815b0b386c283846bd200",
+  "final_audit_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-offline-diagnostics-1796575344446\\final-audit.json",
+  "final_audit_sha256": "fd87f556bd9d41b5bd05676719016247e6874b739e7c804a8f355c599d7fca05",
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "314f9e22638ee0521eae934e8086959e20f67a43a616e0259a885cff2e6905c5",
+    "docs/DECISIONS.md": "aabec3624944d1735f5a4693b952abc7b387790521a8cbd23e1d4725b3ff900c",
+    "docs/PLAN.md": "7d2ac3d65b56851f9717eaf5874e88a207ac96a5d3de35f40315317702efc654",
+    "docs/STATUS.md": "1a77b99b673816ebd12f6c9bfe948645a7b396b7115d2e8b6dd9d7e30a058d6c",
+    "test/features/progress/progress_r0_runner_test.dart": "92ad11ab306c92e77f8f420b0180e2ec5047ba8165386ede0d2364768d9c4e54",
+    "test/runtime/support/progress_r0_runner.dart": "dfeb52969974bd390e168452c280ada8c0c91490c8e5a0a152528a9f0145e2d5",
+    "tools/progress_runtime/README.md": "351840d466091b3fe3df629b4ff798edc3f48e4f002752ba56fb0cbc6b4faecb",
+    "tools/progress_runtime/r0_runner.py": "cee967e28781e81a3c4876f69621b40540a6b96da9664aa95d662955c0504ee2",
+    "tools/progress_runtime/test_r0_runner.py": "0f185522f221703576f13999e143a7e1f0365f67e80e4954b6c077ad912b25f5",
+    "docs/m3/PROGRESS_M3_R0_DIAGNOSTIC_OFFLINE_20261206.json": "e2584378e8e5740ef68365b97cdf79ec8cfa1c8d5cd622bcf56b2b2088586f71",
+    "docs/m3/PROGRESS_M3_R0_OFFLINE_DIAGNOSTICS_20261206.txt": "978426001234efff9b5a1491c0e7f88b6fe5ee50f9f498bca47106c3bcf30f91"
+  },
+  "receipt_self_excluded": true,
+  "live_permitted": false,
+  "new_live_run_or_terminal_created": false,
+  "production_lib_SQL_dependencies_unchanged": true,
+  "original_runtime_cases_not_run": 28,
+  "m3_status": "PARTIAL",
+  "R0": "NOT_PASS",
+  "intermediate_failures": [
+    "Synthetic API-version error-code fixture mismatch",
+    "Synthetic raw Map receiver type mismatch corrected twice",
+    "External fixture-oracle PASS-marker mismatch; actual JSON exit0 verified"
+  ],
+  "review": "Author self-review only",
+  "limits": [
+    "No real Auth/JWT verification or RETRY3",
+    "No exact cause or repair claim for prior discarded raw responses",
+    "No session revocation/old M2 unaffected guarantee",
+    "No native/Storage/fixture/data writes/M3 acceptance"
+  ]
+}

@@ -1,0 +1,74 @@
+NOURA M3 — D1v04 DIAGNOSTIC RUNNER/RECORDER — PREPARED OFFLINE — 08/12/2026
+CURRENT AUTHORITY: build/test/review OFFLINE only. No new DEV/Auth/SQL/fixture/
+Storage/device/secret prompt, clock/TTL or runtime gate. No start permit/claim.
+New immutable files; RETRY1 source/pins/claim/44runtime files remain unchanged.
+
+PREPARED FUTURE SCOPE (NOT AUTHORIZED TO START HERE)
+Same20slots/17read-only+2pinned SQL+1emptyprivatebucket proposal as D1v03.
+Same SQL/query bytes, migration names, exact catalogs,34namespace and bucket body.
+New D1v04 package/UUID/owner-start-kind/claim-kind/root, no old permit reuse.
+Future explicit owner authorization <=30minutes required before claim/prompt;
+source/Git/manual review/freshness<=5minutes/config/namespace/stage gates unchanged.
+Runtime/storage config/media disabled and Flutter gatefalse even if D1 passes.
+No advisor/extra endpoint, Auth/refresh/logout, key creation/rotation/scope change.
+No auto retry/rollback/fallback principal, extending freshness or changing clock.
+
+SAFE OBSERVER v02 / FIXED-ROUTE TRANSPORT
+New codec retains v01 bounded phase/code/field/status/category/byte-count/progress
+and forcedfalse live/retry/mutation/raw/runtime flags. Adds explicit FIXED_TLS
+origin (an observation label, NOT authorization) and BUCKET_CREATE outcome shape.
+No v01 mutation/monkey-patch or relabeling synthetic events as real. Fake and
+numeric loopback retain their provenance. ActualTLS not executed in this slice.
+Raw body/header/URL/exception/key never in diagnostics. Legacy sanitized config
+summary/schema list/hash stays in the already-approved typed summary channel,
+not diagnostics; full raw config/JWT values never persisted or returned.
+Frozen sanitizer and validate_http remain final success oracle. Close failure
+clears summary. Non200 carries only status/code; no error-body read or redirect.
+Production fixed HTTPS routes can run ONLY after fresh new owner/package/claim
+and per-socket source/request checks; .https-sent file fsync before socket,
+per-slot transport use guard, keys RAM-only. Test origin numericloopback only,
+fixed SYNTHETIC keys checked before every test socket, no public-host fallback.
+
+SEALED OUTCOME / REQUEST BINDING
+Every request gets random128bit nonce, persisted/exact-checked with its dispatch
+hash. Worker request includes slot/run/package/claim/request SHA+nonce and PID,
+HMAC plus Windows peer-PID check. Worker response is the same sealed outcome
+through IPC and recorder: kind/context/observed_at/typed diagnostic/typed summary.
+Receiver exact-key/size<=128KiB/HMAC/context/provenance/freshness verification
+before persisting any diagnostic or calling business acceptance.
+Same key but different request nonce cannot replay between synthetic sessions;
+actual production also has unique run ID/claim nonce and DPAPI seal.
+No direct raw HTTP-summary acceptance, including via CLI. Trusted-summary path
+requires the matching persisted sealed outcome, not a boolean flag alone.
+
+THREE SEPARATE VERDICTS
+1.Channel failure: missing/invalid/oversize/replayed/wrong-context/wrong-source
+ outcome => sealed constant-code local channel marker, no fake HTTPstatus/error
+text/untrusted-input hash. Unknown/stop remains, no ordinary/mutation after error.
+2.Transport/payload outcome: acceptedfalse=>sealed diagnostic preserved and
+TRANSPORT_REJECTED, normal paths closed; acceptedtrue only means frozen payload
+validation passed. It is not namespace/config parity or deployment admission.
+3.Local evaluation: ACCEPTED/NO_PRE_BASELINE/PARITY_MISMATCH/LOCAL_VALIDATION_FAILED/
+CHANNEL_MISSING_OR_INVALID. HTTP200 without matching PRE is NO_PRE_BASELINE,
+never repaired into parityPASS. Both diagnostic and failed evaluation retained.
+
+POSTFLIGHT / CRASH / FINALIZATION
+Unused authorized POST slots stay available after stop/permit expiry, no redoing
+used slot. Known catalog prefix0/1/2/3 +exact namespace oracle remain necessary.
+Finalization requires terminal PROJECT_POST attempted and verifies every HTTP
+outcome/channel/evaluation seal/context. Missing or partial evaluation cannot
+be upgraded to success. Early finalize has no side effects. Settled run/late
+callback cannot rewrite existing records. Final assessment includes separate
+outcome/channel hashes and evaluation codes; all20business replies and original
+invariants still required for disabled infrastructure verification, not M3/native.
+No raw source response or original RETRY1 diagnostic is reconstructed.
+
+TEST BOUNDARY / NEXT
+Offline Model has a test-only provenance seam guarded by fixed synthetic sealing
+key and root outside the production run path; create/open/CLI never take this
+argument. Production receiver accepts FIXED_TLS only, never SIMULATED/LOOPBACK.
+Tests include inherited D1 protocol regressions, forged/replayed outcomes, missing
+baseline, postflight parity, crash gaps, privacy canaries, actual numericloopback
+and disposable localPG negative recorder. Not hosted provider/TLS/native proof.
+After review, future start requires a separately approved current manifest/run;
+this package ships owner_start_approved=false and creates no real permit/claim.

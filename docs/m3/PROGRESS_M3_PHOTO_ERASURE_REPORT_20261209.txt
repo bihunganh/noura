@@ -1,0 +1,103 @@
+NOURA M3 — PHOTO ERASURE / VERIFIED ABSENCE — OFFLINE CHECKPOINT 09/12/2026
+
+Outcome
+Implemented and author-reviewed the bounded backend candidate for confirmed
+photo deletion. Tombstone immediately invalidates read authorization; a durable
+writer fence prevents a late upload recreating an object after an absence check.
+Only terminal upload acknowledgement plus trusted physical-absence verification
+can advance deleted, release quota and start minimum30day metadata retention.
+No hosted object has been deleted or verified by this work. M3 remains PARTIAL.
+
+Workspace and preservation
+C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+feat/m3-completion-20261207 @ baa327057527ba9c3648e0a270e02e3f05b132f7.
+Pre-existing dirty work preserved; index remains empty. No reset/stash/stage/
+commit/push, original-checkout edit, old pin/receipt/claim rewrite or replay.
+1263 old inputs unchanged;42 Antigravity read-only pins match;522 external,
+214 reference and341 original runtime inputs unchanged. Two most recent
+receipts'113 output/evidence hashes match. Manager's three scope documents kept.
+
+New implementation/test files (five; all historical source byte-identical)
+supabase/proposals/progress_photo_erasure.sql
+supabase/proposals/progress_photo_erasure_ports.mjs
+tools/progress_runtime/test_progress_photo_erasure.mjs
+tools/progress_runtime/test_photo_erasure_postgres.py
+tools/progress_runtime/test_photo_erasure_postgres_flow.mjs
+
+SQL adds private RLS writer/erasure ledgers and service-only request/worker APIs;
+default runtime is not enabled. It revokes old unfenced claim EXECUTE only in
+this NEW candidate delta, never by editing old SQL or appending to historical D1.
+The additive fenced portsFor composition reuses current upload core/artifact
+ports and acknowledges only an actual Storage2xx. Unknown/legacy writers retain
+pending/quota without timeout settlement. Confirmed tombstone revokes grants.
+Worker persists one DELETE permission and uses the exact object Storage API;
+replacement-worker recovery only probes, never resends DELETE/upload or changes
+path. Versioning/privilege/consistency/exclusive-writer contract must be verified
+by a mandatory trusted server port; NO real/default authority port is supplied.
+Semantic NoSuchKey404 is not generic HTTP400/NoSuchBucket. Opaque proof is bound,
+single use and <=15s. SQL commits proof/state/quota/retention together; state
+alone cannot prove deletion and NULL cannot bypass the30day retention CHECK.
+
+Verification actually run on final backend candidate
+1. node --test [seven media/photo test files; full argv in RESULTS]
+   220PASS,0FAIL,0SKIP;40new erasure cases plus180existing. Real network blocked.
+   Final log: validation/20261209-m3-photo-erasure-offline/node-integrated-final.log.
+2. python tools/progress_runtime/test_photo_erasure_postgres.py
+   39PASS checks, actual prerequisite/new SQL in a NEW disposable local PG17.
+   Storage only simulated in RAM. Covers in-flight upload/tombstone, old grants,
+   owner/session/CAS/confirmation/ACL, quota, legacy/unknown upload, unknown
+   DELETE/probe/SQL replies, explicit replacement recovery, retention/overdue.
+   Final cluster local-pg-e76688edba774e3ba82578cb74449fa6, stopped successfully.
+   All10 clusters from this slice (including failed attempts) stopped and retained.
+3. dart --suppress-analytics format --output=none --set-exit-if-changed .
+   EXIT1:321files,1 would change: concurrent photo_entry_section_test.dart.
+   Non-mutating; Codex did not format/edit Antigravity's files.
+4. flutter --suppress-analytics --no-version-check analyze --no-pub
+   EXIT0,0issues. UI changed during broader validation; not finalUI certification.
+5. flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded
+   EXIT1:1556PASS,25SKIP,1FAIL. Failure in concurrent photo_entry_section_test.dart:
+   submitting expected, pending observed. Source changed during the run. Preserve
+   the failure; do NOT claim all tests pass or splice in separate test outcomes.
+6. flutter --suppress-analytics --no-version-check build web --no-pub
+   EXIT0, existing CupertinoIcons font warning. Existing lib/main.dart build only;
+   not proof of a mounted photo-entry UI, native picker or Android product flow.
+7. git diff --check EXIT0 (existing LF/CRLF informational warnings retained).
+
+Evidence and review limits
+Full files/commands/hashes: PROGRESS_M3_PHOTO_ERASURE_RESULTS_20261209.json,
+PROGRESS_M3_PHOTO_ERASURE_SOURCE_SNAPSHOT_20261209.json and matching receipt.
+Evidence root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-photo-erasure-offline
+Initial failed runs are retained separately. Harness digit allowlist and new
+adapter's field-order false rejection were corrected, followed by complete
+final backend reruns. Review is by the implementation author, not independent.
+Contract distinguishes approved PH05 from new technical proposals and gives
+the exact privacy/provider/host constraints. No raw error reconstruction.
+
+Antigravity
+Its new widget/test appeared concurrently; Codex did not edit any allowlisted UI
+output. All42 read-only pins stay fixed. Report/receipt arrived after the mixed-source
+check. Separate UI review verifies the exact delivered hashes and recorded test
+observation before integration. The old failed run remains unchanged. Do not infer delivery acceptance
+from current analysis/Web or older UI test counts.
+
+Rolling documents
+Updated STATUS/PLAN/DECISIONS and only M3 note/evidence in AI_PROJECT_BOARD.
+Original raw bytes backed up under evidence/rolling-before; transitions recorded.
+All non-M3 board milestones unchanged. No changes to manager's protected3docs.
+
+Not performed / remaining
+0DEV/Auth/key entry/hosted SQL/Storage bucket/object mutation/device/ADB calls.
+Flutter write gate and native picker gate FALSE; no hosted gate change.
+No new D1/live manifest, token/privilege change, signing URL or public bucket.
+Backend candidate runs offline only; real host/provider authority, reviewed new
+SQL/grant deployment, typed client delete/pending, final UI review/mount and
+Android persistence/privacy/TTL/delete checks against a concrete product APK
+remain. No scheduled erasure worker/overdue alert/metadata purge yet. No SLA24h
+or erasure of backups/downloaded copies claim. M3/AC-P/S NOT ACCEPTED.
+M3 target10/12 remains HIGH RISK; next bounded product work is final UI review/
+integration and client deletion/pending without expanding deployment tooling.
+
+Final integration check: new fenced factory now includes strict lookupJob. The
+unchanged actual upload core submits/publishes/reconciles through it against
+local SQL, then confirmed deletion completes.39PG checks/220Node tests PASS.

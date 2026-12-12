@@ -1,0 +1,84 @@
+NOURA — D2 OPERATING CONSOLE / POSTFLIGHT — OFFLINE AUTHOR REVIEW — 10/12/2026
+Review scope: prepared operating host and filtered postflight packet. No start
+authority, live DDL/provider/terminal UX or Android acceptance is claimed.
+Codex authored/reviewed this slice; no independent reviewer or subagent.
+Final test counts/verdict are in OPERATING_RESULTS/REPORT/receipt.
+
+Concrete integration
+The new console binds the frozen channel/core to an external operating owner
+grant and its exact source packet. Core run/input claims remain untouched.
+Operating claims/caps/projections live in a separate root. DPAPI stores only
+local control seal and pipe auth; provider keys remain in the private child.
+Before input: source/executable/approval/run/input checks, exclusive launch and
+connection intents, PS/controller PID+start ticks, authenticated pipe and kernel
+worker peer proof, then a signed controller-connected record. No default key
+reader, automatic DEV call or grant minting on import/check. The persistent
+operator dispatches MCP explicitly; HTTPS stays in the private worker.
+
+Positive and negative review points
+- Exactly the same14slot declaration,7MCP/7HTTPS,2mutations. request accepts only
+  MCP slots; http owns the HTTPS reservation. Source DTO/query hash is fixed.
+  Unknown/duplicate/stale/cancelled requests do not release intent for replay.
+- Fresh local READY is re-attested after the single PROJECT_PRE, before BIND;
+  no provider call or input/owner lifetime is renewed. Child is dedicated;
+  monitor exits the process directly on parent/hold expiry rather than waiting
+  behind an in-flight HTTP lock. Socket cancellation does not prove a remote
+  mutation stopped: durable intent and mandatory postflight remain necessary.
+- Record-exit validates the actual console parent/ticks and permits local
+  recording after grant expiry. Archive assessment validates claim/input
+  registry/event HMAC/sequence/request hashes without creating an active
+  Journal. An expired grant cannot reopen input or dispatch a provider call.
+- Projection is persisted before the immutable core discards MCP raw response.
+  Core postflight UNVERIFIED outcomes are preserved; the new derived assessment
+  is separate and cannot rewrite an old receipt/outcome as PASS.
+
+Proven blockers found and minimal fixes
+1. Legacy observer hashes whole management config, which can contain JWT
+   secret/unknown fields. Frozen sources were not patched. The operating HTTPS
+   adapter selects only reviewed non-secret fields BEFORE legacy serialization/
+   hashing. Full config comparison occurs solely in worker RAM; only a parity
+   boolean is exported. Selected hash alone cannot establish parity. Secret-only
+   change is detected without a secret digest or raw retention. Clear removes
+   references on normal shutdown, not a secure-zeroization guarantee.
+2. Actual exec_command stdin probe returned EOF immediately, so it cannot host
+   --operate. Added a thin adapter for the EXISTING persistent Node REPL, keeping
+   one Python child stdin across calls. The adapter does not hold credentials,
+   call providers/MCP, coordinate retries or mint grants. Child environment is
+   a reviewed whitelist snapshot, never the REPL environment. Private console
+   output is not captured; only fixed operator metadata is parsed/presented.
+   Two-call probes exercised the actual Node REPL and the adapter. Child loss,
+   malformed/credential-looking output or timeout ends input; no auto respawn.
+   REPL reset/idle lifetime is not an input-hold availability guarantee.
+
+Postflight acceptance boundary
+Automatic checks cover expected27body fingerprints and canonical headers/ACL/
+owner/language/definer, schemas,7tableRLS/ACL,9original relations, new columns
+15/4/11 with exact type/notnull/default, visible empty counts, disabled config,
+private empty STANDARD/DISABLED/JPEG/5MiB/null-lifecycle bucket, namespace34,
+old schema/account/migration parity plus exactly1declared new migration,
+non-media invariants and selected+full-RAM config parity.
+
+The known-source header canonicalizer preserves quoted SQL values; it does
+not erase a quoted VOLATILE search path. Nine historical pg_get_functiondef
+headers match without running a DB. Three immutable table declarations have
+a deliberately bounded extractor, not a general SQL parser. No composed SQL
+guard/bundle/audit was parsed/applied by PostgreSQL in this slice.
+
+Constraints/indexes/complete new relation inventory still require explicit
+operator comparison with pinned SQL on the NEW AUDIT_POST observation already
+inside budget. Three true checkboxes bind run/claim/operating packet and exact
+post-catalog hash. Missing/wrong signoff leaves PENDING_MANUAL_TABLE_CATALOG_REVIEW;
+no signoff overrides any failed automatic predicate. A complete success may
+only be called D2_INFRASTRUCTURE_VERIFIED_DISABLED, never M3/Android acceptance.
+Synthetic signoff tests prove the policy boundary, not a human's real catalog
+review or a hosted deployment. Unknown/masked/missing/torn data stay UNVERIFIED.
+
+Limits before a real start
+No actual owner authorization is shipped. M2 must be idle until postflight in
+a separately approved run. Real key/console UX, current MCP connection/rights,
+DDL executor privileges, provider TLS and composed SQL guard remain unproven.
+Only a hidden PowerShell metadata probe and synthetic processes/pipes/stdio
+were used; no private-input window, actual credentials, DEV/Auth/SQL/Storage,
+fixtures/objects or device/ADB operation occurred. No Node/Flutter/dependency
+upgrade and no Git mutation. Historical pins/claims/receipts remain intact.
+M3 PARTIAL; core deadline15/12 unchanged; target10/12 HIGH RISK.

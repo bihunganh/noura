@@ -1,0 +1,113 @@
+NOURA M3 — D2 LIVE / ADMIN POSTFLIGHT — 10/12/2026
+Kết quả: D2_INFRASTRUCTURE_VERIFIED_DISABLED.
+Đạt trong phạm vi hạ tầng DEV đã duyệt; M3 vẫn PARTIAL, chưa Android accepted.
+
+Lượt đã thực hiện
+Run 12bf5794-473b-48e1-a07d-91858f75cb6b; input ac45a099-db59-49e0-a221-849a543488b5.
+Project noura-dev/wuhxwgbhioooibquvbrt, chỉ kết nối supabase_noura_scoped.
+Owner duyệt14request, M2idle tới hếtpostflight; gate đóng, không Auth/fixture/
+object, chỉ bucket private rỗng đúng policy. Authorization mới gắn đúng SHA
+operating/channel/manifest; không dùng lại claim D1 hoặc sửa pins/receipt cũ.
+
+Pins trước start:86source entries,17outputs/118evidence của gói offline khớp;
+branch feat/m3-completion-20261207,HEAD baa327057527ba9c3648e0a270e02e3f05b132f7,
+index rỗng. Không stage/commit/push/reset/stash hoặc thay đổi source đãpin.
+Console thật đã mở; pipe/kernel peer/connected proof trước getpass,READY->
+freshPROJECT_PRE->BOUND. Key chỉ ở private child,không qua chat/file/log/argv/
+environment/IPC. Worker đóng,CLOSED event và signed exit0 đã xác minh local.
+
+Đúng14caller intents /7MCP +7HTTPS
+01 PROJECT_PRE
+02 NAMESPACE_PRE
+03 AUDIT_PRE
+04 REST_CONFIG_PRE
+05 STORAGE_CONFIG_PRE
+06 BUCKET_PRE
+07 APPLY_BUNDLE
+08 BUCKET_CREATE
+09 PROJECT_POST
+10 NAMESPACE_POST
+11 AUDIT_POST
+12 REST_CONFIG_POST
+13 STORAGE_CONFIG_POST
+14 BUCKET_POST
+Không gọi provider thêm hoặc retry query/mutation. Đây là số caller intents,
+không phải khẳng định số HTTP nội bộ Supabase MCP/provider.
+
+Thay đổi thật trên DEV
+- Apply migration noura_m3_media_d2_disabled_20261210,đúng bundle sáu SQL đãpin,
+  trong transaction có guard/postguard. Công cụ xác nhận call thành công;
+  postflight chứng minh đúng một migration mới,history cũ giữ nguyên.
+- Có hai media schemas,27function đúngbody/header/owner/ACL/definer/language;
+  unfenced service claims đã rút đúng nguồn,fenced/actor ports đúng quyền.
+- Bảy private tables có RLS/ACL đúng. Runtime config duy nhất false; sáu bảng
+  business/media rỗng dưới visibility đã chứng minh. Đây là bootstrap config
+  hạ tầng đãduyệt,không fixture hoặc ảnh/dữ liệu user mới.
+- Bucket progress-private: private,STANDARD,versioning DISABLED,JPEG,5MiB,
+  lifecycle NULL,0objects. Không upload ảnh hoặc tạo object.
+- Không expose media API hoặc đổi REST/Storage project config. Selected hash
+  đúng và toàn cấu hình trước/sau bằng nhau khi so trong RAM; không hash/lưu
+  secret config. Không nâng role/token ngoài GRANT/REVOKE đúng SQL đãduyệt.
+
+Postflight
+31predicate tự động đều true: project/namespace34/aliases/schema/accounts/
+oldhistory nguyên,đúng1migration mới,media delta đúng,bucket count0->1,original
+relations/non-media invariant nguyên,27body+metadata,service schemas,7tableRLS/
+ACL,3tablecolumns15/4/11,visible disabled/emptycounts,private empty bucket và
+REST/Storage selected+full-RAM parity. Không dựa riêng vào tool/HTTPsuccess.
+
+Codex đã đối chiếu raw AUDIT_POST mới trong RAM với nguồn SQL đãpin:
+- 7tables +15btree indexes =22relations,chính xác inventory dự kiến.9relations
+  gốc còn nguyên; thêm3tables và10indexes như nguồn,không object dư/thiếu.
+- Columns/type/nullability/default của upload/writer/erasure là15/4/11,đều
+  khớp; default mới NULL,NOTNULL/PK implicits khớp PostgreSQL metadata.
+- Upload7constraints:PK,UNIQUEintent,2FK(owner-photo RESTRICT/normalizer),
+  preference>0,reservation15min và exactnull/intent/valueboundscheck.
+- Writer4constraints:PK,UNIQUEintent,photo-upload FK vàowner-photo FK.
+- Erasure12constraints:PK,3UNIQUE,owner-photo FK,requested/tombstone versions,
+  null-equivalence/attempt/witness và retention>=30days. Indexes khớpkeys,
+  uniqueness,btree,không partial/include/extra expressions.
+PGformatter đổi BETWEEN thành AND và15minutes thành00:15:00 là tương đương;
+đã đối chiếu ngữ nghĩa,không normalize bỏ predicate. Ba signoff true gắn đúng
+run/claim/operating packet/post-catalogSHA,ký/fsync trước assessment cuối.
+Đây là author/operator review của Codex,không independent review.
+
+NAMESPACE_POST/AUDIT_POST của core cũ vẫn ghi UNVERIFIED theo giới hạn parser
+cũ. Giữ nguyên các record đó. Projection mới đã ký từ chính observations đã
+nhận +31checks+manual signoff mới tạo derived assessment VERIFIED_DISABLED;
+không sửa oldoutcome/receipt thành PASS hoặc thêm query để lấy kết quả khác.
+Archive assessment local sau CLOSE lặp lại cùng verdict;không request DEV mới.
+Migration version cụ thể không được giữ bởi projection đãduyệt;name/count/
+history parity vàcatalog đãđược kiểm trong snapshot mới,không query thêm.
+
+Sự kiện kênh điều khiển được giữ bằng chứng
+- Node host reset trước lần gọi mở:tool xác nhận code chưa executed,kiểm local
+  chưa operating/run claim. Sau reinit chỉ mở một lượt thật;không replay run
+  đãtiêu thụ và chưa có provider request ở thời điểm reset.
+- AUDIT_PRE body lớn hơn64KBstrictcode-review limit. Lệnh gửi cảbody bị từ
+  chối,chưa ghi outcome. Giữ chính response đó trong RAM,chuyển khung8192chars
+  để ghi nhận. POST dùng cùng cách;không ghi rawbody vào file,không requery,
+  không tăng14request. Bằng chứng ghi rõ552191/671784command chars.
+- Không có lỗi provider trong14slots đãthực hiện;không tự retry hoặc mở key
+  console lần nữa. Worker exit0,controlsession đóng,postflight đãkết thúc.
+
+Giới hạn và trạng thái sản phẩm
+Gate Flutter/native/host vẫn FALSE;media DB runtime false.0Auth API calls,
+0fixture/object uploads,0device/ADB/install/run. Không đổi clock/AuthTTL,
+không public bucket,không xóa dữ liệu hoặc rollbackDROP. Namespace34 vàA/B M2
+được bảo toàn. Không cần giữ M2 idle cho lượt D2 đã kết thúc này nữa.
+
+D2 chứng minh guarded apply/console/providerTLS cần cho đúng lượt hạ tầng này,
+không chứng minh mọi quyền executor hoặc toàn bộ backend/production. Chưa
+deploy realgateway/worker/normalizer,ghiảnh/TTL/xóa/absence hoặc chạy exactAPK.
+Chưa gọi M3/AC-P/S accepted. M3 PARTIAL;10/12 HIGH RISK,core15/12 giữ nguyên.
+Không chạy lại D2 stage0:baseline đã thay đổi. Bước DEV sau phải có scope/
+baseline/gói mới đúng quy trình,không repin bằng chứng lịch sử hoặc mở gate.
+
+Không đổi source code,không cần gắn lại PASS testoffline vào deployment. Lượt
+offline92Python/7Node/1659Flutter+25SKIP đãđóng dấu ở receipt trước;verdict D2
+hiện tại dựa14request thật,postflight vàsignoff kể trên.
+Evidence root: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-d2-start-12bf5794-473b-48e1-a07d-91858f75cb6b
+Runtime journal: LOCALAPPDATA/NouraAI/validation/m3-d2/12bf5794-473b-48e1-a07d-91858f75cb6b
+Console metadata: LOCALAPPDATA/NouraAI/validation/m3-d2-console/12bf5794-473b-48e1-a07d-91858f75cb6b
+Xem LIVE_RESULTS/SOURCE_SNAPSHOT/receipt cùng ngày để đối chiếu hash và nguồn.

@@ -1,0 +1,63 @@
+{
+  "status": "READONLY_METADATA_ONLY_NOT_JWT_R0_EVIDENCE",
+  "metadata": {
+    "accounts": [
+      {
+        "role": "A",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "user_exists": true,
+        "profile_exists": true,
+        "email_confirmed": true,
+        "progress_counts": {
+          "photos": 0,
+          "previews": 0,
+          "goal_phases": 0,
+          "daily_metrics": 0,
+          "mutation_receipts": 0,
+          "account_preferences": 0
+        },
+        "user_flags_eligible": true,
+        "profile_guard_eligible": true
+      },
+      {
+        "role": "B",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "user_exists": true,
+        "profile_exists": true,
+        "email_confirmed": true,
+        "progress_counts": {
+          "photos": 0,
+          "previews": 0,
+          "goal_phases": 0,
+          "daily_metrics": 0,
+          "mutation_receipts": 0,
+          "account_preferences": 0
+        },
+        "user_flags_eligible": true,
+        "profile_guard_eligible": true
+      }
+    ],
+    "observed_at": "2026-12-06T14:36:27.215907+00:00",
+    "current_user": "postgres",
+    "storage_bucket_count": 0,
+    "auth_policy_settings_read": false,
+    "auth_session_inventory_read": false
+  },
+  "progress_schema_match": true,
+  "matched_sections": [
+    "columns",
+    "indexes",
+    "extension",
+    "functions",
+    "constraints",
+    "private_tables",
+    "private_policies"
+  ],
+  "auth_policy_state": "UNVERIFIED_NO_SETTINGS_READ",
+  "historical_account_sources": [
+    "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.receipt.json",
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.txt",
+    "lib/dev/workout_dev_activation.dart"
+  ],
+  "remote_metadata_evidence": "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-r0-account-scope/metadata.json"
+}

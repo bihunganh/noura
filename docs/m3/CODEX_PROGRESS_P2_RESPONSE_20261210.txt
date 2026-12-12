@@ -1,0 +1,77 @@
+NOURA M3 — ĐỐI CHIẾU HAI P2 VÀ HỒI QUY — 10/12/2026
+
+Nguồn review
+C:/Users/naru miner/Documents/NOURA-review-D2-20261210-1796887195254/REVIEW_M3_D2.txt
+SHA256 9fd681cd28a3d18d073fc568a44d4a7f3712f4aac50cd4adc2a3bb27b4d364a4.
+Đã đối chiếu snapshot.csv/supplement.csv với bản sao và raw source trước sửa.
+Hai source trước sửa khớp đúng snapshot reviewer; không chép snapshot đè mã.
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Index giữ rỗng; dirty/untracked được giữ. Không reset/stash/stage/commit/push.
+
+Checkpoint trước đối chiếu
+Lát service đã chốt LOCAL_PG18_PASS_CHECKPOINT_NOT_FINAL_REVIEW trước P2.
+Node bridge22 PASS, Android provider7 PASS, PostgreSQL local18 PASS. Đây chưa
+là full validation hay deploy. SLICE_CHECKPOINT_BEFORE_P2_REVIEW.json giữ hash.
+D2 không chạy lại: vẫn đóng tại D2_INFRASTRUCTURE_VERIFIED_DISABLED; baseline
+stage0 đã tiêu thụ. Không sửa pins/claim/receipt hoặc các core outcomes cũ.
+
+P2-1 — TIMER PREVIEW: CÒN LỖI trên mã trước sửa; ĐÃ SỬA trong lượt này.
+Đường thật: ProgressPage -> progressPhotoEntryControllerProvider ->
+ProgressPhotoEntryController.confirm -> calendarFor -> _acceptCalendar ->
+SdkProgressPhotoEntryUpload -> ProgressPhotoUploadRuntime -> durable submission.
+_acceptCalendar cài timer làm _clear tăng epoch; timer có thể nổ khi submit đã
+được SDK nhận. Nó làm callback mất _current, báo chọn lại thay vì saved/pending.
+Source trước sửa dd6e5b256f0ade56e20e815ed43cb93e6f3651b585bec1acf7649f66b851ebcf.
+
+Sửa nhỏ nhất tại progress_photo_entry_controller.dart:336–340: sau kiểm lịch
+cuối/_acceptCalendar(fresh), cancel và null timer trước handedToSdk/submit.
+Không đổi _current/owner/session/snapshot, _clear/dispose, SDK/journal/pending,
+calendar TTL hoặc đồng hồ. Timer vẫn chạy khi chỉ preview, trước xác nhận.
+Source mới 6c3be84aaa308810d1ca851a403a5f6f68a779403c9479bee3a22a1b0af2099e.
+
+Test mới progress_photo_entry_deadline_review_test.dart dùng fake time của
+testWidgets và Completer, deadline10ms/pump11ms, không đợi thời gian thật:
+- applied tới muộn: submitting -> saved, đúng1 submit;
+- unresolved/rejected tới muộn: pending, pick/confirm không gửi lại; explicit
+  reconcile dùng port lookup của intent cũ, đúng1 submit/1lookup;
+- đổi A->B hoặc cùng owner phiên mới sau send: callback cũ không đổi state mới;
+- preview hết hạn trước confirm: không submit, thu hồi preview.
+Trước sửa6 test:3FAIL tại expected submitting,3PASS (session/expiry guards).
+Sau sửa6/6PASS; chạy cùng16 test controller cũ:22/22PASS. Có log trước/sau.
+SDK/journal identity/restart không được suy ra chỉ từ stub controller; giữ các
+test SDK/journal gốc và full suite, chưa có Android runtime proof.
+
+P2-2 — SQL NULL: CÒN LỖI trên mã trước sửa; ĐÃ SỬA trong lượt này.
+Đường dịch vụ mới: photo service -> private RPC fetch -> SELECT ...::text ->
+lookup_progress_photo_erasure_for_actor -> delete-status HTTP -> SDK lookup.
+Một dòng SQL NULL được driver trả result:null, khác chuỗi JSON "null". Bridge
+cũ bắt buộc string nên throw; handler không vào nhánh unresolved tại
+progress_photo_erasure_client_http.mjs:42 và trả503.
+Source trước sửa 0a62b8ff5cf14557ce7ce43fd5a24d2e9c40da4ba96f71d066e1ca80412a6471.
+Sửa progress_media_private_rpc.mjs:110–118: vẫn đúng1row/1field; chuyển scalar
+null thành JSON null cho 12 API jsonb nullable. Boolean writer acknowledgement
+không được mở nullable. undefined, lỗi query, sai shape/số dòng vẫn thất bại;
+không retry/claim/delete/complete hoặc suy proof từ null.
+Source mới 9252676d89245a50edce06bce3564ea749e05e62910e0544fe2559f6ff55d029.
+
+Test mới test_progress_private_rpc_delete_status_review.mjs:
+- trực tiếp bridge: SQL NULL -> HTTP200/body JSON null, commit/release đúng;
+- qua handler: null -> UNRESOLVED/absence_verified=false/no version;
+- pending -> DELETE_PENDING/false/v4; deleted có proof -> DELETED/true/v5;
+- deleted thiếu proof, query lỗi,0row,2row,shape thừa ->503 đã lọc;
+- mỗi status chỉ1 SELECT lookup, không request/claim/complete erasure.
+Trước sửa9 test:7PASS/2FAIL (null trực tiếp và qua handler). Sau sửa9/9PASS;
+chạy cùng22 bridge tests:31/31PASS. Không hạ assertion lỗi DB/số dòng.
+PostgreSQL local cũng thực sự trả SQL NULL; cầu driver TEST ONLY đã sửa nhận
+blank psql scalar thành result:null, phân biệt với query không SELECT. Flow
+local24PASS gồm lookup chưa có job -> unresolved, không xóa/absence.
+
+Giới hạn review/phạm vi
+Review độc lập cung cấp finding; Codex hiện tại sửa và tự chạy regression,
+không gọi kết quả sau sửa là independent re-review. Lát local tiếp theo bổ sung
+kiểm service/worker và prepared Android bindings, không đổi nghiệp vụ/PH01–08.
+Auth/Storage trong service tests là synthetic/RAM; PostgreSQL/codec là local
+thật. Không DEV/Auth thật, SQL hosted, fixture/object DEV, key, device hay gate.
+Xem PHOTO_SERVICE_ANDROID_REPORT/RESULTS/SNAPSHOT/receipt để biết mandatory
+checks cuối cùng trên cùng source; không ghép PASS của source khác.
+Chưa có exact UI APK mới, chưa ký AC-P1/P2/P3 hoặc AC-S. M3 vẫn PARTIAL.

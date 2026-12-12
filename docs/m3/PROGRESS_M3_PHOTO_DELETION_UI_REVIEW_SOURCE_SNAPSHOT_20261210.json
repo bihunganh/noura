@@ -1,0 +1,24 @@
+{
+  "kind": "BOUNDED_NONAUTHOR_UI_REVIEW_INPUTS",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "reviewed_Antigravity_outputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart": "6e58634da5a7acc923ffbb35f93ef4bcbf39caede97d826b1e31ca56897795e3",
+    "test/features/progress/progress_photo_deletion_section_test.dart": "9415cb5e74c9302becaecb62cbdbc6dec24d3f7eb93e74e79c4bed9a73acfd7d",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.txt": "d2378ef5fc601b001b1c367f2e35e70c836a051bf1b0086377a41c08c2f935b2",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.receipt.json": "2849cfd9c6d7ac1cb397f367486dff67bb9b1e924a0f8776bf35c31baf8248e8"
+  },
+  "AG_log_count": 25,
+  "old_inputs_unchanged": 1329,
+  "old_source_or_Page_changes": 0,
+  "new_regression_test_sha256": "7b2749ffe505ecd16c09e826a0da2d5c452a44d77aae6b7687e7841b0d3282b0",
+  "frozen_validation_inputs": 577,
+  "validation_manifest": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-deletion-ui-review\\validation-source.json",
+  "validation_manifest_sha256": "f1ce9566a7d614748a3ae5f5626eeb428e91bc9d2b9116b74f099064d7d692e9",
+  "DUI_F1_readonly_regressions": 5,
+  "fix_package": "docs/m3/PROGRESS_M3_PHOTO_DELETION_UI_FIX_SOURCE_PINS_20261210.json",
+  "fix_package_sha256": "f27f4ecada232a4bca6796a9a636dd16da3fd63df4541e85b745a55d26d25220",
+  "M3": "PARTIAL",
+  "gate_opened": false
+}

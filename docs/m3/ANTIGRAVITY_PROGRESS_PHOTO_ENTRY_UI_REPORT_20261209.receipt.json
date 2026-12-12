@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-09 Asia/Saigon",
+  "status": "HANDOFF_FOR_CODEX_REVIEW",
+  "role": "MANUAL_USER_RELAY_ANTIGRAVITY_UI_ONLY",
+  "integrated": false,
+  "m3_accepted": false,
+  "ac_p_s_accepted": false,
+  "workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "original_frozen_C_dev_checkout_accessed_or_mutated": false,
+  "git": {
+    "branch": "feat/m3-completion-20261207",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "commit_or_push": false,
+    "clean_stage_stash_reset_checkout": false,
+    "diff_check_exit_code": 0
+  },
+  "task_file": "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_TASK_20261209.txt",
+  "task_sha256": "840caf3d6a2fda23f4984696fbd5f408bc5f8d0a3bbcd3f63860ca4770bde965",
+  "contract_file": "docs/m3/PROGRESS_M3_NATIVE_PHOTO_ENTRY_CONTRACT_20261209.txt",
+  "contract_sha256": "34766e8a033c1a33cff4b8ee89169d39a39bc6371abb936057be60f70d789260",
+  "source_pins_file": "docs/m3/PROGRESS_M3_PHOTO_ENTRY_UI_SOURCE_PINS_20261209.json",
+  "source_pins_sha256": "1b424ff69cf649a9a227d687fdb555b379b9b685434a8effa9632a8aa29d00ea",
+  "subagents_spawned": false,
+  "source_pins": {
+    "manifest": "docs/m3/PROGRESS_M3_PHOTO_ENTRY_UI_SOURCE_PINS_20261209.json",
+    "manifest_sha256": "1b424ff69cf649a9a227d687fdb555b379b9b685434a8effa9632a8aa29d00ea",
+    "readonly_total": 42,
+    "pre_edit_mismatches": 0,
+    "post_edit_mismatches": 0,
+    "allowlist_all_absent_before_edit": true
+  },
+  "allowlist_new_files": [
+    "lib/features/progress/presentation/widgets/progress_photo_entry_section.dart",
+    "test/features/progress/progress_photo_entry_section_test.dart",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_REPORT_20261209.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_REPORT_20261209.receipt.json"
+  ],
+  "modified_existing_files_by_antigravity": [],
+  "outputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_photo_entry_section.dart": "2865e38f6ab2546c271754fa970ab1468c272edf7aff2c8c0171dfd506a8a7dc",
+    "test/features/progress/progress_photo_entry_section_test.dart": "77d9a07dc02bd186391e6fc0f80d8ad49473d97b9291b68ac947a8474e18db06",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_REPORT_20261209.txt": "d8132639e75ceff27e158aa21210b0fc821d00f9d256b5a1aad5e76363d1e8f2"
+  },
+  "hash_self_excluded": "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_REPORT_20261209.receipt.json",
+  "intermediate_failures_and_canceled_runs": [
+    {
+      "stage": "run1_compile_errors",
+      "issue": "AppRadii.chip / AppColors.surface token names (fixed to AppRadii.pill and AppColors.surfacePrimary) and missing dart:typed_data import in test.",
+      "runs": [
+        {
+          "run_type": "complete_format_check",
+          "exit_code": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_format_run1.log",
+          "log_sha256": "22409739bdba3b0a037f5d6faa6b501b20d7995f0d689fdcc6901e7bad6fc390"
+        },
+        {
+          "run_type": "complete_analyze",
+          "exit_code": 1,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_analyze_run1.log",
+          "log_sha256": "54151a53a367be01eff5b0ba6f14200d33d7a39e30bd7745f4363bdbe74ba9bc"
+        },
+        {
+          "run_type": "complete_focused_combo",
+          "exit_code": 1,
+          "passed": 27,
+          "failed": 1,
+          "skipped": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_focused_combo_run1.log",
+          "log_sha256": "c5452aa1ffd6077b0280f432771db6bd42105db4f9882e4c0bf6f6021d0ea679"
+        }
+      ]
+    },
+    {
+      "stage": "run2_canceled_fake_async_decode_stall",
+      "issue": "Real Skia ImageDescriptor/Codec decode inside entryTestSelection() stalled under FakeAsync in testWidgets; fixed by decoding via tester.runAsync(entryTestSelection).",
+      "runs": [
+        {
+          "run_type": "canceled_focused_combo",
+          "canceled": true,
+          "exit_code": null,
+          "passed_before_cancel": 28,
+          "failed_before_cancel": 2,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_focused_combo_run2_canceled.log",
+          "log_sha256": "fdfcb485baa3e6b64de7b51711a4807d982f763ab567fdc5947f05526c0bc673"
+        }
+      ]
+    },
+    {
+      "stage": "run3_test_harness_timers_and_zones",
+      "issue": "Pending ProgressController calendar timer in tearDown (3 tests), phase fixture note:null instead of '' (1 test), expect() inside Zone.root HTTP callback (1 test), and imported EntryTestUpload.submit calling expect() inside pump() (1 test).",
+      "runs": [
+        {
+          "run_type": "complete_focused_combo",
+          "exit_code": 1,
+          "passed": 32,
+          "failed": 6,
+          "skipped": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_focused_combo_run3.log",
+          "log_sha256": "3548ae27f0c988dd2044c00f2b8eed86134b836d59c6910c7cc70ce0a4cef25c"
+        },
+        {
+          "run_type": "complete_full_progress_suite",
+          "exit_code": 1,
+          "passed": 554,
+          "failed": 6,
+          "skipped": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_progress_suite_run3.log",
+          "log_sha256": "9db8be2abfd07f21ecf137a99bed761707b97e666b8996f1e067de5028ab4b1a"
+        }
+      ]
+    },
+    {
+      "stage": "run4_and_run5_focused_harness_cleanup",
+      "issue": "Run 4 had ProgressController double-dispose between finally and tearDown (fixed via disposeProgressOnce); Run 5 isolated final single failure to EntryTestUpload.submit calling expect() during pump() (fixed via local _WidgetTestUpload).",
+      "runs": [
+        {
+          "run_type": "complete_focused_widget_only",
+          "exit_code": 1,
+          "passed": 3,
+          "failed": 8,
+          "skipped": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_section_run4.log",
+          "log_sha256": "477ce2f6f075fbe30fc433a8b8e47133b7c3f042d0ac4a0be50aca10e28288fe"
+        },
+        {
+          "run_type": "complete_focused_widget_only",
+          "exit_code": 1,
+          "passed": 10,
+          "failed": 1,
+          "skipped": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_section_run5.log",
+          "log_sha256": "bc6cbe6608b1df57b858f6481b74771b800f11829c8443f3c4d475a5f4720fdb"
+        }
+      ]
+    }
+  ],
+  "final_checks": [
+    {
+      "name": "dart_format_check",
+      "run_type": "complete",
+      "command": [
+        "dart",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "lib/features/progress/presentation/widgets/progress_photo_entry_section.dart",
+        "test/features/progress/progress_photo_entry_section_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "Formatted 2 files (0 changed) in 0.11 seconds.",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_format_final.log",
+      "log_sha256": "b0c3ea74d80ec6a76ef2576b19af1f8d8321d1b0d7378947e72b657e973ca0fa"
+    },
+    {
+      "name": "flutter_analyze",
+      "run_type": "complete",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "summary": "No issues found! (ran in 7.9s)",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_analyze_final.log",
+      "log_sha256": "fcb34231adc152aea2130598ce2a4c56b8971ce07d85808a1247a462c1f4e15f"
+    },
+    {
+      "name": "flutter_test_focused_photo_entry_combo",
+      "run_type": "complete_focused",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress/progress_photo_entry_section_test.dart",
+        "test/features/progress/progress_native_photo_picker_test.dart",
+        "test/features/progress/progress_photo_entry_controller_test.dart",
+        "test/features/progress/progress_photo_entry_sdk_integration_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "00:10 +38: All tests passed!",
+      "passed": 38,
+      "new_photo_entry_widget_tests": 11,
+      "readonly_native_picker_tests": 10,
+      "readonly_entry_controller_tests": 16,
+      "readonly_sdk_integration_tests": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_focused_combo_final.log",
+      "log_sha256": "43048214ddbe5b9435cdf24e37fa5f7d408ab2ffad53ee58d964a999f36c65a6"
+    },
+    {
+      "name": "flutter_test_progress_suite",
+      "run_type": "complete_full_progress_suite",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency=1",
+        "test/features/progress"
+      ],
+      "exit_code": 0,
+      "summary": "03:07 +560: All tests passed!",
+      "passed": 560,
+      "preexisting_progress_tests": 549,
+      "new_photo_entry_widget_tests": 11,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_progress_suite_final.log",
+      "log_sha256": "80f2d36e14c52d7f5553301a82b937f3c0120a4a4b959d79c65eb422ce074186"
+    },
+    {
+      "name": "git_diff_check",
+      "run_type": "complete",
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "summary": "Clean diff check (0 errors; only pre-existing LF->CRLF warnings on untouched docs).",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\photo_entry_git_diff_check_final.log",
+      "log_sha256": "fe6682d34deb8172f1c144633a59eba67d2ffefa009bb4dd3185d3347502d87b"
+    }
+  ],
+  "dart_write_gate_opened": false,
+  "native_picker_gate_opened": false,
+  "auth_dev_storage_device_used": false,
+  "synthetic_ports_and_temp_sqlite_only": true,
+  "limits": [
+    "Standalone offline widget only; ProgressPhotoEntrySection is not mounted in ProgressPage, routes, or app shell. Codex owns review and mounting afterward.",
+    "Both Dart write gate (progressWritesEnabled == false) and native picker gate remain closed.",
+    "Tests use real local Skia decoding, synthetic pickers/HTTP/credentials, loopback-only .forTesting hooks, and a temporary host SQLite file; no DEV, Auth, keys, SQL apply, Storage, fixture/object write, or Android device/emulator execution.",
+    "No claim of visual fidelity against reference images, native Android runtime, live persistence/RLS/TTL/delete, or M3 / AC-P/S acceptance. M3 remains PARTIAL."
+  ]
+}

@@ -1,0 +1,115 @@
+NOURA M3 — COMPLETION WORKSTREAM — 2026-12-07
+Status: IN_PROGRESS / M3 PARTIAL. No acceptance or gate opening by this plan.
+
+Workspace authority and preservation
+Frozen runtime/source authority remains C:/dev/noura-m2-workout-20261202-151651-verified,
+feat/ai-workflow-v2, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+New product integration lives in the isolated checkout
+C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura,
+branch feat/m3-completion-20261207, same base HEAD. No commit/push/staging.
+Existing dirty M3 sources were copied byte-for-byte with provenance outside Git.
+Old runtime source pins, consumed roots, pending keys/envelopes and evidence in
+the original checkout stay unchanged. New B2 RETRY1 files are separate additions.
+Mirrored runtime packets in this worktree are historical/prepared inputs, NOT
+authority to run them here: branch/source and live guards must still match the
+original exact execution workspace. Never rebase pins to make old evidence PASS.
+
+Decisions versus implementation choices
+OWNER_APPROVED Q5-M3-A: owner phases cannot overlap, both endpoints inclusive.
+OWNER_APPROVED Q5-M3-B: one metrics record per owner/day; edit updates that record.
+OWNER_APPROVED runtime scopes are only their exact manifests/start records.
+Existing decimal/date/preview/CAS limits are implementation baseline, not new
+owner approvals. Owner subsequently CHOSE authenticated per-request media gateway,
+capability<=60s/no-store/no direct Storage URL, for design/offline build only.
+Normalization/quota/retention and media-delete/export details remain proposals;
+native signed URLs do not silently
+replace the strict AC-P3 TTL requirement. Do not weaken an AC to close M3.
+
+1. Product composition — implementing offline
+Replace Progress placeholder with caller-owned existing ProgressLocalPanel via
+ProgressPage, Riverpod providers and a profile/SDK lifecycle binding. Completed
+profile alone cannot authorize an SDK read. Exact owner plus current actual SDK
+scope identity required, including same-owner session replacement. Bind clears
+snapshot/local preview synchronously and old async completions cannot publish.
+Default read opt-in false, runtime config null, write gate unchanged false.
+Opening the route initializes no Progress SDK/network/SQLite/media provider.
+A profile-only scope is presentation-only and exists only with no gateway;
+it shows disconnected rather than misreporting that an authenticated user must
+log in again. It is never passed to transport. No production fixture fallback.
+Initial extent uses existing supported1900..2100 range, not device today or a
+new365-day rule; adapter caps fail closed. Real server calendar still required.
+No mutation/pending coordinator is composed into an enabled Save button.
+Format/analyze/full serialized Flutter/Web checks and bounded code review must
+finish before reporting this slice complete. Keep Antigravity's panel unchanged.
+
+2. SDK time/context — approved B2 RETRY1 currently separate
+Original B2 is locked before SQL/Auth after the local reply-write failure.
+Owner approved the NEW B2 RETRY1 manifest, M2 idle and A-session impact.
+Original checkout owns the activated packet/run005a1fb0-74ef-4fe5-825f-0e04db0732d4.
+COMPLETE:ordinary SDK context accepted; login/getUser/context200, own-A local
+logout204, child_exit0. Fresh ordered postflight exact34/schema/accounts/alias/
+namespace unchanged and project healthy; photos0/buckets0.8new calls,9aggregate
+including original B2 project read. Finalizer PASS_CONTEXT_ONLY; run consumed.
+issued-minus-SDK=-77672us; historical cause NOT_ESTABLISHED. No fixture/Storage.
+Do not rerun this claim. Classify only captured evidence; no full SR18 result.
+Do not change clocks, TTL, future-time guard,
+freshness windows or infer a historical sole cause. No automatic SR rerun.
+
+3. Complete actual read/lookup coverage after SDK issue is resolved
+Prepare a separate pinned continuation with correct retained34-row oracle,
+existing A/B M2 and old receipts for lookup only. Old SR/result/claims remain.
+Use fresh approved pre/post metadata, no data mutation or new fixture by default.
+SR18/read coverage is not satisfied by B2 context-only or synthetic fixtures.
+Only enable app reads for a separately reviewed DEV composition after this
+coverage passes. Flutter mutation gate remains closed pending writer UI review.
+
+3b. Confirmed writer, preference and durable pending composition — missing
+Local form previews are NOT server previews or commits. Build a caller-owned
+writer state machine that binds the same profile/SDK generation, server preview,
+exact warnings/confirmation and durable pending coordinator. Explicit timezone
+setup must not reuse Workout preference implicitly. Android store is app-scoped
+across route changes; Web stays unsupported/closed. Recover through authenticated
+lookup only, never resend/regenerate/clear an ambiguous key. Hide old owner
+proof/target/receipt on every switch, including same-owner new session; preserve
+its durable partition for later reconciliation. Antigravity receives a separate
+allowlisted UI task/API/tests for confirmation/preference/pending states via user.
+Codex reviews/integrates it before proposing any DEV write-gate policy.
+
+4. Private photo backend and UI — missing, proposal/build work next
+Required AC-P3:two dated private photos, explicit two-date compare, A allowed,
+B/anon denied read/list/write/delete at backend and Storage, strict TTL/cache
+boundaries, and honest delete_pending versus verified deletion.
+Owner-selected design:authenticated no-store media gateway checks current
+session/profile/owner/photo-ready/version on every request; private immutable
+objects, no direct client Storage capability or durable image cache. Server
+validates bytes/decoded dimensions, orientation and EXIF stripping; client MIME
+or extension cannot substitute. Keep upload/finalize/delete separate from the
+already applied phase/metric API, with reservations/quota and ambiguous outcome
+reconciliation. New exact SQL/policies/function/deployment files need offline
+review plus separately approved DEV apply/provision/runtime scopes before use.
+Prepare Antigravity task/API/fixtures/states/pins; USER manually relays it.
+Codex built the standalone read-only ephemeral pair controller and synthetic
+fixtures offline. No production transport/normalizer/backend permission proof.
+New task ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_TASK_20261207.txt with55read-only
+pins and four-new-file allowlist must be manually relayed after final checks.
+Codex reviews/integrates the returned allowlisted UI. No automatic agent dispatch.
+No Storage bucket or live photo upload is authorized by this completion plan.
+
+5. Native durability and integrated product verification — NOT_RUN
+Existing headless5001 harness/build is supporting offline evidence only.
+Pin exact APK/application ID/dedicated target and inventory before proposing
+install/run. Preserve normal4003 and M2; no uninstall/clear/restore fallback.
+Measure durable stage before dispatch, process death/reopen, ambiguous lookup,
+account partitions, corrupt/schema handling and no late response after switch.
+Do not substitute desktop SQLite tests for Android process-death proof.
+Product read/write/media UI also needs real Android evidence; a headless harness
+cannot demonstrate product routing, visual fidelity or complete AC-P1/P2/P3.
+Only a reviewed proposed gate policy can request explicit opening of DEV writes.
+
+6. Closure
+Reconcile AC-P1/P2/P3 and scoped privacy/export/delete evidence with exact source,
+backend, APK/device and retained-data manifests. List deferred/error cases and
+scope honestly. Cross-module Progress Review remains M4, not this workflow
+dashboard. M2 acceptance and historical4003 parity exception stay unchanged.
+Do not mark M3 accepted until required runtime/media/native evidence and review
+are complete and the owner accepts the stated scope.

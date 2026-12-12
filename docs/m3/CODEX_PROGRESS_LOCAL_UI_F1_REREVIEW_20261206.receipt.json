@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "verdict": "PASS_BOUNDED_F1_UI_REVIEW",
+  "finding_F1_P2": "CLOSED",
+  "new_reproduced_P1_P2": 0,
+  "component_disposition": "REVIEWED_ELIGIBLE_FOR_FUTURE_COMPOSITION",
+  "app_route_provider_backend_composition_performed": false,
+  "m3_accepted": false,
+  "m3_status": "PARTIAL",
+  "reviewer_relationship": "Codex integration owner; authored domain/controller, non-author of Antigravity UI; not independent whole-M3 acceptance",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "branch": "feat/ai-workflow-v2",
+  "scope_deltas_verified": [
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+    "test/features/progress/progress_local_panel_test.dart"
+  ],
+  "noneditable_fix_inputs_match": 20,
+  "original_source_pins_match": 15,
+  "author_fix_output_sha256": {
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "00c6708df45e27509678f27d56373d39fb807e5c238ed979c64ba63d2050af1e",
+    "test/features/progress/progress_local_panel_test.dart": "5d0d3110a55e77b53850492d6bab5188d76e37ca1f141f265208e135ae43f9fd",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.txt": "399deea43d7dd45b22cf008accae5bc911cfdd46ffc6e87ffa2a475353a4b6fa"
+  },
+  "author_fix_receipt_sha256": "1250c27329e5668ebd6f8f672cd24907b19d4ac5796d68d4aa214081b0330fa6",
+  "codex_regression_original_sha256": "4e818c38c42fab6e1cd18b909a53b9e6dd487d37ed4f3d015d1365f3ccf75f8e",
+  "codex_two_regressions_unchanged_and_passed": true,
+  "author_reported_progress_passed": 107,
+  "fresh_progress_passed": 107,
+  "fresh_full_flutter_passed": 1005,
+  "runtime_opt_in_skipped": 2,
+  "sql_wire17_fixture_enabled": true,
+  "fresh_checks": [
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.79,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\format.log",
+      "sha256": "f3f21418854518198eb5889e29b5e69748553b90c68f84f9dd44bebc74c13143"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 5.86,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\analyze.log",
+      "sha256": "913375858b126c1212a6b51115a22901ead2a5d24a1122fe4f7a53806f8c5b93"
+    },
+    {
+      "name": "progress",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress"
+      ],
+      "exit_code": 0,
+      "seconds": 13.61,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\progress.log",
+      "sha256": "5588bf9f650b353dea4bc298fbac4d26f2dc542bf71e03b7de7efca134467160"
+    },
+    {
+      "name": "full",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 62.17,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\full.log",
+      "sha256": "ce5daf4b588dc46f06ab22ea3cbb14358930f3137f7493ca8c634fbfa67e9d92"
+    },
+    {
+      "name": "web",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 44.21,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\web.log",
+      "sha256": "bef371d5f8ea0781a8446f518ee8fe0d5e6c5e237aae9a55327528ac83193f7a"
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.09,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\diff_check.log",
+      "sha256": "e2ce7ee4f2a3d0dede67f51d95e9d9aa3130c0b8997cf8320d64851dc4527344"
+    }
+  ],
+  "author_log_hash_evidence": [
+    {
+      "name": "dart_format_check",
+      "path": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-185.log",
+      "reported_sha256": "34b1a81a6635805e7b82c15d0a132700c07cc78c5e5ce1948a25a32f613e4bfa",
+      "actual_sha256": "34b1a81a6635805e7b82c15d0a132700c07cc78c5e5ce1948a25a32f613e4bfa",
+      "reported_length": 64,
+      "match": true,
+      "retained_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\author-logs\\task-185.log"
+    },
+    {
+      "name": "flutter_analyze",
+      "path": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-186.log",
+      "reported_sha256": "73b3057771df1f4ec32f726f8a51888b2c52b7aeb8fcace0e442b1f4a05326aa",
+      "actual_sha256": "73b3057771df1f4ec32f726f8a51888b2c52b7aeb8fcace0e442b1f4a05326aa",
+      "reported_length": 64,
+      "match": true,
+      "retained_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\author-logs\\task-186.log"
+    },
+    {
+      "name": "flutter_test_progress",
+      "path": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-187.log",
+      "reported_sha256": "48b82df3109fbe0a3360f135377b6a5d6efe77d5fe62eebe6aa06c6bf06c128c7",
+      "actual_sha256": "48b82df3109fbe0a3360f35377b6a5d6efe77d5fe62eebe6aa06c6bf06c128c7",
+      "reported_length": 65,
+      "match": false,
+      "retained_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\author-logs\\task-187.log"
+    }
+  ],
+  "log_hash_erratum": "task-187 declared65hex, malformed SHA256; actual64hex raw log retained. No newline/content MATCH claimed and no original artifact edited. Fresh Codex runs support technical verdict.",
+  "candidate_input_sha256": {
+    "AGENTS.md": "f93c280ecf7355289953cc154cc0ce67951ef9d1898e8891925b83468dd733ad",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "lib/features/progress/application/progress_controller.dart": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+    "test/features/progress/progress_domain_test.dart": "986c06bea067ab83a62b0503e73329fe84bc2c7782d4c6446e2d08f299d99db0",
+    "test/features/progress/progress_controller_test.dart": "2077fd41688efced03e2c5e85a2e0d4b796f6b398b7abf05027c18861ec10891",
+    "docs/m3/fixtures/progress_m3_v01.json": "5115243e0f5be12ab9c138882d6cb356f02fb18b7ce267d876e8c61e269ab019",
+    "docs/m3/PROGRESS_M3_IMPLEMENTATION_BASELINE_20261206.md": "5cdd3da0b4599d90acb3bdf3d8a062e0020f7bb8d0ff06146b2ea34d572a2fc0",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_TASK_20261206.txt": "dc364334e56dbfee567f98be0791d691f5da6052ff118b96d07aebcdf534d197",
+    "lib/core/theme/app_colors.dart": "2d14acfe2f8a684745273c239a56d5ec421ceb7a289259aa3b0c2d92ffdf460c",
+    "lib/core/theme/app_tokens.dart": "0608e7fee2255dff9dc8f73a7bf75d0ea5a50133e6aade2444ea00e4ef1bd0fa",
+    "lib/core/theme/noura_theme.dart": "a09f37ddc3223d0ef63ec7ea10983885e92bc5df16a740114533464ca9d2273e",
+    "lib/core/widgets/noura_buttons.dart": "a2a7826b6dd8d0ce408b1a7314a9fecc5da50e7aa2e5ca18f7f7ea08edcf5acd",
+    "lib/core/widgets/noura_surface.dart": "38eaa3b06bd33fa7e03affebd5b06e65dd7adaa05323d759a39021019f0b9b5b",
+    "lib/core/widgets/noura_inline_message.dart": "92b8ae6d3e8042d86af6c23069a0274d3bbe6b2b998d0a2c6e82da5b2d75852e",
+    "lib/core/widgets/noura_empty_state.dart": "af898a61b7a248d4ff445fe69213a9b48fce540fbe9506a87569ecda5fe03fe8",
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "00c6708df45e27509678f27d56373d39fb807e5c238ed979c64ba63d2050af1e",
+    "test/features/progress/progress_local_panel_test.dart": "5d0d3110a55e77b53850492d6bab5188d76e37ca1f141f265208e135ae43f9fd",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.txt": "3f5a726eda0e668d53a270ac13d0537e5c7c468c3a7f00ca3235ae9ebf087ce6",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.receipt.json": "a7229fa6cf62bb522fb1d483b4e55aa62d407801d851564303dd8ca838ace203",
+    "test/features/progress/progress_local_panel_review_test.dart": "4e818c38c42fab6e1cd18b909a53b9e6dd487d37ed4f3d015d1365f3ccf75f8e",
+    "docs/m3/CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.txt": "c84c8392fa72a0043c6cdfbf632c6f065036f029223d72a51091fd672ba4c03d",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_TASK_20261206.txt": "3a3c97c78258f9c67ed91e40cdf349c4f7a4219d1e1a1684efbf798917769f38",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.txt": "399deea43d7dd45b22cf008accae5bc911cfdd46ffc6e87ffa2a475353a4b6fa",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.receipt.json": "1250c27329e5668ebd6f8f672cd24907b19d4ac5796d68d4aa214081b0330fa6"
+  },
+  "candidate_inputs_unchanged_during_review": true,
+  "recoverable_baseline": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-f1-rereview\\candidate-baseline",
+  "modified_existing_docs_by_codex": [
+    "docs/STATUS.md",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "created_docs_by_codex": [
+    "docs/m3/CODEX_PROGRESS_LOCAL_UI_F1_REREVIEW_20261206.txt",
+    "docs/m3/CODEX_PROGRESS_LOCAL_UI_F1_REREVIEW_20261206.receipt.json"
+  ],
+  "product_code_or_tests_changed_by_codex_rereview": false,
+  "output_sha256": {
+    "docs/STATUS.md": "9a41e2f7c054574af0f23890fa48e706df84240c1e18a1c7f5ba4c43ab764b26",
+    "docs/DECISIONS.md": "df120b3d0db234d33e01270d4db82c21a506c5a8decde0116653fc8b8a46894d",
+    "docs/PLAN.md": "ec7e4cfeab45e49c8920865618493e2bdb96c61dec6cb67c5ed7daed9e86fcdd",
+    "docs/AI_PROJECT_BOARD.json": "b91fd13bfce3a2d563a970e771880a8fbed97801eef42c805ecf8bc3398cf1ca",
+    "docs/m3/CODEX_PROGRESS_LOCAL_UI_F1_REREVIEW_20261206.txt": "46c882d3b42fd2bd8da5eefb8668afbf7736aab78f68531a87b6b8b42dd041df"
+  },
+  "self_excluded_from_output_hashes": "docs/m3/CODEX_PROGRESS_LOCAL_UI_F1_REREVIEW_20261206.receipt.json",
+  "original_reports_receipts_unchanged": true,
+  "production_or_dev_db_mutation": false,
+  "device_or_native_work": false,
+  "m2_status": "ACCEPTED_BOUNDED_ANDROID_DEV_UNCHANGED",
+  "commit_or_push": false,
+  "subagents_spawned": false,
+  "known_limits": [
+    "Standalone component only; no live Progress SDK/calendar/writer/pending/media/export composition.",
+    "No real JWT/RLS/Storage/private-photo/TTL/delete/native evidence.",
+    "Web retains CupertinoIcons font warning; no visual-fidelity claim.",
+    "Author raw test-log hash remains malformed in immutable original report/receipt; erratum retained here."
+  ]
+}

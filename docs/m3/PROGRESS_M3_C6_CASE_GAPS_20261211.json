@@ -1,0 +1,101 @@
+{
+  "kind": "C6_BOUNDED_RUNTIME_TO_18_CASE_GAP_LEDGER",
+  "date": "2026-12-11",
+  "apk_sha256": "26a986b25fc2113219a85b87bf6d1c6d31cc6dd843658a8d0b7c95ef07ae0579",
+  "baseline": "docs/m3/PROGRESS_M3_ANDROID_CANDIDATE_QA_PACKAGE_20261210.json",
+  "historical_matrix_unchanged": true,
+  "full_acceptance": false,
+  "rows": [
+    {
+      "id": "M3A01",
+      "status": "PASS_BOUND_C6_ADMISSION",
+      "evidence_or_gap": "Exact approved SHA/signature/source107, in-place install/pulled hash,3starts; no data clear. Packaging minSdk28; device API36."
+    },
+    {
+      "id": "M3A02",
+      "status": "PARTIAL_STALE_SESSION_NOT_RUN_C6",
+      "evidence_or_gap": "A/B auth, fresh calendar/snapshot and A return verified. C5 expired-session observation is historical; no C6 stale/revoked-session probe."
+    },
+    {
+      "id": "M3A03",
+      "status": "PARTIAL_EXISTING_PHASE_READ_ONLY",
+      "evidence_or_gap": "Retained phase v1 reopened, unchanged. No phase create/edit/overlap/boundary probe under C6 scope."
+    },
+    {
+      "id": "M3A04",
+      "status": "PARTIAL_METRICS_READ_ONLY",
+      "evidence_or_gap": "Two retained70/80 and71/79 rows v1 reopened unchanged; C6 did not create/edit71.5->71 or newly verify delta UI."
+    },
+    {
+      "id": "M3A05",
+      "status": "PARTIAL_NATIVE_PREVIEW_NO_CANCEL",
+      "evidence_or_gap": "Android PNG selection produced exact normalized JPEG preview before explicit confirmation; preconfirm0new reservations/objects. Cancel/persistence-negative case not run."
+    },
+    {
+      "id": "M3A06",
+      "status": "PARTIAL_ONE_NEW_AND_ONE_RETAINED",
+      "evidence_or_gap": "C6 uploaded one new05Dec photo, readyv3 after same-ID reconciliation/byte readback.29Nov retained and read, not a second new C6 save."
+    },
+    {
+      "id": "M3A07",
+      "status": "PASS_BOUND_PHOTO_PAIR_AFTER_RESTART",
+      "evidence_or_gap": "Same C6 afterprocess2 restart/reconcile manually selected exact29Nov and05Dec IDs/v3, both JPEGs displayed. Numeric delta was not separately captured in C6."
+    },
+    {
+      "id": "M3A08",
+      "status": "PASS_BOUND_READ_NON_DISCLOSURE",
+      "evidence_or_gap": "A200/exact JPEG hash; fresh B own snapshot and foreign GET400NoSuchKey; true no-user-JWT anon same GET400. Server actor projection and exact ready object control; not explicit403 or list/write/sign proof."
+    },
+    {
+      "id": "M3A09",
+      "status": "NOT_RUN_OUTSIDE_C6_SCOPE",
+      "evidence_or_gap": "No sign/upsert/copy/move/list/write/delete foreign probes. Dormant functions or local tests are not Android/Storage acceptance."
+    },
+    {
+      "id": "M3A10",
+      "status": "PARTIAL_EXPIRY_OBSERVED_NOT_TIMED",
+      "evidence_or_gap": "UI expired and removed old pair during QA. No timed<=60s boundary/lifecycle test; no claim monotonic timing PASS from incidental expiry."
+    },
+    {
+      "id": "M3A11",
+      "status": "PASS_BOUND_SELECTED_DELETE",
+      "evidence_or_gap": "Only new05Dec selected/confirmed, hidden, delete_pendingv4/object0 before complete; same command reconciled deletedv5/exact catalog absence. Slot re-reservation and M4 invalidation not run."
+    },
+    {
+      "id": "M3A12",
+      "status": "PASS_UPLOAD_ACK_VARIANT",
+      "evidence_or_gap": "Actual POST200 drained then discarded; one inspect blocked before send. SQLite1pending survives restart, same photo readyv3, journal0, wire upload1. Finalize-ACK variant not separately run."
+    },
+    {
+      "id": "M3A13",
+      "status": "PASS_REMOVE_ACK_VARIANT",
+      "evidence_or_gap": "Actual DELETE200 ACK discarded; one inspect blocked before send. Same delete command/version in SQLite after restart, deletedv5/absence verified, journal0, wire remove1."
+    },
+    {
+      "id": "M3A14",
+      "status": "NOT_RUN_IN_FLIGHT_REPLACEMENT",
+      "evidence_or_gap": "Settled A/B/A switches passed; not an in-flight late-callback or same-owner replacement test."
+    },
+    {
+      "id": "M3A15",
+      "status": "NOT_RUN_OUTSIDE_C6_SCOPE",
+      "evidence_or_gap": "No actual concurrent upload/delete race; no extra fixture or unknown outcome cleanup."
+    },
+    {
+      "id": "M3A16",
+      "status": "NOT_RUN_OUTSIDE_C6_SCOPE",
+      "evidence_or_gap": "Repeated UI inputs resulted in one upload/remove; not two backend connections or final-slot concurrency proof."
+    },
+    {
+      "id": "M3A17",
+      "status": "PARTIAL_M3_MISSING_PHOTO_ONLY",
+      "evidence_or_gap": "M3 two-photo view and one-photo missing state after deletion observed. Integrated M4 route/projection contract not accepted by this C6 slice."
+    },
+    {
+      "id": "M3A18",
+      "status": "PARTIAL_COMBINED_READ_AND_ACK_RESTART",
+      "evidence_or_gap": "Real Android wifi/data0/defaultnetworknone -> read error/no oldframes -> settings restore -> explicit reload success; durable unknown ACK restart separately proven. No offline-write acceptance."
+    }
+  ],
+  "first_incomplete": "M3A02 stale/revoked session under exact final APK; M3A03/04 phase/metric mutations also not rerun on C6. Local preparation authorized; excluded runtime lanes require concrete bounded scope review before any new dispatch."
+}

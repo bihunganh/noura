@@ -1,0 +1,255 @@
+{
+  "status": "OFFLINE_BACKEND_VERIFIED_WITH_CONCURRENT_UI_CHECK_FAILURES",
+  "at_utc": "2026-12-09T16:49:36.866726+00:00",
+  "Node": {
+    "pass": 220,
+    "new_erasure_cases": 40,
+    "fail": 0,
+    "skip": 0,
+    "exit": 0,
+    "command": [
+      "node",
+      "--test",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_media_artifact_ports.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_media_grant_core_v01.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_media_read_core_v01.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_media_server_adapters_v01.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_photo_erasure.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_photo_upload_core.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_photo_upload_http.mjs"
+    ],
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\node-integrated-final.log"
+  },
+  "PostgreSQL": {
+    "checks": 39,
+    "status": "PASS",
+    "command": "python tools/progress_runtime/test_photo_erasure_postgres.py",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\postgres-integrated-final-v2.log",
+    "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-e76688edba774e3ba82578cb74449fa6\\result.json",
+    "actual_SQL": true,
+    "Storage": "SIMULATED_RAM",
+    "local_clusters": [
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-1ad71652897f45fdbf8fefa143f9f88f",
+        "passed": true,
+        "cluster_stopped": true,
+        "checks_completed": 37
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-1babdf0ed17d4876ae62c3f90a785345",
+        "passed": false,
+        "cluster_stopped": true,
+        "checks_completed": 10
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-371cba8bae1d4eb3b6ad01dfde89177c",
+        "passed": false,
+        "cluster_stopped": true,
+        "checks_completed": 10
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-7076515584224817ab034b4de9e1d6f4",
+        "passed": false,
+        "cluster_stopped": true,
+        "checks_completed": 10
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-8b6dd1d6aa0340f8aa6f106e57d11fbf",
+        "passed": true,
+        "cluster_stopped": true,
+        "checks_completed": 37
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-9ad075ac4c11492faf3e616174dfc653",
+        "passed": false,
+        "cluster_stopped": true,
+        "checks_completed": 10
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-9e3cd2f505ea4f9db541b7c682a775f3",
+        "passed": true,
+        "cluster_stopped": true,
+        "checks_completed": 34
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-c8b111a722f146958605963892f0b948",
+        "passed": true,
+        "cluster_stopped": true,
+        "checks_completed": 35
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-e76688edba774e3ba82578cb74449fa6",
+        "passed": true,
+        "cluster_stopped": true,
+        "checks_completed": 39
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\local-pg-ee256d4d10b744e5a6cddd804ce5d8ee",
+        "passed": false,
+        "cluster_stopped": true,
+        "checks_completed": 10
+      }
+    ]
+  },
+  "Flutter_checks": [
+    {
+      "name": "format",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 1,
+      "ended_utc": "2026-12-09T16:35:14.000138+00:00"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "ended_utc": "2026-12-09T16:35:26.198857+00:00"
+    },
+    {
+      "name": "flutter-full",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 1,
+      "ended_utc": "2026-12-09T16:38:13.676898+00:00"
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "ended_utc": "2026-12-09T16:41:06.072106+00:00"
+    }
+  ],
+  "Flutter_full_counts": {
+    "pass": 1556,
+    "skip": 25,
+    "fail": 1,
+    "source_frozen": false,
+    "failure": "progress_photo_entry_section_test.dart: submitting expected, pending observed",
+    "concurrent_UI_source_changed": true,
+    "not_final_UI_acceptance": true
+  },
+  "format": {
+    "exit": 1,
+    "files": 321,
+    "would_change": 1,
+    "output_none_no_Codex_source_edit": true,
+    "file": "test/features/progress/progress_photo_entry_section_test.dart"
+  },
+  "web": {
+    "exit": 0,
+    "entry": "lib/main.dart",
+    "CupertinoIcons_warning": true,
+    "native_or_new_photo_entry_product_acceptance": false
+  },
+  "preservation": {
+    "at_utc": "2026-12-09T16:39:40.167213+00:00",
+    "old_input_count": 1263,
+    "old_input_mismatch": [],
+    "UI_readonly_pin_count": 42,
+    "UI_pin_mismatch": [],
+    "historical_external": {
+      "external_sha256": {
+        "count": 522,
+        "mismatch": []
+      },
+      "reference_sha256": {
+        "count": 214,
+        "mismatch": []
+      },
+      "original_runtime_sha256": {
+        "count": 341,
+        "mismatch": []
+      }
+    },
+    "last_receipt_checks": [
+      {
+        "receipt": "PROGRESS_M3_NATIVE_PHOTO_ENTRY_20261209.receipt.json",
+        "checked": 59,
+        "mismatch": []
+      },
+      {
+        "receipt": "PROGRESS_M3_PHOTO_SDK_JOURNAL_20261209.receipt.json",
+        "checked": 54,
+        "mismatch": []
+      }
+    ],
+    "concurrent_UI_present_sha256": {
+      "lib/features/progress/presentation/widgets/progress_photo_entry_section.dart": "2865e38f6ab2546c271754fa970ab1468c272edf7aff2c8c0171dfd506a8a7dc",
+      "test/features/progress/progress_photo_entry_section_test.dart": "77d9a07dc02bd186391e6fc0f80d8ad49473d97b9291b68ac947a8474e18db06"
+    },
+    "validation_source_changes": [
+      "test/features/progress/progress_photo_entry_section_test.dart",
+      "supabase/proposals/progress_photo_erasure.sql",
+      "supabase/proposals/progress_photo_erasure_ports.mjs",
+      "tools/progress_runtime/test_photo_erasure_postgres.py",
+      "tools/progress_runtime/test_progress_photo_erasure.mjs"
+    ],
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "branch": "feat/m3-completion-20261207",
+    "index_empty": true
+  },
+  "new_sources": [
+    "supabase/proposals/progress_photo_erasure.sql",
+    "supabase/proposals/progress_photo_erasure_ports.mjs",
+    "tools/progress_runtime/test_photo_erasure_postgres.py",
+    "tools/progress_runtime/test_photo_erasure_postgres_flow.mjs",
+    "tools/progress_runtime/test_progress_photo_erasure.mjs"
+  ],
+  "new_source_sha256": {
+    "supabase/proposals/progress_photo_erasure.sql": "b4b5a1ad5d870ba906f1711a5a595e5a8bbc3e7ead9eb1198f9d44dc75aa2914",
+    "supabase/proposals/progress_photo_erasure_ports.mjs": "d13d2f6bc7e32d44d635daf6ed15899eace1bcc87fc59a1ea10dd106a4c04467",
+    "tools/progress_runtime/test_photo_erasure_postgres.py": "dc55dcf96af48a7107320c5f866008af9e477c1d291eb9160a2b1b0bcb132182",
+    "tools/progress_runtime/test_photo_erasure_postgres_flow.mjs": "8c06c0edef762e87c88303c15ce91c9b273a5d3cf7bf0b7f075dbf12e4461541",
+    "tools/progress_runtime/test_progress_photo_erasure.mjs": "c0cd7947afc03ddc27dcff26b437282d57733f92e3e474fa4b58c24064b61a2c"
+  },
+  "runtime": {
+    "new_DEV_Auth_hosted_SQL_Storage_object_device_calls": 0,
+    "credentials_requested": false,
+    "Flutter_write_gate_opened": false,
+    "native_picker_gate_opened": false,
+    "hosted_runtime_gate_changed": false,
+    "historical_claims_replayed": false
+  },
+  "review": "AUTHOR_ONLY_NOT_INDEPENDENT",
+  "remaining": [
+    "verified real provider authority port and hosting",
+    "reviewed new SQL/grant deployment delta",
+    "client deletion/pending and final UI integration",
+    "scheduled worker/overdue alert/metadata purge",
+    "native Android product flow and exact APK/privacy acceptance"
+  ],
+  "M3": "PARTIAL",
+  "target_20261210": "HIGH_RISK",
+  "actual_existing_upload_core_integration_verified": true,
+  "UI_report_later_received": {
+    "receipt_sha256": "f0887b352366768f6ff72517de09f1164113b7ac62ce1543cd1b85a44ebd4525",
+    "separate_review_evidence": "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-photo-entry-ui-review",
+    "does_not_replace_old_mixed_source_full_failure": true
+  }
+}

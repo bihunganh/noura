@@ -1,0 +1,250 @@
+{
+  "kind": "NOURA_M3_DEV_RPC_STORAGE_DEPLOYMENT_DESIGN_V1",
+  "proposal_id": "M3-DEV-MEDIA-D1-20261207-V1",
+  "date": "2026-12-07",
+  "status": "PENDING_OWNER_REVIEW_NOT_EXECUTABLE",
+  "authorization": {
+    "current": "OFFLINE_POLICY_AND_MANIFEST_PREPARATION_ONLY",
+    "owner_policy_approved": false,
+    "owner_D1_start_approved": false,
+    "live_execution_allowed": false,
+    "Auth_allowed": false,
+    "apply_SQL_allowed": false,
+    "create_Storage_allowed": false,
+    "write_fixture_allowed": false,
+    "claim_created": false,
+    "run_id": null
+  },
+  "repo": {
+    "implementation_workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+    "branch": "feat/m3-completion-20261207",
+    "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "original_runtime": "C:/dev/noura-m2-workout-20261202-151651-verified",
+    "original_branch": "feat/ai-workflow-v2",
+    "old_pin_files_sha256": {
+      "docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_FIX_SOURCE_PINS_20261207.json": "5b3f35ee937f86a297e8a20aefd8a4ec1bc7405ac9acd6393c3959ed1c144596",
+      "docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_SOURCE_PINS_20261207.json": "c65b05731d4b8f929c35df239a7eded3cbd348b624283407c08002ba0aace025",
+      "docs/m3/PROGRESS_M3_SDK_NATIVE_SOURCE_PINS_20261207.json": "d9fe894a3d6e53913f891d8f24a17e1905d92ac2d17f3b42c9cd16d865f78293",
+      "docs/m3/PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json": "5e8ea3a75ca8aa2b6e0d3fcf29929b374b42f88bfe052ee3dbfa09005dff1024",
+      "docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json": "4cb677a4236b120076384dfa70d7d4a5c8e9b7ea5d891bc35937e4591aa11ca3"
+    },
+    "prior_sources_preserve_count": 627
+  },
+  "invariants": {
+    "Flutter_write_gate": false,
+    "Flutter_read_opt_in": false,
+    "Flutter_runtime_config": null,
+    "Flutter_media_gateway": null,
+    "media_runtime_enabled": false,
+    "M3": "PARTIAL",
+    "AC_P_S_accepted": false,
+    "old_claims_results_keys_envelopes_preserved": true,
+    "old_oracles_not_rebaselined": true
+  },
+  "approved_decisions": [
+    "Q5-M3-A inclusive nonoverlap",
+    "Q5-M3-B one editable metrics row/account/day",
+    "P-ACCESS per-request authenticated gateway, <=60s capability, no-store, no direct Storage URL"
+  ],
+  "proposed_decisions": {
+    "PH01": "PENDING_OWNER_REVIEW",
+    "PH02": "PENDING_OWNER_REVIEW",
+    "PH03": "PENDING_OWNER_REVIEW",
+    "PH04": "PENDING_OWNER_REVIEW",
+    "PH05": "PENDING_OWNER_REVIEW",
+    "PH06": "PENDING_OWNER_REVIEW",
+    "PH07": "PENDING_OWNER_REVIEW",
+    "PH08": "PENDING_OWNER_REVIEW"
+  },
+  "policy": {
+    "version": "noura-photo-proposal-v01",
+    "input_mime": [
+      "image/jpeg",
+      "image/png"
+    ],
+    "input_max_bytes": 10485760,
+    "decoded_max_pixels": 20000000,
+    "output_mime": "image/jpeg",
+    "output_max_bytes": 5242880,
+    "output_max_long_edge": 2048,
+    "quota_slots_per_owner_day": 3,
+    "reservation_minutes": 15,
+    "unknown_object_holds_quota": true,
+    "delete_target_hours_not_proven_SLA": 24,
+    "confirmed_delete_metadata_min_days": 30,
+    "original_persisted": false,
+    "ready_expiry": "OWNER_DELETE_ONLY",
+    "export_scope": "M3_ONLY_NOT_GLOBAL_AC_S3"
+  },
+  "target": {
+    "project_id": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "url": "https://wuhxwgbhioooibquvbrt.supabase.co",
+    "fresh_metadata_observed_this_preparation": false
+  },
+  "baseline": {
+    "required_before_any_DDL": "REAL_SDK_SR2_PASS_ON_FROZEN34_AND_OLD_SCHEMA_OR_SEPARATELY_APPROVED_NEW_BASELINE",
+    "current_real_SR2_pass": false,
+    "SR2_current_execution_surface": "SYNTHETIC_LOOPBACK_ONLY",
+    "SR2_package": "docs/m3/PROGRESS_M3_SR2_PREPARED_SDK_PACKAGE_20261207.json",
+    "expected_retained_namespace_rows": 34,
+    "namespace_count_alone_is_sufficient": false,
+    "namespace_sha256": "bf80b04fe5af69f46665b8b42e3c005b032198cf0c05be54f30a2d3bc87beea6",
+    "new_baseline_approved": false
+  },
+  "executor_readiness": {
+    "ready": false,
+    "provisioning_driver_available": false,
+    "SQL_deny_candidate_runtime_verified": false,
+    "deployed_Storage_capability_verified": false,
+    "policy_owner_permission_verified": false,
+    "privileged_bypass_audit_verified": false,
+    "future_migration_names": null,
+    "future_admin_query_capsule": null,
+    "future_request_slot_schedule": null,
+    "future_live_run_id": null,
+    "future_max_requests": null,
+    "connector_Storage_bucket_create_tool_available": false,
+    "missing_value_means": "STOP_NOT_UNBOUNDED_PERMISSION"
+  },
+  "proposed_future_D1": {
+    "label": "DISABLED_INFRASTRUCTURE_ONLY_NOT_ACTIVATION",
+    "not_authorized_now": true,
+    "maximum_mutation_dispatches": 3,
+    "automatic_retries": 0,
+    "user_Auth_requests": 0,
+    "Progress_business_rows_written": 0,
+    "Storage_objects_written": 0,
+    "config_seed_rows": 1,
+    "requires_new_owner_start_after_executor_review": true,
+    "operations": [
+      {
+        "id": "D1-01",
+        "method": "APPLY_MIGRATION",
+        "artifact": "supabase/proposals/progress_media_storage_deny_v01.sql",
+        "sha256": "564fb71f79514acccf60f336141e57a7ec5a793eb3ff81b95aafe9e87a970397",
+        "max_dispatches": 1,
+        "expected_delta": "2 restrictive policies only; target bucket absent; no Storage record DML",
+        "migration_name": null
+      },
+      {
+        "id": "D1-02",
+        "method": "APPLY_MIGRATION",
+        "artifact": "supabase/proposals/progress_media_grants_v01.sql",
+        "sha256": "2ca3990cdc6865249e19e931c6a2901ebdf1bd3a299839eff908ffba0311855a",
+        "max_dispatches": 1,
+        "expected_delta": {
+          "schemas": [
+            "noura_media_private",
+            "noura_media_api"
+          ],
+          "private_tables": [
+            "runtime_config",
+            "normalizer_builds",
+            "normalized_artifacts",
+            "read_grants"
+          ],
+          "function_count": 9,
+          "api_wrapper_count": 3,
+          "explicit_indexes": 1,
+          "runtime_config_seed": {
+            "singleton": true,
+            "enabled": false
+          },
+          "other_new_table_rows": 0
+        },
+        "migration_name": null,
+        "requires_before_apply": "Both new schema names excluded from current PostgREST exposed list; unknown or wildcard STOP"
+      },
+      {
+        "id": "D1-03",
+        "method": "POST",
+        "origin": "https://wuhxwgbhioooibquvbrt.supabase.co",
+        "path": "/storage/v1/bucket",
+        "max_dispatches": 1,
+        "body": {
+          "id": "progress-private",
+          "name": "progress-private",
+          "type": "STANDARD",
+          "public": false,
+          "file_size_limit": 5242880,
+          "allowed_mime_types": [
+            "image/jpeg"
+          ],
+          "versioning_status": "DISABLED"
+        },
+        "credential": "SERVER_KEY_LOCAL_HIDDEN_ONLY_NO_SECRET_IN_ARTIFACT",
+        "authentication": "modern server key apikey only; verify supported fixed-target path before activation",
+        "redirects_allowed": false,
+        "fallback_or_upsert_allowed": false,
+        "deployed_body_support_confirmed": false,
+        "postflight": "GET same bucket + admin catalog; explicit versioning DISABLED, no lifecycle, zero all-version object metadata; unknown STOP"
+      }
+    ]
+  },
+  "preflight_required": [
+    "NEW_OWNER_START_AND_EXECUTABLE_CAPSULE",
+    "SOURCE_GIT_GATE_AND_OLD_EVIDENCE_PARITY",
+    "PROJECT_EXACT_DEV_AND_ACTIVE",
+    "SDK_SR2_FROZEN34_SCHEMA_PASS_OR_SEPARATE_BASELINE_APPROVAL",
+    "EXACT_NAMESPACE_DIGEST_NOT_COUNT_ONLY",
+    "MEDIA_SCHEMAS_POLICIES_BUCKET_OBJECTS_ABSENT",
+    "STORAGE_RLS_ROLE_GRAPH_POLICY_OWNER_PRIVILEGED_BYPASS_AUDIT",
+    "EXISTING_BUCKET_POLICY_AND_MIGRATION_BASELINE",
+    "DEPLOYED_VERSIONING_EXPLICIT_DISABLED_SUPPORT",
+    "EXCLUSIVE_JOURNAL_CLAIM_BEFORE_DISPATCH",
+    "NEITHER_MEDIA_SCHEMA_ALREADY_EXPOSED_NO_WILDCARD_UNKNOWN_API_CONFIG_STOP"
+  ],
+  "postflight_required": [
+    "PROJECT_AND_NAMESPACE34_UNCHANGED",
+    "ONLY_EXPECTED_DDL_AND_MIGRATION_HISTORY_DELTA",
+    "EXACT_RLS_FUNCTION_ACL_AND_POLICY_SCOPE",
+    "CONFIG_FALSE_OTHER_MEDIA_TABLES_ZERO",
+    "BUCKET_PRIVATE_STANDARD_JPEG_5MIB_VERSIONING_DISABLED_NO_LIFECYCLE_ZERO_ALL_VERSIONS",
+    "OTHER_BUCKET_POLICIES_SETTINGS_UNCHANGED",
+    "FLUTTER_DEFAULTS_CLOSED",
+    "NO_USER_AUTH_FIXTURE_MEDIA_PROBE"
+  ],
+  "excluded": [
+    "POSTGREST_SCHEMA_EXPOSURE_OR_CONFIG_CHANGE",
+    "RPC_CALL_OR_GRANT_MINT",
+    "USER_AUTH_LOGIN_LOGOUT_REFRESH",
+    "EDGE_FUNCTION_OR_WORKER_DEPLOY",
+    "SECRET_CREATION_ROTATION",
+    "NORMALIZER_BUILD_REGISTRATION",
+    "BACKEND_RUNTIME_ENABLE",
+    "FIXTURE_OR_IMAGE_UPLOAD",
+    "STORAGE_OBJECT_UPDATE_DELETE_SIGNED_URL",
+    "VERSIONING_TOGGLE_OR_LIFECYCLE_CHANGE",
+    "CLOCK_TTL_CHANGE",
+    "DEVICE_INSTALL_RUN",
+    "FLUTTER_GATE_OPEN",
+    "GIT_STAGE_COMMIT_PUSH",
+    "AUTOMATIC_OR_DESTRUCTIVE_ROLLBACK"
+  ],
+  "failure": {
+    "unknown_outcome": "STOP_PRESERVE_CLAIM_AND_READ_ONLY_ADMIN_RECONCILE_NO_RESEND",
+    "rollback": "CONTAIN_DISABLED_PARTIAL_INFRASTRUCTURE",
+    "drop_or_delete_authorized": false,
+    "postflight_after_failure_required": true,
+    "cross_operation_atomic": false
+  },
+  "future_activation": "SEPARATE_REVIEW_AND_OWNER_APPROVAL_AFTER_WRITER_QUOTA_DELETE_EXPORT_SERVER_CODEC_API_EXPOSURE_ENDPOINT_SECRETS_BACKUP_AND_RUNTIME_TEST_PLANS",
+  "source_sha256": {
+    "docs/m3/PROGRESS_M3_PHOTO_POLICY_REVIEW_20261207.txt": "bb12f51258cea4480c728a25f1934a6cd67afe1f8b4c8b7f24850123be305461",
+    "docs/m3/PROGRESS_M3_DEV_RPC_STORAGE_RUNBOOK_20261207.txt": "ee85d7175cf10d094b7348f8e257f91785b8387d27f2d3f065fec3f5bb955968",
+    "supabase/proposals/progress_media_storage_deny_v01.sql": "564fb71f79514acccf60f336141e57a7ec5a793eb3ff81b95aafe9e87a970397",
+    "supabase/proposals/progress_media_grants_v01.sql": "2ca3990cdc6865249e19e931c6a2901ebdf1bd3a299839eff908ffba0311855a",
+    "supabase/proposals/progress_media_read_core_v01.mjs": "4625086bae52101f8097851452f9622c5f42e03a0a505a2de5981d9e13f28f97",
+    "supabase/proposals/progress_media_server_adapters_v01.mjs": "cdbbb0ad1f9b814fd29b38529abca821dde9f5816afbed016c8c6ceb92143d1d",
+    "supabase/proposals/progress_media_grant_core_v01.mjs": "93f5357d86a6e1bbb433612234a44a86fdcc461e6ccfedaab3169bb8f37efee9",
+    "supabase/proposals/media_normalize_v01.py": "d4353fe12f5be7ca093e75405b4d1237eba035c6e6c64411f77d0aba19f11324",
+    "docs/m3/PROGRESS_M3_NORMALIZER_CODEC_CAPSULE_20261207.json": "c7d820791872817a180fef8ece849b17948121fe8103966f75d91761e849aff2",
+    "docs/m3/PROGRESS_M3_RPC_NORMALIZER_SDK_SOURCE_CAPSULE_20261207.json": "8a111fd6c18cd12b261dbe896fd3eb15fa5fdbc23cbe67fa8a0aaf012cfc8f70",
+    "docs/m3/PROGRESS_M3_SR2_PREPARED_SDK_PACKAGE_20261207.json": "77108fe0c0af0ae47fc2099c984226e50ad6a2cf066344eb2de2e84de4d147a3",
+    "lib/features/progress/application/progress_controller.dart": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+    "lib/features/progress/application/progress_host_providers.dart": "54f4a86dd560b938abac12e13d80c264661d3fa614f6fb43f874fb0a506aff0b"
+  },
+  "public_docs_reviewed_date": "2026-12-07",
+  "public_docs_are_DEV_metadata": false
+}

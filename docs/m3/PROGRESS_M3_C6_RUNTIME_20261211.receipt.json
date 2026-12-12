@@ -1,0 +1,261 @@
+{
+  "status": "PASS_BOUND_C6_QA_M3_STILL_PARTIAL",
+  "date": "2026-12-11",
+  "apk_sha256": "26a986b25fc2113219a85b87bf6d1c6d31cc6dd843658a8d0b7c95ef07ae0579",
+  "build_receipt": "docs/m3/PROGRESS_M3_C6_ISSUE_WAIT_BUILD_20261211.receipt.json",
+  "package": "com.example.noura.progressm3candidate",
+  "device": "Pixel_7/emulator-5554/API36/x86_64",
+  "project": "noura-dev/wuhxwgbhioooibquvbrt",
+  "owner_runtime_approval": true,
+  "installed_pulled_sha_matches": true,
+  "source_runtime_inputs_unchanged": true,
+  "process_starts": 3,
+  "hard_max_starts": 5,
+  "data_clear_or_uninstall": false,
+  "process2_final_budget": {
+    "_forwarded": "39",
+    "_logins": "2",
+    "_logouts": "2",
+    "_workStopped": "false"
+  },
+  "process3_final_state": {
+    "ProgressCandidateRequestBudget": [
+      {
+        "_forwarded": "4",
+        "_logins": "0",
+        "_logouts": "0",
+        "_workStopped": "false"
+      }
+    ],
+    "ProgressCandidateFaults": [
+      {
+        "_inspectPhoto": "null",
+        "_ackInFlight": "false"
+      }
+    ],
+    "SupabaseProgressSessionSource": [
+      {
+        "disposed": false,
+        "scope_owner": "A"
+      }
+    ],
+    "debugger_pause": "None",
+    "VM_forward": "Removed"
+  },
+  "process1_budget": "Not sampled before planned restart; wire upload1, owner-control1, exact fault events and durable tuple retained. No claim full per-process admission count from wire logs.",
+  "native_preview": {
+    "date": "2026-12-05",
+    "timezone": "UTC",
+    "preconfirm_new_active_end_photos": 0,
+    "confirmed_explicitly": true,
+    "originals_persisted_by_app": "Not independently audited; no raw photo bytes or Auth session exported"
+  },
+  "upload": {
+    "photo_id": "b3dc83e5-7a1c-4128-bb4e-3dc2279f5af3",
+    "ready_version": 3,
+    "bytes": 5019,
+    "sha256": "51c9d98bd52fff174b8e7c40cb502544b21f747b5113399a7df21ca993b765b4",
+    "actual_Storage_POST_count": 1,
+    "HTTP": 200,
+    "ACK": "Actual bounded2xx drained then discarded by reviewed candidate hook; exactly matching next inspect blocked before send",
+    "SQLite_before_restart": 1,
+    "after_manual_same_intent_reconcile": 0,
+    "manual_journal_edit": false,
+    "blind_resend": false
+  },
+  "repeated_input": {
+    "upload": "Two inputs at original confirmation bounds, then another input to observed Loading-confirm bounds. UI moved between observations, so do not claim every input invoked widget callback. One stable ID/one wire upload.",
+    "delete": "Two inputs at observed selected-photo confirm bounds; quarantine removed/replaced controls. One same command/one wire remove.",
+    "not_proven": "Not server final-slot concurrency or upload/delete race"
+  },
+  "comparison": {
+    "after_process_restart": true,
+    "exact_pair": [
+      "9da4e77a-1835-4447-87a5-349de7b9de23",
+      "b3dc83e5-7a1c-4128-bb4e-3dc2279f5af3"
+    ],
+    "dates": [
+      "2026-11-29",
+      "2026-12-05"
+    ],
+    "versions": [
+      3,
+      3
+    ],
+    "both_synthetic_images_visually_checked": true
+  },
+  "offline": {
+    "simulated": "Verified read_blocked_before_send on retained A photo; app generic error/old frames absent; disarm and explicit reload recovered.",
+    "actual_Android": "Wifi0/mobile_data0/airplane0; Active default network:none recorded; explicit image load failed without oldframes. Restored original wifi1/data1/airplane0 then explicit comparison read succeeded.",
+    "write_offline": "NOT_RUN",
+    "Auth_during_network_off": false
+  },
+  "AB_anon": {
+    "A": "HTTP200 verified exact retained JPEG hash",
+    "B": "Fresh B own empty snapshot/tombstonev2; no A rows; foreign authenticated GET400/NoSuchKey",
+    "anon": "Signed-out/no-user-JWT same GET400/NoSuchKey",
+    "server_actors_verified": true,
+    "scope": "Bounded read non-disclosure with owner positive control and catalog presence; not explicit403, all RLS branches or foreign list/sign/write/delete proof"
+  },
+  "deletion": {
+    "photo_id": "b3dc83e5-7a1c-4128-bb4e-3dc2279f5af3",
+    "command_id": "bc5fff4a-b5f5-4c93-9355-b9052870ac52",
+    "expected_version": 3,
+    "before_restart": {
+      "state": "delete_pending",
+      "version": 4,
+      "objects": 0,
+      "absence_verified": false,
+      "SQLite_pending": 1
+    },
+    "after_same_command_reconcile": {
+      "state": "deleted",
+      "version": 5,
+      "objects": 0,
+      "absence_verified": true,
+      "SQLite_pending": 0
+    },
+    "actual_Storage_DELETE_count": 1,
+    "HTTP": 200,
+    "ACK": "Actual2xx discarded, matching next inspect blocked before send",
+    "manual_journal_edit": false,
+    "scope": "Exact application Storage catalog absence/access revocation; not provider/CDN/backup/download/screenshot physical byte erasure"
+  },
+  "retained_phase_metrics_photos": {
+    "sdk_gate": false,
+    "legacy_gate": false,
+    "read_info_md5": "f6f8dabbe7cea6f8796dbb2ca36f3453",
+    "photos": [
+      {
+        "id": "9da4e77a-1835-4447-87a5-349de7b9de23",
+        "state": "ready",
+        "sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+        "objects": 1,
+        "version": 3
+      },
+      {
+        "id": "b3dc83e5-7a1c-4128-bb4e-3dc2279f5af3",
+        "state": "deleted",
+        "sha256": "51c9d98bd52fff174b8e7c40cb502544b21f747b5113399a7df21ca993b765b4",
+        "objects": 0,
+        "version": 5
+      }
+    ],
+    "phase": {
+      "id": "6d22a622-6f18-4e4a-916c-42de52b33c3e",
+      "end": "2026-12-05",
+      "name": "M3-C2-QA-20261211",
+      "start": "2026-11-29",
+      "deleted": false,
+      "version": 1
+    },
+    "metrics": [
+      {
+        "id": "5e35ec83-4c52-49e9-8ef7-9cd78eaf2adc",
+        "date": "2026-11-29",
+        "waist": 80,
+        "weight": 70,
+        "deleted": false,
+        "version": 1
+      },
+      {
+        "id": "e7d151bc-ec58-4f61-9741-1d2a2ec2ba13",
+        "date": "2026-12-05",
+        "waist": 79,
+        "weight": 71,
+        "deleted": false,
+        "version": 1
+      }
+    ]
+  },
+  "journals_final": {
+    "pending_progress_photos": {
+      "rows": 0,
+      "integrity": "ok"
+    },
+    "pending_progress_photo_deletions": {
+      "rows": 0,
+      "integrity": "ok"
+    }
+  },
+  "final_actor": "A",
+  "RAM_faults": "None; no ACK/inspect pending in final new process",
+  "debugger_pause": "None",
+  "created_VM_forwards_removed": true,
+  "network_restored": true,
+  "final_sdk_gate": false,
+  "final_legacy_gate": false,
+  "backend_DDL": false,
+  "get_project": 0,
+  "R1_D2_replayed": false,
+  "full_M3_acceptance": false,
+  "full_18_case_matrix": "NOT_COMPLETE; see case gaps, historical NOT_RUN matrix preserved",
+  "case_ledger": "docs\\m3\\PROGRESS_M3_C6_CASE_GAPS_20261211.json",
+  "new_APK_built_this_runtime_slice": false,
+  "local_test_evidence": "Historical C6 build validation1766PASS/25SKIP, analyze/web PASS; no product code edited or tests rerun in this runtime/doc-only slice",
+  "operational_notes": [
+    "One explicit snapshot reload failed then next user-style reload recovered. Safe debugger saw Failed host lookup exceptions, but no stable offset or attribution of those background exceptions to that failed RPC is asserted.",
+    "First two simulated-read attempts did not reach a recorded fault GET; only the later captured QA ClientException/read_blocked_before_send is counted as simulated-offline proof.",
+    "Viewer first locked pending local deletion-journal scan; explicit scan of empty journal unlocked it as designed. Not counted as an auth failure.",
+    "Concurrent uiautomator observation interrupted initial B form inspection before password entry/Auth submission. Resumed only missing protected field after fresh focus assertion; one actual B and one A login in process2; no credential persistence.",
+    "Readonly preflight used an incorrect table/column on its first draft and failed; corrected against owning SQL. Transient scoped metadata fetch failures retried once; no mutation from those reads.",
+    "Exception watchers always auto-resumed and disabled pauses in finally; no manual paused wait or ANR observed."
+  ],
+  "wire_log_window_UTC": {
+    "start": "2026-12-11T12:05:00Z",
+    "end": "2026-12-11T12:30:18Z"
+  },
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c6-runtime",
+  "evidence_sha256": {
+    "A-owner-control.png": "10e6ae1a62785ff867ce1cd6124dccb27a69a465c0a069f124568588ebd6aad9",
+    "actual-offline-ui.png": "ac3e656df44e1c0b8beb99c2fab1d40e3ceeab7767d43a06e195a84a5117e427",
+    "after-upload-noura_pending_progress_photos_v1.db": "e7824a50774e7ef766e43e77460ae7e96c552bf3e8daff63c53dc9c3d4817f2c",
+    "after-upload-noura_pending_progress_photo_deletions_v1.db": "e3ef75942ae8df41ac2c86c57a21e36ee8429a7722f05b11458d6919024cecc1",
+    "after_upload.json": "6deb2f462b744a51f3b55977e8150a10ca51554fdea5f51ce32d5f93601a6f41",
+    "B-anon-results.png": "85da7c183d81aeff5857322f40e01be56d2b3beee7b7bd31cba3bcee6dc9dd1d",
+    "B-foreign-probe.png": "a9ab40458b8bdbea0d9761f2e7d0710831ecf8bec5cce949b595b240458c2408",
+    "B-own-snapshot.png": "20a0021428f411c91ced94bd99e8fffcb27459d62dad8bbff0e44b20907e8946",
+    "before-noura_pending_progress_photos_v1.db": "a8923e88fd848059ff8496a4da3b3b06b39233c5828953becc1c4310e7fee37f",
+    "before-noura_pending_progress_photo_deletions_v1.db": "e3ef75942ae8df41ac2c86c57a21e36ee8429a7722f05b11458d6919024cecc1",
+    "context-duration-diagnostic.json": "8bd78f183038f06b1d557fa793d665fc5e3e18cec5bb221e82d639f6b453f66e",
+    "delete-fault-events.png": "55ac2dcfd374f08fee0e8f54409789b43e4b04d98499c421c7b08a6af8158ef4",
+    "delete-pending-metadata.json": "b1d83c3e77afd06f6882952d5a94bc91f745572bdc9deb6db92947e4dcad8512",
+    "delete-pending-noura_pending_progress_photo_deletions_v1.db": "068998699fa665654ed757269ac08d8768cd0bdd387904ec940f21234ce24213",
+    "delete-reconciled.png": "57bf1426b542f038301b362a7ffdfb00512e34b0217377a4d2cc8ee6c6ced1a8",
+    "delete-repeat-input.json": "f5dba80fa7fd314df6e80cbdc0d51c66460bd084000e58b7b7b3ff798a157fa8",
+    "delete_pending.json": "ad92faf45f89109ddec37e34142570168faeeb5a026ac4f6925f7d8bbf7a37b7",
+    "delete_reconciled.json": "bd3206dee2cb3c8ec4e1be015768cc886a8daa7b4dd57ab0858c5fe7b0683f25",
+    "final-journal-counts.json": "bb3064a1cc7a34066db10f24f882ede975432618568c0a77ca8dbdf4614ec311",
+    "final-noura_pending_progress_photos_v1.db": "8542b7b245a1471699cdc987bc9fcbe7ce8cd5db2ca04f72becbd1d7f5346fb5",
+    "final-noura_pending_progress_photo_deletions_v1.db": "5aa8a8f4e1fbb2f9f62a4adaca8ccd49f08f24815339a4a299f6f869b18f67ba",
+    "final-safe-runtime.json": "d402a4b393424cdf06c68bb012a63b8f270c8a3a2e8dfeadf5b36fe480b1ce3f",
+    "final_backend.json": "c6476a8b9b6dcefdb3222e91e41489913e7893e0a03a3171be01b0c14b8c4058",
+    "final_preservation.json": "c6ea662d70333881c9dfb1659ff90b1c59199008d86718acd26af6a0f3bde085",
+    "installed.apk": "26a986b25fc2113219a85b87bf6d1c6d31cc6dd843658a8d0b7c95ef07ae0579",
+    "media-fault-diagnostic.json": "60e896a5d4c41df928d0f443cdfdd86cd5c84e9c5ba510bb678221fd73c6c3d3",
+    "native-preview-unconfirmed.png": "bf02bd9a14015af9663668598948b322840e3a8224d3a9fa49d32701de305195",
+    "network-before.json": "f2768d96190a8a1ffa281f26382a5b01b7c81a061f70e49104d7088ebf6fba16",
+    "network-disabled.json": "03577b6c0692cd49d3933d607d75466c6c81668973a528f74cf93fd54a513d02",
+    "network-restored-comparison.png": "21d00b204e35bf66e76dd6fcb580247b183ab1bba0e35443e179172fe17ffd04",
+    "network-restored.json": "2fb841867a780d898d6df38418728933709772afd3ba9742d385808dc7c4cab6",
+    "owner-approval.json": "c46ef892965399d92c74c16d1412f433e69e8718150b837de8ee697cbcf02fb1",
+    "preflight.json": "7dc5855b245719f650283f649e54e087318382e1dbb32b52540e52f4be66d0d3",
+    "preview_preconfirm.json": "65dfbeeb175e0cf6e5cff5529ff6bc9d2a0538a413be913d9bfca46f8d92d6db",
+    "process2-final-budget.json": "d80dc7317674e77c63ce7dc4c9847f8c935b40e45d767b1f0a36e14bc216da8d",
+    "process2-safe-budget.json": "1c261373f51751a7b946edeb36515dfe99ce868770d59f00b783d67b995cbd3e",
+    "reconciled-noura_pending_progress_photos_v1.db": "8542b7b245a1471699cdc987bc9fcbe7ce8cd5db2ca04f72becbd1d7f5346fb5",
+    "reconcile_upload.json": "ad1e5e2d188d61f5bb83f00d8c79c39ab219ede3a92578508336b38082698980",
+    "selected-new-photo-delete-confirmation.png": "3f9adfbd94e1f1bad0d405d2a3dfa7473e01c48df2b9417e1c40fec8cfbcf76d",
+    "simulated-offline-events.png": "ae02e85adfd1b10fda6c843f9024337e160bdb100c18ee7fb9a89b2bc95362ec",
+    "simulated-offline-ui.png": "d0f4e0984b218cd6e634d373a8cbc70e490e8eb47f260f9806a600e92a552870",
+    "two-photo-comparison.png": "f06131ab1d0dd809cb5c99eb888f9f0b116f67a25879b575b54b5675c1b81d4c",
+    "upload-fault-events.png": "c69e80c46dcf4b85af43822d9366ea89641cca722dc3edabe4c64458424a9e04",
+    "upload-pending-metadata.json": "0eec546967eb01b0d107df45124fffc5e1e0719e35481e56f5acd0509b2f2776",
+    "upload-reconciled.png": "47748ee05e410925225b670e6c649a663d65c8d396dfe97720ff0b6dab6b7944",
+    "upload-repeat-input.json": "4dfa500a9c15757e5fe3033353d5268ad55dc21484f795d55a83df9a0aec2037",
+    "wire_logs.json": "f69287ae9308bc9fded3af0dd964653ad9f27f198462d59b8cf6dc89031e7903"
+  },
+  "cost_increment_vnd": 0,
+  "self_review": "Author runtime review; not independent security/product acceptance",
+  "next": "Prepare remaining exact-APK acceptance gaps under closed gates; prioritize final core/Progress Review integration. Do not dispatch excluded sign/upsert/copy/move, quota/race or additional fixture lanes without reviewed bounded authority."
+}

@@ -1,0 +1,76 @@
+NOURA — REVIEW BẢN SỬA KÊNH D1 OFFLINE V01 — 08/12/2026
+Phạm vi: build/review offline; không nhập key hay DEV/Auth/SQL/Storage/fixture/object.
+Review do tác giả Codex trong chat thực hiện, không phải review độc lập, không phải
+nghiệm thu M3 hoặc quyết định bắt đầu lượt D1 thật.
+
+A. Source proof và bảo toàn điều kiện
+Original frozen RETRY2 check_package được chạy nguyên bản một lần mỗi process,
+trước listener/READY. Python audit hook chỉ quan sát các lượt đọc: path/identity/
+SHA lần đầu, các tập rglob chính xác và3lệnh Git local cố định. Không sửa hàm/API
+frozen. Bytecode cache writes bị tắt có giới hạn trong bootstrap và được phục hồi
+kể cả khi lỗi; đây không phải thay runtime gate hay clock/TTL.
+
+Full semantic/lineage check phải pass rồi mới tạo proof trong RAM; không có API
+nhận manifest bên ngoài để coi như proof hợp lệ. Trạng thái đầu và cuối bootstrap
+được đối chiếu; thay đổi cạnh tranh bị phát hiện. Chỉ cấu trúc tĩnh tái sử dụng.
+Mỗi pass vẫn resolve/hash TOÀN BỘ file dependency, kiểm exact inventories và Git
+branch/HEAD/index; không dùng mtime/size để bỏ đọc hay cache hash qua request.
+819pins cũ,100bằng chứng ngoài, ownsource/package và exact RETRY2run/input được thêm
+vào pass. Input/control/grant/claim/session/HMAC/expiry KHÔNG được cache.
+Kế hoạch chuẩn bị false/disabled được giữ như bản tĩnh và deepcopy sau khi verify;
+không parse lại file chưa ràng buộc sau kiểm tra, không biến kế hoạch thành grant.
+
+Giới hạn: compiler dành cho validator frozen thuần đọc đã biết, trong interpreter
+đáng tin cậy. Audit hook là bộ quan sát/giới hạn I/O đã kiểm, không phải sandbox
+Python tổng quát hay bảo đảm snapshot atomic trước host độc hại. Import cache.pyc
+không phải pin nguồn lịch sử; source.py vẫn được bảo vệ theo gói. Cold bootstrap
+chạy đơn luồng trước worker; chưa tuyên bố khởi tạo đa luồng là dịch vụ production.
+
+B. Loại kiểm trùng nhưng giữ authority
+Trong HTTP handler: kiểm dynamic grant/claim/HMAC trước dispatch; Wire kiểm full
+source ngay trước transport, rồi kiểm dynamic binding lại. Sau HTTP, Session kiểm
+full source và fresh binding trước durable outcome. Đường đọc không còn3full scans
+liên tiếp trước TLS; có1full pass trước và1full pass sau HTTP. Public require_binding
+vẫn kiểm fullsource+binding; không có cờ source=False/live=True cho caller bỏ guard.
+Mutation gates không sửa. Broker class và7hàm execution_permit/validate_bind/
+attestation/private_keys/begin/close_worker/finalize giữ AST tương đương bản frozen.
+SQL bytes/20slots/requestbudget/bucketbody/migration names/timing policy nguyên vẹn.
+RPC30s, socket15s, READY30s, PRE300s, input3600s, execution1800s không đổi.
+
+C. Chẩn đoán và outcome
+Codec chỉ nhận phase/code/elapsed allowlist, flags quyền đều false. Không lưu raw
+exception/arguments/headers/provider key. Connect timeout, receive timeout, frame/
+peer, source/binding và outcome tách biệt. Worker chỉ trả chẩn đoán cho control
+frame đã xác thực; lỗi không được nâng thành HTTP result hay quyền chạy.
+Worker ghi observation đã sanitize, claim/request/nonce-bound và HMAC-sealed trước
+ACK. Controller chỉ đọc file local khi ACK mất; source/binding/expiry được kiểm
+lại rồi packet đi qua đúng acceptance codec cũ. Không gửi HTTP/SQL/bucket lần2.
+Có rejection/reply trước đó thì không tự xóa hoặc viết lại. Outcome thiếu/sai/muộn
+vẫn unknown; không suy luận rollback/known-not-applied từ việc không thấy ACK.
+Telemetry dùng cho chẩn đoán, không cấp authority; file I/O lỗi có thể làm bước
+fail closed. Chưa tuyên bố recovery sau crash/power-loss native hay atomic disk durability.
+
+D. Hàng rào offline
+CLI chỉ plan/check, không có secret-worker/input/http/request live entrypoint.
+Context chỉ nhận exact owned SYNTHETIC temp roots. Wire chỉ nhận fixed fake keys
+và fake constructor được inject (hoặc synthetic loopback origin). Các test process
+có guard chặn DNS/địa chỉ ngoài loopback/datagram. Không tạo grant/claim thật cho
+root chuẩn bị. Mọi synthetic child được giữ handle, join/cleanup đúng temp path.
+Không thay DLL/toolchain/dependency, không sửa Flutter/app/router/SQL.
+
+E. Phát hiện trong quá trình build — không xóa bằng chứng
+1.Bootstrap ban đầu bị audit từ chối khi import định ghi cache.pyc tạm. Sửa bằng
+  dont_write_bytecode có scope và phục hồi; không cho writable source open.
+2.Windows audit subprocess trả chuỗi lệnh đã serialize. Sửa whitelist đúng3chuỗi
+  Git fixed, không parse hoặc chạy shell input tùy ý.
+3.Bản kiểm dưới tải từng fail1fixture vì chờ TLS-entry10s ngắn hơn RPC30s. Sửa đồng
+  bộ fixture25s (RPC30s không đổi), đồng thời loại rõ full scans lặp trước TLS.
+  Giữ log fail166,720s và mọi draft nguồn trong evidence; không gọi vòng đó PASS.
+4.Thêm exact external100/inventory guard, source-write/delete rejection, phase-code
+  type checks và chốt parse-race cho plan. Các draft chỉ thuộc công việc mới chưa
+  review/không grant; pins/claim/receipt lịch sử không bị repin hay sửa.
+
+Kết luận chốt nằm trong report/receipt sau khi bộ kiểm cuối hoàn tất. Đây vẫn chỉ
+là adapter sửa OFFLINE có fence; chưa phải gói live hay launcher để nhập key thật.
+Bước sau cần adapter vận hành/gói/manifest riêng và review phù hợp, không tái sử
+ dụng claim RETRY2. Không phát sinh quyền DEV/Auth/SQL/Storage từ tài liệu này.

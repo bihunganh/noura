@@ -1,0 +1,21 @@
+NOURA D1v05 RETRY2 — MANUAL PAT SCOPE REPLACEMENT — 08/12/2026
+User requested a new private terminal after using an overly broad PAT. RETRY1
+closed with acknowledged worker exit; console identity verified before retirement.
+All prior claims, grants, source pins and evidence preserved. No token revoked
+or token value accessed by agent. PAT guidance: noura-dev only, Data API config
+Read + Storage config Read. Remote scope verification is not inferred from READY.
+Fresh input 707bf420-0fa0-4aed-bbfd-eb5fb4d91804; run f5454d47-bdcf-4cb6-80d7-42f7f119deb4.
+Operator tools/progress_runtime/d1_deployment_v05_retry2.py only.
+Package SHA af1f13eeb2d01596c700e07119b014f505dc9dceb98f2c7d946d7a47d5d0dc2f.
+Original approved total20 across prior0 + current<=20, M2idle until postflight;
+17reads,2pinnedSQL,1emptyprivatebucket. No Auth/fixture/object or extra scope.
+800historical pins match; worker/transport AST equivalent after module/path
+rebinding, broker only source-lineage verifier changed.31guard/process tests PASS.
+Console 11028, worker 31124, actual parent/claim/kernel
+binding verified; local READY at 2026-12-08T15:17:35.820231+00:00. No execpermit/root/DEV at this
+snapshot. Input expires 2026-12-08T15:35:50.941582+00:00; no extension of prior deadline.
+Flutter format/analyze/fulltests pass; Web build pending at input snapshot.
+Private console not captured; provider keys not persisted or passed in argv/env/IPC.
+Gate closed; M3 PARTIAL. Live execution remains subject to completed offline checks,
+fresh READY/BIND and the exact20-slot PRE/execute/POST. Historical runbook's base
+IDs are superseded only for this manually authorized replacement package.

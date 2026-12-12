@@ -1,0 +1,35 @@
+NOURA M3 — SDK PHOTO INTEGRATION NOTES — OFFLINE / NOT AN ASSIGNED UI TASK
+Codex owns SDK/host integration. Antigravity owns Flutter presentation through
+owner manual relay; this file neither mounts UI nor broadens their current fix.
+
+- Current app providers remain closed/null; do not auto-opt-in the new runtime.
+  An eventual enabled Android host constructs ProgressPhotoUploadRuntime.fromSdk
+  using the existing client/source and verified fixed-project config. No secret.
+- A future reviewed native chooser returns RAM bytes from an explicit selection;
+  it must not persist original copies/cache/filename in this SDK journal. No
+  picker dependency/native permission choice is approved by these notes.
+- Preview is local/unsaved. Only explicit confirmation calls submitConfirmed
+  with current scope, selected date/timezone/preference version and RAM bytes.
+  While !runtime.isEnabled show existing writeGateLabel and disable actions.
+  No call from build/reload/rebind or automatic confirmation/retry.
+- Preserve input while submitting; SDK copies it and clears its OWN buffers.
+  UI must retain its own scope/form generation and ignore obsolete completions.
+  APPLIED is only applicable to the same active form/session; SDK binding alone
+  is not permission to paint a stale success banner over a new draft.
+- Pending/rejected/transport failure retains the same photo ID. Explicit
+  reconcile(scope,userConfirmed:true) needs no image bytes and creates no new
+  photo ID or upload. It can publish already-verified server ready metadata.
+  Null means no local pending row, not authoritative server absence; server
+  UNRESOLVED/REJECTED never means safe to re-upload or clear the journal.
+- One unresolved SDK slot/account serializes photo saves. Block fresh uploads
+  until the matching ready receipt retires it; do not add a force-clear UI.
+  An early unclaimed/not-found server job may need a separately reviewed backend
+  disposition. Do not turn that limitation into a silent resend.
+- Caller closes the runtime on replacement/disposal; close invalidates/cancels,
+  settles operations and closes owned SQLite, preserving unresolved records.
+  SDK client/source remain caller-owned. No automatic sign-out/refresh/account
+  switch, path reuse, decoded-image lifetime extension or journal wipe.
+- Before enabling any host: review/deploy the candidate endpoint/admission/codec
+  plus SQL deltas under fresh authority, review/mount UI, then exact APK tests.
+  Local VM/SQLite/loopback/Web success does not accept Android/DEV privacy/TTL/
+  physical deletion or the entire M3 milestone.

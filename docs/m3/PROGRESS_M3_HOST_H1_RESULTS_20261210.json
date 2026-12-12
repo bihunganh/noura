@@ -1,0 +1,234 @@
+{
+  "kind": "M3_HOST_H1_OFFLINE_FINAL_RESULTS",
+  "at_utc": "2026-12-10T09:04:09.598347+00:00",
+  "status": "OFFLINE_INTEGRATION_VERIFIED_LINUX_EDGE_DEV_ANDROID_PENDING",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "author_operator_reviewer": "Codex; self-review, not independent reviewer",
+  "validation_commands": [
+    {
+      "name": "format",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "started_at_utc": "2026-12-10T08:56:56.594726+00:00",
+      "finished_at_utc": "2026-12-10T08:56:59.905239+00:00",
+      "exit": 0
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "started_at_utc": "2026-12-10T08:56:59.906170+00:00",
+      "finished_at_utc": "2026-12-10T08:57:09.812092+00:00",
+      "exit": 0
+    },
+    {
+      "name": "flutter-full",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency=2"
+      ],
+      "started_at_utc": "2026-12-10T08:57:09.813224+00:00",
+      "finished_at_utc": "2026-12-10T09:01:30.647599+00:00",
+      "exit": 0
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "started_at_utc": "2026-12-10T09:01:30.649868+00:00",
+      "finished_at_utc": "2026-12-10T09:03:02.128692+00:00",
+      "exit": 0
+    },
+    {
+      "name": "node-all-media",
+      "command": [
+        "node",
+        "--test",
+        "tools/progress_runtime/test_progress_media_artifact_ports.mjs",
+        "tools/progress_runtime/test_progress_media_grant_core_v01.mjs",
+        "tools/progress_runtime/test_progress_media_host.mjs",
+        "tools/progress_runtime/test_progress_media_private_rpc.mjs",
+        "tools/progress_runtime/test_progress_media_read_core_v01.mjs",
+        "tools/progress_runtime/test_progress_media_server_adapters_v01.mjs",
+        "tools/progress_runtime/test_progress_photo_delete_http.mjs",
+        "tools/progress_runtime/test_progress_photo_erasure.mjs",
+        "tools/progress_runtime/test_progress_photo_service.mjs",
+        "tools/progress_runtime/test_progress_photo_upload_core.mjs",
+        "tools/progress_runtime/test_progress_photo_upload_http.mjs",
+        "tools/progress_runtime/test_progress_photo_write_server.mjs",
+        "tools/progress_runtime/test_progress_private_rpc_delete_status_review.mjs",
+        "tools/progress_runtime/test_media_host_http.mjs",
+        "tools/progress_runtime/test_media_erasure_batch.mjs"
+      ],
+      "started_at_utc": "2026-12-10T08:56:32.780138+00:00",
+      "finished_at_utc": "2026-12-10T08:56:35.382926+00:00",
+      "exit": 0
+    },
+    {
+      "name": "local-pg-flow",
+      "command": [
+        "python",
+        "-B",
+        "tools/progress_runtime/test_photo_service_postgres.py"
+      ],
+      "started_at_utc": "2026-12-10T08:56:35.384190+00:00",
+      "finished_at_utc": "2026-12-10T08:56:46.451380+00:00",
+      "exit": 0
+    },
+    {
+      "name": "local-pg-tls-roles",
+      "command": [
+        "python",
+        "-B",
+        "tools/progress_runtime/test_media_host_postgres_tls.py"
+      ],
+      "started_at_utc": "2026-12-10T08:56:46.452895+00:00",
+      "finished_at_utc": "2026-12-10T08:56:59.779378+00:00",
+      "exit": 0
+    },
+    {
+      "name": "capsule-static",
+      "command": [
+        "python",
+        "-B",
+        "tools/progress_runtime/test_media_linux_capsule.py"
+      ],
+      "started_at_utc": "2026-12-10T08:56:59.780397+00:00",
+      "finished_at_utc": "2026-12-10T08:57:01.151113+00:00",
+      "exit": 0
+    }
+  ],
+  "format_files": 343,
+  "format_changed": 0,
+  "analyze_issues": 0,
+  "Flutter": {
+    "pass": 1674,
+    "skip": 25,
+    "fail": 0
+  },
+  "Node": {
+    "pass": 361,
+    "fail": 0,
+    "includes_prior_334_and_new_27": true
+  },
+  "local_PostgreSQL_TLS_role_job_checks": 26,
+  "local_PostgreSQL_service_checks": 24,
+  "capsule_static_assertions": 9,
+  "Linux_capsule_files": 1939,
+  "Web": "PASS; MaterialIcons/CupertinoIcons font diagnostic and Wasm informational diagnostic retained",
+  "Node_Edge_TS_syntax": "node --check PASS; not Deno execution",
+  "source_before_after_checks": {
+    "count": 23,
+    "unchanged": true
+  },
+  "historical_sources": {
+    "count": 1428,
+    "unchanged": 1426,
+    "authorized_transitions": {
+      "supabase/proposals/progress_media_private_rpc.mjs": {
+        "before": "9252676d89245a50edce06bce3564ea749e05e62910e0544fe2559f6ff55d029",
+        "after": "ed87e0001403a7a83f6ff33da82c3168f5978fb4285a34c7e2b5001bd69f3743"
+      },
+      "supabase/proposals/progress_photo_service.mjs": {
+        "before": "1789f9878038b4e5e9fed288f3c859132c5d6c5e2e16adafb8892128a1e44e5c",
+        "after": "3e6a1f7dfdbee2de3f5266f4153ff8a30412c21d3dea49abb13f3572ffa6605a"
+      }
+    }
+  },
+  "previous_evidence_files": 14,
+  "previous_evidence_mismatches": [],
+  "owner_Linux_execution_choice": "Giữ Linux runtime chờ; tiếp tục phần độc lập",
+  "public_assets_downloaded_not_executed": [
+    "CPython3.14.11Linux",
+    "Pillow13.0.0Linux",
+    "Node24.21.0Linux"
+  ],
+  "live_operations": {
+    "real_credentials": 0,
+    "DEV": 0,
+    "Auth": 0,
+    "SQL": 0,
+    "Storage": 0,
+    "fixture_object": 0,
+    "host_domain": 0,
+    "device": 0,
+    "D2_replay": 0
+  },
+  "all_gates_closed": true,
+  "new_APK": null,
+  "Android_AC_accepted": false,
+  "P2": {
+    "preview_timer": "fixed before H1, unchanged; full Flutter regression PASS",
+    "SQL_NULL": "fixed before H1; mapping preserved, role-specific bridge changes; nullable bridge/handler regression PASS"
+  },
+  "pending": [
+    "Linux ABI/decode/limits/network containment",
+    "VM TLS proxy/shared ingress and true driver endpoint",
+    "Edge verify_jwt=true and streamed route behavior",
+    "full live catalog role verification and reviewed new SQL delta",
+    "provider absence/versioning/private contract",
+    "disabled deploy and activation separate scopes",
+    "exact same APK saved/reopen/compare/A-B-anon/TTL/pending/network/session/delete QA"
+  ],
+  "intermediate_failures_retained": [
+    "initial npm config alias collision; isolated config corrected",
+    "local INVOKER wrappers required six exact private helper grants",
+    "TLS fixture DNS guard rejected own loopback listener; test guard corrected",
+    "finite worker second job raced asynchronous permit cleanup; bounded authority wait fixed, fail-before/pass-after retained",
+    "first Linux materialization case collisions in unused terminfo; rejected static inventory, omitted explicitly and added path collision guard"
+  ],
+  "runtime_artifact": {
+    "status": "OFFLINE_ARTIFACT_ASSEMBLED_NOT_EXECUTED_NOT_LIVE_APPROVED",
+    "archive": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-host-offline-build-v01\\NOURA_M3_H1_OFFLINE_RUNTIME_20261210.zip",
+    "archive_sha256": "0e2275c2f7dbb01c65f517c1b14f943b079d9855143f7bd3911af34b8c440a51",
+    "size": 86392095,
+    "source_entries": 157,
+    "driver_dependency_files": 126,
+    "manifest_sha256": "06de4edcf0b603157f143464c4cf4da009014d9cb9dc389638a5cc756fcba60a"
+  },
+  "capsule": {
+    "status": "MATERIALIZED_NOT_EXECUTED",
+    "directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-host-offline-build-v01\\linux-capsule-5f577c08ada646a1905734673765656e",
+    "archive": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-host-offline-build-v01\\linux-capsule-5f577c08ada646a1905734673765656e.zip",
+    "archive_sha256": "7065ff98c255aaa85cf18ad1aa51c6bddca12ea8a13125d9d82fac8b6719c2c0",
+    "capsule_sha256": "961b18f3b6b075c2fce8f9d3166b100c28abb9d4abc53037bd2aba4a5b00269f",
+    "files": 1939,
+    "remote_calls": 0
+  },
+  "NodeLinux": {
+    "kind": "PUBLIC_LINUX_NODE_ARTIFACT_NOT_EXECUTED",
+    "url": "https://nodejs.org/dist/v24.21.0/node-v24.21.0-linux-x64.tar.xz",
+    "archive": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-host-offline-build-v01\\node-v24.21.0-linux-x64.tar.xz",
+    "size": 31890184,
+    "sha256": "fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6",
+    "node_binary_sha256": "7fde7b8afa198da66257f42ee2001d874c7355631e6d1579a5fb5ef1f246df4c",
+    "version": "24.21.0",
+    "execution": "PENDING_LINUX",
+    "public_checksum_manifest_sha256": "f410428039e2c922a14058df067a4482691c9304a5c01a75847f9f3f2d3307f6"
+  }
+}

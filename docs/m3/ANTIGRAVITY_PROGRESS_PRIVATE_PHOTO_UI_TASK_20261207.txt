@@ -1,0 +1,79 @@
+NOURA M3 — ANTIGRAVITY STANDALONE PRIVATE PHOTO PANEL — 2026-12-07
+MANUAL_USER_RELAY_ONLY. No automatic dispatch. No M3 acceptance claim.
+
+IMPORTANT:NEW integration checkout, NOT the frozen original C:/dev checkout.
+Workspace:C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch:feat/m3-completion-20261207
+Base HEAD:baa327057527ba9c3648e0a270e02e3f05b132f7
+Before edits:verify exact resolved repo/branch/HEAD, current Git status and every
+pin in PROGRESS_M3_PRIVATE_PHOTO_UI_SOURCE_PINS_20261207.json. Existing dirty
+M3 files/imported sources are caller-owned. Do not clean/stage/commit/push them.
+Stop/report drift; do not rebase hashes or switch to the original checkout.
+
+Role
+Antigravity owns Flutter presentation/widget tests. Codex owns business/domain,
+data/permissions/SDK/controller/contracts/app integration and review. User relays
+task and report. Read AGENTS.md, approved media decision and private-media UI API.
+
+EXACT allowlist:four NEW files only, all must be absent before this task
+1.lib/features/progress/presentation/widgets/progress_private_photo_panel.dart
+2.test/features/progress/progress_private_photo_panel_test.dart
+3.docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_REPORT_20261207.txt
+4.docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_REPORT_20261207.receipt.json
+No edits outside these4 files. Especially no domain/application/data, fixtures,
+existing ProgressLocalPanel, routes/providers/shell/main, shared widgets/theme,
+SQL, dependencies/lockfiles, Android/tooling, project status/decision/plan/board.
+
+Build
+Implement ProgressPrivatePhotoPanel with caller-owned controller exactly as API.
+Reuse existing shared visuals read-only. Show two explicit selected dates, ready
+images side by side when space permits and vertically on narrow screens. Keep
+original aspect ratio with safe contain fitting. No automatic nearest date or
+auto-load on mount/rebind/build; no visual-fidelity claim without reference proof.
+On local selection changes hide/evict old displayed images until frame IDs match
+the explicit pair. Image dates must come from frame.photo, not new dropdown values.
+Use controller state for busy/errors. Read state then bindingIdentity together;
+clear widget selection/owned image providers on every binding-token change,
+including same-owner/new-session with identical metadata. Also detach listeners
+on controller replacement/dispose. Never dispose borrowed controller.
+Follow frame cache/revocation rules in API. Retain owned MemoryImage references
+for eviction; unique cacheIdentity keys; gaplessPlayback=false; remove old images
+on expiry/lock/loading/error/switch. Never clear global image cache. UI callbacks
+must check mounted, observed controller AND binding token before touching local
+state after await. Prefer no independent UI busy flag over controller phase.
+Vietnamese semantics; minimum48px targets,320/390width,1.8text-scale, no overflow.
+Read-only notice; no active upload/delete/save and no Auth/Storage/file IO/network.
+
+Mandatory tests (Completer/fake async, no sleep, no real credentials/backend)
+- locked/unavailable/zero/one/same-day-only metadata states:0read calls, no Image.
+- valid explicit pair, reversed selection sorted by controller, synthetic JPEGs
+  decode and display with dated semantics; no metric/body inference text.
+- selected unknown/same ID/same-date/non-ready targets rejected through API;
+  no nearby-photo substitution or stale old pair after failed new selection.
+- loading prevents duplicate dispatch; pending Futures use single-frame pump.
+- A→B and same-owner new binding:selection/images clear immediately; stale A
+  completion/finally cannot render A or alter B loading/selection.
+- controller instance replacement and unmount detach without disposing caller;
+  late completion after unmount is harmless. Dispose test controllers in finally.
+- expiry/failed second read/timeout:remove both images, show safe error/expired
+  state, no automatic reload; explicit later retry uses fresh frame identities.
+- owned decoded-image providers evicted on replacement/expiry/unmount; an
+  unrelated pre-cached app image survives. No global cache.clear workaround.
+-320/390width,1.8text-scale,48px taps and semantics actions without overflow.
+Use read-only test/fixtures/progress_private_media_ui_v01.json for tiny color JPEGs.
+Synthetic fixtures are not evidence of real server normalization or photo privacy.
+
+Validation
+Format ONLY2 allowed Dart files; verify0format changes, flutter analyze --no-pub,
+flutter test --no-pub --reporter expanded --concurrency1 test/features/progress,
+git diff --check. Use --suppress-analytics/--no-version-check; no pub/dependency
+update, Auth/DEV/device run or environment opt-in. Preserve all old tests/pins.
+If tests fail, fix only allowlist source; report intermediate failures honestly.
+
+Return
+Report exact workspace/branch/HEAD; pre/post read-only pin match; exactly4output
+paths/SHA256; final commands/exitcodes/test counts/log paths; diff/allowlist audit
+and limitations. Receipt excludes itself from outputs_sha256; include its own
+hash in chat/report delivery. Do not claim real backend/Auth/Storage/native,
+TTL/cache at server, normalization, visual fidelity or M3/AC-P/S accepted.
+Codex will verify hashes, review behavior/regressions and integrate separately.

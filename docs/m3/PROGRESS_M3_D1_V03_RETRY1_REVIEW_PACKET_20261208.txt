@@ -1,0 +1,25 @@
+D1v03 RETRY1 — NEW RUN PACKAGE — 08/12/2026
+Owner already authorized preparing AND starting this new same-scope run after
+confirming both existing keys prepared/M2idle. No extra approval inferred from
+roadmap. New UUID/manifest/permit/claim, no reopening consumed predecessor.
+
+Same20slots:17read-only +2identical pinned SQL applies +1empty private bucket,
+Auth0/fixture0/object0/retry0. Same SQL names, exact bodies/catalog/body/freshness,
+full manual source review, nativefalse/versionunknown, safety/namespace/pending
+checks, DPAPI/HMAC/private-stdin/worker behavior. Gate staysfalse, config disabled.
+Only new package/controller/transport module bindings and predecessor proof gate.
+Predecessor v03 source8/package/offline receipt/result and27run files frozen.
+No monkey-patching old module globals, no old permit/claim/run reuse.
+
+Keys are already prepared; open prompt promptly after fresh3PRE/manual review.
+No extending5minute metadata freshness or30minute owner-start cap; stale=>STOP
+and allowed unused POST, no automatic re-query/retry. No creation/rotation/scope
+expansion for keys, Auth/logout/refresh, device, worker deployment or gate change.
+Terminal only holds two existing admin keys in RAM, no automatic requests.
+
+Future disabled infrastructure mutations remain exactly those in the unchanged
+v03 review packet (PROGRESS_M3_D1_V03_ACTIVATION_REVIEW_PACKET_20261208.txt).
+All its source/inventory/HTTPS/no-retry/postflight restrictions remain active.
+After offline tests/review pass, create fresh authorization under this request,
+read new metadata, then hidden input. No new user confirmation required for
+this identical approved scope. No mutations before corresponding fresh gates.

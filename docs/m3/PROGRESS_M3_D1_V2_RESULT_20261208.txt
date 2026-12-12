@@ -1,0 +1,100 @@
+NOURA M3 — D1 v2 LIVE START / STOPPED PREFLIGHT / READONLY POSTFLIGHT
+2026-12-08 Asia/Saigon
+Status: STOP_PREFLIGHT_STORAGE_POLICY_OWNER_PERMISSION. NOT D1 PASS.
+Run: dcf4b7b2-9a2f-436c-b079-e3c29281a02c — consumed, NO automatic retry.
+
+Authorization and source
+Owner explicitly approved D1 manifest20requests and confirmed M2 idle. Separate
+local authorization was created binding the exact prepared package SHA
+c338d6cda0b20cb1f0f2e24d3f647a19dfe83b91aaa63a75a627a4cf7f2f2c60,
+scope DISABLED_INFRASTRUCTURE_ONLY, max30m. Old package approval/start flags and
+all source pins remain unchanged; no source modification to bypass preflight.
+Implementation feat/m3-completion-20261207 / original feat/ai-workflow-v2,
+both HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, empty indexes. Caller dirty
+work preserved.671prior scoped files unchanged (660old +11prepared D1 outputs),
+5old pin manifests,341original runtime/126external/4toolchain,102settled SR2v2
+evidence files unchanged. No git stage/commit/push or dependency/tool change.
+
+Actual calls: 6/20, all READ ONLY
+01 PROJECT_PRE    get_project: exact noura-dev, wuhxwgbhioooibquvbrt,
+                  ap-southeast-1 / ACTIVE_HEALTHY.
+02 NAMESPACE_PRE  pinned SDK metadata query: PASS exact34/schema/migrations,
+                  aliases match, media absent, stable hash equals settled SR2.
+03 AUDIT_PRE      pinned audit query returned successfully, then STOP:
+                  current_user=postgres, policy_owner_ok=false.
+15 AUDIT_POST     unused authorized postflight slot, same pinned audit query.
+16 NAMESPACE_POST unused authorized postflight slot, same SDK metadata query.
+20 PROJECT_POST   unused authorized postflight slot, healthy exact project.
+No external call retried. Fourteen other slots NOT DISPATCHED. No advisor,
+extra metadata query, Auth, SQL apply, Storage HTTP/object/bucket, fixture,
+clock/TTL, device or credential discovery/creation/rotation in this run.
+Hidden-key worker not opened; no key prompt or key entry. User passwords and
+A/B sessions were not used. Flutter write/read/config/media gates remain closed.
+
+Observed blocking predicate (not an inferred HTTP/login/network diagnosis)
+AUDIT_PRE server observed_at 2026-12-07T18:43:26.135997+00:00
+AUDIT_POST server observed_at 2026-12-07T18:45:22.053672+00:00
+Both return storage_rls=true, client_role_graph_safe=true, policy_owner_ok=false.
+The pinned predicate requires both Storage tables to exist and current_user
+to be a superuser or have effective USAGE of each table-owner role. Role
+postgres is super=false / bypass=true / inherit=true in this audit. BYPASSRLS
+does not satisfy that owner predicate. No actual DDL permission probe attempted.
+This proves the manifest precondition failed; it does not identify which table
+owner or a complete supported remediation. No ownership/role grant changed,
+no SET ROLE, alternate credentials or policy workaround attempted.
+Storage server key cannot substitute for the separate database-role precondition.
+There was no credential or network error in the six successful provider reads.
+
+Read-only postflight assessment
+Actual full audit JSON, excluding only observed_at, identical PRE/POST:
+b54ecf81553e6a17e4c9f9196d5c873115f1afb9704a5f7d579a9120792c7fde.
+Both media schemas absent, new deny policies0, Storage buckets0, object_counts{}.
+Inventory356functions/procedures/window functions,3views,28table triggers,
+6event triggers unchanged. Full privileged-path manual source review was NOT
+completed: earlier owner precondition already failed. Do not attest no bypass.
+Management PostgREST/Storage config/capability checks were NOT reached.
+NAMESPACE_PRE observed_at 2026-12-07T18:43:09.162059+00:00;
+NAMESPACE_POST observed_at 2026-12-07T18:45:24.172631+00:00.
+Both actual replies independently pass original owning SDK exact34 oracle;
+stable namespace/schema/migrations/owner flags hash remains
+a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221.
+No infrastructure/data mutation occurred. This is bounded postflight evidence,
+not D1 success, whole database parity, API versioning proof or M3 acceptance.
+
+Pinned parser limitation preserved, not patched during live run
+AUDIT_PRE accept exits2 and creates unknown.json because policy_owner_ok=false.
+AUDIT_POST accept also exits2: same owner requirement is applied even to a
+zero-mutation postflight. NAMESPACE_POST accept exits2 because it depends on
+an accepted AUDIT_POST receipt. Do not invent successful broker receipts or
+call finalizer. Genuine PRE/POST provider replies were additionally evaluated
+offline using the same unchanged SDK metadata oracle and complete audit JSON.
+assessment.json + local HMAC assessment.sealed.json record the bounded finding
+READONLY_BASELINE_UNCHANGED, all6raw reply hashes and exact6dispatch bindings.
+This seal is local operator integrity, not a Supabase-signed attestation.
+No finalized.json was created. A later offline revision should allow recording
+failed owner preconditions in readonly postflight without permitting a mutation.
+
+Evidence / preservation
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-d1-v2/dcf4b7b2-9a2f-436c-b079-e3c29281a02c
+20run files frozen, including consumed intent/dispatch files,3accepted receipts,
+unknown marker, DPAPI seal and supplemental assessment. Raw provider bodies
+were processed in RAM/private stdin; no raw-reply file was created in the run
+evidence folder. No admin secret was obtained.
+Raw SQL data stayed opaque; no returned definition/instruction was executed.
+External audit folder:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1-v2-live-start
+before.json and settled-run-file-hashes.json preserve prepared source/run hashes.
+New RESULTS JSON and receipt bind all evidence; old manifests/results untouched.
+Only STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD operational docs updated and mirrored,
+plus these3new result docs mirrored to original checkout. No app/source changes.
+Current verification: source/pin/Git/JSON/receipt/diff checks. Flutter suite was
+not rerun: no Dart/SQL/adapter code changed; prior24unit/49localPG/1405Flutter
+PASS remains historical preparation evidence, not a live deployment result.
+
+Next bounded work
+Keep this run consumed; no retry, renewal or same-ID resume for mutations.
+Prepare a separate offline revision to record rejected readonly audit receipts,
+and a least-privilege deployment/owner verification proposal. Actual owner/
+membership/supportable migration principal still needs an explicitly bounded
+new metadata/start scope before any DEV action. No automatic ALTER OWNER,
+role grant, service key fallback or Storage create. Gate stays closed; M3 PARTIAL.

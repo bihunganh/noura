@@ -1,0 +1,129 @@
+NOURA M3 — PHƯƠNG ÁN HOST ĐỂ CHỦ DỰ ÁN DUYỆT — 10/12/2026
+DESIGN_REVIEW_READY; NOT AN EXECUTION/DEPLOYMENT APPROVAL.
+
+Hướng host đã chọn; chi tiết triển khai CHƯA được duyệt
+Owner trả lời: "Chưa có host; dùng phương án đề xuất". Dùng hướng Linux VM
+làm baseline thiết kế. Câu trả lời chưa cấp quyền mua/provision, triển khai,
+đổi quyền DB hoặc lưu secret; vendor/region/budget vẫn cần chốt.
+Một VM Linux x86_64 chạy Node service và Python normalizer cùng máy; Ubuntu
+24.04 LTS là baseline đề xuất. Supabase Edge chỉ chuyển tiếp sáu route public
+đã có, giữ verify_jwt=true và URL noura-dev /functions/v1/progress-media.
+Gateway và erasure worker chạy hai process/OS identity/pool riêng trên VM.
+Không Kubernetes/Redis/new queue; dùng DB hiện có cho admission chung và đọc
+job xóa hiện có. Không mua/tạo VM, tài khoản, domain hoặc secret trong lượt này.
+
+Sơ đồ đề xuất
+Android -> noura-dev Edge relay -> HTTPS ingress VM -> Node gateway -> Auth/
+Storage HTTPS và private DB TLS. Gateway -> Python child qua pipe RAM.
+Internal worker -> job metadata đã tombstone -> fenced erasure -> absence proof.
+Worker không có route HTTP public; gateway không có quyền complete erasure.
+
+Vì sao chưa thể deploy nguyên factory hiện tại
+Node service hiện dùng child_process/Python; worker yêu cầu512MiB process bound.
+Hosted Edge có256MB memory/2s CPU theo tài liệu hiện hành, không phải môi trường
+decoder này. Không giả Windows codec đã chạy trên Edge/Linux.
+Capsule hiện tại còn ghim Python/Pillow Windows và PIL_root tuyệt đối trong
+profile người phát triển. Kể cả VM Windows mới cũng cần capsule đúng host mới;
+không đổi path/hash trong capsule20261207 để làm nó khớp. Linux cần capsule
+mới: cùng chính sách decode/strip/quality/limits, pin ABI/binaries/lock/buildhash,
+test trên đúng OS. Old capsule/source/pins/receipt giữ nguyên.
+
+So sánh lựa chọn
+- Linux VM + Edge relay (đề xuất): cùng source logic Node/Python, có process
+  isolation POSIX, một host cho gateway/codec/worker; phải kiểm capsule Linux,
+  TLS/driver, ingress/admission/job source trước live. Không có HA/SLA tự động.
+- VM Windows + Edge relay (phương án nếu owner đã có host phù hợp): có thể dùng
+  cùng phiên bản/binary codec đã kiểm nhưng không mặc nhiên cùng đường dẫn,
+  user profile hay Job Object behavior. Vẫn phải làm capsule/host proof mới.
+- Chỉ Edge: chưa phù hợp decoder hiện tại; chuyển sang WASM/remote decoder là
+  thêm implementation chưa có, không phải lối tắt được duyệt.
+- PC phát triển/tunnel tạm: không dùng làm mặc định dịch vụ triển khai; phụ
+  thuộc sleep/network/user session và không phải bằng chứng vận hành ổn định.
+
+Kích thước ban đầu chỉ là đề xuất cần đo
+2vCPU/4GiB RAM, một decoder đồng thời (512MiB/child,15s deadline), tối đa4 logical
+media requests toàn hệ thống và2/owner dùng chung mọi nhãn thao tác; decoder
+slot là hạn bổ sung, không một pool mới lách global count. Worker cũng tính vào
+global/owner. Rate12logical requests/owner/phút là giá trị khởi đầu cần test.
+Không process-local substitute: lease/rate được kiểm atomic trong DB, không
+auto-settle writer khi lease hết. Chưa hứa throughput/chi phí/24hSLA.
+Vùng VM phải gần/cùng vùng noura-dev theo metadata được phép ở bước sau; chưa
+đọc DEV để đoán region. Vendor/domain/budget/host hiện có chưa được xác nhận.
+Tham chiếu ngân sách: DigitalOcean Basic Regular2vCPU/4GiB niêm yết24USD/tháng
+ngày tra10/12, có region SGP1. Đây chỉ là ứng viên/báo giá public, chưa chọn
+vendor/region hoặc duyệt chi; chưa gồm thuế/domain/egress/chi phí Supabase khác.
+
+Giữ origin và auth
+Edge chỉ nhận POST đúng read/grant/upload/reconcile/delete/delete-status,
+không query/redirect/arbitrary upstream. Giữ bearer người dùng và protocol
+headers; không decode JWT rồi coi là principal. Platform verify_jwt không
+thay getUser + live SQL actor/session/profile checks đã có. Không hạ verify_jwt
+để chữa401. Không dùng API secret làm user bearer.
+VM không tin Host/X-Forwarded-* từ client để cấp quyền: entrypoint ánh xạ exact
+path sang canonical origin hằng của service sau kiểm ingress. Relay->VM có
+HTTPS xác thực chứng chỉ; VM tự kiểm bearer bằng Auth và live SQL như trước.
+Phiên DEV hữu hạn không thêm relay shared-secret/secret-store vào đường găng.
+Chỉ6gateway routes có thể public ở VM; gọi trực tiếp VM vẫn phải qua cùng
+Auth/SQL/shared admission/ingress, không có trusted-forwarded-principal bypass.
+Địa chỉ VM không là bí mật hay authority. Không proxy worker route. Đây vẫn là
+gateway có xác thực, không public Storage hoặc phát URL Storage trực tiếp.
+Giới hạn body10MiB/JSON4KiB, no-store, không proxy buffer/temp-file/cache gốc.
+Thời gian relay nằm trong budget; không làm mới capability/read TTL hoặc retry
+request đã dispatch. Cần test stream cancellation, upload limit và error redaction.
+Host phải chặn core dump/swap cho service, proxy body spill và image/token
+trong access/error tracing; không coi RAM-only ở code là proof OS không ghi
+pagefile. Không service chạy root/admin; code/capsule read-only. Resource và
+child-secret isolation phải thử trên host đích, thiếu thì không bật nhận ảnh.
+
+DB TLS và quyền — xem HOST_TLS_CONTRACT
+Ưu tiên direct DB khi VM có IPv6; nếu IPv4-only dùng session pooler theo Connect
+metadata chính thức. Không tự bật IPv4 add-on hoặc đổi pooler/network policy.
+Driver pg dùng typed fields và CA/hostname verification, không đưa URL mật khẩu
+vào artifact. Không dùng postgres/password quản trị hoặc Management PAT cho app.
+Bridge hiện SET LOCAL ROLE service_role; chỉ cho login SET ROLE service_role sẽ
+vẫn là quyền rộng, không được quảng bá là least privilege.
+Đề xuất addon riêng: hai DB roles gateway/worker không BYPASSRLS và chỉ API cần
+thiết; sửa helper allowlist/bridge role binding bằng thay đổi mới có review/test.
+Đây là thay đổi quyền cần duyệt riêng, chưa author/apply SQL, không sửa D2 bundle.
+
+Secrets — ưu tiên phiên DEV hữu hạn, RAM-only
+Đề xuất owner nhập kín credentials vào foreground service session đãbound trên
+VM, chỉ RAM; không .env/argv/chat/repo/log/systemd EnvironmentFile. Edge chỉ
+chuyển bearer, không giữ DB/Storage/relay secret. VM gateway/worker giữ exact
+DB-role credential và noura-dev Storage secret trong process riêng khi được
+phép. Restart/crash/mất SSH session làm gate đóng; không auto-start/retry/reset
+key hoặc hứa24hSLA. Chỉ start/key ở lượt H3 có scope và console đã review;
+H2 disabled-install không cần nhập key. Đây là thiết kế vận hành cần duyệt,
+chưa mở terminal/key reader. Python child whitelist không có provider secret.
+Secret manager/IAM và unattended restart là tùy chọn sau DEV, chưa chọn backend
+hay duyệt cơ chế persistence mới, không đưa vào critical path của M3.
+Storage sb_secret là privileged project credential; giới hạn URL trong code
+không biến key thành bucket-scoped capability. Không tuyên bố rủi ro này đã mất.
+Hai key D2 cũ không thay DB credential/CA; không yêu cầu nhập key lúc chuẩn bị.
+
+Phần đã duyệt giữ nguyên
+Nghiệp vụ phase/day, PH01–PH08, closed gates, no public Storage/private schema,
+confirmation/idempotency/pending, proof trước xóa hoàn tất, owner/session guards.
+D2 CLOSED/VERIFIED_DISABLED và historical receipts không đổi. M3 PARTIAL.
+
+Owner cần duyệt gì ở gói này
+1) Hướng Linux VM được dùng theo trả lời owner. Chi tiết Edge relay/VM sizing,
+   vendor/region/budget cần chốt trong thiết kế; chưa có quyền mua/provision.
+2) Duyệt XÂY OFFLINE connector TLS, capsule đúng OS, ingress/admission/job source
+   và addon role/API riêng theo hợp đồng. Không cấp membership service_role rộng.
+3) Chốt phiên DEV hữu hạn/RAM-only như đề xuất; chưa nhập/store key thật. Chưa
+   duyệt secret manager, auto-restart hoặc vận hành ngoài phiên được cấp.
+Duyệt thiết kế/offline KHÔNG phải duyệt live: sau khi artifact/SQL/lock/capsule
+đã có bytes và review mới đóng một manifest disabled-deploy post-D2 cụ thể,
+với host IDs, hashes, số request, pre/postflight và approval riêng. Không xin
+duyệt một run còn thiếu host/driver/SQL. Activation/Auth/object/device tách sau.
+
+Nguồn công khai đã đối chiếu, không đọc project
+https://supabase.com/docs/guides/functions/limits.md
+https://supabase.com/docs/guides/functions/auth.md
+https://supabase.com/docs/guides/functions/auth-headers.md
+https://supabase.com/docs/guides/database/connecting-to-postgres.md
+https://supabase.com/docs/guides/database/postgres/roles.md
+https://ubuntu.com/about/release-cycle
+https://www.digitalocean.com/pricing/droplets
+https://docs.digitalocean.com/platform/regional-availability/

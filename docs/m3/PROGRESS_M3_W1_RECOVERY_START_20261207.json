@@ -1,0 +1,14 @@
+{
+  "purpose": "M3_W1_RECOVERY_OWNER_ONE_SHOT_START",
+  "recorded_at": "2026-12-07T03:05:34.925705+00:00",
+  "run_id": "20b17311-ce0a-41fd-a191-d0cf317d15ce",
+  "parent_run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286",
+  "scope_sha256": "aaf6913aab7729f81b2e070f53cc482c711002e707cce9935a784a25da0cdfb4",
+  "owner_statement": "Duyệt bắt đầu lượt phục hồi W16 và D01/D02 theo manifest. M2 vẫn idle; kiểm tra metadata mới và mở terminal để tôi nhập credentials kín đúng A/B M2. Giữ gate Flutter đóng, không tạo Storage.",
+  "auth_start_approved": true,
+  "m2_idle_confirmed": true,
+  "scope_and_retention": "APPROVED_31_REQUESTS_SAME5KEYS_EXACT25_TO34",
+  "flutter_write_gate": false,
+  "storage_allowed": false,
+  "automatic_retry_allowed": false
+}

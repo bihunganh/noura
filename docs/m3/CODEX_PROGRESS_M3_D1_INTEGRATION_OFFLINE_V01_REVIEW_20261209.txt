@@ -1,0 +1,79 @@
+NOURA M3 D1 INTEGRATION OFFLINE V01 — REVIEW TÁC GIẢ — 09/12/2026
+
+VERDICT: PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS
+Codex review chính thay đổi của mình. Không phải independent/non-author review,
+DEV deployment, native Flutter hay whole-M3 acceptance. M3 PARTIAL; gate đóng.
+
+PHẠM VI VÀ NGUỒN
+Giữ867 source lịch sử,260 external files,341 original runtime files; bao gồm gói
+readonly fix V01 và D1v06 đã chốt. Không sửa/repin/restore hoặc reuse claim/grant.
+Chỉ thêm5 file code/test +contract/manifest/capsule/report/results/review/receipt;
+4rolling docs nhận checkpoint. Không thay Dart/SQL/dependencies/toolchain.
+
+REVIEW TÍCH HỢP
+- Manifest20 slot là OFFLINE proposal, actual DEV budget0, start/key/live=false.
+  17read+2SQL+1emptybucket là tham chiếu thiết kế cũ, không là quyền thực thi.
+  Tách hash mới của query/descriptor khỏi hash D1v06; không sửa manifest cũ.
+- Session nối actual readonly observer với MCP codec/recorder. Một pending response,
+  exact run/slot/request/sequence/length/digest/HMAC; JSON strict, bounded RAM;
+  clear buffer cả khi iterator frame lỗi. SQL result/untrusted text chỉ là dữ liệu.
+  Record failure không overwrite/replay. Project facts chỉ persist allowlist.
+- Inventory review đối chiếu full identity/digest trước config; READY đối chiếu
+  inventory/invariants/catalog executor. Các precondition storageRLS/client graph
+  không đạt thì dừng normal. policy_owner_ok=false vẫn false; không alias role.
+- Ba mutation bị chặn vô điều kiện trước reserve/dispatch. Không có execute API,
+  transport callback, key reader, collection grant hay worker nào trong Session.
+  Normal stop -> POST có thứ tự; POST lỗi không chặn các POST còn lại. Namespace
+  stage chỉ từ AUDIT_POST hợp lệ; không đoán stage khi audit bị từ chối.
+  POST thiếu PRE là NO_PRE_BASELINE, HTTP400 không phải bucket absent.
+- Final sealed readback chỉ cho temp SYNTHETIC root, exclusive, không resume.
+  HMAC synthetic kiểm corruption trong test, không chứng minh provider/authority.
+  Không tuyên bố đã có durable live per-slot receipt trước ACK.
+
+REVIEW LAUNCHER / WINDOWS
+- Allowlist không phân biệt casing, giữ SystemDrive/ProgramData/SystemRoot;
+  missing drive chỉ suy từ SystemRoot tuyệt đối. Reject mâu thuẫn root/drive,
+  duplicate casing, required path chưa mở rộng và control character trước spawn.
+  Không sửa parent os.environ/registry/home/clock/TTL; bỏ credential/proxy/Python
+  injection variables. PSModulePath chỉ module hệ thống của Windows PowerShell.
+- Probe hai hop dùng executable tuyệt đối, NoProfile/NonInteractive/hidden,
+  cwd temp riêng, stdin null; không private console/key input/provider output.
+  Child được bounded wait/cleanup bằng owned Process handle, không kill theo tên
+  hay PID rộng. Start ticks giữ nguyên chuỗi. Intent/root/nonce/wrapper SHA và
+  actual executable kiểm chéo. Result chỉ OS metadata; không secret hay raw audit.
+- Test thực tế hai trường hợp explicit/derived SystemDrive:4 process PowerShell
+  thành công trong2probe, đều exit0 và expansion cache path đã mở rộng đúng.
+  Không sinh file mới dưới literal %SystemDrive% trong repo. Các thư mục rỗng cũ
+  được giữ; không xóa hoặc khôi phục chúng. Không suy ra OS không ghi system cache.
+- Lỗi trung gian: new-tests-first 26PASS/1ERROR ở native probe. Diagnostic mới
+  chỉ ra pha SOURCE; Get-FileHash trả CommandNotFoundException trong môi trường
+  child. Không đổ lỗi network/credentials, không bypass source check. Wrapper mới
+  dùng .NET SHA256 và module path hệ thống; new-tests-second27/27PASS. Log/capsule
+  draft/safe diagnostic của lỗi được giữ, không sửa bằng chứng D1v06.
+
+KIỂM CHỨNG HIỆN TẠI
+27/27 new tests PASS =18 integration +9 environment/Windows;0skip.
+28/28 frozen readonly unit tests PASS (không chạy lại PG fixture tại evidence cũ).
+51/51 frozen D1v06 adapter/launcher/controller PASS; không patch các suite này.
+Hai smoke offline sealed readback PASS:14 observation với write bị chặn và8
+observation ở nhánh namespace-stop/POST; cả hai6POST và deployment_pass=false.
+Actual CLI --check qua hidden Python process PASS, không key/network/live mode.
+Format290/0changed, analyze0issues,Flutter1405PASS/25SKIP,WebPASS. Font warning
+CupertinoIcons còn nguyên; không nâng dependency hoặc sửa UI ngoài phạm vi.
+867/260/341 hash/inventory và Git2repo xác minh trước/sau; diff --check PASS.
+
+ĐỐI CHIẾU QUYỀN THỰC THI, KHÔNG NÂNG QUYỀN
+Đã đọc offline code MCP0.21.0 đang cài, bind hash file vào capsule mới. Adapter
+executeSql đi database/query; applyMigration đi database/migrations và không trả
+result migration. Không có cơ sở từ code client để kết luận runtime DB executor
+hoặc DDL permission của DEV. Không chạy endpoint, không GRANT/đổi scope để thử.
+Thông tin project trong manifest là expected, không fresh metadata DEV.
+
+GIỚI HẠN VÀ BƯỚC SAU ĐỀ XUẤT
+0DEV/Auth/key input/token elevation/hosted SQL/Storage/fixture/object trong lượt.
+Không start/retry D1v06. Chưa real credential-worker integration, runtime fresh
+authority handshake, live durable per-slot before-ACK hoặc migration executor
+binding. Chưa visual private-console/key-entry/native app test. Fix environment
+đã được chứng minh trong component/probe mới; frozen launcher vẫn nguyên hash,
+không được dùng tiếp claim cũ. Chuẩn bị operational version riêng nếu owner chọn
+tiếp tục; không tự coi manifest offline này là gói được duyệt start.

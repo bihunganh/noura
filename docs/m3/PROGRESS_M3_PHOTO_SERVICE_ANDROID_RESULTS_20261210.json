@@ -1,0 +1,234 @@
+{
+  "kind": "M3_PHOTO_SERVICE_ANDROID_OFFLINE_RESULTS",
+  "at_utc": "2026-12-10T07:50:17.658272+00:00",
+  "status": "LOCAL_INTEGRATION_PASS_NOT_DEPLOYED_NOT_ANDROID_ACCEPTED",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "P2_dispositions": {
+    "preview_timer": {
+      "before": "CÒN LỖI",
+      "action": "FIXED_THIS_SLICE",
+      "regression_before": {
+        "pass": 3,
+        "fail": 3
+      },
+      "regression_after": {
+        "pass": 6,
+        "fail": 0
+      },
+      "combined_controller_after": 22,
+      "source": "lib/features/progress/application/progress_photo_entry_controller.dart:336"
+    },
+    "SQL_NULL": {
+      "before": "CÒN LỖI",
+      "action": "FIXED_THIS_SLICE",
+      "regression_before": {
+        "pass": 7,
+        "fail": 2
+      },
+      "regression_after": {
+        "pass": 9,
+        "fail": 0
+      },
+      "combined_private_RPC_after": 31,
+      "source": "supabase/proposals/progress_media_private_rpc.mjs:110"
+    }
+  },
+  "review_comparison": {
+    "review_path": "C:\\Users\\naru miner\\Documents\\NOURA-review-D2-20261210-1796887195254\\REVIEW_M3_D2.txt",
+    "review_sha256": "9fd681cd28a3d18d073fc568a44d4a7f3712f4aac50cd4adc2a3bb27b4d364a4",
+    "findings": [
+      {
+        "path": "lib/features/progress/application/progress_photo_entry_controller.dart",
+        "review_snapshot_sha256": "dd6e5b256f0ade56e20e815ed43cb93e6f3651b585bec1acf7649f66b851ebcf",
+        "matched_before_this_fix": true,
+        "after_sha256": "6c3be84aaa308810d1ca851a403a5f6f68a779403c9479bee3a22a1b0af2099e"
+      },
+      {
+        "path": "supabase/proposals/progress_media_private_rpc.mjs",
+        "review_snapshot_sha256": "0a62b8ff5cf14557ce7ce43fd5a24d2e9c40da4ba96f71d066e1ca80412a6471",
+        "matched_before_this_fix": true,
+        "after_sha256": "9252676d89245a50edce06bce3564ea749e05e62910e0544fe2559f6ff55d029"
+      }
+    ]
+  },
+  "validation": {
+    "mandatory": [
+      {
+        "name": "format",
+        "command": [
+          "C:/flutter/bin/dart.bat",
+          "--suppress-analytics",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "started_at_utc": "2026-12-10T07:42:16.613497+00:00",
+        "finished_at_utc": "2026-12-10T07:42:19.572118+00:00",
+        "exit": 0
+      },
+      {
+        "name": "analyze",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "analyze",
+          "--no-pub"
+        ],
+        "started_at_utc": "2026-12-10T07:42:19.573282+00:00",
+        "finished_at_utc": "2026-12-10T07:42:29.871141+00:00",
+        "exit": 0
+      },
+      {
+        "name": "flutter-full",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded",
+          "--concurrency=2"
+        ],
+        "started_at_utc": "2026-12-10T07:42:29.872277+00:00",
+        "finished_at_utc": "2026-12-10T07:45:55.339642+00:00",
+        "exit": 0
+      },
+      {
+        "name": "web-build",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "started_at_utc": "2026-12-10T07:45:55.340694+00:00",
+        "finished_at_utc": "2026-12-10T07:46:56.035877+00:00",
+        "exit": 0
+      }
+    ],
+    "backend": [
+      {
+        "name": "node-all-media",
+        "command": [
+          "node",
+          "--test",
+          "tools/progress_runtime/test_progress_media_artifact_ports.mjs",
+          "tools/progress_runtime/test_progress_media_grant_core_v01.mjs",
+          "tools/progress_runtime/test_progress_media_host.mjs",
+          "tools/progress_runtime/test_progress_media_private_rpc.mjs",
+          "tools/progress_runtime/test_progress_media_read_core_v01.mjs",
+          "tools/progress_runtime/test_progress_media_server_adapters_v01.mjs",
+          "tools/progress_runtime/test_progress_photo_delete_http.mjs",
+          "tools/progress_runtime/test_progress_photo_erasure.mjs",
+          "tools/progress_runtime/test_progress_photo_service.mjs",
+          "tools/progress_runtime/test_progress_photo_upload_core.mjs",
+          "tools/progress_runtime/test_progress_photo_upload_http.mjs",
+          "tools/progress_runtime/test_progress_photo_write_server.mjs",
+          "tools/progress_runtime/test_progress_private_rpc_delete_status_review.mjs"
+        ],
+        "started_at_utc": "2026-12-10T07:42:38.165914+00:00",
+        "finished_at_utc": "2026-12-10T07:42:42.497454+00:00",
+        "exit": 0
+      },
+      {
+        "name": "local-pg-flow",
+        "command": [
+          "python",
+          "-B",
+          "tools/progress_runtime/test_photo_service_postgres.py"
+        ],
+        "started_at_utc": "2026-12-10T07:42:42.499313+00:00",
+        "finished_at_utc": "2026-12-10T07:42:57.418549+00:00",
+        "exit": 0
+      }
+    ],
+    "format_files": 343,
+    "format_changed": 0,
+    "analyze_issues": 0,
+    "Flutter_pass": 1674,
+    "Flutter_skip": 25,
+    "Flutter_fail": 0,
+    "Node_pass": 334,
+    "Node_fail": 0,
+    "local_PG_checks": 24,
+    "local_PG_version": "17.12",
+    "synthetic_Auth_RAM_Storage": true,
+    "pinned_Windows_codec_exercised": true,
+    "git_diff_check_exit": 0,
+    "one_final_full_Flutter_run_on_final_source": true,
+    "Web_build_warnings": [
+      "font asset/MaterialIcons diagnostics",
+      "Wasm dry-run diagnostics"
+    ],
+    "final_source_inputs_verified": 1408
+  },
+  "production_sources": {
+    "added": [
+      "supabase/proposals/progress_media_private_rpc.mjs",
+      "supabase/proposals/progress_photo_service.mjs",
+      "tools/progress_runtime/test_progress_media_private_rpc.mjs",
+      "tools/progress_runtime/test_progress_photo_service.mjs",
+      "tools/progress_runtime/test_photo_service_postgres.py",
+      "tools/progress_runtime/test_photo_service_postgres_flow.mjs",
+      "tools/progress_runtime/test_progress_private_rpc_delete_status_review.mjs",
+      "lib/features/progress/application/progress_android_photo_providers.dart",
+      "test/features/progress/progress_android_photo_providers_test.dart",
+      "test/features/progress/progress_photo_entry_deadline_review_test.dart"
+    ],
+    "modified_historical": [
+      "lib/features/progress/application/progress_photo_entry_controller.dart"
+    ]
+  },
+  "D2_replayed": false,
+  "hosted_calls": 0,
+  "real_Auth_calls": 0,
+  "DEV_fixture_object_writes": 0,
+  "private_key_input": false,
+  "device_ADB_install_run": false,
+  "production_gate_opened": false,
+  "synthetic_test_runtime_enabled_only_inside_disposable_local_PG": true,
+  "candidate_APK_built": false,
+  "candidate_APK_sha256": null,
+  "ordinary_main_Gradle_UI_native_modified": false,
+  "M3_accepted": false,
+  "Android_AC_accepted": false,
+  "pending_blockers": [
+    "Actual host/OS/routing for fixed Supabase function URL",
+    "Real TLS DB connector and scoped authority",
+    "Shared pre-Auth ingress/admission and internal erasure job source",
+    "Real provider authority/never-versioned strong-unmasked read contract",
+    "Isolated UI Android entry/package/config/activation scope and exact APK",
+    "Separate Auth A/B/anon fixture/object and identified device install/run/restart scopes"
+  ],
+  "Review_handoff": "Reuse noura-m3-review-source-v1 saved owner/range/revision/metrics/delta and selected photo id/date/version; null/empty when missing; atomic_with_other_domains=false",
+  "preservation": {
+    "old_inputs": 1398,
+    "unchanged_old_inputs": 1397,
+    "explicit_controller_transition": {
+      "lib/features/progress/application/progress_photo_entry_controller.dart": {
+        "before": "dd6e5b256f0ade56e20e815ed43cb93e6f3651b585bec1acf7649f66b851ebcf",
+        "after": "6c3be84aaa308810d1ca851a403a5f6f68a779403c9479bee3a22a1b0af2099e"
+      }
+    },
+    "prior_D2_evidence_files_unchanged": 73,
+    "external_maps_unchanged": {
+      "external_sha256": 522,
+      "reference_sha256": 214,
+      "original_runtime_sha256": 341
+    },
+    "old_pins_receipts_claims_rewritten": false
+  },
+  "deadlines": {
+    "M3_20261210": "HIGH_RISK_NOT_COMPLETE",
+    "core_app": "2026-12-15",
+    "acceptance_date_forecast": "NOT_JUSTIFIED"
+  },
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline"
+}

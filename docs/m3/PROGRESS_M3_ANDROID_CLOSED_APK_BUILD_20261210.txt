@@ -1,0 +1,96 @@
+NOURA M3 — CLOSED ANDROID APK C0 BUILD / INSPECTION — 10/12/2026
+Status: CLOSED_APK_PACKAGING_VERIFIED / ANDROID_RUNTIME_NOT_RUN / M3 PARTIAL.
+Owner authorization: build+inspect offline only. No live/backend/device authority.
+Author review; no independent reviewer or device witness.
+
+1. EXACT ARTIFACT — ACCEPTED FOR PACKAGING ONLY
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261210-m3-candidate-apk-offline\artifacts\noura-progress-m3-5002-x86_64-closed-r2.apk
+SHA256 bf64cbca7160773ae8993f7fdb74cac6433d8fb99389fb70f94f1ac9a0eadbc8
+Bytes 111153430 (~106.00 MiB)
+Package com.example.noura.progressm3candidate / versionCode5002 / versionName1.0
+Debug / MainActivity / minSdk28 / targetSdk36 / engine ABI x86_64.
+Plugin native libraries include ARM64/ARMv7; engine does NOT, so do not claim this
+APK supports an ARM64 phone. Device binding remains null. Signature verifies.
+Certificate SHA256 c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2
+Actual manifest: INTERNET + package signature-only DYNAMIC_RECEIVER permission;
+no gallery/camera/mic/location/storage-manager permission. Backup/fullBackupContent
+false; cleartext false; cloud-backup and device-transfer each exclude all5domains.
+Inspector also checked required libflutter.so and obvious credential-like assets.
+Asset-name inspection cannot prove absence of every secret in compiled code.
+
+All five Dart compile defines explicitly false: START_AUTH,READ,WRITE,NATIVE,
+QA_PROBES under NOURA_PROGRESS_CANDIDATE_. Native Gradle opt-in false and generated
+BuildConfig.PROGRESS_PHOTO_NATIVE_ENABLED=false. No runtime Supabase URL/key/account config
+was supplied/read; public config binding null. Source bootstrap returns before SDK
+startup when closed or unconfigured, but no launch/UI behavior was observed here.
+Read/write/native/QA/backend activation and canCommit were never opened.
+Manifest/binary inspection alone does not prove Dart flags: exact source hashes,
+command/defines and generated BuildConfig are bound in this receipt.
+
+2. MINIMUM FIXES / FAILED EVIDENCE PRESERVED
+- android/app/src/progressCandidate/AndroidManifest.xml: explicitly add INTERNET.
+  Candidate debug manifest replaces Flutter default debug source-set manifest,
+  which otherwise supplies that permission. Normal app manifest unchanged.
+- tools/progress_runtime/progress_candidate_apk.py: accept actual build-tools36
+  minSdkVersion label (and legacy sdkVersion), reject duplicate/ambiguous values;
+  normalize exact Android namespace URI before original boolean safety checks.
+- tools/progress_runtime/test_progress_candidate_apk.py: 2 narrow regressions,
+  fail-before/pass-after, all original guards retained (10PASS final).
+APK1 compiled successfully but is REJECTED (missing INTERNET), not a usable QA
+candidate. Original bytes/logs retained. Original inspector first stopped MIN_SDK
+because of old parser assumptions, not an actual minSdk defect; corrected parser
+then rejected INTERNET as intended. Do not rehabilitate APK1 or transfer its pass.
+APK1 SHA256 adbab2d60085235cb3a095b08ba3d7ba870b4d3f7203b00e89854aefe56feeec
+
+Initial command ./gradlew.bat was absent in checkout: no Gradle/task/build ran.
+Used already installed exact Gradle9.1 distribution, no wrapper/tool download.
+A rebuild command was mistakenly launched at repo root; Gradle stopped before tasks
+in3s. Corrected invocation adds explicit --project-dir and correct cwd. Logs/stop
+records retained. Total3 Gradle invocations:2 actual successful APK builds and1
+wrong-directory admission failure, plus1 pre-Gradle missing-launcher stop.
+First actual build4m34s/144tasks; final1m32s/144tasks. No unknown outcome/replay.
+
+3. ACTUAL COMMAND / RESOURCE AND VALIDATION
+Exact final argv/environment-process-only in external build-command-r2-project.json:
+Gradle --offline --no-daemon --max-workers=1; heap2G/metaspace1G/codecache128m;
+Kotlin compiler in-process; :app:assembleDebug; progressCandidate=true;
+progressCandidateNative=false; target lib/main_progress_candidate.dart;
+target-platform android-x64; five explicit false defines. Installed JDK/SDK only.
+No restart/WSL/Docker/VM, global Gradle/RAM/OS/tool/dependency change or app install.
+Kotlin and Java native app sources compiled successfully. Existing plugin Kotlin/
+AGP/namespace deprecations and picker unnecessary-safe-call warning remain; no
+upgrade/refactor to suppress them. Source changed only in the3 minimum files above.
+
+Fresh validation after fixes:
+- python -m unittest discover -s tools/progress_runtime -p test_progress_candidate_apk.py -v:10PASS.
+- real APK inspector via existing aapt2 + apksigner: PASS_PACKAGING_ONLY_NOT_RUNTIME.
+- flutter test --no-pub --reporter expanded:1727PASS/25SKIP/0FAIL.
+- flutter analyze --no-pub:0issues.
+- dart format --output=none --set-exit-if-changed .: FAILED_GENERATED_WINDOWS_PATH.
+  Directory listing hit too-deep build/integration_test/.transforms path. Did not
+  delete generated build/history, change Windows policy or hide the failure.
+- same formatter on integration_test lib test tools:355files/0changed/PASS.
+- flutter build web --no-pub:PASS, existing Cupertino font/Wasm advisory remains.
+Commands supplied --suppress-analytics / --no-version-check where supported.
+Initial unittest module invocation had wrong import root; corrected discover/cwd,
+no source workaround. Root formatting failure is separate from source-format PASS.
+
+4. PRESERVATION / WHAT IS NOT PROVEN
+Historical751 server/M3-doc files at entry unchanged. Old pins/receipts/claims
+remain exact; do not repin them to new source or replay R1/D2. New receipt binds
+source delta and exact APK independently. Rolling STATUS/PLAN/DECISIONS/board
+updated while preserving earlier checkpoint bytes. Git index remains empty;
+no reset/stash/stage/commit/push. No business/domain/UI/journal/M4/P2 code changed.
+No new DEV metadata/Auth/Storage API, fixture/object, SQL/bucket or device call.
+Existing server runtime state was NOT refreshed this slice; last R1 evidence is
+historical disabled, not a new observation. All18 Android QA cases remain NOT_RUN.
+No AC-P1/P2/P3 acceptance, visual/picker/codec/storage/session/restart proof from
+this package. Packaging is progress, not whole-M3 completion.
+
+Next permitted step needs its own concrete review: public DEV config/ABI/device,
+functional candidate flags (new exact APK SHA), fresh server admission and bounded
+activation/closure, Auth/fixture/retention/probe/request scope. Host cost remains0;
+no new infrastructure or orchestration is needed. Do not install this file or
+enter credentials under this build authorization. No key request now.
+
+Evidence root: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261210-m3-candidate-apk-offline

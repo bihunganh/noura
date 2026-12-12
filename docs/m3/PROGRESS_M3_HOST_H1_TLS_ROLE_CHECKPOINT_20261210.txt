@@ -1,0 +1,35 @@
+NOURA M3 H1 — SAFE TLS/ROLE CHECKPOINT — 10/12/2026
+Local PostgreSQL17/TLS21 checks PASS; not DEV/target host/Android acceptance.
+
+Driver pg8.23.1 pinned in a separate private Node package/lock; public npm
+install had scripts/audit/fund disabled and isolated empty config,not an app
+pubspec/Windows runtime upgrade. TLS verifies CA+hostname,typed endpoint,
+bounded exclusive connection/transaction,unconfirmed COMMIT destroys/no retry.
+Addon proposal keeps runtimefalse/twoNOLOGIN roles/noBYPASS/no admin membership.
+Exact10gateway/3worker API permission split tested on real local PG/TLS;
+owner/global/decoder/rate admission shared across independent pools,cleanup
+works after closure. Hostile PGenv/URI/SSL/admin overrides fail closed.
+
+Source inspection/test found six existing wrappers SECURITY INVOKER. API-only
+grant failed before helper. Proposal now grants private schema USAGE plus EXECUTE
+to precisely6helpers for gateway only;no table grant,unfenced claim,legacy raw
+publish or SECURITY DEFINER conversion. Worker receives no private schema usage.
+This explicit deviation from proposed zero-private-USAGE design needs review
+before any future DEV apply; no permission outside local fixture changed.
+Original D2 bundle and all historical pins/receipts remain unchanged.
+
+Two compatibility source transitions only so far: private RPC accepts an exact
+trusted databaseRole enum (legacy default unchanged); photo service forwards
+that role and owner/photo/command into trusted worker admission. All gatesclosed.
+Failed first local cluster retained (missing invoker helper permissions); next
+failure was test DNS guard blocking its own127.0.0.1listener. Final21checks
+source/log hashes recorded in external checkpoint metadata,not spliced PASS.
+
+Owner explicitly holds Linux execution pending. Public CPython3.14.11Linux/
+Pillow13wheel assets downloaded and SHA256-matched,but Linux not installed/run.
+No WSL/Docker/host/domain,real credentials,DEV/Auth/SQL/Storage/fixture/object,
+device/ADB or D2 replay. Next authorized offline slice: existing-job worker
+batch,shared capacity,Node entry/Edge6route relay and synthetic stream cases.
+Full-code regression/mandatory checks and final review still pending for H1.
+External evidence root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-host-offline-build-v01

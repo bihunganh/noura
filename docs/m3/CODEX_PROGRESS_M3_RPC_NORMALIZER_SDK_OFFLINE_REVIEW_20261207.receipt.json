@@ -1,0 +1,295 @@
+{
+  "kind": "NOURA_M3_RPC_NORMALIZER_SDK_OFFLINE_RECEIPT_V1",
+  "verdict": "PASS_BOUNDED_OFFLINE_COMPONENTS",
+  "M3": "PARTIAL",
+  "Flutter_write_gate": false,
+  "real_Auth_DEV_fixture_Storage_device_calls": 0,
+  "source_files_preexisting_modified": 0,
+  "old_sources_preserved": 605,
+  "effective_UI_inputs_preserved": 61,
+  "original_runtime_source_pins": 341,
+  "runtime_external_preserved": 126,
+  "runtime_tools_preserved": 4,
+  "normalizer_build_sha256": "8ea2377d497140b8e7c8e74d4e85fafd136889ef38b970d525993d1e9e99c157",
+  "local_PG_checks": 38,
+  "local_PG_result_sha256": "7be486c265cf85f32eabb9e8790011fd01737984e50c14ccac0283b23cb8efc2",
+  "local_PG_stopped_verified": true,
+  "counts": {
+    "new_Dart": 37,
+    "progress": {
+      "passed": 395,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full_flutter": {
+      "passed": 1392,
+      "failed": 0,
+      "skipped": 24
+    },
+    "Node": 106,
+    "Python": 42,
+    "local_Postgres": 38
+  },
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 3.696,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "check": "analyze",
+      "exit_code": 0,
+      "seconds": 9.812,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ]
+    },
+    {
+      "check": "progress",
+      "exit_code": 0,
+      "seconds": 118.148,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency",
+        "1",
+        "test/features/progress"
+      ]
+    },
+    {
+      "check": "flutter-all",
+      "exit_code": 0,
+      "seconds": 459.491,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency",
+        "1"
+      ]
+    },
+    {
+      "check": "web",
+      "exit_code": 0,
+      "seconds": 192.107,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ]
+    }
+  ],
+  "component_checks": [
+    {
+      "check": "normalizer",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 2.785,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/progress_runtime",
+        "-p",
+        "test_media_normalize_v01.py",
+        "-v"
+      ]
+    },
+    {
+      "check": "local-postgres",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 22.599,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "tools/progress_runtime/test_media_grants_postgres_v01.py"
+      ]
+    },
+    {
+      "check": "node-core",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.688,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "node",
+        "--test",
+        "tools/progress_runtime/test_progress_media_read_core_v01.mjs"
+      ]
+    },
+    {
+      "check": "node-read-adapters",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.657,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "node",
+        "--test",
+        "tools/progress_runtime/test_progress_media_server_adapters_v01.mjs"
+      ]
+    },
+    {
+      "check": "node-grant",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.553,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "node",
+        "--test",
+        "tools/progress_runtime/test_progress_media_grant_core_v01.mjs"
+      ]
+    },
+    {
+      "check": "python-contract",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 3.325,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/progress_runtime",
+        "-p",
+        "test_sr2_offline_contract.py",
+        "-v"
+      ]
+    },
+    {
+      "check": "python-durable",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 3.633,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/progress_runtime",
+        "-p",
+        "test_sr2_durable_offline_operator.py",
+        "-v"
+      ]
+    },
+    {
+      "check": "python-prepared",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 29.472,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/progress_runtime",
+        "-p",
+        "test_sdk_sr2_prepared_v01.py",
+        "-v"
+      ]
+    },
+    {
+      "check": "prepared-check",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 1.957,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "tools/progress_runtime/sdk_sr2_prepared_v01.py",
+        "--check"
+      ]
+    },
+    {
+      "check": "deny-live",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "seconds": 0.247,
+      "real_Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "tools/progress_runtime/sdk_sr2_prepared_v01.py",
+        "--live"
+      ]
+    }
+  ],
+  "log_sha256": {
+    "deny-live.log": "fe15dc9cfb826721790c953ceb5ca3ee30f1e5489cdf0cde727e2008ec041831",
+    "dev1-analyze.log": "a84caebd8103ea00cb7681c9da4cdbdd2db7b8dbb275fe7b880de5cebf87051f",
+    "dev1-format.log": "4b645a4e18dee195e9977f73d94f0c5d8a48b05a4fb46c03c982d9e4713dbfa7",
+    "dev2-analyze.log": "0b5acc0e8a2eeb635ba95d7e0beb495025edbf200a44303b0b5aeb2673883c75",
+    "dev2-format.log": "3ff9eed644284dde3ff7fd25859886969547ea101b891270507b18643d830ebe",
+    "dev2-integration.log": "cf323b9db2b16ce3fdd704870f76492fa0fc346ce49b3d0eedef39797ca739ac",
+    "dev3-analyze.log": "d6af694749dfd876b6d3562fc11a5710adca1f0767105edea627640e9b253ab5",
+    "dev3-format.log": "d4308543057995882eef697e0991a5acaf7be22c9ef1788b1405559d3e0df962",
+    "dev4-analyze.log": "7c75a109eef414b7ec4a4f6a976ecd5996f0b5c9631e65103a8f8124a74861e0",
+    "dev4-format.log": "3a1b56e1d66d3e3a6a5c3d05d97b5b9c70f5dde0187ab58009d0cf9e1d37013b",
+    "dev4-integration.log": "7ce040b578a1791b52fe08761dfffe498ddfef3099ef36b98a2e521a64144b3f",
+    "final-analyze.log": "ef5745ede5421231adf132d4bb0fc25f57eed5e501870071c3f63f979f95c311",
+    "final-flutter-all.log": "4022ec8c666353ade968999302670eaf529b1e200220b97d884ba601a921d1a8",
+    "final-format.log": "f5f0856fa42a0654e4938459d0bcfb390155c8c59d19483d0b6115de42696dcd",
+    "final-progress.log": "58a7bafc2a17b511f27a2fc772cf5f272e701c0c452b8b54c571f5684cba5fb4",
+    "final-web.log": "5f832c82c04e97975ed9e3e3225cfc26dbd41a973bd3f201f70762e4ca5f76dd",
+    "local-postgres.log": "22dd27ae54d15638b8bac44a47736f8559c987a5d3ee93cf3df1174abebb8e16",
+    "node-core.log": "34f16a3a94d3d98055c126409f42e1a904f31602a99e2fdd74364e4f2900380c",
+    "node-grant.log": "ce86a55786f684c4857635fe966d523da3b6d9c39d845bc706265333a617ca10",
+    "node-read-adapters.log": "01a2c4b89724440d87810c269494281c374456d33d1f15befb544a52971dd089",
+    "normalizer.log": "b206fc6aea0b360bd7ea28818141e1b198d42e87ba768f3680bd425de11cb3d7",
+    "prepared-check.log": "f66000330046adfb3e34a94252774c169c5ec49868e7090c6e5946f173a4425d",
+    "python-contract.log": "ffe84dac9614459291d7b04f8173f3879abb1616752144007a8bdfed70efd68d",
+    "python-durable.log": "992a5b74914382c1964cd35d7e470f21f4d26a56938acda7386777783e1c0ed2",
+    "python-prepared.log": "40f78e94a62dcb350755895a328b6410927d2f97623ea55e9fed59c990356ac5"
+  },
+  "source_capsule_sha256": "8a111fd6c18cd12b261dbe896fd3eb15fa5fdbc23cbe67fa8a0aaf012cfc8f70",
+  "report_sha256": "4aac012d47a287fbe05249bd521873c287b31dad47059bd37d74621365fdf723",
+  "old_pin_files_rewritten": false,
+  "self_review_new_sources_only": true,
+  "runtime_acceptance_claimed": false
+}

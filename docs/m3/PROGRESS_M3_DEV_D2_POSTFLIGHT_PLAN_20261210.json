@@ -1,0 +1,378 @@
+{
+  "kind": "D2_OFFLINE_POSTFLIGHT_EXPECTATIONS_V01",
+  "SQL_DB_tested": false,
+  "source_SQL_sha256": {
+    "supabase/proposals/progress_media_storage_deny_v01.sql": "564fb71f79514acccf60f336141e57a7ec5a793eb3ff81b95aafe9e87a970397",
+    "supabase/proposals/progress_media_grants_v01.sql": "2ca3990cdc6865249e19e931c6a2901ebdf1bd3a299839eff908ffba0311855a",
+    "supabase/proposals/progress_photo_upload_intents.sql": "22349092cb64310a1e53feaa2bde6ce33fc96356f3c06569636badf8aa2f6865",
+    "supabase/proposals/progress_photo_upload_lookup.sql": "fedd690f10e367715e12a5c62d84e9683565241c748b5d8377d5cc5e1013129a",
+    "supabase/proposals/progress_photo_erasure.sql": "b4b5a1ad5d870ba906f1711a5a595e5a8bbc3e7ead9eb1198f9d44dc75aa2914",
+    "supabase/proposals/progress_photo_erasure_client_lookup.sql": "f9003d67958557cbc5db246656f4d38a71cf46cad1650e5bb92a1fbb6c5255e7"
+  },
+  "function_headers": {
+    "noura_media_private.require_service": {
+      "header": "createfunctionnoura_media_private.require_service()returnsvoidlanguageplpgsqlsetsearch_path=''",
+      "definer": false,
+      "language": "plpgsql"
+    },
+    "noura_media_private.actor_current": {
+      "header": "createfunctionnoura_media_private.actor_current(uuuid,suuid,ebigint)returnsbooleanlanguagesqlsetsearch_path=''",
+      "definer": false,
+      "language": "sql"
+    },
+    "noura_media_private.lock_actor": {
+      "header": "createfunctionnoura_media_private.lock_actor(uuuid,suuid,ebigint)returnsbooleanlanguageplpgsqlsetsearch_path=''",
+      "definer": false,
+      "language": "plpgsql"
+    },
+    "noura_media_private.authorize_read": {
+      "header": "createfunctionnoura_media_private.authorize_read(p_owneruuid,p_sessionuuid,p_jwt_expbigint,p_photouuid,p_versioninteger,p_grantuuid,p_proof_sha256text,p_request_nonceuuid)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_private.mint_grant": {
+      "header": "createfunctionnoura_media_private.mint_grant(p_owneruuid,p_sessionuuid,p_jwt_expbigint,p_photouuid,p_versioninteger,p_grantuuid,p_proof_sha256text,p_request_nonceuuid)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_private.publish_artifact": {
+      "header": "createfunctionnoura_media_private.publish_artifact(p_owneruuid,p_sessionuuid,p_jwt_expbigint,p_photouuid,p_expected_versioninteger,p_stored_bytesinteger,p_widthinteger,p_heightinteger,p_sha256text,p_normalizer_buildtext,p_policytext)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_api.authorize_progress_media_read_v01": {
+      "header": "createfunctionnoura_media_api.authorize_progress_media_read_v01(p_owneruuid,p_sessionuuid,p_jwt_expbigint,p_photouuid,p_versioninteger,p_grantuuid,p_proof_sha256text,p_request_nonceuuid)returnsjsonblanguagesqlsetsearch_path=''",
+      "definer": false,
+      "language": "sql"
+    },
+    "noura_media_api.mint_progress_media_grant_v01": {
+      "header": "createfunctionnoura_media_api.mint_progress_media_grant_v01(p_owneruuid,p_sessionuuid,p_jwt_expbigint,p_photouuid,p_versioninteger,p_grantuuid,p_proof_sha256text,p_request_nonceuuid)returnsjsonblanguagesqlsetsearch_path=''",
+      "definer": false,
+      "language": "sql"
+    },
+    "noura_media_api.publish_progress_media_artifact_v01": {
+      "header": "createfunctionnoura_media_api.publish_progress_media_artifact_v01(p_owneruuid,p_sessionuuid,p_jwt_expbigint,p_photouuid,p_expected_versioninteger,p_stored_bytesinteger,p_widthinteger,p_heightinteger,p_sha256text,p_normalizer_buildtext,p_policytext)returnsjsonblanguagesqlsetsearch_path=''",
+      "definer": false,
+      "language": "sql"
+    },
+    "noura_media_private.reserve_photo_upload": {
+      "header": "createfunctionnoura_media_private.reserve_photo_upload(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_daydate,p_timezonetext,p_preferenceinteger)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_private.begin_photo_processing": {
+      "header": "createfunctionnoura_media_private.begin_photo_processing(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_expected_versioninteger)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_private.claim_photo_upload": {
+      "header": "createfunctionnoura_media_private.claim_photo_upload(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_expected_versioninteger,p_sha256text,p_stored_bytesinteger,p_widthinteger,p_heightinteger,p_buildtext,p_policytext)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_api.reserve_progress_photo_upload": {
+      "header": "createfunctionnoura_media_api.reserve_progress_photo_upload(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_daydate,p_timezonetext,p_preferenceinteger)returnsjsonblanguagesqlsetsearch_path=''",
+      "definer": false,
+      "language": "sql"
+    },
+    "noura_media_api.begin_progress_photo_processing": {
+      "header": "createfunctionnoura_media_api.begin_progress_photo_processing(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_expected_versioninteger)returnsjsonblanguagesqlsetsearch_path=''",
+      "definer": false,
+      "language": "sql"
+    },
+    "noura_media_api.claim_progress_photo_upload": {
+      "header": "createfunctionnoura_media_api.claim_progress_photo_upload(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_expected_versioninteger,p_sha256text,p_stored_bytesinteger,p_widthinteger,p_heightinteger,p_buildtext,p_policytext)returnsjsonblanguagesqlsetsearch_path=''",
+      "definer": false,
+      "language": "sql"
+    },
+    "noura_media_private.publish_photo_job": {
+      "header": "createfunctionnoura_media_private.publish_photo_job(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_expected_versioninteger,p_stored_bytesinteger,p_widthinteger,p_heightinteger,p_sha256text,p_normalizer_buildtext,p_policytext)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_api.publish_progress_photo_job_artifact": {
+      "header": "createfunctionnoura_media_api.publish_progress_photo_job_artifact(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_expected_versioninteger,p_stored_bytesinteger,p_widthinteger,p_heightinteger,p_sha256text,p_normalizer_buildtext,p_policytext)returnsjsonblanguagesqlsetsearch_path=''",
+      "definer": false,
+      "language": "sql"
+    },
+    "noura_media_private.lookup_photo_upload": {
+      "header": "createfunctionnoura_media_private.lookup_photo_upload(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_api.lookup_progress_photo_upload": {
+      "header": "createfunctionnoura_media_api.lookup_progress_photo_upload(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid)returnsjsonblanguagesqlsetsearch_path=''",
+      "definer": false,
+      "language": "sql"
+    },
+    "noura_media_api.claim_progress_photo_upload_fenced": {
+      "header": "createfunctionnoura_media_api.claim_progress_photo_upload_fenced(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_expected_versioninteger,p_sha256text,p_stored_bytesinteger,p_widthinteger,p_heightinteger,p_buildtext,p_policytext)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_api.acknowledge_progress_photo_writer": {
+      "header": "createfunctionnoura_media_api.acknowledge_progress_photo_writer(p_owneruuid,p_photouuid,p_intentuuid)returnsbooleanlanguageplpgsqlsecuritydefinersetsearch_path=''",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_api.request_progress_photo_erasure": {
+      "header": "createfunctionnoura_media_api.request_progress_photo_erasure(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_expected_versioninteger,p_commanduuid,p_confirmedboolean)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_private.lock_photo_erasure": {
+      "header": "createfunctionnoura_media_private.lock_photo_erasure(p_owneruuid,p_photouuid,p_commanduuid)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_api.lookup_progress_photo_erasure": {
+      "header": "createfunctionnoura_media_api.lookup_progress_photo_erasure(p_owneruuid,p_photouuid,p_commanduuid)returnsjsonblanguagesqlsecuritydefinersetsearch_path=''",
+      "definer": true,
+      "language": "sql"
+    },
+    "noura_media_api.claim_progress_photo_erasure": {
+      "header": "createfunctionnoura_media_api.claim_progress_photo_erasure(p_owneruuid,p_photouuid,p_commanduuid,p_attemptuuid)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_api.complete_progress_photo_erasure": {
+      "header": "createfunctionnoura_media_api.complete_progress_photo_erasure(p_owneruuid,p_photouuid,p_commanduuid,p_attemptuuid,p_witnessuuid)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''settimezone='UTC'",
+      "definer": true,
+      "language": "plpgsql"
+    },
+    "noura_media_api.lookup_progress_photo_erasure_for_actor": {
+      "header": "createfunctionnoura_media_api.lookup_progress_photo_erasure_for_actor(p_owneruuid,p_sessionuuid,p_expbigint,p_photouuid,p_expected_versioninteger,p_commanduuid)returnsjsonblanguageplpgsqlsecuritydefinersetsearch_path=''",
+      "definer": true,
+      "language": "plpgsql"
+    }
+  },
+  "function_body_sha256_lf": {
+    "noura_media_private.require_service": "b4e4ece69fa2bc7c115eb4c87504cb522e9da113a64f71aae12881d9981eae1b",
+    "noura_media_private.actor_current": "b4f03c2fb2e7e249839889c105502299d396a330fbe551beda57427ec354b012",
+    "noura_media_private.lock_actor": "6d00672153f8325ce0086605c8eb7d130f68fc9fc4ad30b7718fc7240722c9ed",
+    "noura_media_private.authorize_read": "5fdd8e00618dea3fdb2891e852e0da1ebec5e6aa681a1acc5df66690efac6bdf",
+    "noura_media_private.mint_grant": "e13a42944225647d3a62abf0d429588e1288791a3896c938641f2900679cd901",
+    "noura_media_private.publish_artifact": "93739340e47703cd3ff9c38cd2f2bb28d6a2d6b3a7d9b7167be4b0c2ddb0b70d",
+    "noura_media_api.authorize_progress_media_read_v01": "877a2f9ff0dc7ca77742fa20f0dab4b9fa2677b37efb4e99f50aec85994145de",
+    "noura_media_api.mint_progress_media_grant_v01": "f529f2f87db3f4d82c753fa04dde15f1ea58cd529af53c061169b061e7baa4f9",
+    "noura_media_api.publish_progress_media_artifact_v01": "100ee33017ca1c8cd3eec6d160766f839f2ce121c42151881188fcb0f71ed55c",
+    "noura_media_private.reserve_photo_upload": "91aefa3946adfe18e1241f9d8d668929d4a41c50a7898110f75e9b841d26d092",
+    "noura_media_private.begin_photo_processing": "5370d36f279c62e24fe9341e47a525e24996f45f39f02bb21f57fd91a4f50d87",
+    "noura_media_private.claim_photo_upload": "a8b64859c631afd0957bfe8bc04eef6d9162620d5cae149b55af5343a41804ae",
+    "noura_media_api.reserve_progress_photo_upload": "6f6f25c36b7faa3c8ea9249a48aa5021ab845a90a1c33074a1a999b77a6240e4",
+    "noura_media_api.begin_progress_photo_processing": "1976d6a75c1c7d59be61a98412501f20cd4826dd9da7cfc49e8cdb61b69354b2",
+    "noura_media_api.claim_progress_photo_upload": "ce020f3b5362ea07ee20aac03ff54a16602e9f0274e30fb0792ce4e4cb569a64",
+    "noura_media_private.publish_photo_job": "dd51b512f9bbf270f1d90546fc3ad20a60f31063baf0f9a01c0be4553b821813",
+    "noura_media_api.publish_progress_photo_job_artifact": "7f1b43bfc1fcd48a3aacbd98152cd181ca8b0892db5c4b94a38b2b15e401a7e1",
+    "noura_media_private.lookup_photo_upload": "3ba97618609f49e57a235b8291d388a4d66be23d62319b320b8f284c6a6da03f",
+    "noura_media_api.lookup_progress_photo_upload": "371a7e2fba5fcc865b49fb5f6dd7a9186177b4b660d8a07ccddd643d185e680f",
+    "noura_media_api.claim_progress_photo_upload_fenced": "0429b00c6064001a352f48aca01a4aec7205614204429116091a558274181667",
+    "noura_media_api.acknowledge_progress_photo_writer": "05f1398e559d3678c8e694cc7d92961016e6ade5d5a69d9ddf69c2e1759d2bcd",
+    "noura_media_api.request_progress_photo_erasure": "cdac9414e94e7ffdfc47640edad669c76e4d84afee41d7462b5f5bac85071040",
+    "noura_media_private.lock_photo_erasure": "90532586e719ea5f9328df8ed97e096207f6944bc8389c98d1558f730574b252",
+    "noura_media_api.lookup_progress_photo_erasure": "0b38a6596a291c90202b33a066e61fdb3ca600e6102ebf96619c1c773bf936dd",
+    "noura_media_api.claim_progress_photo_erasure": "61cbac4c9fcd0dd9473aab9e79346d396a8eea6a718677d8dd1a59c035653e8c",
+    "noura_media_api.complete_progress_photo_erasure": "52d0af791a3ca768bd378540103e9ea972218b66d9d80f3a6d6ba211a4613a1f",
+    "noura_media_api.lookup_progress_photo_erasure_for_actor": "45b9e66f2f5a06290ed028a7f9baf290bc8e647f677a2997c9b190cf94c8f53d"
+  },
+  "new_table_columns": {
+    "photo_upload_jobs": [
+      {
+        "name": "photo_id",
+        "type": "uuid",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "owner_id",
+        "type": "uuid",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "preference_version",
+        "type": "integer",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "reserved_at",
+        "type": "timestamp with time zone",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "reservation_expires_at",
+        "type": "timestamp with time zone",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "intent_id",
+        "type": "uuid",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "intent_version",
+        "type": "integer",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "content_sha256",
+        "type": "text",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "stored_bytes",
+        "type": "integer",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "width",
+        "type": "integer",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "height",
+        "type": "integer",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "normalizer_build_sha256",
+        "type": "text",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "policy_version",
+        "type": "text",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "dispatched_at",
+        "type": "timestamp with time zone",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "absence_verified_at",
+        "type": "timestamp with time zone",
+        "notnull": false,
+        "default": null
+      }
+    ],
+    "photo_writer_fences": [
+      {
+        "name": "photo_id",
+        "type": "uuid",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "owner_id",
+        "type": "uuid",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "intent_id",
+        "type": "uuid",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "acknowledged_at",
+        "type": "timestamp with time zone",
+        "notnull": false,
+        "default": null
+      }
+    ],
+    "photo_erasure_jobs": [
+      {
+        "name": "photo_id",
+        "type": "uuid",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "owner_id",
+        "type": "uuid",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "command_id",
+        "type": "uuid",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "requested_version",
+        "type": "integer",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "tombstone_version",
+        "type": "integer",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "requested_at",
+        "type": "timestamp with time zone",
+        "notnull": true,
+        "default": null
+      },
+      {
+        "name": "attempt_id",
+        "type": "uuid",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "dispatched_at",
+        "type": "timestamp with time zone",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "witness_id",
+        "type": "uuid",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "absence_verified_at",
+        "type": "timestamp with time zone",
+        "notnull": false,
+        "default": null
+      },
+      {
+        "name": "retain_until",
+        "type": "timestamp with time zone",
+        "notnull": false,
+        "default": null
+      }
+    ]
+  },
+  "manual_required": [
+    "new_table_columns_defaults_reviewed",
+    "all_constraints_indexes_reviewed",
+    "exact_relation_inventory_reviewed"
+  ],
+  "manual_binding_fields": [
+    "run_id",
+    "claim_sha256",
+    "operating_packet_sha256",
+    "post_catalog_sha256"
+  ],
+  "rules": "All automatic facts AND exact bound manual review required. No override of unknown/masked counts. Disabled infrastructure only; no Android acceptance."
+}

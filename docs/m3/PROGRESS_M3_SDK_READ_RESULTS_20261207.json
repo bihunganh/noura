@@ -1,0 +1,105 @@
+{
+  "status": "STOPPED_NOT_PASS_SDK_READ_ADMIN_POSTFLIGHT_EXACT34_UNCHANGED",
+  "run_id": "30725eab-cf53-4774-ba5e-ad0cd7cb3afb",
+  "summary": {
+    "PASS": 1,
+    "FAIL": 1,
+    "NOT_RUN": 6
+  },
+  "cases": [
+    {
+      "id": "SR01",
+      "status": "PASS",
+      "raw_status": "PASS"
+    },
+    {
+      "id": "SR02",
+      "status": "FAIL",
+      "raw_status": "NOT_RUN",
+      "failure_class": "HTTP200_CONTEXT_NOT_SDK_VALIDATED",
+      "detail": "Execution/verification incomplete; does not prove backend defect, credential error or network failure"
+    },
+    {
+      "id": "SR03",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR04",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR05",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR06",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR07",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR08",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    }
+  ],
+  "raw_status_map_immutable": {
+    "SR01": "PASS",
+    "SR02": "NOT_RUN",
+    "SR03": "NOT_RUN",
+    "SR04": "NOT_RUN",
+    "SR05": "NOT_RUN",
+    "SR06": "NOT_RUN",
+    "SR07": "NOT_RUN",
+    "SR08": "NOT_RUN"
+  },
+  "request_count": 7,
+  "channels": {
+    "auth": 6,
+    "postgrest": 1
+  },
+  "planned_requests": 18,
+  "not_sent": [
+    "SRQ06",
+    "SRQ07",
+    "SRQ08",
+    "SRQ09",
+    "SRQ10",
+    "SRQ11",
+    "SRQ12",
+    "SRQ13",
+    "SRQ14",
+    "SRQ15",
+    "SRQ16"
+  ],
+  "postflight": {
+    "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-sdk-read-postflight-1796618091182\\postflight.json",
+    "sha256": "aef77a9079a3d786eea946d659e28ee7f1770a0446f44a6260512fa77fbafb4b",
+    "observed_at": "2026-12-07T04:34:53.290227+00:00",
+    "exact34_match": true,
+    "pre_post_unchanged": true
+  },
+  "raw_result": {
+    "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-sdk-read-live\\30725eab-cf53-4774-ba5e-ad0cd7cb3afb\\result.json",
+    "sha256": "0057bdb8fd2d311a73e9b365ecaf3db57c05bb8d8c68d1fc0b9405d7e27a2445"
+  },
+  "cause": "NOT_ESTABLISHED_RAW_BODY_NOT_RETAINED",
+  "historical_ledger_unchanged": {
+    "file": "docs/m3/PROGRESS_M3_W1_RECOVERY_RESULTS_20261207.json",
+    "summary": {
+      "PASS": 25,
+      "NOT_RUN": 3
+    }
+  },
+  "old_expired_attempt_retired": false,
+  "flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "retry_authorized": false
+}

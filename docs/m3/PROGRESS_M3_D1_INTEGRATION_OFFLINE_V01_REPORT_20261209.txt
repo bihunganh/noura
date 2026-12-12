@@ -1,0 +1,51 @@
+NOURA M3 — TÍCH HỢP OFFLINE / LAUNCHER ENVIRONMENT V01 — 09/12/2026
+
+ĐÃ HOÀN TẤT TRONG PHẠM VI OFFLINE
+Xây và review tác giả gói tích hợp key-free riêng; sửa môi trường Windows trong
+module mới và kiểm bằng process thực tế không nhập key. Verdict:
+PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS. M3 vẫnPARTIAL, gateđóng.
+
+THAY ĐỔI
+1. d1_integration_offline_v01.py nối manifest/request binding/MCP codec/readonly
+   preflight/recorder, manual inventory review và ordered POST. Mutation bị chặn;
+   không live transport, real grant/claim hay key input mode. Sealed final readback
+   chỉ trong temp SYNTHETIC, không resume. Manifest20slot mới chỉ offline, không
+   mang authority D1v06; các hash mới và tham chiếu cũ phân biệt rõ.
+2. d1_launcher_environment_offline_v01.py giữSystemDrive/ProgramData trong env
+   child; casing/fallback/root validation, không đổi env parent hay home. Chặn
+   credential/proxy/Python injection; PSModulePath giới hạn vào Windows modules.
+3. d1_console_probe_offline_v01.ps1 kiểm2hop hidden PowerShell/actual executable,
+   nonce/sourcehash/OSenv/start ticks và cache path expansion; no reader/provider.
+   SHA256 dùng.NET để tránh Get-FileHash không khả dụng ở child. Cwd temp riêng,
+   owned child được bounded wait/cleanup, không kill process khác.
+4. Hai file test, contract/manifest/capsule, review/results/receipt mới;4rolling
+   docs cập nhật checkpoint. Không sửa frozen launcher/preflight/SQL/Dart/pins.
+
+KẾT QUẢ KIỂM TRA
+- 27new tests PASS (18integration+9environment), gồm2probe Windows thật explicit/
+  derivedSystemDrive:4process thành công,exit0,không key;PowerShell AST PASS.
+- 28readonly unit regressions +51D1v06 regressions PASS,0failed. Không chạy lại
+  PG fixture vào evidence cũ hoặc tạo cluster/Storage/DB fixture trong lượt này.
+- 2smoke offline:14 và8observation, mỗi lượt6POST; tất cả deployment_pass=false;
+  sealed readback khớp. CLI --check qua process Python hidden PASS.
+- Dartformat290/0change;analyze0issues;Flutter1405PASS/25SKIP;WebPASS,known
+  CupertinoIcons font warning. Không thay dependency/toolchain.
+- 867source lịch sử,260external và341original runtime nguyênhash. Exact inventories
+  D1v06 run/input/authority69file và admission/cache30file giữ nguyên. Git2repo
+  giữHEAD baa327057527ba9c3648e0a270e02e3f05b132f7,branch/index;diff--checkPASS.
+
+Evidence:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-d1-integration-offline-v01
+new-tests-first.log lưu lỗi native probe; safe diagnostic xác định SOURCE/
+CommandNotFoundException củaGet-FileHash. new-tests-second.log27/27PASS sau sửa;
+không thay log cũ. Commands/log/hash/probe/smoke paths trongRESULTS vàreceipt.
+
+GIỚI HẠN CÔNG KHAI
+Review tác giả, không độc lập. Testprocess Windows không phải native Flutter hay
+visual private-console/key-entry test. Chỉ component launcher/env mới được sửa,
+không patch/reuse D1v06 launcher/claim. Chưa tích hợp real credential worker,
+live freshness/authority/durable before-ACK hoặc DB migration executor. MCPclient
+code được đọc offline không chứng minh quyền DEV; cả3mutation luônbịchặn.
+0DEV/Auth/key/elevation/hostedSQL/Storage/fixture/object;clock/TTL không đổi.
+Bước sau chỉ đề xuất: version operational và review riêng cho các phần còn lại,
+rồi manifest/start mới nếu được duyệt. Gói offline này không cấp quyền chạy.

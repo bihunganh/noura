@@ -1,0 +1,108 @@
+{
+  "kind": "M4_ISOLATED_SOURCE_COPY",
+  "source": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "destination": "C:/Users/naru miner/.codex/worktrees/noura-m4-review-20261210/noura",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "branch": "feat/m4-review-20261210",
+  "files": [
+    {
+      "path": "docs/ACCEPTANCE_CRITERIA.md",
+      "source_before": "448528145e3e64770d9e8691764584804746e71870020e36f6bd07a733eb8747",
+      "source_after": "448528145e3e64770d9e8691764584804746e71870020e36f6bd07a733eb8747",
+      "copy": "448528145e3e64770d9e8691764584804746e71870020e36f6bd07a733eb8747",
+      "v00_pin": "448528145e3e64770d9e8691764584804746e71870020e36f6bd07a733eb8747"
+    },
+    {
+      "path": "docs/DELIVERY_PLAN_20261215.md",
+      "source_before": "988f2584b817b039289ead0502ff8b1960a89a17aebe3f5062db3f24c1213efc",
+      "source_after": "988f2584b817b039289ead0502ff8b1960a89a17aebe3f5062db3f24c1213efc",
+      "copy": "988f2584b817b039289ead0502ff8b1960a89a17aebe3f5062db3f24c1213efc",
+      "v00_pin": "988f2584b817b039289ead0502ff8b1960a89a17aebe3f5062db3f24c1213efc"
+    },
+    {
+      "path": "lib/features/progress/domain/progress.dart",
+      "source_before": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "source_after": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "copy": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "v00_pin": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2"
+    },
+    {
+      "path": "lib/features/workout/domain/workout.dart",
+      "source_before": "c72d13ba2be1a46c576da124bf4e337bbc2173f5c4ea5acb3e107758718670e5",
+      "source_after": "c72d13ba2be1a46c576da124bf4e337bbc2173f5c4ea5acb3e107758718670e5",
+      "copy": "c72d13ba2be1a46c576da124bf4e337bbc2173f5c4ea5acb3e107758718670e5",
+      "v00_pin": "c72d13ba2be1a46c576da124bf4e337bbc2173f5c4ea5acb3e107758718670e5"
+    },
+    {
+      "path": "lib/features/workout/domain/workout_summary.dart",
+      "source_before": "bbf0b4cde5f00be2e6edc118ef92b123484710140bb0e6360377f9d5676be3d2",
+      "source_after": "bbf0b4cde5f00be2e6edc118ef92b123484710140bb0e6360377f9d5676be3d2",
+      "copy": "bbf0b4cde5f00be2e6edc118ef92b123484710140bb0e6360377f9d5676be3d2",
+      "v00_pin": "bbf0b4cde5f00be2e6edc118ef92b123484710140bb0e6360377f9d5676be3d2"
+    },
+    {
+      "path": "lib/features/nutrition_diary/domain/nutrition_diary_read.dart",
+      "source_before": "96498c0987ca127a5c1019cc95c3a1b20801a04fab87c458a0a83fdb3bbb7a7a",
+      "source_after": "96498c0987ca127a5c1019cc95c3a1b20801a04fab87c458a0a83fdb3bbb7a7a",
+      "copy": "96498c0987ca127a5c1019cc95c3a1b20801a04fab87c458a0a83fdb3bbb7a7a",
+      "v00_pin": "96498c0987ca127a5c1019cc95c3a1b20801a04fab87c458a0a83fdb3bbb7a7a"
+    },
+    {
+      "path": "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart",
+      "source_before": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574",
+      "source_after": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574",
+      "copy": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574",
+      "v00_pin": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574"
+    },
+    {
+      "path": "lib/features/food_logging/domain/food_diary.dart",
+      "source_before": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d",
+      "source_after": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d",
+      "copy": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d",
+      "v00_pin": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d"
+    },
+    {
+      "path": "docs/m4/REVIEW_M4_DATA_HANDOFF_V00_20261208.txt",
+      "source_before": "d240ab070e713a2bdcac2a8bed3d05997660feae84c0671a0ec9c53b3f171c11",
+      "source_after": "d240ab070e713a2bdcac2a8bed3d05997660feae84c0671a0ec9c53b3f171c11",
+      "copy": "d240ab070e713a2bdcac2a8bed3d05997660feae84c0671a0ec9c53b3f171c11",
+      "v00_pin": "d240ab070e713a2bdcac2a8bed3d05997660feae84c0671a0ec9c53b3f171c11"
+    },
+    {
+      "path": "docs/m4/REVIEW_M4_MOCK_FIXTURES_V00_20261208.json",
+      "source_before": "5ffe52cd0f3bffa0b2b6ee390fef5e49ab6bc553f777063ca61f2520aafcf30e",
+      "source_after": "5ffe52cd0f3bffa0b2b6ee390fef5e49ab6bc553f777063ca61f2520aafcf30e",
+      "copy": "5ffe52cd0f3bffa0b2b6ee390fef5e49ab6bc553f777063ca61f2520aafcf30e",
+      "v00_pin": "5ffe52cd0f3bffa0b2b6ee390fef5e49ab6bc553f777063ca61f2520aafcf30e"
+    },
+    {
+      "path": "AGENTS.md",
+      "source_before": "317c144fc62882532587034ccdb9434f5beda3a42748b0257282c7daaf88b070",
+      "source_after": "317c144fc62882532587034ccdb9434f5beda3a42748b0257282c7daaf88b070",
+      "copy": "317c144fc62882532587034ccdb9434f5beda3a42748b0257282c7daaf88b070",
+      "v00_pin": null
+    },
+    {
+      "path": "pubspec.yaml",
+      "source_before": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+      "source_after": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+      "copy": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+      "v00_pin": null
+    },
+    {
+      "path": "pubspec.lock",
+      "source_before": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+      "source_after": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+      "copy": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+      "v00_pin": null
+    },
+    {
+      "path": "docs/m4/REVIEW_M4_MOCK_SOURCE_PINS_V00_20261208.json",
+      "source_before": "bb3ffd6b857e15f2ed224679da8555faa6884a25f1da1983412155fbaa5f5615",
+      "source_after": "bb3ffd6b857e15f2ed224679da8555faa6884a25f1da1983412155fbaa5f5615",
+      "copy": "bb3ffd6b857e15f2ed224679da8555faa6884a25f1da1983412155fbaa5f5615",
+      "v00_pin": null
+    }
+  ],
+  "exclusions": "No M3 router/providers/native/runtime/credentials copied; domain progress.dart only. Source checkout read-only."
+}

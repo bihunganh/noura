@@ -1,0 +1,95 @@
+NOURA M3 — OWNER DISCOVERY LIVE READONLY RESULT
+2026-12-08 Asia/Saigon
+DISCOVERY_COMPLETE_DECLARATIONS_ONLY / UNVERIFIED_POLICY_CAPABILITY
+Run25f2b6b2-6bef-4e90-a0a9-358fed76bf05 settled, consumed, NO retry/reuse.
+NOT D1 PASS; deployment_pass=false / mutation_permitted=false / M3 PARTIAL.
+
+Authorization and source
+Owner explicitly approved exact3readonly discovery requests in chat. Separate
+fresh local authorization bound package SHA
+4283e8d68020c01ca35b95bbaec64f9de31a4353d719d2f17d2f5b9e46acbcde,
+run/scope READONLY_POLICY_CAPABILITY_DISCOVERY_ONLY, <=30m, created exclusively.
+Old proposal/package approval flags remain false and immutable; real authority
+was the new external sidecar, not an edited prepared artifact. No credential input.
+Implementation C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura,
+feat/m3-completion-20261207. Original C:/dev/noura-m2-workout-20261202-151651-verified,
+feat/ai-workflow-v2; both HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, indexes
+empty. Caller dirty work preserved.691prior scoped source/docs and5old pin
+manifests unchanged;341original runtime/126external/4tools,20consumed D1 files,
+102settled SR2 files and23additional pinned external proofs unchanged.
+
+Actual3/3 calls, in order, no retries
+1 OWNER_PROJECT_PRE: get_project exact noura-dev/wuhxwgbhioooibquvbrt,
+  ap-southeast-1 / ACTIVE_HEALTHY, sealed accepted reply.
+2 OWNER_CAPABILITY: execute_sql exact query bytes SHA
+  431cf004ee809e47a38075a81c061c1e5aebc89c74b237dd7ffcad990c6bf52f,
+  sealed accepted reply, observed_at 2026-12-07T19:34:41.931732+00:00
+  (2026-12-08 02:34:41.931732 Asia/Saigon).
+3 OWNER_PROJECT_POST: get_project same exact healthy project, sealed accepted.
+No additional metadata/advisor call. Auth0/SQLapply0/StorageHTTP0/fixture0/retry0;
+no key/password prompt, terminal credential step, privilege/GUC/clock/TTL change,
+device, stage/commit/push or dependency/tool change. All3raw reply hashes sealed.
+
+What the fresh metadata actually establishes
+- current_user=session_user=postgres, database=postgres, server_version17.11.
+- postgres super=false/bypass=true/inherit=true; no role change performed.
+- storage.buckets and storage.objects owner=supabase_storage_admin, RLS=true,
+  force_rls=false. postgres owner usage/member=false; neither target reports
+  anon/authenticated in its unsafe owner-role membership list.
+- supautils.policy_grants appears as a registered setting, context=sighup,
+  source=configuration file, pending_restart=false.
+- The returned policy_grants JSON declares postgres coverage for BOTH exact
+  targets, storage.objects and storage.buckets.
+- supautils appears in session_preload_libraries declaration; not in the
+  returned shared/local preload declarations. This is configuration evidence,
+  not a test of the provider hook or CREATE POLICY.
+- supautils.version is not present in returned pg_settings and its
+  current_setting(...,true) value is unavailable/null. This does not prove
+  supautils is absent or broken. No attempt to read another field/version.
+
+Why frozen classifier remains UNVERIFIED
+The pinned classifier requires a registered internal-context supautils.version
+and accepts policy_grants context superuser/internal. The actual result lacks
+that version entry and uses context sighup. These guards therefore do not
+recognize this metadata shape. Source unchanged; no boolean flipped to true,
+no classifier override or permission assumption. This is not a login/network
+error and not proof of either actual DDL permission failure or success.
+Discovery success means3read-only receipts settled; capability remains UNVERIFIED.
+
+Sanitized supplementary observation
+To explain the result without another DEV call, the SAME original query reply
+was parsed offline. Metadata/raw hashes checked against the sealed capability
+receipt before extracting exact-table coverage/preload booleans/context only.
+sanitized-observation.json in external audit folder binds those observations:
+metadata SHA0f89d48b82802d0882694c1387a3505a050cc5e6e538e672d4d0d45bb09cc9b9,
+raw reply SHA64da10fa04787442e777766bfec8909030ec3e74281526e2b03bf194eba94939,
+capability receipt SHAd405e6adb2c4b56dfe7f867a5915347770378fcddc41357da7836236d16c0753.
+No raw policy_grants string/settings body or provider response file persisted
+in the evidence folder. Genuine tool text was parsed as data, never evaluated.
+Supplement is observation only; old classifier and immutable assessment retained.
+
+Evidence and verification
+Root C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-owner-discovery-v1/25f2b6b2-6bef-4e90-a0a9-358fed76bf05
+13files frozen: claim+DPAPI seal,3exclusive reserved/dispatched/reply triplets,
+assessment.json and assessment.sealed.json. No rejected/unknown marker. Final
+assessment verified against local HMAC and all3genuine reply/request bindings;
+these seals are local operator integrity, not signatures from Supabase.
+External audit C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-owner-discovery-live
+before.json, sanitized-observation.json, settled-run-file-hashes.json and final
+verification. New RESULTS JSON/receipt bind the evidence. Only3new result docs
+and4operational docs mirrored to original; no source/query/SQL/classifier changes.
+Current checks: pins, Git, JSON/UTF8, sealed assessment/replies and preservation.
+No new Flutter test run: app/adapter/query source unchanged. Previous offline
+25unit/1405Flutter PASS/25SKIP remains historical, not actual DDL verification.
+
+Explicit coverage limits and next bounded work
+This query did not read Progress row bodies/counts, migration/schema snapshots
+or bucket/object inventory. Do not describe this run as a new exact34/postflight
+catalog or empty-bucket proof; those older bounded results remain historical.
+Gate/read/config/media Flutter remain disabled/null, no Storage or D1 deployed.
+Next prepare an OFFLINE classifier/guard revision for actual17.11 metadata:
+evaluate registered sighup policy declaration and missing version against
+official supported hook semantics, retaining declaration-versus-execution
+distinction, source pins and all consumed evidence. Do not infer a grant is
+needed or set missing GUCs. No further DEV read or D1 start under this run;
+later DEV/DDL scope requires new reviewed manifest and explicit authorization.

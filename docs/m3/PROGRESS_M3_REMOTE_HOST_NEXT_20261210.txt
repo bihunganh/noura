@@ -1,0 +1,172 @@
+NOURA M3 AFTER H1 — SHORTEST REMOTE PATH — 10/12/2026
+Decision proposal, NOT provisioning/deploy/activation authority.
+
+LATEST OWNER RESPONSE — no paid host approval granted yet
+Owner asked whether there is a no-cost route. Do not create the paid VM or
+assume the $10 proposal approved. Owner DID choose supervised QA, RAM-only
+Supabase keys; restart requires reopening the operator session. No persistence
+or unattended restart scope added. Free-host preference is pending.
+
+No-cost alternatives checked on official documentation10/12/2026
+- DigitalOcean promotional trial: official offer page currently advertises
+  $200/60days for new customers with a valid card. Eligibility, credited balance,
+  applicability to this exact VM and tax/card holds are UNVERIFIED. Could reuse
+  H1 x64 without architecture work if confirmed; not an always-free product.
+- Oracle Always Free: propose ONE A1.Flex2OCPU/12GiB/50GiB boot, Ubuntu24.04
+  ARM64, home region Singapore if account eligible and capacity available.
+  Published free quota is1500OCPUh/9000GiBh monthly, total200GiB block storage.
+  Keep all resources Always-Free eligible and do not upgrade paid tenancy.
+  Card verification can create a temporary authorization hold. Free capacity
+  and signup may block progress; idle instances can be reclaimed. SSH/IP HTTPS
+  approach same as above. Terminate exact instance/boot volume after evidence
+  and retention review; free eligibility does not authorize deletion by itself.
+  H1 capsule/Node binaries are x86_64 and WILL NOT RUN on A1 ARM. Need a separate
+  ARM artifact and actual target tests, preserve the x64 history. Do not build
+  it before host choice, and do not call source/hash proof ARM runtime PASS.
+- GitHub Actions: standard public-repo runners free; private included compute
+  depends on account plan. Can validate Linux x64 only; not a public serving
+  VM for Android and not same-host deployment proof. No repo publication/push,
+  workflow trigger, artifact upload or account use has been authorized here.
+Neither alternative grants Supabase live/Auth/object/device/activation rights.
+https://try.digitalocean.com/gradient-ai-deploy/
+https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+https://www.oracle.com/cloud/free/faq/
+https://docs.github.com/en/actions/concepts/billing-and-usage
+
+Current evidence
+H1 receipt/source1459/evidence48 verified before this slice. Branch/HEAD same,
+index empty; existing dirty/untracked work preserved. No D2 replay. H1 local
+test results remain historical results; not rerun to inflate counts. Linux
+capsule remains UNVERIFIED AT RUNTIME. No suitable existing host is confirmed
+or authorized; owner previously said none. No cloud account/SSH secret scanned.
+
+Astra review checked
+Chat: Review độc lập D2 và gate Android, latest host review completed10/12,
+before H1. It recommends one Linux VM + thin Edge relay as least-change path;
+direct-VM SDK route is fallback only if real relay failure justifies origin
+changes. Linux local/WSL/Docker are optional, not prerequisites. H1 now covers
+its TLS/10gateway-3worker/shared-admission/job-source gaps locally; real target
+codec, relay ingress, provider absence and exact APK remain unproved. Storage
+NoSuchKey/privileged read/versioning authority is the largest erasure risk,
+not resolved merely by renting a VM. Review does not approve vendor or spend.
+
+One concrete proposed environment
+Provider: DigitalOcean Basic Regular Droplet, not v5/custom/GPU/Kubernetes.
+Region: Singapore SGP1; exact account capacity/plan availability not yet checked.
+OS: Ubuntu24.04 LTS x86_64, ubuntu-24-04-x64, no Docker/WSL/Podman required.
+Size:2 shared vCPU/4GiB RAM/80GiB SSD; one decoder slot. Shared CPU performance
+must pass15s target tests, not assumed. 4GiB leaves room for Node and512MiB child.
+Access: existing Windows OpenSSH client or provider browser console, SSH key;
+first verify host fingerprint. Non-root runtime identities after bootstrap.
+Initial firewall: SSH only from owner's approved IP; no public media service.
+Use same VM for synthetic capsule QA, then disabled DEV service if separately
+approved. Do not provision another staging VM/container stack.
+
+Current public list price verified10/12/2026: $0.03571/hour, $24/month cap for
+this bundled Basic plan, per-second billing with60s/$0.01 minimum. 120hours
+cost about$4.29 before tax; trial proposal maximum120hours and owner spend
+ceiling$10 for VM/testing. This is a stop/escalation policy, NOT an automatic
+provider hard cap. Account verification/card hold/tax/FX/credits/current SGP1
+stock are UNVERIFIED. Do not upgrade automatically if this plan is unavailable.
+No paid backups, snapshots, volumes, reserved IP, load balancer or domain.
+Published transfer allowance4000GiB/month is prorated for short lifetime;
+excess outbound$0.01/GiB. Free Cloud Firewall. Supabase plan/current usage,
+Edge/Storage/egress incremental charges UNVERIFIED; no plan change approved.
+
+HTTPS after separate deploy approval: public trusted certificate for the VM
+IPv4 via Let's Encrypt shortlived profile,160h validity, with an explicit ACME
+issuer/client and renewal. No self-signed trust bypass, domain purchase or
+third-party dynamic-DNS account. Caddy defaults for IP can use internal CA;
+must explicitly select public ACME, validate certificate SAN/chain/renewal on
+target, and fail closed if issuance unavailable. TLS certificate/account key
+storage is separate from Supabase credentials: define it in disabled-deploy
+scope, no silent change to RAM-only provider-key policy.
+H1 relay currently accepts hostname origins only. If IP HTTPS is chosen, the
+small additional delta is accept the exact reviewed PUBLIC IPv4 origin plus
+negative loopback/private/link-local tests; keep fixed SDK origin, TLS verify,
+no redirects and six route whitelist. Do not implement a generic proxy or
+change SDK origin. This delta is not yet applied or claimed runtime-tested.
+
+Stop/delete: stop the app processes for safety, but power-off STILL bills.
+After exporting approved sanitized test evidence and confirming no retained
+host data, explicitly Destroy this exact disposable Droplet and any approved
+associated resources; verify inventory/billing afterwards. Do not delete other
+resources. No automated destructive action installed; no host exists yet.
+
+Approval boundaries
+H2-host proposal: create/pay for ONE bounded VM, transfer pinned artifacts and
+run synthetic OS/codec/limits/timeout/metadata tests without Supabase credentials
+or DEV calls. No public app route at this stage. Account login/setup remains
+owner-controlled; no credentials in chat/file/log. No authority is inferred
+until owner explicitly approves this proposal.
+H2-deploy later: target fingerprint/runtime hashes/endpoint/CA/HTTPS, current
+post-D2 metadata, exact addon/grant delta, gateway/worker and Edge6routes, all
+disabled. Separate reviewed approval; no bundle reapply or bucket creation.
+H3-activation later: exact APK, Auth A/B/anon, fixture/object disposition,
+device/session retention, TTL/absence and request bounds; separate approval.
+Readiness choice still needed: supervised QA with RAM-only provider keys vs
+service available after VM restart. The latter needs a separately approved
+server secret persistence/recovery policy; not silently added for deadline.
+
+Android independent slice
+Existing Progress route mounts phase/metrics confirmation, picker/upload,
+private read/compare and deletion UI; provider ports and journals already exist.
+Normal main currently does not install prepared Progress candidate overrides;
+the only existing5001 diagnostic APK is headless, not product UI. Current
+progressWritesEnabled=false and read opt-in=false stay unchanged. Preparing
+an isolated debug candidate bootstrap/config/Gradle guard is useful independent
+of Linux; install/Auth/activation remain forbidden. No fake backend acceptance.
+Laptop currently editing: approximately4GiB free at observation; existing
+Gradle heap ceiling8GiB/metaspace4GiB. No build, VM, emulator, resource config
+change or restart during edit. Candidate compile/inspection awaits a safe slot;
+do not claim APK SHA or Android PASS from source-only work.
+
+Three next product outputs
+1. Same target VM: runtime codec proof using synthetic JPEG/PNG/EXIF/orientation,
+   10MiB/20MP/2048edge/5MiB output/JPEG85, metadata removal,512MiB/15s, abort/
+   kill/secret isolation and exact artifact hashes. Retain UNVERIFIED until run.
+2. Minimal disabled-deploy delta on post-D2 baseline: verified TLS role/helper
+   addon, existing service/worker, HTTPS and Edge relay. Include early synthetic
+   10MiB stream proof on actual Edge; keep provider proof/activation separate.
+3. One isolated exact APK for end-to-end QA after approval: same session,
+   phase boundaries, metric edit/reopen/delta, photo confirm/reopen/dated pair,
+   A/B/anon,TTL,pending/lostACK/restart and verified deletion. Review projection
+   must match saved owner/range/revision/photoIDs-date-version.
+
+15/12 outlook
+Path is shorter with remote-only validation; no laptop Linux setup needed.
+Cannot promise date: host/account access, target ABI/limits, real relay10MiB,
+provider absence contract and activation/device scope are unresolved. If target
+codec/relay or provider proof fails, fix the measured blocker only. No blanket
+gate/RLS/business-rule changes or more deployment frameworks.
+
+Official sources checked10/12/2026
+https://www.digitalocean.com/pricing/droplets
+https://docs.digitalocean.com/platform/regional-availability/
+https://docs.digitalocean.com/products/droplets/details/images/
+https://docs.digitalocean.com/products/droplets/details/pricing/
+https://docs.digitalocean.com/products/droplets/how-to/connect-with-ssh/
+https://docs.digitalocean.com/products/networking/firewalls/details/pricing/
+https://docs.digitalocean.com/products/droplets/how-to/destroy/
+https://docs.digitalocean.com/reference/doctl/reference/compute/droplet-action/power-off/
+https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability
+https://caddyserver.com/docs/automatic-https
+https://caddyserver.com/docs/caddyfile/directives/tls
+https://supabase.com/docs/guides/functions/limits
+https://supabase.com/docs/guides/platform/manage-your-usage/edge-function-invocations
+
+PAUSED CHECKPOINT — owner requested pause to clarify,10/12/2026
+No free-host preference selected; no host/account/domain/key/live authority.
+Completed independent source work: lib/main.dart adds optional trusted candidate
+bindings/config with exactly one SDK override; lib/main_progress_candidate.dart
+validates debug Android/fixed DEV config before SDK startup. Gradle candidate
+flag proposes isolated .progressm3candidate/version5002/debug-only target and
+new progressCandidate manifest disables backup. No Gradle compile, APK or install.
+New progress_candidate_bootstrap_test.dart plus existing Android provider tests:
+15PASS/0FAIL; final analyze0issues/format3files0changed. Full Flutter/Web deferred
+under owner's edit/resource restriction; H1 results not attributed to new source.
+Current controller canCommit is hardfalse and write gate false; future candidate
+activation needs reviewed scoped policy, not just enabling server. No gate opened.
+Source before and final hashes/logs are in new external evidence directory:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-post-h1-remote-host-android-readiness
+Do not resume until owner asks. Keep all historical pins/receipt/D2 unchanged.

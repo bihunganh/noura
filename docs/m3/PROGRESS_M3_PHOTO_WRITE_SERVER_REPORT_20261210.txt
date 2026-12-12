@@ -1,0 +1,66 @@
+NOURA M3 — FENCED PHOTO WRITE SERVER — OFFLINE CHECKPOINT10/12/2026
+Status: BACKEND OFFLINE PASS; GLOBAL UI VALIDATION NOT PASS; M3 PARTIAL.
+
+Implemented: two NEW code/test files only
+supabase/proposals/progress_photo_write_server.mjs
+ tools/progress_runtime/test_progress_photo_write_server.mjs
+New explicit server factory composes existing verified Auth/HTTP/upload core,
+fenced upload ports and actor-checked delete client ports. Fixes a concrete
+activation gap: historical upload factory uses the unfenced claim whose service
+grant is withdrawn by the erasure SQL. Historical factory/SQL stay immutable.
+Four exact SDK routes: upload/reconcile/delete/delete-status. Upload is fenced
+before immutable POST; Storage2xx before writerACK before readback/publication.
+Recovery does not normalize/reclaim/reupload/settle unknown writer. Delete is
+confirmed tombstone + actor status only, no physical worker/Storage dispatch.
+Mandatory trusted host admission before body/decoder, verified principal plus
+operation label; no permissive/process-local production default. No listener,
+env/key loading, secret/body logging, endpoint activation or deployment tooling.
+
+New25 tests exercise actual pinned local normalizer and existing adapter chain
+with mock HTTP/RAM provider: ordering, unknown upload/ACK, status-only recovery,
+missing status, lost tombstone response, exact routes, forbidden worker paths,
+mandatory admission, auth/eligibility denial, cancellation/late bytes, post-write
+revocation and concurrent A/B actor isolation. This is NOT real Auth/DB/Storage.
+
+Validation — keep independent outcomes
+Node combined9files:271PASS/0FAIL/0SKIP, child exit0;25new +246 existing.
+After saved child result/log, console-tail print hit cp1252 Unicode encoding
+error in the wrapper. No test/source/result changed; node-exit.json/log are the
+child evidence. No test rerun to hide a failed result.
+Mandatory dart format --output=none --set-exit-if-changed .:exit0,338files/0changed.
+flutter analyze --no-pub:exit1,2 invocation_of_non_function_expression errors in
+new concurrent Antigravity UI test at173/754, as observed at analyze time.
+flutter test --no-pub --reporter expanded --concurrency=2:exit1,
+1647PASS/25SKIP/1FAIL: rebind disposes only obsolete selector popup without
+closing an unrelated open dialog, progress_photo_deletion_section_test.dart.
+flutter build web --no-pub:exit0, existing font warning retained in log.
+Both new UI Dart files changed during this validation; they were not edited by
+Codex. Do not call these results final UI review or fixed-source global PASS.
+No automated retry/repeated global suite. Prior1631PASS checkpoint is historical,
+not promoted to this slice. Backend new source hashes stayed fixed throughout
+its25/271tests. No SQL changes, local PostgreSQL not rerun; prior53checks remain
+prior receipt evidence only. No APK build/install/device/native/visual proof.
+
+Preservation / ownership
+All1317 prior inputs,47readonly UI pins,522external/214reference/341original
+runtime hashes match. Historical claims/pins/receipts unchanged. Index empty,
+branch feat/m3-completion-20261207,HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+No dependency/tool upgrades, Git staging/commit/push/reset/stash or original
+checkout changes. Four rolling M3 docs updated with raw before copies; owner
+manager documents preserved. Owner has relayed deletion UI task; no completed
+report/receipt received or widget mount/re-review in this backend slice.
+
+What is still needed for real product acceptance
+Real cross-instance owner/global admission; target OS/container pinned bounded
+normalizer and hosting secret/JWT/route configuration; read/grant host composition;
+mandatory actual provider/writer attestation and private erasure worker host.
+A readback-recovered upload may be ready but an unknown writer remains unsettled
+and still blocks erasure. No fabricated ACK, expiry-based proof or automatic
+pending clear/replay. NULL-status pre-dispatch crash disposition still unresolved.
+Old consumed D1 runs remain consumed; a reviewed new backend package and separate
+live authority are needed. No new deployment manifest or request budget invented.
+Then actual hosted validation + exact Android APK save/reopen, two-date comparison,
+A owner read/B-anon denial, TTL and deletion/absence. No24h SLA/backup erasure claim.
+0DEV/Auth/key/hostedSQL/Storage/object/device/ADB; Dart/native write gates FALSE.
+M3/AC-P/S remain unaccepted;10/12 HIGH RISK,15/12 core deadline unchanged.
+See CONTRACT, AUTHOR REVIEW, RESULTS, SOURCE SNAPSHOT and receipt for detail.

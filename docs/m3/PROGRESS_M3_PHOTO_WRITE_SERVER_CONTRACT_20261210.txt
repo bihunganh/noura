@@ -1,0 +1,64 @@
+NOURA M3 — FENCED PHOTO WRITE SERVER COMPOSITION — OFFLINE10/12/2026
+
+Small product integration, no deployment framework
+The historical createProgressPhotoUploadServer composes the unfenced claim.
+The new erasure SQL withdraws that service grant to prevent late writers from
+invalidating an absence observation. Do not activate that SQL with the old
+upload factory. New progress_photo_write_server.mjs reuses the existing core,
+HTTP adapters, trusted Auth verifier and createProgressFencedPhotoPorts. No old
+source, SQL, pins, receipts or manifest is rewritten. No deployed listener/env
+loading/key persistence/new packages or automatic retry.
+
+Exact SDK routes, fixed noura-dev origin, POST only
+/functions/v1/progress-media/upload -> existing upload HTTP/core + fenced ports.
+/functions/v1/progress-media/reconcile -> existing upload status/readback only.
+/functions/v1/progress-media/delete -> confirmed tombstone + actor status lookup.
+/functions/v1/progress-media/delete-status -> actor status lookup only.
+Unknown/worker/complete/read/grant routes, foreign origin/query/method rejected
+before Auth/admission/body. Read/grant handlers remain separate existing ports;
+this write handler is not a replacement for their future host composition.
+Client receives existing typed bounded no-store protocol, never a secret/path/
+provider response, raw error, image original or worker API. Construction does
+no IO; server public/secret keys are explicit injected RAM-only dependencies.
+
+Ordering / reuse
+Auth is verified via the existing fixed /auth/v1/user adapter before admission;
+claims are checked against that result, never decoded-only or user_metadata.
+SQL independently checks live actor/session/profile/expiry after owner locks.
+Host admission is mandatory and receives verified principal, cancellation and
+operation photo-upload/photo-delete (including recovery routes). It must enforce
+cross-instance owner/global rate/concurrency/shared capacity, not merely accept
+a caller flag. No permissive or process-local limiter default is supplied.
+Missing admission/normalizer/build dependency fails at construction before IO.
+Existing normalizer is bounded and build-pinned. HTTP adapter gates admission
+before body/decoder; core rechecks actor before reservation and publication.
+Upload dispatch uses fenced claim ONLY; trusted completed Storage2xx precedes
+writer ACK, which precedes readback/publication. Immutable no-upsert exact path.
+Lost upload/ACK, cancellation or late success does not settle writer by inference.
+Lookup recovery cannot claim/resend/normalize/ACK an unknown upload. It may
+readback and publish an existing processing job under the existing upload
+contract; the unacknowledged writer STILL blocks physical erasure. No fake
+settlement, expiry-based deletion or path reuse. This limitation is intentional.
+Confirmed delete does not perform Storage DELETE, invoke worker, mark absence or
+release quota. Client-side durable pending remains the existing SDK/journal.
+Lost request response is resolved only by original command status, not replay.
+
+Limits / remaining blockers
+This is an offline factory, not an Edge deployment entrypoint or proof of actual
+Auth/Storage. No runtime gate opened. Existing media runtime SQL remains false.
+A reviewed real host must inject cross-instance admission, bounded pinned target
+OS normalizer, platform JWT policy, secret routing, cancellation and no body/
+secret logging. Physical worker still requires real provider attestation:
+private STANDARD, versioning never enabled, unmasked strong uncached read and
+exclusive fenced writers. No fabricated default attestation is implemented.
+No scheduler/24h SLA/purge/backup erasure assertion. No new deployment manifest
+or live authority is inferred; old consumed D1 runs are not replayable.
+Hosted SQL/Storage validation, exact Android APK and save/reopen/compare/A-B-anon/
+TTL/delete/absence acceptance remain. PH01–PH08 and business rules unchanged.
+
+Public documentation reviewed, no project calls
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/functions/auth.md
+https://supabase.com/docs/guides/storage/security/access-control.md
+No library upgrade/new auth wrapper adopted. Keep existing pinned integration;
+new platform examples do not authorize RLS bypass or verify_jwt relaxation.

@@ -1,0 +1,31 @@
+{
+  "status": "C1_INSTALLED_LAUNCHED_WAITING_OWNER_LOGIN_A",
+  "apk_sha256": "74b35658af77bd7d13eef4b72871df36d9f09e69bfda8b3dc272fe352eb944df",
+  "device": "emulator-5554",
+  "avd": "Pixel_7",
+  "boot_completed": true,
+  "install": "PASS",
+  "launch": "PASS_ONBOARDING_SIGN_IN",
+  "catalog_changed_sections": [],
+  "sdk_photo_gate": false,
+  "legacy_photo_gate": false,
+  "fixture_writes": 0,
+  "android_main_flow_cases_passed": 0,
+  "android_main_flow_cases_not_run": 18,
+  "intermediate_observations": [
+    "Initial install attempted before boot completed, retried successfully after boot",
+    "System UI ANR after boot, Wait selected, onboarding then rendered",
+    "Initial read-only SQL used incorrect legacy table name, corrected from source, no writes"
+  ],
+  "next": "Owner login A, freshness/conflict checks, SDK photo gate activation, approved synthetic main flow, closure",
+  "approval_sha256": "1727385ad64ea89a24b2868b036a24149fb45d6f1ef01e050998fe6aa553397d",
+  "evidence": {
+    "after-wait.png": "d957637065828524b8a67b9a607a1957c998771685a67bca6cd73faf38e1a3a5",
+    "catalog-drift.json": "124146cc3514614b71f3ee0bcb0db6d28dbc1c73dd4a71380ac8ecf977f6503a",
+    "catalog-parsed.json": "b17b0f6aeca8de71621754b97eef51f89907fb5d7a83c6db185bbf4b08e692a0",
+    "catalog-preflight.json": "e80cd1a4cdde6c6df903849551656d39bf7e588654d42311591c13b5a899c655",
+    "launch.png": "e6702d7bbdea29df8fbf041f76c836d277be9bd22ad9eaa470a97deb55cc4638",
+    "login.png": "bb2f4d260d54e8d6f14b05f0047c478701b925b1f72793910b78df6b429e7e1b",
+    "owner-approval.json": "1727385ad64ea89a24b2868b036a24149fb45d6f1ef01e050998fe6aa553397d"
+  }
+}

@@ -1,0 +1,71 @@
+NOURA M3 B2 RETRY1 — OFFLINE BUILD AND BOUNDED AUTHOR REVIEW — 2026-12-07
+Verdict: READY_FOR_OWNER_START_REVIEW_ONLY. Live flags false; no new live root.
+This is author self-review, not independent review or M3 acceptance.
+
+Why a separate attempt
+Original B2 9f83db12-9765-424b-8ed5-4878ec517e24 consumed one project read.
+The Node write was not executed after a kernel reset; the assistant called
+accept without verifying that write. Original guard locked before SQL/Auth.
+No old root/claim/evidence is repaired, removed or reused. No bad password or
+network diagnosis follows from this local orchestration failure.
+
+Exact proposed next scope
+Manifest: PROGRESS_M3_ISSUED_TIME_B2_RETRY1_MANIFEST_20261207.json
+Packet: PROGRESS_M3_ISSUED_TIME_B2_RETRY1_PACKET_20261207.json
+Prepared ID: 005a1fb0-74ef-4fe5-825f-0e04db0732d4
+Same M2 A hunganh@example.com / 618d36e7-fbef-4ae2-91f4-48f05e3e9a1e.
+B preservation metadata only: no B credentials/Auth/RPC.
+Eight NEW calls maximum: PROJECT_PRE, exact34 SELECT, A password login,
+A getUser, one ordinary SDK context, reserved verified own-A local logout,
+exact34 postflight SELECT, PROJECT_POST. Aggregate with old project read: NINE.
+No retry/refresh, clock/TTL/freshness/SDK-guard relaxation, fixtures, mutations,
+Storage, device actions or Flutter gate opening. Current M2 idle and A relogin
+impact must be confirmed for start. Credentials only through hidden local TTY.
+
+Implementation separation and review
+New derivative Python controller, launcher, Dart entry/producer/offline test and
+Python models use distinct filenames, env opt-in/credential names and live root.
+New start record must bind the new manifest/run; original B2_START cannot grant
+this identity. All effectful modes deny before root/input/claim while flags false.
+Original B1 and B2 packages are verified first; inherited sources/evidence must
+be subsets of this packet, and original locked root must still have no Auth claim.
+Aggregate9 and fresh identity are checked, not just prose. Same fixed DEV target,
+exact A alias/UID, metadata SQL/oracle, server calendar, strict SDK predicates,
+ordinary gateway factory, request fences, timing schema, cleanup and finalizer.
+No production constructor or existing SDK/domain/UI source was modified here.
+Pins before this review:339 source,126 prior external (including original4 root
+files),4 tools. Including this review gives340 source pins.
+
+Local I/O fix
+b2_retry1_reply_writer.mjs exclusively creates a new JSON reply file, flushes,
+closes, reads it back and returns byte count/SHA only after exact equality.
+No network, credentials, ledger or claim actions. It never overwrites a reply.
+Host MUST initialize/import it and verify synthetic roundtrip BEFORE reservation.
+Check every tool result including isError; independently inspect the real local
+file/hash/JSON before accept-admin. On writer failure stop; do not refetch or
+resubmit a connector request. The admin parser still independently validates
+the returned metadata/project frame; writer success alone is not preflight PASS.
+In actual offline host probe the initial Node initialization reported inactivity
+reset/code-not-executed. It was noticed; initialization was repeated BEFORE any
+reservation. Synthetic roundtrip then passed with SHA
+21651328613c530dada9fc064f97981f900d59c52f34dbedf005c1e2c74d2826.
+This proves that local roundtrip only; a future reset can still require STOP.
+
+Verification performed without Auth/DEV
+26 Python controller/model tests PASS, including old-start/run rejection,
+source coverage, locked-mode checks, one-shot ledger, timeout/unknown handling,
+alias/UID binding, metadata freshness, immutable evidence and finalizer guards.
+New bootstrap actually SKIPs when opt-in absent. New offline Dart child PASS
+against loopback synthetic fixtures; payload validator accepts synthetic kind
+only in offline mode. No synthetic evidence promoted to live evidence.
+Node writer tests:3 PASS (UTF8 + CRLF/LF roundtrip, exclusive no-overwrite,
+missing-path failure, cyclic/oversize rejection). Dart format:3 files, final
+format needed no semantic changes; no SDK/domain/controller guard edits.
+Final package --check PASS. New root does not exist, flags false, no claim.
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-b2-retry1-prep-v1
+
+Not established
+No new healthy-project/exact34/account/Storage observation, no Auth result,
+issued-time cause, full SR18 result, native persistence proof or M3 acceptance.
+Live connector replies still require approved bounded host handling/postflight.
+Windows descendant termination and secure RAM zeroization are not proved.

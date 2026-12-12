@@ -1,0 +1,17 @@
+NOURA M3 BUCKET/MCP OFFLINE V01 — REVIEW TÁC GIẢ — 09/12/2026
+
+DIAGNOSIS_COMPLETE_WITH_REMOTE_CAUSES_UNRESOLVED_AND_FULL_SUITE_LIMIT.
+Đã tách sự kiện đã xác minh, giả thuyết và đề xuất; không sửa kết quả run cũ.
+400 không được xem là absent; không đọc body cũ đã mất; không quy lỗi owner key.
+Outcome có file/seal/TRANSPORT_REJECTED, nhãn bridge không phải bằng chứng mất file.
+Test bác bỏ duplicate-write hypothesis; giữ log thất bại, không sửa frozen code.
+MCP mock chứng minh non-injective serialization, không chứng minh origin/status
+lỗi remote thật. Source trích đúng map/hash; fake fetch .invalid và socket guard,
+không chạy MCP server/credential loader/Auth. Stubbed Broker/bridge chỉ kiểm lỗi,
+không là admission/authorization proof.0 live request/mutation, gate đóng.
+
+10 Python +10 Node checks PASS. Full Flutter FAIL1/1404PASS/25SKIP, file riêng
+PASS31; không xóa test hoặc nới200ms/clock để được PASS. Analyze/format/WebPASS.
+Giới hạn full suite vẫn mở. Không independent/non-author hoặc native acceptance.
+Bảo toàn934/500/341 và run108+16, ref7 lịch sử; new209 refs chỉ cho chẩn đoán.
+Chưa triển khai các đề xuất body-code/typed outcome/MCP metadata hoặc manifestlive.

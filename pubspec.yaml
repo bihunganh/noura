@@ -35,6 +35,10 @@ dependencies:
   supabase_flutter: ^2.17.2
   sqflite: 2.4.5
   path: 1.9.1
+  # Existing locked transitive versions, made explicit for the direct SDK port.
+  # No version upgrade or new package download.
+  http: 1.6.0
+  crypto: 3.0.7
 
 dev_dependencies:
   sqflite_common_ffi: 2.4.5

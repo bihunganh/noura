@@ -1,0 +1,27 @@
+{
+  "kind": "NEW_OFFLINE_MEDIA_HOST_BASELINE_NOT_REPIN",
+  "at_utc": "2026-12-09T19:38:50.909647+00:00",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "source_sha256": {
+    "supabase/proposals/progress_media_host.mjs": "1d9c089284f5a0c1e590d68e3ebfa5decbe71d6306dbb86fe94f7bbd0875a37d",
+    "tools/progress_runtime/test_progress_media_host.mjs": "0847ad9e20744b1941ff4f3554c62365d600ddb31b1f21e5cca4e6c943397e8b"
+  },
+  "old_protected_inputs_unchanged": 1335,
+  "excluded_UI_owned_by_Antigravity": [
+    "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart",
+    "test/features/progress/progress_photo_deletion_section_test.dart",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_REPORT_20261210.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_REPORT_20261210.receipt.json"
+  ],
+  "UI_changes_vs_historical_fix_baseline": [
+    "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart",
+    "test/features/progress/progress_photo_deletion_section_test.dart"
+  ],
+  "readonly_UI_pins_verified": 51,
+  "validation_inputs_fixed": 579,
+  "validation_manifest": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-media-host-offline\\validation-source.json",
+  "validation_manifest_sha256": "f68a6b9f6d59d072d59af90522fb0eb9117d9a10269d6b977683ca792e78279c",
+  "historical_receipt_claim_pin_changes": false
+}

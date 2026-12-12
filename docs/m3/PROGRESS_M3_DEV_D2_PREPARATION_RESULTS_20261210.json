@@ -1,0 +1,176 @@
+{
+  "kind": "M3_DEV_D2_OFFLINE_PREPARATION_RESULTS",
+  "date": "2026-12-10",
+  "status": "SCOPE_PAYLOAD_REVIEW_READY_NOT_LIVE_START_READY",
+  "execution_authorized": false,
+  "input_collection_authorized": false,
+  "offline_python": {
+    "package_tests_passed": 16,
+    "https_binding_tests_passed": 9,
+    "total_passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "final_log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-dev-d2-preparation\\all-offline-final.log",
+    "initial_boundary_failures_preserved": true,
+    "DB_or_real_HTTPS_used": false
+  },
+  "Flutter_final": {
+    "format_files": 340,
+    "format_changed": 0,
+    "analyze_issues": 0,
+    "tests_passed": 1659,
+    "tests_skipped": 25,
+    "tests_failed": 0,
+    "web_build": "PASS",
+    "web_font_warning_retained": true,
+    "commands_and_exits": [
+      {
+        "name": "format",
+        "command": [
+          "C:/flutter/bin/dart.bat",
+          "--suppress-analytics",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T02:56:17.981246+00:00"
+      },
+      {
+        "name": "analyze",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T02:56:30.012330+00:00"
+      },
+      {
+        "name": "full",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded",
+          "--concurrency=2"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T03:02:59.696195+00:00"
+      },
+      {
+        "name": "web",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T03:06:22.847161+00:00"
+      }
+    ],
+    "fixed_validation_inputs": 588
+  },
+  "proposed_scope": {
+    "caller_slots": 14,
+    "scoped_MCP_slots": 7,
+    "private_HTTPS_slots": 7,
+    "mutations_max": 2,
+    "SQL_sources": 6,
+    "function_body_fingerprints": 27,
+    "bucket": "private_empty_progress-private",
+    "provider_internal_HTTP_count_claimed": false,
+    "old_D1_replay": false
+  },
+  "preservation": {
+    "old_inputs": {
+      "matched": 1353,
+      "mismatches": []
+    },
+    "validation_inputs": {
+      "matched": 588,
+      "mismatches": []
+    },
+    "new_D2_pins": {
+      "matched": 51,
+      "mismatches": []
+    },
+    "rolling_before": {
+      "matched": 4,
+      "mismatches": []
+    },
+    "prior_UI_outputs": {
+      "matched": 6,
+      "mismatches": []
+    },
+    "prior_UI_evidence": {
+      "matched": 50,
+      "mismatches": []
+    },
+    "prior_AG_fix_outputs": {
+      "matched": 4,
+      "mismatches": []
+    },
+    "external_sha256": {
+      "matched": 522,
+      "mismatches": []
+    },
+    "reference_sha256": {
+      "matched": 214,
+      "mismatches": []
+    },
+    "original_runtime_sha256": {
+      "matched": 341,
+      "mismatches": []
+    },
+    "branch": "feat/m3-completion-20261207",
+    "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "index_diff": "",
+    "Git_normalized_protected_unchanged": [
+      "AGENTS.md",
+      "pubspec.yaml",
+      "pubspec.lock",
+      "analysis_options.yaml"
+    ],
+    "CRLF_note": "Raw SHA of git-show bytes differs from CRLF worktree for AGENTS; no Git diff, frozen worktree SHA unchanged.",
+    "gates_closed": {
+      "Flutter": true,
+      "native": true,
+      "host_default": true
+    }
+  },
+  "rolling_docs": {
+    "intentionally_updated": 4,
+    "raw_before_saved": true,
+    "historical_pins_not_repinned": true
+  },
+  "start_blockers": [
+    "New D2 owner grant and single-use claim absent",
+    "D2 private HTTPS bridge binding must be reviewed before key input",
+    "Executor permission and composed SQL guard not pre-proven"
+  ],
+  "guard_DB_tested": false,
+  "executor_permission_preproven": false,
+  "private_bridge_D2_binding_verified": false,
+  "new_DEV_Auth_SQL_Storage_fixture_object_device_ADB_calls": 0,
+  "key_input": false,
+  "gates_opened": false,
+  "historical_tests_not_rerun_this_slice": {
+    "Node": 296,
+    "local_PG": 53
+  },
+  "independent_review": false,
+  "M3": "PARTIAL",
+  "Android_accepted": false,
+  "deadline_20261210": "HIGH_RISK",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-dev-d2-preparation"
+}

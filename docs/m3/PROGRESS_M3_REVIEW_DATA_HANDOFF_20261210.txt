@@ -1,0 +1,36 @@
+NOURA M3 -> PROGRESS REVIEW — HỢP ĐỒNG ĐÃ CÓ, ĐỐI CHIẾU 10/12/2026
+
+Không tạo read model thứ hai hoặc export dữ liệu DEV trong lượt này.
+Dùng lib/features/progress/application/progress_review_projection.dart:
+ProgressReviewProjection.capture(controller,currentScope).read().
+Các test hiện có tại progress_review_projection_test.dart được giữ nguyên,
+chạy trong full Flutter suite cùng source cuối của gói này.
+
+contract=noura-m3-review-source-v1
+owner_id/revision lấy từ saved snapshot, selection.from/to cùng range snapshot.
+phase_id/phase_version phải còn đúng phase đang chọn, chưa deleted; nếu đổi
+version/range hoặc snapshot không khớp thì capture/read thất bại, không dùng cũ.
+Lease chỉ current khi cùng scope object, scope.isCurrent và cùng state object.
+Owner/session/reload/range/selection đổi: bỏ projection cũ rồi capture lại.
+
+metrics chỉ gồm record saved không deleted; mỗi record có id/date/version,
+timezone_snapshot và weight_hundredths_kg/waist_hundredths_cm nullable.
+comparison nullable, có from/to/start_record/end_record và delta theo đơn vị
+1/100kg hoặc1/100cm, KHÔNG phần trăm thay đổi cơ thể. 70->71kg = +100hundredths
+kg = +1kg;80->79cm = -100hundredths cm = -1cm. Không chọn ngày gần nhất thay
+ngày thiếu. Thiếu một mốc hoặc một số đo: đúng field/delta null; UI/AI phải báo
+thiếu thay vì bịa số hoặc dùng draft chưa lưu.
+
+photo_pair chỉ cặp đã chọn rõ ràng và còn ready trong saved snapshot theo đúng
+hai ngày so sánh, mỗi phần tử {id,date,version}. Không tự chọn, không đảo ngày
+do thứ tự click, không lấy ảnh pending/deleted hoặc ngoài range. Thiếu một ảnh:
+photo_pair=[],has_complete_photo_pair=false. Không trả bytes, URL Storage,
+capability, bearer, original, server key hay nhận định %mỡ/khối lượng cơ.
+Toàn bộ Map/List trả về immutable. atomic_with_other_domains=false: M4 tự ghép
+Nutrition/Workout theo lease/range và nêu độ mới, không hứa snapshot nguyên tử.
+
+Local tests đã có: selected phase/exact endpoints/delta/photo pair; thiếu mốc;
+không tự chọn ảnh; delete_pending; draft không thay saved; lease invalidation;
+immutable/no media auth material. Không viết test phản chiếu implementation.
+Chưa có cùng exact APK/DEV fixture để so projection với màn Android sau restart.
+M4 không được coi hợp đồng này hoặc offline PASS là dữ liệu runtime đã nghiệm thu.

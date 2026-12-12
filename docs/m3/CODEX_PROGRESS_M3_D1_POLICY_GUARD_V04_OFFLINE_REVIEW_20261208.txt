@@ -1,0 +1,116 @@
+NOURA M3 — POLICY GUARD / CLASSIFIER v04 OFFLINE REVIEW
+2026-12-08 Asia/Saigon — PASS_BOUNDED_OFFLINE_COMPONENT
+No live integration/start or D1 permission. M3 PARTIAL; no AC-P/S acceptance.
+Author/self-review; not independent approval or a provider execution attestation.
+
+Scope and provenance
+Owner authorized offline repair/review using already collected discovery data,
+keeping pins/evidence/gate, no DEV reread/Auth/elevation/SQL/fixture/Storage.
+Implementation C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura,
+feat/m3-completion-20261207; original C:/dev/noura-m2-workout-20261202-151651-verified,
+feat/ai-workflow-v2. Both HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, indexes
+empty. Caller dirty work preserved; no stage/commit/push or dependency/tool upgrade.
+694prior source/doc files and5old pin manifests unchanged;341original runtime/
+126external/4tools,13discovery/20D1/102SR2 run files and28additional external
+proofs/authorizations unchanged. Old classifier/query/guard/launcher/results
+and start flags untouched. No old consumed run reopened or authority renewed.
+
+New deliverables (7files)
+tools/progress_runtime/d1_policy_guard_offline_v04.py
+tools/progress_runtime/test_d1_policy_guard_offline_v04.py
+docs/m3/PROGRESS_M3_D1_POLICY_GUARD_V04_CONTRACT_20261208.txt
+docs/m3/PROGRESS_M3_D1_POLICY_GUARD_V04_SOURCE_CAPSULE_20261208.json
+docs/m3/PROGRESS_M3_D1_POLICY_GUARD_V04_ASSESSMENT_20261208.json
+docs/m3/CODEX_PROGRESS_M3_D1_POLICY_GUARD_V04_OFFLINE_REVIEW_20261208.txt
+docs/m3/CODEX_PROGRESS_M3_D1_POLICY_GUARD_V04_OFFLINE_REVIEW_20261208.receipt.json
+Only4existing operational docs updated: STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD.
+Five new docs and4operational docs mirrored to original; Python only in the
+implementation checkout. No source file in original runtime edited.
+
+Research and deliberate recognition boundary
+Read public changelog/upstream only, no hosted project tool/query. Pinned source
+reference supabase/supautils commit f5f96758c728d88a61d8eb6f860f966745ee49b9:
+src/supautils.c defines policy_grants with PGC_SIGHUP/check+assign hooks; README
+supports session/shared preload and policy-specific table allowance. Local
+public-source-index/hashes and3downloaded public files frozen, not compiled or
+installed. This reference is NOT proof of the binary/commit loaded on noura-dev.
+Current upstream exposes a version GUC for PG17, while collected17.11 metadata
+did not. Cause remains unknown; no PG18 inference/version invented/GUC repair.
+v04 separates version availability from recognizing a bounded declaration shape,
+not from execution authorization. Version unavailable is explicit diagnostic.
+Contract contains exact primary source URLs/commit; no community post used as
+evidence of actual permission or a reason to change managed Storage ownership.
+
+Implementation / review conclusions
+- New pure raw normalizer requires typed allowlisted role/targets/setting shape,
+  exact table names and policy JSON consistency, no duplicate JSON keys/settings/
+  tables/wildcards. Retains actual owner flags rather than coercing owner=true.
+- PG17 profile requires unchanged postgres principal, managed Storage owners,
+  RLS and safe target/client graph; registered sighup/config-file policy metadata,
+  no pending restart, and protected session/shared preload declaration. User/
+  local preload or lookalike names cannot attest the hook. Version optional for
+  DECLARATION only; if present it still must be registered internal and consistent.
+- Recognition returns SUPPORTED_POLICY_DECLARATION_CANDIDATE or INCOMPLETE,
+  otherwise UNVERIFIED. All classification outputs retain mutation/deployment
+  permission=false, actual_DDL_tested=false and deployed commit unknown.
+- Guard component validates profile/status/typed coverage contract, not a bare
+  true candidate flag or execution claim. Uses existing canonical audit observer;
+  native owner false remains false, with no override. Checks RLS/client graph,
+  stage0/catalog, time/freshness and native-ownership consistency across facts.
+- Historical provenance can NEVER satisfy fresh admission, even at matching
+  timestamp. Mandatory blockers remain for new reviewed live package, fresh
+  namespace/config/full privileged-path source audit and explicit owner start.
+  No authorized deployment result or dispatch/permit/client path exists here.
+- Frozen facts verify13original file hashes, old HMAC assessment/3receipt seals,
+  request/package/claim bindings and same-reply supplemental hash. Actual raw
+  policy strings were not saved: no raw reconstruction/replay is attempted.
+  Normalized historical facts retain source run/timestamp/hash/provenance.
+- Separate derived assessment shows old UNVERIFIED alongside new candidate,
+  original_result_changed=false, version_known=false, actual_DDL_tested=false.
+  No original receipt/classifier rewritten or marked as retrospectively accepted.
+- Writer has one fixed NEW output, exclusive create+fsync and no overwrite;
+  no writes into consumed roots. CLI only --check/--assess-frozen. Source capsule
+  protects694old inputs,3new required inputs,28old external and5public-source
+  files before processing. No raw GUC/settings body or credential in new report.
+
+Actual validation completed, no DEV calls
+1. python -m unittest discover -s tools/progress_runtime
+   -p test_d1_policy_guard_offline_v04.py -v:26PASS/0FAIL/0SKIP.
+   Synthetic supported/partial/unsupported profiles, version absence/inconsistency,
+   fake user GUC/preload, wrong source/role/owner/client graph, duplicates/wildcards,
+   canonical audit, native ownership drift, historical/stale barriers, fake bare
+   candidate/execution claim, old guard still rejecting, frozen hash tamper and
+   exclusive assessment writer covered. No old file modified in tests.
+2. --check:PASS,0DEV calls. --assess-frozen created the separate report:
+   SUPPORTED_POLICY_DECLARATION_CANDIDATE from frozen sanitized facts, unknown
+   version, no mutation/deployment permission. Old discovery stays UNVERIFIED.
+3. Dart format --output=none --set-exit-if-changed .:290files/0changed.
+4. Flutter analyze --no-pub:0issues/exit0.
+5. Full Flutter test --no-pub --reporter expanded:1405PASS/25SKIP/0FAIL.
+6. Flutter build web --no-pub:exit0; existing Cupertino font notice and wasm
+   dry-run advice unchanged, no unrelated dependency/assets change.
+7. Source/evidence/HMAC/Git/UTF8/JSON/new-file whitespace/diff checks PASS.
+No test failures in this task:24unit PASS initially, then26PASS after additional
+guard contract/ownership-drift review cases. Both logs retained. Query unchanged;
+no new localPG/provider-hook installation/test needed or claimed. Prior9localPG
+checks remain historical. Test/build env had live/secret opt-ins stripped.
+
+Evidence root
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-policy-guard-v04
+before.json, public-source-index.json/public-source-hashes.json,
+upstream-supautils.c/upstream-policy_grants.c/upstream-README.md,
+unit-first.log/unit-final.log, assessment-cli.json,
+format/analyze/test/web.log, flutter_results.json, preservation/final checks.
+Receipt binds new outputs, pinned public references and old source/evidence.
+
+Coverage limits / next bounded action
+This is an offline component and historical derived assessment, NOT a new DEV
+observation or binary/hook version attestation. Why version is absent remains
+unresolved. No actual CREATE POLICY permission probe or execution proof, no
+guard wired into consumed D1v2/discovery launcher, no live start/claim created.
+Next may prepare a NEW D1 runner/package offline that integrates this component
+and the reviewed failure recorder, with fresh preflight/all existing safety
+checks and separately bounded owner start. Do not retry old IDs or broaden
+privileges. No Auth, DEV reread, elevation, SQL apply, fixture/Storage or device
+occurred; gate/read/config/media remain disabled/null. PH01–PH08 unchanged,
+M3 PARTIAL; no assumption that a grant is needed or D1 may now execute.

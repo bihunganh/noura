@@ -1,0 +1,87 @@
+NOURA M3 — ANTIGRAVITY UI FIX REPORT (F1/P2)
+Date: 2026-12-06 (Asia/Saigon)
+Status: HANDOFF_FOR_CODEX_RE_REVIEW (NOT INTEGRATED, NOT ACCEPTED)
+
+1. Scope, Provenance, and Pin Verification
+- Task file: docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_TASK_20261206.txt
+  (SHA-256: 3a3c97c78258f9c67ed91e40cdf349c4f7a4219d1e1a1684efbf798917769f38)
+- Review basis: docs/m3/CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.txt
+  (SHA-256: c84c8392fa72a0043c6cdfbf632c6f065036f029223d72a51091fd672ba4c03d)
+- Workspace: C:/dev/noura-m2-workout-20261202-151651-verified
+- Branch: feat/ai-workflow-v2
+- HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7 (prior dirty work preserved)
+- Pre-edit pin check: 22/22 files in docs/m3/PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json
+  MATCH exact SHA-256 (0 mismatches).
+- Post-edit pin check: 20/20 non-editable files in the fix manifest (including
+  the 15 original pins, original author report/receipt, Codex review report,
+  fix task, and read-only Codex regression test
+  test/features/progress/progress_local_panel_review_test.dart) STILL MATCH
+  exact SHA-256 (0 mismatches).
+- C:/dev/noura was not accessed or mutated.
+- No stash/reset/checkout/commit/push/upgrades/device/cloud actions.
+- No subagents spawned; no automatic report dispatch.
+- Scope limitation (explicit):
+  Standalone local panel only; write gate remains CLOSED (`progressWritesEnabled == false`,
+  `state.canCommit == false`); no app routing, provider/shell integration, persistence,
+  real Auth/DB/Storage/media, or native proof. M3 and AC-P/S remain NOT accepted.
+  Codex will rerun relevant checks and review actual source/hashes before integration.
+
+2. Exact Editable Allowlist & File Hashes (2 edited + 2 new files only)
+1) lib/features/progress/presentation/widgets/progress_local_panel.dart (edited)
+   - Prior SHA-256: 694a74b7eccb687822e0dc5c78c4ac06ec0cf2b1aabbdabe63763daf1647f374
+   - New SHA-256:   00c6708df45e27509678f27d56373d39fb807e5c238ed979c64ba63d2050af1e
+   - Size: 80,369 bytes (2,283 lines)
+2) test/features/progress/progress_local_panel_test.dart (edited)
+   - Prior SHA-256: 3731ace43e5edcdda6e8c38aeafc869ad592ad9c946eef3fffdf11f30ae1e0fa
+   - New SHA-256:   5d0d3110a55e77b53850492d6bab5188d76e37ca1f141f265208e135ae43f9fd
+   - Size: 72,525 bytes (1,995 lines)
+3) docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.txt (new; SHA-256 recorded in fix receipt JSON)
+4) docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.receipt.json (new; self-excluded from outputs_sha256)
+
+Diff summary:
+- `lib/features/progress/presentation/widgets/progress_local_panel.dart` (+46 lines net, 2,237 -> 2,283 lines):
+  - Added `_startingUiAsyncOp`, `_loadingEmitsDuringStart`, and `_invalidateActiveUiOp()` (which increments `_asyncOpToken` and clears `_isReloading` and `_selectingPhaseId`).
+  - Updated `_handleReload` and `_handleSelectPhase` to bracket the synchronous initiation of `observed.reload()` / `observed.selectPhase(...)` with `_startingUiAsyncOp = true` and `_loadingEmitsDuringStart = 0`.
+  - Updated `_onControllerChanged()`: while `_isBusy` is true, only the single synchronous initial `ProgressViewPhase.loading` notification emitted by our own UI operation keeps busy ownership; ANY subsequent notification (either completion into `ready`/`empty`/`failed`/`locked`/`unavailable`, OR a competing same-controller `bind(...)`/`load(...)` emitting a new `loading` for account B or a same-owner replacement session, OR a re-entrant competing bind) immediately calls `_invalidateActiveUiOp()`.
+  - Because `_invalidateActiveUiOp()` advances `_asyncOpToken`, any stale `Future` / `finally` from an old superseded operation fails `_asyncOpToken == token` and cannot clear or alter a newer UI operation's busy state.
+  - Updated `_scheduleDeferredClearIfNeeded` via `_needsDeferredSync` so silent non-notified transitions out of `loading` (e.g., silent scope revocation) also invalidate stale busy ownership without rebuild loops.
+  - No changes to domain/application public API, theme, shared widgets, caller controller ownership, form clearing on locked/loading/unavailable/snapshot replacement, rapid-tap suppression, or stale callback guards.
+- `test/features/progress/progress_local_panel_test.dart` (+319 lines net, 1,676 -> 1,995 lines):
+  - Preserved all 11 original panel widget tests unchanged.
+  - Added 6 new deterministic `Completer`-driven widget tests (no wall-clock sleeps) covering both `sameOwner = false` (account B) and `sameOwner = true` (same-owner replacement scope):
+    1) UI `selectPhase` pending on A -> same-controller rebind to replacement -> replacement ready controls unlocked immediately, old A forms cleared, stale captured A callback ignored (x2: account B & same-owner).
+    2) A UI `reload` pending -> replacement ready -> replacement starts new UI `reload` -> old A completes -> replacement remains loading/busy with 0 extra dispatch and stale callback ignored -> replacement completes and restores controls (x2: account B & same-owner).
+    3) A UI `selectPhase` pending -> replacement ready -> replacement starts new UI `selectPhase` -> old A completes -> replacement remains loading/busy with 0 extra dispatch -> replacement completes, sets `selectedPhaseId`, and restores controls (x2: account B & same-owner).
+- `git diff --check`: exit code 0.
+
+3. Intermediate Failures and Fixes
+- None during this fix cycle: all 3 validation steps (format check, static analysis, and all 107 Progress tests including both unchanged Codex regression tests) passed on the first run after applying the fix and adding the new tests.
+
+4. Final Validation Commands, Exits, Logs & Counts
+1) Format check (editable Dart files):
+   - Command: `dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_local_panel.dart test/features/progress/progress_local_panel_test.dart`
+   - Exit code: 0 (`Formatted 2 files (0 changed) in 0.07 seconds.`)
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-185.log`
+   - Log SHA-256: 34b1a81a6635805e7b82c15d0a132700c07cc78c5e5ce1948a25a32f613e4bfa
+2) Static analysis:
+   - Command: `flutter --suppress-analytics --no-version-check analyze --no-pub`
+   - Exit code: 0 (`No issues found! (ran in 4.3s)`)
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-186.log`
+   - Log SHA-256: 73b3057771df1f4ec32f726f8a51888b2c52b7aeb8fcace0e442b1f4a05326aa
+3) Progress test suite (including read-only Codex regression file):
+   - Command: `flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress`
+   - Exit code: 0 (`00:10 +107: All tests passed!`)
+   - Counts: 107 passed, 0 failed, 0 skipped:
+     - 88 existing domain/controller tests (`progress_domain_test.dart` + `progress_controller_test.dart`): PASS
+     - 2 read-only Codex F1/P2 regression tests (`progress_local_panel_review_test.dart`, UNCHANGED): PASS
+     - 17 panel widget tests (`progress_local_panel_test.dart`: 11 original + 6 new F1/P2 tests): PASS
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-187.log`
+   - Log SHA-256: 48b82df3109fbe0a3360f135377b6a5d6efe77d5fe62eebe6aa06c6bf06c128c7
+4) Repository hygiene:
+   - `git diff --check`: exit code 0.
+   - 20/20 non-editable fix manifest pins: MATCH (0 mismatches).
+
+5. Unresolved Limits & API Notes
+- No public API change was required in `ProgressController` or `domain/progress.dart`; UI busy-state ownership was cleanly resolved within `ProgressLocalPanel` using synchronous dispatch bracketing + monotonic operation tokens.
+- Standalone local panel only; write gate remains closed (`progressWritesEnabled == false`, `state.canCommit == false`); no app routing, provider/shell wiring, persistence, real Auth/DB/Storage/media, or native Android/Web verification.
+- M3 and AC-P/S remain unaccepted pending Codex re-review and future integration.

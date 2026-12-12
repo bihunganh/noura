@@ -1,0 +1,125 @@
+NOURA M3 — Đề xuất chẩn đoán độ lệch client/server — 07/12/2026
+Trạng thái: PROPOSED_AWAITING_OWNER_APPROVAL / CHƯA ĐO / M3 PARTIAL.
+
+1. Quyết định đã có và phạm vi được chuẩn bị
+Owner yêu cầu chuẩn bị phương án để duyệt, giữ nguyên bằng chứng, gate Flutter
+đóng; chưa Auth lại, không chỉnh clock/TTL, ghi fixture hay tạo Storage.
+Lượt diagnostic14e530f5 đã dừng SRQ05: đúng A/B login/getUser200, contextA200,
+observer issuedAfterObserverClock, SDK rejected, policy notReached, scope true/true,
+dispose_failed=false. Postflight exact34/Storage0 giữ nguyên. Đây là quan sát
+của lượt đó, chưa phải số đo offset hoặc nhánh lỗi private SDK đã được xác nhận.
+Lượt SR30725eab cũ vẫn chưa rõ nguyên nhân. Không suy ngược từ phép đo tương lai.
+Probe admin cũ có khoảng [-0.294026,+1.175881]giây chứa0, nên chưa kết luận.
+
+2. Đề xuất cần owner duyệt — chưa phải quyền thực thi
+Ba mẫu CP01/CP02/CP03, tuần tự, mỗi mẫu đúng một SELECT clock_timestamp() trên
+noura-dev qua connector quản trị đã kết nối. Không dùng App Auth, JWT A/B,
+getUser, refresh/logout, PostgREST/RPC hay SDK runner đã tiêu thụ. Không cần
+credentials tài khoản, client key hoặc service-role key trong terminal.
+
+Ngân sách toàn lượt đề xuất: 3query clock +1query metadata exact34 trước và
+1query metadata exact34 sau = tối đa5 SELECT quản trị. Thêm tối đa2 lần đọc
+metadata project trước/sau (chỉ giữ noura-dev id/name/region/status).
+Không gọi schema/advisor/log/user-inventory ngoài những dữ liệu metadata đã
+chốt trong sdk_read.READONLY.sql. Không đọc auth.sessions, app body hay proof.
+Không ghi bảng; không SET ROLE/claims/timezone; không tạo function/migration.
+
+Ba SQL tĩnh được ghim trong manifest; mỗi SQL chỉ trả protocol, sample_id,
+sample_nonce và server_utc, không đọc bảng. Không lấy HTTP Date/CDN/NTP công cộng
+thay cho đồng hồ Postgres. Không gọi sample bổ sung nếu kết quả chưa kết luận.
+
+3. Đo đúng phía client và biên của round-trip
+Helper đề xuất chạy trên chính Windows host đã chạy SDK, bằng Dart executable
+hiện có của C:/flutter; ghim SHA256 runtime/helper trước khi đo, không nâng bản.
+Helper chỉ đọc DateTime.now().toUtc() và Stopwatch; không chứa Supabase client,
+HTTP/DNS/socket, credentials hoặc lệnh sửa đồng hồ. Một process/instance giữ
+Stopwatch liên tục qua cả3mẫu; không dùng clock của MCP server hoặc máy remote.
+
+Mỗi mẫu: helper ghi durable BEFORE rồi controller mới gửi SELECT; sau khi nhận
+đúng tool result, controller báo helper ghi AFTER. BEFORE/AFTER chứa cùng sample,
+nonce, instance và PID; controller/tool bắt đầu/kết thúc nằm trong biên đó.
+Trước đọc C0: m0a, sau đọc C0: m0b. Trước đọc C1: m1a, sau đọc C1: m1b.
+Ghi C0/C1 dạng UTC epoch microseconds, bốn Stopwatch ticks và frequency_hz.
+Ghi S từ server_utc của đúng SQL. Không suy mốc thời gian từ file mtime hay giờ
+trên giao diện chat. ACK bị lặp/sai nonce/đổi process/reset counter đều phải dừng.
+Chi phí điều phối nằm trong biên đo: có thể làm khoảng rộng hơn, không loại
+trừ nó bằng một giả định mạng nhanh hoặc chia đôi RTT.
+
+4. Công thức và giới hạn suy luận (đơn vị microseconds, số nguyên)
+Định nghĩa offset Δ = đồng hồ server − đồng hồ client; dương nghĩa server đi trước.
+Nếu clock không thay đổi bất thường trong mẫu, S được tạo giữa BEFORE/AFTER:
+  khoảng từ số đọc = [S−C1, S−C0].
+Đề xuất pad P=100000us để báo khoảng [S−C1−P, S−C0+P]. Đây là biên dự phòng
+chẩn đoán, KHÔNG phải độ chính xác UTC được chứng nhận và KHÔNG phải TTL/skew
+tolerance cho SDK. Chỉ so sánh đồng hồ được báo; không chọn đồng hồ nào là giờ đúng.
+
+Elapsed monotonic nằm trong:
+  mono_min_us=floor((m1a−m0b)*1000000/frequency_hz)
+  mono_max_us=ceil((m1b−m0a)*1000000/frequency_hz).
+Mẫu INVALID nếu thứ tự tick sai, frequency không dương, C1<C0, endpoint bracket
+quá25ms, mono_max quá10giây, hoặc C1−C0 nằm ngoài [mono_min−100ms,mono_max+100ms].
+Các ngưỡng này là đề xuất kiểm chất lượng phép đo, không nới điều kiện ứng dụng.
+So wall/monotonic chỉ phát hiện một số bước nhảy/slew; không chứng minh tuyệt đối
+rằng không có clock adjustment thoáng qua hay sai số nguồn clock.
+
+lower>0: SERVER_AHEAD_AT_SAMPLE; upper<0: SERVER_BEHIND_AT_SAMPLE; khoảng có0,
+kể cả chạm0: INCONCLUSIVE. Chỉ tổng hợp CONSISTENT_* khi cả3mẫu hợp lệ và đều
+cùng dấu nghiêm ngặt. Mẫu invalid làm dừng lượt; mẫu valid nhưng chứa0/varying
+direction chỉ trả INCONCLUSIVE. Không lấy trung bình/midpoint làm offset chính
+xác, không giao các khoảng để giả định offset hằng số giữa các mẫu. Có thể hiển
+thị mẫu có cửa sổ ngắn nhất, nhưng không biến nó thành bound chung của cả lượt.
+Ngay cả3mẫu cùng dấu cũng chỉ là quan sát tại các thời điểm đo, không chứng minh
+độ lệch khi SRQ05 trước đây xảy ra hoặc lỗi duy nhất của SDK.
+
+5. Dữ liệu mới được đề xuất lưu để owner duyệt
+Cho phép riêng các mốc C0/C1/S, ticks/frequency, endpoint bracket, sample/nonce,
+helper instance/PID/runtime/helper hash, kết quả khoảng và trạng thái chất lượng.
+Đây là dữ liệu đồng hồ mới, không phải phục hồi raw context timestamp đã bị bỏ.
+Không lưu host/user/IP/NTP-source, token, secret, e-mail/mật khẩu, context body,
+raw exception hay HTTP payload. Lỗi chỉ mã enum cố định. Các mốc UTC này không
+thể thay thế bằng enum nếu cần kiểm toán lại công thức, nên phải được duyệt rõ.
+Giữ original tool response đã kiểm schema chỉ với bốn trường clock ở ngoài Git;
+metadata exact34 lưu theo cơ chế cũ. File exclusive/claim một lần, không overwrite.
+
+6. Quy trình và điều kiện dừng đề xuất
+Sau owner duyệt scope: xây helper/controller, review và kiểm offline với fixture
+mô phỏng trước; ghim toàn bộ source mới trong capsule riêng rồi mới có thể start.
+Phê duyệt một scope này có thể bao gồm việc xây/review và đo đúng ngân sách trên;
+không tạo thêm vòng xin phép nếu không đổi scope. Hiện tại CHƯA có quyền start.
+Capture helper/controller chưa được triển khai trong gói đề xuất này.
+
+Trước start: xác minh branch/HEAD/index, source246/source262 và hai run root cũ,
+M3 gate=false, snapshot exact34 mới <=5phút, project đúng/healthy. Nếu có drift:
+dừng trước queryclock. Các run đã tiêu thụ phải giữ nguyên cả wrapper flags.
+Giữ nguyên oracle freshness hiện có, kể cả giới hạn metadata từ tương lai. Nếu
+clock lệch lớn đến mức oracle từ chối preflight thì dừng PREFLIGHT_TIME_WINDOW_REJECTED,
+không tự nới cửa sổ để đo tiếp. Đây là giới hạn của phương án hiện tại.
+Mỗi SELECT có giới hạn chờ10giây, tổng capture tối đa120giây, không retry.
+Nếu timeout/response không rõ/clockjump/suspend/reset/process đổi: giữ claim,
+dừng và không gửi queryclock tiếp theo. Không reissue request có kết quả mơ hồ.
+Query đã chạy phía server có thể hoàn tất sau timeout; không coi thiếu reply là
+chưa chạy. Nếu connector không hủy được server call, dừng điều phối và giữ trạng
+thái ambiguous; không khẳng định hard server cancellation. Postflight riêng chỉ
+chạy khi call trước đã được phân giải; pending/hung không được đánh dấu hoàn tất.
+Nếu tool/capture bất thường nhưng đã biết call kết thúc, vẫn làm postflight theo
+ngân sách; thiếu postflight => POSTFLIGHT_PENDING, không báo dữ liệu giữ nguyên.
+Đọc hậu kiểm phải exact34/schema/flags/Storage0 như preflight. Không ghi fixture.
+Ghi thứ tự BEFORE → tool reply → AFTER và pre/probes/post bằng counter/ACK của
+controller; không chứng minh thứ tự bằng cách so timestamp server với client.
+
+7. Quyết định sau kết quả — chưa được duyệt trong đề xuất này
+Không tự chạy Auth/SR mới, không resync đồng hồ/Windows Time, đổi timezone,
+JWT exp, server timestamp generation, TTL, DateTime injection hay SDK guard.
+Không coi kết quả CONSISTENT_* là quyền sửa clock hoặc bỏ now<issued rejection.
+Kết quả có thể hoàn toàn INCONCLUSIVE vì round-trip/điều phối rộng; khi đó báo
+giới hạn và dừng, không mở rộng thành NTP/HTTP probe/Auth hay thử thêm mẫu.
+M3, native NP và ledger cũ không đổi trạng thái nghiệm thu.
+
+8. Cơ sở và kiểm tra chuẩn bị
+PostgreSQL17 clock_timestamp là thời điểm hiện tại lúc thực thi; CURRENT_TIMESTAMP
+là thời điểm đầu transaction, không dùng cho sample này:
+https://www.postgresql.org/docs/17/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT
+Stopwatch có elapsedTicks/frequency; đối chiếu cả UTC wall và counter riêng:
+https://api.dart.dev/dart-core/Stopwatch-class.html
+Không dựa vào HTTP Date hoặc đồng hồ của API/CDN để suy trực tiếp giờ Postgres.
+Fixture trong gói là SYNTHETIC_CONTRACT_ONLY, không có live sample hay PASS mới.

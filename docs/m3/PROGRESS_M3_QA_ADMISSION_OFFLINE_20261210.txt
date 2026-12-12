@@ -1,0 +1,118 @@
+NOURA M3 — QA ADMISSION SDK / ACTOR / LOGOUT OFFLINE — 10/12/2026
+Status: OFFLINE_CLIENT_GUARDS_VERIFIED / M3 PARTIAL / LIVE NOT APPROVED.
+Author-only review, no independent agent reviewer. Default flags all false.
+
+WHAT ACTUALLY CHANGED
+One small shared candidate HTTP budget, not a deployment/audit/queue framework:
+120admissions/process,117work+3reservedlocalLogout,3loginmax,45min work lifetime.
+Root SDK Auth/profile, Progress RPC read+mutation, directPhotoIO and existing
+negative helpers share it. Provider owner clones and client close never reset
+it. Socket/request errors count conservatively as admissions, not proven sends.
+Restart/isolate resets RAM; owner proposal5starts =>600HTTP/30Auth worst-case,
+not durable/global enforcement. No hot-restart/extra starts outside reviewed QA.
+Unexpected routes/refresh/signup/globalLogout blocked before HTTP; auth failures
+stop further work while bounded local logout remains. No key/body/URL storage
+or logging. Redirect/cookies rejected, source-bound token guards retained.
+A forwarded request's valid ACK is not dropped just because work lifetime ended.
+Locked SDK options disable automatic RPC retries (including photo metadata),
+so a503 doesn't silently replay a mutation. Intent/journal owns recovery.
+
+Candidate UUID A/B binding is required before SDK initialization in functional
+builds; missing/duplicate/invalid IDs return setup instead of Auth startup.
+Normal/default app remains closed and has no candidate fixture constraints.
+Candidate A may mutate QA fixtures; B own-read/negative only; unknown owner cannot
+issue M3 RPC/Storage. Basic Auth/profile itself may precede recognizing a wrong
+login; operator must stop/cleanup on mismatch, never proceed with fixture writes.
+This client fence is not server authorization: unchanged RLS/session checks remain
+the authority. Known actors are metadata from retained M2 RETRY4 scope, never its
+consumed claim or old execution approval. Fresh runtime Auth verification pending.
+Policy rebind after complete profile keeps the same budget/session guards.
+
+A concrete navigation bug was found: candidate redirected Profile to Progress,
+so the existing logout button was unreachable. Profile is now allowed for local
+signout; Today/Diary/Add/Workout still redirect. Normal app navigation unchanged.
+New fake-session widget regression reaches Profile, signs out once and reaches
+Welcome. No new UI layout or custom login/QA screen, no actual Auth operation.
+
+Preserved P2 preview-timer/late-result handling, privateRPC NULL semantics,
+journals/pending/idempotency, phase/metrics rules, SDK image pipeline and M4.
+No RPC/schema/policy/bucket change. canCommit remains false: local preparation
+is distinct from explicit server confirmation. UI wording task provided to AG
+via owner,4-file allowlist/10pins; no AG report at checkpoint and no integration
+claimed. See ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_TASK_20261210.txt.
+
+VALIDATION / INTERMEDIATE FAILURES
+Focused92PASS before final read-gateway policy propagation; final FULL1740PASS,
+25SKIP,0FAIL after final source wiring; analyzer0issues; sourceformat358/0changes;
+WebPASS on final source, existing Cupertino-font/Wasm advisories unchanged.
+Literal root format command has known generated Windows path failure from prior
+build receipt, not rerun/claimed PASS here. All source roots checked instead.
+Intermediate compile punctuation/directive/style errors retained in logs and
+fixed without suppressions. A real-SDK loopback test caught missing HTTP request
+metadata in transparent wrapper; response now preserves it. Password/profile/
+localLogout serialize correctly through real locked SDK + MockClient, never DEV.
+Metadata503 regression confirms one attempt, no automatic mutation replay.
+Budget tests cover shared clients, exhaustion/cleanup, expiry/in-flight ACK,
+wrong routes/refresh/globalLogout, QA-only negative routes, auth-failure stop.
+Owner tests cover A mutation/B read/unknown rejection and unchanged sharedcounter.
+Full suite rerun was justified by later actor/read-provider/logout fixes; initial
+1736PASS is separate old-source evidence, not merged into final1740 result.
+
+REAL EVIDENCE LIMITS
+Filesystem-only AVD inventory confirms Pixel_7/x86_64/API36/RAM2048MiB; no ADB,
+boot/connection/device inventory, install, launch or configuration edit.
+Two distinct synthetic PNG fixtures prepared locally (manifest in evidence root);
+no real person/photo, APK asset, device copy or Storage object. Record dates must
+come from server context/explicit day selection, not PNG text/EXIF/device clock.
+No real frontend config/key was read; only its file existence was checked.
+No new get_project/SQL/Auth/Storage call, fixture/object mutation or host/tool/
+OS/resource change. No R1/D2/claim replay.754historic server/M3 docs unchanged.
+Existing closed C0 APK SHA bf64cbca7160773ae8993f7fdb74cac6433d8fb99389fb70f94f1ac9a0eadbc8
+is HISTORICAL BEFORE THIS SOURCE: do not say new guards ran on it. No new APK.
+All18 Android acceptance cases NOT_RUN. No M3/visual/privateAPI/device acceptance.
+No automatic commit/reset/stash/stage/push; index empty, original branch/HEAD.
+
+NEXT PREPARATION DECISION — CONCRETE, NOT LIVE START
+PROGRESS_M3_C1_PREPARATION_REVIEW_20261210.json/txt requests permission to:
+- read existing PUBLIC frontend config2fields, reject secret/PAT/service-role/
+  userJWT; no key values in chat/logs, only approved public key may go in APK;
+- one scoped noura-dev get_project identity/healthy observation, no retry;
+- after UI review, one cached functional smoke C1 build with candidate-only5flags
+  true + exact M2 A/B UUIDmetadata, native opt-in, same x86_64/debug package5002;
+  inspect NEW exact SHA/cert/source/defines, retain historicalC0. Ordinary app
+  stays closed. No install/launch/Auth/SQL/Storage/fixture/backend activation.
+Prior permission only covered closedC0 and held real-key/DEV/opt-in operations;
+this additional preparation scope needs owner approval, not private credentials.
+Full QA invocation of existing negative/fault helpers is still unmounted; use
+real SDK smoke evidence to choose minimum later work, not a speculative framework.
+Any later source change requires a new final artifact and ONE exact-APK acceptance.
+Future fixture proposal29/11–05/12 avoids W1 06–19/12/tombstones; fresh conflict
+=>STOP, no automatic alternative dates/restores/deletions. Golden2metrics/2photos
+retention for M4 and adversarial lanes remain proposals, no data written.
+Actual device/Auth/SDK runtime enable+closure/fixture scope must be separately
+approved after exact functional APK and fresh server/data bindings exist.
+15/12 remains possible only if real QA passes; no completion promise from offline.
+
+Changed existing files (relative to slice entry):
+- docs/AI_PROJECT_BOARD.json
+- docs/DECISIONS.md
+- docs/PLAN.md
+- docs/STATUS.md
+- lib/app/router/app_router.dart
+- lib/dev/progress_candidate_qa_probes.dart
+- lib/features/progress/application/progress_android_photo_providers.dart
+- lib/features/progress/application/progress_host_providers.dart
+- lib/features/progress/application/progress_runtime_policy.dart
+- lib/features/progress/data/supabase_direct_photo_io.dart
+- lib/features/progress/data/supabase_progress_gateway.dart
+- lib/main.dart
+- lib/main_progress_candidate.dart
+- test/app/router/auth_routing_test.dart
+- test/features/progress/progress_runtime_policy_test.dart
+
+New source/test:
+- lib/core/config/progress_dev_origin.dart
+- lib/features/progress/data/progress_candidate_http.dart
+- test/features/progress/progress_candidate_http_test.dart
+
+Evidence: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261210-m3-qa-request-admission-offline

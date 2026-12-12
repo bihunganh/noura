@@ -1,0 +1,143 @@
+NOURA M3 — CANDIDATE WIRING / QA OFFLINE — 10/12/2026
+Status: OFFLINE_WIRING_VERIFIED / LIVE_QA_NOT_STARTABLE / M3 PARTIAL.
+Author review only, no independent agent review. No business/RLS schema change.
+
+1. DELIVERY
+G1 read: candidate installs origin-bound immutable policy and existing session/
+read providers. START_AUTH -> READ -> WRITE -> NATIVE all default false; normal
+app installs closed policy even if candidate defines are present. Candidate
+bootstrap still returns before Supabase.initialize when account-startup false.
+G2 mutation: same policy is threaded through mutation provider/gateway, draft
+preview/confirm, direct SDK IO/gateway, upload/delete runtime, durable journals,
+photo entry/deletion controllers. Origin mismatch stops before SDK/source/store
+construction. Same-session/snapshot/version guards and idempotency are retained.
+No global mutable write switch, test bypass to DEV, change to canCommit or SQL.
+Legacy gateway/relay paths remain behind the old false constant, not activated.
+G3 native source: Dart policy plus independent BuildConfig opt-in requiring
+Debug + exact candidate package. Gradle requires native property + four matching
+Dart opt-ins and rejects duplicate candidate flag names. Defaults all closed.
+No build/Gradle execution: Java/Kotlin/Gradle compile and actual channel/package
+behavior remain UNVERIFIED. No claim these checks passed on an Android runtime.
+G4 landing: candidate routes a complete session only to Progress; public sign-in
+completion/bootstrap/other shell tabs no longer mount Today. Existing Auth and
+profile completeness guards remain; ordinary app retains Today and deep links.
+Candidate SDK options autoRefreshToken=false/detectSessionInUri=false, existing
+session persistence unchanged. No login/session/key was read or executed here.
+Locked gotrue recovery may sign out an expired persisted session, which may
+issue logout; profile/manual Auth paths still require a bound live budget.
+No total live request cap is claimed from the count of user clicks.
+
+2. QA PROBES / LOCAL PROOF
+lib/dev/progress_candidate_qa_probes.dart is a leaf, not a mounted QA screen,
+launcher, queue or permission system. QA_PROBES compile flag also defaults false.
+Real factory validates candidate policy/config/SDK origin, freezes an existing
+SDK actor lease and bearer; anon requires no current user, never anonymous login.
+Each instance can dispatch exactly one Storage SDK request, no automatic retry,
+redirect/cookie acceptance or alternate origin. API errors bounded64KiB; download
+bounded5MiB. Raw error bytes are used only in RAM and zeroed; SDK receives a
+filtered message. The report exposes only HTTP status and known semantic codes.
+Seven implemented negative operations: foreign read, no-user-JWT read, sign,
+upsert, copy, move, list. Actual locked SDK serialization was sent to MockClient,
+not suppressed by the production allowed-route guard. HTTP400 with AccessDenied
+can classify denied; generic400/404 is unresolved. 401/InvalidJWT is separately
+authenticationRejected, never RLS acceptance. Empty list unresolved; nonempty list
+or success of a forbidden operation =>unexpectedAllowed/STOP. Signed URL is not
+followed, returned or saved. Caller must bind an owner-readable existing target
+and a valid B session before interpreting denied as backend isolation evidence.
+Close/stale/timeout cannot convert a late callback to a successful QA outcome.
+
+Synthetic lost-ACK decorator discards an ACK only after the underlying upload/
+remove succeeds; it returns an exception, never a fake applied/deleted result.
+Live installation of this decorator is intentionally absent: same-APK fault lane
+must be reviewed/bound or use an approved device network interruption later.
+Existing direct-photo regression cases now use PRODUCTION constructors with an
+exact loopback-only policy, not forTesting mutation constructors. Original cases
+retained: preview/cancel no intent; lost upload ACK resolves same ID once; unknown
+upload survives SQLite restart with original slot/intent and no resend; double tap
+one upload; session replacement rejects stale callback; lost remove ACK resolves
+from exact catalog proof; still-present/unknown writer stays pending; late upload
+while deleting never resurrects ready data; wrong owner/result is rejected.
+This proves client flow/journal behavior under synthetic IO, NOT Storage RLS/API.
+
+Initial probe run52PASS/3FAIL caught two new helper bugs: binary-download SDK did
+not preserve semantic fields, and closing the probe did not invalidate the active
+request. Fixes filter/record error metadata at HTTP boundary and invalidate late
+response. Intermediate logs retained; focused rerun55PASS then final79PASS.
+Analyze intermediate import/style findings were fixed, not suppressed.
+
+3. TESTS ON CURRENT SOURCE
+- dart --suppress-analytics format --output=none --set-exit-if-changed .
+- flutter --suppress-analytics --no-version-check analyze --no-pub
+- flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded
+- flutter --suppress-analytics --no-version-check build web --no-pub
+Results: focused79PASS; full1727PASS/25SKIP/0FAIL; analyze0issues;
+format355files/0changed; WebPASS with pre-existing Cupertino font/Wasm advisories.
+Full suite completed before removal of one analyzer-reported unused test import;
+that cleanup has no execution effect, final analyze and format verify final source.
+No extra full-suite rerun merely to increase test counts. See external logs.
+
+4. HISTORY / LIMITS / NEXT PRODUCT STEP
+Old R1 receipt SHA4c5938ad4edcdf34ce1db11199b344c15c0c626ac5c88a63fd76442a2571fb86.
+Old candidate receipt SHA64af952562d9afb85e2d1d97fb534250e975e6711187f7cf674ee18c61e80c76.
+748 pre-existing server/M3-doc files are byte-identical to this slice's entry.
+Old source pins are historical, not repinned; intentional source edits produce
+new hashes in this receipt. Old QA package input hashes are not current admission
+for changed source. Never replay R1/D2 or use an old consumed claim.
+No DEV/metadata/Auth/Storage API, key access, fixture/object, APK build/Gradle,
+install/device, gate/backend activation, SQL or bucket operation this slice.
+18 Android cases remain NOT_RUN; exact APK/SHA/cert/config/device/date bindings
+remain null. No AC-P1/P2/P3 Android PASS, visual acceptance or whole-M3 completion.
+
+Remaining for later owner-approved scope: native compile on exact candidate;
+bound build flags/ABI/config + SHA/cert, A/B M2 session identities and idle window,
+fresh disabled post-R1 metadata, separate SDK-only backend activation/closure,
+fixture dates/ranges/versions and retention, precise Auth/profile/probe/request
+budget, runtime negative and last-slot concurrency probes, same-APK fault/network
+and restart QA. Binding quota/race lane is still pending; local helper is not a
+live QA orchestrator. No new host or paid service is required by this code.
+UI layout/domain/M4 projection unchanged; before enabling candidate, coordinate
+copy with Antigravity: local preparation remains non-saving while reviewed server
+confirmation is distinct. No code/copy claim that a closed preview saved anything.
+No next live operation is authorized by this report. No key input is needed now.
+
+Changed existing files (relative to slice-entry dirty workspace):
+- lib/main.dart
+- lib/main_progress_candidate.dart
+- lib/app/noura_app.dart
+- lib/features/progress/application/progress_android_photo_providers.dart
+- lib/features/progress/application/progress_draft_submission.dart
+- lib/features/progress/application/progress_photo_deletion.dart
+- lib/features/progress/application/progress_photo_deletion_controller.dart
+- lib/features/progress/application/progress_photo_deletion_providers.dart
+- lib/features/progress/application/progress_photo_entry_controller.dart
+- lib/features/progress/application/progress_photo_entry_providers.dart
+- lib/features/progress/application/progress_photo_submission.dart
+- lib/features/progress/application/progress_submission_providers.dart
+- lib/features/progress/data/progress_direct_photo_gateway.dart
+- lib/features/progress/data/progress_media_transport.dart
+- lib/features/progress/data/progress_native_photo_picker.dart
+- lib/features/progress/data/progress_normalized_photo_picker.dart
+- lib/features/progress/data/progress_photo_delete_runtime.dart
+- lib/features/progress/data/progress_photo_upload_runtime.dart
+- lib/features/progress/data/supabase_direct_photo_io.dart
+- lib/features/progress/data/supabase_progress_gateway.dart
+- lib/app/router/app_router.dart
+- test/features/progress/progress_android_photo_providers_test.dart
+- test/features/progress/progress_candidate_bootstrap_test.dart
+- test/features/progress/progress_direct_photo_gateway_test.dart
+- test/app/router/auth_routing_test.dart
+- android/app/build.gradle.kts
+- android/app/src/main/kotlin/com/example/noura/ProgressPhotoPickerPlugin.kt
+- android/app/src/main/java/com/example/noura/ProgressPhotoJpegEncoder.java
+- docs/AI_PROJECT_BOARD.json
+- docs/DECISIONS.md
+- docs/PLAN.md
+- docs/STATUS.md
+
+New source/tests:
+- lib/features/progress/application/progress_runtime_policy.dart
+- lib/dev/progress_candidate_qa_probes.dart
+- test/features/progress/progress_runtime_policy_test.dart
+- test/features/progress/progress_candidate_qa_probes_test.dart
+
+Evidence: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261210-m3-candidate-wiring-offline

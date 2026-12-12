@@ -1,0 +1,110 @@
+NOURA M3 — RPC/GRANT + ACTUAL NORMALIZER + PREPARED SDK OFFLINE — 2026-12-07
+VERDICT:PASS_BOUNDED_OFFLINE_COMPONENTS / WRITE_GATE_CLOSED / M3 PARTIAL.
+Codex implementation+self-review; not non-author/live/whole-M3 acceptance.
+
+1. Scope, source and provenance
+Implementation:C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura, feat/m3-completion-20261207.
+Frozen execution:C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2.
+Both HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, index empty; no commit/push.
+This revision changes ZERO existing source files. All605 prior source/doc bytes
+MATCH, all old pin manifests/capsules/evidence retained.61effective UI inputs
+MATCH the previous integration revision (historical2caller transitions are not
+rewritten). Original341runtime source/126external/4tool hashes unchanged.624file
+effective source snapshot unchanged across final checks.19new code/test/contract/
+package files plus this review/new capsule/receipt and4mutable operational docs.
+No old SDK guard/calendar, SQL, dependency, Flutter/Android/UI source edited.
+
+2. RPC/grant
+New SQL proposal, not applied anywhere hosted. Runtime config startsfalse; normalizer
+build registry empty/disabled.4new private tables have RLS and no client/service
+direct table grants. Service-only invoker wrappers -> private scoped definer
+helpers, empty search_path, explicit service-role check/delegated live actor
+validation. No public/anon/authenticated function access or new exposed schema.
+Live user/session/profile/photo/build/grant locks, deadlines rechecked AFTER waits.
+Secret hash only in DB,<=60s and JWT/session budget, identical mint no renewal,
+wrong binding/revoked/deleted/delete_pending/version/digest/normalizer drift deny.
+Processing expected version->ready version+1 with artifact witness is atomic and
+idempotent for exact replay; post-write expired authorization rolls everything back.
+No Storage object/existence proof is manufactured by this metadata publisher.
+Trusted worker must confirm immutable stored bytes before invoking publication.
+
+New grant server core/Request handler and SDK grant source/native port compile
+offline. CSPRNG32byte secret; exact4key client body, delegated server-only identity,
+fresh Auth before mint and again before final DB check, no-store response, bounded
+body, nonce/owner/photo/version/TTL binding, no retries/redirect/URL capabilities.
+Server secret key apikey-only, never Flutter. No import/constructor network or
+listener/default app composition; app gateway remainsnull/readfalse/confignull,
+Flutter mutation gatefalse. Grant mint is a separate metadata WRITE and needs its
+own future runtime manifest; failed/uncertain mint may have created a grant row.
+
+3. Actual normalization, not marker-only tests
+Actual Pillow13.0.0 decode/re-encode using existing installation, no installs or
+upgrades.105Pillow Python/native files +Python executable pinned in codec capsule;
+build SHA includes normalizer source+capsule. Current build:8ea2377d497140b8e7c8e74d4e85fafd136889ef38b970d525993d1e9e99c157
+Proposed P-PHOTO JPEG/PNG10MiB/20MP cap, orientation normalization, no upscale,
+2048long-edge, RGB JPEG85/subsampling2<=5MiB, white alpha composite. Metadata-free
+new image and JPEG marker/decode recheck remove EXIF/GPS/XMP/IPTC/ICC/comments;
+no original filename persistence. Actual14 tests include rotation, PNG alpha,
+animation/truncated/corrupt/oversize denial and real isolated child decoding.
+Child -S suppresses unrelated site startup; pinned Pillow path only.15s parent
+deadline,512MiB OS process limit (Windows Job Object tested on this host), bounded
+binary IO, raw stderr discarded. No photo-path/file input, Auth, DB or Storage.
+This is metadata stripping, not visual anonymization or color/lossless fidelity.
+Codec capsule is host/OS-specific; no container/Linux/Edge deployment or universal
+memory-erasure/power-loss guarantee. Policy choices remain PROPOSED, not owner
+approval for real uploads. Quota/reservation/retention/delete/export remain separate.
+
+4. Prepared SDK runner beyond response tape
+Separately versioned Dart driver invokes REAL pinned SDK over synthetic HTTP
+loopback, with ordinary frozen Progress gateway/calendar guard and old18request
+oracles. Durable journal now records exclusive claim, reserve+dispatch BEFORE
+socket, observed HTTP then verified semantic response.22slots include4SYNTHETIC
+admin proofs. Namespace snapshot/rowcount/schema/health mismatch denies. Unknown,
+unverified/disk collision blocks normal dispatch; only original verified-owned
+cleanup slots may run. Cleanup failure is STOPPED, not accepted core-only PASS.
+Claim cannot reopen; no credentials/tokens/bodies/health values in journal.37new
+Dart tests exercise SDK18 success, failures/cleanup/no-retry and journal paths.
+Constructor AND network guard forbid DEV/remote; HTTP127.0.0.1/::1 only. These
+synthetic admin objects are NEVER real admin receipts or a hosted Auth permit.
+Prepared source package binds frozen A/B M2 scope/schedule/34namespace/lookup keys
+without altering old proposal/claims. --live/--auth/--activate/--credentials denied
+before source/input/root work. No real credential launcher/activated live admin
+adapter is delivered. A future reviewed entry+fresh exact manifest/owner start is
+required; no flag in an old consumed capsule can enable this offline driver.
+
+5. Fresh verification
+Format check0changed, analyze0issues, Web build PASS. Progress395PASS/0FAIL/0SKIP;
+full Flutter1392PASS/0FAIL/24SKIP.24guarded live/SQL-fixture skips not runtime PASS.
+Node:56frozen core +26read adapters +24grant issuer =106PASS.
+Python:12frozen SR2 +11durable model +5prepared package +14normalizer =42PASS.
+LOCAL PostgreSQL17.12:38named checks PASS, including actual normalizer-to-SQL
+descriptor, service/client ACL, RLS, replay/no-renewal, live actor/descriptor denial,
+real concurrent lock wait expiring JWT and post-write expiration atomic rollback.
+Temporary LOCAL cluster:C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-grant-normalizer-sdk-v1/local-pg-802952a0c05040a2aeeb3ff321e3887f
+Server stopped; pg_ctl status3 and no postmaster.pid, shutdown log confirmed.
+Synthetic Auth/profile/photo records remain only in retained local stopped cluster.
+No Supabase Auth/signature/PostgREST/service-key translation/Storage proof inferred.
+Prepared source/CLI checks PASS, live denial expectedexit2. git diff--check PASS
+both repos. Child checks whitelist environment with real Auth/DEV opt-ins absent.
+Evidence/log root:C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-grant-normalizer-sdk-v1
+
+6. Intermediate issues, retained as development evidence
+dev1 analyze:11new multiline style lints+2test-copy API errors+1null-aware style;
+fixed in NEW files only. dev3 analyze:2new test-loop brace lints, fixed. No old
+tests/assertions changed. First local PG harness reached lock test then failed
+on unsupported Popen input argument; finally stopped that own cluster, fixed the
+harness and fresh full38check run passed. Node24 and normalizer14 first checks
+passed; full verification is fresh after -S worker hardening/final journal code.
+Web existing Cupertino font/wasm advisories remain in final-web.log; no visual claim.
+
+7. Remaining exact boundaries
+0real Auth/DEV metadata/Progress fixture/Storage/device calls. No host/DEV clock or
+TTL changed. No migration apply, Storage bucket/policy, actual upload/read/delete,
+native installation or old-claim replay. Runtime gates remain closed.
+Grant/schema/bucket/codec/normalization/quota/retention names remain proposals;
+this is source implementation, not authority to apply/configure/enable them.
+Storage writer/readback/readiness integration and actual deployment/race/cache/
+expiry/denial tests remain for separately approved scope. Read SR2 against old34/
+schema before media DDL; later schema requires a new reviewed baseline. Keep old
+pins/oracles/evidence immutable. M3 and AC-P/S remain unaccepted.
+Contract:PROGRESS_M3_RPC_NORMALIZER_SDK_OFFLINE_CONTRACT_20261207.txt.

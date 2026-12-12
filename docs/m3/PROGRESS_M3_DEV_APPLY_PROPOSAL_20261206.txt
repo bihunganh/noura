@@ -1,0 +1,88 @@
+NOURA M3 — CONCRETE DEV APPLY PROPOSAL, NOT EXECUTED — 06/12/2026
+STATUS: READY_FOR_SCOPED_OWNER_REVIEW (hash manifest/receipt accompanies this file).
+
+1. Why separate scope
+Owner authorized continued implementation. Handoff section6 explicitly says:
+“New DB/storage provisioning/apply needs concrete separate scope.”
+This file makes that next action reviewable; it does NOT record apply approval.
+Read PROGRESS_M3_API_CONTRACT_V01_20261206.md for actual behavior/limits.
+
+2. Exact target and package
+ONLY project wuhxwgbhioooibquvbrt / noura-dev / ap-southeast-1 / Postgres17.11.
+No production, original C:/dev/noura, Auth settings, account creation/reset,
+profile/Nutrition/Workout mutation, catalog/fixtures seed, Storage bucket/media,
+APK install, app gate/route/provider change, Git commit/push or dependency upgrade.
+Apply three exact source files in this order via apply_migration, ONE transaction
+per file, with reviewed names (server assigns actual version IDs):
+1) m3_progress_extension_v1: supabase/proposals/progress_extension_v01.sql
+   Only install available btree_gist1.7 into existing extensions schema.
+2) m3_progress_foundation_v1: supabase/proposals/progress_foundation_v01.sql
+   Six empty private RLS tables and indexes/constraints, deny all client table access.
+3) m3_progress_api_v1: supabase/proposals/progress_api_v01.sql
+   Private helper namespace/dispatcher, session-bound previews, five public invoker
+   RPCs. Exact file hashes/function manifest are in the apply manifest.
+No migration filename invented or db push/pull/history repair. Existing proposal
+bytes remain as reviewed; differences require reconciliation, never silent reuse.
+
+Backend permission consequence: after API apply, ALL authenticated registered
+users with live valid session + complete profile can invoke the owner-scoped
+Progress capabilities on DEV. It is NOT an A/B allowlist. UI writes remain
+closed, but UI gate is not backend authorization. No seed or account test writes
+are included in this apply request. API retention/export/media are incomplete;
+this is a DEV integration foundation, not production/user milestone acceptance.
+
+3. Current read-only observations (not live guarantees)
+10:18:21UTC: no Progress schema/RPC, no Storage buckets; M2 owner helper body read.
+10:36:05UTC: no Progress migrations/schema; extensions schema owned by postgres;
+btree_gist available default1.7, not installed. No user rows/tokens/credentials read.
+Refresh actual metadata/privileges/collisions BEFORE apply; this receipt does not
+authorize overwriting a later installation or unknown work.
+
+4. Required preflight immediately before mutation
+- Verify branch/HEAD, all package SHA256, function manifest and source deltas.
+- Pin target project status/ref/database version and administrator identity.
+- Save schema/function/RLS/ACL/migration-history baseline for existing public,
+  auth helpers and noura_workout_*; this is metadata preservation, not a user-data
+  backup/PITR/private-byte claim. No credentials or real diary/body data dumps.
+- Confirm no Progress namespaces/RPC/table/type/index collisions; no same migration
+  names; prerequisite auth/users/sessions/profile columns and extensions state.
+- If extension/API already exists or remote advances conflict, STOP/reconcile,
+  do not drop/reset/reapply/rename around a collision.
+
+5. Apply/postflight and transport ambiguity
+- Apply once exact source at exact ref. Keep full tool results/real migration IDs.
+- A transport error is UNKNOWN, not rollback. Read migration history plus owned
+  object/function hashes before any retry; no blind apply replay.
+- After each transaction inspect its expected inventory/constraints/grants.
+- Final SELECT supabase/proposals/progress_api_postflight_v01.sql. Compare exact
+  columns/constraints/indexes and function body LF hashes/config/ACL against
+  docs/m3/fixtures/progress_api_schema_v01.json (local PG17.12 expectation;
+  remote PG17.11 differences require review, never assume a match);
+  public wrappers5 INVOKER, private privileged dispatcher1, helpers non-executable,
+  authenticated intended capabilities6 total, anon0, private6 RLS/no client grants.
+- All6private tables remain empty for this scope. No “test” preview/execute calls
+  or synthetic auth claims on remote. No current acceptance testdata reused.
+- Compare legacy metadata baselines and existing migration list unchanged except
+  these3new migrations/dependency. Run advisors and record existing/new findings;
+  no unrelated policy/index changes merely to remove warnings.
+
+6. Failure behavior included in proposed scope
+If apply/postflight fails, stop progression; retain receipts and partial DDL.
+Atomic SQL file failure rolls back that file, not already applied earlier files.
+If an owned API transaction succeeded but postflight is unsafe/inconsistent,
+allow ONLY the provided progress_api_disable_v01.sql to close the six NEW
+authenticated capabilities. It removes no data/schema/extension and touches no
+M2/Nutrition/Auth capability. Verify owned namespace/source before this closure.
+If provenance is unclear or SQL collision is unowned, stop and ask; do not revoke
+unknown work, drop schema, cleanup records or repair migration history.
+No automatic re-enable/reapply; the next reviewed change must state exact scope.
+
+7. Evidence/what happens after this narrow apply
+Store fresh apply/self-postflight receipt with input hashes, real server migration
+IDs/function/ACL diff, advisor delta and explicit limits. Local PG is synthetic;
+does not prove configured Supabase Auth behavior or real PostgREST privileges.
+Subsequent real A/B/anon/login/fixture mutation/SDK/native/media work requires its
+own concrete account/data/build/preservation plan. Keep recovered4003 historical
+exception and accepted M2 boundary; no installer/credential extraction implied.
+No M3 or full AC-S1/S3 acceptance from this apply. Storage/private photos remain
+in M3 scope and will not be silently dropped because metrics API is available.

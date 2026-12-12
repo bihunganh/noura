@@ -1,0 +1,33 @@
+NOURA M3 — PRIVATE MEDIA HOST — AUTHOR REVIEW10/12/2026
+Author/reviewer Codex; no subagent or independent full-feature review.
+
+Reviewed two NEW source files: progress_media_host.mjs + its test file.
+Reuses existing read/grant ports/cores and fenced write factory; no duplicate
+business/SQL/codec implementation or deployment/credentials tooling.
+Six exact SDK routes only. Default server gate false, no calls at construction.
+Read/grant now use same trusted admission before body, service RPC or object GET.
+Initial verified actor is request-local/frozen; only reused once inside that
+request, with real final Auth + two live SQL authorization checks retained.
+No SQL/RLS/grant/direct Storage URL/service-key exposure added or changed.
+
+Resource review
+Permits are held through success response EOF/cancel/error; HWM0 avoids eager
+prefetch, outer15s includes body lifetime. Read's remaining budget is enforced
+conservatively with monotonic checks/timer rather than renewed at body pickup.
+Review added3tests for short capability budget/no consumer and clock reversal;
+25host tests and296combined Node tests pass on final new source.
+After error before ownership transfer, outgoing response/body/reader is canceled;
+late admission cleanup/release guarded exactly once. Errors/cleanup remain generic.
+Synthetic cancellation/late fetch tests do not prove real transport resources stop
+or a remote writer settled. Host must supply tested bounded/cancelable transport,
+real distributed admission + pre-Auth ingress protections; no permissive defaults.
+No fake provider attestation or upgrade to deployed/Android acceptance.
+
+Limits
+No actual host listener/platform entrypoint, SQL apply, Auth/Storage/DB/objects,
+keys, fixture or Android install/run. Existing distributed admission, provider
+contract, target OS normalizer, deployment and runtime proof remain blockers.
+UI fix is concurrent owner/Antigravity work: exclude its two editable files from
+old-source preservation, track all validation drift rather than modify/repin them.
+See RESULTS/report for global Flutter outcomes and whether final source stayed
+fixed. Historical failing UI tests/receipt stay immutable. M3 PARTIAL.

@@ -1,0 +1,84 @@
+NOURA M3 — D1v03 REPLAN OFFLINE REVIEW — 08/12/2026
+VERDICT: OFFLINE_COMPONENT_AND_PACKAGE_REVIEWED / OWNER_START_NOT_APPROVED.
+Codex bounded source/self-review, no independent agent review claimed.
+Implementation: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+New manifest: PROGRESS_M3_D1_V03_REPLAN_PACKAGE_20261208.json
+Planned ID: 18206215-56cf-432c-9321-ce6354a69d1e; package SHA256: 2e606908a8b1f6875a42d7184baa8b843cd0088412362a2da52db797f0c7ee0d.
+No real permit/claim/run root exists. Pre-replan ACTIVATION_PACKAGE stays a retired
+never-started draft, preserved byte-exact with six draft inputs in checkpoint.
+
+OWNER REPLAN RECEIVED AT SAFE CHECKPOINT
+Read ALL notice and DELIVERY_PLAN_20261215.md. No live task was in flight:
+v03 source check had stopped at the three manager-changed business docs, before
+runtime/Auth/mutation. Historical run claims stay consumed. Git branch/HEAD and
+empty indexes verified for both checkouts; existing dirty/untracked work retained.
+Adopt app15/12, M3 target10/12, Review11/12, AI/voice12–13/12, QA14/12.
+Progress Review and controlled voice prioritized; food-photo recognition is not
+new committed scope. PH01–PH08/private Progress photos stay in scope.
+Management doc diffs were inspected; only matched hunks/fields merged into active
+PLAN/STATUS/DECISIONS/BOARD. Original management files were not overwritten.
+The three approved business-doc versions adopted byte-for-byte after diff; old
+copies/hashes archived. Old manifests/pins/receipts were not edited or reinterpreted.
+
+NEW BASELINE / HISTORICAL CODE REUSE
+701 protected M3 sources unchanged; new706 map adds3 current business docs +
+plan/notice. Original341 map becomes338 unchanged +3 explicit approved revisions,
+with old hashes/snapshots kept separate.44 external proofs, original126 evidence,
+4tool pins verified. Exact file sets/hashes SR2v2=102, D1v2=20, discovery=13 match.
+New baseline helper checks both repositories and immutable proof maps directly;
+retired package()/permit()/live() wrappers are not called or monkey-patched.
+Only original pinned pure SDK unwrap/metadata/stable parser functions are exposed;
+module owning paths checked. Unit synthetic permit patches never reach real CLI.
+Default begin/worker/SQL/bucket paths deny before keys/socket/root without newstart.
+
+INTEGRATION / REVIEW
+One combined readonly query includes old audit + owner capability, five phase
+observations without adding requests. Max20=17reads+2exact SQL applies+1private
+emptybucket proposed, Auth0/object0/fixture0/retry0. Source bodies/blueprint unchanged.
+v04 recognized declaration candidate is NOT native ownership or deployed version
+proof; nativefalse retained. Full manual inventory/source review, source/Git gate,
+fresh raw capability/SDK34/config, phase-catalog invariants and NEW owner permit
+are separately required before any future apply. No privilege/owner/GUC/role change.
+Failed observations are persisted as failures; stop fences normal/mutation paths.
+Unknown commit may retain exact known prefix1/2/3; never fabricate PASS or retry.
+Uninterpretable audit means namespace unknown. POST can record failed preflight.
+Receipt/query/claim/package binding, exclusive finalization, persistent HTTPS sent
+intent and restart replay guard reviewed; no raw key/config/source in logs.
+No unresolved P1/P2 found within this bounded offline review. This is not an
+execution-privilege, deployed supautils, native-media or M3 acceptance verdict.
+
+VALIDATION (CURRENT SLICE)
+-29/29 Python tests: synthetic20flow, unknown SQL/bucket outcome, stale/drift,
+  source/snapshot checks, owner start denial, manual review, replay and restart.
+-8/8 NEW disposable localPG17 combined-query/negative-recorder checks; no hook.
+  Actual local catalog query; project/namespace synthetic. Cluster stopped.
+  Local proof: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1-runner-v03/pg-40e9d29b7854411b832ac880560efe67/result.json
+-Dart format290files/0changed; flutter analyze --no-pub0issues;
+ full flutter test --no-pub1405PASS/25SKIP; flutter build web --no-pubPASS.
+ Web warns about CupertinoIcons font; no failure and no visual/native claim.
+-M4 proposed contract +6 synthetic cases prepared; arithmetic/structure checked
+ only, not Review implementation/RLS/runtime acceptance.10source pins match.
+Initial logs retained: source gate failed before tests on approved doc drift;
+first new parser run exposed local variable shadowing, fixed; expanded regression
+had a wrong bool_and ownership fixture (one true still aggregatefalse), corrected
+to both true. Final29 pass. No historical failed record rewritten.
+All validation logs: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1-runner-v03.
+
+THREE NEXT M3 OUTPUTS / DEPENDENCIES
+1.New D1 packet now reviewed offline; next live execution needs explicit newstart,
+ fresh metadata/manual review and existing credentials only in local private prompt.
+2.Android phase/metrics + durable pending path, using existing app integration;
+ native writer/restart evidence needs separately authorized runtime/device scope.
+3.Private-photo/compare path and Review provenance; blocked on actual disabled
+ infrastructure + future worker/media runtime policy/config approval/testing.
+M4 mock handoff is ready now in docs/m4/REVIEW_M4_DATA_HANDOFF_V00_20261208.txt;
+formulas/cross-domain adapter model explicitly proposed, inherited M3/M1/M2 rules
+separated. No Antigravity task sent; owner relays future isolated UI allowlist.
+
+RISK / AUTHORITY
+M3 still PARTIAL.10/12 is high risk; cannot confirm achievable until D1 + native
+core path verified. Half-day unresolved blocker or end10/12 incomplete => report
+owner/reforecast, no bypass. Voice provider/audio decisions remain before live.
+DEV calls/Auth/SQLapply/Storage/fixture/device=0; no clock/TTL edits, elevation,
+commit/push or runtime gate changes. M0/M1/M2 bounded verdicts unchanged.

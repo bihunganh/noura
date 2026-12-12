@@ -1,0 +1,73 @@
+{
+  "status": "M3_PARTIAL_C1_BUILT_RUNTIME_PENDING",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c1-reviewed-build\\noura-progress-C1-5002-x86_64.apk",
+    "apk_sha256": "74b35658af77bd7d13eef4b72871df36d9f09e69bfda8b3dc272fe352eb944df",
+    "size_bytes": 132188568,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c1-reviewed-build\\source.json",
+  "source_receipt_sha256": "ea50c9fa3406ea3836a28e2d608dc5df543793e2608b75ffcf696e325dbfe087",
+  "ui_receipt": "docs\\m3\\ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_REPORT_20261210.receipt.json",
+  "ui_receipt_sha256": "5954882e8819e49fb945098f79ebb7007e6ddac294dd543672a9471790c44c20",
+  "ui_review": {
+    "allowlist": 4,
+    "output_hash_matches": 3,
+    "readonly_matches": 8,
+    "banner_and_preview": true,
+    "default_closed": true,
+    "draft_preserved": true,
+    "no_auto_write": true
+  },
+  "panel_tests": 19,
+  "flutter_pass": 1742,
+  "flutter_skipped": 25,
+  "analyze": "PASS",
+  "web": "PASS_CUPERTINO_FONT_ADVISORY",
+  "root_format": "GENERATED_PATH_ERROR",
+  "source_format": "358_FILES_0_CHANGED",
+  "git_diff_check": 0,
+  "logs": {
+    "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C1_20261211\\analyze.log": "affc340d78e7c820f25cc1c4057a4fb07ba61b41aa96a4ed6df8edfc55fd2f03",
+    "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C1_20261211\\format-source.log": "f57159a6515df5195603cd1571adb9919b274a22cfc6c52c9169f3a8cf5ec25d",
+    "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C1_20261211\\format.log": "087d5e357e5b5092fd0fcd4c08b0b0e9a6bd1840c7c87ae6973a4d9d1fbe8bbe",
+    "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C1_20261211\\tests.log": "6e6b53e76c3678e38b8a363c4c7a8009a34c774bf89fcf0ecbc958678bf4181a",
+    "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C1_20261211\\web.log": "da3626558cf11c5ef686db9269613ca620464b4f676d141cdeac6d647c1e93a0"
+  },
+  "project_metadata": {
+    "calls": 1,
+    "project": "noura-dev",
+    "status": "ACTIVE_HEALTHY"
+  },
+  "candidate_build_count": 1,
+  "backend_changes": 0,
+  "fixture_writes": 0,
+  "android_cases_run": 0,
+  "android_cases_planned": 18,
+  "runtime_approval": "PENDING_EXACT_APK",
+  "native_generated": true
+}

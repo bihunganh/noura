@@ -1,0 +1,37 @@
+NOURA — NEW READ-ONLY BUCKET OBSERVATION — 09/12/2026
+COMPLETED_READ_ONLY / NO D1 START / FLUTTER GATE CLOSED.
+Run92ba5f78-d757-44da-82cb-6934973b885b, separate owner-approved2caller slots.
+
+ACTUALLY OBSERVED
+One supabase_noura_scoped.get_project returned exact noura-dev/ref and
+ACTIVE_HEALTHY. One private-console Storage GET returned HTTP400 with semantic
+status404 and explicit code NoSuchBucket. Parser accepted code,98body bytes,
+2bounded reads; raw body/message not saved. Connection CLOSED. Child exit0.
+This is the Storage API's current missing-bucket signal for the fixed target in
+this request. No Auth rejection was reported by this response. It is not proof
+of every Storage role/permission/config or an independent fresh SQL catalog audit.
+Do not infer the content/key validity of the old discarded D1v07 error bodies.
+
+SCOPE / PRESERVATION
+Exactly1scoped MCP metadata invocation +1direct GET, not a claim about provider-
+internal HTTP. No retry/additional admin query or postflight API call. No Auth app,
+SQL apply, Storage create/object access/fixture write, clock/TTL or privilege change.
+Claim fsynced before GET, now consumed. Metadata admission remained within300s;
+source pins and already-pinned Python executable matched before key entry.
+One sb_secret_ typed through hidden local Windows getpass. No Management PAT,
+key argv/env/file/log/hash/app, raw child stdout retained or raw error body.
+Private child exited; exact owned console start ticks verified and console closed.
+Initial console-close identity comparison used parsed date vs text and stopped
+safely without killing anything; corrected to exact UTC ticks, no network retry.
+
+DISPOSITION
+This settles the new observation: HTTP status and semantic status are distinct.
+The D1 guard must accept only explicitly verified missing-bucket semantics with
+its other fresh preconditions, never all400 or a fabricated HTTP404. Old D1 run
+and grant remain consumed; no old source/receipt/manifest rewritten. No automatic
+SQL/bucket continuation authorized by this result; new photo job SQL stays outside
+the old D1 scope. Gate remains closed, M3 PARTIAL, native acceptance unrun.
+
+Evidence root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-bucket-read-only/92ba5f78-d757-44da-82cb-6934973b885b
+See the same-date JSON/receipt for exact source/manifest/evidence hashes.

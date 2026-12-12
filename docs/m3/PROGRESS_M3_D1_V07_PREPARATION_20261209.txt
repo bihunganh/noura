@@ -1,0 +1,61 @@
+NOURA D1v07 — GÓI VẬN HÀNH CHỜ DUYỆT — 09/12/2026
+
+KẾT QUẢ
+Đã chuẩn bị runner, manifest, template grant chưa có hiệu lực và runbook D1v07.
+Trạng thái: PREPARED_PENDING_OWNER_REVIEW_WITH_RUNTIME_LIMITS.
+Review hiện tại do tác giả thực hiện; không phải phản biện độc lập.
+M3 vẫn PARTIAL, gate ghi Flutter đóng. Chưa mở terminal nhập key, tạo grant/claim,
+gọi DEV/Auth, nâng quyền, thực thi SQL hay tạo bucket/fixture/object.
+
+ĐÃ GIỮ NGUYÊN
+892 source lịch sử, 311 tệp minh chứng bên ngoài và 341 tệp runtime checkout gốc.
+Pins, claim, receipt và inventory D1v06 được kiểm bằng hash, không repin/khôi phục.
+Hai repo giữ HEAD baa327057527ba9c3648e0a270e02e3f05b132f7 và index rỗng.
+Chỉ bốn tài liệu trạng thái đang chạy được cập nhật, có bản sao byte trước sửa.
+
+PHẠM VI ĐỀ XUẤT CẦN DUYỆT MỚI
+- Tối đa 20 request: 17 đọc, 2 apply SQL có guard, 1 tạo bucket private rỗng.
+  Gồm 12 MCP và 8 HTTPS; không Auth, fixture, object, upload hoặc mở runtime.
+- Chỉ noura-dev qua supabase_noura_scoped và hai key hiện có nhập kín ở lượt sau.
+  Không tạo token, tăng scope/quyền, dùng OAuth rộng hoặc SQL fallback.
+- M2 phải idle từ lúc bắt đầu đến hết postflight. Mỗi slot tối đa một lần;
+  lỗi/unknown thì dừng luồng chính và thực hiện phần postflight còn lại.
+  Không tự retry, nhập lại key hoặc xóa dữ liệu để làm sạch kết quả.
+- Hai payload guard mới có argument hash riêng. Executor chưa được chứng minh
+  có quyền migration và guard chưa được chạy thử trong DB. Đây là guarded runtime
+  permission attempt ĐỀ XUẤT, có rủi ro lỗi hoặc trạng thái partial.
+  Không diễn giải catalog/role/khai báo quyền thành bằng chứng thực thi thành công.
+- Bucket đề xuất: progress-private, private, JPEG, 5 MiB, STANDARD,
+  versioning DISABLED, rỗng. Giữ namespace 34 và dữ liệu/key hiện có.
+  Kể cả backend đạt phạm vi này, gate Flutter vẫn đóng và M3 vẫn PARTIAL.
+
+GÓI ĐỂ ĐỐI CHIẾU
+Manifest: docs/m3/PROGRESS_M3_D1_V07_OPERATIONS_MANIFEST_20261209.json
+Package: docs/m3/PROGRESS_M3_D1_V07_PREPARED_PACKAGE_20261209.json
+Grant template: docs/m3/PROGRESS_M3_D1_V07_OWNER_GRANT_TEMPLATE_20261209.json
+Runbook: docs/m3/PROGRESS_M3_D1_V07_RUNBOOK_20261209.txt
+Review: docs/m3/CODEX_PROGRESS_M3_D1_V07_READINESS_REVIEW_20261209.txt
+Results: docs/m3/PROGRESS_M3_D1_V07_RESULTS_20261209.json
+Receipt: docs/m3/PROGRESS_M3_D1_V07_PREPARATION_20261209.receipt.json
+
+Package SHA256: 3b525bef2d20784119b751ea6c7c6b22349c53c807ca65937f5e7eeeb52c2dc4
+Manifest SHA256: 8247da41b073655b5816a52b52b72c94d9804b04f20f84e0e354da05e1f89f08
+Planned input: bac39a1c-7bef-48d1-9d2a-2d9d8a8da8ef
+Planned run: 425106e8-5e2d-43f3-937a-b2fd7ab7b20c
+Các ID chỉ được dự kiến; template false/null không cấp quyền chạy.
+Duyệt D1v06 cũ không áp dụng cho payload/gói D1v07 mới này.
+
+KIỂM CHỨNG OFFLINE
+21 test v07 và 122 test hồi quy PASS. Có luồng đủ 20 slot với MCP/TLS giả,
+partial/no-PRE/HTTP400, chống replay và hai process controller/worker thực tế
+với reader/TLS giả. Không phải bằng chứng nhập key thật, GUI hoặc DEV.
+Format 290 file/0 thay đổi; analyze 0 issues; Flutter 1405 PASS/25 SKIP;
+build Web PASS, còn cảnh báo CupertinoIcons đã biết.
+Nguồn được kiểm qua 1567 file, 5 inventory và Git của hai repo.
+Sau dọn metadata nháp kế thừa v06, chạy lại ba test trọng điểm và CLI --check;
+code 14 input và manifest giữ nguyên. Xem kết quả cuối trong RESULTS/receipt.
+Logs và bốn bản nháp hiện tại được giữ, gồm lỗi trung gian đã sửa.
+
+Minh chứng: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-d1-v07-prepared-offline
+Gói này chỉ phục vụ review. Bắt đầu thật cần duyệt mới gắn đúng package/manifest,
+chấp nhận giới hạn executor/guard và xác nhận M2 idle; hiện chưa được khởi chạy.

@@ -1,0 +1,73 @@
+NOURA M3 — AUTHOR REVIEW: NATIVE PHOTO ENTRY — 09/12/2026
+Author review with actual offline tests; no independent reviewer/sub-agent used.
+No live/device authority added. Both Dart write gate and native picker gate closed.
+
+IMPLEMENTATION REVIEW
+Small ActivityAware Flutter plugin + pure Java bounded stream/header policy.
+One existing source transition: MainActivity registers plugin, only if absent.
+No new permissions/dependencies/Gradle/manifest/SDK SQL or old UI edits. No URI
+persistence, cache/original file, filename/EXIF/owner/JWT exposure or camera scan.
+Activity results/cancel correlate request UUID; one pending launch/read, one worker,
+scope/session context stays in Dart. Partial/oversize/canceled buffers clear.
+Provider read watchdog posts generic timeout while cancellation closes stream
+off UI thread. Non-cooperative providers may hold one worker until it settles;
+no hard synchronous termination/erasure claim. Canceled external picker is not
+forcibly closed and no unrelated dialog/navigation is touched.
+
+Dart repeats format/resource checks and decodes a single local frame<=1024 edge,
+owns original+preview until revocation. UI receives its own clone and must dispose
+it on replacement. Metadata removal/orientation/full validation remain authoritative
+on server; local rendered preview is not a normalized publication witness.
+Entry controller uses fresh account calendar (no device-date/EXIF), explicit
+confirmation, same snapshot/scope/form and fresh timezone/preference comparison,
+then existing SDK/durable journal. Defaults gate before context/MethodChannel/DB.
+Context changed pre-handoff is a local failure; post-handoff unknown stays pending.
+Same-owner scope is a new binding. New metrics draft/phase/date/reload wins over
+old photo callbacks; it is not discarded by photo save. No automatic snapshot
+reload that could destroy another draft. SDK result context checked before label.
+Providers add only service composition; no Page/widget mount. Lifetimes separated:
+entry does not close caller Progress/SDK; owned runtime/picker dispose separately.
+
+CHECKS
+27new Dart focused tests PASS, including real decoder scaling, native mock-channel
+lifecycle, stale pickup/confirm/recovery/date/session, old finally vs new picking,
+new metrics draft preservation and actual SDK+file SQLite stage/reopen/reconcile.
+Native policy:21JVM checks PASS using existing JDK --release17. Includes size,
+pixel/CRC/signature bounds, short/error/zero-progress reads, cancellation, private
+error sanitization and cleared owned buffer. JVM tests are NOT Android provider/
+activity lifecycle execution. Synthetic photo metadata only; no actual Auth.
+Complete required Flutter/format/analyze/Web source identity/results in RESULTS.
+
+ANDROID COMPILE / ARTIFACT PROOF
+Isolated source copy, existing cached Gradle9.1/JDK/SDK, --offline --no-daemon,
+explicit progressDevelopment and absolute existing diagnostic target. No download,
+version upgrade or old APK/build output overwritten. APK .progressm3diag/v5001,
+native picker/policy/MainActivity classes found in DEX; no INTERNET or broad media/
+camera permissions in diagnostic manifest. No install/run/ADB/device use.
+Dart entry is old main_progress_native_diag, NOT the new photo entry UI. This
+artifact proves native compilation only, not current full product APK/native flow.
+Exact native source bytes in build copy match current workspace; APK hash in
+apk-inspection.json. No native gate activation from a channel argument.
+
+FAILURES RETAINED
+First wrapper launch did NOT execute: wrapper batch absent in checkout. Tool shell
+exit0 was not a build result; separate NOT_EXECUTED note retained. Used existing
+cached Gradle directly. First actual Gradle run failed the existing diagnostic
+relative-target guard; explicit absolute target and bounded input diagnostics
+passed without modifying guard/build configuration. Both logs retained; no retry
+of any consumed DEV claim. Existing Gradle/Kotlin deprecation warnings unchanged.
+First analyzer16issues (braces/initializing formals/non-null assertions) and next
+1unused import fixed only in new files; full required check logs separate.
+
+OPEN / HANDOFF
+New standalone photo entry widget task+pins for manual relay. Codex reviews/mounts
+after delivery; Antigravity cannot edit services/native/Page/gates. Still no real
+provider/permission/clock/native/process-death/RTL/visual/Storage/TTL/delete proof.
+Existing confirmation fix receipt review, host/admission/codec/SQL deployment,
+unclaimed-job disposition, physical deletion/retention and exact APK acceptance
+remain. Historical pins/receipt/claims immutable; MainActivity old bytes archived
+with before/after transition, never described as all old inputs still matching.
+References checked:
+https://developer.android.com/training/data-storage/shared/photo-picker
+https://developer.android.com/training/data-storage/shared/documents-files
+https://api.flutter.dev/flutter/dart-ui/instantiateImageCodec.html

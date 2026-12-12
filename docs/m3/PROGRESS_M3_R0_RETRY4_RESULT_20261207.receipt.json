@@ -1,0 +1,117 @@
+{
+  "status": "PASS_R0_BASIC_7_CASES",
+  "date": "2026-12-07",
+  "run_id": "7ca88dd5-349a-4cd3-b9c3-95c5b3c29487",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "source_pins_matched": 33,
+  "diagnostic": {
+    "version": "noura-r0-diagnostic-v1",
+    "actor": "B",
+    "stage": "complete",
+    "reason": "none"
+  },
+  "cases": {
+    "R01": "PASS",
+    "R02": "PASS",
+    "R03": "PASS",
+    "R04": "PASS",
+    "R05": "PASS",
+    "R06": "PASS",
+    "R10": "PASS"
+  },
+  "current_28case_summary": {
+    "PASS": 7,
+    "NOT_RUN": 21
+  },
+  "deferred": {
+    "R07": "NOT_RUN",
+    "R08": "NOT_RUN",
+    "R09": "NOT_RUN"
+  },
+  "request_count": 39,
+  "Auth": 6,
+  "positive_RPC": 6,
+  "negative_RPC": 9,
+  "private_table_probes": 18,
+  "cleanup": {
+    "A": "LOCAL_REQUEST_ACCEPTED_NOT_REVOKE_PROOF",
+    "B": "LOCAL_REQUEST_ACCEPTED_NOT_REVOKE_PROOF"
+  },
+  "postflight_observed_at": "2026-12-06T17:13:29.13776+00:00",
+  "schema_sections": 7,
+  "migrations": 16,
+  "all_A_B_progress_counts": 0,
+  "storage_buckets": 0,
+  "flutter_write_gate": false,
+  "fixture_writes": 0,
+  "storage_operations": 0,
+  "W1_write_authorized": false,
+  "session_revocation_proven": false,
+  "previous_unconfirmed_cleanup_resolved": false,
+  "M3": "PARTIAL",
+  "checks": {
+    "source_pin_package": "PASS",
+    "metadata_pack": "PASS",
+    "finalizer": "PASS_R0_BASIC_7_CASES",
+    "trace_http_statuses": "MATCH",
+    "older_evidence": "UNCHANGED",
+    "template": "UNCHANGED",
+    "ledger_json": "7PASS_21NOTRUN",
+    "board_json": "VALID",
+    "git_diff_check": 0,
+    "index_empty": true
+  },
+  "evidence_sha256": {
+    "docs\\m3\\PROGRESS_M3_R0_RUNNER_RETRY4_20261207.json": "3471b5af231cae301ad4d1ea1a8419a4f3ee81b1dd7ae0f6fe0e884fa5ca69e2",
+    "docs\\m3\\PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY4.json": "3e13d03435cdb3ad8e82e5501b2d6e1d936f55565e494308aa5eb30a12c24cf0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-start-1796577062009\\activation.json": "f5620900470a1ac84e886a8353e587a54b101b42bcd46b3540f86e6b6c279dc6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-start-1796577062009\\preflight.json": "0789bac24612d211de9d6dadc24b2d7bf639139a760f191054e9e08c88fb4306",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-postflight-1796577208005\\project-result.json": "6ab14d9c150d6bfdb78a369d48947ed26339711d8e62c1de2205f8187c809e19",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-postflight-1796577208005\\sql-result.json": "60b403d4eada1866fef18d9cb106edd99ba7b7d17fbc313ed420b0cc0e859b81",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-postflight-1796577208005\\postflight.json": "369b764eb50df915d2a75a0edb96a6478f5bc8c8324efc39b9deb49a720196bb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\claim.json": "b42a4c65f5ff714ae890f5ed5975619c9b6d7f4ce11e53da6586326e7873f199",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\started.json": "15f24f344d18afae9e4a701897d511840c3a3f7263e35fec2880d5230b00662f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\result.json": "e18a8f490cad4cd3eb420b1dd86c7a71c046b74655abf04ba194ff4f1e65b989",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\launcher-status.json": "211e3a24a27f61e8eae6fa7f463401703909a30fce0329c3013fe70be3e6396b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\finalized.json": "bcdf6c062203f10faf910d8249e492a83510683f454d6dd435ca33dd6f08dc6d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-postflight-1796577208005\\agent-assessment.json": "932561f49cba624957dd903ea82963116a009199ff7263033337052468e1f619"
+  },
+  "preserved_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\ae13db9f-c564-40df-b325-4a4b504e13fb\\agent-preauth-diagnosis.json": "43707d841c07047e9e3cae78233cb86df2327816dcca80b674238c9d20ac95d8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\ae13db9f-c564-40df-b325-4a4b504e13fb\\claim.json": "0300fb252330bbede24febb3e13c7a47964452a265946faf202eb56078d8001e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\ae13db9f-c564-40df-b325-4a4b504e13fb\\launcher-status.json": "aa311befe52de4675ff4df685c32ec8034153412007b8e519cfcaa526182ee35",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\29461d9c-30af-4d41-bebc-f66b2147c2d3\\claim.json": "c623449e0467eef5d5ab29792d3f1dfcd69b77c0b1efe27da536fb8e4347a3e7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\29461d9c-30af-4d41-bebc-f66b2147c2d3\\launcher-status.json": "2a024ea5ce00916337d19df7966b5a5b7f384f970fc8aa622c1f8ad0ea3098cb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\29461d9c-30af-4d41-bebc-f66b2147c2d3\\result.json": "7708a21d104dc02e16d44b46d4cdce7d4fef17ed88dc2aeb2de12c3da1711aab",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\29461d9c-30af-4d41-bebc-f66b2147c2d3\\started.json": "85dc370a7b8b8cf5f512f8cdf16dee15cea9a38b2206ceab59ea2f04dbe00b17",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\8983ecd0-fef3-4246-9244-6c095ba34cd2\\claim.json": "a8283a65b5930bd20a8a1e49d33e76d4120d508a03a3e5cbd4595b15d43e5d52",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\8983ecd0-fef3-4246-9244-6c095ba34cd2\\launcher-status.json": "428cbb0d9c255d89e5633e954d3270370a3293be3b129d701f153a30fb0b1611",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\8983ecd0-fef3-4246-9244-6c095ba34cd2\\result.json": "bc8d6a878cf2c62785cc57fb6d0a266c43c94aac1ff13cd40ea5f4aac1eed725",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\8983ecd0-fef3-4246-9244-6c095ba34cd2\\started.json": "91d853678aa38a93ec1ca017b64df8fedd4f2184506c1bc6c136d4fc563f5ae2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\4e25141f-49f4-4fd5-a429-1b68b0270d9b\\claim.json": "e52e58306a1c80a7f92351a55f8d2dc1e565610a83fb59eb1443af9ddbc59582",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\4e25141f-49f4-4fd5-a429-1b68b0270d9b\\launcher-status.json": "16aceee7bddef28a6da9a6d3489c10af4d72307c2b3cb30f4ef75d46d2f175a4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\4e25141f-49f4-4fd5-a429-1b68b0270d9b\\result.json": "d9ca3440b7c9febb3eef718fd76af01d39e6f055b8976a6ca7e28f29775c0ad4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\4e25141f-49f4-4fd5-a429-1b68b0270d9b\\started.json": "48932545e7018735761ee94f887e39457fff608b0109667b567968168c43307e"
+  },
+  "outputs_sha256": {
+    "docs\\m3\\PROGRESS_M3_R0_BASIC_RESULTS_20261207.json": "818dab309ab8175ded8c2d789ca0a3c571631d3d6f93122658fdaeb69cd92c28",
+    "docs\\m3\\PROGRESS_M3_R0_RETRY4_RESULT_20261207.txt": "27de0fc8c6491bcb9a6f297da5af09762e7875eaae5a1f8b3301a4b62c5198f2",
+    "docs/STATUS.md": "df8008b0926c36eb0a1f3c60fc81c13a147a715151b4330a004b96d0bd776c9d",
+    "docs/PLAN.md": "269e904cbf3e38372cd051da8ad95323e7edcdee8bd411241fcaebee57465fd2",
+    "docs/DECISIONS.md": "d36e38c511716a5f43aaf9a4e57631d7bf69a9cce35b4bbf8ba859e4c841f7df",
+    "docs/AI_PROJECT_BOARD.json": "45710f8b50004d01f72d6d43fe3adb51a7a2c21c4eab88814190833809d91447"
+  },
+  "receipt_self_excluded": true,
+  "limits": [
+    "R07-R09/W1 NOT_RUN",
+    "Empty A/B snapshots do not prove isolation with nonempty data",
+    "Cleanup accepted is not session-revocation proof",
+    "No native/M3 acceptance",
+    "R01 confirms bounded normal operation, not injected outage/timeout branches",
+    "R05 private schema probes returned406/unexposed, not direct client SELECT success or row-level proof",
+    "Older unconfirmed sessions are not cleaned by RETRY4 local logout"
+  ],
+  "review": "Author self-review only",
+  "assessment_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-postflight-1796577208005\\agent-assessment.json"
+}

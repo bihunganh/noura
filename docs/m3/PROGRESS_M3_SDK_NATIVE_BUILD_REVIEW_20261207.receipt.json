@@ -1,0 +1,345 @@
+{
+  "status": "BUILT_SELF_REVIEW_OFFLINE_PASS_APK_INSPECTED_LIVE_LOCKED",
+  "date": "2026-12-07",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "index_empty": true,
+  "source_capsule": {
+    "file": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m3\\PROGRESS_M3_SDK_READ_RUNNER_20261207.json",
+    "sha256": "c4f3f172fc38af685acfa52e9f3e45eba96017460e5f9a7214d752559f69bb73",
+    "pin_count": 245,
+    "all_match": true
+  },
+  "input_108": {
+    "unchanged": 107,
+    "approved_gradle_delta": {
+      "file": "android/app/build.gradle.kts",
+      "before_sha256": "ae7a4cd7321d1121bfeb689d18535b7e4c5103e882e5aec96f9b769b205955a3",
+      "after_sha256": "16261bdaf945b8dea4cd4af1d34b1850c31a23b3ca455a8bd43ee51128fea0e6",
+      "reason": "Explicit Progress debug package/headless source set, mutually exclusive dev flags, release/listener fail-closed"
+    }
+  },
+  "existing_edits": [
+    "android/app/build.gradle.kts",
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/STATUS.md"
+  ],
+  "new_files_before_report": [
+    "android/app/src/progressDiag/AndroidManifest.xml",
+    "android/app/src/progressDiag/kotlin/com/example/noura/ProgressDiagActivity.kt",
+    "docs/m3/PROGRESS_M3_NATIVE_OFFLINE_SCOPE_20261207.json",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_BUILD_APPROVAL_20261207.json",
+    "docs/m3/PROGRESS_M3_SDK_READ_RUNNER_20261207.json",
+    "docs/m3/PROGRESS_M3_SDK_READ_SCOPE_20261207.json",
+    "lib/dev/progress_native_diag.dart",
+    "lib/main_progress_native_diag.dart",
+    "test/features/progress/progress_native_diag_test.dart",
+    "test/features/progress/progress_sdk_read_runner_test.dart",
+    "test/runtime/progress_sdk_read_live_test.dart",
+    "test/runtime/support/progress_sdk_read_runner.dart",
+    "tools/progress_runtime/README_SDK_NATIVE.md",
+    "tools/progress_runtime/progress_native_apk.py",
+    "tools/progress_runtime/sdk_read.READONLY.sql",
+    "tools/progress_runtime/sdk_read_offline_checks.py",
+    "tools/progress_runtime/sdk_read_runner.py",
+    "tools/progress_runtime/test_sdk_read_runner.py"
+  ],
+  "outputs_sha256": {
+    "android/app/build.gradle.kts": "16261bdaf945b8dea4cd4af1d34b1850c31a23b3ca455a8bd43ee51128fea0e6",
+    "android/app/src/progressDiag/AndroidManifest.xml": "3f329b0a9543aa07a0978ef88fce7c7889a24f7af5a1b20629d4fcd9a153f770",
+    "android/app/src/progressDiag/kotlin/com/example/noura/ProgressDiagActivity.kt": "c22ce26537c62ba846c60470a2434e1d8e0e476500b5a893ea1bfe5afa7e2f04",
+    "docs/AI_PROJECT_BOARD.json": "00a308086330b04330e3a3d0c34154278a3fb5a76205e2b893b01097b88a195d",
+    "docs/DECISIONS.md": "fdb3df1295878dbdee01bb4f29dc6203b11a6667c0295dd90394c42a2b3356e7",
+    "docs/PLAN.md": "885b3325d435bb64601b9f3c6597c4fe5766adc6e31728a768c0afc5a1e481ef",
+    "docs/STATUS.md": "57730e237d8241d867c718eaca12a8248053600a4ea54e6dfb04d39e001d3886",
+    "docs/m3/PROGRESS_M3_NATIVE_OFFLINE_SCOPE_20261207.json": "8725cfaf4a366f321b5c771a3ed5ebc4308ed530175dd1ff02b6fb6a56fb4e5f",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_BUILD_APPROVAL_20261207.json": "cb128a6fd0c9429e9f3eefb637934ec130b35e9625430493c154b6e76e295191",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_BUILD_REVIEW_20261207.txt": "db87869a265fd4c356c250aae035f19587d7528c22442e13dfb3f8c2acad810c",
+    "docs/m3/PROGRESS_M3_SDK_READ_RUNNER_20261207.json": "c4f3f172fc38af685acfa52e9f3e45eba96017460e5f9a7214d752559f69bb73",
+    "docs/m3/PROGRESS_M3_SDK_READ_SCOPE_20261207.json": "d28afd62c3ea0c5b9efc4ac91b673401a0fdcb7c9709f22f3e808c67c33feb14",
+    "lib/dev/progress_native_diag.dart": "b5f40884d93accd689c60a6dbf1396db987647e89607b5f63c0f29e9f675f5e5",
+    "lib/main_progress_native_diag.dart": "b8520f9c62f4be3ace5c8e1095eae391baf7a07bbefcdc560121a5505380b82e",
+    "test/features/progress/progress_native_diag_test.dart": "dd61689f5274c64ef9bb5cf35a3b168d7105ad84bbd55d1d6a6a4f627b671245",
+    "test/features/progress/progress_sdk_read_runner_test.dart": "302f70e35b4e363f49bac4f6f0ac5600b8fda7a8ed14244d29a7e04c9f78518a",
+    "test/runtime/progress_sdk_read_live_test.dart": "2413c927bcf3e94985955cded1a9eb34226a1f942702eefb189d117198e06584",
+    "test/runtime/support/progress_sdk_read_runner.dart": "096ffe35d41b50bd28585a9b9eb05c86c0d5e5c28dd2345361d3e5dfc1bbf5e7",
+    "tools/progress_runtime/README_SDK_NATIVE.md": "6afc30cf24b5c41ad6b2ec04a3fc9ca12ccc959d9fa86a08c8b89b09c1f1d740",
+    "tools/progress_runtime/progress_native_apk.py": "38d30df0df89b0acd3bc9810c21e637bd18cc040edf3d9ab8aee87593923284b",
+    "tools/progress_runtime/sdk_read.READONLY.sql": "42466dab23bd64f019bde2a72320253d83306a0bec0784bd385fbb7a4a80a62c",
+    "tools/progress_runtime/sdk_read_offline_checks.py": "f57ece03c289a5b457554971e69ae49a5c0a7488bdac52c28326b91588ee7048",
+    "tools/progress_runtime/sdk_read_runner.py": "1aad0a3f3f4e377104714c11c88d64ad996101090b874db5adffed4e0ad26501",
+    "tools/progress_runtime/test_sdk_read_runner.py": "6ba20b7c3c217fb5ced52cbc905415a18443379191b1bc609895459851a4b2b0"
+  },
+  "receipt_self_excluded": true,
+  "APK": {
+    "package": "com.example.noura.progressm3diag",
+    "version_code": 5001,
+    "launcher": "com.example.noura.ProgressDiagActivity",
+    "internet_permission": false,
+    "allow_backup": false,
+    "debuggable": true,
+    "signature_verified": true,
+    "install_run_approved": false,
+    "target": null,
+    "NP_runtime_cases": {
+      "NP01": "NOT_RUN",
+      "NP02": "NOT_RUN",
+      "NP03": "NOT_RUN",
+      "NP04": "NOT_RUN",
+      "NP05": "NOT_RUN",
+      "NP06": "NOT_RUN",
+      "NP07": "NOT_RUN",
+      "NP08": "NOT_RUN"
+    },
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-sdk-native-build\\noura-progressm3diag-5001-x64-final.apk",
+    "apk_sha256": "d7cf6657d0a4a37790181032fbe81bdd83c82e1c2c4aa47cde820d41570c755c",
+    "size_bytes": 98046849,
+    "tools_sha256": {
+      "aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "apksigner.bat": "549dd0028b0314a5112d6b56e2de7800e713f297da4508b513a735546e52ce38",
+      "lib/apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "inspection_kind": "OFFLINE_COMPILED_APK_NOT_NATIVE_RUNTIME"
+  },
+  "activation_and_ABI": {
+    "activation_guard": "AUTH_START_NOT_APPROVED_BEFORE_PROMPT_OR_CLAIM",
+    "prompts": 0,
+    "run_directory_exists": false,
+    "flutter_engine_ABI": [
+      "lib/x86_64/libflutter.so"
+    ],
+    "APK_sha256": "d7cf6657d0a4a37790181032fbe81bdd83c82e1c2c4aa47cde820d41570c755c",
+    "APK_install_run": false
+  },
+  "checks": [
+    {
+      "label": "format-reviewed",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "analyze-reviewed",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "flutter-tests-reviewed",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "web-build-reviewed",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "flutter_tests": {
+    "PASS": 1099,
+    "SKIP": 21,
+    "FAIL": 0
+  },
+  "new_host_Dart_tests": 21,
+  "python_unique_tests": 162,
+  "gradle_negative_checks": [
+    {
+      "case": "missing-flag",
+      "expected": "CONFIGURATION_REJECTION",
+      "exit_code": 1,
+      "pass": true
+    },
+    {
+      "case": "conflicting-flags",
+      "expected": "CONFIGURATION_REJECTION",
+      "exit_code": 1,
+      "pass": true
+    },
+    {
+      "case": "release-blocked",
+      "expected": "CONFIGURATION_REJECTION",
+      "exit_code": 1,
+      "pass": true
+    },
+    {
+      "case": "listener-blocked",
+      "expected": "CONFIGURATION_REJECTION",
+      "exit_code": 1,
+      "pass": true
+    },
+    {
+      "case": "lookalike-entry-blocked",
+      "expected": "CONFIGURATION_REJECTION",
+      "exit_code": 1,
+      "pass": true
+    }
+  ],
+  "external_evidence_sha256": {
+    "activation-and-ABI-check.json": "740385c0e8c12a96b9c0f5f43f13f116b7ab754ed0a8485850bac2154b6c8757",
+    "all-python-final.log": "8aa6876704c803d399d9401edf790e25647ede696d4fae6892c14ce7054c311b",
+    "analyze-final.log": "a6ae1f4d6e50410a861ace39917ba27f703a1caf4801384a5f0365d8282c709d",
+    "analyze-reviewed.log": "b3bd72b413d5f419c84b2ca8e1c4f2611c32fa32dd7893cc654553fd8c9b32f8",
+    "analyze.log": "8c2d2bf1a9da6a1736b7c0f12883633739b29fc9daee7d6424e0c3a31e11fbbb",
+    "apk-badging-debug.txt": "de13a7f72ac4456fc705d446443cbbc6dbb735de025d5f47e15ebfca086c4220",
+    "apk-build-corrected.log": "e173609778377afe6ef2567463183a919500675a5d8769ffd75703d2aa967617",
+    "apk-build-exact-entry.log": "3e805106c85cf1a4dd7d819d93f49f2015aefe9f1ac3fe62fd74854f1237c5b4",
+    "apk-build-final.log": "54f940998ae2e63eabb9e48993c7fb25c50706f75474ad462b91cbc87b855827",
+    "apk-build-reviewed.log": "bca5b15cb3e93c257256aa1f93ed1ba9865781b6754614f42eb40805491335f8",
+    "apk-build.log": "8f4f9b6c60109828ee857f004f96870bed37290ebd98ac19547887e94bb79d81",
+    "apk-inspection.badging.txt": "a8be37a393e33cd4a4fa6cb3003e79e000d5a9f89321dff01f4f6fc6d109ac00",
+    "apk-inspection.json": "0d8277f83bac04b101184e8ce1cb535d99bd6a1516f487c78a57c0f0a3dda182",
+    "apk-inspection.manifest.txt": "a4cd93265b697289b3f09326de7d8a81559bf1933a2db2059d5befeaefdf852d",
+    "apk-inspection.rules.txt": "5b6523a3b623f87ac774c1c6770c19534a3774deb22db249cfe8ce1f05930ad7",
+    "apk-inspection.signature.txt": "e7c4f1a6a351122c5ad2a9b12bbba94b79655198ddc19f9be402e16ade9a3f3a",
+    "apk-manifest-debug.txt": "2d65ef7ad0c062fe5741ea33eb0506c6dd82e5e172ecfa3c2ebe17669971180f",
+    "baseline.json": "2bb17f9695f5b8945c558daac977e16b2f5121b52b2ea4909a3c6134d2b97b45",
+    "flutter-checks-reviewed.json": "6368b672aac8eebe98e6b74fa775859ff4ac2866efda5f73883b84a0895cb1dc",
+    "flutter-checks.json": "728ada997467a0ce45bc7abb6870e3a1140b921397bf5824d4045b867c857cc8",
+    "flutter-tests-reviewed.log": "a361bc9ffdf26fa2789621d2f6ae3282a1a984945c70740d4951c0996c2ed82d",
+    "flutter-tests.log": "03b1730158ee816d7144b00000746a48dc05242a837ba42e262057e492e5e982",
+    "format-reviewed.log": "6231fdc68907b8f320c8145570b6b1295e994ec802ab10668dcd369de9fe290b",
+    "format.log": "ef3da53ec529d33bfeb07cecb73bf23bb866c7de004f10be840431a7f0d71545",
+    "gradle-default-regression-reviewed.json": "c589acd9318704f2727ce074bb830a6c18a4cdda9e0f7dcef42f2cc81314bca1",
+    "gradle-lookalike-corrected.log": "64458e1aec031c883e4b3af334cecdcccc580846d70092e10a1baa2bc1452a71",
+    "gradle-negative-conflicting-flags.log": "9b0db6a7b5d757526b4b6461fd13c491b3397645f4f8b2f5401c0f66cfe1fd68",
+    "gradle-negative-listener-blocked.log": "42689e10a1d42bee515adfe854275e4d9f2d60b720d728050f8e282b068b36a0",
+    "gradle-negative-lookalike.log": "dd310f81edb65708c96c55e9da8fbcb6170e91fc3f7fcfedc48bd101ccb71a39",
+    "gradle-negative-missing-flag.log": "738c0f6a9fd523df415f7563eed7604d4e8303c631c675cf21f8446c50ab3a63",
+    "gradle-negative-release-blocked.log": "05fd1aac5297986f0f733a1b3690064e48d2513045099cbb4933f8e254bded5f",
+    "gradle-negative-results.json": "f552532e0c9c3ebc52bd53b4ebddcb32f19d9a70555375135f9f56bf492e2851",
+    "gradle-normal-config-reviewed.log": "ce509f2cf6c8b4ab3c92b102974632ad7eb2e3c4defce8b02d4f1a40ce4b56fe",
+    "gradle-normal-config.log": "89d48d899b5715cc2a702c4e4949281a77d10dfafe38e65b44a1efdb5714cc79",
+    "pre-default-config-fix.receipt.json": "0babef5c7e103e9ee323e2dbe0098553dbe7f7ba9dd6223128647883bc8a5fde",
+    "pre-default-config-fix.report.txt": "0100eae5edd42e3c9a55c3a0f7186bbbf909907329807e52eb97746457569ece",
+    "prior-build-artifacts.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "prior-python-checks.log": "c4634ee9a115db0e53ca58997f2cd77af66eaeba823ae03c38da37fde0d221c8",
+    "prior-root-build-artifacts.json": "55962353f3583d22e30a93110cfccff9e30eacd586bea728cf1088e1e6ac7ee6",
+    "sdk-python-checks.log": "6e5d889fc4153ac03f9341b5d6ba8187b832f99c994390be3c03bf0f4a406a00",
+    "web-build-reviewed.log": "427de005d420256630df666c5f437d6ca38a0e3f35a7e95774db35e07fc033e5",
+    "web-build.log": "f7e93b6e645321eba7010c976d7613ed3549728f3e9997ae2aa588939e3f49af"
+  },
+  "prior_cached_APKs": {
+    "build\\app\\outputs\\flutter-apk\\app-debug.apk": {
+      "sha256": "d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142",
+      "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-sdk-native-build\\prior-root-build-artifacts\\flutter-apk\\app-debug.apk",
+      "source_mtime": 1796485454.6000674
+    },
+    "build\\app\\outputs\\apk\\debug\\app-debug.apk": {
+      "sha256": "d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142",
+      "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-sdk-native-build\\prior-root-build-artifacts\\apk\\debug\\app-debug.apk",
+      "source_mtime": 1796485453.937188
+    }
+  },
+  "old_recovery_run_sha256": {
+    "claim.json": "dd6409738c45d7ae637a4d63ef4c5bcd7d1e1767a0f2f7e36587a7661239c0e9",
+    "finalized.json": "024f03ae6a6af0f4073662fef649459e9ab799d82d601c6d31b06506fa692e6a",
+    "launcher-status.json": "c7ccef793af02d5ea45233847401075d5c30c7215a69ba15f9db64bf310c8617",
+    "progress.json": "ddf17db1b79326ef9092511cdf3b5afdf5e29adaa79b9dd6c54933e38c72ee20",
+    "resolved-A_EXPIRED.json": "2851645127e40edf934ffa55ed14937f2ea6e4fdf94ef23769c2d8cf6cb6d64e",
+    "resolved-A_FINAL_DELETE.json": "c51d53859717a9dd21cc39892873ac5d988e91fd01b1131f9950dc3040076ecd",
+    "resolved-A_PHASE1_DELETE.json": "5631b117f2fe1b46b46529bdcffc60c0e8ce19477346727efa04312030556207",
+    "resolved-A_PHASE2_DELETE.json": "7292b44c710ea5cc4044260f08025a43cc0927c1c25730d522b30e7767d093e6",
+    "resolved-B_FINAL_DELETE.json": "4a42be008cf9996726d99bcc7a929625deb82123087aff38eed93c7481948316",
+    "result.json": "9a1f6a4d63a383016f20a5398ca1ce157c30fbb12d3a11dc8fe8eacc37fc2706",
+    "started.json": "6cbfbdde1265861689c533ea52c0e58bd0fd4ede61d87e3ea33ea60908ff4608"
+  },
+  "old88pins_match": true,
+  "protected_baseline_files_unchanged": 782,
+  "runtime_authorization": {
+    "Auth_start": false,
+    "device_install_run": false,
+    "DEV_fixture_write": false,
+    "Storage": false,
+    "Flutter_write_gate": false
+  },
+  "actual_remote_Auth_RPC_SQL_operations": 0,
+  "device_operations": 0,
+  "DEV_fixture_writes": 0,
+  "storage_operations": 0,
+  "SR_runtime": {
+    "SR01": "NOT_RUN",
+    "SR02": "NOT_RUN",
+    "SR03": "NOT_RUN",
+    "SR04": "NOT_RUN",
+    "SR05": "NOT_RUN",
+    "SR06": "NOT_RUN",
+    "SR07": "NOT_RUN",
+    "SR08": "NOT_RUN"
+  },
+  "NP_runtime": {
+    "NP01": "NOT_RUN",
+    "NP02": "NOT_RUN",
+    "NP03": "NOT_RUN",
+    "NP04": "NOT_RUN",
+    "NP05": "NOT_RUN",
+    "NP06": "NOT_RUN",
+    "NP07": "NOT_RUN",
+    "NP08": "NOT_RUN"
+  },
+  "old_case_ledger": {
+    "PASS": 25,
+    "NOT_RUN": 3
+  },
+  "old_expired_attempt_retired": false,
+  "M3": "PARTIAL",
+  "review": "AUTHOR_SELF_REVIEW_NOT_NON_AUTHOR_ACCEPTANCE",
+  "limits": [
+    "No new live SDK/native result",
+    "No SDK/native writer or power-loss proof",
+    "Target not yet pinned",
+    "Fresh exact34 preflight needed before later SR start",
+    "No Storage/media/composition/M3 acceptance"
+  ],
+  "default_configuration_regression_checks": [
+    {
+      "case": "gradle-normal-config-reviewed",
+      "exit_code": 0,
+      "pass": true,
+      "expected": "SUCCESS"
+    },
+    {
+      "case": "apk-build-corrected",
+      "exit_code": 0,
+      "pass": true,
+      "expected": "SUCCESS"
+    },
+    {
+      "case": "gradle-lookalike-corrected",
+      "exit_code": 1,
+      "pass": true,
+      "expected": "CONFIGURATION_REJECTION"
+    }
+  ],
+  "pre_default_fix_report_evidence": {
+    "pre-default-config-fix.report.txt": "0100eae5edd42e3c9a55c3a0f7186bbbf909907329807e52eb97746457569ece",
+    "pre-default-config-fix.receipt.json": "0babef5c7e103e9ee323e2dbe0098553dbe7f7ba9dd6223128647883bc8a5fde"
+  }
+}

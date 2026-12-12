@@ -1,0 +1,143 @@
+NOURA M3 W1 RECOVERY RUNNER — OFFLINE BUILD/REVIEW — 07/12/2026
+Verdict: READY_OFFLINE_SELF_REVIEW_PASS_OWNER_START_WITHHELD
+Review: same author self-review; no independent/non-author or live acceptance.
+Owner accepted delivered scope31requests/same5keys/final34rows, then said
+"ok tiếp tục triển khai". Interpreted as scope/build/review approval, NOT Auth start.
+Recorded separately in PROGRESS_M3_W1_RECOVERY_OWNER_APPROVAL_20261207.json.
+Frozen proposal flags remain historical false; its bytes are unchanged.
+Current new wrapper live_permitted=false/auth_start_approved=false.
+No terminal/start record/real recovery claim/directory or live Auth/fixture action.
+
+Workspace C:/dev/noura-m2-workout-20261202-151651-verified
+Branch feat/ai-workflow-v2 / HEAD baa327057527ba9c3648e0a270e02e3f05b132f7
+Recovery run20b17311-ce0a-41fd-a191-d0cf317d15ce, parent6e4a8306-5fba-447a-bd8a-87cf374cd286.
+Scope SHAaaf6913aab7729f81b2e070f53cc482c711002e707cce9935a784a25da0cdfb4
+New wrapper SHA94e89cafebcd34b284ba50f11302c403b025d7baf25a63fc846a8c7ce709401d
+87source pins MATCH, all prior74scope pins unchanged. Original W1/RETRY1 run-file
+hashes preserved; no original source/test/report/receipt/claim/result repin/reset.
+Current case ledger22PASS/1FAIL/5NOT_RUN unchanged; M3 remains PARTIAL.
+
+1. Implementation
+w1_recovery_protocol.py:
+- Reuses frozen strict protocol/target/owner/nonce/proof binding, without production
+ global monkeypatches; own31request plan and6checks for retained25state,
+ old expiry reconciliation,fresh W16,D01,D02,final state.
+- Existing UTC/v1 context expected; exact A/B snapshot comparison before any preview.
+ Old lookup not_found/false never retires/abandons old ambiguous attempt.
+- Exactly one fresh A_EXPIRED same-key/envelope proof in current-session RAM;
+ natural302s wait with remaining-wire/cleanup budgets, expected expiry rejection
+ then lookup+exact Av4 snapshot before opening D01. D02 only after both phases
+ have bound delete receipts/lookups. No rekey/replay/refresh/re-preview loop.
+- Original4unused delete commands preserved, no new command/entity key/date/version.
+- Five exclusive pending/resolved journals in new run root only. Entries contain
+ run/alias/key/canonical envelope/hash, never proof,session,token,email,password.
+ Journal IO guard before execute; no HTTP execute or recovery lookup if it fails.
+ Bound applied outcome resolves current business journal; bound fresh expiry
+ rejection resolves only fresh attempt. not_found/unknown never clears pending.
+ Old expired attempt remains unretired and its failed history stays immutable.
+- On wire ambiguity: at most one unused exact preallocated lookup, then STOP even
+ if applied. Partial disposition retains known commits; no rollback/cleanup to zero.
+- Source-pinned wrapper/preflight/hash/PID/run-root checks precede real client.
+
+w1_recovery_transport.py:
+- Fixed DEV origin/TLS certificate verification, frozen method/path/bytes/headers,
+ no environment proxy/redirect/HTTP retry/certificate override.
+- DNS once; OS-resolved TCP address fallback only before HTTP send reservation
+ within the same15second wall budget. No replay/reconnect after HTTP reservation.
+- Fixed enum stages DNS/CONNECT/TLS/SEND/HEADERS/READ and fixed error families.
+ No raw error text/IP/SSID/headers/body/session/credential exported.
+- Daemon wall budget includes DNS/connect/TLS/read; cancellation checks before
+ HTTP reservation fence unsent work, including DNS finishing late. Socket work
+ can outlive the caller; already reserved/sent requests may arrive/commit late.
+ Timeout is always ambiguous, never a no-write assertion or permission to resend.
+
+w1_recovery_metadata.py and new READONLY pre/post SQL:
+- Source-pinned rendered queries reuse old approved namespace-only observation,
+ show actual25state at preflight (not zero). No auth.sessions/confirmation_secret
+ or unrelated row bodies; no mutation/Storage/DDL.
+- Independent project/PG17.11/schema/ACL/functions/migration/account guards,
+ fresh<=300s before Auth, exact counts/state/keys/hashes/versions/saved targets.
+- Final34=A26/B8,15previews+13receipts+6business rows. Multiset comparison preserves
+ two expired A_EXPIRED previews with same key; not collapsed by a key dictionary.
+ Original10previews/9receipt targets preserved,4new tombstones/UTCprefs exact.
+ Successful D previews may be expired or not at observation; old/fresh expiry
+ challenge rows must all be expired. No expired-key receipt.
+- Synthetic kind rejected by real validator/finalizer. Local-test flags are not
+ used by actual preflight/finalizer.
+
+w1_recovery_runner.py:
+- Separate approval/wrapper/bootstrap/hidden-input parent/child env namespace
+ NOURA_W1_RECOVERY_*,claim/result root LOCALAPPDATA/NouraAI/validation/
+ m3-w1-recovery-live/20b17311-ce0a-41fd-a191-d0cf317d15ce.
+- Current default/--check/--check-bootstrap offline; current live/child/direct
+ factory/finalizer refuse before input/client/claim. Old start files cannot
+ authorize this scope. Future explicit source-pinned RECOVERY_START required,
+ bound run/parent/scope, M2idle, fresh exact25metadata and hidden local A/B inputs.
+- Parent rechecks after input; claim pins wrapper/scope/preflight,exclusive started
+ marker before client; child/factory recheck hashes/permissions/age/PID/root;
+ Auth dispatch freshness remains mandatory. Child raw stdout/stderr discarded.
+- Strict success verifier/finalizer checks actual live kind/root/claim/launcher/
+ raw result provenance,31exact HTTP bindings,6PASS,302s natural wait,5resolved
+ exact journals,4bound receipts,local logout204 and fresh independent34postflight.
+ Old/synthetic evidence cannot become PASS_W1_RECOVERY_W16_DISPOSITION_BOUND_EVIDENCE.
+ No claim of original73request single-run success or M3/native/SDKwriter acceptance.
+- Local logout only current run-owned getUser-verified sessions; accepted response
+ not revocation proof, no inventory/older-token extraction/global session cleanup.
+ Best-effort reference clearing is not a RAM-zeroization guarantee.
+
+2. Offline validation
+154PythonPASS=110prior runtime tests+31new recovery+13frozen manifest tests.
+All31normal recovery HTTP requests exercised over literal127.0.0.1 with synthetic
+Auth/state/clock; model retains old10previews/9receipts and appends to15/13.
+No new PostgreSQL fixture/cluster created; real SQL/vendor TLS/JWT/natural expiry
+not exercised by these mocks. SQL append behavior sourced from pinned API code.
+Regression coverage: old receipt/unknown lookup gate; expiry wrong outcome;
+preview/execute ambiguity/recovery slot/stop; after-commit applied lookup resolves
+current journal but never resumes; lookup failure no retry; D02 gate; nonce/bearer/
+proof/order/timebox/context; exact25/34/schema/accounts/TTL/duplicate multiplicity;
+package/pin/old start/live entry; exclusive claim; metadata age/hash/PID factory
+guards; child-result integration; strict result/finalizer/raw/journal preservation;
+fixed transport families/DNS/cert/TLS/SEND/HEADERS/READ; late DNS cancellation;
+pre-HTTP address fallback sends exactly one HTTP request; quiet CLI/redaction.
+
+All old preparation tests use temporary locked wrapper copies; actual frozen
+files/real source pin checks unchanged. Full socket DNS/connect/connect_ex tests
+use inherited literal-loopback fence. Finalizer positive contract unit tests use
+only synthetic temporary root/permission/time mocks and delete them; LIVE-shaped
+unit objects are not real evidence. Stored examples explicitly SYNTHETIC kinds.
+
+Required repo checks:
+dart --suppress-analytics format --output=none --set-exit-if-changed .:
+234files/0changed,exit0.
+flutter --suppress-analytics --no-version-check analyze --no-pub:0issues,exit0.
+flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded:
+1078PASS,20SKIP,0failed (17optional localSQL fixtures+3live opt-ins absent),exit0.
+flutter --suppress-analytics --no-version-check build web --no-pub:PASS/exit0;
+existing CupertinoIcons font warning remains.
+Recovery package/bootstrap and git diff --check PASS; Git index empty.
+Child validation environments scrub all live opt-ins/credentials/admin inputs.
+No repeated tests beyond added concerns/final code; no unrelated runtime edits.
+
+Initial generator issues: invalid newline argument and a generated historical
+receipt filename was renamed too broadly. Corrected new generated files only
+before first suite. First149tests passed;5added guard/transport/child regressions
+bring154PASS. Intermediate logs/generation scripts retained. No old files changed.
+
+3. State, deliverables and bounds
+Scope approval/new runner are separate from frozen proposal and old run evidence.
+396pre-existing monitored files preserved except STATUS/PLAN/DECISIONS/board.
+New owner approval,4runtime modules,test/harness/README,2READONLY SQL,wrapper,
+this report/receipt. No Flutter/provider/UI/SDK/dependency/schema change.
+Existing app/ordinary SDK write gate remains false.
+DEV Auth0,DBqueries0,fixturewrites0,Storageoperations0 in this build task.
+No live metadata re-read; last25state observation remains the proposal snapshot,
+not current start permission. Future preflight must refresh and compare exact25.
+No runtime recovery claim/start/terminal; all actual execution withheld.
+
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-recovery-runner-1796611377638
+baseline.json,python-final.log,validation.json,*-final.log,
+synthetic-recovery-result.json,synthetic-pre25.json,synthetic-post34.json,
+final-source-audit.json. Report receipt binds source/output/evidence hashes.
+Actual old W1/RETRY1 claim/result/journals preserved. M3PARTIAL/current22/1/5
+ledger unchanged; no actual fresh W16/D01/D02 PASS asserted by this task.
+

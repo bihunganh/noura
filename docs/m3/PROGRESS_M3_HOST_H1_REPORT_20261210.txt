@@ -1,0 +1,103 @@
+NOURA M3 H1 — OFFLINE INTEGRATION CHECKPOINT — 10/12/2026
+Status: OFFLINE VERIFIED; LINUX/EDGE/DEV/ANDROID PENDING. M3 PARTIAL.
+
+Workspace/authority
+C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+branch feat/m3-completion-20261207
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7; index remains empty.
+Existing dirty/untracked work preserved. No reset/stash/stage/commit/push.
+Owner approved independent offline work; Linux execution explicitly held.
+The earlier TLS checkpoint is retained, followed immediately by this slice.
+
+Changed files
+New supabase/media_host package: pinned pg driver/lock; db_tls_connector.mjs;
+authority_ports.mjs; photo_erasure_batch.mjs; host_runtime.mjs; Node loopback
+entry; shared HTTP contract; Edge relay/disabled entry/config; Linux decoder
+wrapper/port. New SQL proposal progress_media_host_authority.sql. New narrow
+tests/builders in tools/progress_runtime: test_media_host_postgres_tls.py/.mjs,
+test_media_host_http.mjs, test_media_erasure_batch.mjs, build_media_linux_capsule.py,
+test_media_linux_capsule.py. Exact23 runtime/test/config input hashes in package.
+
+Two existing source compatibility edits, before/after hashes explicitly recorded:
+progress_media_private_rpc.mjs adds trusted exact role binding/API and Storage
+method restrictions; default legacy role and nullable SQL NULL behavior retained.
+progress_photo_service.mjs forwards role/job identity and accepts a trusted
+normalizer callback for target Linux without changing the frozen decoder.
+Other1426 of1428 old source inputs unchanged. Historical pin/receipt files and
+D2 bundle stay byte-identical; no historical repin. Four rolling documents
+STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD updated for M3 only.
+
+Functional evidence local
+Real local PostgreSQL17.12/TLS verifies CA/hostname/expired/wrong/plaintext/
+bounded handshake, one transaction connection and unknown COMMIT disposal.
+Exact10gateway/3worker API split, private helper exact6/no table/admin; shared
+capacity/rate and DB job identity/cursor. Finite existing-job worker keeps
+unsettled writer pending with no Storage DELETE or new intent. It now waits
+bounded permit cleanup before the next worker connection; regression caught
+the original race. Unknown dispatch ACK remains pending/reconciles same command.
+Existing local service flow also exercises upload/real Windows decode/publish/
+private read/tombstone/worker absence with synthetic Auth and RAM Storage.
+
+Node/Edge synthetic transport proves six fixed routes, header filtering,
+10MiB boundary, chunked overflow, cancellation, early ACK rejection, timeout,
+late response disposal and no HTTP worker. verify_jwt=true reference unchanged.
+Node entry canonicalizes SDK origin, binds only loopback; no automatic start.
+Linux capsule1939 files has static hash/ELF/ZIP/AST proof, not decoder execution.
+Linux Node24.21.0 archive also downloaded from official public distribution,
+SHA-matched/ELF-inspected, never executed. No Windows runtime/app dependency
+upgrade. Exact public asset hashes and package archive SHA in H1 package JSON.
+
+Validation run on final runtime source
+- node --test previous13 media suites +test_media_host_http.mjs +
+  test_media_erasure_batch.mjs: 361PASS,0FAIL,0SKIP.
+- python -B tools/progress_runtime/test_media_host_postgres_tls.py:26PASS.
+- python -B tools/progress_runtime/test_photo_service_postgres.py:24PASS.
+- python -B tools/progress_runtime/test_media_linux_capsule.py:9 static asserts.
+- dart --suppress-analytics format --output=none --set-exit-if-changed .:
+  exit0,343files,0changed.
+- flutter --suppress-analytics --no-version-check analyze --no-pub:
+  exit0,0issues.
+- flutter --suppress-analytics --no-version-check test --no-pub --reporter
+  expanded --concurrency=2:exit0,1674PASS,25SKIP,0FAIL.
+- flutter --suppress-analytics --no-version-check build web --no-pub:
+  exit0, font/CupertinoIcons diagnostic and Wasm informational diagnostic kept.
+- node --check supabase/media_host/edge_entry.ts, Python syntax, git diff
+  --check:PASS. Node syntax is not a Deno runtime check.
+Old failures/raw-before and each final log retained; no PASS spliced from prior
+source. Full Flutter/Web ran once on this final runtime source, not old results.
+
+Artifact and review
+PROGRESS_M3_HOST_H1_CONTRACT_20261210.txt: exact behavior/security/limits.
+CODEX_PROGRESS_HOST_H1_REVIEW_20261210.txt: author/operator self-review,
+NOT independent review. RESULTS/PACKAGE/source_snapshot/receipt bind hashes.
+External runtime archive assembles source, exact driver dependency files,
+Linux codec ZIP and Node archive for review. It grants no live execution right.
+Evidence root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-host-offline-build-v01
+
+Known boundary/design delta
+Six existing API wrappers are SECURITY INVOKER, so gateway requires private
+schema USAGE plus EXACT six helper EXECUTE. This corrects the earlier proposed
+zero-private-USAGE design; no table/admin/unfenced claim/legacy publish/broad
+grant or wrapper SECDEF conversion. New SQL remains an offline NOLOGIN/disabled
+proposal and must be reviewed against full live catalog before future apply.
+First Linux artifact failed static inventory from case-colliding unused terminfo;
+it is rejected/retained. Final builder excludes it explicitly and guards all
+remaining path collisions. No host or Linux run used as a shortcut.
+
+What is NOT proved / next actual blocker
+Linux ABI/codec corpus/process kill/OS containment; VM proxy TLS/buffering/shared
+ingress; actual DB endpoint/CA/pooler and complete M2 catalog authority; real
+Edge verify_jwt/routing/stream limits; provider private/versioning/uncached
+absence authority; disabled deploy and activation; exact APK Android acceptance.
+No new APK built, so no new APK SHA. No live Progress functionality or AC-P/S
+acceptance claimed from these offline checks. Android phase/metrics/photo/reopen/
+compare/A-B-anon/TTL/pending/network/session/delete QA still must use one APK.
+
+All gates closed;0 real credentials/DEV/Auth/liveSQL/Storage/fixture/object/
+host/domain/device operations. No D2 replay/apply-again/bucket recreation.
+Owner holds Linux validation; next necessary decision is an allowed Linux
+validation environment and later host/vendor/region/budget/binding, followed
+by a small reviewed disabled-deploy scope. Do not request keys before that.
+M3 goal10/12 is not achieved; core15/12 remains at risk until runtime/Android
+evidence exists. No unsupported completion date or acceptance claim.

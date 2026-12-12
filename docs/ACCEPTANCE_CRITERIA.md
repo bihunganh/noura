@@ -1,4 +1,54 @@
+## M4 · Kết luận sau rà soát độc lập · 12/12/2026
+
+AC-R1 và AC-R3 đạt trong phạm vi luồng đọc Android DEV 6003. AC-R2 đã kiểm mẫu số, độ phủ và dữ liệu thiếu. D3 còn hoãn. A → B → A chỉ chứng minh hành vi UI đã quan sát. AC-S1/S2 cần đủ bằng chứng riêng theo tiêu chí gốc.
+
+[Kết luận độc lập và kiểm thử lại](m34/M4_FINAL_REVIEW_6003_20261212.md)
+
+## Kết quả M4 trong phạm vi Android DEV · 12/12/2026
+
+[M34 6003](m34/M34_ANDROID_6003_20261212.md) đạt AC-R1 và 6 ca AC-R3 với hai tài khoản DEV. AC-R2 đã kiểm mẫu số, độ phủ và thiếu dữ liệu. D3 vẫn hoãn theo quyết định của chủ dự án. Phần ảnh giới hạn ở metadata. Các tiêu chí gốc bên dưới giữ nguyên.
+
+## Kết quả M3 trên Android DEV · 12/12/2026
+
+Đạt 18/18 ca M3A01–18 theo AC-P1 đến AC-P3 và kế hoạch C11 đã duyệt. Dữ liệu thử dùng ngày 20–26/11. Giữ nguyên điều kiện và kết quả mong đợi của ma trận gốc.
+Ca 23/11 đạt yêu cầu giữ chờ khi chưa xác minh được kết thúc tải. Chỉ ảnh đã đối soát đủ điều kiện ngày 25/11 được xác nhận xóa. Nguồn dữ liệu M3 cho Review đã kiểm tra độc lập với tích hợp M4.
+
+[Biên nhận Android DEV](m3/PROGRESS_M3_C11_ANDROID_ACCEPTANCE_20261212.receipt.json) · [Kết quả từng ca](m3/PROGRESS_M3_C11_RUNTIME_MATRIX_20261212.json)
+
+### Lịch sử trước khi nghiệm thu C11
+
+## Đối soát M3 ngày12/12/2026
+
+C10 đã có runtime ảnh giới hạn, gồm read isolation/ACK/cold recovery/compare/delete,
+không phải toàn18ca trên bản mới. C11 đã build và local1846PASS/25SKIP; chưa cài/
+chạy Android. Giữ AC-P1–P3 và expected gốc của18M3A cases, không chuyển local,
+SQL/mock/packaging hoặc PASS APK cũ thành native acceptance C11. Ngoại lệ Edge
+kiểm phiên khi đọc ảnh do owner duyệt được giữ; không signedURL/CDN-erasure claim.
+Chỉ nghiệm thu M3 sau ma trận cùng exactSHA có actual evidence và postflight.
+M3 Review source projection được kiểm ở M3A17; full Review/AI/voice còn ở milestone
+riêng. Chi tiết: m3/PROGRESS_M3_C11_ACCEPTANCE_PLAN_20261212.md.
+
 # Tiêu chí nghiệm thu NOURA — bản cốt lõi ngày 29/11/2026
+
+## Cổng bàn giao15/12 và giọng nói — 08/12/2026
+
+Hạn app15/12 theo [kế hoạch mới](DELIVERY_PLAN_20261215.md), không phải nghiệm thu
+production/toànM6. Giữ AC-P/R/A/S/E; Review/voice ưu tiên, không giảm gate ảnh
+hoặc xác nhận. M3 PARTIAL có runtime backend giới hạn, chưa native acceptance;
+M4/AI/voice PLANNED. Đọc approval M3 sau06/12 trước khi hỏi lại rule.
+
+| ID mới — mục tiêu chưa nghiệm thu | Tiêu chí bắt buộc |
+|---|---|
+| AC-V1 | Android xin quyền mic đúng lúc; thu/chép tiếng Việt, xem/sửa transcript. Từ chối mic/không tiếng/lỗi mạng/quota quay về nhập tay,0mutation |
+| AC-V2 | Một food log catalog được phép, gram/ngày/bữa theo hợp đồng; backend giải quyết ID/nguồn/tính. Preview món/lượng/ngày/bữa/kcal/macros. Thiếu/mơ hồ/sai đơn vị-ngày/ngoài catalog phải hỏi/chọn; không đoán hoặc publish |
+| AC-V3 | ACT chung: trước confirm/cancel0mutation; confirm hợp lệ đúng1log+receipt; sửa buộc confirm lại; retry/timeout không trùng. Diary/Review khớp persisted result, A/B cách ly transcript/preview/pending. Không key client/log; provider/audio policy chốt trước runtime |
+
+Protocol đề xuất >=12câu fixture có expected/actual, cộng mic/lỗi mạng và
+confirm/edit/cancel/retry. Đo cùng tác vụ nhập tay/voice: thời gian tới receipt,
+lần chạm/sửa/completion; không bịa độ chính xác hoặc tự coi voice nhanh hơn.
+Ngưỡng cải thiện/số người cần owner/GVHD chốt. Chi tiết tại DELIVERY_PLAN_20261215.md.
+Cổng cuối cần cùng APK tích hợp3miền → Review → AI/voice, A/B/restart/quyền
+và source/build hashes; các APK module riêng không đủ chứng minh tích hợp.
 
 ## Cách đọc và trạng thái
 
@@ -52,11 +102,20 @@ giữ rõ nguồn/phiên bản, phần đã đo và giới hạn; không sửa A
 
 ## Progress và quyền riêng tư ảnh
 
+Q5-M3-A/B đã được owner duyệt: không chồng phase trên cùng owner, inclusive
+cả hai ngày biên; mỗi owner/ngày có một metrics record, edit cập nhật cùng record,
+ít nhất một giá trị. Các rule chi tiết còn mở và fixture được tách rõ ở
+[contract nháp](m3/PROGRESS_M3_CONTRACT_DRAFT_20261206.md) và
+[ma trận M3](m3/PROGRESS_M3_AC_FIXTURE_MATRIX_20261206.md). Có runtime backend
+M3 giới hạn theo STATUS/receipt mới, chưa app/native/ảnh acceptance. Không tự
+áp365ngày của Nutrition/Workout. Quyết định owner10/12 thay kiến trúc ảnh bằng
+Supabase Free SDK user-session; AC-P3 dưới đây là hiện hành, hồ sơ H1/D2 giữ lịch sử.
+
 | ID | Tiêu chí đo được và ca bắt buộc |
 |---|---|
 | AC-P1 | Tạo goal phase với tên/mục tiêu/ngày đầu≤ngày cuối; chọn phase ánh xạ chính xác thành một date range dùng chung các module. Ca: hai biên, ngoài biên, phase rỗng, khoảng sai, chồng lấn theo quyết định Q5; không tự gán lại lịch sử |
 | AC-P2 | Ghi ít nhất hai mốc cân nặng (kg) và một số đo (đề xuất vòng eo cm), xem/sửa/xóa thuộc owner; delta hai mốc khớp expected. Ca đề xuất 70→71 kg và 80→79 cm cho +1 kg/−1 cm; một mốc/thiếu số đo phải ghi chưa đủ so sánh, không tự nội suy |
-| AC-P3 | Lưu ít nhất hai ảnh riêng tư có ngày, chọn so sánh hai mốc cơ bản; A xem được, B/anon không đọc/list/ghi/xóa được ảnh A ở backend/storage. URL ký phải hết hạn đúng TTL; xóa đúng phạm vi công bố và không để ảnh còn truy cập trái quyền. Không nhận diện cơ/mỡ từ ảnh, không yêu cầu timelapse |
+| AC-P3 | Trên cùng exact APK: lưu/mở lại ít nhất hai ảnh private có ngày và so sánh đúng hai mốc sau restart. User-session SDK, không signed URL; JPEG≤5MiB, tối đa3slot/owner/ngày, preview đúng JPEG gửi. A xem ảnh ready của A; B/anon không đọc/list/sign/ghi/xóa ảnh A. Chặn overwrite/upsert/copy/move; delete_pending không download/list/sign (SELECT riêng chỉ cho remove). Durable photo_id/intent trước gửi, loss ACK/restart/đổi phiên/late callback không gửi lại mù hoặc báo saved/deleted sai. Xóa tombstone trước remove, rút khỏi viewer/compare/M4; chỉ complete/nhả slot sau exact unmasked catalog absence + writer settled/never dispatched và path không tái dùng; race upload–xóa không hồi sinh. Không suy thành công từ400/404/timeout/list rỗng. Kiểm cửa sổ RAM viewer≤60s và session revocation; không còn signed-URL/server-grant TTL. Phạm vi xóa: catalog + thu hồi truy cập, không cam kết mọi bản provider/CDN/backup/ảnh đã tải/screenshot bị xóa vật lý. Client normalization không phải bảo đảm server chống client giả mạo. Không nhận diện cơ/mỡ hoặc timelapse; local SQL/mock/Web không thay cho Storage API và Android proof |
 
 ## Progress Review và luồng xuyên module
 

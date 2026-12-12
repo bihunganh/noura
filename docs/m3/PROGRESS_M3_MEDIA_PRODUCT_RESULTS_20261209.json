@@ -1,0 +1,85 @@
+{
+  "status": "OFFLINE_MEDIA_CHECKPOINT_M3_PARTIAL",
+  "flutter_complete": {
+    "passed": 1451,
+    "skipped": 25,
+    "failed": 0,
+    "exit_code": 0,
+    "source_baseline": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-media-product-offline\\final-test-source-baseline.json",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-media-product-offline\\flutter-frozen-source-full.log",
+    "excludes_later_ui": true
+  },
+  "format": {
+    "files": 299,
+    "changed": 0,
+    "exit_code": 0
+  },
+  "analyze": {
+    "issues": 0,
+    "exit_code": 0
+  },
+  "web": {
+    "exit_code": 0,
+    "warning": "Existing CupertinoIcons font warning",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-media-product-offline\\web-integrated-build.log"
+  },
+  "node": {
+    "passed": 133,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "local_pg": {
+    "checks": 67,
+    "status": "PASS",
+    "storage": "SIMULATED_IN_MEMORY",
+    "actual_postgrest_or_auth": false,
+    "cluster_stopped": true
+  },
+  "earlier_integration_batch": {
+    "observed_failures": 2,
+    "status": "CANCELED_NOT_A_COMPLETE_PASS",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-media-product-offline\\flutter-integrated-full.log"
+  },
+  "preservation": {
+    "source_sha256": {
+      "checked": 1207,
+      "mismatches": [],
+      "intentional_transitions": [
+        "lib/features/progress/presentation/progress_page.dart"
+      ]
+    },
+    "external_sha256": {
+      "checked": 522,
+      "mismatches": [],
+      "intentional_transitions": []
+    },
+    "reference_sha256": {
+      "checked": 214,
+      "mismatches": [],
+      "intentional_transitions": []
+    },
+    "original_runtime_sha256": {
+      "checked": 341,
+      "mismatches": [],
+      "intentional_transitions": []
+    },
+    "complete_flutter_source": {
+      "files": 296,
+      "mismatches": [],
+      "excludes_later_antigravity_ui_and_codex_review_tests": true
+    },
+    "pg67_input_identity": "MATCH"
+  },
+  "later_ui_review": {
+    "status": "CHANGES_REQUIRED_CUI_F1_P2",
+    "original_pass": 11,
+    "review_fail": 3,
+    "whole_current_checkout_pass_claimed": false
+  },
+  "separate_read_only_receipt": "docs/m3/PROGRESS_M3_BUCKET_READ_ONCE_20261209.receipt.json",
+  "gate_opened": false,
+  "media_offline_live_requests": 0,
+  "android_accepted": false,
+  "new_sql_in_frozen_D1_manifest": false,
+  "source_snapshot_sha256": "9a939fd1c1193abb4281bf1cfc642adb330f91c5995e2418717b623128d88f8e"
+}

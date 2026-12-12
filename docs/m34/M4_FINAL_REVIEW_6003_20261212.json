@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-12",
+  "milestone": "M4 Progress Review",
+  "verdict": "CLOSED_BOUNDED_ANDROID_DEV_6003_D3_DEFERRED",
+  "branch": "feat/m34-integration-20261212-1844",
+  "base_head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "working_tree_required": true,
+  "original_receipt": "M34_ANDROID_6003_20261212.json",
+  "original_receipt_sha256": "7e1eb451edab4070ca08cf524b134d0baa0ab0cc878e482f94ef7ff2b18cfc61",
+  "apk_sha256": "bfc2d17ed21ad7a10810f39cf540789f3901db659558763e00a56971c414d41c",
+  "reviewer": {
+    "fresh_non_author": true,
+    "independent_P3_recheck": "PASS on new offline verifier",
+    "read_only": true,
+    "ran_flutter": false,
+    "ran_device": false,
+    "live_data": false
+  },
+  "author_rerun": {
+    "source_matches": 445,
+    "evidence_matches": 60,
+    "apk_signature_verified": true,
+    "ui_files": 38,
+    "required": 116,
+    "excluded": 30,
+    "range_reference": 8,
+    "ordered_pairs": 3,
+    "repeat_views": 3,
+    "in_memory_negative_checks": 7,
+    "format_unchanged": 406,
+    "focused_including_auth": 418,
+    "additional_stale_phase_widget": 1,
+    "full_passed": 2227,
+    "skipped": 25,
+    "analyzer": "clean after removing two unused imports from temporary probe",
+    "web": "built, CupertinoIcons warning",
+    "reran_android": false,
+    "live_data": false
+  },
+  "report_sha256": "781316e7dbf6556469f4259471df0d5f59e13a333b6771e36d3eee6b6d7ff1c9",
+  "offline_verifier_sha256": "e28310bb8dfb71bfaf126d5a9ed3eca6b40190e67264bdbd637df0cb35a5609c",
+  "local_root": "%LOCALAPPDATA%/NouraAI/validation/20261212-m34-6003-final-review",
+  "local_sha256": {
+    "analyze-fixed.log": "1e1424b96404f87bbe7ecbb68a72bc3a7b2678656c44bff34d92aeb1fd5a6513",
+    "analyze.log": "19a5fdc8d9d4bb3cbf17172390f10dea28853ebe2fb294819d68bfd19480db4b",
+    "format.log": "6501069f365252c202057e020f056d29a513ff1f080861f27453a2d209c34d95",
+    "full.log": "24da12b0e3967ed72a483e9792d542555b8589b90aae4189f3b692febfb50814",
+    "m34_phase_probe_test.dart": "1360c029eef233e4d073fbdfb47ccaa98c2fd69111cf9bfe8f0a9bf3ede8713e",
+    "probe.log": "6858c7648cc774ab799de3e083eb8e06e875d05e71f4b1c41cad8d68ad022e46",
+    "review.log": "f8458fcafc261b6297726a2cbc353534c21edf51c987e9daffa5cea593ff955e",
+    "web.log": "a200cfcb7c79f6574bf7b6c2a6b820793411944d1013e2f0dc07fd18e57b8861"
+  },
+  "excluded": [
+    "D3 adherence",
+    "photo bytes",
+    "phase edit on DEV",
+    "production",
+    "full app acceptance",
+    "M5"
+  ]
+}

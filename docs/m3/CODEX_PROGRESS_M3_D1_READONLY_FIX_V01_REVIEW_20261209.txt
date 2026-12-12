@@ -1,0 +1,69 @@
+NOURA M3 D1 READONLY FIX V01 — REVIEW TÁC GIẢ OFFLINE — 09/12/2026
+
+VERDICT: PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS
+Review do Codex thực hiện trên chính thay đổi của mình, không phải review độc lập.
+Chỉ kết luận về observer/recorder offline; không cấp quyền start hay mutation.
+M3 PARTIAL; Flutter write gate đóng; D1v06 và mọi claim/receipt cũ giữ nguyên.
+
+ĐỐI CHIẾU VỚI VẤN ĐỀ D1v06
+1. NAMESPACE_PRE lỗi 42501 do helper EXECUTE: hai phép chiếu JSON mới được dẫn
+   xuất từ đúng helper body đã pin. Giữ owner/ID/key/namespace, schema/function
+   fingerprint, migration/count/alias/expiry checks và duplicate preview multiset.
+   Không cấp EXECUTE, không sửa helper, không đọc thêm bảng user/session.
+   PostgreSQL tạm xác nhận legacy query bị 42501; query mới đọc được dưới
+   supabase_read_only_user, transaction READ ONLY và pg_read_all_data/BYPASSRLS.
+   Cả current_user và session_user trong payload là danh tính thực của SQL fixture,
+   không thay chuỗi thành postgres để gọi validator cũ. SET SESSION AUTHORIZATION
+   chỉ dùng trong kết nối PostgreSQL giả lập riêng, không phải luồng DEV/MCP.
+2. Audit tách observer khỏi catalog_executor. False policy_owner_ok vẫn false.
+   Kiểm tra chéo role/database/session; declaration chỉ là quan sát catalog, không
+   chứng minh apply_migration sẽ dùng quyền đó hoặc DDL sẽ thành công. Tất cả
+   mutation_permitted/deployment_pass/executor_permission_proven vẫn false.
+3. POST thiếu PRE: observation hợp lệ được giữ cùng OBSERVED_NO_PRE_BASELINE;
+   không gọi là PASS hay channel missing. HTTP400 được ghi HTTP_REJECTED, không
+   suy ra bucket absent. Payload hỏng, mất packet và parity mismatch có nhãn riêng.
+4. Response lớn: envelope RAM tối đa 2MiB, chunk 32KiB; exact byte length/digest,
+   request/run/slot binding, sequence có kiểu dữ liệu chính xác, HMAC synthetic,
+   UTF-8 và JSON không duplicate key/NaN. Không eval hay thực thi text MCP.
+   Một reserve/record mỗi slot; failed record không bị thay. Clear buffer khi
+   finish/fail, không ghi raw audit/definitions/GUC secret vào summary.
+   Seal và namespace SYNTHETIC không là authority của runtime thật.
+
+KIỂM TRA ĐÃ CHẠY
+- 29 test mới PASS (15 preflight + 13 recorder + 1 PostgreSQL integration).
+- Integration dùng cluster mới trên 127.0.0.1, PostgreSQL17.12, 24 check PASS.
+  So sánh toàn bộ namespace JSON/hash cũ/admin và mới/readonly trên dữ liệu tổng
+  hợp; Unicode/newline/quotes, decimal/null/deleted, duplicates, aliases/schema;
+  helper EXECUTE vẫn bị deny, mất visibility bị reject, write attempt bị deny,
+  không có bucket/object row. Cluster đã dừng. Không replay 34 dòng DEV trong DB
+  tạm: golden34/hash được kiểm riêng bằng vector theo manifest, giữ hash SR2
+  a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221.
+- 51 test frozen D1v06 operating adapter/launcher/controller PASS, không sửa chúng.
+- 8 test SDK reader frozen PASS trong lượt historical-regression.
+  Cùng lượt đó 2 setUpClass của suite postflight-v03/policy-v04 bị guard từ chối
+  baseline trước replan: original_runtime_sha256 lệch 3 tài liệu owner đã duyệt.
+  Không tuyên bố 2 suite ấy PASS, không patch guard, repin hay restore tài liệu.
+  So sánh structural logic thuần của observer cũ được kiểm trong test mới; gói
+  vận hành D1v06 sử dụng replan baseline đúng và đã PASS 51 test nói trên.
+- Dart format: 290 files, 0 changed; analyze: 0 issues; Flutter: 1405 PASS,
+  25 SKIP; Web build PASS. Không đổi Dart/dependency/toolchain. Cảnh báo font
+  CupertinoIcons của Web và ResourceWarning từ harness frozen được giữ công khai.
+
+LỖI TRUNG GIAN ĐÃ SỬA, LOG ĐƯỢC GIỮ
+- Fixture manifest dùng multiset nhưng wire SQL có ORDER BY: sort fixture theo
+  đúng actor/ID/key để khớp hash SR2 đã chốt; không đổi expected hash/validator.
+- Fixture preview thiếu session_id NOT NULL; thêm ID tổng hợp, không Auth thật.
+- psql legacy trả 3 cột; test bọc SELECT thành JSON row, không sửa query nghiệp vụ.
+- Review thêm kiểm tra role/database và packet sequence 0.0 không được coi là 0;
+  thêm regression HTTP/catalog parity mismatch. Lượt tests-final là 29/29 PASS.
+
+BẢO TOÀN VÀ GIỚI HẠN
+853 source lịch sử +229 external evidence +341 original runtime files nguyên hash.
+Git hai checkout giữ HEAD baa327057527ba9c3648e0a270e02e3f05b132f7 và branch cũ,
+index trống. Chỉ thêm gói mới, cập nhật 4 rolling docs; không repin gói cũ.
+Không DEV request/Auth/key input/token elevation/hosted SQL/Storage/fixture/object.
+Không sửa timeout/clock/TTL, không tái dùng D1v06 claim hoặc diễn giải lại kết quả.
+Local PG17.12 không là bằng chứng DEV17.11 hay Supabase executor thực tế.
+Chưa có operational runner/launcher/manifest/start mới; chưa khắc phục SystemDrive
+và GUI side effect của frozen launcher. Cần gói tích hợp và review riêng trước
+mọi đề nghị start; không dùng bộ recorder synthetic làm live recorder trực tiếp.

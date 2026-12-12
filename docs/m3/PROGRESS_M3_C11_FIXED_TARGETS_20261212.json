@@ -1,0 +1,35 @@
+{
+  "kind": "C11_FRESH_INDEPENDENT_TARGETS_NOT_RUNTIME_APPROVAL",
+  "old_to_new": {
+    "80603184-4690-4782-8c67-a313b93c1e8f": "1a7f962d-3031-4384-8b66-903b1888bea6",
+    "231a65be-8811-4e69-aa9f-0204717413fc": "f2f37147-739e-48ec-874e-1239d1378e44",
+    "5dab73e6-9456-4ca1-86d5-363de8ef0d4f": "c6b97bc1-c989-4373-b94e-9ad311680b33",
+    "e23cf163-5a5d-4dc6-b725-d7a774779d71": "817080d4-3205-49b7-8ed1-bbae26f85e9a",
+    "5eabf7fd-a648-4ae1-9ac2-cefbd2ade154": "9d86f6cb-bcfb-43e4-a591-ddc214cd2779",
+    "4a33d8ea-9f01-4a59-8891-a70a86d5e9ad": "2c807496-53e0-46b5-9728-5f36e18c99fd",
+    "9a1dccac-64b8-4ae9-b6f7-dc53bf1e5118": "1aa88784-8d4e-485d-a098-2a9927a00b81",
+    "22538e2a-161d-4b3d-b1c6-3099ab7726c9": "f87d50ce-cbc9-4d07-beb3-48e4a222f1ae",
+    "712eca06-ee4b-48f1-bea5-60ef05519571": "d42f293f-b0e3-4836-aae1-6b19157c5588",
+    "2fea3f43-cfd3-4ec7-a71c-2a5c53797eae": "1f1acf74-db58-4db7-8203-561a137d8f0e",
+    "c829c1c3-1b17-4181-a669-9cb7d490fd3e": "b215952e-6e9a-4d3a-969b-eac1d2061f6a",
+    "6aeb3cf2-0037-4a11-9cb7-7f2429cfa0b0": "8eebe978-73f1-474f-ac6c-4144f9927826",
+    "cc758043-ecc2-4fbb-b167-6f59cdd815ce": "843dc7a4-526d-4f95-afae-63a47568d953"
+  },
+  "phase": {
+    "from": "2026-11-20",
+    "to": "2026-11-26",
+    "golden_days": [
+      "2026-11-20",
+      "2026-11-26"
+    ]
+  },
+  "negative_day": "2026-11-22",
+  "quota_day": "2026-11-21",
+  "race_day": "2026-11-23",
+  "ordinary_ACK_day": "2026-11-25",
+  "old03_and_old04_quarantined": true,
+  "protected29": "9da4e77a-1835-4447-87a5-349de7b9de23",
+  "extra_cost_vnd": 0,
+  "preflight": "Read-only: no phases overlap20..26Nov, A/B daily metrics0/photos0 in range. Revalidate before runtime; current local observation is not future permission or absence of every arbitrary Storage key.",
+  "runtime": "NOT_RUN; exact new APK SHA approval remains required"
+}

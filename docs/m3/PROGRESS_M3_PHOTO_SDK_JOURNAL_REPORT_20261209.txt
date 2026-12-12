@@ -1,0 +1,70 @@
+NOURA M3 — PHOTO SDK / DURABLE JOURNAL CHECKPOINT — 09/12/2026
+OFFLINE_IMPLEMENTED_AND_TESTED; M3 PARTIAL; write gate stays closed.
+
+DELIVERED PRODUCT BEHAVIOR
+Explicit photo confirmation -> metadata journal commit -> one binary HTTP send.
+Journal holds same photo ID across file close/reopen, network uncertainty and
+account/session replacement. Only matching current ready-v3 APPLIED retires it;
+rejected/unresolved/null/error/stale results retain pending. Recovery has no image
+or fresh photo ID/reserve/claim/upload. No generic clear/force-retire/retry method.
+Images/filename/path/token/SDK session never enter the6-column SQLite journal.
+Independent owned SQLite connections, FULL sync, PK admission, scope rollback,
+all-field retirement and runtime cancel/settle/close sequence are implemented.
+Existing SDK lease handling supplies bearer from current session without new
+Auth/refresh/signout. Binary native HTTP validates exact context/nonce/protocol,
+bounded UTF8 response, no-store, no redirect/cookies. Late bodies are canceled.
+Runtime factory is Android-only and uncomposed; all production layers gate before
+journal/credentials/HTTP. Caller client/source and caller original buffer survive.
+
+CANDIDATE SERVER TRANSPORT
+New Request/Response adapter connects this SDK protocol to the existing upload
+use case. Mandatory trusted verifier/admission, bounded original body,15s whole
+budget, current principal after completion, generic no-store responses and permit
+cleanup. No listener/keys/environment or API activation in production module.
+Version/path/header/envelope is a NEW offline candidate, not an approved hosted
+API or expansion of D1. No existing backend/SQL/source pin was rewritten.
+
+ACTUAL VERIFICATION
+51new Dart tests PASS:17journal,31HTTP gateway,1cross-runtime interop,2runtime.
+Real SQLite file close/reopen; two independent connections admit exactly1 row;
+closing another connection leaves journal usable; rollback/current-scope guards;
+lost reply recovery without image/new ID/send; B/new same-owner sessions; stale
+finally versus replacement busy operation; cancellation/timeout/strict responses.
+Real Dart HttpClient -> Node candidate Request handler interop + real journal
+reopen passes. Backing verifier/admission/use case are synthetic, NOT hosted
+Auth/JWT, server SQL, normalizer/Storage or Android device evidence from this test.
+Node full media/backend+HTTP batch180PASS/0FAIL,20new HTTP-adapter cases.
+Required complete Flutter:1519PASS/25SKIP/0FAIL,exit0. Format313files/0changed,
+analyze0issues, WebPASS (existing CupertinoIcons font warning). Code source541
+files frozen and checked after complete run; no focused/full result stitching.
+Prior UI review failure remains tied to its old source. Current UI fix source is
+tested in this run but its separate receipt/non-author review/mount remains open.
+
+FAILURES / LIMITS PRESERVED
+Initial Dart parse/analyze failed on JS-style void future.then; later style/import
+infos fixed only in NEW files. Initial HTTP Node17PASS/1FAIL found missing posix/
+timezone rejection; aligned with existing SDK timezone shape, then separate full
+batch passed. Logs retained. No existing test removed/skipped/weakened.
+SQLite tests prove file-backed semantics/connection races, NOT Android crash,
+power-loss/fsync hardware or whole-app process-kill durability. Metadata is not
+encrypted by this journal. No all-VM-copy/image-erasure guarantee.
+
+MODIFIED FILE SCOPE
+14new code/test files listed and hashed in SOURCE_SNAPSHOT; CONTRACT, author
+REVIEW, UI_INTEGRATION_NOTES, REPORT, RESULTS, snapshot/receipt added. Only4rolling
+project docs update after byte backups. No existing SDK/domain/controller/UI,
+SQL/RLS/dependency/Android/route/provider source edited. Historical1196input files
+checked unchanged; two concurrent Antigravity UI files are read-only to this task.
+Old external/toolchain/original-runtime maps retained; indexes empty/HEAD intact.
+No reset/stash/stage/commit/push, DEV/Auth/key input, Supabase SQL apply, Storage
+creation/object/fixture mutation or device install/run. SQLite/loopback fixtures
+are local synthetic tests only. No new live authority, replay or gate opening.
+
+REMAINING BEFORE REAL ANDROID PROGRESS
+Candidate host/admission/codec deployment and D1/SQL deltas are not run. Need
+native chooser/preview/SDK UI composition, fix receipt review/mount, unclaimed-job
+safe disposition, physical deletion/absence/retention and exact APK save/reopen/
+compare/A-B-anon/TTL/delete. SDK one-unresolved-slot serializes uploads; early
+not-admitted/unknown attempts may stay pending until authoritative disposition.
+M3 stays PARTIAL;10/12 target remains high risk. Gates/approved business rules
+are retained; no security shortcut or new policy approval inferred.

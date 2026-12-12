@@ -1,0 +1,106 @@
+NOURA M3 H1 — OFFLINE HOST CONTRACT — 10/12/2026
+
+Scope and authority
+Owner approved offline work: one Linux VM plus thin Edge relay for the six
+existing photo routes. Linux execution remains explicitly held by owner.
+This package does not authorize host/domain purchase/provisioning, Linux/WSL/
+Docker install, real key input/read, DEV/Auth/SQL/Storage, deploy, gate opening,
+fixture/object writes or device operations. D2 is CLOSED and must not replay.
+All historical source pins, claims and receipts remain unchanged.
+
+Runtime composition
+supabase/media_host/host_runtime.mjs composes existing photo service, private
+RPC, decoder port and worker core. No environment/credential loader, scheduler,
+queue, automatic listener or automatic worker. Explicit enable callback is
+false by default. listenLoopback binds only 127.0.0.1 behind a future TLS proxy.
+runBatch is a server-side method, never an HTTP route. Close stops ingress,
+drains bounded authority cleanup, then closes both DB pools. RAM-only key input
+and target host binding are future operational scope, not implemented here.
+
+DB TLS and role split
+Separate exact gateway/worker roles, no service_role/postgres membership or
+table access. Driver pg8.23.1/14 dependency packages are isolated and lock-pinned.
+Typed reviewed direct/session endpoint, exact project/user, pinned CA digest,
+CA dates, rejectUnauthorized and hostname/SNI; no URI/SSL overrides or ambient
+PG* values. One exclusive connection for BEGIN/role/query/COMMIT; unknown
+COMMIT, query failure or active-query release destroys it. No automatic retry.
+Connection acquisition <=3s; private service transaction <=15s; admission and
+job-source transaction <=3s. Gateway pool <=4, worker pool <=1.
+
+The SQL is a NEW offline proposal, NOT an applied migration or D2 modification:
+supabase/proposals/progress_media_host_authority.sql. It creates two NOLOGIN,
+NOBYPASSRLS/NOINHERIT roles and keeps runtime disabled. Exact ten existing
+gateway APIs and three existing worker APIs are enumerated in the SQL and
+previous design matrix. Gateway cannot call worker completion/claim/lookup or
+physical Storage DELETE through its bridge. Worker cannot mint, upload, call
+Auth or POST Storage. Worker has no private schema USAGE.
+
+Important reviewed design correction: six existing API wrappers are SECURITY
+INVOKER. Local DB proved an API-only grant is insufficient. The proposed gateway
+role therefore needs private schema USAGE and EXECUTE on EXACTLY authorize_read,
+mint_grant, reserve_photo_upload, begin_photo_processing, publish_photo_job,
+lookup_photo_upload, with full signatures in the addon. No table privileges,
+unfenced claim, legacy publish, broad function grant or SECURITY DEFINER rewrite.
+This differs from the historical zero-private-USAGE design; keep that history
+unchanged and review the explicit delta before any future DEV apply. The local
+minimal fixture does not prove privileges across the entire live M2 namespace.
+
+Three additional infrastructure APIs: shared admission, exact-nonce release,
+bounded scan of EXISTING erasure jobs. They are not extra photo mutation APIs.
+Admission is atomic/shared in DB: global4, owner2, decoder1, owner12/min across
+gateway/worker instances. Lease15s is capacity only, NEVER writer settlement or
+absence proof. Release works after backend runtime closure. An asynchronous
+permit cleanup is allowed to finish within its existing3s deadline before the
+same authority acquires another connection; no user command/job is retried.
+
+Worker source and pending
+Job scan joins existing DB photo/erasure metadata; owner/photo/command come
+from that row, not HTTP/caller identities. Keyset preserves full PostgreSQL
+timestamp precision plus photo UUID. Worker admission rechecks the job binding.
+Finite explicit QA batch defaults2jobs/1page/30s; hard caps4jobs/2pages/60s.
+Dispatch/reconciliation keep the original command. Unknown ACK/cancel/deadline
+remains DELETE_PENDING; reconciliation never resends the physical delete.
+Existing core alone establishes DELETED from settled writer plus exact provider
+absence witness; NoSuchBucket, generic HTTP400/404, null and timeout are not proof.
+No new queue, automatic loop, automatic retry or timer-based completion.
+
+HTTP/Edge contract
+Fixed SDK origin https://wuhxwgbhioooibquvbrt.supabase.co, POST only:
+/functions/v1/progress-media/{read,grant,upload,reconcile,delete,delete-status}.
+Edge config reference keeps verify_jwt=true. Gateway still verifies actual
+principal/session/SQL eligibility. Thin relay does not decode JWT or hold any
+provider credentials. A future reviewed HTTPS VM origin is explicit/unbound;
+the Edge entry reference is disabled and must not be deployed as a live package.
+No worker route. Node entry ignores client Host/forwarded origin, rejects duplicate
+authority/protocol headers. Relay forwards exact protocol/Authorization headers;
+cookies/apikey/forwarded-role headers are not forwarded. Unknown x-noura fields
+are rejected. Input JSON<=4KiB, upload<=10MiB, normalized JPEG<=5MiB.
+Declared oversize fails before dispatch; chunked overflow/cancellation fails the
+stream rather than signaling EOF/ACK. No success before complete request EOF.
+Whole operation15s, response streaming/cancellation bounded, late result/body
+discarded. Read TTL budget is conservative and never renewed by relay latency;
+monotonic reversal fails closed. Responses remain no-store. No URL redirects,
+provider raw errors/cookies or direct Storage URLs cross the relay.
+
+Linux capsule
+Separate new capsule, not a repin/upgrade of the Windows runtime or codec.
+Public CPython3.14.11+20261208 x86_64 GNU and Pillow13.0.0 cp314 manylinux wheels
+are SHA/size verified; offline builder materializes regular files and executable
+ZIP modes. Unused python/share/terminfo is explicitly excluded because Linux
+case-sensitive names collide on Windows. All other case collisions fail closed.
+Frozen decoder/policy is copied byte-identically. New child verifies exact Linux/
+x86_64/Python/Pillow/file inventory before replacing only the Windows inventory
+verifier; decode/EXIF orientation/metadata stripping/JPEG85/size limits unchanged.
+Node uses -I -S -B, explicit clean environment, framed RAM-only input/output,
+15s kill and bounded output. Linux child applies512MiB AS/15s CPU/core0 limits.
+No Linux binary was executed. Static hashes/ELF/ZIP/AST are artifact proof only.
+
+Still required on Linux/Edge/DEV/Android
+Linux ELF loader/ABI/OS libraries, decode corpus/limits/kill/cancellation and
+no-network/process containment; actual Node/pg target execution; reverse-proxy
+TLS/HTTP buffering/timeouts and shared ingress protection; real DB CA/hostname/
+session-pool endpoint/role security over full catalog; actual Edge routing,
+verify_jwt compatibility and streaming behavior; real provider privacy/versioning/
+uncached absence contract; reviewed disabled deployment/activation scopes; same
+exact APK Auth A/B/anon, saved reopen/compare/TTL/network/session/delete QA.
+No new APK or Android acceptance is claimed by this offline package.

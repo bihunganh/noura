@@ -1,0 +1,124 @@
+NOURA M3 — PHOTO ERASURE, OFFLINE CANDIDATE — 09/12/2026
+
+Authority and boundaries
+Owner-approved PH05: confirmed deletion first tombstones the photo and denies
+new reads; only verified physical absence may mark deleted/release quota.
+24 hours is an operational target, not demonstrated SLA. Metadata is retained
+at least 30 days from confirmed absence; unresolved jobs are not purged by age.
+PH03 requires a private STANDARD bucket whose versioning was NEVER enabled
+(DISABLED). SUSPENDED/missing configuration is insufficient.
+This document specifies NEW technical implementation candidates, not a new
+approved deployment manifest. Existing D1 packages, pins/receipts/claims and
+all gates remain unchanged. No DEV/Auth/hosted SQL/Storage/device operation.
+
+Product contract
+requestConfirmed requires a principal from the existing trusted server verifier,
+the same owner, explicit confirmation, photo UUID, current version and a stable
+command UUID. Never accept a principal/owner assertion decoded from client JSON.
+SQL independently checks live user/session/profile/JWT after locks. Wrong owner,
+session, expiry, version or unconfirmed input has no effect. Repeating the SAME
+command and original expected version returns the durable outcome; another key
+does not replace an unresolved command. No automatic retries or path reuse.
+
+The request transaction uses owner serialization shared with upload reservation
+and dispatch. It persists photo_erasure_jobs, changes photo to delete_pending,
+increments version and revokes read grants. Existing read authorization already
+requires ready plus exact version and checks again after object fetch. Tombstone
+does not promise to retract bytes already downloaded or frames already visible.
+
+Late upload is a writer, not an absence observation
+A pre-authorized POST may complete AFTER DELETE/404. Neither an expired intent,
+elapsed TTL, failed client operation nor an object lookup proves that writer
+finished. The new fenced claim atomically persists a durable writer fence with
+the existing immutable upload intent. Only a trusted completed Storage 2xx is
+acknowledged; cancellation/timeout/lost upload response stays unsettled.
+Acknowledgement is internal service bookkeeping and can finish after logout or
+tombstone; it grants no new upload. No negative settlement or lease expiry.
+Old/legacy intents without a matching positive fence are quarantined. They are
+not backfilled as safe, even if no object is visible. Such jobs retain quota.
+
+SQL delta and upload integration
+New candidate: supabase/proposals/progress_photo_erasure.sql.
+It requires postgres, prerequisite tables, fresh schema and disabled media
+runtime. It does not enable runtime, expose schemas, create a bucket, change
+historical functions or delete from storage.objects/buckets.
+It ADDS private RLS writer/erasure tables and a read-grant photo index, and
+WITHDRAWS service EXECUTE on both historical unfenced claim API/helper. This
+breaking grant change belongs in a future reviewed deployment delta, NEVER
+silently appended to an old D1 manifest. All other historical bytes stay fixed.
+New public-schema-name service functions (not public role access): fenced claim,
+writer ACK, confirmed request, worker lookup/claim/complete. All EXECUTE revoked
+from PUBLIC/anon/authenticated; no direct table DML for service_role. Definer
+functions use an empty search_path and existing require_service guard.
+
+createProgressFencedPhotoPorts is an additive portsFor integration for the
+existing createProgressPhotoUploadCore. It reuses the current job/artifact
+ports, translates ONLY the exact fixed claim RPC to the new fenced API, and
+acknowledges after createImmutable returned trusted Storage success. Existing
+readback/publish/reconcile behavior remains unchanged. The historical server
+factory is NOT modified/mounted. A future host must use the new composition
+before this SQL delta; old compositions will fail closed on revoked claim.
+
+Worker and proof
+createProgressPhotoErasurePorts is server-only, no listener/env/key loading or
+default production fetch. No client or Flutter secret. requestConfirmed is the
+only user-intent operation; lookup/eraseOnce/reconcile/witness methods are
+internal service operations, not authenticated-user or anonymous RPC endpoints.
+After authorization, the worker may complete a durable job after user logout.
+
+The worker refuses Storage access while writer status is unknown. A never-
+dispatched reservation is eligible only with an upload job and no writer fence.
+A job gets ONE durable DELETE attempt UUID before sending the exact single-
+object Storage API DELETE. Unknown replies never grant another dispatch. An
+explicit replacement-worker reconcile only reads/probes; it never resends POST
+or DELETE, generates another photo/path, renews reservation or clears pending.
+An object still present after an unknown attempt stays pending; a bounded
+operator recovery design would require separate review, not blind retry here.
+
+Mandatory verifyProviderContract is a TRUSTED SERVER DEPLOYMENT port, not a
+client flag. No implementation/default claiming live verification is shipped.
+Before DELETE, before/after absence read and before completion it must verify
+and hold: exact project/bucket, private STANDARD, versioning DISABLED (never
+enabled), privileged unmasked object read, strong uncached read-after-delete,
+and exclusive immutable/fenced writers with no alternative upload credentials
+in clients. It must fail closed if it cannot establish these conditions for
+the operation/witness lifetime. Real host authority/permission/provider checks
+remain a deployment blocker; synthetic proof in tests is NOT real attestation.
+
+GET uses the exact authenticated object path, no redirects/cookies/compression
+or caching. An object200 is canceled without reading image bytes. Only bounded
+flat unique-key UTF8 JSON with code NoSuchKey and consistent semantic404 can
+mint a proof: HTTP404 (semantic status optional), or HTTP400 plus explicit
+statusCode404. NoSuchBucket, AccessDenied, generic not_found/message, unknown
+fields/encoding, duplicates, nested/oversized body, conflicting status/error,
+permission-masked reads and enabled/suspended/unknown versioning cannot prove
+absence. HTTP status is never rewritten. Error message/body is never returned
+or logged. Supported subset is intentionally narrower than all provider errors.
+
+A witness is opaque, tied to the issuing backend instance and immutable target/
+attempt, single use, with a monotonic budget <15 seconds. It cannot be forged
+from JSON, moved to another instance or replayed after unknown completion.
+The SQL complete RPC accepts only service authority; UUID alone is NOT a
+physical proof. A host must never expose raw complete RPC/key/witness methods
+to client input. SQL validates the durable job, sealed writer, attempt and
+tombstone/version, then atomically records absence_verified_at, deleted/version,
+and retain_until >= absence+30days. Existing quota predicate releases only then.
+Completed replay validates both erasure proof metadata and upload absence stamp;
+photo.state='deleted' alone is insufficient. NULL cannot bypass retention CHECK.
+Whole operation cancellation/15s budget suppresses late results. A remote
+request already sent can still commit; only durable lookup resolves uncertainty.
+
+Retention and remaining work
+Lookup exposes overdue after24h without inferring absence or releasing quota.
+No job/receipt/artifact/grant deletion, scheduled overdue alert or metadata purge
+is implemented. Historical rows/objects are not cleaned up by these tests.
+No assertion about provider backups, earlier versioned bytes or downloaded
+copies. Hosting/rate limits/provider attestation, hosted SQL/Storage validation,
+typed client deletion/pending integration, native app verification and exact APK
+acceptance remain outstanding. M3 is PARTIAL; target10/12 is at high risk.
+
+Public references consulted (documentation only, not DEV requests)
+https://supabase.com/docs/guides/storage/management/delete-objects
+https://supabase.com/docs/guides/storage/debugging/error-codes
+https://supabase.com/docs/guides/storage/buckets/object-versioning
+https://supabase.com/docs/reference/self-hosting-storage

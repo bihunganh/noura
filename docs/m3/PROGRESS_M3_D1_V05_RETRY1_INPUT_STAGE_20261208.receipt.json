@@ -1,0 +1,107 @@
+{
+  "Auth": 0,
+  "DEV_calls": 0,
+  "Flutter_checks": [
+    {
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "name": "test"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "web"
+    }
+  ],
+  "Flutter_passed": 1405,
+  "Flutter_skipped": 25,
+  "M3": "PARTIAL",
+  "SQL_apply": 0,
+  "Storage_calls": 0,
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261208-m3-d1v05-manual-input-retry1",
+  "fixture": 0,
+  "kind": "NOURA_D1V05_MANUAL_RETRY1_INPUT_STAGE_RECEIPT",
+  "new_input_id": "3c6de4e4-7241-4d76-8459-68688f477977",
+  "new_run_id": "bc8d6668-8cf9-4b01-8412-c1caebe5bd24",
+  "objects": 0,
+  "old_DEV_calls": 0,
+  "old_input_deadline_not_extended": true,
+  "old_input_files_unchanged": 5,
+  "old_owner_grant_unchanged": true,
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_D1_V05_RETRY1_CONTRACT_20261208.txt": "94e3a5b358b040b9d4179f0e0cd6847117d9d1f0f2cb0897392ac8d600fc1b13",
+    "docs/m3/PROGRESS_M3_D1_V05_RETRY1_INPUT_STAGE_20261208.txt": "8fb66f0e4beb06da028dce7f9fab062f57a547ecf43365cbfa414d14977d35c1",
+    "docs/m3/PROGRESS_M3_D1_V05_RETRY1_PACKAGE_20261208.json": "512ad76be5f21ac80dbbdb812e81b2257ec55b7c45b760c8c731025330e5074f",
+    "tools/progress_runtime/d1_deployment_v05_retry1.py": "21dcd03eda3047ead4f83bb1ea686c4aceedcf4683990a88c34c8f64a53ed232",
+    "tools/progress_runtime/d1_https_v05_retry1.py": "90d66cd991c25f9f5d0b309cce49282e99b1aee03a0adc9b763690778bc2624c",
+    "tools/progress_runtime/d1_private_input_v02_retry1.py": "18ab876ee0ae616165c03374e33a35e152954f97ba3cb1776fc0f25ced5eb686",
+    "tools/progress_runtime/test_d1_private_input_v02_retry1.py": "70118943b268ab0f460a3998f2a730188bedec8dd067bbf08f87e0658adf8141"
+  },
+  "owner_manual_retry_authorized": true,
+  "private_tests": 31,
+  "runtime_gate": false,
+  "same_total_budget": 20,
+  "self_excluded": true,
+  "source_pins_unchanged": 789,
+  "state_at_observation": {
+    "Auth": 0,
+    "DEV_calls": 0,
+    "SQL_apply": 0,
+    "Storage_calls": 0,
+    "console_pid": 36100,
+    "execution_permit_absent": true,
+    "execution_root_absent": true,
+    "fixture": 0,
+    "input_expires_at": "2026-12-08T15:35:50.941582+00:00",
+    "input_id": "3c6de4e4-7241-4d76-8459-68688f477977",
+    "objects": 0,
+    "observed_at": "2026-12-08T14:51:53.740814+00:00",
+    "old_DEV_calls": 0,
+    "provider_verified": false,
+    "run_id": "bc8d6668-8cf9-4b01-8412-c1caebe5bd24",
+    "runtime_gate": false,
+    "state": "WAITING_INPUT",
+    "status": "MANUAL_RETRY1_PRIVATE_CONSOLE_LIVE",
+    "total_backend_budget_across_old_and_retry": 20,
+    "worker_pid": 31792
+  },
+  "status": "ACTIVE_INPUT_NO_BACKEND"
+}

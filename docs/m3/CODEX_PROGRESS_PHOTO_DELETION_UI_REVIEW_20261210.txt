@@ -1,0 +1,64 @@
+NOURA M3 — PHOTO DELETION UI REVIEW — 10/12/2026
+VERDICT: CHANGES_REQUIRED; DUI-F1/P2 BLOCKS MOUNT/ACTIVATION.
+Review type: bounded non-author UI review. Codex did not author delivered widget
+or its17 tests; Codex authored the underlying controller/SDK and new5regressions.
+Not an independent review or acceptance of all M3. No subagent used.
+
+Inputs verified
+Workspace feat/m3-completion-20261207,HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+47/47 readonly pins, task/contract/pin manifest hashes,4AGoutputs and25logs match,
+including failed intermediate logs. Receipt2849cfd9c6d7ac1cb397f367486dff67bb9b1e924a0f8776bf35c31baf8248e8.
+Widget6e58634da5a7acc923ffbb35f93ef4bcbf39caede97d826b1e31ca56897795e3.
+Test9415cb5e74c9302becaecb62cbdbc6dec24d3f7eb93e74e79c4bed9a73acfd7d.
+AGreportd2378ef5fc601b001b1c367f2e35e70c836a051bf1b0086377a41c08c2f935b2.
+Codex reran delivered17widget +18controller +3app-binding unchanged:38PASS.
+MenuAnchor fixes the previously observed Navigator locked-tree popup failure;
+current combined run passes that case. No need to redo that fix.
+
+DUI-F1/P2 — action callbacks are not bound to rendered consent/lifecycle
+Location: progress_photo_deletion_section.dart, confirmation/cancel near422–437,
+reconcile near481–483; inspection callbacks near258 and339 use the same pattern.
+Selector callback HAS mounted/controller/binding guards; action callbacks do not.
+confirm closes over observed controller only, then confirm(true) reads its CURRENT
+selection. If rendered targetA is replaced byB before a rebuild, old callback
+submitsB with userConfirmed=true although old consent namesA. UI unmount does
+not invalidate the old callback while caller-owned controller remains alive.
+Old cancel similarly clears a newer selection. Old reconcile callback continues
+in a replacement session/account against its current durable intent. SDK owner/
+version guards validate that NEW target; they cannot know which target the OLD
+UI confirmation displayed. This is not a request to weaken SDK or dispose its
+caller-owned controller to hide the issue. Production gates currently remain
+closed, so tests use approved loopback forTesting only; no live deletion occurred.
+
+Deterministic reproduction — read-only5Codex tests, all FAIL as expected
+File test/features/progress/progress_photo_deletion_section_review_test.dart.
+1. Capture renderedA confirm, selectB without rebuild, invoke old callback:
+   submits expected0 actual1 (B submitted).
+2. RenderedA cancel after selectB: expectedB selection, actualNULL.
+3. Old confirm after section unmount: submits expected0 actual1.
+4/5. Old reconcile after same-owner/new-owner replacement session and explicit
+   new pending inspection: lookups expected0 actual1.
+No sleep/poll, real Auth/Storage/image payload, pending clearing or test edits
+outside the new review file. Test fixtures use existing typed controller ports.
+All service/timer owners disposed in finally after widget unmount.
+The5new failing regressions are a BLOCKER, not a PASS evidence or acceptance.
+Exact full-suite/format/analyze/Web outcomes are in review RESULTS/report/receipt.
+
+Smallest fix, assigned to Antigravity via owner relay
+Guard EVERY action callback by mounted,current injected controller, captured
+bindingIdentity, captured rendered state/intent and capability. Confirm/cancel
+must additionally match exact displayed photo id/version/owner; reconcile must
+match exact rendered pending intent; inspection cannot act for old binding.
+A captured identical immutable state is a simple safe gate: any intervening
+form/selection/scope/operation change requires a newly rendered explicit action.
+No independent UI busy/success owner, async callbacks/auto operation or new core
+API/framework required. Keep MenuAnchor and service ownership; do not edit old
+report/receipt/pins or Codex regressions. New fix task pins current source.
+
+Integration decision / remaining
+Do not mount this widget until fix review passes; ProgressPage unchanged. Keep
+write/native gates FALSE. Backend four-route fenced composition already tested
+271Node at prior checkpoint; unchanged, not rerun/promoted as current validation.
+No DEV/Auth/key/SQL/Storage/fixture/object/device/ADB, Git/dependency/clock/TTL
+changes or historical repins. M3 PARTIAL,10/12 HIGH RISK; native acceptance still
+requires real reviewed host/deployment and exact Android save/reopen/privacy QA.

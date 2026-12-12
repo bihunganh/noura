@@ -1,0 +1,139 @@
+NOURA M3 — D1 v2 ADAPTER / EXECUTION PACKAGE OFFLINE REVIEW
+2026-12-08 Asia/Saigon — PASS_BOUNDED_OFFLINE_PREPARATION
+LIVE START: NOT APPROVED / NOT STARTED. M3 PARTIAL; no AC-P/S acceptance.
+
+Owner scope: finish/review offline deployment adapter and concrete D1 package
+for owner review. Preserve old pins; write gate closed; no hosted Auth, SQL
+apply, fixture or Storage. This report is Codex author/self-review, not an
+independent Antigravity review or Supabase runtime attestation.
+
+Provenance
+Implementation: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Original: C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2,
+same HEAD. Both indexes empty. Existing caller-owned dirty work preserved.
+660 prior scoped source/docs and all 5 old pin manifests unchanged. Original
+341 runtime source /126 external evidence /4 toolchain bytes unchanged; both
+pubspec files match original frozen bytes. All 102 settled SDK SR2v2 evidence
+files immutable. No dependency/tool upgrade, stage, commit, push or device use.
+
+Deliverables: 11 new files
+tools/progress_runtime/d1_deployment_v02.py
+tools/progress_runtime/d1_https_v02.py
+tools/progress_runtime/d1_audit_v02.READONLY.sql
+tools/progress_runtime/test_d1_deployment_v02.py
+tools/progress_runtime/test_d1_audit_v02_postgres.py
+docs/m3/PROGRESS_M3_D1_CATALOG_BLUEPRINT_20261208.json
+docs/m3/PROGRESS_M3_D1_ACTIVATION_REVIEW_PACKET_20261208.txt
+docs/m3/PROGRESS_M3_D1_ACTIVATION_PACKAGE_20261208.json
+docs/m3/CODEX_PROGRESS_M3_D1_ACTIVATION_OFFLINE_REVIEW_20261208.txt
+docs/m3/PROGRESS_M3_D1_ACTIVATION_SOURCE_CAPSULE_20261208.json
+docs/m3/CODEX_PROGRESS_M3_D1_ACTIVATION_OFFLINE_REVIEW_20261208.receipt.json
+Only 4 existing operational docs updated: STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD.
+Six new docs plus 4 operational docs mirrored to original for manual handoff;
+new Python/query code stays in implementation checkout. No old M3 doc rewritten.
+
+Concrete package / approved-versus-pending
+PH01–PH08 and original D1 design already owner-approved. SDK SR2v2 predecessor
+settled PASS_SDK8_EXACT34, 22 historical calls; no new SDK/Auth in this task.
+New exact package proposes 20 maximum calls: 17 readonly, 2 pinned migration
+applies and 1 empty private bucket create; no Auth, object request, retry.
+Planned run dcf4b7b2-9a2f-436c-b079-e3c29281a02c is NOT claimed/authorized.
+Manifest retains owner_start_approved=false / execution_started=false. The
+old 12-slot model/manifest remain immutable and do not authorize this budget.
+
+Review findings and implementation
+- Complete source checks bind 7 new inputs, all 660 old scoped inputs, original
+  runtime/evidence/tools and SDK SR2v2 predecessor. Maps must be disjoint;
+  blueprint source/query and canonical catalog hashes are checked explicitly.
+  --check/--plan perform local reads/Git checks only, no key prompt/live root.
+- Every effectful CLI requires a separate owner authorization tied to package
+  SHA/run, scope DISABLED_INFRASTRUCTURE_ONLY, validity <=30m. Before mutations,
+  namespace/audit/config evidence <=5m and expected exact prefix are mandatory.
+  All production socket dispatches recheck source/permit and reserved intent.
+- Fixed MCP tool envelopes use get_project(id=ref), execute_sql(project_id,
+  pinned query) and apply_migration(project_id, exact name/SQL bytes). Operator
+  must supply genuine replies. No SQL from returned definitions is executed.
+- Audit reads namespace/Storage RLS/owner/role membership/default ACL/API role
+  overrides and all non-system functions/procedures/window functions, views,
+  table triggers and event triggers. Source hashes for each inventory item
+  must be explicitly reviewed before proceeding. Unknown privileged bypass,
+  excessive inventory/response, API schema exposure/wildcards/pre_config or
+  unexpected catalog change stops; no automatic privilege repairs.
+- Canonical blueprint generated using actual pinned SQL on disposable PG17,
+  not fabricated hashes. Full catalog includes exact owner, ACL, RLS, columns,
+  constraints/indexes and function definitions. Only SQL-definition CRLF is
+  normalized to LF; namespace/data strings are never normalized or ignored.
+- Exact namespace comparison reuses original owning SDK oracle, not a changed
+  implementation copy. Postflight excludes only two approved migration names
+  and the one verified empty bucket from frozen SR2 baseline comparison.
+  Same row count with altered row content/migration/schema cannot pass.
+- No connector bucket/config operation exists. Private HTTPS worker has fixed
+  8 route slots; two existing keys entered hidden, non-TTY/echo rejected, no
+  A/B credentials. Management PAT and Storage server secret stay in RAM; no
+  raw config/JWT/key/error in outputs or logs. Storage header apikey, PAT Bearer.
+  No automatic key creation, rotation, scope expansion, proxy, redirect/retry.
+- Windows loopback HMAC/PID/claim/request binding, DPAPI seal, exclusive/fsynced
+  intent before dispatch and one-use slot receipts protect operator integrity.
+  They are not provider signatures or an erasure guarantee for immutable RAM.
+- Bucket API GET may omit type/lifecycle. Require explicit DISABLED and exact
+  public/size/MIME through API; SQL additionally proves STANDARD, lifecycle NULL
+  and zero objects/all versions. Missing capability/field or SUSPENDED stops.
+  Never reuse/empty/update/drop an existing bucket or adjust versioning/config.
+- Unknown outcomes block ordinary continuation/mutations. Only unused readonly
+  POST slots remain available, including after authorization expiry. No automatic
+  retry, rollback, compensating mutation or added metadata request. Final PASS
+  requires all 20 verified replies and exact disabled, empty infrastructure.
+
+Validation — all offline/local synthetic, no hosted requests
+1. python tools/progress_runtime/d1_deployment_v02.py --check: PASS, Auth0,
+   gatefalse, owner_start=false, no real claim/authorization created.
+2. python -m unittest discover -s tools/progress_runtime
+   -p test_d1_deployment_v02.py -v: 24 PASS /0 FAIL /0 SKIP.
+   Full20 order, permissions/freshness, exact SDK oracle drift, partial/unknown
+   SQL/bucket commits, no second mutation, readonly postflight, receipt tamper,
+   hidden-key input, config secret stripping, live-deny-before-socket and real
+   numeric-loopback HTTP header/body/redirect/no-retry behavior covered.
+3. python tools/progress_runtime/test_d1_audit_v02_postgres.py: 49 checks PASS.
+   Actual local PostgreSQL17 executes both pinned SQLs, RLS/ACL denial tests,
+   inherited-role/owner failure and concurrency rollback, absent-schema audit,
+   canonical search_path stability, procedures/triggers/event inventory. Old
+   12-slot bridge SQL E2E retained; NEW20-slot controller consumes actual PG
+   SQL/catalog replies. Project/namespace/config and Storage in this new E2E
+   are synthetic, with local bucket DML only as an API surrogate, not Storage
+   provider proof. All 4 successful disposable clusters in this task stopped.
+4. Dart format --output=none --set-exit-if-changed .: 290 files, 0 changed.
+5. Flutter analyze --no-pub: 0 issues, exit0.
+6. Full Flutter test --no-pub --reporter expanded: 1405 PASS /25 SKIP /0 FAIL.
+   Hosted opt-ins remain skipped; no live flags injected.
+7. Flutter build web --no-pub: exit0. Existing missing Cupertino font notice
+   and wasm dry-run advice persist; no dependency/assets change to silence them.
+8. git diff --check, new-file UTF8/JSON/whitespace and preservation checks PASS.
+
+Intermediate failures retained, not rewritten
+First unit run imported a synthetic SDK fixture before resolving its original
+owning oracle, causing SOURCE_PIN denial in all setups; no source drift/live
+effect. Resolve original oracle first, verify module provenance, cache only pure
+oracle modules; normal CLI/socket still checks all pinned original source bytes.
+Next run had 23 PASS /1 ERROR: absent owner file raised raw FileNotFoundError at
+transport guard rather than redacted adapter error; socket was never reached.
+Adapter now wraps all guard/HTTP errors in fixed Stop and regression explicitly
+asserts no TLS constructor called. Final 24 PASS. No failed test/evidence deleted.
+
+Evidence root
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1-activation-v2
+Final Python log: python-tests-final.log; PG log: postgres-controller-final.log.
+Final PG cluster: pg-0aef62680df945628ffdba29f1c8c773 (49checks, stopped.json).
+Flutter: format.log/analyze.log/test.log/web.log/flutter_results.json.
+Receipt/capsule contain hashes; run evidence and old source are never overwritten.
+
+Remaining limits / next bounded step
+No DEV metadata, Auth, migration apply, Progress fixture, Storage bucket/object,
+clock/TTL or device action in this task. Both Flutter write/read gates and media
+gateway/config remain disabled/null. Actual existing admin-key availability and
+scope, DEV policy-owner permission, current provider capabilities and source
+bypass audit must pass fresh preflight after separate owner start. Missing key
+or permission is a blocker, not authorization to change keys/roles or use a
+different credential. D1 success would only install DISABLED infrastructure;
+gateway deployment/photo behavior/native crash recovery and M3 acceptance remain
+separate work. This package is ready FOR OWNER REVIEW, not live authorization.

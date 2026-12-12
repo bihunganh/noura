@@ -1,0 +1,90 @@
+NOURA M3 — POLICY GUARD / CLASSIFIER v04 OFFLINE CONTRACT
+08/12/2026 Asia/Saigon — OFFLINE ONLY / NO DEPLOYMENT AUTHORITY
+
+Đã duyệt: sửa/review offline theo metadata discovery. Chưa duyệt: đọc DEV mới,
+Auth, nâng quyền, apply SQL, fixture/Storage/device. PH01–PH08 giữ nguyên.
+Không sửa bất kỳ classifier/guard/launcher/query/manifest/receipt/pin cũ nào.
+Code mới: tools/progress_runtime/d1_policy_guard_offline_v04.py.
+
+1. CƠ SỞ VÀ GIỚI HẠN BẰNG CHỨNG
+
+Discovery25f2b6b2-6bef-4e90-a0a9-358fed76bf05 đã chốt3readonly requests, classifier
+cũ UNVERIFIED. Metadata lịch sử17.11: registered policy_grants context=sighup,
+configuration file/pending_restart=false; session preload khai báo supautils;
+postgres coverage cả2Storage tables; version setting/value không công bố.
+13file run, supplemental sanitized observation và nguồn cũ bất biến.
+
+Đã đọc nguồn công khai, không gọi DEV, pin upstream supautils commit
+f5f96758c728d88a61d8eb6f860f966745ee49b9 (không coi là commit đã deploy trên DEV):
+https://github.com/supabase/supautils/blob/f5f96758c728d88a61d8eb6f860f966745ee49b9/src/supautils.c
+https://github.com/supabase/supautils/blob/f5f96758c728d88a61d8eb6f860f966745ee49b9/src/policy_grants.c
+https://github.com/supabase/supautils/blob/f5f96758c728d88a61d8eb6f860f966745ee49b9/README.md
+Nguồn C khai báo policy_grants là PGC_SIGHUP, có check/assign hook; README mô tả
+policy-only allowance và shared/session preload. Upstream hiện có version GUC
+cho PG17, khác dữ liệu DEV vừa thu. Vì vậy nguyên nhân DEV không công bố version
+vẫn CHƯA BIẾT; không đoán PG18, không điền version, không đổi preload/GUC.
+Nguồn tham chiếu thiết kế không là attestation binary/hook/commit đang chạy.
+
+2. PROFILE KHAI BÁO v04 — KHÔNG PHẢI KẾT QUẢ EXECUTION
+
+Profile mới PG17_REGISTERED_SIGHUP_POLICY_DECLARATION chỉ chấp nhận:
+- current_user/session_user/database đều postgres, server17.x; rolepostgres
+  không superuser, thuộc tính còn lại typed bool; không tạo principal/grant mới.
+- Hai target chính xác storage.objects/storage.buckets, owner hiện có
+  supabase_storage_admin, RLS=true, không unsafe client owner membership.
+  Native owner usage/member ghi nguyên, không ép true.
+- policy_grants có registered metadata context=sighup/source=configuration file,
+  pending_restart=false, JSON postgres list exact table names. Không wildcard,
+  duplicate JSON keys, duplicate table/setting hoặc scalar thay boolean.
+- Có declaration supautils trong session preload superuser/config file hoặc
+  shared preload postmaster/config file; không chấp nhận local/user preload
+  đơn lẻ, tên gần giống hay source client/session để tự chứng minh capability.
+- Version có thể vắng cho DECLARATION profile, nhưng phải ghi version_known=false
+  và deployed_commit_known=false. Nếu có version entry, vẫn phải internal và
+  khớp value; không chấp nhận GUC version giả context=user.
+
+Đủ coverage =>SUPPORTED_POLICY_DECLARATION_CANDIDATE; thiếu1table =>INCOMPLETE;
+không đạt schema/provenance/safety =>UNVERIFIED. MỌI đường ra luôn
+mutation_permitted=false, deployment_pass=false, actual_DDL_tested=false.
+Đây là đề xuất nhận diện metadata theo nguồn tham chiếu; không chứng minh đã
+thực hiện CREATE POLICY, không cấp quyền, không sửa kết quả UNVERIFIED cũ.
+
+3. GUARD COMPONENT
+
+Guard mới dùng observer/canonical catalog cũ, tách native_policy_owner_ok khỏi
+policy_declaration_supported. Native owner=false vẫn false, có marker không
+override. Storage RLS/client-role graph/canonical catalog/stage0 không bị bỏ qua.
+Guard kiểm đủ profile/status/typed flags, không nhận boolean candidate rời rạc
+hay claim execution giả; native ownership giữa hai observation phải khớp.
+Historical facts luôn bị chặn khỏi admission, kể cả mới vài giây; metadata raw
+cho test/future integration phải còn <=5phút, không đi trước clock quá30giây.
+Component luôn giữ blockers cho fresh namespace/config/full source-bypass audit,
+new reviewed live package và explicit owner start. Không có API authorize,
+network client, SQL apply, worker/key input hoặc gỡ gate. Không nối code mới vào
+runner v2 hay discovery đã khóa. Later D1 integration/package/start là việc riêng.
+
+4. ĐÁNH GIÁ OFFLINE TỪ BẰNG CHỨNG ĐÃ CHỐT
+
+CLI --check chỉ đọc sources/Git. --assess-frozen tạo độc quyền một JSON mới cố
+định PROGRESS_M3_D1_POLICY_GUARD_V04_ASSESSMENT_20261208.json, fsync, không overwrite.
+Đối chiếu13frozen run files, HMAC assessment/3receipts, request/package/claim
+bindings, query source và hashes supplemental observation. Đọc raw reply cũ
+KHÔNG khả thi vì không lưu raw GUC/policy strings. Bản mới chỉ phân loại facts
+đã sanitize và bind từ cùng reply, không dựng fake metadata rồi gọi đó là raw replay.
+
+Giữ source_run_id, timestamp, raw_metadata_sha/receipt_sha và provenance
+FROZEN_SANITIZED_OBSERVATION. Ghi cạnh nhau original_classifier_status=UNVERIFIED
+và classification mới; original_result_changed=false. Lưu chẩn đoán version
+unavailable, deployed commit unknown. Không đổi13file, assessment hay permit cũ.
+Local HMAC chỉ là integrity operator, không chữ ký Supabase. Kết quả lịch sử
+không là fresh preflight hoặc authorization. Giữ gate/read/config/media closed.
+
+5. KIỂM TRA / PHẠM VI
+
+Test synthetic positive/negative profiles, provenance/type/JSON attacks, partial
+coverage, guard safety/canonical/staleness/historical limits, old guard rejection,
+frozen evidence hash bindings và writer exclusive. Full Flutter regression theo
+AGENTS; không tạo test mới trên DEV hay cài/compile supautils.
+Report/receipt riêng chốt kết quả, hashes và giới hạn. Giữ694file nguồn/docs cũ,
+13discovery/20D1/102SR2 file và mọi pins/authorization đã tiêu thụ nguyên vẹn.
+M3 vẫn PARTIAL, không AC-P/S/native acceptance. Chưa có quyền deploy D1 mới.

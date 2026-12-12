@@ -1,0 +1,129 @@
+{
+  "status": "PARTIAL_C6_CORE_QA_FOUND_UNRESOLVED_COMMAND_NO_RECONFIRM_PATH",
+  "apk_sha256": "26a986b25fc2113219a85b87bf6d1c6d31cc6dd843658a8d0b7c95ef07ae0579",
+  "authority": "Latest user explicitly authorized remaining M3 local QA and necessary runtime scope expansion; no repeated scope approval required",
+  "plan": "docs/m3/PROGRESS_M3_C6_EXTENDED_QA_PLAN_20261211.json",
+  "phase": {
+    "id": "9b933a57-e7a8-489b-9b4a-b8db23fe6734",
+    "start_date": "2026-12-07",
+    "end_date": "2026-12-11",
+    "name": "M3-C6-EXT-20261211",
+    "version": 1
+  },
+  "metric_creation": [
+    {
+      "id": "67e584a1-fdff-4f21-ac76-239ee8ee6e85",
+      "metric_date": "2026-12-07",
+      "weight_kg": "70.00",
+      "waist_cm": "80.00",
+      "version": 1
+    },
+    {
+      "id": "988ae22f-a6b4-4a02-83df-b2d7b2356e8e",
+      "metric_date": "2026-12-11",
+      "weight_kg": "71.00",
+      "waist_cm": "79.00",
+      "version": 1
+    }
+  ],
+  "successful_edit": [
+    {
+      "id": "988ae22f-a6b4-4a02-83df-b2d7b2356e8e",
+      "metric_date": "2026-12-11",
+      "weight_kg": "71.50",
+      "waist_cm": "79.00",
+      "version": 2
+    }
+  ],
+  "final_backend": {
+    "sdk_gate": false,
+    "legacy_gate": false,
+    "retained": {
+      "state": "ready",
+      "sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+      "objects": 1,
+      "version": 3
+    },
+    "metrics": [
+      {
+        "id": "67e584a1-fdff-4f21-ac76-239ee8ee6e85",
+        "date": "2026-12-07",
+        "waist": 80,
+        "weight": 70,
+        "version": 1
+      },
+      {
+        "id": "988ae22f-a6b4-4a02-83df-b2d7b2356e8e",
+        "date": "2026-12-11",
+        "waist": 79,
+        "weight": 71.5,
+        "version": 2
+      }
+    ],
+    "pending_receipts": 0,
+    "prior_preview_expired": true
+  },
+  "safe_state": {
+    "installed_sha256": "26a986b25fc2113219a85b87bf6d1c6d31cc6dd843658a8d0b7c95ef07ae0579",
+    "journals": {
+      "pending_progress_commands": {
+        "rows": 1,
+        "integrity": "ok"
+      },
+      "pending_progress_photos": {
+        "rows": 0,
+        "integrity": "ok"
+      },
+      "pending_progress_photo_deletions": {
+        "rows": 0,
+        "integrity": "ok"
+      }
+    },
+    "budget": {
+      "_forwarded": "26",
+      "_logins": "0",
+      "_logouts": "0",
+      "_workStopped": "false"
+    },
+    "debugger_pause": "None",
+    "VM_forward": "Removed",
+    "C6_starts_total": 3,
+    "new_starts_this_slice": 0
+  },
+  "original_phase_metrics_readonly": true,
+  "photo_writes_this_slice": 0,
+  "gate_mutations_this_slice": 0,
+  "backend_DDL": false,
+  "R1_D2_replayed": false,
+  "manual_journal_edit": false,
+  "blind_retry": false,
+  "unknown_command": "0cf1b74e-39a3-4f7c-b2cb-96f798358dbd",
+  "unknown_target": "Original11Dec metric ID988ae22f-a6b4-4a02-83df-b2d7b2356e8e; expected_version2; desired71.00kg/79.00cm; expected_targetv3; current71.50kg/79.00cm/v2",
+  "unknown_result": "Confirm yielded generic ambiguous outcome; explicit lookup returnednot_found; no receipt found by scoped readonly metadata. Prior preview later expired. None of those observations authorizes deleting the pending row or generating a new key.",
+  "scope_limits": "No new photo saves, cancel/TTL, overlap, advanced Storage/quota/race or in-flight replacement Android cases completed in this slice. Do not mark original18complete.",
+  "blocker": "C6 ordinary prepare refuses any unresolved command, while reconcile only looks up. A request whose result is not found can strand further saves; no explicit renewed original-command confirmation path exists.",
+  "next": "Local C7 adds user-triggered lookup+fresh identical preview, then second explicit confirmation of SAME durable key/envelope/expectedTarget, preserving owner/session/CAS/idempotency and applied-only retirement. No backend change; exact new APK binding still required.",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c6-extended-runtime",
+  "evidence_sha256": {
+    "ambiguous-command.json": "e06a4f82cea51018cc8576adcbb82c5da656bdb3c8242d0f1b5fc88755b60e48",
+    "ambiguous-noura_pending_progress_v1.db": "f0c6c3b139a31c215a3cdba1f12e1c19d6a782ed38ed6ac2717688a08ffab67c",
+    "authority-plan.json": "f54690f2a229fc69e4da7e271389283f23772194f7979bfa2a2ef3a229742ddf",
+    "extended_edit_71_5.json": "2cd61040fa009de961beeb3014feb1bbccca709d63eb1c45593d89ffb3b53244",
+    "extended_final_backend.json": "0f82e07db05716b5d9da3962ee598eb223efdfe1e904b14cac6ebcc10210abb0",
+    "extended_metrics_created.json": "582fad348852311fd4e397d027d8b451ffd47d0b312ade2b80686e167428e20e",
+    "extended_metrics_final.json": "dde7adc631c5e5ae28eccc196b15a69667d761ec97489a4882de50e47bf59ed8",
+    "extended_pending_metadata.json": "67db709bdcc54456326b71179c88912cace6658c0475bdd531c807f62d277fd7",
+    "extended_phase_created.json": "d214e218f796fa95bbf1ab94f50f3ce0ebda0049539e7d39bec78a1b1ddfb169",
+    "extended_preconfirm.json": "e0a2dc307219beb85694649f7eb437fa7f3b17ddf760694b6cc20eba9168e31e",
+    "extended_preflight.json": "73bed8fad84da2b71c555a2c5987344072da7fb5145cbe66b62eaea16668cd33",
+    "final-noura_pending_progress_photos_v1.db": "8542b7b245a1471699cdc987bc9fcbe7ce8cd5db2ca04f72becbd1d7f5346fb5",
+    "final-noura_pending_progress_photo_deletions_v1.db": "5aa8a8f4e1fbb2f9f62a4adaca8ccd49f08f24815339a4a299f6f869b18f67ba",
+    "final-noura_pending_progress_v1.db": "f0c6c3b139a31c215a3cdba1f12e1c19d6a782ed38ed6ac2717688a08ffab67c",
+    "final-safe-state.json": "727aaf83d6a855808799c07eaaa321ce166c924887e829ded87ec6e0bf2465dd",
+    "local-related-tests.log": "b6ff1352a7b801eb4e84bf6cb9cf2ea552af3f2fc89ddeda8e08987aae9573ab",
+    "lookup-notfound-ui.png": "a54ef8e6c572dafd3bd30cb3e190dca0f32ce5c6a5b123e81bde98e6ad9b8e9e",
+    "new-phase-empty-range.png": "5adcc952844aa26be25b5b346904c8384859e5f24537e64a7ad61e81f9ebf5bc"
+  },
+  "cost_increment_vnd": 0,
+  "full_M3_acceptance": false
+}

@@ -1,0 +1,64 @@
+NOURA D1v07 RETRY1 — RUNBOOK ĐỂ REVIEW, KHÔNG CHẠY HIỆN TẠI — 09/12/2026
+
+1. ĐỌC VÀ DUYỆT CONCRETE PACKET
+Xem PROGRESS_M3_D1_V07_RETRY1_OPERATIONS_MANIFEST_20261209.json vàPREPARED_PACKAGE.
+Manifest ghi đầy đủ20slot/order/tool/argumentSHA,original/guardedSQLSHA,bucketbody,
+timing,credentialpolicy,failure/postflight/retained-data. Owner cần duyệt exact
+package+manifest vàchấpnhận guarded runtime permission attempt chưa pre-proven,
+khôngnângquyền. ChưaDBtestguard/APIjournal; lỗi cóthể khiến lượtpartial.
+Chốt M2idle đến hếtPOST. Duyệt chuẩn bị hiện tại không phải duyệtstart.
+
+2. SAU KHI CÓ DUYỆT START MỚI, KIỂM ADMISSION LOCAL
+Kiểmsha/branch/HEAD/index vàscopedtools schema/binding; khôngDEV probe bổsung.
+Operator chỉ lúcđó ghiactualexternalownergrant mới theo template: đúngpackage/
+manifest/IDs/target,tất cảbooleanapproval cụthể true,statement/issued/expires mới,
+đúngcredentialpolicy. Không chỉnhsource/pins/template đểcấpquyền; grant immutable
+sauinputclaim. Trùngfile/root/claim phảiSTOP,khôngreset. Bộchuẩnbị này chưa có
+actualgrant vàkhông tạo cácplannedroots.
+Các entrypoint chỉ được dùng sauduyệt:
+  python tools/progress_runtime/d1_launcher_v07_retry1.py --check
+  python tools/progress_runtime/d1_launcher_v07_retry1.py --prepare-input
+  python tools/progress_runtime/d1_launcher_v07_retry1.py --open-console
+Từnay tới duỵệt chỉ --check là thao tác localkhôngeffect; không gọi2mode sau.
+
+3. NHẬP KÍN VÀ CONTROLLER
+Privateconsole mởđúngwrapper/pinnedexe/parentticks; chờactualhiddenprompt.
+Prompt1 Existing Management PAT: sbp_ đầyđủ,noura-dev only,2configREAD.
+Prompt2 Existing DEV Storage server key: sb_secret_ củađúngproject.
+Không dán chat/screenshot/transcript/commandhistory. Khôngcreate/rotate/elevate
+key hoặcOAuth; nếu không đúngscope thìdừng vàbáo,không tựsửa.
+WorkerREADY không gọiDEV. Operator mở persistent key-free binaryframe controller:
+  python tools/progress_runtime/d1_controller_v07_retry1.py --serve
+READY -> BEGIN/BIND chỉmetadata local; sauđóREQUEST/ACCEPT choMCP hoặcHTTP cho
+fixedprivateworker. Không dùngCLI bìnhthường từngslot đểbắtđầu lạicontroller.
+MCPlarge:ACCEPT_BEGIN(slot,total_bytes,sha256),ACCEPT_CHUNK(requestsha,seq,data_b64),
+ACCEPT_END(requestsha);32KiB chunks,2MiBtotal. Không ghi rawresult radisk; cùng
+1response đượcchiaRAM khônglàSQLreplay. InlineACCEPT choresponse nhỏvẫnđược.
+
+4. CHẠY ĐÚNG20SLOT TỐI ĐA
+1PROJECT_PRE,2NAMESPACE_PRE,3AUDIT_PRE. Metadata mới nằm trongbudget,khôngAuth.
+Reviewinventory thực tế sau3, trước4,đúngidentity/digest/finding; khôngbless tựđộng.
+4REST_CONFIG_PRE,5STORAGE_CONFIG_PRE,6BUCKET_PRE(404),7NAMESPACE_READY,8AUDIT_READY.
+9APPLY_DENY dùngguardedpayload mới. DBpermission/error/unknown:khôngretry/elevate,
+chuyểnPOST. Nếu9thànhcông:10AUDIT_DENY;11APPLY_RPC;12AUDIT_RPC;
+13BUCKET_CREATE(privateempty);14BUCKET_VERIFY.
+15AUDIT_POST,16NAMESPACE_POST,17REST_CONFIG_POST,18STORAGE_CONFIG_POST,
+19BUCKET_POST,20PROJECT_POST,FINALIZE.
+Onlysupabase_noura_scoped choMCP: get_project(id),execute_sql(project_id,query),
+apply_migration(project_id,name,query) đãhash. Khôngbroadconnector/SQLfallback.
+Bucketbody exactmanifest,khôngupsert/object/ACLscope khác. Thứtự/gates khôngskip
+để ghi. Source/caps/ready thayđổi hoặc lỗi thìdừngnormal,giữhistory.
+
+5. POSTFLIGHT VÀ BÀN GIAO
+SauPROJECT_PRE intent,lỗi/unknown cầnPOST15–20 chưagửi; mỗi1lần. Khôngrefetch
+đểđẹp kếtquả. WorkerHTTP cònpermit/lifetime thìcleanup reads,khôngrecollectkey.
+Hếtlifetime hoặcworkerđãthoát: chỉMCPPOST,báophầnHTTPSunavailable. Packetđãseal
+trướcmấtACK đượcreadbacklocal theođúngbinding,khônggửilại HTTP.
+FINALIZE chỉ sauPROJECT_POST vàlưuassessment: full20stage0/1/2/3+namespace34+
+config/invariants mới đủboundeddeploymentPASS,khôngnghiệmthuM3/native.
+Ghiworkerexitproof; nếuunconfirmed thìbáo riêng. Chỉđóngconsole khiworkerxong,
+xácminhPID+exactstartticks+exe củareceipt; khôngkilltheotên hoặcpidkhôngđốichiếu.
+Giữmọifile/receipt/claim,khôngcleanup/droptable/deletebucket hayfixturebổsung.
+Chuyểnsanitzedresult+postflight vềCodex,khôngrawkey/audit. GateFlutter luônđóng.
+
+Hiệntrạng:PREPARED_PENDING_OWNER_REVIEW,0realkey/DEV/Auth/SQL/Storage/fixture/object.

@@ -1,0 +1,125 @@
+NOURA D1v06 — RUNBOOK CHUẨN BỊ ĐỂ OWNER DUYỆT — 08/12/2026
+
+TRẠNG THÁI / PHẠM VI
+Chỉ chuẩn bị offline. Các lệnh dưới đây là quy trình tương lai, CHƯA chạy thật.
+Gói không chứa grant start thực tế. Không dùng lời duyệt D1v05 hoặc RETRY2 để
+chạy D1v06. Không nhập key, mở terminal thật hay đọc DEV ở lượt chuẩn bị này.
+M3 PARTIAL; Progress read/write/config/media gates vẫn đóng. D1 PASS chỉ là
+hạ tầng disabled, không phải nghiệm thu M3, ảnh riêng tư hoặc Android.
+
+Checkout: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Target kỳ vọng noura-dev / wuhxwgbhioooibquvbrt / ap-southeast-1 / ACTIVE_HEALTHY;
+chưa quan sát metadata mới. Manifest: PROGRESS_M3_D1_V06_OPERATIONS_MANIFEST_20261208.json.
+Package: PROGRESS_M3_D1_V06_PREPARED_PACKAGE_20261208.json; SHA cuối trong receipt.
+Input ID c21a3a00-dc39-48ef-91c4-c5dbe6d52633.
+Run ID 6307c157-7329-48c7-9102-4b720d6dcac0.
+Không reuse/reset/xóa claim, permit, receipt hay evidence cũ.
+
+ĐIỀU KIỆN START TƯƠNG LAI
+Owner duyệt exact package/manifest và tối đa20 request, key policy, timing/failure
+policy, xác nhận M2 idle và giữ idle đến hết postflight. Nếu source drift thì dừng;
+không tự repin, restore hoặc thay grant dưới cùng IDs. Git index phải giữ nguyên.
+Không xin thêm quyền ngầm từ replanning/deadline. Không nâng quyền/create/revoke key.
+PAT existing, project-only noura-dev: Data API config Read + Storage config Read,
+không Write/secret-read; Storage existing sb_secret_ đúng DEV. Owner tự đối chiếu
+scope tại dashboard; định dạng local/owner attestation không chứng minh provider
+permission. Không probe hoặc đọc DEV ngoài20slots để xác minh token.
+Public refs: https://supabase.com/docs/reference/api/v1-get-postgrest-service-config
+https://supabase.com/docs/reference/api/v1-get-storage-config
+https://supabase.com/docs/guides/platform/personal-access-tokens
+
+SAU KHI CÓ DUYỆT MỚI, KHÔNG THỰC HIỆN TẠI LƯỢT CHUẨN BỊ
+1. Chạy local source-check, đối chiếu receipt,832pins và100externalfiles/Git.
+   Python C:/Python314/python.exe; source-check:
+   tools/progress_runtime/d1_launcher_v06.py --check
+   Không có backend call ở bước này. Kiểm planned real paths đều chưa tồn tại.
+2. Ghi external grant đúng17fields từ template sau khi owner thực sự duyệt;
+   exact packageSHA/manifestSHA/target/IDs/credentialpolicy, timestamp UTC hiện tại,
+   input expiry <=issued+3600s. Template false/null không dùng để chạy được.
+   Không đổi template đóng băng; actual grant ngoài checkout tại:
+   %LOCALAPPDATA%/NouraAI/validation/m3-d1-v06-authorizations/input-<inputID>.json
+3. --prepare-input tạo input claim/control caps DPAPI exclusive, chưa backend.
+   --open-console ghi signed launch intent; PS helper claim spawn exclusive trước
+   Start-Process. Chỉ PID/start/executable helper được capture; không capture,
+   redirect, tee, transcript private child. Worker kiểm parent PID +signed receipt,
+   giữ kernel parent handle. Đây không phải độc lập đo executable image của parent.
+4. Chờ ACTUAL 'Existing Management PAT (hidden)' prompt rồi mới paste; sau đó
+   'Existing DEV Storage server key (hidden)'. Không dán khi PowerShell còn bootstrap.
+   Không gửi key trong chat/argv/env/file/IPC. Chỉ worker giữ key trong RAM.
+   GetPassWarning dừng, không echo fallback. READY chỉ định dạng local; chưa DEV/Auth.
+5. Khởi động MỘT process key-free:
+   C:/Python314/python.exe tools/progress_runtime/d1_controller_v06.py --serve
+   qua pipe nhị phân, không qua terminal người dùng. Cold proof trước OPEN/READY.
+   Process giữ nguyên đến FINALIZE; không spawn CLI lạnh cho mỗi slot. Default
+   không --serve chỉ in plan. Controller không tự BEGIN/gọi MCP/HTTP/start/retry.
+   Controller start intent exclusive; mất process không restart dưới cùng IDs.
+6. Protocol: mỗi message 4byte unsigned big-endian byte length, sau đó UTF-8 JSON,
+   tối đa2097152bytes. Đọc đủ4byte và đủpayload; stdout chỉ frame, stderr sanitized.
+   Các action: READY; BEGIN; REQUEST(slot); ACCEPT(slot,reply); HTTP(slot);
+   REVIEW_AUDIT(review); UNKNOWN(slot); FINALIZE. Không credential fields/LOGIN/
+   route tùy ý. BEGIN lấy freshREADY <=30s, derive permit +BIND/ACK; chưa backend.
+   REQUEST chỉ MCPslots, trả tool/arguments/request binding; agent gọi đúng tool
+   một lần, rồi ACCEPT original provider reply trong RAM. Không ghi rawreply ra log.
+   HTTP chỉ fixed slots, key stays private. Chỉ lưu allowlisted sanitized summaries.
+   UNKNOWN đánh dấu kết quả chưa biết, không biến reservation thành remote proof.
+7. Sau BEGIN chạy slots đúng bảng; metadata mới ở1–3, KHÔNG đọc DEV trướcinput.
+   Sau AUDIT_PRE phải review actual privileged function/ownership/ACL/search_path/
+   policy source theo Broker.review schema và frozen blueprint, lưu review-bound
+   metadata trước4. Không chỉ nhìn native ownership flag; không đặt flag thànhtrue.
+   Namespace34 và stableSHA phải khớp; dữ liệu/key cũ giữ nguyên. Mọi guard mới kiểm
+   lại source SHA/inventory/Git +grant/claim/HMAC/expiry, không cache authority.
+
+BẢNG20REQUEST, KHÔNG CÓ SLOT ẨN / RETRY
+01 PROJECT_PRE         MCP get_project (read)
+02 NAMESPACE_PRE       MCP execute_sql namespace READONLY
+03 AUDIT_PRE           MCP execute_sql source/capability READONLY
+   REVIEW_AUDIT local source review; không thêm backend request
+04 REST_CONFIG_PRE     private HTTPS GET config
+05 STORAGE_CONFIG_PRE  private HTTPS GET config
+06 BUCKET_PRE          private HTTPS GET fixed bucket
+07 NAMESPACE_READY     MCP execute_sql namespace READONLY
+08 AUDIT_READY         MCP execute_sql source/capability READONLY
+09 APPLY_DENY          MCP apply_migration pinned storage-deny SQL
+10 AUDIT_DENY          MCP execute_sql audit READONLY
+11 APPLY_RPC           MCP apply_migration pinned media-grants SQL
+12 AUDIT_RPC           MCP execute_sql audit READONLY
+13 BUCKET_CREATE       private HTTPS POST progress-private only
+14 BUCKET_VERIFY       private HTTPS GET fixed bucket
+15 AUDIT_POST          MCP execute_sql audit READONLY
+16 NAMESPACE_POST      MCP execute_sql namespace READONLY
+17 REST_CONFIG_POST    private HTTPS GET config
+18 STORAGE_CONFIG_POST private HTTPS GET config
+19 BUCKET_POST         private HTTPS GET fixed bucket
+20 PROJECT_POST        MCP get_project (read)
+Exact arguments SHA256, SQL SHA256 và order nằm trong manifest; broker kiểm trước
+dispatch.17reads +2SQL +1bucket;0Auth/fixture/object/key/elevation, retry0.
+Bucket private/public=false, JPEG-only,5242880bytes,STANDARD,versioning DISABLED,
+chỉ tạo rỗng. Không upload/list object/cleanup/change clock hoặc TTL.
+SQL giữ hai proposal đã pin, migration names vẫn v03, không thay đổi schema source.
+
+TIMING / FAILURE / POSTFLIGHT
+Input <=3600s; READY<=30s; execution<=1800s và không quá inputexpiry; PRE<=300s.
+RPC receive30s, HTTP socket15s giữ nguyên. Không gia hạn clock/TTL/timeout.
+Một full source pass trướcTLS và một sauHTTP, fresh authority trướcdispatch;
+durable sanitized sealed outcome trướcACK. ACK mất: chỉ local verified readback
+đúngrequest, không resend, không xóa rejection/missing/invalid outcome.
+Trước backend intent: best-effort close owned worker, ghi exitmetadata, giữ claim.
+Sau dispatch/unknown: stop normal, chỉ còn POST15–20 chưa tiêu thụ; không retry
+SQL/bucket, không suy missingreceipt là nonapplication, không compensating cleanup.
+Controller còn: dùng HTTP/REQUEST/ACCEPT cho POST còn lại. Controller mất: transient
+d1_deployment_v06.py chỉ hỗ trợ POST recovery --request/--accept/--http đúngslot;
+normal BEGIN/REVIEW/REQUEST/ACCEPT/HTTP qua transient CLI bị chặn. Không restart
+controller/privateworker hay thu key lại. Worker có thể giữ cho POST trong lease.
+Worker/lease mất: MCP POST only; HTTPS POST ghi unavailable, không coi fullPASS.
+Finalize sau PROJECT_POST receipt hoặc accepted unavailable markers đúngguard;
+assessment partial/unknown phải giữ nguyên. Chốt sanitized result, executed-vs-
+reserved counts,source/namespace/config parity, rồi local CLOSE +held-handle exit.
+Không giả CLOSED khi chỉ requestCLOSE; close status và assessment tách riêng.
+
+LIMITS CỦA OFFLINE REVIEW
+Actual private-worker/persistent-controller processes và source verifier đã thử
+bằng MCP/TLS giả trong root tạm có rào loopback. PS script chỉ AST-parse và mocked
+spawn, chưa chạy console GUI/real credentials/provider/native. Thời gian fakeTLS
+không là SLA live. Changelog công khai không yêu cầu nâng dependency/toolchain.
+Không actual grant/inputclaim/consoleintent/executionpermit hay DEV call từ gói này.

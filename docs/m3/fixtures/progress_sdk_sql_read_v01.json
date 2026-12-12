@@ -1,0 +1,79 @@
+{
+  "status": "SYNTHETIC_PG17_NOT_LIVE_AUTH",
+  "source_file_sha256": "9cedb567a0e0343e41b52b16221e7e5eedcaab109a137679de68694b94475a55",
+  "api_sql_sha256": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+  "body": {
+    "context": {
+      "calendar": {
+        "today": "2026-12-06",
+        "issued_at": "2026-12-06T10:43:51.611429+00:00",
+        "valid_until": "2026-12-06T10:48:51+00:00"
+      },
+      "timezone": "UTC",
+      "preference_version": 2
+    },
+    "snapshot": {
+      "to": "2100-12-31",
+      "from": "1900-01-01",
+      "phases": [
+        {
+          "id": "19270d78-2de6-44c6-a8fa-e3e91724aff9",
+          "name": "Phase A",
+          "note": "",
+          "deleted": false,
+          "version": 4,
+          "end_date": "2026-12-12",
+          "owner_id": "00000000-0000-0000-0000-000000000001",
+          "objective": "Tracking",
+          "start_date": "2026-12-01"
+        },
+        {
+          "id": "00698465-016f-4363-b355-f3e6cb1209e7",
+          "name": "Phase A",
+          "note": "",
+          "deleted": false,
+          "version": 1,
+          "end_date": "2026-12-20",
+          "owner_id": "00000000-0000-0000-0000-000000000001",
+          "objective": "Tracking",
+          "start_date": "2026-12-13"
+        },
+        {
+          "id": "3295e0d1-d1ae-42df-87e0-ab9a777495d8",
+          "name": "Phase A",
+          "note": "",
+          "deleted": false,
+          "version": 1,
+          "end_date": "2027-01-20",
+          "owner_id": "00000000-0000-0000-0000-000000000001",
+          "objective": "Tracking",
+          "start_date": "2027-01-12"
+        }
+      ],
+      "photos": [],
+      "metrics": [
+        {
+          "id": "6a49ec47-bad2-4bc8-9041-ebac32907559",
+          "date": "1900-01-01",
+          "deleted": false,
+          "version": 1,
+          "owner_id": "00000000-0000-0000-0000-000000000001",
+          "waist_cm": null,
+          "weight_kg": "70.00",
+          "timezone_snapshot": "Asia/Ho_Chi_Minh"
+        },
+        {
+          "id": "0fba5f5c-6524-41b7-969e-2b55631c24b9",
+          "date": "2026-12-06",
+          "deleted": false,
+          "version": 10,
+          "owner_id": "00000000-0000-0000-0000-000000000001",
+          "waist_cm": "76.00",
+          "weight_kg": "74.00",
+          "timezone_snapshot": "Asia/Ho_Chi_Minh"
+        }
+      ],
+      "revision": "a98987877930edddebb51ddbc9d5f09d9c27bffa4bd05cc7179ab4287fee1949"
+    }
+  }
+}

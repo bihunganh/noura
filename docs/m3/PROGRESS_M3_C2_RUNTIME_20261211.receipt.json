@@ -1,0 +1,74 @@
+{
+  "status": "PARTIAL_NATIVE_PHASE_METRICS_PASS_PHOTO_NORMALIZATION_FAIL",
+  "apk_sha256": "732b54c5716b8a1819fd6913dbe2cb487f4cd51e5f1685243cf6c39836d42982",
+  "device": "Pixel_7 emulator-5554",
+  "login_A": "PASS_REAL_ANDROID",
+  "actor_binding": "A",
+  "local_preview_zero_phase_rows": true,
+  "phase": {
+    "id": "6d22a622-6f18-4e4a-916c-42de52b33c3e",
+    "range": [
+      "2026-11-29",
+      "2026-12-05"
+    ],
+    "version": 1
+  },
+  "metrics": [
+    {
+      "id": "5e35ec83-4c52-49e9-8ef7-9cd78eaf2adc",
+      "date": "2026-11-29",
+      "weight": 70,
+      "waist": 80,
+      "version": 1
+    },
+    {
+      "id": "e7d151bc-ec58-4f61-9741-1d2a2ec2ba13",
+      "date": "2026-12-05",
+      "weight": 71,
+      "waist": 79,
+      "version": 1
+    }
+  ],
+  "comparison": {
+    "weight_delta": 1,
+    "waist_delta": -1,
+    "android_display": "PASS"
+  },
+  "reopen": "PASS_RESTORED_SESSION_AND_PERSISTED_PHASE_METRICS",
+  "photos": "FAIL_LOCAL_NORMALIZER_BEFORE_UPLOAD",
+  "photo_diagnosis": [
+    "Android encoder emits APP2 marker226 length472 rejected by strict descriptor",
+    "Platform buffers are read-only; cleanup fillRange throws UnsupportedError"
+  ],
+  "sdk_gate_opened_and_closed": true,
+  "gate_method": "Existing authenticated noura-dev Dashboard SQL Editor, exact bounded DML only; scoped execute_sql refused read-only transaction",
+  "gate_sql_tab": "https://supabase.com/dashboard/project/wuhxwgbhioooibquvbrt/sql/7a87f4c9-07ed-4eb1-821e-e439ba68a366",
+  "final_sdk_gate": false,
+  "final_legacy_gate": false,
+  "uploaded_photos": 0,
+  "fixture_objects": 0,
+  "account_B_android": "NOT_RUN",
+  "offline_double_tap_android": "NOT_RUN",
+  "full_18_case_acceptance": false,
+  "c3_fix": "Prepared locally, pending full checks/build/new SHA runtime approval",
+  "evidence": {
+    "catalog-comparison.json": "124146cc3514614b71f3ee0bcb0db6d28dbc1c73dd4a71380ac8ecf977f6503a",
+    "catalog-preflight.json": "1eb8984caaad18f8b687fb942021162ec3709a5e2e4b374215a8681c151e3afa",
+    "device-fixtures.json": "5df54ef79b5fe0128f8efae816ef4be386c9ef6ddc542591ba8d151ee519e01a",
+    "gate-open.json": "bed6ef80d52c2ed025c6e859126664e514623fa296ee158cd55f91b4cb3b4db6",
+    "launch.png": "120638c9235802aa7a55b784e644c5fbe08a813155a09c6c619bc56bd0498215",
+    "metrics-comparison.png": "f88f3e59122a0fb3b3b1ab2678f2d548a88916d2e97e7cc35baad3c50cf55742",
+    "owner-approval.json": "7e54d8e2be608de88b335297d9011680501029e23bd043fe1424ddb61e752937",
+    "phase-corrected.png": "aa467dbe16da538069bf61f8debec28b655db8e3339c55fb3b3f43a2303bab1d",
+    "phase-form.png": "f0a38932cac7038512921c9dcec2891888762df296d6c0365165ad0ed82a6a1f",
+    "phase-local-preview.png": "581496dd2b07229a7fc10a8a11e4cf688a939700c385fb83e28aa0d53d1718d0",
+    "photo-exceptions.json": "c1fed820f7b332698bc32023c7c75a2e9933d44a1b04ee5b9000f085949e5cf7",
+    "photo-marker-diagnostic.json": "e14d591cd94df4c7ca81b72a7ea5ac8e9652bb19dd072e388a53f8b5c7fa4413",
+    "picker.png": "9dd3dcce3e9a0064bd5fc15fede558fffa16d2dac80e472c8ed8704b37cbe34b",
+    "post-slice-backend.json": "b97d07cde8c7c9bcbee1be9a543b7cc9ef4a76e18952925001a4574fbadfe34c",
+    "reopened-data.png": "6acf39768032c4bc3b3cea865f31f75de8378e22a5af821bfe2201ed695ddaac",
+    "signed-in.png": "4955714237c059175b17b88cc74c1a677209ed2467ec22c51f35e83e3887d545",
+    "top.png": "2dc64301eaa84717c540be0676ad736a6aacfb18c7fec3dc985739d7ac123754",
+    "welcome.png": "55ab3a626cf15f56207bd157a0428036cb9e6e9a6e52261a1d83abdaf0a46fae"
+  }
+}

@@ -1,0 +1,76 @@
+NOURA M3 — FIRST R0 LAUNCH FAILURE / OFFLINE REPAIR — 06/12/2026
+STATUS: PREAUTH_PLATFORM_BOOTSTRAP_FAILED / REPAIR_OFFLINE / R0_NOT_PASS.
+Failed run: ae13db9f-c564-40df-b325-4a4b504e13fb.
+Parent claim retained; no automatic Auth retry, claim deletion or key reuse.
+
+Observed failed attempt
+claim.json exists, claimed_at2026-12-06T15:37:28.267680Z, SHA256:
+0300fb252330bbede24febb3e13c7a47964452a265946faf202eb56078d8001e
+Original manifest SHA808b8da7958ac9b60a12dca6ced568376ea568e896f31b8b103c68fb8e83cdac
+launcher-status child_exit1; started.json/result.json absent.
+Auth client creation is strictly after exclusive Dart entry marker. No marker
+means the protected entry did not reach SDK Auth; no password-validity/JWT claim.
+Raw child output was intentionally discarded, not recovered or fabricated.
+
+Root cause and independent reproduction
+Exact Flutter command with original child_environment({}), no live opt-in and no
+credentials, exits1 with '%PROGRAMFILES(X86)% environment variable not found.'
+The allowlist omitted required non-secret Windows installation-path variables.
+This is a launcher defect, not an observed invalid_credentials result.
+Source/failed manifest archived before edits. Original run evidence immutable.
+
+Repair
+tools/progress_runtime/r0_runner.py now forwards required Windows platform paths/
+architecture/system identity, still excludes secret/admin/proxy/M2 opt-in env.
+Adds real check_bootstrap with same command and sanitized env, LIVE entry MUST
+SKIP, no credentials. This runs BEFORE hidden prompts and one-shot claim.
+Explicit --check-bootstrap supports offline proof. Child startup faults fail
+before collecting credentials or claiming an attempt.
+New live_permitted=true requirement; offline repair/candidate manifests false.
+Scope filename validation only original fixed filename or numbered RETRY version,
+still exact DEV/A/B/range/cases/budgets/source-pin checks, no path traversal.
+No Dart/app/SDK/SQL/source change, dependency upgrade or device operation.
+
+Validation
+Repaired exact scrubbed child command exit0, live entry reports All tests skipped.
+23Python tests PASS: Windows env forwarding/case normalization plus secret/opt-in
+scrubbing, bootstrap no opt-in, failure before prompt/claim, offline-only package
+refusal, existing scope/budget/marker/redaction/finalizer checks.
+One intermediate test used mixed-case os.environ key on Windows; corrected the
+assertion to normalized keys, not production policy.
+Existing12Dart loopback tests and fresh full regression: sibling receipt.
+No real credential is used in bootstrap/unit/mocked-launcher tests.
+Original6local PG checks are historical, not re-counted as a fresh repair run.
+
+Real admin metadata postflight (read-only)
+Fresh get_project + pinned metadata SELECT captured after child exit.
+Packed and validated BEFORE modifying source pins: exact expected schema,
+migration list, approved A/B user/profile flags and all12owner/table counts0;
+Storage0. No auth.sessions inventory/settings read or account cleanup attempted.
+Metadata unchanged is NOT R10/JWT PASS: result.json and real HTTP evidence absent.
+All28original runtime cases remain NOT_RUN; R07-R09/W1 remain deferred.
+
+One-shot disposition and reviewable successor
+Old manifest/file/claim are preserved. Old default package source pins now reject
+modified launcher intentionally; never rewrite original claimed source binding.
+PROGRESS_M3_R0_RUNNER_REPAIR_20261206.json is offline-only validation for old run.
+PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY1.json and
+PROGRESS_M3_R0_RUNNER_RETRY1_20261206.json propose a fresh run:
+29461d9c-30af-4d41-bebc-f66b2147c2d3, two fresh LOOKUP-only keys, same accounts/
+7cases/6Auth+33REST/no fixture/Storage/gates closed. live_permitted=false and
+retry_auth_start_approved=false; no new terminal or real attempt started.
+Existing account/session-risk consent persists; only fresh-attempt start awaits
+owner direction. Do not restore old input from memory/env/cache; future input
+must be local hidden prompts. Need new metadata and M2 idle at actual next start.
+No need to reapprove the existing pair/business rules, no permission for W1.
+
+Source preservation / limits
+Only two launcher/Python-test files plus four progress docs changed; new repair/
+candidate/report/receipt artifacts. Source baseline701files preserved except
+those6intentional edits. Old claim bytes and old manifest remain exact.
+No Git stage/commit/push, original repo/backup/app/private credential access,
+new Auth/REST attempt, fixture writes, Storage or gate activation.
+This is author self-review, no non-author review/agent.
+Evidence folder:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-r0-exit1-1796571571577
+Root cause logs, pre/post evidence, old source copies, final tests/hashes in receipt.

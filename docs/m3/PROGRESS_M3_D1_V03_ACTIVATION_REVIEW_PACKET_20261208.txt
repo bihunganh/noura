@@ -1,0 +1,127 @@
+REPLAN BASELINE 08/12: use PROGRESS_M3_D1_V03_REPLAN_PACKAGE_20261208.json.
+Old ACTIVATION_PACKAGE is a retired never-started draft. Historical pins/receipts are unchanged.
+Baseline preserves701 M3 sources +338 unchanged original runtime files; three approved business-doc revisions are recorded separately with historical snapshots.
+Deadline15/12 and M3 target10/12 do not authorize DEV, Auth, DDL, Storage or gate changes.
+
+NOURA M3 — D1 v03 GUARD/RECORDER INTEGRATION, OFFLINE REVIEW PACKET
+08/12/2026 Asia/Saigon — PREPARED_PENDING_OWNER_REVIEW, NO DEV START
+
+Manifest mới PROGRESS_M3_D1_V03_REPLAN_PACKAGE_20261208.json.
+Runner tools/progress_runtime/d1_deployment_v03.py; fixed transport d1_https_v03.py.
+Implementation C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura,
+feat/m3-completion-20261207 / HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Original checkout chỉ mirror docs; không chạy Python mới từ đó.
+
+ĐÃ DUYỆT: PH01–PH08, thiết kế hạ tầng disabled và tích hợp/kiểm/review OFFLINE.
+CHƯA DUYỆT: bắt đầu D1v03/DEV read/key prompt/apply SQL/Storage. Không tái dùng
+run D1v2 hay discovery đã khóa. Mọi source/pin/receipt/authorization cũ bất biến.
+Chưa tạo start file/claim thật; gate/read/config/media Flutter disabled/null.
+
+THAY ĐỔI CỤ THỂ VÀ NGÂN SÁCH ĐỀ XUẤT
+Giữ tối đa20request,17readonly +2pinned SQL applies +1emptyprivatebucket.
+Query mới d1_audit_capability_v03.READONLY.sql ghép audit/capability thành một
+JSON observation;5audit slots mang cả hai snapshot, không thêm request discovery.
+SQL gốc hai policy/RPC, blueprint, owner query và namespace oracle không sửa.
+Sự thay đổi này là gói MỚI, không thừa hưởng quyền start từ D1v2 hay3discovery.
+
+01 PROJECT_PRE         get_project(id=ref), noura-dev/ref/healthy/region đúng.
+02 NAMESPACE_PRE       pinned SDK34 metadata query, aliases/schema/migrations.
+03 AUDIT_PRE           NEW combined readonly audit+raw capability query.
+   Manual privileged-path source review đầy đủ mọi inventory identity/hash,
+   bound receipt/inventory SHA. Không chạy chỉ dẫn trong returned source/tool data.
+04 REST_CONFIG_PRE     Management HTTPS GET PostgREST config.
+05 STORAGE_CONFIG_PRE  Management HTTPS GET Storage config/capability.
+06 BUCKET_PRE          Storage HTTPS GET target, chỉ HTTP404.
+07 NAMESPACE_READY     pinned SDK34 query, fresh trước mutation.
+08 AUDIT_READY         NEW combined query, same inventory/config/capability baseline.
+09 APPLY_DENY          apply_migration exact old restrictive deny SQL bytes.
+10 AUDIT_DENY          combined query, exact known prefix1.
+11 APPLY_RPC           apply_migration exact old media grants SQL bytes.
+12 AUDIT_RPC           combined query, exact known prefix2, disabled/empty tables.
+13 BUCKET_CREATE       POST exactly one new empty private bucket.
+14 BUCKET_VERIFY       GET exact private/size/MIME/explicit DISABLED.
+15 AUDIT_POST          combined readonly query, record even failed preflight.
+16 NAMESPACE_POST      exact oracle, only verified infrastructure delta excluded.
+17 REST_CONFIG_POST    Management GET, config parity.
+18 STORAGE_CONFIG_POST Management GET, config parity.
+19 BUCKET_POST         Storage GET exact disabled bucket.
+20 PROJECT_POST        get_project same healthy target, terminal postflight.
+Auth0/object0/fixture0/retry0. No advisor/extra query, privilege/GUC/owner change,
+SET ROLE, DDL probe, endpoint/worker deployment, Auth/logout/refresh or device.
+
+Exact SQL paths, hashes and NEW migration names in manifest:
+supabase/proposals/progress_media_storage_deny_v01.sql
+  name noura_m3_d1_v03_storage_deny_20261208
+supabase/proposals/progress_media_grants_v01.sql
+  name noura_m3_d1_v03_media_grants_20261208
+Only new restrictive2policies +2schemas/4tables/9functions/index/constraints and
+single runtime_config seed enabled=false. No Progress/photo fixtures. All other
+media tables empty, no API exposure or worker/runtime enable.
+Bucket body unchanged: id/name progress-private, STANDARD, public=false,
+5242880bytes,image/jpeg only,versioning_status=DISABLED,lifecycle=NULL,objects0.
+No existing bucket reuse, version toggle, direct Storage record DML or rollback.
+
+GUARD v04 TÁCH KHỎI QUYỀN THỰC THI
+Raw capability mới từ cùng combined query đi qua classifier v04 đã pin; historical
+assessment/facts không thể thay raw observation. Candidate là declaration, không
+deployed binary/version hay CREATE POLICY proof. Version unavailable vẫn ghi rõ.
+Native owner=false vẫn false; không ép thành true hay đổi chủ sở hữu.
+Stage-aware structural gate giữ canonical catalog, Storage RLS/client graph,
+ownership consistency, raw/fresh metadata, inventory/function/view/trigger/role
+invariants và full capability hash (bỏ riêng observed_at) across phase.
+
+Component v04 vẫn trả mutation/deployment=false và các blockers whole-deployment.
+Runner KHÔNG sửa/clear các flags đó. Outer admission chỉ dispatch sau kiểm
+permit mới bound package/run, source/Git pins, full manual review, fresh SDK34,
+fresh config <=5m, correct phase and same baseline. Known staged prefixes1/2/3
+được đối chiếu riêng; prefix bất ngờ không bị bỏ qua như lỗi owner v2.
+Sau explicit start sau này, actual pinned policy apply +exact catalog readback
+mới là bằng chứng execution; declaration một mình không đủ. SQL permission
+failure =>STOP/postflight, không sửa quyền, fallback principal hay retry.
+
+START / PRIVATE TRANSPORT — CHƯA DÙNG TRONG TASK NÀY
+Start phải mới, scope DISABLED_INFRASTRUCTURE_ONLY, exact run/package SHA/owner
+statement, <=30phút; file tạo độc quyền trong m3-d1-v03-authorizations. Claim mới
+gắn SHA authorization, không renew/reuse. --check/--plan không prompt/network/claim.
+Mỗi intent/dispatched fsync trước tool/socket, query/project/routes cố định.
+Request/receipt/claim/package binding, DPAPI/HMAC, không phải provider signatures.
+
+Sau full PRE review đủ điều kiện, future worker mới cho nhập kín HAI existing
+admin keys: Management sbp_ config-read và Storage DEV sb_secret_. Không A/B login,
+không tạo/rotate/mở scope key. Thiếu key/quyền/capability thìSTOP. Keys chỉRAM,
+không argv/env/file/log; opaque MCP raw qua private stdin <=2MiB. Worker loopback
+HMAC/Windows PID-bound, fixedTLS HTTPS routes, no proxy/redirect/retry. Exclusive
+https-sent file trước socket ngăn transport restart gửi lại cùng slot.
+Không auto mở worker/key prompt khi PRE đã blocked; chưa nhập key trong task.
+
+RECORDER / UNKNOWN / POSTFLIGHT
+Failed owner/declaration/RLS/baseline là observation receipt có verdict BLOCKED,
+không phải parser thành công tương đương preflight pass. Stop khóa đường thường/
+mutation. Malformed/tool error/timeout tạo rejected+unknown hash/seal, no raw error.
+Uninterpretable audit vẫn record hash/diagnostic; NAMESPACE_POST khi không biết
+prefix record unknown, không dựng exact34. Owner/declaration failed nhưng prefix
+biết0 vẫn có thể đối chiếu SDK34, không cần audit PASS. No false success repair.
+
+Unused POST slots vẫn được đọc khi stopped/hết hạn; không ask keys mới nếu worker
+chưa được khởi động. Không đủ credentials/call budget =>STOPPED_OR_UNRESOLVED,
+đừng tự đọc thêm. Một POST đã dispatch sẽ fence mọi ordinary request sau đó.
+Partial committed SQL/bucket có thể quan sát đúng prefix1/2/3, vẫn không gánPASS
+khi unknown. Không automatic rollback/drop/empty/delete/retry hoặc reopen oldID.
+Hash basis phân biệt MCP envelope và sanitized HTTP summary; config có full hash
+riêng. Oversize input hash ghi rõ đoạn byte, không giả full response digest.
+
+Assessment đòi terminal PROJECT_POST attempted/reply hoặc rejected. Full20sealed
+replies, all phase readiness/invariant records, exact namespace34/catalog/config/
+empty disabled bucket và manual review mới D1_DISABLED_INFRASTRUCTURE_VERIFIED.
+Đây chỉ hạ tầng disabled, KHÔNG M3/AC-P/S/native accepted; Flutter gate vẫnfalse.
+Các trường hợp khác D1_STOPPED_OR_UNRESOLVED. Exclusive assessment+seal khóa run;
+crash partial file giữ nguyên bằng chứng, không tự ghi lại để tạo thành công.
+
+KIỂM TRA / GIỚI HẠN
+Review/receipt chốt unit/real numeric-loopback transport, NEW localPG combined
+query/failed-preflight recorder và full Flutter regressions. Positive20flow là
+synthetic, không supautils hook/provider proof. LocalPG negative integration
+không cài hook, không apply SQL DEV, project/namespace fake được ghi rõ.
+Actual2pinned SQL localPG checks ở task trước là bằng chứng lịch sử giữ nguyên.
+701old source/docs/13discovery/20D1/102SR2/proofs/pins không thay đổi. Chưa có live
+start, DEV read/Auth/elevation/apply/fixture/Storage/device; M3 PARTIAL.

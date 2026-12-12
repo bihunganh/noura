@@ -46,6 +46,8 @@ abstract final class AppRoutes {
 
   static const progressName = 'progress';
   static const progressPath = '/progress';
+  static const reviewPath = '/progress/review';
+  static const reviewName = 'progress-review';
 
   static const profileName = 'profile';
   static const profilePath = '/profile';

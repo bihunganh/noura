@@ -1,0 +1,74 @@
+{
+  "status": "PLAN_PREPARED_PENDING_OWNER_APPROVAL_NO_RUNTIME_ACTION",
+  "date": "2026-12-07",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "index_empty": true,
+  "preparation_authorized": true,
+  "build_scope_approved": false,
+  "auth_executed": false,
+  "device_operations": 0,
+  "remote_RPC_SQL_metadata_operations": 0,
+  "fixture_writes": 0,
+  "pending_runtime_writes": 0,
+  "storage_operations": 0,
+  "flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "existing_case_summary": {
+    "PASS": 25,
+    "NOT_RUN": 3
+  },
+  "new_cases": {
+    "SR": 8,
+    "NP": 8,
+    "NW": 5,
+    "NOT_RUN": 21
+  },
+  "source_pin_count": 108,
+  "all_pins_match": true,
+  "recovery_nested_pins": 88,
+  "recovery_run_files_sha256": {
+    "claim.json": "dd6409738c45d7ae637a4d63ef4c5bcd7d1e1767a0f2f7e36587a7661239c0e9",
+    "finalized.json": "024f03ae6a6af0f4073662fef649459e9ab799d82d601c6d31b06506fa692e6a",
+    "launcher-status.json": "c7ccef793af02d5ea45233847401075d5c30c7215a69ba15f9db64bf310c8617",
+    "progress.json": "ddf17db1b79326ef9092511cdf3b5afdf5e29adaa79b9dd6c54933e38c72ee20",
+    "resolved-A_EXPIRED.json": "2851645127e40edf934ffa55ed14937f2ea6e4fdf94ef23769c2d8cf6cb6d64e",
+    "resolved-A_FINAL_DELETE.json": "c51d53859717a9dd21cc39892873ac5d988e91fd01b1131f9950dc3040076ecd",
+    "resolved-A_PHASE1_DELETE.json": "5631b117f2fe1b46b46529bdcffc60c0e8ce19477346727efa04312030556207",
+    "resolved-A_PHASE2_DELETE.json": "7292b44c710ea5cc4044260f08025a43cc0927c1c25730d522b30e7767d093e6",
+    "resolved-B_FINAL_DELETE.json": "4a42be008cf9996726d99bcc7a929625deb82123087aff38eed93c7481948316",
+    "result.json": "9a1f6a4d63a383016f20a5398ca1ce157c30fbb12d3a11dc8fe8eacc37fc2706",
+    "started.json": "6cbfbdde1265861689c533ea52c0e58bd0fd4ede61d87e3ea33ea60908ff4608"
+  },
+  "prior_ledger_sha256": "cb9de5084fe8e3b73c497e45de5911c05988a4db6c7ff5906ac8fbab0cf9e270",
+  "prior_recovery_receipt_sha256": "9b5c6344559deb6109faeb44ba210da1ac2f883bfba12bc88495d7e5cf5bcfe2",
+  "repository_files_protected": 779,
+  "validation": {
+    "git_head_branch_index": "PASS",
+    "package_nested_pins_and_prior_run_hashes": "PASS",
+    "schedule_math": "18=6Auth+12RPC;0newProgressRows",
+    "future_budget_math_proposal_only": "34+2+5+5=46",
+    "all_new_cases_NOT_RUN": "PASS",
+    "unrelated_files_unchanged": "PASS",
+    "git_diff_check": "PASS_EXIT0",
+    "flutter_tests_build": "NOT_REPEATED_DOCS_ONLY",
+    "device_and_DEV_metadata_freshness": "NOT_OBSERVED_NOW_NOT_CLAIMED",
+    "case_and_schedule_review": "PASS:21uniqueNOT_RUN;18=6Auth+12RPC;0mutations;future46rowmath"
+  },
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "9bf384de74e6284295fd829758b0868da973ae87c0181a8e50229fda6fcdddc9",
+    "docs/DECISIONS.md": "77c05eba67794411330986410822bf36998a5fe5d5b40a1d2a2a0faa79ddcbed",
+    "docs/PLAN.md": "ca2e8dd9b37995f3290810c50f8a21b5c8bce6ad4e156e8e90967edb761f8df5",
+    "docs/STATUS.md": "42b4a69fb2bb9995ca5f2ef70661b92d9b027989035496675ef73826e326b76e",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_PLAN_20261207.json": "60dcafbda2330eede3126eecf10d19abe2ce0e9383bf8ffb2776d9d89141fd8a",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_PLAN_20261207.txt": "48f14b930a0d737b8589d319802ea223f9666c671d611be767f767ca221331cc",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_SOURCE_PINS_20261207.json": "d9fe894a3d6e53913f891d8f24a17e1905d92ac2d17f3b42c9cd16d865f78293"
+  },
+  "receipt_self_excluded": true,
+  "limits": [
+    "Plan only, no runner/capability/APK/device/runtime implementation",
+    "Last observed34row baseline must be refreshed before eventual approved start",
+    "No SDK/native writer or physical power-loss evidence from preparation",
+    "R07-R09/Storage/media/product composition/M3 acceptance remain outside this plan execution"
+  ]
+}

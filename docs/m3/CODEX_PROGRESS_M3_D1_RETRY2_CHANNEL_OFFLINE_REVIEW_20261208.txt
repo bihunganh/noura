@@ -1,0 +1,66 @@
+NOURA M3 — REVIEW CHẨN ĐOÁN KÊNH RETRY2 OFFLINE — 08/12/2026
+Phạm vi owner duyệt: chẩn đoán offline, giữ pins/claim/bằng chứng và gate đóng.
+Đây là review của chính Codex trong chat này; không phải review độc lập hay
+nghiệm thu D1/M3. Không dùng sub-agent, không thay mã runner đã đóng băng.
+
+1. Ranh giới thực thi
+- Hai file Python mới chỉ phục vụ chẩn đoán. Mặc định xuất kế hoạch, không prompt,
+  socket, grant hay worker. Các ca bắt buộc cờ --synthetic-only.
+- Tái sử dụng fixture đã có, mọi input/grant/permit/deployment root chuyển vào
+  thư mục tạm mới có tiền tố SYNTHETIC và được kiểm tra đường dẫn. Không mở lại
+  READY/BIND/worker/HTTP/CLI nào trên root RETRY2 thật.
+- Child chỉ tạo key giả trong code. Constructor HTTPS được thay bằng kết nối giả;
+  guard chặn DNS/địa chỉ ngoài loopback, connect_ex và datagram. IPC loopback là
+  socket thật trên Windows, có kiểm PID/HMAC của mã frozen.
+- Các patch chỉ ở fixture chẩn đoán, không monkey-patch vận hành hay sửa source
+  frozen. Validator đầy đủ chỉ đọc hồ sơ, không chạy DEV/Auth hay nhập key.
+- Chỉ lưu loại sự kiện, tên hàm gọi, thời lượng và kết quả đã allowlist; không
+  lưu locals/arguments/raw exceptions, private console, key hay capability.
+  JSON synthetic được quét canary; child được quan sát thoát và cleanup đúng temp.
+  Trường historical_files_writable trong output mô tả chính sách của harness,
+  không phải cam kết ACL Windows; snapshot/hash cuối mới là bằng chứng bất biến.
+
+2. Kiểm chứng và cách đọc kết quả
+- Sáu test mới PASS: mặc định không tác động; yêu cầu cờ synthetic; chặn mạng ngoài;
+  từ chối root validation thật; IPC/HTTPS giả thành công; validator từ chối dừng
+  trước TLS.31 test frozen private-input PASS nguyên bản.
+- Baseline nhanh: RPC thật + TLS giả200,4lần callback validator trả nhanh; có
+  outcome hợp lệ và CLOSE ACK. Test này chỉ chứng minh wiring, không đo hiệu năng.
+- Ca thực tế nguồn: giữ nguyên receive timeout30s, không sleep gây trễ, không đổi
+  clock/TTL. Ba lần kiểm frozen thật trong child mất53.3387s; RPC hết chờ30.0898s.
+  Callback caller lần lượt require_binding, dispatch, require_binding. Không vào
+  fakeTLS, không https-sent, giữ rejection, cùng CHANNEL_MISSING_OR_INVALID.
+- Đây là đường lỗi tái hiện được bằng nguồn thật và key giả, phù hợp chữ ký lỗi
+  RETRY2. Không có trace từng pha của lượt cũ nên không khẳng định độc nhất nguyên
+  nhân lịch sử, không suy ra PAT/mạng/provider đúng hay sai.
+- CLOSE ACK thành công khi ca tái hiện đã xong. Lỗi CLOSE_UNCONFIRMED lịch sử vẫn
+  giữ nguyên, chưa được tái hiện riêng. Worker xử lý tuần tự là rủi ro head-of-line,
+  cần ca POST backlog/CLOSE trước khi sửa luồng; không đổi nhãn bằng chứng cũ.
+
+3. Khoảng trống của bộ test trước
+Fixture frozen test_d1_private_input_v02.py thay check_package bằng return_value
+trong cả fixture parent và child.31test vẫn có giá trị về protocol/guards, nhưng
+không chứng minh chi phí validator nằm trong cửa sổ RPC. Không bỏ/xóa/sửa các test
+cũ để làm kết quả đẹp hơn. Chẩn đoán mới bổ sung quan sát còn thiếu.
+
+4. Hướng sửa — ĐỀ XUẤT, CHƯA TRIỂN KHAI HAY DUYỆT LIVE
+- Chuẩn hóa traversal xác minh nguồn/lineage để tránh resolve/hash lặp cùng nguồn
+  trong một pass. Vẫn xác minh đầy đủ pins, receipt/lineage, giới hạn đường dẫn,
+  Git và bằng chứng. Chưa chọn cơ chế cache; không cache authority qua request,
+  không bỏ kiểm tra file, không thay guard thành cờ true.
+- Tách rõ pha admission/transport/outcome và đo ngân sách end-to-end: hiện có
+  3full checks trước TLS và 1full check sau HTTP thành công. Chỉ giảm lặp trước
+  TLS chưa đủ nếu outcome sau HTTP vẫn hết chờ. Giữ kiểm expiry/cancellation/
+  claim/HMAC trước và sau transport; không tự tăng timeout, TTL hay đổi clock.
+- Bổ sung mã chẩn đoán an toàn cho local receive timeout, admission source phase,
+  thất bại xác thực khung, và source refusal; không biến lỗi admission thành lỗi
+  HTTP, không lưu raw message/header/body/key.
+- Thiết kế outcome đã sanitize và sealed có thể bảo toàn khi mất ACK. Chưa áp dụng
+  recorder mới, chưa cho phép retry HTTP/SQL/bucket khi kết quả gửi không rõ.
+- Bắt buộc kiểm actual process/IPC + validator thật, cold/warm, POST backlog/CLOSE,
+  mất ACK, nguồn/grant bị đổi và expiry; không dựa duy nhất callback trả nhanh.
+- Làm phiên bản/gói mới, giữ nguyên tất cả pins/claim/receipt lịch sử. Review offline
+  trước; bất kỳ key entry/DEV/Auth/SQL/Storage/live mới cần quyền riêng theo quy trình.
+
+Kết luận review: PASS_OFFLINE_DIAGNOSIS; FROZEN_LIVE_RUNNER_UNCHANGED.
+M3PARTIAL, Flutter gates đóng. Không có quyền triển khai phát sinh từ văn bản này.

@@ -1,0 +1,131 @@
+"""Disposable PG17 only: real lookup SQL + product upload/recovery composition.
+No hosted requests. Synthetic rows and in-RAM Storage, never existing DEV data.
+"""
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import secrets
+import socket
+import subprocess
+import sys
+import uuid
+
+ROOT = Path(__file__).resolve().parents[2]
+PG = Path('C:/Users/naru miner/AppData/Local/NouraAI/validation/20261203-m2-postgres-runtime/pgsql/bin')
+BASE = Path('C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-photo-upload-core-offline')
+
+
+def main():
+    run = BASE / ('local-lookup-pg-' + uuid.uuid4().hex)
+    run.mkdir(exist_ok=False)
+    data = run / 'data'
+    env = {k: v for k, v in os.environ.items() if k.upper() in {'PATH', 'SYSTEMROOT', 'SYSTEMDRIVE', 'WINDIR', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA'}}
+    password = secrets.token_urlsafe(32)
+    env.update(PGPASSWORD=password, PGCONNECT_TIMEOUT='5', PGAPPNAME='noura_photo_lookup_synthetic')
+    flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1', 0))
+        port = sock.getsockname()[1]
+    checks = []
+    started = passed = False
+    inputs = [ROOT / 'supabase/proposals' / name for name in ['progress_foundation_v01.sql', 'progress_media_grants_v01.sql', 'progress_photo_upload_intents.sql', 'progress_photo_upload_lookup.sql', 'progress_photo_upload_core.mjs', 'progress_photo_upload_server.mjs', 'progress_photo_normalizer_port.mjs', 'progress_media_artifact_ports.mjs', 'media_normalize_v01.py']]
+    inputs += [Path(__file__), ROOT / 'tools/progress_runtime/test_photo_upload_core_postgres_flow.mjs']
+    hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
+
+    def tool(name, *args):
+        path = run / (name + '-' + uuid.uuid4().hex + '.log')
+        with path.open('wb') as output:
+            result = subprocess.run([str(PG / (name + '.exe')), *args], env=env, stdout=output, stderr=subprocess.STDOUT, creationflags=flags, timeout=35)
+        assert result.returncode == 0, (name, str(path))
+
+    def query(sql, expected_error=False):
+        result = subprocess.run([str(PG / 'psql.exe'), '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-h', '127.0.0.1', '-p', str(port), '-U', 'postgres', '-d', 'postgres'], input='\\set VERBOSITY verbose\n' + sql, capture_output=True, text=True, encoding='utf-8', env=env, creationflags=flags, timeout=15)
+        if expected_error:
+            assert result.returncode != 0 and '42501' in result.stderr
+        else:
+            assert result.returncode == 0, result.stderr
+        return result.stdout.strip()
+
+    def check(name, sql, denied=False):
+        actual = query(sql, denied)
+        if not denied:
+            assert actual == 't', (name, actual)
+        checks.append({'name': name, 'status': 'PASS'})
+
+    uid = lambda n: f'00000000-0000-0000-0000-{n:012d}'
+    a, s, b, t, photo = map(uid, [101, 102, 201, 202, 103])
+    service = 'SET ROLE service_role;'
+    exp = "extract(epoch FROM clock_timestamp()+interval '1 hour')::bigint"
+    lookup = lambda owner=a, session=s, expiry=exp: f"noura_media_api.lookup_progress_photo_upload('{owner}','{session}',{expiry},'{photo}')"
+    try:
+        pw = run / 'local-bootstrap-password.tmp'
+        pw.write_text(password, encoding='ascii')
+        try:
+            tool('initdb', '-D', str(data), '-U', 'postgres', '-A', 'scram-sha-256', '--pwfile=' + str(pw))
+        finally:
+            pw.unlink(missing_ok=True)
+        tool('pg_ctl', '-D', str(data), '-l', str(run / 'server.log'), '-o', f'-h 127.0.0.1 -p {port}', '-w', 'start')
+        started = True
+        foundation = inputs[0].read_text(encoding='utf-8')
+        def table(name):
+            return 'CREATE TABLE noura_progress_private.' + name + ' (' + foundation.split('CREATE TABLE noura_progress_private.' + name + ' (', 1)[1].split('\n);', 1)[0] + '\n);'
+        query('CREATE ROLE anon NOLOGIN;CREATE ROLE authenticated NOLOGIN;CREATE ROLE service_role NOLOGIN BYPASSRLS;CREATE SCHEMA auth;CREATE TABLE auth.users(id uuid PRIMARY KEY,is_anonymous boolean,deleted_at timestamptz,banned_until timestamptz);CREATE TABLE auth.sessions(id uuid PRIMARY KEY,user_id uuid,not_after timestamptz);CREATE TABLE public.profiles(id uuid PRIMARY KEY,onboarding_completed_at timestamptz,nickname text);CREATE SCHEMA noura_progress_private;' + table('photos') + table('account_preferences'))
+        for sql in inputs[1:4]:
+            query(sql.read_text(encoding='utf-8'))
+        check('lookup gate closed by default', service + 'SELECT ' + lookup() + ';', denied=True)
+        for role in ['anon', 'authenticated']:
+            check(role + ' cannot call API lookup', f'SET ROLE {role};SELECT ' + lookup() + ';', denied=True)
+            check(role + ' cannot call helper directly', f"SET ROLE {role};SELECT noura_media_private.lookup_photo_upload('{a}','{s}',{exp},'{photo}');", denied=True)
+        check('service still cannot read job table', service + 'SELECT * FROM noura_media_private.photo_upload_jobs;', denied=True)
+        for owner, session in [(a, s), (b, t)]:
+            query(f"INSERT INTO auth.users VALUES('{owner}',false,NULL,NULL);INSERT INTO auth.sessions VALUES('{session}','{owner}',NULL);INSERT INTO public.profiles VALUES('{owner}',now(),'Synthetic');INSERT INTO noura_progress_private.account_preferences(owner_id,timezone_iana,version) VALUES('{owner}','UTC',1);")
+        query('UPDATE noura_media_private.runtime_config SET enabled=true;')
+        check('missing job is unresolved null', service + 'SELECT ' + lookup() + ' IS NULL;')
+        sys.path.insert(0, str(ROOT / 'supabase/proposals'))
+        from media_normalize_v01 import normalize_in_worker
+        from PIL import Image
+        image = Image.new('RGB', (21, 13), 'green')
+        buf = io.BytesIO()
+        image.save(buf, format='PNG')
+        image.close()
+        descriptor, jpeg = normalize_in_worker(buf.getvalue())
+        query(f"INSERT INTO noura_media_private.normalizer_builds VALUES('{descriptor['normalizer_build_sha256']}','noura-photo-proposal-v01',true);")
+        child_env = {**env, 'NOURA_SYNTHETIC_LOCAL_PG': '1', 'NOURA_SYNTHETIC_LOCAL_PG_PORT': str(port)}
+        child = subprocess.run(['node', str(inputs[-1])], input=json.dumps({'descriptor': descriptor, 'original': base64.b64encode(buf.getvalue()).decode(), 'python': sys.executable, 'owner': a, 'session': s, 'photo': photo}), capture_output=True, text=True, encoding='utf-8', env=child_env, creationflags=flags, timeout=35)
+        (run / 'core-sql-flow.log').write_text(child.stdout + child.stderr, encoding='utf-8')
+        assert child.returncode == 0, child.stderr
+        flow = json.loads(child.stdout)
+        assert flow['status'] == 'PASS'
+        checks.extend(flow['checks'])
+        check('B cannot lookup A committed intent', service + 'SELECT ' + lookup(b, t) + ' IS NULL;')
+        check('foreign session cannot lookup', service + 'SELECT ' + lookup(a, t) + ' IS NULL;')
+        check('expired JWT cannot lookup', service + 'SELECT ' + lookup(expiry='1') + ' IS NULL;')
+        query(f"UPDATE auth.sessions SET not_after=now()-interval '1 second' WHERE id='{s}';")
+        check('expired session cannot lookup', service + 'SELECT ' + lookup() + ' IS NULL;')
+        query(f"UPDATE auth.sessions SET not_after=NULL WHERE id='{s}';UPDATE public.profiles SET onboarding_completed_at=NULL WHERE id='{a}';")
+        check('incomplete profile cannot lookup', service + 'SELECT ' + lookup() + ' IS NULL;')
+        query(f"UPDATE public.profiles SET onboarding_completed_at=now() WHERE id='{a}';UPDATE noura_media_private.normalizer_builds SET enabled=false;")
+        check('disabled build cannot authorize recovery', service + 'SELECT ' + lookup() + ' IS NULL;')
+        query('UPDATE noura_media_private.normalizer_builds SET enabled=true;')
+        before = query('SELECT row_to_json(x)::text FROM noura_media_private.photo_upload_jobs x;')
+        check('ready lookup exact committed processing version', service + f"SELECT j->>'state'='ready' AND (j->>'intent_version')::int=2 AND (j->>'version')::int=3 FROM (SELECT {lookup()} j) q;")
+        assert before == query('SELECT row_to_json(x)::text FROM noura_media_private.photo_upload_jobs x;')
+        checks.append({'name': 'lookup does not write intent or renew reservation', 'status': 'PASS'})
+        query(f"UPDATE noura_progress_private.photos SET state='delete_pending',version=version+1 WHERE id='{photo}';")
+        check('tombstone denies recovery before Storage read', service + 'SELECT ' + lookup() + ' IS NULL;')
+        assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest() == h for p, h in hashes.items())
+        passed = True
+    finally:
+        if started:
+            tool('pg_ctl', '-D', str(data), '-m', 'fast', '-w', 'stop')
+        (run / 'settled.json').write_text(json.dumps({'passed': passed, 'stopped': started, 'checks_completed': len(checks)}) + '\n', encoding='utf-8')
+    result = {'status': 'PASS', 'checks': checks, 'inputs_sha256': hashes, 'cluster_stopped': started, 'DEV_Auth_Storage_calls': 0, 'Storage': 'SIMULATED_RAM'}
+    (run / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps({'status': 'PASS', 'checks': len(checks), 'cluster': str(run), 'no_DEV_Auth_Storage': True}))
+
+
+if __name__ == '__main__':
+    main()

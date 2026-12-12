@@ -1,0 +1,15 @@
+{
+  "status": "OWNER_START_AUTHORIZED",
+  "run_id": "30725eab-cf53-4774-ba5e-ad0cd7cb3afb",
+  "scope_sha256": "d28afd62c3ea0c5b9efc4ac91b673401a0fdcb7c9709f22f3e808c67c33feb14",
+  "owner_statement": "Duyệt SR; M2 đang idle",
+  "question_scope": "SR18requests =6Auth +12read/lookup, exact A/B M2, no Progress writes/Storage, may require M2 re-login",
+  "auth_start_approved": true,
+  "M2_idle_confirmed": true,
+  "confirmed_at": "2026-12-07T04:32:41.766033+00:00",
+  "offline_review_wrapper_sha256": "c4f3f172fc38af685acfa52e9f3e45eba96017460e5f9a7214d752559f69bb73",
+  "flutter_write_gate": false,
+  "device_install_run_approved": false,
+  "fixture_writes": false,
+  "storage_allowed": false
+}

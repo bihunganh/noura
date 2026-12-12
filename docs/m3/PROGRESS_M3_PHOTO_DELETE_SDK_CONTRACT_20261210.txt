@@ -1,0 +1,120 @@
+NOURA M3 — PHOTO DELETION SDK / DURABLE PENDING — OFFLINE CANDIDATE
+10/12/2026. Does NOT grant DEV/Auth/SQL/Storage/device or gate authority.
+
+Approved rules retained
+PH05: confirmation -> tombstone/new reads denied -> physical erase/absence
+verification -> deleted/quota release. A tombstone ACK is NOT physical deletion.
+Unknown writers/HTTP outcomes keep pending. No expiry-based inference, weakening
+RLS, public bucket, Storage URL/key in Flutter, new account or automatic retry.
+Phase non-overlap and one metrics record/account/day are unchanged.
+All technical paths/classes/SQL below are NEW offline candidates, not changes
+to approved historical D1 manifests or authority to deploy/open runtime gates.
+
+Application API / ownership
+ProgressPhotoDeletion uses a typed ProgressPhoto belonging to the current scope,
+expected photo version <=2147483645, explicit userConfirmed and a new command UUID.
+submitConfirmed(scope,userConfirmed,photo) checks gate/current scope/ownership and
+photo state before journal, key generation, credentials or HTTP. It loads the
+account's existing intent before generating a command; existing pending blocks
+another photo/key. StageOnce commits before ONE request dispatch.
+reconcile(scope,userConfirmed) loads the persisted intent, then invokes ONLY the
+status endpoint, with the original photo/expected version/command. It neither
+creates a missing server job nor resends request/DELETE/upload. Missing/null,
+pending, rejected HTTP, expired credentials, malformed reply, timeout and lost
+response never retire pending. Explicit lookup is required; no auto recovery.
+
+Positive completion binds backend, owner, photo, command, expected version,
+reply nonce and DELETED with version=expected+2 AND absence_verified=true.
+DELETE_PENDING requires version=expected+1 and false proof; UNRESOLVED has no
+version/false proof. All other shapes deny. Only exact verified completion can
+retire the original intent by full-field CAS; no clear/discard/rekey API exists.
+Same-owner new sessions may recover the original command; old scope callbacks
+cannot return success, retire rows or clear a replacement operation's busy state.
+Changing accounts never loads another owner's pending row. The SDK does not
+delete/reload metrics drafts, upload intents, private-image frames or other data.
+
+SQLite contract
+Separate app-private file: noura_pending_progress_photo_deletions_v1.db.
+Table pending_progress_photo_deletions, schema1, PK(backend,owner_id):
+backend TEXT, owner_id TEXT, photo_id TEXT, expected_version INTEGER,
+command_id TEXT. All NOT NULL. Only those5 fields persist. No images, path,
+URL capability, bearer/session, key, body, proof artifact, calendar or timestamps.
+Metadata is NOT encrypted by this journal; Android app-private storage applies.
+No migration or access to upload/metrics/M1/M2 databases. Schema/extra table/
+column/trigger/version/in-memory/path mismatch rejects without wiping data.
+FULL synchronous, insert-first admission for independent connections; a lost
+stage response never grants another dispatch. Scope loss inside a transaction
+rolls back admission/retirement. Five-field CAS cannot retire a replacement row.
+Closing the runtime invalidates flow, cancels network, settles owned operations,
+then closes SQLite; it never deletes pending or closes caller SDK/session source.
+Constructors do no HTTP/Auth/file I/O. Native production gate remains FALSE.
+
+HTTP candidate (not hosted/activated)
+POST /functions/v1/progress-media/delete          ONE confirmed request
+POST /functions/v1/progress-media/delete-status   status lookup ONLY
+Both use EMPTY octet-stream body, existing SDK bearer in RAM, publishable key,
+no-store, no redirects/cookies/compression, fixed project origin, <=15s operation.
+Headers: x-noura-photo-protocol=noura-progress-photo-delete-v1,
+x-noura-photo-id, x-noura-photo-version (ORIGINAL expected version),
+x-noura-command-id (STABLE), x-noura-request-id (fresh per HTTP request),
+x-noura-user-confirmed=true. No owner/session/path/proof input header accepted.
+The default SDK factory reads the existing currentSession only; it does not
+getUser/refresh/signIn/signOut, alter TTL/clock or collect credentials.
+forTesting constructors and platform transport permit literal loopback only.
+Old upload transport interface is reused; the NEW native port's allowlist
+permits only these2 routes with empty bodies and respects cancellation.
+
+Reply200: flat unique-key UTF8 JSON <=4096 bytes, no-store. Exact keys:
+protocol,owner_id,photo_id,command_id,expected_version,request_id,outcome,
+absence_verified and version ONLY for DELETE_PENDING/DELETED. Duplicate/escaped
+keys, extra nested values/URL, wrong identity/version/nonce/proof/status/header,
+oversized/trailing/encoded bodies or revoked leases deny. Late responses are
+canceled and cannot produce completion. Exceptions/toString are redacted.
+
+Backend client facade / SQL delta
+createProgressPhotoDeleteRequestHandler requires trusted verifyPrincipal,
+admit(rate/concurrency) and portsFor. No listener, env/key loading or activation.
+Server verifies the same actor before/after operations. No permissive host
+admission default. Only the private backend receives a secret key, never Flutter.
+createProgressPhotoErasureClientPorts calls the unchanged confirmed tombstone
+RPC and then an AUTHORIZED read-only lookup to classify the response. A lost
+request RPC reply throws; the client persists pending and only later status is
+used. The public facade does NOT call eraseOnce/reconcile worker, complete,
+Storage, grant/signing/normalizer or publish APIs.
+
+NEW OFFLINE SQL: progress_photo_erasure_client_lookup.sql, requires existing
+erasure prerequisites, postgres and disabled media runtime. Adds one service-only
+lookup_progress_photo_erasure_for_actor(owner,session,exp,photo,expected,command).
+No table creation, data mutation, schema exposure, runtime enablement, grant to
+anon/authenticated or historical function edit. Current actor/profile/session/
+JWT checked after owner lock and again after the existing worker lookup's waits.
+The old worker lookup itself is NOT exposed to a client. New lookup calls the
+existing helper which validates completed journal proof, settled writer and
+upload absence stamp; merely photos.state='deleted' is insufficient. Exact
+original expected version/command must match. NULL never creates a job or
+means 'not applied'. Metadata lookup performs locks but no DML/Storage work.
+
+Physical worker remains separate
+Request creates the durable server erasure job only. A future separately hosted
+private worker must establish the mandatory real provider/writer contract and
+perform one-delete/verified-absence flow. No such host/attestation/schedule is
+provided or enabled here. Client cannot release server quota or assert absence
+from HTTP400, NoSuchBucket, TTL or an absent status row. Existing24h target and
+>=30day retention remain unproven operationally. No provider-backup erasure claim.
+
+Recovery limitations / next integration
+A crash after journal commit but BEFORE request dispatch leaves a pending key
+even if status is NULL. It is deliberately NOT cleared/replayed automatically;
+an explicit separately reviewed operator disposition is still needed. One
+unresolved deletion blocks more deletions in that account, not other owners or
+the separate upload/metrics journals. There is no scheduled background retry.
+Runtime is an UNMOUNTED additive service, not a Page/provider/UI deletion action.
+Codex must next bind typed statuses to UI and revoke local image selection on
+tombstone without discarding metrics drafts; Antigravity receives UI tasks via
+owner. UI must distinguish 'yêu cầu xóa đang chờ' from 'đã xác minh xóa'.
+No Android/native/DEV persistence/privacy/TTL/delete acceptance. M3 PARTIAL.
+
+Documentation checked without project/Auth requests
+https://supabase.com/changelog.md
+https://supabase.com/docs/reference/dart/upgrade-guide
+Current pinned dependencies and existing credential adapter reused; no upgrade.

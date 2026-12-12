@@ -1,0 +1,129 @@
+NOURA M3 — D1v05 PRIVATE INPUT / LIVE ADAPTER — OFFLINE REVIEW — 08/12/2026
+VERDICT: OFFLINE_ADAPTER_REVIEWED / NEW_OWNER_START_REQUIRED / M3 PARTIAL.
+Codex source/self-review only; no independent/non-author review claimed.
+Implementation feat/m3-completion-20261207, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+
+IMPLEMENTED FILES / SCOPE
+tools/progress_runtime/d1_deployment_v05.py: versioned20slot operator/recorder.
+d1_private_input_v02.py: guarded hidden-console reader, input/control lifecycle,
+READY-derived permit, BIND/ACK, same-process transport handoff and finalize-close.
+d1_https_v05.py: fixed-route TLS adapter with strict header check and new broker.
+d1_https_diagnostic_v03.py: class-only REQUEST diagnostics and strict phase codec.
+test_d1_deployment_v05.py/test_d1_https_v05_outcomes.py: adapted frozen regressions;
+test_d1_private_input_v02.py: new reader/grant/broker/actual Windows entrypoint tests.
+Contract and prepared manifest: PROGRESS_M3_D1_V05_TWO_PHASE_*_20261208.
+No Dart/product/SQL/query/dependency or historical source changes.
+
+HIDDEN INPUT IS NOW CODE, NOT ONLY THE OLD FIXTURE MODEL
+Default/--check/--plan are local source checks. New --input-prepare and
+--secret-worker deny before prompt/mkdir/socket without a NEW explicit owner
+grant matching input/run/package/target/fixedscope, M2idle and proposed timing.
+No grant-writing/automatic approval operation is shipped. Input claim/capabilities
+are one-shot; only control capabilities are DPAPI encrypted on disk. Provider
+Management/Storage key values stay in worker RAM and never enter argv/env/files/
+status/IPC/receipts. No provider key hash/length diagnostic. Old approvals rejected.
+
+Interactive getpass has GetPassWarning-as-error, no echo fallback. Admission
+checked before/after each read, header checked before the second prompt. Invalid
+Unicode/control/whitespace/prefix/placeholder yields only fixed safe header code;
+exception/interrupt details never serialized. No normalization or invented key
+alphabet/minimum length. Toxic exception, missing grant and expired reader tests
+show prompt denial/stop before any provider socket. This slice used fake readers
+only; the real getpass function was never invoked to collect an actual key.
+
+TWO-PHASE / ACTUAL D1 ADAPTER
+Input scope has no executable permit, execution claim or backend requests.
+Fresh challenge/kernel-PID/HMAC READY attestation is fetched by --begin itself.
+READY proves header serializability, not provider acceptance. Only verified READY
+allows exclusive derived execution permit/claim creation. Worker verifies actual
+grant/input/permit/claim/attestation file digests and latest context before BIND.
+Controller-sealed BIND plus worker-sealed ACK are required before first MCPPRE.
+Missing/lost ACK preserves claim and blocks normal dispatch; no automatic retry.
+Atomic BIND state commit cannot resurrect an expired/cancelled worker.
+
+Human waiting therefore spends no backend PRE freshness. Original20slot flow
+starts after BOUND:3MCPPRE, full privileged-source review, config/namespace/guard
+checks and mutation stages. Namespace exact34, catalog invariants, config parity,
+declaration/native flag boundaries and all normal POST/failure rules remain.
+Keys hand off to fixed new TLS adapter inside the same worker. Persistent send
+intent precedes TLS; slot use is one-shot. Input binding is checked again before
+transport and after response. Worker input/control and D1request/outcome HMACs bind
+actual kernel PID, nonce, slot, run/package/claim/source/target/context. Channel,
+HTTP diagnostic and local evaluation remain separate; no raw-summary bypass.
+Original frozen config fingerprint channel is retained; no raw config/JWT/header/
+provider credential or error body is exposed. New class/REQUEST codes do not prove
+the historical D1v04 failure cause, which remains UNKNOWN.
+
+Static AST comparison preserves28broker/business/oracle methods (normalizing
+version-kind strings). Reviewed changes are new admission/paths/CLI and added
+input gates; all pinned SQL/query/migration/route/bucket body bytes are identical.
+Future budget remains20=17reads+2pinned SQL+1emptyprivatebucket,0Auth/objects/retry.
+No source patching of frozen modules is used operationally; test mocks are confined
+to isolated fixture paths/readers/transport and are not selectable via live CLI.
+
+PROPOSED POLICY / APPROVED WORK ARE DISTINCT
+Owner approved implementation/testing/review OFFLINE only. Prepared manifest has
+owner_start_approved=false, input_collection_approved=false and timing approvalfalse.
+The new explicit two-phase grant format (preapprove collection plus exact later
+execution) is prepared for future owner review; no actual grant/permit is minted.
+Existing PREmax5min/normal execution permitmax30min unchanged. Proposed input-only
+absolute max60min/READYmax30sec still require new manifest/owner approval. Expiry
+<=input absolute deadline AND issued+30min; status/BIND do not renew it.31min fake
+input wait leaves less than29min execution. No host clock/serverTTL edits.
+
+New failure policy also needs that future review: normal HTTP failure stops normal
+slots but keeps worker only for remaining authorized POST until the same bound
+deadline. Input/execution expiry or console-parent death exits the process even
+with getpass blocked. Afterwards remaining MCPPOST can be recorded; HTTPSPOST is
+unavailable, never recollected/retried/faked. Partial POST cannot produce PASS.
+Finalization preserves the sealed assessment and separately attempts CLOSE plus
+held-handle exit observation; unknown closure stays explicitly UNCONFIRMED.
+Early finalize leaves worker available for remaining POST. Python reference clear
+is not immutable RAM wipe proof. No external process kill or privileged upgrade.
+
+VALIDATION / INTERMEDIATE FIXTURES / REVIEW
+85version-specific tests PASS:29protocol +25HTTPoutcome +31private-input/bridge.
+71frozen regressions PASS:42input/header and29diagnostic. Total156Python PASS.
+Actual Windows subprocess/entrypoint with fake console/getpass and real local TCP
+RPC/kernel PID: READY/BIND/ACK->3synthetic MCPPRE->new adapter with mocked TLS->
+sealed accepted outcome->CLOSE/process exit. Another real child exited while fake
+reader was blocked until input expiry. Real child HTTP403 blocked normal slots,
+allowed remaining HTTPPOST within deadline, then closed. These are mock-provider
+tests, not actual provider TLS/auth/key acceptance or hosted SQL/RLS proof.
+Actual numeric-loopback HTTP/IPC recorder200and403 also pass in transport seam.
+Full20synthetic flow and negative declaration/RLS/config/namespace/stage/unknown
+commit/receipt replay/tamper/missing-sidecar cases pass, preserving prior guard
+coverage. Missing/old/expired grant, no echo, interrupts, input canaries, late READY,
+lost ACK, BIND cancellation race, permit tamper, preflight admission, expiry,
+safe versioned error codec and unknown-worker-close cases covered.
+
+Intermediate logs retained: first private suite had2fixture errors; after synthetic
+namespace correction, relocated metadata-helper review path caused3fixture errors.
+Corrected both expected synthetic fingerprint and all helper root references.
+Legacy outcome IPC fixture had2failing subcases because it sent the old protocol
+to the new private RPC bridge; adapted it as an explicit transport/recorder seam,
+while actual new entrypoint/RPC integration is independently exercised above.
+All final suites pass; no test removed to obtain a pass. Review added atomic BIND,
+post-response binding recheck and explicit finalizer-close accounting.
+
+Dart format290files/0changed; analyze --no-pub0issues;
+full Flutter test --no-pub1405PASS/25SKIP; WebbuildPASS with existing CupertinoIcons
+font warning. No native/visual assertion, package or Android tooling upgrade.
+No SQL changed; existing pinned localPG evidence is retained, not relabeled as a
+new database test. No new disposablePG/DEV query was needed for this adapter slice.
+Exact commands/logs: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1-two-phase-live-adapter-v01.
+Public docs consulted08/12: https://supabase.com/changelog.md and
+https://supabase.com/docs/guides/getting-started/api-keys . No dependency upgrade or
+new provider endpoint/assumption adopted; runtime responses still require guards.
+
+PRESERVATION / REMAINING BOUNDARY
+770historical source/doc pins, exact46D1v04run files and old authorization match.
+New actual input grant/root and execution permit/root are all ABSENT. Both branches
+and HEAD/index retained; original checkout untouched. No stage/commit/push/repin.
+No unresolved P1/P2 found within this bounded offline adapter review. Prepared
+manifest/code still need explicit owner review/start, fresh DEV metadata and actual
+preflight before any real input/run. No real-key/default-console/providerTLS/SQL/
+Storage/native acceptance claimed. Historical D1v04 remains consumed/stopped.
+Flutter writefalse/readfalse/config null/media gatewaynull. M3 PARTIAL; target10/12
+highrisk/app15/12 and ProgressReview/voice priorities preserved. This task:
+realkeys/DEV/Auth/SQLapply/DEVfixture/Storage/native0; no runtime gate opened.

@@ -1,0 +1,67 @@
+{
+  "evidence_kind": "SANITIZED_ASSESSMENT_OF_LIVE_SDK_READ_DIAGNOSTIC",
+  "run_id": "14e530f5-6151-4982-979e-0ca895a08b65",
+  "status": "STOPPED_SRQ05_TEMPORAL_CANDIDATE_EXACT34_UNCHANGED",
+  "assessment_cases": {
+    "SR01": "PASS",
+    "SR02": "FAIL",
+    "SR03": "NOT_RUN",
+    "SR04": "NOT_RUN",
+    "SR05": "NOT_RUN",
+    "SR06": "NOT_RUN",
+    "SR07": "NOT_RUN",
+    "SR08": "NOT_RUN"
+  },
+  "raw_case_flags_unchanged": true,
+  "raw_cases": {
+    "SR01": "PASS",
+    "SR02": "NOT_RUN",
+    "SR03": "NOT_RUN",
+    "SR04": "NOT_RUN",
+    "SR05": "NOT_RUN",
+    "SR06": "NOT_RUN",
+    "SR07": "NOT_RUN",
+    "SR08": "NOT_RUN"
+  },
+  "case_counts": {
+    "PASS": 1,
+    "FAIL": 1,
+    "NOT_RUN": 6
+  },
+  "SR02_reason": "HTTP200 context failed SDK validation; observer issuedAfterObserverClock; not a backend-defect verdict",
+  "context_diagnostics": [
+    {
+      "version": "noura-sr-context-observation-v1",
+      "evidence_kind": "LIVE_SDK_READ_CONTEXT_OBSERVATION_V1",
+      "request_id": "SRQ05",
+      "actor": "A",
+      "candidate": "issuedAfterObserverClock",
+      "sdk_outcome": "rejected",
+      "runner_policy": "notReached",
+      "scope_before": true,
+      "scope_after": true,
+      "dispose_failed": false,
+      "http_status": 200
+    }
+  ],
+  "requests": {
+    "actual": 7,
+    "Auth": 6,
+    "RPC": 1,
+    "unsent_RPC": 11
+  },
+  "preflight_sha256": "bef13ae20bddb76ca36aa445a239e68eb05cd8ffc4f8833e94b4e7b1064be71b",
+  "postflight_sha256": "6343bd9db07e519a4399295a1b5e21cb97160bc0cb604be03f5405b0a3dcb7bc",
+  "raw_result_sha256": "4a9c20a86af290b21f79b2d33f7f6ba6ce7518de2689d5a3f7afb050f2bb0725",
+  "postflight_exact34_unchanged": true,
+  "Storage_buckets": 0,
+  "M3": "PARTIAL",
+  "old_SR_cause": "NOT_ESTABLISHED",
+  "clock_offset": "NOT_MEASURED",
+  "private_SDK_branch": "NOT_DIRECTLY_OBSERVED",
+  "historical_W1_R0_ledger": {
+    "PASS": 25,
+    "NOT_RUN": 3
+  },
+  "automatic_retry": false
+}

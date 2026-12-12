@@ -1,0 +1,17 @@
+{
+  "purpose": "OWNER_CLOCK_DIAGNOSTIC_ONE_SHOT_START",
+  "date": "2026-12-07",
+  "measurement_run_id": "ac7e6c17-4326-4b10-a6b1-879a3e9072ae",
+  "plan_sha256": "1988729d39ba4080e8677f18437b7928b846bef994fafaa78b43a8053353c0d7",
+  "prepared_capsule_sha256": "2f42f0961d7bf7ad6d11785cccda713e2e0f7bebf9ac506530296a7461b2e9f7",
+  "measurement_start_approved": true,
+  "owner_statement": "Duyệt bắt đầu đo độ lệch client/server theo manifest đã chốt. Kiểm tra metadata mới, giữ nguyên bằng chứng và gate Flutter đóng; không chạy Auth, chỉnh clock/TTL, ghi fixture hay tạo Storage.",
+  "budget": {"clock_SELECT_max": 3, "exact34_metadata_SELECT_max": 2, "project_metadata_calls_max": 2},
+  "App_Auth_allowed": false,
+  "clock_JWT_TTL_changes_allowed": false,
+  "fixture_Storage_device_operations_allowed": false,
+  "Flutter_write_gate": false,
+  "automatic_retry_allowed": false,
+  "uncertain_outcome_blocks_additional_calls": true,
+  "approved_clock_timestamps_counters_retention": true
+}

@@ -26,9 +26,12 @@ import '../../core/widgets/noura_empty_state.dart';
 import '../../core/widgets/noura_splash_page.dart';
 import 'app_routes.dart';
 import '../../features/workout/presentation/workout_page.dart';
+import '../../features/progress/presentation/progress_page.dart';
+import '../../features/progress_review/presentation/review_route.dart';
 
 GoRouter createAppRouter({
   String initialLocation = AppRoutes.introPath,
+  bool progressCandidateLanding = false,
   OnboardingProfile Function()? readOnboarding,
   String Function()? readNicknameDraft,
   AuthViewState Function()? readAuth,
@@ -46,6 +49,7 @@ GoRouter createAppRouter({
     AppRoutes.diaryPath,
     AppRoutes.addPath,
     AppRoutes.progressPath,
+    AppRoutes.reviewPath,
     AppRoutes.profilePath,
     AppRoutes.workoutPath,
     AppRoutes.workoutSettingsPath,
@@ -108,11 +112,21 @@ GoRouter createAppRouter({
         if (path == AppRoutes.bootstrapPath) {
           final destination = intendedProtectedLocation;
           intendedProtectedLocation = null;
-          return destination ?? AppRoutes.todayPath;
+          return progressCandidateLanding
+              ? AppRoutes.progressPath
+              : destination ?? AppRoutes.todayPath;
         }
         intendedProtectedLocation = null;
+        if (progressCandidateLanding &&
+            isProtected &&
+            path != AppRoutes.progressPath &&
+            path != AppRoutes.profilePath) {
+          return AppRoutes.progressPath;
+        }
         return isPublicFlow || isLegacyNicknameSetup
-            ? AppRoutes.todayPath
+            ? (progressCandidateLanding
+                  ? AppRoutes.progressPath
+                  : AppRoutes.todayPath)
             : null;
       }
       if (status == AuthStatus.signedInNeedsNickname) {
@@ -151,6 +165,11 @@ GoRouter createAppRouter({
       return null;
     },
     routes: [
+      GoRoute(
+        name: AppRoutes.reviewName,
+        path: AppRoutes.reviewPath,
+        builder: (_, _) => const ReviewRoute(),
+      ),
       GoRoute(
         name: AppRoutes.workoutName,
         path: AppRoutes.workoutPath,
@@ -301,8 +320,8 @@ GoRouter createAppRouter({
               GoRoute(
                 name: AppRoutes.progressName,
                 path: AppRoutes.progressPath,
-                pageBuilder: (context, state) => const NoTransitionPage(
-                  child: PlaceholderDestinationPage.progress(),
+                pageBuilder: (context, state) => NoTransitionPage(
+                  child: ProgressPage(showReview: !progressCandidateLanding),
                 ),
               ),
             ],

@@ -1,0 +1,69 @@
+NOURA M3 — R0 BASIC RETRY3 DIAGNOSTIC / ADMIN POSTFLIGHT — 07/12/2026
+STATUS: STOPPED_EXPECTED_A_SESSION_USER_MISMATCH_ADMIN_POSTFLIGHT_MATCH.
+M3 PARTIAL / R0 NOT_PASS.
+
+Approval/source
+Owner authorized RETRY3 with new diagnostic, M2 idle, same BASIC7/A-B/closed
+gate/fresh metadata/no fixture/Storage. No earlier claim reset or source edits.
+Verified repo C:/dev/noura-m2-workout-20261202-151651-verified,
+branch feat/ai-workflow-v2, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+30/30pins match; index empty; original claims/results unchanged.
+RETRY3 run4e25141f-49f4-4fd5-a429-1b68b0270d9b, diagnostic-v1.
+Manifest PROGRESS_M3_R0_RUNNER_RETRY3_20261207.json
+SHA57b4ba4a916ccfacebf02388b4e6a7d6b85f7b8e9bf4f6eac039a09b57a9f8fe.
+Fixed read_range2026-12-06 retained intentionally; scope filename20261206
+family follows frozen validator. Actual preparation/closure date2026-12-07.
+Bootstrap skipped live entry/no Auth before opening hidden-input terminal.
+
+Runtime/diagnostic
+Started2026-12-06T17:05:04.833399Z, finished17:05:06.892867Z
+(00:05local07/12). Child exit1; result STOPPED_NOT_PASS_R0.
+One traced request: auth/password/A/positive HTTP200.
+Diagnostic: version noura-r0-diagnostic-v1, actor A,
+stage sessionRegistration, reason sessionUserMismatch.
+Pinned code emits this reason when session.user.id != frozen r0Owners[A],
+UID618d36e7-fbef-4ae2-91f4-48f05e3e9a1e. Immediate guard stop cause established
+for RETRY3 only. This is before local JWT claims registration/getUser.
+SDK returned a session whose user does not match expected A. Actual returned
+UID/email deliberately absent. Could be B or another account; cannot identify
+which, attribute operator intent or prove cause of RETRY1/RETRY2 from this.
+No password-refusal error observed. No getUser-verified identity/JWT/PostgREST
+success claim; local SDK identity mismatch is the bounded finding.
+No getUser, REST, B login or logout; all7cases NOT_RUN, R07-R09 deferred NOT_RUN;
+original28case file unchanged. Cleanup A NOT_CONFIRMED, B not attempted.
+No new credential retry, raw output recovery, refresh, global/other-session
+signout, account reset or token/cache discovery. A fresh session may have been
+issued; old/new session effects and cleanup unproved.
+
+Independent admin postflight
+Exact noura-dev/wuhxwgbhioooibquvbrt/ap-southeast-1 ACTIVE_HEALTHY.
+Observed2026-12-06T17:06:00.642404+00:00, after runtime finished (00:06local07/12).
+Matches7schema sections/16migrations/PG17.11, A/B user/profile flags eligible,
+all12owner/Progress-table counts0, Storage bucket count0. No auth.sessions or
+Auth setting inventory/private body values read. Counts are not revoke proof
+or proof about unmeasured legacy row contents. Finalizer rejects CORE_NOT_PASS;
+no finalized.json. Admin metadata match does not pass R10/R0.
+Gate false, fixture_writes0, storage_operations0. No preview/execute/Storage.
+No device/APK/pending/app operations, Git commit/stage/push or dependency change.
+
+Evidence
+Run:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-r0-live/4e25141f-49f4-4fd5-a429-1b68b0270d9b
+Preflight/activation/terminal:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-r0-retry3-start-1796576611864
+Postflight/assessment:
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261207-m3-r0-retry3-postflight-1796576759688
+Sibling receipt binds exact hashes. All older run JSON evidence rechecked.
+Closeout edits only STATUS/PLAN/DECISIONS/board plus this report/receipt;
+RETRY3 preparation had added its own new scope/manifest. No runtime code edit.
+Checks: source/Git package, fresh metadata pack/order, expected CORE_NOT_PASS,
+immutable evidence hashes, JSON and git diff --check. Previous1095Flutter/
+24Python/23loopback results are historical offline checks, not fresh reruns.
+Author self-review, no non-author/M3/AC-P/S/native/production acceptance.
+
+Next boundary
+Reconcile email-to-frozen-UID A/B mapping before any further Auth start.
+Do not silently change the approved UIDs, reset accounts or retrieve credentials.
+This receipt cannot recover the entered email or actual returned account.
+No further one-shot attempt or metadata email lookup is performed/authorized
+by this closeout; a new run start needs explicit owner direction.

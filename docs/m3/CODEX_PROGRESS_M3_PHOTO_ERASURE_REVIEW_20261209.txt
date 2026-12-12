@@ -1,0 +1,75 @@
+NOURA M3 — AUTHOR REVIEW OF OFFLINE PHOTO ERASURE — 09/12/2026
+
+Reviewer: implementation author Codex. NOT an independent/non-author review.
+No subagents/delegation, DEV/Auth/hosted SQL/Storage/device calls or key entry.
+Scope: only five new backend/test files and new documents; no historical source
+changes, grant/function rewrites, Flutter/native edits or gate opening.
+
+Reviewed invariants and evidence
+- Tombstone/command CAS/live actor/owner serialization. Actual local SQL denies
+  B, foreign session, expired JWT/session, unconfirmed, missing/CAS mismatch and
+  replacement command; original command replay remains idempotent.
+- Upload claim/tombstone race: actual pre-dispatch fence commits before a RAM
+  Storage POST that is paused. Tombstone succeeds; erasure refuses Storage until
+  positive writer ACK. Late POST then completes; worker removes and verifies
+  absence. Legacy intents and lost upload ACK stay pending without expiry proof.
+- Ready/grant test uses actual mint and authorize SQL. Tombstone revokes grant
+  and authorize returns NULL before physical erase. Existing read core performs
+  post-read reauthorization; no new promise about already delivered frames.
+- Worker ACL/RLS/default-disabled config. Old unfenced claim helper/API service
+  grants withdrawn in new additive SQL only. Worker continues after authorized
+  tombstone/logout; it does not run Auth or accept an unverified client actor.
+- Exact immutable object path; one durable DELETE permission. Lost DELETE and
+  probe replies recover via new worker GET only. Lost final SQL response is
+  resolved from committed metadata without another DELETE or arbitrary new key.
+- NoSuchKey semantic404 is kept distinct from HTTP400. Error/authority matrix
+  rejects masked/ambiguous/malformed/oversized/duplicate/redirected responses and
+  absent/suspended/enabled versioning. Real provider authority is REQUIRED and
+  UNSUPPLIED: production cannot legitimately use the synthetic test attestation.
+- Opaque witness issuer/target/attempt binding, one use, monotonic expiry and
+  cancellation. Raw provider details are discarded; generic errors only.
+- Atomic final state/absence/quota/retention; NULL and 29day retention updates
+  rejected by actual PostgreSQL CHECK. State alone cannot forge completion.
+  No scheduled privacy worker, purge, fallback delete or negative writer ACK.
+
+Actual final backend verification
+Node combined offline media/photo suite: 220 PASS,0 FAIL,0 SKIP (40 new erasure
+adapter cases;180 pre-existing). Real disposable local PostgreSQL17:39 checks
+PASS with existing prerequisite SQL, new erasure SQL and RAM-only Storage.
+All created local clusters stopped, including earlier failed attempts. No hosted
+object or production permission/versioning/physical erasure has been tested.
+See REPORT/RESULTS and immutable logs for exact commands, hashes and failures.
+
+Corrections during this slice (do not hide initial failures)
+First synthetic flow had a field-name allowlist that excluded the digits in
+p_sha256; corrected TEST harness only. Positive adapter/SQL flow then exposed a
+canonical field ordering mismatch (private/privileged) that falsely denied valid
+provider contracts; corrected new adapter. Initial focused run:32pass/7fail,
+final40pass. Added schema guard, retention NULL constraint, state/proof consistency
+and conflicting error-code rejection during author review; final Node/PG reruns
+cover final code. Initial failed clusters/logs retained; not replayed or reused.
+
+Concurrent UI observation — NOT Antigravity delivery acceptance
+The new photo-entry widget/test appeared while this slice ran. All42 read-only
+UI pins remain fixed and none of the four allowlisted UI outputs were edited
+by Codex. Whole-repo format check (output=none) exited1 on that test file;
+analysis exited0; full Flutter exited1:1556pass,25skip,1fail in the concurrently
+changing photo_entry_section_test (submitting expected, pending observed).
+That source changed during the check, so neither analysis nor the full test run
+is certification of a frozen final UI delivery. Do not combine these outcomes
+with separate runs to claim global PASS. Preserve logs, await owner-delivered
+Antigravity report/receipt, then review its exact hashes before integration.
+
+Disposition
+Bounded backend candidate is author-reviewed and verified OFFLINE only. No new
+live manifest/authority, no acceptance of PH05 operational SLA or M3/AC-P/S/native
+flow. Production deployment remains blocked on real provider-contract enforcement
+and a reviewed composition/delta. No reason to request keys in this slice.
+
+Final composition correction: author review found missing lookupJob in the new
+fenced factory. Added strict actor-bound lookup using the unchanged SQL lookup.
+Real existing upload core now submits/publishes, reconciles without resend, and
+then deletes with actual local SQL. Initial synthetic bearer lacked JWT framing;
+corrected TEST fixture only. Final PG39 PASS, Node220 PASS, all clusters stopped.
+Owner later supplied the final UI report/receipt; separate bounded UI review
+checks its exact hashes and does not erase the earlier mixed-source failure.

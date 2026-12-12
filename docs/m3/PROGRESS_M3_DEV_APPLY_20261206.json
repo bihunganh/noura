@@ -1,0 +1,93 @@
+{
+  "status": "APPLIED_SELF_POSTFLIGHT_PASS_M3_PARTIAL",
+  "owner_apply_approved": true,
+  "approval_date": "2026-12-06",
+  "manifest_sha256": "94a4f0dd5ed7bb0289b1160a8fd49668caebad89811bc7bc8ce254fe6df2328a",
+  "target": {
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "postgres": "17.11"
+  },
+  "preflight_observed_at": "2026-12-06T11:00:42.301863+00:00",
+  "postflight_observed_at": "2026-12-06T11:03:25.206878+00:00",
+  "migrations": [
+    {
+      "version": "20261206110138",
+      "name": "m3_progress_extension_v1"
+    },
+    {
+      "version": "20261206110230",
+      "name": "m3_progress_foundation_v1"
+    },
+    {
+      "version": "20261206110313",
+      "name": "m3_progress_api_v1"
+    }
+  ],
+  "schema_expected_sections_matched": [
+    "columns",
+    "indexes",
+    "extension",
+    "functions",
+    "constraints",
+    "private_tables",
+    "private_policies"
+  ],
+  "schema_differences": [],
+  "legacy_differences": [],
+  "table_counts": {
+    "photos": 0,
+    "previews": 0,
+    "goal_phases": 0,
+    "daily_metrics": 0,
+    "mutation_receipts": 0,
+    "account_preferences": 0
+  },
+  "client_table_grants": 0,
+  "authenticated_execute_capabilities": 6,
+  "anon_execute_capabilities": 0,
+  "storage_buckets": 0,
+  "flutter_write_gate_closed": true,
+  "capability_closure_used": false,
+  "extension_owner_reconciliation": "An extra local verification initially assumed extension owner postgres, which is not pinned by the approved manifest. Managed DEV reports supabase_admin as extension owner, like existing managed extensions. Exact applied SQL, btree_gist1.7, extensions schema and migration history match scope; no ownership change attempted.",
+  "advisor_summary": {
+    "security": [
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "before_count": 4,
+        "after_count": 10,
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "level": "WARN",
+        "before_count": 8,
+        "after_count": 8,
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+      },
+      {
+        "name": "auth_leaked_password_protection",
+        "level": "WARN",
+        "before_count": 1,
+        "after_count": 1,
+        "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+      }
+    ],
+    "performance": [
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "before_count": 5,
+        "after_count": 10,
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index"
+      }
+    ]
+  },
+  "limits": [
+    "Metadata and ACL self-postflight only; no real JWT/PostgREST runtime requests",
+    "No seed, account/profile writes, Auth settings, Storage, device or app activation",
+    "No SDK/pending/UI composition/native or M3 acceptance",
+    "Original proposal/manifest/local receipt preserved as historical pre-approval evidence"
+  ]
+}

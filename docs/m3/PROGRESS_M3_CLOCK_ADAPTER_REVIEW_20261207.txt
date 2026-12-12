@@ -1,0 +1,89 @@
+NOURA M3 — Isolated CRLF/LF scope adapter fix review — 2026-12-07
+Verdict: OFFLINE_SELF_REVIEW_PASS / MEASUREMENT_START_LOCKED / M3 PARTIAL.
+Author self-review only; no live, independent, native or milestone acceptance.
+
+Authorization and preservation
+Owner authorized offline CRLF/LF fix/tests/review only. No DEV measurement/Auth,
+clock/TTL change, fixture or Storage. No new real time sample or fresh DEV metadata.
+Repo feat/ai-workflow-v2 / HEAD baa327057527ba9c3648e0a270e02e3f05b132f7; index empty.
+858 protected baseline files unchanged; no commit/push/reset/stash or tooling upgrade.
+Consumed clock283 capsule SHA9594fa455b97b600cb13d2bf15840dcff5673698f547f6a95ad25c5f21d04c88
+and full ac7e6c17 claim/BEFORE/stop/result files remain byte-identical. Raw pending
+postflight flag remains false; external postflight assessment is not rewritten.
+Approved271 and consumed SDK262/246/root artifacts unchanged; old ledgers retained.
+
+Fix and guard boundaries
+New clock_scope_adapter.mjs reads the actual approved plan and SQL files, verifies
+original raw-byte SHA256, decodes UTF8 strictly preserving BOM, then converts only
+CRLF/lone CR to LF, matching frozen Python read_text(encoding=utf-8). No trim,
+whitespace/literal/Unicode normalization, source EOL rewrite or SQL content edit.
+Returned scope/queries are frozen. Audit distinguishes raw-source SHA from resulting
+controller-text SHA; equivalent text never substitutes for the original raw-file pin.
+The original driveClockProbe comparison/order/target/budget/dispatch guard is untouched.
+Do not normalize an action received from an untrusted caller to make it pass.
+Prepare validated scope before new claim/helper startup; no hand-built raw Node scope.
+
+Host-path review finding closed
+CLI tests first passed, but direct Node REPL import exposed a second adapter issue:
+host Buffer has a different realm and fails instanceof Uint8Array. Replaced that
+check with ArrayBuffer.isView plus one-byte elements. Non-byte/fake views stay blocked.
+Fixed module imported successfully by the actual Node REPL, including a revision URL
+equal to the verified module source SHA. Audit confirms all five controller texts
+contain no CR and retain the expected raw-source pins. No controller/connector started.
+Module cache revision is documented; stale REPL bindings must not be reused.
+
+Separate entry and permission
+New clock_adapter_controller.py reuses immutable lower-level Controller/helper and
+has its own capsule/start pattern/root under m3-clock-adapter-live. It rejects the
+old start authorization and consumed run identity. Current live/start=false, run_id=null.
+No real new start/claim/BEFORE exists. --serve expected exit2 at
+CLOCK_ADAPTER_MEASUREMENT_NOT_APPROVED before root/claim/helper or action.
+--check verifies new294 pins, frozen283 and approved271/old262/246/runtime/roots.
+No frozen source was disabled, repinned or edited to create this permission boundary.
+New start requires a separate explicit owner record and fresh exact34 preflight;
+this offline task does not authorize measurement, Auth or retry of the old identity.
+
+Validation
+16 new Node tests PASS: LF/CRLF/CR/mixed/BOM/Unicode/literal whitespace versus actual
+Python reads, invalid UTF8, cross-realm bytes/non-byte rejection, actual CRLF files,
+all five query equivalence, raw pin failure on byte/EOL changes, redacted IO errors,
+and strict guard refusal of changed SQL before connector dispatch.
+End-to-end regression obtains scope from the real Node loader, not Python-provided
+expected query strings. It drives frozen bridge -> new entry -> frozen controller ->
+actual local Dart IPC with fake connector replies and TEMP-only permission/root/kind
+patches. Seven model calls and three synthetic samples, never live evidence.
+5 new Python tests PASS: isolated build integrity, start gate before side effects,
+old record/identity refusal and tampered adapter-source pin rejection.
+Full Python218PASS=205runtime+13scope under inherited literal-loopback DNS/socket
+fence; consumed preparation expectations use TEMP models only. No ResourceWarning.
+Full Node26PASS=old10+new16. Actual Node REPL imports PASS with0connector calls.
+dart --suppress-analytics format --output=none --set-exit-if-changed .:
+247files/0changed,exit0; flutter analyze --no-pub:0issues,exit0.
+flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded:
+1165PASS/22SKIP,exit0. All live opt-ins removed; optional SQL/live cases remain SKIP.
+flutter --suppress-analytics --no-version-check build web --no-pub:exit0;
+existing CupertinoIcons font warning retained. git diff --check:exit0.
+No existing Dart/SQL/app/domain/controller/helper/dependency/Android source changed.
+
+Limits and current result
+This fixes host query text and module portability, not clock skew. Offset remains
+NOT_MEASURED; no new DEV transport/latency/postflight result. Last real clock attempt
+stays0samples and externally postflighted; its raw POSTFLIGHT_PENDING is preserved.
+No clock/JWT/TTL/freshness/SDK SQL guard relaxation, retry, pending-key retirement or
+Storage/device action. Local clock reads occur only in synthetic IPC tests.
+No M3/native/SDK writer/power-loss acceptance. Old SR cause remains NOT_ESTABLISHED;
+issuedAfterObserverClock and historical25PASS/3NOT_RUN/W16FAIL/ambiguous key unchanged.
+Flutter/ordinary SDK gate closed. Actual measurement still needs its own owner start.
+
+Files / SHA256
+docs/m3/PROGRESS_M3_CLOCK_ADAPTER_APPROVAL_20261207.json ed1c3f1adc7abc7940c05fb41007131f170728a87b27a0a31ceb9f666c4ef6b1
+docs/m3/PROGRESS_M3_CLOCK_ADAPTER_BUILD_20261207.json 424d8c64890e9a813d507d7d67f1ac37bde909bee732ed94c611ca7623951619
+tools/progress_runtime/README_CLOCK_SCOPE_ADAPTER.md d4118aabe48c919a3ed7c676e1a88424d7c9da585911959581254dee413f97c4
+tools/progress_runtime/clock_adapter_controller.py 705912ff9261dad9c7418b22bd929f3c055d59ebbb8e5311b42b7e25b1151f8e
+tools/progress_runtime/clock_adapter_offline_checks.py ee817ba98c0a87b922e0f7d238d7f8445cbbb1519ff26cff4138111d1efc4f4a
+tools/progress_runtime/clock_scope_adapter.mjs a81c739ecca0b710eaa46a7b6e256cf3706891a545314f021f09eb05182549d7
+tools/progress_runtime/clock_scope_adapter_test.cjs 811bc020f9985aea4e9b4e2afb6ecc5978f6f58d4f8151f7d596c0f544abd12b
+tools/progress_runtime/test_clock_adapter_controller.py da91c14c78565db4ef4df26ac5f2e1ce6680b5cb1d08f5146bebc4e687913d1a
+Updated mutable docs: docs/AI_PROJECT_BOARD.json, docs/DECISIONS.md, docs/PLAN.md, docs/STATUS.md
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-adapter-fix
+Receipt self-excludes and hashes new outputs/docs/final closed logs and host-import audits.

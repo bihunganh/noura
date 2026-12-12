@@ -1,0 +1,72 @@
+NOURA M3 — CODEX NON-AUTHOR CONFIRMATION UI REVIEW — 09/12/2026
+Verdict: CHANGES_REQUIRED — CUI-F1 / P2. Do not mount this revision in app.
+M3 remains PARTIAL. No new live/device authority; Flutter write gate stays closed.
+Workspace: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+
+SOURCE AND REVIEW SCOPE
+Reviewed Antigravity's delivered standalone ProgressConfirmationSection and its
+11 widget tests. Codex did not author those two files; Codex authored the
+underlying submission/comparison work, so this is not an independent review of
+the entire M3 architecture. No sub-agent was used. No Antigravity source, test,
+original report or receipt was edited. Existing unrelated dirty work is retained.
+18/18 integrated source pins, all4 delivered hashes and all10 referenced author
+log hashes match the actual files. This establishes identity, not acceptance.
+Author reports 465 Progress PASS. Codex did NOT rerun that entire suite here.
+
+DELIVERED SHA256
+progress_confirmation_section.dart:
+a1708b4699d66c9fe3f4e3c967eed1bb35e82538458e93d3a8865439103e7758
+progress_confirmation_section_test.dart:
+bca165c3e3fae13896e40cc4d089faf88e751cbf6be6d8d4506116ae960718d8
+ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.txt:
+fc5a41f99536a3a773f0694eb85a62bfd6dfaf162f544cbb52e74ddcd3693bda
+ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.receipt.json:
+0c7beec6305c7efd068126f7f20a37dae1e6dd8433c9758b8b8d5fbbd57e4056
+
+CUI-F1 / P2 — OLD SUCCESS DESCRIBES A NEWER UNSAVED FORM
+Source: lib/features/progress/presentation/widgets/progress_confirmation_section.dart
+Applied confirmation lines455-472 and recovery lines566-580 accept a still-ready,
+idle controller after their own reload. Identity/instance checks do not establish
+that a newer form has not been prepared. Form-change synchronization lines190-203
+clears the old ticket but leaves the success banner from a prior operation.
+
+Three executable regressions in progress_confirmation_section_review_test.dart:
+1. Confirm saves synthetic weight71; a ready/reload listener prepares weight72
+   before the old await resumes. UI announces success while showing unsaved72.
+2. An unknown response is recovered via receipt lookup; the same newer draft72
+   arrives during reload. Old recovered-success appears over unsaved72.
+3. Normal sequential interaction: save71 successfully, then prepare draft72.
+   The previous success banner remains. This case does not require overlap.
+All three assert saved gateway row71.00, current preview72.00 and exactly1execute
+BEFORE asserting that the old success text is absent. They fail at that final UI
+assertion. This is a misleading presentation finding, not observed data corruption
+or a second backend write. Recovery remains lookup-only in the reproduced case.
+
+MINIMUM FIX
+Bind applied presentation to its still-current operation/form intent while
+allowing the legitimate completion's own reload. Clear obsolete success when a
+new local form is prepared. Never let an old completion clear a newer ticket,
+warning acknowledgement or busy operation. Simply requiring the old op token
+after reload would suppress legitimate success too; preserve the normal path.
+Keep pending/recovery safety and session replacement protections. No business,
+SDK, SQL, provider or gate change is needed for this UI finding.
+
+CHECKS ACTUALLY RUN BY CODEX
+Focused original11 + Codex3: 11PASS / 3FAIL / 0SKIP, exit1, complete run.
+Earlier first2 regressions failed and original11 + first2 yielded11PASS/2FAIL;
+those logs are retained, not replaced by the final run.
+Review-test format check:1file,0changed,exit0.
+flutter analyze --no-pub: No issues found,exit0, includes new review test.
+No new full Flutter/Web/Android run; do not promote the older frozen-source
+1451PASS/25SKIP result to include these later UI files/regressions.
+The synthetic memory pending port is a scheduling fixture only, not durable
+SQLite/Android persistence evidence. Author's original SQLite tests remain intact.
+
+Evidence root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-confirmation-ui-review
+before.json binds delivered/source/log identities; author-plus-codex-reviewed.log
+is the final focused result; analyze.log is the actual analyzer run.
+Git index remains empty. No reset/stash/stage/commit/push, Auth, DEV request,
+fixture/object/Storage write, SQL apply, key entry or gate opening in this review.
+See companion FIX_TASK and new FIX_SOURCE_PINS for owner manual relay.

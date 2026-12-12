@@ -1,0 +1,100 @@
+NOURA M3 — D2 NỀN MEDIA ĐÓNG — GÓI REVIEW PHẠM VI — 10/12/2026
+ĐỀ XUẤT MỚI, CHƯA ĐƯỢC DUYỆT CHẠY. KHÔNG PHẢI RETRY D1.
+
+1. Quyết định đã duyệt / đề xuất mới
+Giữ không chồng ngày phase,1metrics/account/day,sửa cập nhật; PH01–PH08,
+gateway xác thực mỗi lần đọc,capability<=60s,no-store,khôngURLStorage trực tiếp.
+Chưa có quyền live mới. Flutter/native/host/media runtime giữ đóng.
+D2 là đề xuất MỚI:6SQL cùng1transaction +1bucket private rỗng,14caller slots.
+Khác D1 cũ2SQL/20slots: thêm upload intents/lookup,writer fence/erasure và
+actor-checked deletion lookup; unfenced service claim không còn EXECUTE.
+Không âm thầm nối SQL mới vào run/receipt/pins/grant D1 đã tiêu thụ.
+
+2. Baseline và nguồn chứng minh
+Worktree C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura.
+Branch feat/m3-completion-20261207;HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Latest UI closed-gate integration đãreview/mount,full1659PASS+25SKIP ở checkpoint
+trước. Host6route đã296Node PASS; đây là bằng chứng offline,không deployment.
+D1v07 RETRY1 cũ dừng BUCKET_PRE,0apply/0create; riêng bucket-read run09/12 trả
+HTTP400 +semantic404 +NoSuchBucket. Chỉ là quan sát lịch sử,không fresh admission.
+Không phục dựng body cũ hoặc suy key sai từ HTTP400 chung.
+
+3. Artifact review
+Manifest PROGRESS_M3_DEV_D2_MANIFEST_20261210.json;51SOURCE_PINS mới đi kèm.
+Payload supabase/proposals/progress_media_dev_d2_bundle.sql (~54KiB).
+Giữ nguyên6SQL gốc theo SHA,thứ tự:storage deny→media grants→upload intents→
+upload lookup→erasure/fence→actor erasure lookup. Compiler chỉ bỏ transaction
+ngoài của nguồn đãpin và bọc1BEGIN/COMMIT;không sửa body27functions.
+Reuse executor guard cũ bằng đọc AST literal,không import/chạy old controller.
+Thêm postguard:runtime1rowfalse,6business/media tables rỗng,RLS7tables,client
+EXECUTE bị chặn,unfenced service grants rút,bucket còn vắng trướcCREATEriêng.
+Đây là tính nguyên tử của SQL transaction;không khẳng định migration history
+của provider nằm cùng transaction. Postflight phải kiểm1history entry mới.
+Không test/apply SQL ở DB nào trong lượt chuẩn bị này;guard_DB_tested=false.
+
+4. Đúng14caller slots — không tính HTTP nội bộ của provider
+01 PROJECT_PRE: scoped get_project(id=wuhxwgbhioooibquvbrt).
+02 NAMESPACE_PRE: scoped execute_sql(query=namespace pinned cũ),project_id cố định.
+03 AUDIT_PRE: scoped execute_sql(query=D2_READONLY mới),project_id cố định.
+04 REST_CONFIG_PRE: private GET api.supabase.com/v1/projects/<ref>/postgrest.
+05 STORAGE_CONFIG_PRE: private GET api.supabase.com/v1/projects/<ref>/config/storage.
+06 BUCKET_PRE: private GET <ref>.supabase.co/storage/v1/bucket/progress-private.
+07 APPLY_BUNDLE: scoped apply_migration;name=noura_m3_media_d2_disabled_20261210,
+   project_id cố định,query là payload đãpin,không SQL tùy ý.
+08 BUCKET_CREATE: private POST /storage/v1/bucket,đúng body trong manifest.
+09 PROJECT_POST;10 NAMESPACE_POST;11 AUDIT_POST;12 REST_CONFIG_POST;
+13 STORAGE_CONFIG_POST;14 BUCKET_POST. Dùng đúng thứ tự manifest khi dispatch;
+không tự đổi thứ tự/tăng slot/retry hoặc chạy bảng mô tả này như code.
+Chính xác tối đa7MCP invocations +7privateHTTPS dispatch,2mutations.
+
+5. Admission / giới hạn thực thi
+Chỉ supabase_noura_scoped,không OAuth rộng. Mô tả/schema tool hiện có đã đối
+chiếu OFFLINE;chưa gọi tool DEV để chứng minh kết nối/quyền hôm nay.
+M2 phải idle từ lúc owner duyệt bắt đầu tới hết postflight;không writer/deployer
+song song. Metadata đúng project/name/ACTIVE_HEALTHY và tuổi<=300s.
+Fresh preflight phải còn stage0:không media schema/policies/bucket/object đích;
+namespace34hash cũ đúng;RESTkhông expose2media schemas;Storage config hợp policy.
+Nếu schema/bucket đã xuất hiện từ chat khác:STOP,không reuse/upsert/drop/repair.
+Bucket missing chỉ từ projection hợp lệ đúng NoSuchBucket/statussemantic404;
+không biến HTTP400 thành HTTP404 hoặc nâng verdict cũ. Mọi điều kiện khác vẫn
+phải đạt. New adapter giữ nguyên old observation và ghi riêng prerequisite D2.
+Nguồn/tokens/tool availability không chứng minh quyền migration executor thật.
+Gói đề xuất guarded attempt dưới quyền sẵn có;không nâng token/role/ownership.
+Guard buộc current_user=postgres và không read-only;PG kiểm quyền DDL thật.
+Nếu bị từ chối,giữ kết quả và postflight;không đổiguard/đổirole để vượt qua.
+
+6. Input kín và binding chưa cấp quyền
+Chưa mở input trong bước này. Không nhận key/password/token trong chat.
+Khi có owner start mới,verify toàn51pins +payload/manifest trước input. Reuse
+cơ chế nhập kín local hai pha đã có;hai key RAM-only:Management PAT sbp_ và
+Storage sb_secret_ đúng project. Không sửa key,ghi argv/
+env/file/log/hash/app,tạo/rotate hoặc nâng quyền. Management chỉconfig-read;
+mutationSQL đi scoped MCP,bucket-create dùng đúngStorage route.
+Private HTTPS adapter mới chỉ gắn các observer cũ vào request D2;không launcher,
+không collector và không tự cấp owner admission. Callback admit phải chứng minh
+owner grant MỚI +manifestSHA +freshness +newclaim;record_intent phải fsync slot
+đơn dụng trước connect. Không dùng controller Wire D1 cũ trực tiếp vì nó buộc
+oldmanifest/oldclaim. Không monkeypatch/reroute để vượt oldchecks.
+Manifest private_bridge_D2_binding_verified=false:chưa gắn/review kênh admission/
+keyconsole thật của một lượt D2. Scope review KHÔNG cho mở key hay bắt đầu.
+Tối thiểu trước start:cụ thể hóa binding/claim/operator input của D2 theo packet,
+review offline,giữ cùng14slots. Không thêm framework/vòng control-channel mới.
+
+7. Postflight và khi không rõ kết quả
+Audit mới giữ oldcatalog và thêm27function bodySHA LF,counter3bảng upload/fence/
+erasure. Zero chỉ có ý nghĩa khi quyền SELECT +RLS visibility được chứng minh;
+unknown/permission-mask trảNULL hoặc lỗi là UNVERIFIED,không PASS.
+Sau success:exactschema/function/ACL/RLS,1configfalse,6bảngrỗng,1newhistory entry,
+foundation34/config cũ không đổi;bucket privateSTANDARD/DISABLED/5MiB/JPEG,
+lifecycle không cấu hình,0objects. NếuGETthiếufield,SQLcatalog phải chứng minh;
+không bịa type/lifecycle. D2 không thay thế provider authority của physical erase.
+Mỗi intent/slot tiêu thụ trước call. Mọi fail/timeout/unknown:ngừng normal/writes,
+chỉ6POSTcòntrongbudget;khôngautorun thêm,khôngretry apply/create,khôngrollbackDROP.
+Nếu mất kết quả/khôngđủ quyền postflight:UNRESOLVED,giữclaim/bằngchứng/dữliệu.
+
+8. Ngoài phạm vi / chưa nghiệm thu
+Không Auth tài khoản,fixture/ảnh/object,normalizer build rows,APIexposure,
+host/endpoint/worker deploy,runtime/gate enable,clock/AuthTTL changes,Android
+install/run/ADB. Bucket rỗng không chứng minh xóa vật lý/backup/version history
+trong tương lai. Realadmission/ingress/OScodec/provider/worker và exactAPK QA
+còn thiếu. M3 PARTIAL,10/12 HIGH RISK;15/12 coredeadline không đổi.

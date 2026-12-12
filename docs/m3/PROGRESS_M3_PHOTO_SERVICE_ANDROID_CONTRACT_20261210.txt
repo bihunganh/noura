@@ -1,0 +1,86 @@
+NOURA M3 — PHOTO SERVICE / ANDROID OFFLINE INTEGRATION — 10/12/2026
+
+Giữ nguyên quyết định đã duyệt
+Phase không chồng ngày, kể cả ngày biên; một metric/owner/ngày, sửa cùng record.
+PH01–PH08, grant <=60s/no-store, xác thực actor từng request, tombstone trước
+physical erasure; chỉ complete sau writer settled và absence witness đúng
+object. Metadata sau absence giữ >=30 ngày; không hứa SLA24h/backup/all-copy.
+D2 VERIFIED_DISABLED đã đóng; không replay/apply bundle/tạo bucket lần nữa.
+
+Thay đổi sản phẩm trong gói này
+progress_media_private_rpc.mjs: chặn việc adapter vô tình gửi API schema private
+qua PostgREST. Chỉ13 service functions đúng chữ ký D2; không expose schema,
+không cho unfenced claim/legacy publish/helper/arbitrary SQL. Tên function và
+cast lấy từ allowlist cố định; dữ liệu là positional parameters. Flat JSON chặn
+duplicate/extra/unsafe input. DB role service_role, search_path pg_catalog,
+statement14s/lock2s/idle15s là SET LOCAL trong transaction riêng mỗi RPC.
+Success chỉ trả sau COMMIT. SQL NULL đúng1row -> JSON null cho API jsonb nullable,
+không biến false boolean ACK thành null. DB lỗi/shape sai vẫn generic failure.
+
+connect({signal}) là cổng driver server thực, không có connector mặc định hay
+password/key trong app. Connection phải exclusive, TLS verify certificate +
+hostname đầy đủ, không dùng rejectUnauthorized=false. Client query({text,values})
+phải parameter-bind; release(true) destroy thay vì trả pool khi abort/error/
+unknown commit. Late connect sau cancel phải destroy. Whole15s gồm connect;
+driver/connect phải thực sự hỗ trợ giới hạn tài nguyên/cancellation. Không
+retry DB/COMMIT. Server-side shared admission/pre-Auth ingress vẫn bắt buộc,
+không thay bằng process-local counter hay tự tăng quyền login/role/token.
+No such deployed connector/TLS/role authority is claimed from these tests.
+
+progress_photo_service.mjs: ghép host6routes + private RPC + normalizer đãpin +
+fenced writes và internal erasure ports. Default isEnabled false. Không load
+env/secret, listener, scheduler, job scanner, key collector hoặc coordinator.
+Auth/Storage vẫn gọi qua bounded ports cũ đúng origin; DB không REST. Physical
+eraseOnce/reconcileErasure chỉ server function, không HTTP route/client method.
+Worker cần admitWorker và verifyProviderContract thật; không cấp proof mặc định.
+Whole15s bao gồm chờ worker admission; timeout/cancel/gate closure chặn late
+dispatch và giải phóng late permit. Không coi logical cancel là writer settled.
+
+Normalizer tái dùng Windows/Python/Pillow capsule cũ, original qua RAM/pipes,
+JPEG stripped/descriptor/build/hash/readback giữ nguyên. Đây KHÔNG phải Linux/
+Supabase Edge decoder artifact; không giả Node child_process chạy trên Edge.
+Host/OS/network routing tới fixed noura-dev /functions/v1/progress-media phải
+được chốt trước deployment. Chưa có entrypoint/driver/shared limiter/job source
+hoặc provider proof trên host đích. Các phụ thuộc đó không được fake khi live.
+
+Android package được chuẩn bị
+progress_android_photo_providers.dart có private-read runtime provider, SDK
+grant/read cũ và explicit override cho gateway hiện có. Gate write + Android +
+read opt-in được kiểm trước config/SDK. Runtime dispose thuộc provider, controller
+chỉ mượn. Upload/delete/phase/metrics providers và UI đã mount được tái dùng.
+progressAndroidCandidateOverrides nhận cùng SDK do host sở hữu + config fixed
+noura-dev; từ chối SDK rest.url khác project. Không tạo phiên/client thứ hai,
+không initialize/login/refresh/log out hay đóng SDK của caller. Read opt-in
+false, write/native/host/backend gates giữ false. Không tự mount launcher.
+
+Đây là prepared bindings, chưa APK candidate có thể dùng để QA sản phẩm. Gradle
+progressDevelopment cũ chỉ cho headless5001/.progressm3diag, không được gọi nó
+là UI candidate. Chưa sửa main/Gradle/native để lách guard; artifact/device sau
+phải có package/version/entry/config/SDK/session/gate policy và SHA cụ thể.
+Không thêm dependency hoặc đổi pubspec/lock/Flutter/Android tooling.
+
+Local validation phạm vi rõ ràng
+Node mock tests không mở mạng. Integration cluster PG17 loopback mới, synthetic
+actors, auth.session/profile thật trong local DB, real private SQL và pinned
+codec; HTTP Auth và Storage hoàn toàn synthetic/RAM. Test-only psql adapter dùng
+persistent transaction, không được ship làm production connector/credential flow.
+Không hosted connection hoặc real key. Local runtime_config enabled chỉ trong
+cluster test mới, không đụng DEV/gate sản phẩm. Giữ cluster/log thất bại và dừng
+chính cluster tạo bởi test; không purge hoặc dùng lại cluster cũ.
+
+Tiếp theo cần thực thi riêng
+Chốt host/OS/route/DB connector với TLS + shared ingress/admission + worker job
+source + authority thực. Chuẩn bị gói nhỏ mới từ baseline post-D2, không stage0.
+Chỉ khi được phép mới deploy/configure server secrets, bật runtime trong phạm
+vi candidate, Auth A/B/anon và fixture/object tổng hợp, install/run/restart trên
+thiết bị định danh. Không nâng token, hạRLS, public bucket hoặc secret Flutter.
+Same exact APK phải thử AC-P1–P3/S: save/edit/reopen/delta, hai ảnh/ngày đúng,
+A/B/anon/TTL/pending/network/session và worker absence. Chưa case nào được ký
+Android PASS trong gói offline này. Review read model sẵn có là M3-only lease
+owner/range/revision; không hứa atomic snapshot Nutrition/Workout/Progress.
+
+Public reference review (không project calls):
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/storage/security/access-control
+https://supabase.com/docs/guides/functions/auth
+Không nâng SDK hoặc đổi JWT/RLS dựa vào ví dụ tài liệu.

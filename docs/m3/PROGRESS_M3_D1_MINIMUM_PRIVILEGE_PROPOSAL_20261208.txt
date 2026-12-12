@@ -1,0 +1,123 @@
+NOURA M3 — PHƯƠNG ÁN QUYỀN TỐI THIỂU / POSTFLIGHT v3 OFFLINE
+08/12/2026 Asia/Saigon — PROPOSED_PENDING_OWNER_REVIEW, NO DEV START
+
+1. SỰ THẬT ĐÃ GHI NHẬN VÀ ĐÍNH CHÍNH CÁCH DIỄN GIẢI
+
+D1v2 dcf4b7b2-9a2f-436c-b079-e3c29281a02c đã tiêu thụ và khóa, 6 request chỉ
+đọc, không SQL apply/Storage/Auth/fixture/key input. Audit hiện trạng lúc đó cho
+policy_owner_ok=false; full catalog và namespace34 PRE/POST không đổi. Đây là
+kết quả HISTORICAL, không phải metadata mới trong task offline này.
+
+Guard v2 đo quyền sở hữu PostgreSQL thông thường; nó không đo ngoại lệ policy
+của Supabase. Diễn giải “chắc chắn thiếu quyền CREATE POLICY” từ boolean đó là
+quá mạnh. Đính chính bằng tài liệu mới này, không sửa bằng chứng/runner cũ:
+chỉ xác nhận guard cũ đã chặn, chưa có DDL probe để xác định quyền thực tế.
+
+Supabase công bố role postgres có thể quản lý policy Storage; supautils có
+policy_grants để cho phép đúng thao tác policy trên bảng được liệt kê mà không
+trao quyền sở hữu bảng. Nguồn upstream cấu hình tại commit tham chiếu có cả
+storage.objects và storage.buckets. Đây là cơ sở thiết kế cần xác minh trên
+DEV, KHÔNG phải bằng chứng DEV đang nạp version/cấu hình đó.
+
+Nguồn chính thống đã đọc08/12 (không lấy discussion cộng đồng làm bằng chứng):
+- https://supabase.com/kb/troubleshooting/revoking-privileges-on-storage-pg_cron-vault-and-extension-objects-has-no-effect-916576
+- https://github.com/supabase/supautils#table-ownership-bypass
+- https://github.com/supabase/postgres/blob/d8666db883fd1bc3bc06654c8db1f8dc39812b82/ansible/files/postgresql_config/supautils.conf.j2
+- https://supabase.com/docs/guides/platform/permissions
+- https://www.postgresql.org/docs/17/sql-createpolicy.html
+
+2. ĐÃ DUYỆT / ĐỀ XUẤT CHƯA DUYỆT
+
+Đã duyệt: PH01–PH08, gateway xác thực, thiết kế D1 hai SQL đã pin + một bucket
+private rỗng. Lệnh hiện tại chỉ duyệt chuẩn bị phương án và sửa recorder offline.
+Giữ nguyên inclusive no-overlap phases / một metrics record tài khoản/ngày.
+
+Đề xuất mới: xác minh capability policy CÓ SẴN của postgres bằng gói discovery
+3 request CHỈ ĐỌC. Chưa duyệt start; chưa đọc DEV bằng query mới. Nếu đủ bằng
+chứng, chuẩn bị runner/manifest D1 mới có guard capability phù hợp và recorder
+postflight v3, review offline, rồi xin start riêng. Không chạy lại manifest20
+đã tiêu thụ, không tự gia hạn authorization hay sửa boolean ở manifest cũ.
+
+3. PHƯƠNG ÁN ƯU TIÊN: GIỮ PRINCIPAL VÀ QUYỀN HIỆN CÓ
+
+Dùng nguyên principal postgres qua kênh quản trị hiện có. Kiểm tra declared
+policy capability cho đúng HAI bảng, không cần principal mới, mật khẩu DB mới,
+ownership transfer hay membership supabase_storage_admin. Hạn chế DDL sau này
+vẫn đúng hai policy restrictive đã pin; không trao quyền tổng quát lên Storage.
+Hai SQL và chính sách ảnh cũ không thay đổi trong phương án này.
+
+Query đề xuất: tools/progress_runtime/d1_owner_capability_v03.READONLY.sql.
+Chỉ trả: role/session identity, server version, owner/RLS/membership hai bảng,
+allowlist GUC preload/supautils.version/supautils.policy_grants và nguồn/context
+đăng ký GUC. Không user/session rows, secret, sourcefile hay hàm đọc filesystem;
+không set_config, SET ROLE, GRANT, ALTER hoặc DDL probe.
+
+Classifier chỉ gọi là DECLARED_POLICY_CAPABILITY_CANDIDATE khi thấy đủ metadata
+đăng ký, version internal, library preload, không pending_restart, role đúng,
+policy_grants JSON đúng và cover cả hai bảng, RLS bật/client graph an toàn.
+Tên GUC do user tự đặt không đủ bằng chứng; wildcard không thay cho exact table.
+Thiếu quyền đọc setting hoặc shape/version chưa hỗ trợ => UNVERIFIED, không
+“sửa” cấu hình. Version/preload là khai báo capability, không xác nhận DDL đã
+thực thi hay tạo quyền cho lần chạy sau. mutation_permitted luôn false.
+
+Các kết quả đề xuất:
+- Đủ declared coverage: giữ nguyên quyền; thiết kế guard mới ghi riêng native
+  owner predicate và declared provider path. Không ép policy_owner_ok thành true.
+  Runner live mới phải kiểm fresh metadata, full privileged-path review, pins,
+  source/schema/namespace và postflight như cũ trước khi apply đúng SQL đã duyệt.
+- Coverage thiếu/ẩn/không xác minh được: dừng và chuẩn bị hồ sơ hỗ trợ Supabase
+  về kênh policy được hỗ trợ. Không tự gửi ticket/chat/email. Không fallback
+  sang superuser, service_role SQL, tạo SECURITY DEFINER wrapper hay đổi owner.
+- Shape lạ/client graph không an toàn/RLS tắt: dừng, báo sai khác, không tự repair.
+
+Không đề xuất sửa supautils.policy_grants, preload, role/GUC, owner, grants toàn
+cục hoặc credentials. Hệ thống quản lý phải tiếp tục sở hữu auth/storage objects.
+Nếu thực sự cần nền tảng sửa cấu hình, phải có scope/decision mới cụ thể trước.
+
+4. GÓI DISCOVERY ĐỂ DUYỆT, CHƯA THỰC THI
+
+Manifest đề xuất: PROGRESS_M3_D1_OWNER_DISCOVERY_PROPOSAL_20261208.json.
+1 OWNER_PROJECT_PRE: get_project(id=ref), đúng noura-dev/healthy.
+2 OWNER_CAPABILITY: execute_sql(project_id=ref), nguyên query chỉ đọc mới đã pin.
+3 OWNER_PROJECT_POST: get_project(id=ref), cùng project/healthy.
+Tối đa3request, readonly3, Auth0, SQLapply0, StorageHTTP0, fixture0, retry0.
+Không terminal/key input, không dùng A/B login, không permission probe rollback.
+Nếu lỗi hay không đủ bằng chứng: giữ claim/result, dừng, không tự thêm call.
+Đây là proposal/query/classifier; không có launcher DEV hay authorization được
+phát hành trong task này. Trước lượt đọc mới cần gói start/admission đã review
+và lệnh duyệt riêng, không dùng quyền từ manifest D1v2 cũ.
+
+5. RECORDER OFFLINE v3 ĐÃ SỬA THEO PHẠM VI HIỆN TẠI
+
+File mới d1_postflight_offline_v03.py; d1_deployment_v02.py giữ nguyên bytes.
+Observer tách ghi nhận sự thật khỏi quyền mutation: false owner/RLS/client graph
+được ghi nguyên là failed_preconditions, không đổi thành true. Shape/catalog
+không giải thích được được ghi RECORDED_UNINTERPRETABLE_AUDIT, không gán PASS.
+Namespace observer dùng oracle SDK gốc, không còn phụ thuộc một audit PASS
+receipt mới được phép đối chiếu. Không nới canonical catalog/namespace/delta.
+
+Kết quả baseline unchanged đòi đủ ledger, đúng hash catalog/namespace và thời
+gian POST mới hơn PRE. Bất kỳ mutation dispatch nào => requires reconciliation,
+dù không có ack commit. Thay đổi dữ liệu/cấu hình, thiếu reply hay out-of-order
+không được báo unchanged. Tất cả đường ra đều deployment_pass=false và
+mutation_permitted=false. Timestamp lịch sử không là permit freshness.
+
+CLI chỉ --check / --replay-frozen / --write-derived; không network/key prompt/claim/dispatch/apply.
+Writer chỉ tạo độc quyền một báo cáo mới cố định, fsync và từ chối overwrite;
+không nhận output path của user, không viết vào bất kỳ thư mục run đã tiêu thụ.
+Replay thực tế đọc đúng20file frozen và assessment HMAC cũ, không raw-replay:
+nguyên body audit cũ không được lưu, nên không thể tái tạo hay tuyên bố đã phân
+tích lại raw provider response. Báo cáo mới là DERIVED_FROM_FROZEN_LOCAL_SEALED_ASSESSMENT,
+không thay receipt, finalizer hoặc reopen run cũ. Hàm observer cho raw response
+mới chỉ được kiểm bằng dữ liệu giả lập/localPG; chưa nối vào live runner.
+
+6. KIỂM TRA / GIỚI HẠN
+
+Review/receipt riêng ghi số unit/localPG/Flutter cuối cùng. Local PG là cluster
+giả mới, dừng sau test; không cài supautils hay thay quyền của DEV. Test có kiểm
+custom GUC giả không thể chứng minh capability. Không tuyên bố mô phỏng này là
+hook supautils thật hoặc đã có quyền deploy.
+Task này không Auth/metadata DEV/nâng quyền/apply SQL/fixture/Storage/device;
+gate ghi/read Flutter false, config/gateway null, M3 PARTIAL. Source pins cũ,
+20file D1 và102file SR2 bất biến. Proposal discovery và D1 start tiếp theo vẫn
+chưa duyệt; PH01–PH08 và scope đã chốt không bị thay đổi.

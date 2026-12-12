@@ -1,0 +1,72 @@
+NOURA M3 — CODEX F1/P2 PRIVATE PHOTO UI FIX RE-REVIEW — 2026-12-07
+VERDICT:PASS_BOUNDED_OFFLINE_UI_FIX / F1_P2_CLOSED / NOT_INTEGRATED / M3 PARTIAL.
+Non-author review of Antigravity UI fix by Codex; not full M3 acceptance.
+
+1. Provenance and immutable inputs
+Implementation:C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura, feat/m3-completion-20261207.
+Frozen execution:C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2.
+Both HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, empty index, no commit/push.
+Returned four files including receipt self SHA match the user's delivery. All four
+reported Antigravity logs match SHA.61/61 read-only fix pins and their manifest
+unchanged, including the original NEEDS_FIX review and four Codex regressions.
+Original runtime341source/126external/4tool hashes and offline SDK/backend9file
+capsule preserved.584 integration source/document files snapshotted before tests
+and unchanged afterwards. Codex did not edit returned Dart/source/test files.
+Pre-edit editable hashes are historical Antigravity claims, not a new Codex
+observation. Independently removing ONLY the13 inserted UI lines recovers the
+exact old UI SHA; removing the appended test group recovers exact original test
+SHA, showing the original11 widget test bodies were preserved byte-for-byte.
+
+2. F1/P2 correction and review result
+Both selectors pass ValueKey<(ProgressPrivateMediaController,Object)> based on
+controller and opaque bindingIdentity to the INNER DropdownButton. These keys
+are in separate field subtrees and do not collide. The binding token changes
+even for same owner/identical metadata; an ordinary unchanged-binding rebuild
+keeps equal keys. Source inspection of the installed Flutter DropdownButton
+confirms dispose removes only its owned dropdown route. No global Navigator.pop,
+popUntil, global image-cache clearing or new network/production gateway was added.
+Existing callback binding guards, local reset and selective provider eviction
+remain unchanged. The insertion-only fix changes no business/data/SDK API.
+
+Unchanged independent Codex regressions:4/4PASS, covering first-selector A->B,
+same-owner new session, controller replacement, and unrelated app dialog survival.
+Five new Antigravity regressions also PASS in the326-case Progress suite: second
+selector rebind/account/same-owner including identical metadata, replacement
+controller, unchanged-binding parent rebuild preserving both menus and subsequent
+valid selection/load, and unrelated dialog survival on controller replacement.
+No reads dispatch from stale replacement cases; synthetic valid-load test uses
+only the caller's fake gateway. No new P1/P2 found within this bounded fix review.
+F1/P2 is closed for the reviewed standalone widget. Historical NEEDS_FIX evidence
+is retained, not overwritten or repinned; this document supersedes its current
+disposition only. It does not establish real cross-account image/server privacy.
+
+3. Fresh independent verification
+dart --suppress-analytics format --output=none --set-exit-if-changed . :PASS,0changed.
+flutter --suppress-analytics --no-version-check analyze --no-pub :PASS,0issues.
+Codex private-photo review regression file:4PASS/0FAIL/0SKIP, unchanged bytes.
+All Progress tests --no-pub --reporter expanded --concurrency1:
+326PASS/0FAIL/0SKIP.
+Full Flutter suite with the same offline flags:
+1323PASS/0FAIL/24SKIP.
+The24 skipped cases are guarded live suites or unavailable local SQL-fixture
+cases; they are not passing runtime evidence. No tests deleted or altered.
+flutter build web --no-pub :PASS; consult web.log for existing font/wasm advisories.
+git diff --check :PASS in both repos. No pub update/dependency/tool install.
+All child checks used whitelisted environment without Auth/DEV opt-ins and no
+stdin. Synthetic loopback/temporary SQLite tests are local, not DEV fixtures.
+Logs, commands, exit codes, before source snapshot:C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-private-photo-ui-fix-rereview-v1.
+
+4. Scope and next work
+Flutter write gate remains false. No Auth, remote DEV metadata/SQL, fixture write,
+Storage provisioning, device/install/native run, clock/TTL change or claim replay.
+This read/compare widget remains standalone: no private-photo route/provider/shell
+wiring or production media transport. No visual fidelity, server TTL/cache,
+normalization/EXIF, real Storage/JWT/RLS or Android privacy/acceptance proof.
+M3 and AC-P/S remain unaccepted. Existing SDK/backend offline68test report remains
+valid only in its own scope; SR2 still lacks a real operator/entry/launcher and
+media core still requires production verifier/DB/object/normalizer adapters.
+Any UI integration that edits pinned callers needs a separate revision/scope;
+do not rewrite frozen pins, runtime claims or old baselines to allow drift.
+Current task changes only this new review/receipt and four mutable operational
+documents, mirrors review/receipt and those mutable status updates to original.
+No product-source integration is performed by this review.

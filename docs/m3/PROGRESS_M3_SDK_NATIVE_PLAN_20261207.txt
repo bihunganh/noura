@@ -1,0 +1,298 @@
+NOURA M3 — KẾ HOẠCH KIỂM SDK/NATIVE THỰC TẾ — 07/12/2026
+TRẠNG THÁI: PROPOSAL_ONLY / CHỜ DUYỆT XÂY HARNESS / TẤT CẢ CA MỚI NOT_RUN.
+
+1. Quyền hiện có và phần xin duyệt
+
+Được phép trong đợt này: đọc source/bằng chứng local, đối chiếu Git/hash, tham
+khảo tài liệu công khai và chuẩn bị kế hoạch để owner duyệt. Chỉ sửa tài liệu.
+Không chạy Auth, RPC DEV, SQL metadata mới, build/cài Android, thao tác thiết bị,
+ghi fixture/queue, thay gate hoặc tạo Storage trong đợt chuẩn bị này.
+
+Quyết định nghiệp vụ đã duyệt, tiếp tục giữ:
+- Các phase của cùng owner không chồng ngày, tính cả hai biên.
+- Mỗi owner/ngày có một bản ghi chỉ số; sửa cập nhật bản ghi ngày đó.
+- Dùng đúng A/B M2 trong các lượt đã duyệt; đã chấp nhận có thể phải login lại
+  M2. Lượt mới vẫn cần xác nhận M2 idle tại start, không suy lịch sử thành idle.
+- Phạm vi recovery W16/D01/D02 và giữ 34 dòng đã được duyệt và đã chạy xong.
+  Không tái sử dụng claim/start/preview proof hay quyền ghi của lượt đó.
+
+Đề xuất xin duyệt lần kế: XÂY VÀ REVIEW OFFLINE runner SDK đọc/lookup mới (SR),
+và harness Android offline (NP), gồm build/inspect APK offline nếu tooling đã có,
+kèm allowlist/task nếu cần UI Antigravity.
+Duyệt xây không tự cho phép Auth hoặc cài/chạy thiết bị. Khi runner/APK đã
+review xong, đưa manifest/receipt cụ thể để owner duyệt start SR và start NP
+riêng. Chưa xin mở Flutter write gate hay triển khai diagnostic writer lúc này.
+
+2. Baseline đã đối chiếu
+
+Repo C:/dev/noura-m2-workout-20261202-151651-verified
+Branch feat/ai-workflow-v2; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Working tree đang có M3 dirty/untracked kế thừa; index rỗng, không stage/commit/
+push/reset/stash. Source pins ở file SDK_NATIVE_SOURCE_PINS đi kèm, không dùng
+HEAD đơn lẻ làm provenance vì source M3 chưa commit.
+
+Bằng chứng hiện có:
+- SDK/Pending local: decoder/captured lease/closed gate/file-backed SQLite FFI
+  đã kiểm; không phải Android sqflite/process-kill hay native writer E2E.
+- R0 RETRY4 có dùng SupabaseProgressGateway thật cho context/read/lookup trên
+  baseline rỗng; không nói rằng mọi đường SDK đều chưa chạy. Chưa có nonempty
+  historical receipt/tombstone matrix ở SDK hoặc SDK writer DEV/native.
+- W1/RECOVERY kiểm real JWT/PostgREST bằng raw HTTP riêng: recovery PASS31requests,
+  W16 fresh proof/D01/D02 đạt. Ledger hiện hành 25PASS/3NOT_RUN; R07–R09 chưa chạy.
+- Metadata CUỐI ĐÃ QUAN SÁT 07/12 10:20:56 +07:00: 34 dòng A26/B8, Storage0.
+  Đây là baseline lịch sử, KHÔNG thay preflight mới cho bất cứ lượt thực thi nào.
+- 2 UTCpreferences v1, 2 Aphase tombstones v2, Ametric tombstone v5 và Bmetric
+  tombstone v2 (06/12 UTC, current weight/waist null), 15previews/13receipts.
+  Historical receipt snapshots vẫn giữ giá trị tổng hợp theo retention đã duyệt.
+
+Source đang có const progressWritesEnabled=false. Ordinary SDK preview/execute
+đóng; forTesting.allowLoopbackMutations chỉ chấp nhận 127.0.0.1/::1. Không proxy
+loopback sang DEV, đổi host, copy raw-HTTP writer hay bật const để gọi đó là SDK E2E.
+Coordinator chỉ retire pending sau applied + exact expectedTarget được xác minh;
+unknown/not_found/rejected/error không clear, gửi lại, rekey hoặc abandon.
+
+3. Thứ tự triển khai và ranh giới bằng chứng
+
+G0 — Sau khi duyệt xây: tạo SR manifest/guard/finalizer/tests offline, native
+entrypoint/controller/protocol và package isolation, build/inspect APK offline bằng
+tooling đã có; không Auth/cài-chạy thiết bị/DEV write.
+SR — Sau review và start riêng: SDK real DEV chỉ context/read/lookup, dùng A/B M2.
+NP — Sau review APK/target và start riêng: Android sqflite thật, toàn bộ gateway/
+receipt là tổng hợp, không Auth/Internet/DEV. Có thể chuẩn bị song song với SR;
+không cần SR thành công để xây NP, nhưng writer tương lai cần cả hai đạt.
+NW — Chỉ đề xuất lộ trình sau SR/NP: SDK/native writer thực tế, cần thiết kế
+capability + manifest + review + quyền ghi/start riêng. KHÔNG triển khai/chạy nay.
+UI product composition, media/Storage, R07–R09 và nghiệm thu M3 vẫn là việc riêng.
+
+4. SR — SDK đọc/lookup trên 34 dòng giữ lại
+
+Đích duy nhất https://wuhxwgbhioooibquvbrt.supabase.co / noura-dev.
+A UID 618d36e7-fbef-4ae2-91f4-48f05e3e9a1e (hunganh@example.com).
+B UID 5effae06-c2c7-4d3a-b9fe-bec8f25ee050 (dev-b@example.test).
+Hidden local input cho publishable/legacy anon key hợp lệ + đúng A rồi B; không
+token cache, service-role/secret key, args, file cấu hình chứa credentials hay chat.
+Client SupabaseClient riêng trong RAM, auto refresh tắt, không persist session;
+dispose source/gateway/client khi xong. Chỉ logout local phiên vừa getUser-verify.
+
+18 request đề xuất, khóa thành manifest mới trước start; 6Auth +12RPC:
+ SRQ01 A password; SRQ02 A getUser; SRQ03 B password; SRQ04 B getUser.
+ SRQ05 A context; SRQ06 A snapshot 2026-12-06..2026-12-19.
+ SRQ07 B context; SRQ08 B snapshot cùng range.
+ SRQ09 A lookup A_FINAL_DELETE: applied/replayed, exact original saved Av5 deleted.
+ SRQ10 B lookup B_FINAL_DELETE: applied/replayed, exact original saved Bv2 deleted.
+ SRQ11 A lookup A_METRIC_CREATE: historical v1=70kg/80cm, khác current Av5/null.
+ SRQ12 B lookup A_METRIC_CREATE: not_found/known_not_applied=false, không lộ A.
+ SRQ13 A lookup A_EXPIRED: not_found/known_not_applied=false; old key không retire.
+ SRQ14 A snapshot 2026-12-05..2026-12-05: metrics/photos0, vẫn ALL 2phase tombstones.
+ SRQ15 A snapshot chỉ 2026-12-06: 1metric tombstone v5 +2phase tombstones.
+ SRQ16 B snapshot chỉ 2026-12-06: 1metric tombstone v2, phases0.
+ SRQ17 A local logout; SRQ18 B local logout; expected204 chỉ accepted request.
+
+Các key/envelope trên được tham chiếu EXACT từ manifest W1/RECOVERY cũ chỉ để
+lookup, không tạo key/envelope mới, preview, execute, stage hay retire pending.
+Không chạy runner R0 cũ: baseline null/empty của runner đó không còn phù hợp.
+SDK context phải UTC/version1, server today/issued/expiry mới và budget monotonic;
+không copy calendar cũ, freeze clock hoặc cache context vì revision không đổi.
+Snapshot bao gồm cả tombstone; SDK oracle phải giữ ALL phases ngoài date range,
+không áp cách lọc UI vào contract API. Exact owner/nonce/action/envelope/typed
+target được decoder thật kiểm; đối chiếu oracle độc lập từ state/receipt đã pin.
+
+8 ca mới, đều NOT_RUN:
+ SR01 đúng A/B getUser, scope chỉ từ matching SDK auth event và lease hợp lệ.
+ SR02 context/calendar thật UTC1, không lấy JWT parse làm quyền backend.
+ SR03 snapshot không rỗng: owner/ID/date/version/tombstone/null đúng A/B.
+ SR04 historical receipt binding và replayed=true, không đổi thành current row.
+ SR05 B lookup key A không lộ target/receipt A.
+ SR06 old expired lookup không thành no-write/retire/abandon hay preview lại.
+ SR07 biên ngày: metrics theo range, ALL phases, không giả empty cả snapshot.
+ SR08 ordinary preview/execute bị gate chặn trước dispatch; network guard phải
+      thấy 0 mutation request. Không stage SQLite, không giả proof thật.
+
+Ngân sách SR: 0preview/execute, 0successful mutations, 0Progress rows mới, 0local
+pending writes, 0Storage. Auth tạo tối đa 2 phiên mới theo schedule; có thể ảnh
+hưởng login M2 theo rủi ro đã chấp nhận. Không refresh/relogin/global/others logout.
+15s mỗi request, 10phút core, dự trữ 60s cleanup trong cap11phút. Network guard
+chỉ cho đúng schedule host/path/method/body trong RAM; deny redirect/proxy/retry,
+mọi endpoint/traffic phụ phải STOP. Cleanup tối đa 1local logout/verified owner;
+không cleanup owner chưa verify, không retry cleanup nếu lỗi. Kết quả chưa rõ giữ
+NOT_CONFIRMED, không khẳng định revoke. Không thêm speculative recovery lookup.
+
+Trước SR: package/source hashes; schema/ACL/migration/PG/account flags và exact34
+namespace mới; M2 idle; metadata <=5phút cả trước và sau nhập credentials, rồi
+kiểm lại ở child ngay trước Auth. Drift/metadata hết hạn/UID nhầm => STOP, không
+retime/rekey/cleanup dữ liệu. Postflight admin mới sau child phải exact34 và
+fingerprint stable fields/old receipts/previews/versions không đổi; Storage0.
+Không đọc auth.sessions/proof/confirmation_secret hay dữ liệu ngoài A/B scope.
+Raw child output bỏ; chỉ fixed status/stage/request enums, không raw exception/
+Auth error message/token/session_id/password/payload/health values vào log.
+One-shot claim riêng + raw sanitized result bất biến + finalizer riêng; PASS chỉ
+sau postflight. Không sửa ledger25/3 hoặc tự gắn R07–R09 PASS từ SR01/SR08.
+
+5. NP — Native Android offline, durable pending thật
+
+Đề xuất package com.example.noura.progressm3diag, build sequence5001; đây CHƯA
+là app/phiên bản đã tồn tại hay target đã xác minh. Không dùng com.example.noura,
+.fooddev, .workoutdev, APK4003/4008 hoặc update/uninstall app M2/Nutrition để test.
+Hiện Gradle chỉ hiểu Food/Workout và chặn generated listener khác; cần nhánh
+progressDevelopment tường minh, fail closed nếu thiếu/cùng lúc có flag khác,
+package suffix riêng cả khi tooling thay entrypoint thành listener.dart.
+Không đổi release/app routing/providers/shell/product UI hoặc M2 source để mở đường.
+
+Ưu tiên AVD mới từ system image/tooling ĐÃ CÓ; không cài Android tooling/image.
+Target serial/API/ABI/AVD/image/build fingerprint/GPU/version chưa chốt; manifest
+NP chỉ được ready khi đã pin target thực sự và owner duyệt thao tác thiết bị.
+Nếu không có target phù hợp, ghi BLOCKED, không dùng tạm Pixel_7 đang có dữ liệu.
+Không reboot target dùng chung nếu không có scope bảo toàn các app hiện hữu.
+
+Trước install: pin source tree hashes/entrypoint/tool versions/APK SHA256,
+applicationId/versionCode/debuggable/permissions/component/backup trong APK thật.
+Merged manifest offline không có INTERNET; backup/transfer tắt. Harness không
+khởi tạo Auth/client DEV, không đưa config DEV/credentials vào APK. Nếu test
+tool cần INTERNET, tách driver ADB/standalone controller; không nới network cho
+app offline chỉ để runner chạy. Không coi network test là bằng chứng nếu đã nới.
+Không flutter run/test drive tự cài/chọn package/fallback uninstall khi mismatch.
+Install chỉ sau inspect, bằng serial/package/APK khóa; mismatch STOP, không fix
+bằng gỡ app. Không pm clear/uninstall/xóa queue để làm test xanh.
+
+Dùng default SqliteProgressPendingStore trên Android cho ca chính: sqflite plugin
+thật, file app-private noura_pending_progress_v1.db, schema v1, synchronous FULL.
+Không FFI/in-memory/injected open trong ca chứng minh default Android path.
+Gateway synthetic có barrier chỉ giữ Future; không HTTP. Owner/key/target dùng
+bộ UUID tổng hợp riêng, không A/B M2 hoặc key đang ambiguous. Tối đa20slot local
+pending tổng hợp, mỗi case owner/backend riêng để không cần clear unresolved.
+Các file hỏng/schema khác dùng bản sao riêng, mở qua sqflite Android có nhãn
+injected_path, không gắn kết quả đó thành default-path proof.
+
+8 ca mới, đều NOT_RUN:
+ NP01 mở DB default thật, schema/path/private scope/FULL; stage/load đúng bytes.
+ NP02 barrier sau stage COMMIT trước synthetic execute; marker hash trước kill.
+      Force-stop đúng package, xác nhận PID cũ hết, cold launch PID mới; pending
+      key/envelope/target hash không đổi, không tự execute/preview. Không gọi
+      close() graceful hoặc chỉ restart Dart isolate thay process death.
+ NP03 synthetic gateway báo applied nhưng giữ response chưa giao coordinator;
+      force-stop/cold launch, pending còn; explicit reconcile chỉ lookup fixture
+      applied đúng target mới retire, tổng execute đúng1, không gửi lại sau mở.
+      Đây là synthetic receipt, KHÔNG phải real backend applied/lost response proof.
+ NP04 lookup not_found/unknown/rejected/error ở 4partition độc lập: pending giữ
+      nguyên qua process restart, command key mới bị chặn, không abandon/rekey.
+ NP05 owner/backend partition và duplicate stage: không đọc/overwrite slot khác;
+      scope mất hiệu lực thì rollback stage/retire, không publish callback cũ.
+ NP06 DB/schema hỏng/future version/open failure trên file tổng hợp riêng: fail
+      closed, không memory fallback hay tự xóa DB. Disk FULL thực nếu không có
+      cách cô lập/reproduce thì NOT_RUN, không lấp đầy ổ dùng chung để test.
+ NP07 reboot có trật tự AVD riêng sau committed stage, cold launch/read hash còn;
+      không gọi đây là hard power-loss. Không reboot thiết bị dùng chung.
+ NP08 SDK ordinary gate vẫn false trên native, không dispatch mutation; artifact
+      permission/network-deny + harness traces kiểm không liên lạc DEV/Storage.
+
+Orchestrator ngoài app giữ case/barrier sequence + PID/checkpoint/hash/execute và
+lookup counts, không screenshot/logcat thô. Freeze checkpoint trước force-stop;
+timeout/barrier không đạt => STOP, không random kill rồi gọi đó là đúng window.
+Chỉ synthetic DB được đọc trong harness; không run-as/dump files của app thật.
+NP budget đề xuất 1install, tối đa10force-stop/cold-launch pairs, 1reboot AVD riêng;
+actual per-case schedule chốt trong manifest trước start. Không remove harness/
+pending/data/AVD sau test nếu chưa có disposition duyệt; giữ evidence ngoài Git.
+
+6. NW — SDK/native writer tương lai, CHƯA xin quyền thực thi
+
+Không thể chứng minh ordinary SDK writer real DEV bằng source hiện tại khi gate
+đóng. Đề xuất review thiết kế capability chẩn đoán riêng chỉ có trong diagnostic
+entrypoint/package/DEV origin/run manifest/command allowlist, dùng CHUNG đường
+wire/decoder/lease/TTL/validation SDK và coordinator/store thật. Production
+constructor, const gate và loopback-only hook giữ nguyên. Không raw-HTTP fallback
+hoặc proxy làm đường đi thay SDK. Nếu không tách được capability mà vẫn chứng
+minh ordinary gate0dispatch, dừng để owner xét thiết kế; không tự bật gate.
+
+Đề xuất slice writer tối thiểu sau SR+NP PASS, chưa chọn date/ID/key/nonces:
+ NW01 A metric create70kg/80cm trên ngày mới được khóa trong manifest.
+ NW02 A metric patch71kg/79cm theo expectedVersion1, kiểm exact target binding.
+      Omit/null tiếp tục kiểm local; không thêm command live ngoài ngân sách này.
+ NW03 B metric create90kg/100cm cùng ngày, owner khác.
+ NW04 A metric delete expectedVersion2 ->v3/null tombstone.
+ NW05 B metric delete expectedVersion1 ->v2/null tombstone.
+Tổng đề xuất: 5preview +5successful execute/receipts, 2metric rows mới, không
+preference/phase/photo. Nếu baseline34 nguyên, final46rows: A33/B13; giữ 34dòng
+cũ và tất cả preview/receipt. Đây là ĐỀ XUẤT retention mới, CHƯA được duyệt.
+Ngày chọn sau fresh calendar/schema/baseline, không dùng lại 06/12 tombstone;
+new IDs/5keys/envelopes/nonces phải được owner duyệt cụ thể trước writer start.
+
+Gắn một NW01 window: server response applied đã được detector trong RAM xác
+minh nhưng chưa giao coordinator/retire; kill process sau durable stage, đăng
+nhập kín lại đúng owner theo Auth schedule riêng, explicit lookup cùng command
+mới được retire pending. Đó là deliberate withheld-response diagnostic window,
+không khẳng định là lỗi mạng tự nhiên. Không tự replay execute, kể cả not_found.
+Nếu chưa thu được bound applied trước kill: ambiguous; giữ pending/key/fixture,
+stop mọi patch/delete và chỉ lookup theo failure branch đã duyệt. Không dùng
+soft delete disposition khi còn command chưa rõ hoặc current version lệch.
+Manifest sau phải khóa đủ Auth số phiên qua restart, budget requests/sessions,
+TTL/expiry, checkpoints/cancellation, failure lookup và retention PARTIAL; không
+suy 5writes đủ xác định số HTTP/Auth của native restart. Không publish 46 là
+actual final nếu chưa chạy postflight. Storage/media luôn ngoài slice này.
+
+R07 A->B/A->A pending, R08 explicit refresh/captured old-token/new-session lookup,
+R09 natural JWT expiry/session-only revoke phải có session manifest riêng; SR
+không chạy refresh hoặc revoke để lấy thêm coverage. Không đổi Auth/JWT settings,
+giờ hệ thống, TTL hoặc lấy old sessions/cache. Revoke request accepted không
+chứng minh JWT bị từ chối tức thì; test server và report đúng contract.
+
+7. Xây/review, trách nhiệm và bằng chứng
+
+Codex: manifest/oracle/guard/session scope/SDK/coordinator/SQLite, native
+orchestration/package inspection, kết quả/postflight/review. Antigravity: chỉ
+UI Flutter nếu cần diagnostic controls hoặc product UI, qua task allowlist/API/
+fixture/pins do user chuyển thủ công; chưa gửi task trong đợt tài liệu này.
+Không tự nhận cross-review độc lập nếu chỉ author self-review.
+
+G0 dự kiến file mới test/runtime/progress_sdk_read_live_test.dart, support/
+progress_sdk_read_runner.dart; tools/progress_runtime/sdk_read_*; dev entrypoint/
+native harness/controller và task Antigravity riêng nếu có UI. Allowlist chính
+xác/edited Gradle-manifest scope được khóa trong build task sau duyệt. Không
+sửa domain/business rules, SQL/DB schema/deps, routing hay M2 để viết harness.
+File shared Progress nào buộc phải sửa phải nêu diff/reason/re-pin ở task riêng;
+không lén mở rộng allowlist/source pins của consumed wrapper.
+
+Sau code: format/analyze/full tests/Web theo AGENTS; runtime opt-ins default
+SKIP, test positive/negative guards bằng loopback/fake clock và SQLite local,
+không Auth/DEV. Build Android offline sau owner cho phép build scope, inspect
+APK trước xin install/start. Build APK thuộc scope A đề xuất, không cần một lượt
+duyệt build bổ sung sau khi A đã được duyệt. Không Flutter/Dart/dependency/tooling upgrade.
+Nếu shared lib có sửa có chủ đích, giữ nguyên capsule/artefact cũ và tạo baseline
+runner mới; old wrapper pins phải báo drift, không chỉnh old hash cho MATCH giả.
+
+Evidence cho mỗi stage tách run IDs, source/APK/target hashes, request trace
+đã lọc, raw sanitized result bất biến, observed admin pre/post hoặc native
+checkpoints, independent oracle assessment/finalized file và receipt self-excluded.
+NOT_RUN/BLOCKED/FAIL không chuyển PASS do test khác hoặc close/reopen tương tự.
+SR PASS = real SDK nonempty read/lookup + unchanged34; NP PASS = native plugin/
+process-restart persistence synthetic scope; NW PASS sau này mới là scoped SDK/
+native writer E2E. Reboot/force-stop không phải physical sudden power-loss.
+Không nâng thành product composition/M3 ACCEPTED/AC-P1/P2/P3/S toàn phần.
+
+8. Các mục duyệt tách biệt
+
+A. Khuyến nghị: duyệt xây/review OFFLINE SR+NP, build/inspect APK bằng tooling
+   đã có, và manifest/allowlist tương ứng;
+   chưa Auth, install/run thiết bị, ghi DEV hay Storage; gate vẫn false.
+B. Sau A xong: duyệt start SR18requests với metadata/M2idle/input kín mới.
+C. Sau APK/target đã inspect: duyệt NP install/process-stop/reboot riêng và
+   local synthetic SQLite retention; không Auth/DEV, không Storage.
+D. Sau SR+NP: chỉ khi cần, xét thiết kế capability + writer manifest/5commands/
+   final46row retention đề xuất. Quyền A/B/C không bao gồm D hoặc mở gate product.
+
+9. Tham khảo công khai đã kiểm ngày 07/12/2026
+
+Phiên bản từ pubspec.lock local: supabase_flutter2.17.2/supabase2.16.1,
+gotrue2.27.2/postgrest2.9.1/sqflite_android2.4.5. Không nâng bản để theo ví dụ mới.
+Changelog v3 có breaking API; giữ source/lock v2 làm chuẩn cho runner này:
+https://supabase.com/changelog/supabase-flutter-v3
+TLS thay đổi công khai không phải chẩn đoán cause của W1 cũ; native phải dùng
+TLS chuẩn/certificate verification và report failure đã lọc, không bypass:
+https://supabase.com/changelog/cbc-tls-ciphers-deprecated
+Logout/access JWT semantics: https://supabase.com/docs/guides/auth/signout
+https://supabase.com/docs/guides/auth/sessions
+SQLite durability có giả định storage/flush; chỉ ghi đúng phạm vi đã đo:
+https://www.sqlite.org/atomiccommit.html
+ADB dùng target/package xác định: https://developer.android.com/tools/adb
+
+Kết luận chuẩn bị: tất cả21 ca SR/NP/NW mới NOT_RUN; không có Auth/DEV/thiết bị
+hoặc queue runtime mới. Ledger hiện hành25PASS/3NOT_RUN và M3PARTIAL giữ nguyên.

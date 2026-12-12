@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-09 Asia/Saigon",
+  "status": "HANDOFF_FOR_CODEX_REVIEW",
+  "role": "MANUAL_USER_RELAY_ANTIGRAVITY_UI_ONLY",
+  "integrated": false,
+  "m3_accepted": false,
+  "ac_p_s_accepted": false,
+  "workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "original_frozen_C_dev_checkout_accessed_or_mutated": false,
+  "git": {
+    "branch": "feat/m3-completion-20261207",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "commit_or_push": false,
+    "clean_stage_stash_reset_checkout": false,
+    "diff_check_exit_code": 0
+  },
+  "task_file": "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_CURRENT_TASK_20261209.txt",
+  "task_sha256": "c78daea504f7298262296009e96301580bd8c8c88e74a66061a5d3ff8489ce49",
+  "product_data_handoff_file": "docs/m3/PROGRESS_M3_PRODUCT_DATA_HANDOFF_20261209.txt",
+  "product_data_handoff_sha256": "daac3f6dfd3fb105c2e44fa10fb6b77a131ff0cd97b479464a1ff6e09a6767b9",
+  "subagents_spawned": false,
+  "source_pins": {
+    "manifest": "docs/m3/PROGRESS_M3_CONFIRMATION_UI_INTEGRATED_SOURCE_PINS_20261209.json",
+    "manifest_sha256": "dd1dcd356e7a7e549d0be959097dcd1ebd3321826d4155ed9c0817218a463afa",
+    "readonly_total": 18,
+    "pre_edit_mismatches": 0,
+    "post_edit_mismatches": 0,
+    "allowlist_all_absent_before_edit": true
+  },
+  "allowlist_new_files": [
+    "lib/features/progress/presentation/widgets/progress_confirmation_section.dart",
+    "test/features/progress/progress_confirmation_section_test.dart",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.receipt.json"
+  ],
+  "modified_existing_files_by_antigravity": [],
+  "preexisting_non_allowlist_modified_tracked_files_untouched": [
+    "android/app/build.gradle.kts",
+    "docs/ACCEPTANCE_CRITERIA.md",
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/PRODUCT_SPEC.md",
+    "docs/STATUS.md",
+    "docs/THESIS_SCOPE_V2.md",
+    "lib/app/router/app_router.dart",
+    "test/app/router/auth_routing_test.dart",
+    "test/widget_test.dart"
+  ],
+  "outputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_confirmation_section.dart": "a1708b4699d66c9fe3f4e3c967eed1bb35e82538458e93d3a8865439103e7758",
+    "test/features/progress/progress_confirmation_section_test.dart": "bca165c3e3fae13896e40cc4d089faf88e751cbf6be6d8d4506116ae960718d8",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.txt": "fc5a41f99536a3a773f0694eb85a62bfd6dfaf162f544cbb52e74ddcd3693bda"
+  },
+  "hash_self_excluded": "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.receipt.json",
+  "intermediate_failures_fixed": [
+    {
+      "stage": "run1_analyze_and_focused_test",
+      "issue": "Missing import '../../domain/progress.dart' for ProgressSnapshot in progress_confirmation_section.dart (3 undefined_class errors).",
+      "fix": "Added import '../../domain/progress.dart' to progress_confirmation_section.dart.",
+      "logs": [
+        {
+          "path": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\analyze_confirmation_run1.log",
+          "sha256": "ff63c1decc94f9bb1af690535f52f4b6dd30231c439cb76ea302df9c24a7c0e0"
+        },
+        {
+          "path": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\focused_confirmation_run1.log",
+          "sha256": "4a6561c220f1291fb142d4c166e0f9af772ef017f9a9e4c8b8699dd8d0fa6091"
+        }
+      ]
+    },
+    {
+      "stage": "run2_focused_widget_tests",
+      "issue": "9 passed, 2 failed: two-warning test tapped confirmButtonKey outside default 800x600 viewport without scrolling; real SQLite test invoked prepare() outside runAsync causing pumpAndSettle timeout.",
+      "fix": "Added tester.ensureVisible before tapping scrolled buttons and began bridging real SQLite store operations cleanly out of FakeAsync.",
+      "logs": [
+        {
+          "path": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\analyze_confirmation_run2.log",
+          "sha256": "01e89d68283ed304e0d201d5d8fa8eff19f1cb83047a69762043fd8a5350ad3e"
+        },
+        {
+          "path": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\focused_confirmation_run2.log",
+          "sha256": "757e9a73fe2af95e7397c48260bd11e3d63792694f90ce17fcfd4242b6aa4581"
+        }
+      ]
+    },
+    {
+      "stage": "runs3_to_7_real_sqlite_widget_test_zone_bridge",
+      "issue": "FakeAsync vs Zone.root mismatch when awaiting real sqflite_common_ffi I/O inside testWidgets without sleeps (deadlock when Completer was created in FakeAsync, or preview not completing before pumpAndSettle in run 7).",
+      "fix": "Used databaseFactoryFfiNoIsolate with real file-backed SqliteProgressPendingStore via _RealZonePendingStore allocating expectIo() Completer in Zone.root (0 sleeps, 0 timers, real SQLite reopen).",
+      "logs": [
+        {
+          "path": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\focused_confirmation_run7.log",
+          "sha256": "c7764c0a5ec74162ba13d177a2bd1ec2a0b70e973be89d9ee43939c5ceabcd2b"
+        }
+      ]
+    }
+  ],
+  "final_checks": [
+    {
+      "name": "dart_format_check",
+      "command": [
+        "dart",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "lib/features/progress/presentation/widgets/progress_confirmation_section.dart",
+        "test/features/progress/progress_confirmation_section_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "Formatted 2 files (0 changed) in 0.04 seconds.",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\format_check_confirmation_final.log",
+      "log_sha256": "22409739bdba3b0a037f5d6faa6b501b20d7995f0d689fdcc6901e7bad6fc390"
+    },
+    {
+      "name": "flutter_analyze",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "summary": "No issues found! (ran in 2.7s)",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\analyze_confirmation_final.log",
+      "log_sha256": "343929a3cfa36a5c92b24e91828a481a1c7f27e7698ebf77c88b5e23f92a52be"
+    },
+    {
+      "name": "flutter_test_focused_confirmation_section",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress/progress_confirmation_section_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "00:02 +11: All tests passed!",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\focused_confirmation_final.log",
+      "log_sha256": "e6dc538fa7dafaecc51ddd3fbeb498cd678c8200e9ae01807e0eb2d173d913ea"
+    },
+    {
+      "name": "flutter_test_progress",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency=1",
+        "test/features/progress"
+      ],
+      "exit_code": 0,
+      "summary": "01:04 +465: All tests passed!",
+      "passed": 465,
+      "existing_progress_tests": 454,
+      "new_confirmation_section_widget_tests": 11,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\progress_suite_confirmation_final.log",
+      "log_sha256": "eda135bd1dba1ab4e83927c5682d7643f8bbffc2e275df0449da1eedc67c2765"
+    },
+    {
+      "name": "git_diff_check",
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "summary": "Clean diff check (0 errors; only pre-existing LF->CRLF warnings on untouched docs).",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\git_diff_check_confirmation_final.log",
+      "log_sha256": "2a4b9a4583cd416fe40872dd15e4f86d0ceecdc599a8fed84a6136678251c82f"
+    }
+  ],
+  "flutter_write_gate": false,
+  "auth_dev_storage_device_used": false,
+  "synthetic_ports_and_temp_sqlite_only": true,
+  "limits": [
+    "Standalone confirmation UI widget only; not mounted in ProgressPage, routes, or app shell. Codex owns mounting and integration after review.",
+    "Production write gate remains closed (progressWritesEnabled == false) and media gateway remains null/unwired.",
+    "Widget tests use synthetic gateways, Completers, loopback-only ProgressDraftSubmission.forTesting hook, and a temporary host SQLite file; no live Auth, DEV/live DB, Storage, real photos, credentials, or Android device/emulator execution.",
+    "No claim of Android runtime behavior, live persistence, RLS, TTL, delete, or visual-fidelity acceptance.",
+    "M3 and AC-P/S remain unaccepted pending independent Codex verification, review, and integration."
+  ]
+}

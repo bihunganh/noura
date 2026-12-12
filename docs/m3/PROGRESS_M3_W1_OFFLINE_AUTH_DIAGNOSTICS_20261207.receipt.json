@@ -1,0 +1,179 @@
+{
+  "status": "PASS_OFFLINE_DIAGNOSTIC_CANDIDATE_REAL_CAUSE_UNRESOLVED",
+  "baseline_files": 372,
+  "changed_existing_files": [
+    "docs/DECISIONS.md",
+    "docs/STATUS.md"
+  ],
+  "unchanged_existing_files": 370,
+  "frozen_pins_matched": 53,
+  "wrapper_sha256_unchanged": "4b931cd341380813ea5d7fd0fa77982739436b3e5687d37b8c5af52db0e8cd9c",
+  "manifest_sha256_unchanged": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+  "run_files_sha256_unchanged": {
+    "claim.json": "d46d40749fd005e962f9e9fbcdafe1a36908ca6d979dd7b054df22afdaf16f57",
+    "launcher-status.json": "fd36ff029a31f5ebd2163997185ffb1b2cf15617fca95405469a082c0e5ddb13",
+    "result.json": "82d241483865f8bfdb20a22f264a4768e9305127762b86199a5b38e07bef9e89",
+    "started.json": "d3f40a2dadcdb0eed3f5138530122605c2b25465f386c72584a0249a62de2ac9"
+  },
+  "index_empty": true,
+  "outputs_sha256": {
+    "tools/progress_runtime/w1_auth_diagnostics.py": "314f355cbffd7f92e27dde6584f5a83e05d8c899431b0bd719dbaf139fe33b98",
+    "tools/progress_runtime/test_w1_auth_diagnostics.py": "5cafac49e5f90e9e8da371cb1e0b135f2c412a802e5c5f6a0237f20639308907",
+    "tools/progress_runtime/run_w1_offline_checks.py": "a8fd0feb5ea38a81f58b9aa755642dfeb24c9df0089e036d5c6dd812517875cc",
+    "tools/progress_runtime/README_W1_AUTH_DIAGNOSTICS.md": "3cb560de21eb5fc0cb6e6c7727fb6d62b82f7f6c7a58b897abb853c80afb5d06",
+    "docs/STATUS.md": "8b79e2a44202d0f0f1e03c10b609b814b56a30dca2b429b1e5199b223e7515fd",
+    "docs/DECISIONS.md": "6ac15f35f8f283602de6d9528658a0cb559d476b3d368903eee9c1377f579ff5",
+    "docs/m3/PROGRESS_M3_W1_OFFLINE_AUTH_DIAGNOSTICS_20261207.txt": "4a85c7b8af333dcb42953f141e2f8f7d0248ba326df2d9df7348425d89d337ab"
+  },
+  "owner_instruction": "Ok tiếp tục bổ sung chẩn đoán offline để tìm nguyên nhân HTTP 400 khi đăng nhập A. Giữ gate Flutter đóng, chưa chạy Auth lại, không ghi fixture hay tạo Storage.",
+  "date": "2026-12-07",
+  "git": {
+    "branch": "feat/ai-workflow-v2",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "index_must_be_empty": true
+  },
+  "evidence_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014",
+  "validation": [
+    {
+      "name": "python",
+      "command": [
+        "C:/Python314/python.exe",
+        "-B",
+        "tools/progress_runtime/run_w1_offline_checks.py"
+      ],
+      "exit_code": 0,
+      "seconds": 7.28,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\python-final.log"
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.35,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\format-final.log"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 6.24,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\analyze-final.log"
+    },
+    {
+      "name": "flutter-tests",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 106.14,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\flutter-tests-final.log"
+    },
+    {
+      "name": "web",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 55.64,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\web-final.log"
+    },
+    {
+      "name": "package",
+      "command": [
+        "C:/Python314/python.exe",
+        "-B",
+        "tools/progress_runtime/w1_runner.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.53,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\package-final.log"
+    },
+    {
+      "name": "diagnostic",
+      "command": [
+        "C:/Python314/python.exe",
+        "-B",
+        "tools/progress_runtime/w1_auth_diagnostics.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.45,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\diagnostic-final.log"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.12,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\diff-final.log"
+    }
+  ],
+  "final_release_python": "88_PASS_python-release.log",
+  "Flutter": {
+    "passed": 1078,
+    "skipped": 20,
+    "failed": 0,
+    "skip_detail": {
+      "optional_local_SQL_fixture": 17,
+      "live_opt_in": 3
+    }
+  },
+  "review": "Author self-review only",
+  "candidate_live_permitted": false,
+  "actual_http400_cause": "UNKNOWN_RAW_BODY_DISCARDED",
+  "old_result_not_rewritten": true,
+  "DEV_Auth_requests": 0,
+  "DEV_DB_queries": 0,
+  "DEV_fixture_writes": 0,
+  "DEV_Storage_operations": 0,
+  "flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\analyze-final.log": "1ab1bd97586e092bb391165c6218a44544d052f73cfe5d68fe9b3462b93bfe4a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\baseline.json": "e1a9be266e18b30b9b7f2adaa1700b7a091a669cba3bec6610bc154a2ae5f9d9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\diagnostic-final.log": "ec4a7560f1bfc5a1aa80600cd347f2ac596b40e6eb4d0774272b6873be6a2253",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\diff-final.log": "c38923c7d94a4cf83fffdceca3c85be4ea32d5094b9621cb96fe4db06d410404",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\final-source-audit.json": "a44413f6b5fa96078f03440eaa358f4288d514ece3fdef2b5d035176c953f2aa",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\flutter-tests-final.log": "61bee4b29fabc93da55740f08ee151467833050ff1bc6379ce7da8dcce9d1561",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\format-final.log": "201084b3a06a92b6af5850e39aebb12c4582c2872d6a0ab27c14da7a355b64f7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\package-final.log": "1dc772749dfc8fa24abb5fecbf065665e8043f3541510d59faac5590c0cc961a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\python-final.log": "076b0b123944d39f6ad0def05fd04b4f29fece48889ad3d9bd30eeba31b024de",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\python-release.log": "93fc6844755c92d4863ffda42257cc3ff77b35be361b61608d4162d715461ac8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\python-suite-fixed.log": "78ed58e3f1ef566e4bae3d8f5146a671b715f22f48fb939de1b029af276bf3fa",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\python-suite.log": "703a372e565b10602c1f5f3ee08005bf8c629c565ee0ca54450a0077d2321bfd",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\synthetic-reproduction.json": "a83c0d4e88bae0cb253ee81665573d226cc3d030ddd2248d28d68f6002af1e77",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\validate-offline.py": "9054f4eaef1f575030e4b8c2bcf0e3b70d89d5ae0e4ccbd62157089a3b5a7d6a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\validation.json": "4d732bdc8d7d6df4265251295f62d6b85b8820224d2582ba1ca775cb830dc857",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-offline-auth-diagnostics-1796582288014\\web-final.log": "b7ac961ad089e60106a3395c37cec697823907ffab03b84e172de3a7188f8c5d"
+  },
+  "receipt_self_excluded": true
+}

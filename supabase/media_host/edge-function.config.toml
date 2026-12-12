@@ -1,0 +1,4 @@
+# Packaging reference only; not deployed or merged into the project's config.
+# Runtime input/upstream binding is supplied only by a reviewed host manifest.
+[functions.progress-media]
+verify_jwt = true

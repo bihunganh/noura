@@ -1,5 +1,15 @@
 # Phạm vi đồ án NOURA — bản cốt lõi ngày 29/11/2026
 
+## Quyết định mới nhất — 08/12/2026
+
+Owner chốt app cốt lõi **15/12/2026**, bảo vệ bắt đầu tháng01/2027 theo owner,
+chưa có ngày cụ thể. Ưu tiên **Progress Review theo cùng giai đoạn + giọng nói
+có xác nhận**; giữ Nutrition/Workout/Progress/AI, ảnh riêng tư và gate đã duyệt.
+[DELIVERY_PLAN_20261215.md](DELIVERY_PLAN_20261215.md) thay lịch13tuần/tháng02.
+Voice đầu: một food log từ tập được phép; ảnh món ăn không phải cam kết mới.
+Khác biệt đề cương vẫn cần xác nhận học thuật; không coi GVHD đã duyệt mọi chi tiết.
+Quyết định kế hoạch không cấp quyền DEV/SQL/Storage/device hay nghiệm thu.
+
 ## Thẩm quyền và nguồn đã đọc
 
 Quyết định trực tiếp mới nhất của chủ dự án ngày 29/11/2026 chốt **đủ bốn phần
@@ -98,8 +108,9 @@ Không cần đủ 100 món để làm module khác; M1 vẫn phải qua AC/quy�
 
 ## Quyết định đã chốt và phần còn cần chủ dự án hoặc GVHD chốt
 
-- **Q1 — Chủ dự án/GVHD:** ngày nộp/bảo vệ chính xác và thời lượng thực có mỗi tuần;
-  khung 13 tuần trong PLAN phụ thuộc hạn cuối tháng 2/2027, chưa phải cam kết.
+- **Q1 — cập nhật08/12:** hạn app15/12/2026 đã chốt, bảo vệ bắt đầu tháng01/2027
+  theo owner. Ngày bảo vệ/quyển cụ thể và capacity giờ/ngày chưa rõ. Lịch13tuần
+  tháng02 hết hiệu lực; DELIVERY_PLAN_20261215.md ghi giả định/rủi ro, không hứa chắc.
 - **Q2 — GVHD:** ghi nhận bản cốt lõi so với F03/F05/F06/F09/F12 và phần timelapse
   trong kết quả/tiến độ gốc. Chủ dự án đã chốt hướng triển khai; xác nhận học thuật
   cho những khác biệt này còn thiếu, không yêu cầu duyệt lại cả bốn module.
@@ -109,8 +120,12 @@ Không cần đủ 100 món để làm module khác; M1 vẫn phải qua AC/quy�
 - **Q4 — ĐÃ DUYỆT VÀ ÁP DỤNG cho dev6:** sáu món được review, gram-only, ô lượng
   trống trên noura-dev; không alias/portion mới, canonical40 không đổi. Không suy
   ra quyền dữ liệu khác/production; receipt import riêng giữ nguyên.
-- **Q5 — Chủ dự án/GVHD:** mặc định đề xuất cho PR, số đo vòng eo, ranh giới phase,
-  ba ACT và ngưỡng bất thường trong ACCEPTANCE_CRITERIA; đây chưa là code/SQL.
+- **Q5 — cập nhật theo quyết định owner:** Workout W1–W5 đã chốt/triển khai và
+  nghiệm thu bounded Android DEV; M3 đã chốt không phase overlap inclusive và
+  một metrics record/owner/ngày, edit cập nhật cùng record. Rule M3 chi tiết đọc
+  approval/contract mới nhất trong docs/m3 và chatM3; draft06/12 là checkpoint cũ,
+  không phủ định quyết định đã duyệt sau đó. Phần thực sự chưa duyệt mới cần chốt.
+  Tập ba ACT vẫn là đề xuất cho M5; không xem toàn bộ Q5 đã hoàn tất.
 - **Q6 — GVHD/chủ dự án:** số người đánh giá và protocol đo. Đề xuất tối thiểu
   5 người × 6 tác vụ; giữ mục tiêu đề cương SUS ≥68 và median CRUD <2 giây.
 

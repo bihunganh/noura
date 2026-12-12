@@ -1,0 +1,56 @@
+NOURA M3 — PHOTO DELETION UI REVIEW CHECKPOINT — 10/12/2026
+VERDICT: CHANGES_REQUIRED (DUI-F1/P2). UI NOT MOUNTED. M3 PARTIAL.
+
+Reviewed actual local delivery, not merely pasted summary
+4AGoutputs including self-excluded receipt match;47readonly pins and25logs match,
+including intermediate failed runs. Original38 combined tests rerun unchanged:
+17widget+18controller+3app-binding PASS. Previous popup/locked-tree bug is fixed
+by MenuAnchor; no need to redo it. Codex is non-author for delivered widget/test,
+but author of underlying SDK/controller; NOT independent whole-feature review.
+
+Blocking finding / concrete proof
+Old confirmation callback captures only controller, then confirm(true) reads
+its CURRENT selection: displayedA can authorize deletionB after state changes
+before rebuild. After UI unmount, an old callback still dispatches via injected
+live controller. Old cancel clears a new selection; old reconcile runs against
+replacement same-owner or other-owner session pending. SDK validates current
+actor/target/version but cannot infer what the old UI showed for consent.
+Added ONLY test/features/progress/progress_photo_deletion_section_review_test.dart.
+5deterministic regressions all FAIL (expected0dispatch/lookup, actual1; selectedB
+expected but stale cancel yieldsNULL). No timeout/sleep/test deletion or old-file
+change. These are failures requiring repair, not passed security/acceptance tests.
+See CODEX_PROGRESS_PHOTO_DELETION_UI_REVIEW_20261210.txt for exact locations.
+
+Checks on SAME577source/config inputs
+Format command --output=none --set-exit-if-changed .:exit0,339files/0changed.
+flutter analyze --no-pub:exit0,0issues.
+flutter test --no-pub --reporter expanded --concurrency=2:exit1,
+1648PASS/25SKIP/5FAIL; ONLY the5new DUI-F1regressions fail. No spliced/retried
+whole-suite PASS, no error-suppression, no source drift during checks.
+flutter build web --no-pub:exit0; retained Wasm dry-run diagnostics and existing
+CupertinoIcons font warning. No Wasm/native/reference-visual acceptance.
+Pipeline wrapper exit1 correctly reflects full-test failure despite WebPASS.
+Node271/PG53/APK evidence remains prior checkpoints; NOT rerun this slice.
+Exact commands/exits/log hashes in RESULTS and receipt evidence.
+
+Small fix package for manual owner relay
+ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_TASK_20261210.txt ready, not delivered.
+53new pins,51postfixreadonly inputs; exactly2editable widget/test +2new fixreport/
+receipt outputs.5Codex regressions read-only. Guard all actions by mounted,
+currentcontroller,binding,renderedstate/intent/capability and exact shown target.
+Reject stale callbacks without IO/cancel effects; fresh rendered actions still
+work. Keep MenuAnchor, injected ownership, no UI async busy/success state,
+no SDK/publicAPI/framework or pending-reset changes. Originalreport/receipt/
+pins/claims immutable; raw53pinned inputs archived before any future fix.
+Codex reviews and mounts AFTER fix passes; Page untouched in this slice.
+
+Preservation / scope / delivery risk
+1329old inputs,47pins,4AGoutputs/25logs and previous backend receipt/evidence
+unchanged.522external/214reference/341original runtime hashes match.4rolling M3
+docs updated with rawbefore copies. Index empty,branch/HEAD unchanged; no Git
+stage/commit/push/reset/stash, dependencies/tool upgrades or originalcheckout edits.
+0DEV/Auth/key/hostedSQL/Storage/fixture/object/device/ADB; gatesDart/native FALSE.
+Business rules/PH01–PH08 unchanged. No M3/AC-P/S acceptance.10/12 HIGH RISK.
+After UI fix: still real host/admission/targetOSnormalizer/providerauthority/
+worker/deploy and exact Android save/reopen/compare/A-B-anon/TTL/delete/absence
+proof. No24h SLA, decoded-frame/screenshot/backup erasure or whole-product claim.

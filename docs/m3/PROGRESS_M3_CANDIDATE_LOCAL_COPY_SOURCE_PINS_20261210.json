@@ -1,0 +1,26 @@
+{
+  "kind": "M3_CANDIDATE_LOCAL_COPY_SOURCE_PINS",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "inputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "00c6708df45e27509678f27d56373d39fb807e5c238ed979c64ba63d2050af1e",
+    "test/features/progress/progress_local_panel_test.dart": "5d0d3110a55e77b53850492d6bab5188d76e37ca1f141f265208e135ae43f9fd",
+    "lib/features/progress/application/progress_controller.dart": "cddf6bebd64f7a3ebfbbd733d0386d5281654a9f2fff9f5721d68eca78f637b5",
+    "lib/features/progress/application/progress_draft_submission.dart": "ece9776b5a479e2f9b0c29038229c77b6af247321815c84590658638e13677d3",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "lib/features/progress/presentation/progress_page.dart": "cd4085be6882502bb66951f243955197de00c158d8af6156af159db5582742fe",
+    "lib/core/widgets/noura_inline_message.dart": "92b8ae6d3e8042d86af6c23069a0274d3bbe6b2b998d0a2c6e82da5b2d75852e",
+    "lib/core/theme/app_tokens.dart": "0608e7fee2255dff9dc8f73a7bf75d0ea5a50133e6aade2444ea00e4ef1bd0fa",
+    "lib/core/theme/app_colors.dart": "2d14acfe2f8a684745273c239a56d5ec421ceb7a289259aa3b0c2d92ffdf460c",
+    "docs/ACCEPTANCE_CRITERIA.md": "1695dff70a5c121b67930f46881ee0a6ca1549da8abe66a6dbd8d1df708a5be6"
+  },
+  "editable_existing": [
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+    "test/features/progress/progress_local_panel_test.dart"
+  ],
+  "new_outputs": [
+    "docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_REPORT_20261210.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_REPORT_20261210.receipt.json"
+  ],
+  "live_allowed": false
+}

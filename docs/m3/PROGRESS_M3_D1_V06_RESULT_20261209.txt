@@ -1,0 +1,100 @@
+NOURA D1v06 — STOPPED_AT_NAMESPACE_PRE / POSTFLIGHT PARTIAL — 09/12/2026
+
+KẾT QUẢ
+Đã chạy đúng one-shot đã duyệt, dùng duy nhất supabase_noura_scoped cho MCP.
+Dừng ở slot02 NAMESPACE_PRE: SQLSTATE42501, permission denied for function phase_json.
+Không gửi lại slot lỗi. Chỉ tiếp tục POST15–20 đã duyệt, finalize và đóng worker.
+0applySQL,0bucketcreate,0AuthA/B,0fixture/object,0elevation,gateđóng,M3PARTIAL.
+Đây là kết quả dừng có bằng chứng, không phải D1 PASS hoặc nghiệm thu M3.
+
+PHẠM VI / PROVENANCE
+Implementation: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Input c21a3a00-dc39-48ef-91c4-c5dbe6d52633.
+Run6307c157-7329-48c7-9102-4b720d6dcac0.
+PackageSHA256 379ee7db250c2dfdd8b6bbc7273ba6a50069ce14202d201cdb815f1b7ba79635
+ManifestSHA256 e3c96fd8f7b09a0ecaf41b639e741a982566d9fc72ad102822f226bdb96457a5
+AssessmentSHA256 6d39fe1f52929f6cab3aaf6db2d5df0a2c5a009e62ae73009d58031781c37f23
+Assessment status D1_STOPPED_OR_UNRESOLVED; deployment_pass=false.
+MCP namespace/binding mới đã đối chiếu schema/12argumenthash và4wrapperfixtures
+offline; không đổi frozen source/package/manifest/grant template. Scope20 giữ nguyên.
+Một get_project chẩn đoán ở bước thiết lập connection được ghi riêng ngoàiD1,
+không lấy làm PROJECT_PRE receipt, không thêm probe tại lượt đối chiếu/start này.
+
+LEDGER THỰC TẾ
+Đã reserve8slot và quan sát8response backend:5MCP management calls +3HTTPS.
+01 PROJECT_PRE: accepted, noura-dev/wuhxwgbhioooibquvbrt ACTIVE_HEALTHY.
+02 NAMESPACE_PRE: SQL42501 phase_json; rejected/unknown, normalflow dừng.
+15 AUDIT_POST: SQL trả catalog metadata; recorder không nhận thành D1receipt.
+16 NAMESPACE_POST: SQL42501 phase_json; rejected, không replay PRE.
+17 REST_CONFIG_POST: HTTP200, sanitized sealed outcome; NO_PRE_BASELINE.
+18 STORAGE_CONFIG_POST: HTTP200, sanitized sealed outcome; NO_PRE_BASELINE.
+19 BUCKET_POST: HTTP400, HTTP_STATUS_UNEXPECTED/TRANSPORT_REJECTED.
+20 PROJECT_POST: accepted, project vẫn ACTIVE_HEALTHY.
+12slot còn lại NOT_RUN, gồm cả APPLY_DENY,APPLY_RPC,BUCKET_CREATE;0mutationintent.
+Chỉ2receipt D1accepted PROJECT_PRE/POST. Không gọi mọi reservation là thành công.
+No remote retry; POST là cácslot riêng đã duyệt dù có cùngSQL vớiPRE.
+
+NGUYÊN NHÂN / GIỚI HẠN HẬU KIỂM
+AUDIT_POST quan sát current_user/session_user=supabase_read_only_user.
+Schema/arguments khớp không chứng minh role thực thi giống kết nối cũ. SQL namespace
+frozen phụ thuộc gọi helper phase_json mà role này thiếu EXECUTE. Không tự GRANT,
+đổi role, nâng scopePAT, sửaSQL hoặc repin để vượt lỗi. Không đăng nhập A/B trongrun.
+Audit trong quyền đọc hiện tại không thấy targetbucket,media schema/function/
+relation hay deny policies D1; storageRLS=true,client_role_graph_safe=true,
+policy_owner_ok=false. Đây là quan sát, không phải privilege/deploymentPASS.
+Không xác nhận namespace34row parity vì truy vấn bị từ chối. Không xác nhận
+configPRE/POST parity vì cácPREconfigslot chưa chạy. BucketHTTP400 không giữ raw
+body nên không suy ra lý do từ chối chính xác hoặc kết luận key sai/mạng lỗi.
+
+Hai HTTP200 có diagnostic ACCEPTED và sealed .worker-outcome/.http-outcome.
+Top-level controller hiện báo OUTCOME_UNAVAILABLE cho cả thiếubaseline hoặc
+evaluationrejected; không diễn giải nhãn đó thành thiếu packet/mất network.
+BaHTTPS đều có response_received=true; không có HTTPchannel-failure receipt.
+AUDIT_POST result lớn550879JSONchars không đi được qua một tool-code delivery;
+đã chuyển cùngresponse còn trongRAM bằng chunks và kết thúc recorder. Không lưu
+rawaudit ra file, không gọi lạiSQL. Saufinalize đã giải phóng rawresponse khỏiRAM.
+
+TÁC DỤNG PHỤ CONSOLE ĐÃ BẢO TOÀN
+Kiểm inventory cuối phát hiện3WindowsCachesfiles trong đường dẫn literal
+%SystemDrive%/ProgramData/Microsoft/Windows/Caches tại checkout. Thời điểm tạo/
+ghi cuối cùng04:48:32UTC trùnglaunch và trướcworker-endpoint/private reader.
+safe_environment của frozenlauncher không truyền SystemDrive là hướng nguyên
+nhân cần kiểm offline, chưa sửa frozenfile. Đã đóng console đúngPID/executable/
+starttime ticks sau khi privateworkerexit0; chuyển3file sang console-cache-quarantine
+ngoàirepo, SHA256 trước/saukhớp, không xóa. Không đọc nội dungcache hoặc coi đây
+là dữ liệuProgress. Các thư mục rỗng còn lại không nằm trongGitfileinventory.
+Lần kiểmđóngconsole đầu tiên dừng trướcmutation vì Parse(DateTime) làm mất phần
+giây lẻ; đã so ticks củaDateTime gốc chính xác, không nới điều kiện nhận diện.
+Receipt sau cùng bảo vệ cả3cachefile và metadata bảo toàn. Inventory source sau
+bảo toàn chỉ còn4rollingdocs đổi và cácresult mới, không repin snapshotbàn giao.
+
+ĐÓNG / BẢO TOÀN
+Finalize giữ assessmentpartial và worker-close record riêng.
+OWNED_WORKER_EXIT_OBSERVED; privateworker exit0; controller exit0/finalized.
+Console-worker-exit đã seal. Hai providerkeys chỉ ởRAMworker, không transcript,
+argv/env/file/IPC/controller hoặc keyhash. TokenMCP riêng vẫn do connection helper
+quản lý trong WindowsCredentialManager; Codex không đọc/xuất giá trị.
+Claim/grant/permit/binding và mọierror/outcome giữ nguyên, không xóa/reset/reuse.
+832historical sourcepins,100external historical files,17prepared outputs và25
+prepared evidence files match. Git2repo HEAD/branch/index/diffcheck giữ hợp lệ.
+Không executable source/SQL/Dart/dependency/gate change, không commit/push/restore.
+Chỉ4rollingdocs cập nhậtcheckpoint cùng cácresultfiles mới. Snapshot bàn giao
+cũ không repin; drift tương ứng các tài liệu kết quả mới phải được mô tả rõ.
+Không rerunFlutter suite do không đổi code.1405PASS/25SKIP,51/51/31Python là
+bằng chứng offline08/12 trước đó, không phải test mới hoặc liveacceptance hôm nay.
+
+TIẾP THEO ĐỀ XUẤT, CHƯA THỰC HIỆN
+Chuẩn bị/review offline gói preflight/recorder mới chạy bằng read-onlyMCP role:
+không phụ thuộc thực thi helper đặc quyền, giữ đúng namespace semantics/hash,
+privacy/baseline/owner/source guards. Kiểm mẫu phản hồi lớn và nhãn lỗi evaluation.
+Gói launcher mới cần kiểm safeenvironment/SystemDrive và GUI filesystem side effects.
+Giữ nguyênD1v06 đãtiêu thụ; không retry/nângquyền/createbucket/fixture từrun này.
+Start thật cho gói mới cần review/duyệt riêng; gate vẫn đóng và M3PARTIAL.
+
+Kết quả máy đọc: PROGRESS_M3_D1_V06_RESULT_20261209.json.
+Receipt: PROGRESS_M3_D1_V06_RESULT_20261209.receipt.json.
+Evidence mới ngoàirepo:
+%LOCALAPPDATA%/NouraAI/validation/20261209-m3-d1-v06-start-admission
+Run/input/grant/permit nằm trong namespaces m3-d1-v06 tương ứng, không chuyển
+token/DPAPIcap sang tài khoản hoặc máy khác.

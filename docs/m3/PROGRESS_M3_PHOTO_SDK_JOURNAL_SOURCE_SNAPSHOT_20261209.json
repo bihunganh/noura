@@ -1,0 +1,25 @@
+{
+  "status": "OFFLINE_SDK_CANDIDATE_NOT_RUNTIME_AUTHORITY",
+  "source_sha256": {
+    "lib/features/progress/application/progress_photo_submission.dart": "0f8dcac61e247cdb61a97a55fe8f5a242678fe98421ce9cc8097bfb7081f9c5e",
+    "lib/features/progress/data/progress_photo_upload_gateway.dart": "16903d18996bc3e09a7fad0370c9ae98df44df6f486eface631c3465214955d1",
+    "lib/features/progress/data/progress_photo_upload_http.dart": "145f15c62c79d9954cde251c1af80cf41206e294c0ebf49d91e7d1221728f948",
+    "lib/features/progress/data/progress_photo_upload_http_io.dart": "54a05262253743f9e871984749c22934b4fa1eb4b9116cbda2cead09af290b3f",
+    "lib/features/progress/data/progress_photo_upload_http_unsupported.dart": "f53146ed2bc015da09477a79c3c891963f14b9fa995e52b0e589b9484eabffa9",
+    "lib/features/progress/data/progress_photo_upload_runtime.dart": "006186e2939d4c107500067441e600003afdf6981e2e2281f26c2d5212b0fe37",
+    "lib/features/progress/data/sqlite_progress_photo_journal.dart": "c876c057942cee2c780d4e740d7089b53cb988b1c5aa7b76aee93888284eccb7",
+    "test/features/progress/progress_photo_journal_test.dart": "d139bac255de372b893c68a421928ee603bd4a258fae309ea94ae7ea57997a13",
+    "test/features/progress/progress_photo_sdk_interop_test.dart": "d4f8e338e320253149ca608d591f9e0b3df16e473fedfb225af2502e42f6a340",
+    "test/features/progress/progress_photo_upload_gateway_test.dart": "f5699b381215c1b959c07c598cd304469ea40c9ce44b4c49ab2fec233d8e9d4d",
+    "test/features/progress/progress_photo_upload_runtime_test.dart": "231b21a56d7543183c8fa5b9625597f00b40950155ddb2ffbc53a9ed526d3b2d",
+    "tools/progress_runtime/photo_upload_loopback_fixture.mjs": "d090c03b21436685da51d5fd5531c24c8b7a6a221b0682e96ffa6f52a10714e4",
+    "tools/progress_runtime/test_progress_photo_upload_http.mjs": "a73aadd7a147d244d5d472b62e7708a959074cc21125c6d1ee597acd79941509",
+    "supabase/proposals/progress_photo_upload_http.mjs": "67ccfc15b6fe17957112928dcb6217f9fff635e5034a4ef8b13b12671056789e"
+  },
+  "source_before": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-sdk-journal-offline\\before.json",
+  "source_before_sha256": "215e4b963212da7fc30b024f9cc4924d6a0ce2ff1ff8274388bd147ed14b4909",
+  "complete_frozen_code": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-sdk-journal-offline\\final-code-source.json",
+  "complete_frozen_code_sha256": "999fae049c01ca0dc6e275f9b1562c613a22073d8f59b258a7363f8508cc6d91",
+  "new_live_authority": false,
+  "write_gate_opened": false
+}

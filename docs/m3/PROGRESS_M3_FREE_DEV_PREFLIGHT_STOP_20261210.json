@@ -1,0 +1,49 @@
+{
+  "kind": "NOURA_M3_FREE_DEV_PREFLIGHT_STOP_V1",
+  "status": "STOPPED_BEFORE_MIGRATION",
+  "run_id": "614652da-9f56-48da-9efd-75c3f68b93b9",
+  "manifest_sha256": "386829b0b191df55fe23ae7d4e4debc427fb6c976b08b39d762ff4122c0e008d",
+  "project": {
+    "id": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "status": "ACTIVE_HEALTHY",
+    "region": "ap-southeast-1",
+    "database_version": "17.11.0.003"
+  },
+  "requests": {
+    "total": 2,
+    "metadata": 1,
+    "SQL_readonly": 1,
+    "DDL": 0,
+    "Auth": 0,
+    "Storage_HTTP": 0,
+    "fixture_object": 0,
+    "device": 0
+  },
+  "observer": "supabase_read_only_user",
+  "legacy_runtime": {
+    "rows": 1,
+    "closed_singleton": 1
+  },
+  "bucket": {
+    "mime": [
+      "image/jpeg"
+    ],
+    "limit": 5242880,
+    "private": true,
+    "versioning": "DISABLED"
+  },
+  "existing_sdk_tables": 0,
+  "target_object_count": 0,
+  "phase_rows": 2,
+  "metric_rows": 2,
+  "gates": "CLOSED",
+  "reason": "Original manifest conflated read-only observer with postgres migration executor; stopped per frozen admission. Held response decoded without another query; freshness expired.",
+  "migration_executor": "UNOBSERVED",
+  "no_retry": true,
+  "evidence_folder": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled\\614652da-9f56-48da-9efd-75c3f68b93b9",
+  "prior_claim_preserved": true,
+  "D2_replayed": false,
+  "old_manifest_modified": false,
+  "connection_scope_note": "Historical sanitized ready report declares Database ReadOnly / Migrations ReadWrite, project-only. No new privilege or credential input performed."
+}

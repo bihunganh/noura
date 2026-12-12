@@ -1,0 +1,42 @@
+{
+  "kind": "NOURA_NONAUTHOR_UI_REVIEW_RECEIPT",
+  "verdict": "CHANGES_REQUIRED_CUI_F1_P2",
+  "source_pins_checked": 28,
+  "outputs_sha256": {
+    "docs/m3/CODEX_PROGRESS_CONFIRMATION_UI_REVIEW_20261209.txt": "c3941d47f084d170f19b2ea6c86340afad320e6286118eab8c1acc8dfc3eb27d",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_TASK_20261209.txt": "00980a4fd8e353d2942f43633a3801627e939cb9b5b5db7b68a0b3b83afa0e77",
+    "docs/m3/PROGRESS_M3_CONFIRMATION_UI_FIX_SOURCE_PINS_20261209.json": "254f9ef1f46440a49e94676de543e13deccc4307004d7be2092fb998d32f14a6",
+    "test/features/progress/progress_confirmation_section_review_test.dart": "8cf3fae668a62302ac80dac89e90b2b66d52d0192cf9eb4b550ddc17e7478d42"
+  },
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\analyze.log": "08271d3c9c1bcda963988bd22cda08ed3efa31c4856a469dca57f660ae572c3b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\author-plus-codex-final.log": "fb5e30e1db2fb87eeee85e9db1fe63c2834e42e40b2cdedef2c16f6b596a579b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\author-plus-codex-regressions.log": "3d7f424d9e7255ab1020000c76f3cc92e70c1f0e5e6e8ebfaeeeb7d937b25fa9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\author-plus-codex-reviewed.log": "26aa2ec6e833e37775b2a273413f845595e5ad0b81b8d07b53ba1ad0aeeb1ffa",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\before.json": "123c2ed67501081a1135267cb8ede348c22bb2615ab1dd645bba957ddb597b9a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\codex-regressions-first.log": "7d84f12a6e9f2c1a05be39c5f1e3ed8fec0f6a725a70a090db0363c04e32c502",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\original-final-branch.txt": "9c2995d4d479b4c625c35da23bf19dd3b6caded0a1affeca5828e7f62ba50b96",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\original-final-diff-check.log": "0c2c2f5131e73bd680cd1b7e2aa2d93925b37b7f97830308a092e518a1aaf6e0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\original-final-head.txt": "a0b6ad4f08f4d0aa8b86db8efd728b11c4eda8faeef87c6920162518706969d7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\original-final-index.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\original-final-status.txt": "31fe49d61f7474a199c514117e15b09dff316550c9248c13ab3f5b5a91928090",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\review-results.json": "c30f321e716f41aa4f99a1adcb066007a6b4b8469e44c40d0e05c316052254e1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\working-final-branch.txt": "95cd1049526018b74c8168b0fe1e93ef1c848372855d5a97335aa2eb89a21b28",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\working-final-diff-check.log": "0162782f4745463578a679b193d265dbbb165aed95d4658f8c12257996f82ebc",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\working-final-head.txt": "a0b6ad4f08f4d0aa8b86db8efd728b11c4eda8faeef87c6920162518706969d7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\working-final-index.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\working-final-status.txt": "233980ae60e90ec7937b52072b817bc6eb1d91c606bc6547d628464da640a809",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\rolling-before-review\\AI_PROJECT_BOARD.json": "de71ccaf3df5ded493d3fa7690fa74025cd5cefa5bb81d7e3df23bbcec8f8c16",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\rolling-before-review\\DECISIONS.md": "6a80e0a09c634771fffc232e99f013dd48632d4e816bc41c22e0f19cb67746de",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\rolling-before-review\\PLAN.md": "8f113be1a808fbc95e19e3aa079da4f31be08182ea9c7c43d0db41d790883376",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\rolling-before-review\\STATUS.md": "e2ba5869d55f08b7371777179480178a70a87c9275e6380690b6598d923d41e4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\delivered\\test\\features\\progress\\progress_confirmation_section_test.dart": "bca165c3e3fae13896e40cc4d089faf88e751cbf6be6d8d4506116ae960718d8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\delivered\\lib\\features\\progress\\presentation\\widgets\\progress_confirmation_section.dart": "a1708b4699d66c9fe3f4e3c967eed1bb35e82538458e93d3a8865439103e7758",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\delivered\\docs\\m3\\ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.receipt.json": "0c7beec6305c7efd068126f7f20a37dae1e6dd8433c9758b8b8d5fbbd57e4056",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-confirmation-ui-review\\delivered\\docs\\m3\\ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.txt": "fc5a41f99536a3a773f0694eb85a62bfd6dfaf162f544cbb52e74ddcd3693bda"
+  },
+  "whole_current_checkout_pass_claimed": false,
+  "new_live_authority": false,
+  "ui_mounted": false,
+  "receipt_self_excluded": true
+}

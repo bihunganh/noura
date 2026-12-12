@@ -1,0 +1,62 @@
+{
+  "version": "m3-native-offline-v1",
+  "run_id": "3092047e-527b-4338-b2dc-ac8a92c6a55e",
+  "package": "com.example.noura.progressm3diag",
+  "version_code": 5001,
+  "entrypoint": "lib/main_progress_native_diag.dart",
+  "build_approved": true,
+  "install_run_approved": false,
+  "target": null,
+  "auth_requests": 0,
+  "DEV_RPC_requests": 0,
+  "fixture_writes": 0,
+  "synthetic_pending_slots_cap": 20,
+  "force_stop_cold_launch_cap": 10,
+  "dedicated_orderly_reboot_cap": 1,
+  "automatic_install_clear_uninstall": false,
+  "ordinary_write_gate": false,
+  "capability_writer_enabled": false,
+  "runtime_cases": {
+    "NP01": "NOT_RUN",
+    "NP02": "NOT_RUN",
+    "NP03": "NOT_RUN",
+    "NP04": "NOT_RUN",
+    "NP05": "NOT_RUN",
+    "NP06": "NOT_RUN",
+    "NP07": "NOT_RUN",
+    "NP08": "NOT_RUN"
+  },
+  "NP08_clarification": "One inactive SDK object with synthetic invalid-domain config, no sign-in/token/storage/requests; constructor is not an Auth run. No real Auth client session.",
+  "native_evidence_requires": "authorized target + external PID/barrier/checkpoint assessment; host unit tests are not native PASS",
+  "apk_inspected": {
+    "package": "com.example.noura.progressm3diag",
+    "version_code": 5001,
+    "launcher": "com.example.noura.ProgressDiagActivity",
+    "internet_permission": false,
+    "allow_backup": false,
+    "debuggable": true,
+    "signature_verified": true,
+    "install_run_approved": false,
+    "target": null,
+    "NP_runtime_cases": {
+      "NP01": "NOT_RUN",
+      "NP02": "NOT_RUN",
+      "NP03": "NOT_RUN",
+      "NP04": "NOT_RUN",
+      "NP05": "NOT_RUN",
+      "NP06": "NOT_RUN",
+      "NP07": "NOT_RUN",
+      "NP08": "NOT_RUN"
+    },
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-sdk-native-build\\noura-progressm3diag-5001-x64-final.apk",
+    "apk_sha256": "d7cf6657d0a4a37790181032fbe81bdd83c82e1c2c4aa47cde820d41570c755c",
+    "size_bytes": 98046849,
+    "tools_sha256": {
+      "aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "apksigner.bat": "549dd0028b0314a5112d6b56e2de7800e713f297da4508b513a735546e52ce38",
+      "lib/apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "inspection_kind": "OFFLINE_COMPILED_APK_NOT_NATIVE_RUNTIME"
+  },
+  "status": "APK_BUILT_INSPECTED_TARGET_UNSET_INSTALL_RUN_LOCKED"
+}

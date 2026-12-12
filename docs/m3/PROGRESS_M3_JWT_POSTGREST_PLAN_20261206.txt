@@ -1,0 +1,107 @@
+NOURA M3 — KẾ HOẠCH JWT/POSTGREST THỰC TẾ — 06/12/2026
+TRẠNG THÁI: PREPARED / ALL_RUNTIME_CASES_NOT_RUN / CHƯA DUYỆT GHI FIXTURE.
+
+1. Phạm vi hiện được giao
+Owner yêu cầu SDK + durable pending local, giữ cổng ghi Flutter đóng, chuẩn bị
+kế hoạch thực tế TRƯỚC khi ghi thử. Lượt này không login/refresh/logout, gọi RPC
+DEV, tạo tài khoản, seed, đổi Auth settings, tạo Storage hay cài APK. API SQL đã
+apply theo receipt riêng; không suy quyền ghi fixture từ quyền apply DDL đó.
+M3 vẫn PARTIAL. Chỉ Q5-M3-A/B là hai quyết định nghiệp vụ duyệt riêng.
+
+2. Đích, danh tính và bảo toàn cần chốt trước lượt chạy
+ONLY https://wuhxwgbhioooibquvbrt.supabase.co / noura-dev. Pin project/ref,
+migration IDs 20261206110138/20261206110230/20261206110313, source hashes,
+function/ACL/RLS manifest và advisor baseline ngay trước chạy. Nếu drift: dừng.
+Dùng hai tài khoản chuyên M3 A/B được owner chỉ định, profile hợp lệ, không phải
+anonymous. Chưa chọn UUID/email/tài khoản thật; đây là đầu vào còn thiếu cho
+manifest chạy, không có quyền tự tạo/reset/đọc credential từ backup/app/DB.
+Không tự dùng lại dev4 hoặc tài khoản/phiên M2 đã nghiệm thu. Không đổi nickname,
+Nutrition/Workout, Auth policy/timebox/inactivity/single-session settings.
+Chốt cách owner cấp đăng nhập an toàn vào tiến trình riêng: không paste password/
+token vào chat, Git, command line, transcript hay report. Publishable key thôi;
+không service_role/admin JWT để giả quyền người dùng. Không set request.jwt.*
+hay SET ROLE để thay real JWT. Token/proof chỉ ở bộ nhớ, log đỏ/xóa trường nhạy cảm.
+Tạo SDK clients riêng, không persistence/auto-refresh/auto-signin vào app đã nghiệm
+thu. Login/logout vẫn có side effect Auth session: phải nằm trong scope tài khoản
+được duyệt, dù các RPC kiểm tra chỉ đọc dữ liệu Progress. Không gọi global signout.
+Nếu thử revoke: chỉ current isolated M3 session, không phiên M2/thiết bị khác.
+
+3. R0 — kiểm tra đọc và đường JWT trước mọi fixture mutation
+R01 Pin URL/publishable key, POST đúng tên RPC và argument; TLS, timeout hữu hạn,
+retry disabled. Capture nonce, response protocol/action/owner; không log headers.
+R02 Không bearer, bearer sai chữ ký/malformed: context/snapshot/lookup bị từ chối
+401/403 hoặc SQL permission/auth error; không chấp nhận success envelope.
+R03 A hợp lệ: SDK read_progress_context, read_progress_snapshot toàn range hẹp;
+owner/nonce/date/revision/context đúng, không tạo timezone mặc định nếu null/0.
+Không kết luận profile/session đủ điều kiện chỉ từ decode claim phía client.
+R04 B hợp lệ: response owner=B; không thấy dữ liệu A. Khi chưa có fixture, empty
+không chứng minh isolation đầy đủ; ghi rõ còn cần W1 có dữ liệu A/B phân biệt.
+R05 Anon và A/B trực tiếp bảng private bị từ chối hoặc schema không exposed.
+Không mở schema/grant để biến probe thành success. Không gọi preview ở R0:
+preview GHI ledger, nên không phải read-only RPC.
+R06 lookup với key mới + envelope hợp lệ: not_found/known_not_applied=false.
+Đây không là bằng chứng mọi request cũ chưa từng commit hay sẽ không tới.
+R07 Đổi A->B, A->A phiên mới khi request pending; SDK không publish response cũ.
+R08 Refresh cùng session: request dùng credential đã chụp, không đổi token giữa
+flight; receipt recovery phiên mới cùng owner chỉ dùng lookup, không proof cũ.
+R09 JWT hết hạn tự nhiên và revoke session thực: read/lookup không có success.
+Không sửa JWT exp để giả bài test signature hợp lệ; không sửa DB session deadline
+hay Auth settings. Nếu TTL thực vượt timebox chạy, ghi NOT_RUN, không PASS suy diễn.
+R10 Thu lại row counts/schema/ACL/history: không có Progress preview/receipt/
+business mutation; Auth sessions có thể đã đổi do scope login được duyệt.
+Mọi case ghi status/HTTP generic error code và binding verdict; không ghi raw
+body sức khỏe, JWT/refresh/password/proof hoặc ảnh. Server error không là safe
+rejection và không cho phép đổi command key. STOP khi unexpected 2xx/auth leak.
+
+4. W1 — gói fixture ghi riêng, chỉ trình sau R0 và manifest tài khoản đầy đủ
+Owner cần duyệt account UUID A/B, run_id/ID namespace, ngày cụ thể từ calendar
+server, payload/key/envelope hashes, giới hạn hàng và disposition trước dispatch.
+Kèm PROGRESS_M3_JWT_POSTGREST_CASES_20261206.json hiện chỉ là TEMPLATE/NOT_RUN;
+không phải script tự chạy hay manifest có ngày/tài khoản đã xác minh.
+Dữ liệu tổng hợp: A/B preference UTC; A hai phase adjacent inclusive, một daily
+metric khởi tạo70.00kg/80.00cm, patch71.00kg + waist_cm=null; B daily metric
+cùng ngày nhưng giá trị khác. Restore A cùng ID/day với72.00kg/82.00cm.
+Không ảnh, upload, Storage, Nutrition targets, Workout hay body data người thật.
+Chuỗi core tối đa A7/B2 mutations thành công trước disposition; lỗi overlap,
+duplicate daily và stale CAS không tạo business/receipt. Preview hết hạn thêm
+1row A nếu đã được duyệt. Preview reuse/replay không tạo thêm record/version.
+Disposition dự kiến: API soft-delete hai phase A và metric A/B (A3/B1 mutations
+thêm). Tổng trần successful receipts A10/B3; preview A11/B3; phase A2/B0;
+daily A1/B1; preference A1/B1; photo0. Preflight count khác0: dừng/reconcile,
+không xóa dữ liệu hiện hữu. Không tự tăng budget/re-preview/đổi key khi lỗi.
+Core gồm preview->explicit confirm->execute, lookup receipt, replay cùng envelope,
+patch/clear, delete/restore giữ ID/day, overlap inclusive/CAS/daily uniqueness,
+B/anon denied và read không thấy A. Mô phỏng mất RESPONSE trong tiến trình test
+riêng để quan sát receipt và pending; không tác động mạng/app/phiên khác.
+Không hard-delete/truncate/cleanup ledger. Sau soft-delete, preference, tombstone,
+preview và receipt vẫn còn; ledger có historical values. Không gọi đó là erase
+hay restore baseline rỗng. Disposition này cần được duyệt cùng scope ghi.
+
+5. Phân biệt raw API fixture và SDK writer end-to-end
+SDK cấu hình thường hiện hard-block preview/execute bởi progressWritesEnabled=false.
+Hook mutation forTesting chỉ nhận loopback; KHÔNG proxy/đổi URL để lách ra DEV.
+W1 raw HTTP harness tương lai cần scope write riêng; nó chỉ chứng minh API thực,
+không là bằng chứng Flutter SDK writer/pending chạy end-to-end trên DEV/native.
+Muốn kiểm end-to-end SDK ghi cần gói diagnostic DEV riêng được review/duyệt:
+pin target/account/build và opt-in cụ thể, giữ app gate bình thường đóng, không
+đụng normal4003/M2 APK. Lượt này chưa tạo harness/gate/build đó.
+Không cài APK hay thao tác device để tiện thử SQLite; host file-backed test hiện
+chỉ chứng minh logic/host persistence, chưa crash/power-loss/native Android proof.
+
+6. Điều kiện dừng, evidence và phạm vi còn lại
+Auth/profile/session mismatch, unexpected owner/nonce/payload, ACL drift hoặc
+receipt ambiguity: dừng ghi, giữ exact key/envelope/pending; lookup có kiểm soát,
+không auto-resend, retire, rekey hoặc xóa queue sau not_found/rejected/unknown.
+Giữ pending khi payload/schema hỏng hoặc disk không ghi được; không overwrite.
+Chỉ retire local khi receipt applied đã verify exact target. Sau restart không
+có proof persisted; recovery là lookup-only. not_found kéo dài còn BLOCKED;
+chưa có abandon protocol an toàn, không hứa người dùng luôn tạo lệnh mới được.
+Report từng case PASS/FAIL/NOT_RUN, source/hash, SQL history, sanitized HTTP binding,
+pre/post metadata/counts, receipt disposition và giới hạn. Self-review không là
+non-author review; synthetic SQL/loopback không thay real JWT policy evidence.
+Ảnh private/TTL/delete/export, app composition và AC-P/S acceptance vẫn còn lại.
+
+Tham chiếu SDK (không upgrade dependencies trong lượt này):
+https://supabase.com/docs/reference/dart/rpc
+https://supabase.com/docs/reference/dart/auth-currentsession
+https://supabase.com/changelog.md

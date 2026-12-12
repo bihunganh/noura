@@ -1,0 +1,28 @@
+NOURA D1v05 MANUAL PAT SCOPE REPLACEMENT RETRY2 — 08/12/2026
+Owner requested a fresh private terminal after disclosing an overly broad PAT.
+RETRY1 was closed with acknowledged worker exit, verified console retired, no
+execution claim/permit and zero backend dispatch. No token was read or revoked
+by the agent. Prior input/grant/claim/source evidence remains immutable.
+
+Fresh package/input/run IDs and isolated 3-module copies; no old-claim reset,
+operational monkey-patch, new routes, SQL, request budget or gate change. Source
+validator adds the previous cancellation to historical pins. Reuse the 31-case
+synthetic process/lease/secret-input guard suite, plus AST parity inspection.
+
+The Management PAT selected by the owner must be scoped only to noura-dev:
+Data API config Read (data_api_config_read) and Storage config Read
+(storage_config_read). No write scope is needed for these 2 fixed GET routes.
+SQL uses the separately connected MCP; empty bucket creation uses the existing
+DEV Storage server key. Owner creates/revokes their tokens manually. No token
+value/hash, raw console, clipboard, provider-key argv/env/file/IPC or RAM access.
+READY verifies local input shape only, not provider validity or remote scopes.
+
+Original explicit 20-slot approval and M2 idle-until-postflight apply. Prior
+attempts dispatched zero; total across attempts remains at most20 (17 reads,
+2 pinned SQL applications, 1 empty private bucket). No Auth, fixture/object,
+privilege elevation, clock/TTL or runtime gate changes. Input replacement is
+manual, not automatic retry. Grant expires no later than original input deadline
+2026-12-08T15:35:50.941582+00:00; no old grant extension/reuse. New execution <=30min
+and input expiry; fresh READY <=30sec, PRE <=5min. Backend metadata is obtained
+only after READY/BIND, without additional pre-input requests. Stop on any failure;
+postflight/finalize/worker closure rules unchanged. Flutter gates closed, M3 PARTIAL.

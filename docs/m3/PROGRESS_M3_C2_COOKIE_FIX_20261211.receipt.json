@@ -1,0 +1,103 @@
+{
+  "status": "C2_BUILT_RUNTIME_PENDING",
+  "cause": "C1 rejects any Set-Cookie response header; GoTrue wraps StateError as AuthRetryableFetchException and UI reports connection failure",
+  "anr": "Diagnostic exception pause was enabled during manual login; process subsequently exited; pauses now disabled",
+  "observed_exceptions": [
+    {
+      "class": "SocketException",
+      "matches": [
+        "Failed host lookup"
+      ]
+    },
+    {
+      "class": "StateError",
+      "matches": [
+        "Candidate redirect/cookie denied"
+      ]
+    },
+    {
+      "class": "AuthRetryableFetchException",
+      "matches": [
+        "Candidate redirect/cookie denied"
+      ]
+    },
+    {
+      "class": "AuthFailure",
+      "matches": []
+    }
+  ],
+  "fix": "Discard response Set-Cookie while preserving status/body/other headers; outbound cookies still stripped and redirects still denied",
+  "regression_before": "8 pass / 1 fail with synthetic response cookie using locked SDK",
+  "regression_after": "10 pass",
+  "full_flutter": {
+    "pass_count": 1743,
+    "skipped": 25,
+    "failed": 0
+  },
+  "analyze": "PASS",
+  "web": "PASS_EXISTING_FONT_ADVISORY",
+  "format_root": "GENERATED_WINDOWS_PATH_FAILURE",
+  "format_source": "358_FILES_ZERO_CHANGES",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c2-cookie-fix-build\\noura-progress-C2-5002-x86_64.apk",
+    "apk_sha256": "732b54c5716b8a1819fd6913dbe2cb487f4cd51e5f1685243cf6c39836d42982",
+    "size_bytes": 132185190,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c2-cookie-fix-build\\source.json",
+  "source_receipt_sha256": "e81f8cdfffcb451a4fcb82b6b0e0fe642c65a60a351e5cb3f2e99e17a272a5fd",
+  "source_delta": {
+    "docs/AI_PROJECT_BOARD.json": {
+      "c1": "d1bb4fe51ff033e7fb8c6eb97c3a1aa44418563e41c06939fa3e0d072e3ed12c",
+      "c2": "f96ab61aec3bfb0c2abd7b1b1c79d6955d354fb1f4d4cf342a9ed4679c7c9fd6"
+    },
+    "docs/STATUS.md": {
+      "c1": "2fccaec80a8e771b8e8adac5838ec4e13eaa34882a442022a4baaa77e63d9477",
+      "c2": "352ebd65740c83baca45d1ed34e35bbbe02ed5878b1706b1f2db16397d7736cb"
+    },
+    "lib/features/progress/data/progress_candidate_http.dart": {
+      "c1": "562f6b935cbe17184e85783210688af6c04f2b73c4922fa0a92c9a038c7f888e",
+      "c2": "62a99bd9e9c55023e92ac6d1186544d25f8bc18728fd74822264023de1078a3c"
+    },
+    "test/features/progress/progress_candidate_http_test.dart": {
+      "c1": "4682b857d2459918dfa7680c56df944124d895ae603458dfabf984cef2bd4aa5",
+      "c2": "92fd7fea53c1e8b92bd5ad914013cbcb53e8cc7291c72d108cc8ccbfef1e3f84"
+    }
+  },
+  "logs": {
+    "analyze.log": "a62d311da71f2fe1838f7453ae4c6ab05bf003cf101a65fa67b8c2fd3b2a7325",
+    "focused.log": "a09a3398075c5aac777f05747952fc587aa9684892ac4cb163f4cbddd7475551",
+    "format-root.log": "087d5e357e5b5092fd0fcd4c08b0b0e9a6bd1840c7c87ae6973a4d9d1fbe8bbe",
+    "format-source.log": "fef53e46757f61bc35408041935aa9315d77277ef53d7b6198b789c0cc25c92e",
+    "tests.log": "689efd36fc0fcefc97a8c6b87fc5a789157d9cd48e6d3f618262c828906b2048",
+    "web.log": "ad4c0ba04143684ac0b193749938f641825082fdb5b35aefffeedd583cdf32dc"
+  },
+  "backend_changes": 0,
+  "fixture_writes": 0,
+  "android_C2": "NOT_INSTALLED_NOT_RUN",
+  "runtime_approval": "NEEDED_FOR_NEW_SHA_SAME_SCOPE_AS_C1"
+}

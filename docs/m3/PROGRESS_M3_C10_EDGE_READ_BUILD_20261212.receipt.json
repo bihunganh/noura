@@ -1,0 +1,195 @@
+{
+  "status": "PARTIAL_C10_BUILT_NOT_INSTALLED_NOT_RUN_EDGE_DEPLOYED_CLOSED",
+  "date": "2026-12-12",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c10-edge-read-build\\noura-progress-C10-5002-x86_64.apk",
+    "apk_sha256": "a58e1781d9fb07b63c2ee3fdb10b71c7df232b8b76b84093b4ea08471f8e0b80",
+    "size_bytes": 132298822,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c10-edge-read-build\\source.json",
+  "source_receipt_sha256": "3abb855ff91b9d67273d295975cd28a47d86eb9ba7f59868bdedefbe9f6f73a1",
+  "source_inputs": 395,
+  "source_rechecked_after_build": true,
+  "build_helper": "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C10_20261212\\prepare_c10.py",
+  "build_helper_sha256": "ff0f6bc2f94b7adeb6ec9b0ca105679f24411e3f93ebf3ae28e7e4433de99418",
+  "build_count": 1,
+  "method": "Cached offline Gradle9.1/native/debug/x86_64/one worker; exact C9 public config and flags; no install/run.",
+  "preparation_manifest": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\docs\\m3\\PROGRESS_M3_C10_PREPARATION_REVIEW_20261212.json",
+  "preparation_manifest_sha256": "a6bcc9c955a56513f973528d0e9530123b4332d01c1a2cdeacd0a181a276a112",
+  "tests": {
+    "full_pass": 1835,
+    "skip": 25,
+    "focused": 71,
+    "sql_local": 37,
+    "edge_node": 24
+  },
+  "validation": [
+    {
+      "name": "format-root",
+      "argv": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit": 1
+    },
+    {
+      "name": "format-source",
+      "argv": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "lib",
+        "test"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "analyze",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "tests",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--concurrency=2"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "web",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "qa-enabled-ui",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--dart-define=NOURA_PROGRESS_CANDIDATE_QA_LAUNCHER=true",
+        "--dart-define=NOURA_PROGRESS_CANDIDATE_EXTENDED_QA=true",
+        "test/features/progress/progress_candidate_extended_qa_panel_test.dart",
+        "test/features/progress/progress_candidate_qa_shell_test.dart",
+        "--reporter",
+        "expanded"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "edge-unit",
+      "argv": [
+        "node",
+        "--test",
+        "supabase/functions/noura-progress-photo-read/handler.test.mjs"
+      ],
+      "exit": 0
+    }
+  ],
+  "gates": {
+    "sdk": false,
+    "legacy": false
+  },
+  "backend_postflight": {
+    "sdk": false,
+    "legacy": false,
+    "pending": {
+      "state": "delete_pending",
+      "command": "cc758043-ecc2-4fbb-b167-6f59cdd815ce",
+      "settled": false,
+      "version": 3
+    },
+    "attested": null,
+    "protected": {
+      "sha": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+      "state": "ready",
+      "version": 3
+    },
+    "not_before": "2026-12-11T20:18:12.469327+00:00",
+    "allowed_hash": "13dae089bbba72c24566027483317eba",
+    "pending_objects": 0,
+    "protected_objects": 1
+  },
+  "deployment": {
+    "id": "87d2f64e-2581-48e8-85a6-2166bb491e28",
+    "version": 1,
+    "verify_jwt": true,
+    "bundle_sha256": "244c50b5a2d2c724085f5bc835dcf503125ea35de385e17aa564fc20ef040f30",
+    "files": [
+      {
+        "name": "index.ts",
+        "content": "import {createPhotoReadHandler} from './handler.mjs';\n\n// Platform-injected server environment only. Never request/export these values\n// into Flutter, tool output, logs or deployment source. No SDK/dependency fetch.\nDeno.serve(createPhotoReadHandler({\n  baseUrl: Deno.env.get('SUPABASE_URL'),\n  publicKey: Deno.env.get('SUPABASE_ANON_KEY'),\n  serviceKey: Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),\n}));\n\r\n"
+      },
+      {
+        "name": "handler.mjs",
+        "content": "// No dependencies, durable state, logging, signed URLs or caller-chosen fetch URL.\nexport const origin = 'https://wuhxwgbhioooibquvbrt.supabase.co';\nconst uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;\nconst proof = 'STORAGE_CATALOG_AND_ACCESS_REVOCATION_NOT_PROVIDER_BYTE_ERASURE';\nconst maxImage = 5242880;\nconst headers = {\n  'Cache-Control': 'private, no-store, max-age=0',\n  'CDN-Cache-Control': 'no-store', 'Surrogate-Control': 'no-store',\n  'Pragma': 'no-cache', 'Expires': '0', 'Vary': 'Authorization',\n  'X-Content-Type-Options': 'nosniff',\n};\nconst failure = (status = 403) => new Response('{\"error\":\"Private photo unavailable\"}', {\n  status, headers: {...headers, 'Content-Type': 'application/json'},\n});\nasync function bounded(response, limit, signal) {\n  if (response.redirected || response.headers.has('location') || response.headers.has('set-cookie') ||\n      (response.headers.has('content-encoding') && response.headers.get('content-encoding') !== 'identity')) {\n    await response.body?.cancel(); throw Error('Unavailable');\n  }\n  const advertised = response.headers.get('content-length');\n  if (advertised !== null && (!/^\\d+$/.test(advertised) || Number(advertised) > limit)) {\n    await response.body?.cancel(); throw Error('Unavailable');\n  }\n  const chunks = []; let size = 0, result;\n  const reader = response.body?.getReader();\n  if (!reader) throw Error('Unavailable');\n  const abortRead = () => { void reader.cancel().catch(() => {}); };\n  signal.addEventListener('abort',abortRead,{once:true});\n  try {\n    while (true) {\n      if (signal.aborted) throw Error('Unavailable');\n      const {done, value} = await reader.read();\n      if (done) break;\n      // Own and later zero each retained copy, never retain a provider buffer.\n      size += value.length;\n      if (size > limit) throw Error('Unavailable');\n      chunks.push(value.slice());\n    }\n    if (signal.aborted || (advertised !== null && size !== Number(advertised))) throw Error('Unavailable');\n    result = new Uint8Array(size); let offset = 0;\n    for (const part of chunks) { result.set(part, offset); offset += part.length; }\n    return result;\n  } catch { await reader.cancel().catch(() => {}); throw Error('Unavailable'); }\n  finally { for (const part of chunks) part.fill(0); signal.removeEventListener('abort',abortRead); reader.releaseLock(); }\n}\nfunction ready(row, target) {\n  return row && row.photo_id === target.photo_id && row.owner_id === target.owner_id &&\n    row.proof_scope === proof && row.state === 'ready' && row.version === 3 &&\n    row.object_verified === true && row.object_present === true && row.writer_settled === true &&\n    row.delete_command === null && Number.isInteger(row.stored_bytes) && row.stored_bytes >= 4 &&\n    row.stored_bytes <= maxImage && /^[0-9a-f]{64}$/.test(row.content_sha256);\n}\nexport function createPhotoReadHandler({baseUrl, publicKey, serviceKey, fetcher = fetch}) {\n  const configured = baseUrl === origin && typeof publicKey === 'string' && publicKey.length > 0 &&\n    typeof serviceKey === 'string' && serviceKey.length > 0 && serviceKey !== publicKey;\n  let active = 0;\n  return async function photoRead(req) {\n    if (!configured) return failure(503);\n    const url = new URL(req.url), authorization = req.headers.get('authorization') ?? '';\n    if (req.method !== 'POST' || !['/noura-progress-photo-read','/functions/v1/noura-progress-photo-read'].includes(url.pathname) ||\n        url.search || url.hash || !/^Bearer [A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/.test(authorization) ||\n        authorization.length > 16400 || req.headers.has('cookie') || req.headers.has('range') ||\n        req.headers.get('content-type')?.split(';')[0] !== 'application/json') return failure();\n    if (active >= 4) return failure(429);\n    active++;\n    const controller = new AbortController();\n    const abort = () => controller.abort(); req.signal.addEventListener('abort', abort, {once:true});\n    if (req.signal.aborted) controller.abort();\n    const timeout = setTimeout(abort, 12000), signal = controller.signal;\n    let input, bytes;\n    const send = async (path, options) => {\n      if (signal.aborted) throw Error('Unavailable');\n      return await fetcher(origin + path, {...options, redirect:'manual', signal, cache:'no-store'});\n    };\n    try {\n      input = await bounded(req, 256, signal);\n      const target = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(input));\n      if (!target || Array.isArray(target) || Object.keys(target).sort().join(',') !== 'owner_id,photo_id' ||\n          !uuid.test(target.owner_id) || !uuid.test(target.photo_id)) throw Error('Unavailable');\n      const inspect = async () => {\n        const response = await send('/rest/v1/rpc/edge_photo_inspect', {\n          method:'POST', headers:{Authorization:authorization, apikey:publicKey,\n            'Content-Type':'application/json', 'Content-Profile':'noura_progress_api',\n            'Accept-Profile':'noura_progress_api', 'Cache-Control':'no-store', 'Accept-Encoding':'identity'},\n          body:JSON.stringify({p_photo:target.photo_id}),\n        });\n        if (response.status !== 200) { await response.body?.cancel(); throw Error('Unavailable'); }\n        const raw = await bounded(response, 65536, signal);\n        try {\n          const row = JSON.parse(new TextDecoder().decode(raw));\n          if (!ready(row,target)) throw Error('Unavailable');\n          return row;\n        } finally { raw.fill(0); }\n      };\n      // PostgREST verifies the user JWT; RPC enforces live session/owner/gate and\n      // the cutover barrier. Never trust a locally parsed claim as authorization.\n      const before = await inspect();\n      const response = await send(`/storage/v1/object/authenticated/progress-private/${target.owner_id}/${target.photo_id}.jpg`, {\n        method:'GET', headers:{Authorization:`Bearer ${serviceKey}`,apikey:serviceKey,\n          'Cache-Control':'no-store', 'Accept-Encoding':'identity'},\n      });\n      if (response.status !== 200 || response.headers.get('content-type')?.split(';')[0] !== 'image/jpeg') {\n        await response.body?.cancel(); throw Error('Unavailable');\n      }\n      bytes = await bounded(response, maxImage, signal);\n      if (bytes.length !== before.stored_bytes || bytes[0] !== 255 || bytes[1] !== 216 ||\n          bytes[bytes.length-2] !== 255 || bytes[bytes.length-1] !== 217) throw Error('Unavailable');\n      const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), b=>b.toString(16).padStart(2,'0')).join('');\n      if (hash !== before.content_sha256) throw Error('Unavailable');\n      const after = await inspect();\n      if (after.content_sha256 !== hash || after.stored_bytes !== bytes.length || signal.aborted) throw Error('Unavailable');\n      // Response copies the BufferSource. The local owned input/image copies are\n      // zeroed in finally; no secure erasure of runtime/provider caches is claimed.\n      return new Response(bytes, {status:200,headers:{...headers,'Content-Type':'image/jpeg',\n        'Content-Length':String(bytes.length),'X-Noura-Photo-Version':'3','X-Noura-Photo-Sha256':hash}});\n    } catch { return failure(); }\n    finally { input?.fill(0); bytes?.fill(0); clearTimeout(timeout); req.signal.removeEventListener('abort',abort); active--; }\n  };\n}\n\r\n"
+      }
+    ],
+    "source_equality": true
+  },
+  "runtime_plan": "docs/m3/PROGRESS_M3_C10_EDGE_READ_PLAN_20261212.md",
+  "runtime": "C10 NOT installed/run; exact SHA approval required; C9 stays installed and is not security accepted.",
+  "backend_transition_applied": true,
+  "edge_function_deployed": true,
+  "extra_infrastructure_cost_vnd": 0,
+  "get_project_calls": 0,
+  "dependency_or_tool_upgrade": false,
+  "limitations": [
+    "C9 stale bearer failure remains historical; no C10 Android acceptance.",
+    "Node fake HTTP and Windows PostgreSQL are local only.",
+    "Gateway401 proves no-user JWT rejection, not authenticated Edge success.",
+    "Floor alone does not prove CDN retirement; separate canonical denial witness and attestation required.",
+    "Preserve29Nov and03Dec pending; no retries/re-key/forced settlement.",
+    "Existing generated Windows root-format path failure.",
+    "Existing project security advisories remain; no whole-project security approval."
+  ],
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c10-edge-read-build",
+  "evidence_sha256": {
+    "apk.json": "6d7d21c5674f00a15526b8382c5dfccef774e280d163c9389208cda66c8ae1c9",
+    "gradle.log": "4b77a93de896ddd458533d9f77cc90f8ba2db913623a63db362d390adf239fa1",
+    "noura-progress-C10-5002-x86_64.apk": "a58e1781d9fb07b63c2ee3fdb10b71c7df232b8b76b84093b4ea08471f8e0b80",
+    "postbuild-gates.json": "3c7fa6d4d7e857b5b03e4d6d3bc0ab00bdfdc1cfb3a48f14f4e2d86512a142ec",
+    "source.json": "3abb855ff91b9d67273d295975cd28a47d86eb9ba7f59868bdedefbe9f6f73a1"
+  }
+}

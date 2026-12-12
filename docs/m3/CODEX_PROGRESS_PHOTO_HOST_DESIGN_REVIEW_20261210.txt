@@ -1,0 +1,53 @@
+NOURA M3 — HOST/TLS DESIGN REVIEW — 10/12/2026
+READY_FOR_OWNER_DESIGN_REVIEW; NOT LIVE-START READY.
+Codex author review, not independent deployment/security verification.
+
+Current evidence checked
+Branch feat/m3-completion-20261207,HEAD baa327057527ba9c3648e0a270e02e3f05b132f7;
+index empty,dirty/untracked preserved. Prior19outputs/4rolling/71evidence and
+1408current inputs match. New protected map1417 includes prior report/receipt.
+No source edit, install, key prompt, DEV/Auth/SQL/role/object/device or gate call.
+Historical pins/receipt/claim remain byte-identical; D2 stays consumed/CLOSED.
+
+Design findings and disposition
+1. Edge-only proposal would not run current Node/Python512MiB decoder. Selected
+   Linux VM direction keeps decode outside Edge and uses exact6route relay.
+   Target capsule remains NEW/UNVERIFIED,not relabeled from Windows tests.
+2. Windows codec path/Python/native ABI are machine-bound. Even Windows VM is
+   not instant parity. New OS capsule/path adapter and exact locks must be built
+   before an executable deployment manifest. No historical capsule modification.
+3. require_service/bridge literal service_role conflicts with least-privilege
+   dedicated roles. Role plan is an explicit future addon/helper + bridge change,
+   not broad membership grant or driver-side SQL substitution. Gateway10 APIs,
+   worker3 APIs,exact existing13set checked against current source and D2 SQL.
+   New admission/job-source APIs are not falsely reported as materialized.
+4. TLS encryption alone is insufficient. Contract requires CA chain+hostname,
+   no URL SSL-option override, no fallback, same exclusive client transaction,
+   unknown commit destroy/no retry. No pg driver/cert/handshake is claimed tested.
+5. Host cannot use fake process-local admission or fabricated provider proof.
+   Shared DB lease/rate and bounded source over existing erasure jobs are the
+   smallest proposed additions; worker owner binding currently needs plumbing.
+   No queue/coordinator/audit framework. Missing hosted proof blocks completion.
+6. Bounded Android DEV does not need secret-manager/always-on infrastructure in
+   its critical path. Final design uses hidden RAM-only foreground runtime and
+   stops after restart/session loss. No persistence, unattended restart, relay
+   secret or credential policy silently enabled. VM6routes always enforce same
+   real Auth/SQL/admission; direct VM path is not trusted or allowed worker API.
+7. Owner confirmed no existing host, use proposed direction. This selects Linux
+   design baseline, NOT vendor/budget/provisioning,role grants,private input or
+   live deployment. Exact owner reply recorded. Detailed design still for review.
+8. H2 must be a new disabled-deploy package after exact H1artifact/SQL/host pins,
+   not reuse D2 manifest/run. Current H2budget=null/execution=false deliberately;
+   this package authorizes zero remote requests,not an unbounded planned run.
+9. Current source code unchanged: no reason to repeat fullFlutter/Node/PG/Web.
+   Prior1674Flutter/25SKIP/334Node/24localPG results remain historical bounded
+   evidence,not new Linux/TLS/host proof. JSON/policy/hash/archive checks only.
+
+Open blockers accurately retained
+Vendor/region/budget/domain,host image+runtime/driver/CA hashes,new codec capsule,
+new narrow-role/helper/bridge/admission/job source code+SQL+tests,credential
+provision/session flow and actual hosted provider contract. No APK or device
+authority. Design approval can unlock H1offline build; H2/H3 require later exact
+review/approval. M3 PARTIAL;15/12core deadline remains risky,not a host SLA promise.
+See HOST_DECISION/HOST_TLS_CONTRACT/HOST_DEPLOYMENT_PLAN/REVIEW_PACKAGE and
+final DESIGN_REPORT/RESULTS/SNAPSHOT/receipt for exact boundaries and hashes.

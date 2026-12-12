@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-12",
+  "milestone": "M4 Progress Review",
+  "status": "ANDROID_DEV_INSTALLED_SIGN_IN_SCREEN_ONLY",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "branch": "feat/m4-review-20261210",
+  "dirty": true,
+  "android": {
+    "package": "com.example.noura.reviewm4dev",
+    "versionCode": 6001,
+    "label": "NOURA M4 DEV",
+    "entrypoint": "lib/main.dart",
+    "device": "Pixel_7",
+    "build": "debug",
+    "variant": "-PreviewDevelopment=true :app:assembleDebug --offline",
+    "read_flag": "NOURA_REVIEW_FULL_READ_V1=true",
+    "sha256": "a3f58c96c19af546ea762e35f19a6dc009d451c331eddc3d745dcc4a862152a6",
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "existing_packages_preserved": [
+      "com.example.noura v1",
+      "com.example.noura.progressm3candidate v5002"
+    ],
+    "install": "fresh package",
+    "first_launch": "am start -W timed out, foreground app confirmed by ActivityManager and UI Automator, intro > Skip > Sign In",
+    "postbuild_source_snapshot": {
+      "files": 248,
+      "sha256": "040e54e15fcbdabd63e2374cbd74986015cf8c628d15aa1ccca250d9d21bfca3",
+      "gradle": "354dc994f841ca026f0a030e4fb1e02aff1e5f8434f1a528142bc676483dc18e",
+      "manifest": "0211beee44c0df4ca87a02882aff83b185437b15440cb8b927d60dd14772c75a",
+      "prior_files": 76,
+      "scope": "git-visible android, lib, assets, pubspec.lock and pubspec.yaml, after build only",
+      "local_file": "%LOCALAPPDATA%/NouraAI/validation/20261212-m4-review-6001/source-postbuild.json"
+    }
+  },
+  "dev": {
+    "project": "noura-dev",
+    "observed_status": "ACTIVE_HEALTHY",
+    "query_mode": "SELECT only via scoped connector, limited to v1 function bodies and synthetic C11 fixture owner aggregates",
+    "function_source": "M3 supabase/proposals/progress_api_v01.sql",
+    "digest": "SHA256 of UTF-8 function body without CR, matches pg_proc.prosrc",
+    "matches": [
+      {
+        "ns": "noura_progress_api",
+        "name": "context",
+        "body_sha": "9c5b57abfd70fd04c826a6a86d4733ad93e17e677b8ca0b94fd5a08fa5f3d68d",
+        "len": 579
+      },
+      {
+        "ns": "noura_progress_api",
+        "name": "dispatch",
+        "body_sha": "42910e68347cc3e4942d5857344e5cad0f3c8f2e60f80d9e9dba658bd233fb9a",
+        "len": 7745
+      },
+      {
+        "ns": "noura_progress_api",
+        "name": "metric_json",
+        "body_sha": "d42af30459bb62687185ac7f0bbae10e60d1b4a68ff38883b019d79f17e55597",
+        "len": 368
+      },
+      {
+        "ns": "noura_progress_api",
+        "name": "phase_json",
+        "body_sha": "404736b987f13ef694f61827e7004c1906a317ca3e9cd2ef663e658f0878c01d",
+        "len": 218
+      },
+      {
+        "ns": "noura_progress_api",
+        "name": "snapshot",
+        "body_sha": "5efec82e8282b4928de6485679a8e5825885820db8dbd4306edec0f9e49e799e",
+        "len": 1808
+      },
+      {
+        "ns": "public",
+        "name": "read_progress_snapshot",
+        "body_sha": "d57f82487b549266cc63f36ec349f9c5b4efc658156c92aea2fe136489487d62",
+        "len": 88
+      }
+    ],
+    "contract": "Returns all owner phases, all owner metrics and photo metadata for the inclusive range. Fails above 1000 phases, 5000 metrics, 5000 photos or 4194304 snapshot bytes.",
+    "proof_limit": "Source match and SQL reference only. Does not establish authenticated SDK access or rendered totals.",
+    "reference_sha256": "df9f20daf0e518518d172e597119714590533b71bd3db6f92c390e7df9837c46"
+  },
+  "actual_checks": {
+    "metadata": true,
+    "sql_reference": true,
+    "apk_install": true,
+    "sign_in_screen": true,
+    "signed_in_review": false,
+    "android_owner_switch": false
+  },
+  "write_scope": "No data edits, migrations, media access or changes to backend gates.",
+  "local": {
+    "dart_source_files": 308,
+    "format_changes": 0,
+    "format_scope": "lib test integration_test tools (root traversal hit an Android build output path error)",
+    "analyze": "clean",
+    "tests_pass": 1270,
+    "tests_skip": 19,
+    "web": "built, CupertinoIcons warning",
+    "c11_inputs_verified": 67
+  }
+}

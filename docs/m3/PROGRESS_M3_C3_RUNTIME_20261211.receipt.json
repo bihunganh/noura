@@ -1,0 +1,44 @@
+{
+  "status": "C3_NATIVE_PREVIEW_PASS_DATA_API_BLOCKED",
+  "apk_sha256": "6642df5ac0cfc87f3116f1499a0c243d2dd2f70c8c21362b44264b1348b267af",
+  "C3_installed_sha_verified": true,
+  "session_restored": true,
+  "photo_native_picker_and_exact_jpeg_preview": "PASS",
+  "before_confirm_photo_rows": 0,
+  "confirm": "UNRESOLVED_PENDING",
+  "reconcile_error": "PGRST106_CUSTOM_SCHEMA_NOT_EXPOSED",
+  "pending_photo_id": "b866caa7-97a3-4182-814c-1a49e81cf425",
+  "pending_day": "2026-11-29",
+  "pending_preserved": true,
+  "sdk_gate": false,
+  "legacy_gate": false,
+  "fixture_photos": 0,
+  "fixture_objects": 0,
+  "proposal": {
+    "project": "noura-dev",
+    "setting": "Data API Exposed schemas",
+    "add": [
+      "noura_progress_api"
+    ],
+    "relations": 0,
+    "routines": 20,
+    "anonymous_execute": 0,
+    "authenticated_execute": [
+      "dispatch",
+      "sdk_photo_reserve",
+      "sdk_photo_begin",
+      "sdk_photo_inspect",
+      "sdk_photo_delete"
+    ],
+    "approval": "REQUESTED_NOT_APPLIED"
+  },
+  "known_recovery_limit": "C3 reconcile returns unresolved for an absent server photo; pending metadata remains. Verified exact local fixture cleanup or implementation change may be required after schema fix.",
+  "evidence": {
+    "api-exposure-audit.json": "15f899e265f0ac317f9bad9120878b49cdf74ca14dd816651724c6242b7e6b2a",
+    "owner-approval.json": "ef82590414dd1363869df164f6eade7902601fcea2d7926638b97900d83e631d",
+    "pending-exact-absence.json": "956f1c20feaa21353bbf3115e78b20e54d9be97d1d9dd6746cfc03165fde2004",
+    "pending-photo-intent.json": "fae9885a092c25c54b9f8d60fb67714de2e7bc553e61718d8caaa19c01fa3284",
+    "pending-photo-journal-snapshot.db": "d379c61727c01062e25bafdfefb2b33ffc2cea68a31848575aa139e0950f440e",
+    "pending-reconcile-diagnostic.json": "bc1e05729d302bb02772d091bc5d3f0b03999b18830bd095ab43209f4ae61881"
+  }
+}

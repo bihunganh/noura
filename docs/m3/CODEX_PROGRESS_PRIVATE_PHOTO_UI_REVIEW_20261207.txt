@@ -1,0 +1,79 @@
+NOURA M3 — CODEX REVIEW:ANTIGRAVITY PRIVATE PHOTO PANEL — 2026-12-07
+VERDICT:NEEDS_FIX_F1_P2 / NOT_INTEGRATED / M3 PARTIAL / WRITE_GATE_CLOSED.
+Codex non-author review of Antigravity's widget, not independent full M3 acceptance.
+
+1. Provenance and input verification
+Workspace:C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Index empty.55/55 original read-only source pins MATCH. All4 returned files match
+reported SHA256, including receipt self hash; all4 reported final logs also match.
+Existing tracked dirty paths remain the caller's prior integration/metadata work.
+Protected Progress/domain/data/controller/shared/theme/dependency files unchanged.
+No Antigravity output was modified by Codex. Original report/receipt are historical
+evidence and must remain unchanged in the fix; do not rewrite them as a new PASS.
+The pasted Google API transport error does not establish a NOURA/Supabase failure
+or its cause. Actual local artifact hashes/logs show the reported delivery exists.
+
+2. Blocking finding F1/P2 — stale photo metadata overlay across binding replacement
+File:lib/features/progress/presentation/widgets/progress_private_photo_panel.dart
+Relevant lines93(didUpdateWidget),155(_onControllerChanged),466/481(selector keys),
+654(DropdownButton). Public controller/fixture/core were not altered to reproduce.
+
+Reproduction:bind snapshot A, mount panel, OPEN first-photo menu, then:
+R1 bind same controller to account B/replacement snapshot;
+R2 bind same controller to a new scope of the SAME owner/replacement snapshot;
+R3 replace controller instance with another current owner/snapshot.
+Expected:old owned popup removed; no old photo date/ID above replacement UI;
+local fields reset, replacement menu opens normally, no stale callback/read.
+Actual:underlying panel resets, but old DropdownRoute remains visible, retaining
+the old photo-date/ID items (synthetic2026-12-01/private-old-photo-1 and12-02/photo-2).
+Each reproduction fails the expectation that old metadata is absent.0gateway reads.
+The fourth control, unrelated app dialog surviving rebind, PASSES.
+
+Cause:opaque binding change clears selection/providers, but the two selectors
+retain widget/State identity. Flutter DropdownButton keeps a separate popup route
+with old items; didUpdateWidget updates selected index without dismissing its
+existing route. Old-binding callback checks correctly block dispatch but cannot
+hide already-present overlay contents. Framework source inspected locally at
+C:/flutter/packages/flutter/lib/src/material/dropdown.dart:1409.
+
+Impact:private/stale metadata remains visible across account/session/controller
+boundary and masks the replacement screen until dismissal. This is NOT proof
+of old image bytes being shown, new unauthorized gateway requests, or backend RLS
+bypass; image/cache/transport authorization must not be overstated. It nevertheless
+blocks integrating this private-photo UI before owned-route lifecycle is fixed.
+
+3. Independent verification
+dart format --output=none --set-exit-if-changed . :PASS,0changed.
+flutter analyze --no-pub :PASS,0issues.
+Original Antigravity widget file:11/11PASS fresh.
+New Codex review file:1PASS/3FAIL (three owned-popup cases +unrelated-dialog control).
+All Progress tests fresh:318PASS/3FAIL/0SKIP, exit1;
+only the same3 new review cases fail. Original317 cases still pass unchanged.
+Full Flutter suite fresh:1315PASS/3FAIL/24SKIP, exit1;
+only the same3 new review cases fail. No tests were removed to manufacture PASS.
+flutter build web --no-pub :PASS; existing Cupertino font warning/wasm advisory
+remain, not a visual/Web write/native/privacy acceptance claim.
+git diff --check:PASS. All test/build children used whitelisted environment with
+Auth/DEV opt-ins absent. No live Auth/project/DEV SQL/Progress fixture/Storage/
+device operation. Synthetic loopback and temporary SQLite tests remain local.
+Evidence/log root:C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-private-photo-ui-review-v1
+
+4. Concrete fix handoff
+Read-only independent regression:test/features/progress/progress_private_photo_panel_review_test.dart
+Four tests must PASS UNCHANGED. The panel's BOTH selectors must retire ONLY their
+old owned menu on controller/binding change, including same owner. Do not globally
+Navigator.pop/popUntil or clear imageCache. Ordinary same-binding parent rebuild
+must preserve the usable open menu; keep existing callback/cache/borrowed-object
+rules and all11original widget tests. New second-selector tests required.
+User relays ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_FIX_TASK_20261207.txt manually.
+FIX_SOURCE_PINS captures61readonly inputs and2editable-before hashes. Allowlist:
+modify existing panel/widget test only; create new fix report/receipt only.
+No route/provider/domain/data/shared/theme/API/fixture/dependency/SQL changes.
+Codex will verify hashes, rerun regressions and re-review before integration.
+
+5. Limits
+Standalone offline widget only, not real gateway/server normalization/EXIF/Storage
+TTL/cache/denial or Android evidence. M3/AC-P/S remain unaccepted; SDK A/B complete
+read/lookup, writer/media backend/native work still pending. Flutter write gate
+stays false. No clock/TTL/SDK guard adjustment and no consumed runtime retry.

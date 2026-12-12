@@ -1,0 +1,65 @@
+NOURA M3 — SAFE HTTPS DIAGNOSTIC v01 OFFLINE REVIEW — 08/12/2026
+VERDICT: OFFLINE_COMPONENT_REVIEWED / LIVE_DISABLED / M3 PARTIAL.
+Codex bounded source/self-review, no independent agent review claimed.
+
+FILES / IMPLEMENTATION
+New tools/progress_runtime/d1_https_diagnostic_offline_v01.py and its tests;
+new PROGRESS_M3_D1_HTTPS_DIAGNOSTIC_V01_CONTRACT_20261208.txt and SOURCE_CAPSULE.
+No old adapter/controller/manifest/permit/claim/result was edited or reopened.
+731 protected source/doc hashes and exact44RETRY1 runtime files match, including
+claim, seal, assessment, raw-reply hashes and source-review records. Old27files
+and deeper D1/SR2/discovery/tool proofs checked by immutable predecessor chain.
+
+SAFE OBSERVATION BOUNDARY
+Explicit operation phase and bounded codes distinguish DNS/timeout/TLS class,
+connection, request/response protocol, HTTP401/403/404/429/3xx/5xx, content type,
+body limit/type/incomplete read, strict JSON, missing/type/schema/capability/bucket
+configuration. Unknown stays unknown. TLS faults are simulated, not actualTLS.
+Exact-key codec enforces allowlisted strings/status/category/byte count/flags,
+semantic progress and success consistency, forcedfalse live/retry/mutation/raw/
+runtime flags. No raw source body/header/URL/error/key/config hash or provided
+schema value in observations. Never access exception str/repr/args/reason/errno.
+Close errors preserve a primary error or reject otherwise successful result.
+Frozen sanitize() is final payload oracle; diagnostic prechecks never permit
+what it rejects, and its own schema/config-hash result is discarded.
+No HTTP error-body reading and no redirect/proxy/retry.404accepted only for
+old BUCKET_PRE absence semantics, never a BUCKET_POST success repair.
+
+OFFLINE SAFETY / INTEGRATION LIMITS
+No live wire, credentials/key inputs, keychain/env/file secret reads, worker
+prompt, or CLI live/target/key switch. Defaults LIVE_DISABLED. Only known GET
+slots; mutation slot denied. FakeCase or exact numeric127.0.0.1/::1 HTTP endpoints
+with fixed synthetic headers. Targets revalidated immediately before socket,
+including public-host post-init tampering. Any constructor/connect/read/close
+exception is sanitized. Per-instance one-use slot, not durable replay protection.
+No old mutation gate/freshness/TTL/clock/admission softened. New module only,
+not grafted onto RETRY1 and no production integration or new run prepared.
+A well-formed diagnostic is not authenticated server evidence or permission.
+Future new controller must seal/bind run/package/request/slot and preserve all
+source/Git/owner/freshness/stage/catalog/namespace/config/postflight rules.
+
+VALIDATION
+29unit tests PASS with table-driven transport/privacy/shape cases, strict codec,
+source-proof tamper, default/CLI production denial, repeated-slot guard, poisoned
+exception/body/header canaries and actual local loopback3GET requests. Actual
+loopback checks Management PAT for both config routes, Storage API key for bucket
+route, no redirect follow/retry and no sensitive values in encoded observations.
+Initial26test run had1loopback fixture failure: StorageCONFIG was incorrectly
+expected to use StorageAPIkey; it is a Management route and uses syntheticPAT.
+Fixture corrected; actual frozen/new route logic was already correct. Original
+failed log kept. Later semantic/target hardening final29PASS. No test deletions.
+Dart format290files/0changed; flutter analyze --no-pub0issues;
+full flutter test --no-pub1405PASS/25SKIP; flutter build web --no-pubPASS.
+Web retains CupertinoIcons/font warning, no visual/native claim or dependency edit.
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-https-diagnostic-v01.
+Seven encoded examples are explicitly SIMULATED, no actual DEV data/fixtures.
+
+REVIEW FINDING / NEXT BOUNDARY
+No unresolved P1/P2 found within this bounded offline component review.
+RETRY1 root cause remains UNKNOWN: original HTTP status/exception was redacted,
+and offline synthetic cases cannot reconstruct it. Do not blame key/scope/network.
+Next authorized scope would be a separately versioned offline controller/worker
+outcome and sealed-recorder integration; actual DEV observation needs explicit
+new reviewed manifest/start. No future live authorization inferred here.
+No DEV/Auth/SQL/Storage/fixture/native/key prompt, no clock/TTL or gate change.
+Gate closed; M3 PARTIAL; existing bounded M0/M1/M2 results unchanged.

@@ -1,0 +1,49 @@
+NOURA M3 B2 - stopped before SQL/Auth by approved guard - 2026-12-07
+Status: STOPPED_LOCAL_ORCHESTRATION_IO / NO_TERMINAL / NO_AUTH / M3 PARTIAL.
+
+Owner approved B2 start, current M2 idle and possible A relogin. Verified branch
+feat/ai-workflow-v2 / HEAD baa327057527ba9c3648e0a270e02e3f05b132f7 / empty index.
+All prepared325source/122prior evidence/4tool pins and preparation receipt matched.
+Separate B2_START added as pin326; approved packet activated before first slot.
+Run9f83db12-9765-424b-8ed5-4878ec517e24 is now consumed at admin preflight, not reusable.
+
+Actual actions
+PROJECT_PRE reserve/dispatch acknowledged, one list_projects call returned.
+The Node tool used to save that returned frame reported kernel reset/code not
+executed. Codex did not check this error before invoking accept-admin. The input
+file therefore did not exist, so the pinned guard wrote admin-unknown.json with
+REPLY_REJECTED_STOP_FOR_REVIEW. This is an assistant orchestration error, not an
+Auth/password, SQL/alias or diagnosed network failure. No second DEV call made.
+Actual1project read,0metadata SELECT,0Auth,0context,0fixture/Storage/device writes.
+No hidden credential prompt/terminal or Auth claim/started/result exists.
+Do not infer fresh exact34/Storage/account/alias metadata; those were not queried.
+
+Local evidence recovery, without any remote retry
+Recovered the exact project tool payload from the logged arguments of the failed
+Node write in the current chat's local rollout. Independent offline unwrapping
+verified the expected healthy noura-dev id/name/region/status. The original
+failed-write event and recovered payload are saved separately outside Git.
+No old marker was removed/edited and no accept operation was retried. The known
+project reply does not bypass the locked root or substitute for fresh DB preflight.
+Guard/root/active packet/start record remain immutable. App write gate stays false.
+
+Evidence root
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-b2-start-v1
+Contains prepared packet snapshot, activation, reserved project action, recovered
+project reply, failed Node event and local-io-incident.json with root-file hashes.
+Live root (locked)
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-issued-time-b2-live/9f83db12-9765-424b-8ed5-4878ec517e24
+
+Next boundary
+No automatic rerun/reset, no extra project/SQL/Auth request, no clock/TTL/settings,
+fixture, Storage or native operation. Any separate recovery/new attempt needs a
+concrete reviewed packet and explicit owner approval consistent with the manifest;
+the current locked packet cannot open the secret-input terminal. If a completely
+fresh8call attempt is proposed, disclose the already consumed1project read and
+aggregate ceiling9, preserve this attempt, use a new identity, and harden host I/O:
+initialize helpers before reservation, persist returned frames immediately, check
+every writer result and validate local file availability before accept-admin.
+
+Owner separately requested opening the local NOURA read-only dashboard. That is
+independent of B2 and grants no retry or Supabase request. Dashboard records the
+current stop, not a successful preflight or running Auth process.

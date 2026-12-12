@@ -1,0 +1,98 @@
+{
+  "status": "ACCOUNT_SCOPE_PREPARED_METADATA_CHECKED_RUNTIME_NOT_RUN",
+  "date": "2026-12-06",
+  "owner_request": "Prepare A/B scope only, no fixture/Storage, Flutter writes closed",
+  "owner_preference_reply": "Muốn dùng cặp A/B cũ của M2; cần nêu rõ ảnh hưởng phiên trước khi chốt",
+  "owner_selected_existing_m2_pair": true,
+  "r0_auth_execution_approved": false,
+  "session_impact_accepted": false,
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "manifest": "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.json",
+  "manifest_sha256": "fbf8125a1023a980600f57cdb87c00f5bdcf6cdd98ada120dc138a4c80fe396b",
+  "metadata_observed_at": "2026-12-06T14:36:27.215907+00:00",
+  "remote_read_only_operations": [
+    "get_project metadata",
+    "SELECT two chosen user/profile eligibility booleans and Progress counts, Storage count",
+    "SELECT Progress schema/function/ACL postflight metadata",
+    "list_migrations"
+  ],
+  "auth_sessions_read": false,
+  "auth_policy_settings_read": false,
+  "real_auth_or_postgrest_execution": false,
+  "no_auth_proof_claim": true,
+  "evidence_scope": "Admin metadata SELECT only; not user-JWT authority, password correctness or session preservation proof",
+  "proposed_r0_basic_cases": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R10"
+  ],
+  "deferred_proposal_cases": [
+    "R07",
+    "R08",
+    "R09"
+  ],
+  "original_runtime_cases_not_run": 28,
+  "future_auth_request_budget": 6,
+  "future_postgrest_request_budget": 33,
+  "risk": "Single-session config unverified; fresh login may invalidate older M2 sessions at policy/refresh checks. Local cleanup does not undo this.",
+  "docs_sources": [
+    "https://supabase.com/docs/guides/auth/sessions",
+    "https://supabase.com/docs/guides/auth/signout",
+    "https://supabase.com/docs/reference/dart/auth-signout"
+  ],
+  "installed_sdk_check": "gotrue2.27.2 signOut default local verified in source; proposal still explicitly local",
+  "source_preservation": {
+    "baseline": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-account-scope\\before-source-sha256.json",
+    "baseline_sha256": "4bd549b3544839cd4931f7797776eb89c4f90528d55ab60bcddd312691421b2e",
+    "baseline_files": 686,
+    "unchanged_baseline_files": 682,
+    "modified_existing": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md"
+    ],
+    "new_files": [
+      "docs/m3/PROGRESS_M3_R0_ACCOUNT_METADATA_20261206.json",
+      "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.json",
+      "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.receipt.json",
+      "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.txt"
+    ],
+    "git_index_empty": true,
+    "all_app_test_sql_prior_evidence_sources_unchanged": true
+  },
+  "validation": {
+    "input_pin_count": 17,
+    "input_pins_match": true,
+    "json_semantics_and_request_budgets": "PASS",
+    "historical_A_B_binding_and_activation_match": true,
+    "metadata_schema_sections_match": 7,
+    "all28runtime_cases_not_run": true,
+    "flutter_rerun": false,
+    "reason": "Docs/account-metadata preparation only; all Dart/tests/SQL/dependencies unchanged. Previous1072PASS+2runtimeSKIP remain historical, not a fresh run."
+  },
+  "prohibited_operations_performed": false,
+  "gates": {
+    "progress_writes_enabled": false,
+    "can_commit": false,
+    "ordinary_sdk_mutations_enabled": false
+  },
+  "raw_metadata_evidence": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-r0-account-scope\\metadata.json",
+  "raw_metadata_evidence_sha256": "2b5bff683ce2f5ba97440ec7e137a7b5aeee37f804e5e1cadd57351e57cab070",
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "ad6eb3f7af640eb4cf3d2c6b311f4adb124182ca816c03189e7b6af7a04931ce",
+    "docs/DECISIONS.md": "4916a3864666e4b9f96c6e1dc3067453e40b31f0af672372cb481bec648a02fa",
+    "docs/PLAN.md": "0bfcf1b18f2c922096feb83f57f6fc8cf45c9f660bdfadbac5ea4698e7569363",
+    "docs/STATUS.md": "f97d1f2e6164168847488cf254d2461f164c2ad3a845a3032d0c6b3806508213",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_METADATA_20261206.json": "bd0606e81eda88023c6a59362265c23dd0dde10043ed0d73fd35bd01eacac84d",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.json": "fbf8125a1023a980600f57cdb87c00f5bdcf6cdd98ada120dc138a4c80fe396b",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.txt": "97307436b8d0780e34f4f5a8a27db2c1df20cb7162824d92bc3da28d959a45a8"
+  },
+  "self_excluded_from_outputs": "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.receipt.json"
+}

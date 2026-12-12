@@ -1,0 +1,69 @@
+NOURA D1v07 — REVIEW TÁC GIẢ OFFLINE — 09/12/2026
+
+VERDICT: PREPARED_PENDING_OWNER_REVIEW_WITH_RUNTIME_LIMITS
+Đủ gói cụ thể để owner review; chưa cấp quyền bắt đầu. Không independent review,
+provider/native/real-input acceptance hoặc nghiệm thu M3.
+
+RÀNG BUỘC ĐÃ REVIEW
+1. Sáu file vận hành v07 dẫn xuất riêng từ v06, adapter chỉ đọc và ba file test.
+   Manifest đủ 20 slot có thứ tự, tool/argument hash, nguồn SQL gốc và guard mới.
+   Template không có hiệu lực. Grant mới phải gắn package/manifest, ID, thời hạn,
+   credential policy và guarded_runtime_permission_attempt_approved=true.
+   Gói cũ và approval D1v06 bị từ chối; không tái dùng claim hoặc sửa pin cũ.
+2. Giới hạn đề xuất: 17 đọc + 2 SQL có guard + 1 bucket private rỗng;
+   chỉ noura-dev/supabase_noura_scoped. Không Auth, fixture/object, nâng quyền,
+   OAuth rộng hoặc fallback trực tiếp. DB vẫn tự kiểm quyền DDL thực tế.
+   Guard chưa được DB-test; executor_permission_preproven=false được giữ nguyên.
+3. Observer dùng actual supabase_read_only_user/session/transaction và projection
+   inline. policy_owner_ok=false không bị đổi thành true. Catalog eligibility
+   chỉ cho xét guarded attempt, không phải chứng minh executor có quyền apply.
+   Giữ kiểm source inventory, namespace, cấu hình, stage và invariants trước ghi.
+4. Broker chỉ xuất descriptor MCP, operator gọi scoped tool đúng arguments.
+   Pending/error/confirmation thiếu success không thành migration PASS.
+   Counter requests/mutations_dispatched đếm slot intent, không chứng minh request
+   đã tới mạng hoặc DB đã apply. Cần đối chiếu receipt và postflight thực tế.
+5. POST được sắp theo SLOTS; slot trước phải có kết quả/reject/observation rồi mới
+   đi tiếp. Audit lỗi không đoán stage. HTTP200 thiếu PRE được lưu NO_PRE_BASELINE;
+   HTTP400 là TRANSPORT_REJECTED, không coi bucket vắng hoặc channel mất.
+   Đủ 20 receipt, stage/invariants/config/namespace mới đủ bounded backend PASS;
+   dù vậy M3 vẫn PARTIAL và gate ghi Flutter vẫn đóng.
+6. Reader chỉ ở private worker với noTTY/echo-warning/header fences; key không
+   vào argv/env/file/IPC/hash/log. READY/BIND/DPAPI/caps/PID/exact start ticks được
+   kiểm trước reader. Thời hạn/RPC/HTTPS giữ nguyên, không gia hạn clock/TTL.
+   Không gọi actual getpass hay mở visible private console trong lượt chuẩn bị.
+7. Outcome được sanitize/seal/fsync trước ACK; mất ACK đọc lại local, không replay
+   hoặc ghi đè. Controller chỉ giữ chunk MCP trong RAM, tối đa 2 MiB/32 KiB,
+   kiểm sequence/request/size/hash/strict JSON-UTF8; không ghi raw audit ra file.
+   Cold CLI chỉ phục hồi input/status/bounded POST, không khởi lại normal flow.
+   FINALIZE chờ exit của worker được giữ handle; CLOSE ACK không đủ exit proof.
+
+KIỂM CHỨNG VÀ GIỚI HẠN
+21 test v07: 11 operating + 5 launcher + 5 controller PASS. Bao phủ full20 fake,
+partial8/noPRE/HTTP400, approval cũ/template/guard ack rejection, sai PID/ticks,
+PowerShell AST/exact ticks, large MCP/no raw file/replay và strict framing.
+Hai process controller/worker chạy thực tế với reader/TLS giả, loopback IPC,
+postflight partial và owned exit0; không kiểm visual console/real credentials.
+122 test hồi quy frozen PASS (71 + 51). Không chạy lại bộ test ghi vào minh chứng
+lịch sử hoặc PostgreSQL/local SQL. Format/analyze/full Flutter/Web đều PASS:
+1405 PASS/25 SKIP, còn cảnh báo CupertinoIcons đã biết.
+CLI --check và full20 synthetic flow PASS; đây không phải DEV/freshness/throughput
+hoặc DB guard guarantee. Final package sau dọn metadata được kiểm lại riêng.
+
+LỖI TRUNG GIAN VÀ SỬA TRONG BẢN MỚI
+- Source capture ban đầu mở NUL bằng write flags, bị audit hook read-only chặn.
+  Đổi Git stderr sang PIPE trong v07; không sửa/nới hook hoặc nguồn frozen.
+- POST kế thừa set không thứ tự, có thể namespace chạy trước audit theo hash seed.
+  Đổi v07 sang tuple có thứ tự, kiểm terminal của POST trước và thêm regression.
+- Test spy launcher ban đầu bắt nhầm Git subprocess; giới hạn mock đúng đối tượng,
+  giữ real Git/hash checks. Logs first/second/third và draft packages được giữ.
+- Dọn nhãn attempt/predecessor/count kế thừa v06 trong package mới, không đổi
+  14 source input/manifest. D1v06 cũ và receipt được giữ nguyên byte.
+
+BẢO TOÀN VÀ ĐIỂM DỪNG
+892 source lịch sử, 311 external evidence, 341 original runtime và inventory
+D1v06 69 + 30 file được đối chiếu hash. Hai repo giữ HEAD/branch/index.
+Bốn tài liệu rolling có snapshot trước cập nhật; không repin tài liệu lịch sử.
+Không actual grant/input claim/key/DEV/Auth/SQL/elevation/Storage/fixture/object.
+Các path planned v07 chưa tồn tại. Cần owner duyệt exact package/manifest mới,
+chấp nhận guarded attempt chưa pre-proven và M2 idle trước mọi bước nhập thật.
+Nếu cần chứng minh quyền/guard trước start, phải có kế hoạch và duyệt riêng.

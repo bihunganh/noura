@@ -1,0 +1,76 @@
+NOURA M3 — SDK SR2v2 LIVE READ-ONLY RESULT — 2026-12-08
+PASS_SDK8_EXACT34 / NO_RETRY / FLUTTER_WRITE_GATE_CLOSED / M3_PARTIAL
+
+Run and authorization
+Run f21e0afd-6cda-443f-a2ea-58680d527001.
+Owner approved SDK SR2 packet/start, confirmed M2 idle and retained no SQL apply,
+fixture or Storage scope. Credentials entered privately at local terminal.
+Package SHA256 e38c02c87a8ca6df6f785e806f83b00796594ac15a29fa98ef80196e3b72a554.
+Authorization SHA256 1a4d7132860842e500384585bdb24315f98dc7aaa02892f61a7d7e970dcc0473.
+No historical manifest/pin/start flag was rewritten; authorization is a new
+external record bound to these exact package bytes. Same A/B M2 UIDs.
+
+Actual outcome
+SR01–SR08:8/8PASS with actual pinned Supabase SDK and ordinary Progress gateway
+against fixed DEV HTTPS. No tape/loopback response substitute in this live run.
+Exactly18SDK HTTP replies verified, plus4actual admin tool calls =22/22maximum:
+6Auth (A/B password login, getUser, owned-local-session logout),
+2context +5snapshot +5lookup,2get_project +2readonly metadata execute_sql.
+Automatic retries0, refresh0, Progress mutations0, Storage operations0.
+Child exit0, status AWAITING_ADMIN_POSTFLIGHT, then approved postflight completed.
+Finalizer exit0 -> PASS_SDK8_EXACT34. The immutable child result is not rewritten.
+74immutable child journal events and4sealed admin receipts verified; finalizer
+checks event order/status/binding, source scope, all8cases and cleanup evidence.
+Both local-session logout requests accepted; this is NOT global revocation proof.
+
+Admin pre/postflight
+Project exact noura-dev / wuhxwgbhioooibquvbrt / ap-southeast-1 / ACTIVE_HEALTHY.
+Preflight server observation:2026-12-08 00:37:51.356900 +07:00.
+Postflight server observation:2026-12-08 00:46:52.472738 +07:00.
+Both validated against frozen exact34full namespace/schema/migration/eligibility
+oracle, not count alone. Stable namespace hash identical:
+a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221.
+Both alias-to-UID booleans true; media schemas/D1 policies absent; Storage bucket
+count0. No D1 SQL, API exposure, bucket, upload, fixture or native device action.
+Logical get_project.project_id was mapped to current connector get_project.id
+for the SAME target and one slot; binding recorded before each project call.
+execute_sql received exact pinned readonly query SHA256
+4209f3040781bf0ee0aae359182f3d7e18da786cb9b7adb2244c3c2c8cc31fb5.
+No extra DEV requests. A local receipt-processor initialization reset before
+PROJECT_PRE acceptance did not execute that local command; initialized once,
+accepted the already-received reply. No MCP/Auth request was rerun.
+
+Preservation and privacy
+Implementation C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura,
+branch feat/m3-completion-20261207. Original runtime feat/ai-workflow-v2.
+Both HEAD baa327057527ba9c3648e0a270e02e3f05b132f7; both indexes empty.
+657prior scoped source/doc bytes,341original runtime source,126external consumed
+evidence files,4tool wrappers and5old pin manifests remain unchanged.
+No commit/push. Only4operational docs updated and3new result documents added.
+657prior scope excludes the4mutable operational docs. Old pending/prepared and
+old failed/ambiguous evidence remain historical; no expired key retired.
+102current run-root files frozen by SHA256, including DPAPI ciphertext seal key,
+claims, private-input coordination markers, SDK journal and finalized result.
+No passwords, API keys, JWTs, raw row response bodies or raw child stdout copied
+into this result. Admin receipts store hashes/validated summaries only.
+Raw query source contains the pre-agreed aliases; these are not hidden input.
+
+Evidence
+Run root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-sdk-sr2-v2/f21e0afd-6cda-443f-a2ea-58680d527001
+External activation/audit:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-sr2v2-start-173312
+See assessment.json, settled-run-file-hashes.json, finalization/audit and the
+same-date repository RESULTS JSON/receipt for hashes and preserved source scope.
+finalized.json SHA256 and child/pre/post receipt hashes are recorded in RESULTS.
+
+Limits and next gate
+This settles actual SDK read/lookup SR2 and its admin postflight only, and closes
+the SDK-before-media-DDL predecessor for the reviewed source/old34schema scope.
+It does not accept M3/AC-P/S, Android native behavior, write durability, media
+gateway/normalizer/Storage deployment, or production readiness.
+No app write/read opt-in, runtime config or media gateway enabled. Flutter write
+gatefalse; source canCommit remains closed. No clock/TTL/dependency change.
+D1 is NOT started. It still needs its own fresh capability/policy-owner/
+privileged-bypass audit, executable deployment capsule and separate start.
+Do not rerun this consumed SDK/Auth attempt or infer authority for Storage/SQL.

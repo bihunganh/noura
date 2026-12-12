@@ -1,0 +1,128 @@
+NOURA M3 — AUTHENTICATED MEDIA BACKEND READ CONTRACT v0.1 — 2026-12-07
+OFFLINE SERVER CORE / PROPOSED API+SCHEMA ADAPTERS / NOT DEPLOYABLE AS-IS.
+
+Approved versus proposed
+OWNER APPROVED:Q5-M3-A/B and authenticated per-request media gateway,
+capability<=60seconds, no-store, no direct Storage URL, OFFLINE BUILD ONLY.
+Route/DTO names, normalization-version witness, grants schema, function names,
+cleanup/retention/quota/codec/deployment details below are technical proposals.
+Existing photo table technical limits5MiB/2048px are enforced by read core too;
+this does not approve every P-PHOTO input policy or implement normalization.
+
+Implemented offline
+supabase/proposals/progress_media_read_core_v01.mjs exports a read-only server
+core with mandatory verifier/DB-authorizer/bounded-object-reader ports. No
+Supabase client, env-secret loading, listener, grant mint, SQL, bucket, deployment
+index or default mock adapters. Missing ports fail construction. Node built-ins
+only, no new dependencies. Node contract tests use synthetic descriptors/marker
+bytes, not valid normalized user photos or real JWT/Storage authorization.
+
+Proposed request, no client authority fields
+POST /functions/v1/progress-media/read, content-type application/json,
+Authorization:user Bearer JWT, no query-string capability/direct Storage route.
+Flat JSON exact keys:
+protocol=noura-progress-media-read-v1; photo_id UUID; expected_version positive
+int32; grant_id UUID; grant_secret64lowercasehex; request_nonce UUID.
+Duplicate decoded keys, unknown fields, nested objects and over4KiB are denied.
+Owner/session/bucket/object path/URL/TTL/clock cannot come from body. The future
+HTTP adapter must bound streaming INPUT before text allocation and pass the raw
+path including query/fragment, not silently strip an alternate capability URL.
+Request/core inputs are trusted adapter DTOs; ports are never selected by caller.
+
+Mandatory trusted server ports, NOT implemented by this component
+verifyPrincipal:verify JWT signature/issuer/audience/expiry, exclude anonymous/
+deleted/banned users. No user_metadata authorization, no decoded-JWT shortcut.
+authorizeGrant:DB-authoritative live user/session/profile/current ready photo/version,
+grant owner/session/photo/version/proof hash/nonce binding and remaining lifetime.
+readNormalizedObject:server-only fixed bucket plus exact immutable owner/photo.jpg
+key. Bound streaming/bytes BEFORE allocation. Transfer owned bytes to core and
+honor AbortSignal; no redirects, arbitrary URL, upsert/move/copy or retry.
+Every actual read invokes verifier+authorizer BEFORE and AFTER fetching bytes.
+Snapshot/grant/version/digest drift or delete_pending refuses publication. Hash,
+actual byte length and JPEG boundary markers are checked, not trusted MIME alone.
+Marker/hash checks do NOT decode image dimensions/strip EXIF/validate image content;
+the trusted normalization pipeline must do that BEFORE publishing a ready row.
+
+Time and publication
+Verifier must preserve its signed JWT exp as jwtExpiresAt in delegated principal;
+DB rechecks it after lock waits and at final authorization, alongside session
+not_after/live-row/user eligibility. A prior expiryVerified flag alone is not
+sufficient for a slow authorization. The same Bearer must retain the same exp.
+DB must derive ttlMs from immutable grant timestamps and remainingMs as the
+minimum of grant/JWT/session remaining lifetimes on ITS OWN clock;
+0<remainingMs<=ttlMs<=60000. Core uses monotonic elapsed, subtracts the entire DB
+call/handling durations conservatively and takes the earliest budget. A later
+larger remaining value cannot extend the first decision's spent budget. No
+DB-issued timestamp is compared with Edge/client wall clock. Monotonic regression
+or15s core request deadline denies. Existing SDK calendar predicates stay unchanged.
+The x-noura-media-budget-ms response is a conservative publication-time budget.
+A future Flutter transport must STILL deduct its entire read duration to satisfy
+the frozen ProgressMediaPayload contract; never add RTT back. Near-expiry reads
+may be refused early. This is a new media contract, not an SDK clock tolerance.
+Final DB authorization is the read linearization point. Logout/delete committed
+before that check must deny. No system can retract bytes already authorized/in
+flight/downloaded/screenshotted; client lease/binding expiry must suppress them.
+
+Response
+200image/jpeg exact authorized bytes; allowlisted nonce/photo/version/budget
+headers; Cache-Control:no-store,private,max-age=0;Pragma:no-cache;Expires:0;
+Vary:Authorization;nosniff. No object path, URL, proof, bearer or server key.
+Generic400/401/404/405/503, always no-store. Wrong owner/missing photo share the
+same denial body. No exception stringification/logging. Owned fetched bytes are
+cleared on failure/success after response copy; abort clears late buffers and no
+retry occurs. No promise of erasing all VM copies/decoded image caches.
+
+Proposed DB/server integration — no SQL generated/applied in this slice
+Prefer a NEW private schema for read grants and narrow private functions; preserve
+the already applied phase/metric API and M2 helpers. Grant row:UUID,owner,session,
+photo/version,sha256(secret text),issued_at,expires_at<=issued_at+60s,revocation
+state. No plaintext secret, URL/image/health values. Read grants are NOT mutation
+receipts. Technical grant-row creation would be a NEW live metadata write and
+must be disclosed in its future runtime manifest; SR2 does not create grants.
+New readiness/normalization_version witness must bind a trusted normalization
+job plus exact hash/size/dimensions; current photos schema has no such column.
+Do not infer that it exists because a ready state/hash field already exists.
+Server-only service RPCs may accept verified delegated UID/session/exp from the
+trusted gateway AFTER signature verification. Recheck live Auth rows/profile,
+grant and photo in DB; service role alone is not user authorization. Explicit
+service-only EXECUTE, private helpers/search_path/grants/RLS and owner predicates
+must be reviewed. No anon/authenticated EXECUTE/DML path to these service RPCs.
+Generate256-bit grant secret in gateway CSPRNG; store digest only, return secret
+only to authenticated owner in a separate no-store grant endpoint. Grant-mint
+endpoint/driver are NOT implemented here. No FK assumption about vendor Auth
+tables:explicit live-session checks remain necessary after logout/revocation.
+Lock ordering/session expiry after lock waits and final authorization require
+local PG concurrency/RLS tests before any reviewed migration/provision proposal.
+Run the proposed SR2 against its frozen34-row/schema baseline BEFORE media DDL,
+or prepare an explicitly reviewed later baseline. Never edit old oracle/pins to
+make schema drift pass. Fresh future SDK preflight should add A/B alias-to-UID
+booleans within the SAME two SELECT slots, without returning actual email values;
+the original frozen SQL is unchanged and no new live operator/query exists here.
+
+Storage/normalizer/deletion, still missing
+Bucket name/policies/versioning configuration need an exact separately approved
+provision manifest. Private/versioningOFF; all direct client read/list/sign/write/
+copy/move/delete paths denied, including interactions with any existing broad
+policies. Use Storage API for object deletion, not SQL metadata DELETE.
+P-PHOTO input formats/caps/quota/normalizer memory budget and codec package choice
+remain proposed. No decoder/EXIF stripping/worker/cleanup scheduled by this core.
+Delete_pending denies new reads immediately at DB guard; verified byte removal,
+cache behavior/orphan cleanup and scope/retention/export require separate design
+and actual tests. Do not label deleted just because metadata is hidden.
+
+Fresh public docs reviewed, no DEV metadata/Auth requests
+Changelog and relevant Flutter v3 note:keep pinned v2/dependencies/toolchain; no
+upgrade or generated types introduced while sources are frozen.
+https://supabase.com/changelog/supabase-flutter-v3
+Gateway required:Storage signing checks permission at signing, and cached signed
+responses can outlive token expiry; direct URLs cannot supply this chosen design.
+https://supabase.com/docs/guides/storage/cdn/smart-cdn
+https://supabase.com/docs/guides/storage/security/access-control
+User-facing authentication and privileged-server ownership must both be explicit.
+https://supabase.com/docs/guides/functions/auth
+
+Acceptance still missing
+Real verifier/JWKS/session guards, DB functions/RLS/grants/races, bounded network
+adapter, actual normalization, bucket policies, A/B/anon denial, cold/warm expiry,
+delete/revoke during fetch, corrupt/oversized images and Android lifecycle/cache.
+Offline component tests cannot establish those. M3/AC-P3/AC-S NOT accepted.

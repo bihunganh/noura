@@ -1,0 +1,141 @@
+NOURA M3 - B2 A-only production packet / offline preparation review - 2026-12-07
+Status: PREPARED_REVIEWED_OFFLINE_AWAITING_OWNER_APPROVAL. LIVE CLOSED. M3 PARTIAL.
+Author self-review only; not independent review, DEV execution or M3 acceptance.
+
+Approval requested (proposal only)
+Approve one future B2 context-timing run on noura-dev with current M2 idle and
+possible need to log into M2 A again. Maximum8calls, fixed order:
+PROJECT_PRE -> EXACT34_PRE -> A password login -> A getUser/exact UID -> one
+genuine SDK context -> reserved verified own-A local logout -> EXACT34_POST ->
+PROJECT_POST. Totals3Auth+1context+2metadataSELECT+2project reads.0B credentials/
+Auth/RPC,0extra clock samples/other RPC/refresh/retries/Progress writes/Storage.
+A hunganh@example.com, UID618d36e7-fbef-4ae2-91f4-48f05e3e9a1e.
+B UID5effae06-c2c7-4d3a-b9fe-bec8f25ee050 is preservation metadata only.
+New prepared identity9f83db12-9765-424b-8ed5-4878ec517e24 is NOT activated/claimed.
+No current M2-idle affirmation or live approval is inferred from preparation.
+
+Proposed bounded metadata extension, not a new approved live read
+Within the same two metadata SELECTs, a separate read-only wrapper adds only
+a_alias_matches_uid boolean for the fixed A email/UID. No actual email/password/
+token value is returned; B email is not read. False/missing stops before the A
+password prompt/Auth claim. The unchanged original exact34 metadata SELECT is
+embedded intact, preserving frozen schema/ACL/history/account/preference/
+Storage0/freshness oracles. New source issued_time_b2_metadata.READONLY.sql does
+not edit any consumed SQL/migration. A single auth.users primary-key row filter
+is used, no new index/lock/DDL. This extension must be included in owner approval.
+SQL was reviewed as text/lineage with SELECT-only outer construction; it has not
+been parsed/executed against a database in this task. No parser/tool installed.
+First future execution remains before hidden password input and fail-closed.
+
+Already authorized and completed in preparation
+Owner authorized preparing/building/reviewing the packet offline only. Separate
+PREP_APPROVAL records this; the old B1 manifest/capsule/report/receipt remains
+byte-identical. No B2_START record exists. Current packet live_permitted,
+auth_start_approved, Auth_allowed and metadata_start_approved remain false.
+No source or copied output can silently turn this preparation into a live start.
+Repo C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2,
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, index empty, inherited changes kept.
+Old891baseline files are preserved except the four evolving project-status docs.
+No commit/push, dependency/Flutter/Dart/Android upgrade or normal app source edit.
+
+Production entry and SDK observation
+New source-pinned production derivative is separate from frozen B1. Ordinary
+SupabaseProgressGateway at the exact DEV endpoint is used, with no mutation flag
+and no production clock/lifecycle/disposal test override. B1 RAM-only pass-through
+observer returns the exact native UTC value read for SDK validation. Its original
+code is reused unchanged. Only numeric deltas/durations, bounded count and fixed
+flags/enums/trace are retained. No absolute SDK time/counter endpoints, payload/
+body hash, nonce/JWT/session, error/stack or credential serialization.
+Production construction needs a final private permit: Python authority/source/
+fresh preflight/claim check -> exclusive own-PID started marker -> second Python
+child check. This occurs before reading secret environment fields or creating
+SDK clients. Permit is own-PID/lifetime bound and can construct only one runner.
+The four-attempt guard separately denies duplicate run, B/foreign URL/query/body/
+header/token, refresh/retry, redirects, other RPC/write/Storage or unknown-outcome
+cleanup. Testing constructor remains literal-loopback/SYNTHETIC; its output
+cannot be promoted to LIVE by a finalizer. No actual production Auth ran here.
+
+Local secret input and one-shot safety
+Dormant PowerShell script checks exact preclaim launch readiness, current M2-idle
+switch and approved preflight path. Python first checks owner start, package,
+fresh metadata and bootstrap-SKIP, then hidden key/A email/A password prompts.
+Wrong A alias aborts before password/Auth claim. Password is not stripped. Echo
+fallback is an error. No secret in arguments/history/files/logs; child stdin is
+closed, stdout/stderr discarded. References are cleared, not secure RAM zeroized.
+After input delay, pins/packet SHA/freshness are rechecked before exclusive Auth
+claim. Consumed admin/Auth claims/results are retained, never deleted or retried.
+No automatic credential retry; any reopening before Auth claim needs owner/Codex
+review, unused Auth budget and still-fresh preflight, preserving admin evidence.
+
+Admin and postflight controls
+Separate exclusive root/admin marker, then four one-use reserve/dispatch-ACK/
+reply slots. No direct Supabase/MCP call exists in the Python module. Host must
+forward the exact reserved Python query without raw Node/PowerShell rebuilding.
+Each connector wait must be bounded15s by the host; the ledger enforces count/
+order but does not enforce host elapsed time or prove remote cancellation.
+Timeout/unknown admin reply must be marked unknown; rejected/malformed replies
+also lock the root for review. Unknown App dispatch blocks cleanup/postflight.
+Known SDK rejection may use only the reserved own verified current A local
+logout and remaining two admin reads.204 local logout is not JWT revocation proof.
+Parent timeout/non0/1 exit or missing/invalid result blocks automatic postflight.
+Envelope binds current packet SHA/run/manifest/preflight/Auth claim/own PID.
+Postflight needs fresh exact34 and A-alias proof, healthy project, unchanged
+namespace and server observed_at strictly newer than preflight. Old preflight
+frames cannot be reused as postflight. Causality also relies on recorded host
+dispatch order; no client/server point-offset inference from timestamps.
+
+Assessment boundaries
+The frozen B1 exact field/type/range/availability/arithmetic validators remain.
+One correctly bound positive issued-minus-SDK value makes the frozen future-time
+predicate true on that captured value; not sole/historical cause or calibrated
+UTC/skew. No100ms tolerance, clock/timezone/JWT/TTL/freshness/guard adjustment.
+Unavailable/multiple/overflow/inconsistent readings never become invented zero.
+Auth/session precondition stop before dispatched ITQ03 is explicitly context
+NOT_RUN, not observed SDK-context rejection. Final assessment is context-only,
+not SR18/native/Android/M3 acceptance. M3/old W1/R0/SR ledgers stay unchanged.
+
+Validation
+Final source validation:39newDart cases plus1new opt-in live SKIP;25newPython
+cases. Full serialized Flutter1242PASS/23SKIP/0FAIL, Python273PASS (260runtime +
+13contract), Node26PASS. Format253files/0changed, analyze0issues, WebPASS with
+existing font/wasm dry-run warnings. Actual bootstrap-SKIP and B2 loopback launcher
+both PASS, PowerShell parsed without execution. No SQL/database execution.
+325source pins/122prior external evidence/4toolchain files MATCH, Git diff check
+PASS and index empty. Packet/data-producer/timing guard authority stays closed.
+Commands, hashes, failed parallel log and final serialized logs are in the receipt.
+Evidence root: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-issued-time-b2-prep-v1
+Initial parallel full Flutter run made no further progress at the old Progress
+widget group and reached the600s local timeout. Failed log and exact own-process
+cleanup audit retained; only that verified tree's4processes stopped, not arbitrary
+Dart processes. Isolated unchanged Progress widget file17PASS. The failure's cause
+is NOT_ESTABLISHED; no old UI test/source changed or skipped to bypass it. Full
+suite is rechecked serially, with all real Auth/DEV opt-ins removed. A serial pass
+does not retrospectively fix or explain the parallel stall.
+No actual DEV metadata, Auth, PostgREST, SQL execution, clock measurement/settings,
+Progress fixture/pending-key retirement, Storage or device action in preparation.
+The prepared live folder is absent; all test claims/frames are TEMP synthetic
+models only. Server exact34/Storage0 state has not been freshly re-observed here.
+
+Changed files / review artifacts
+NEW test/runtime/support/progress_issued_time_b2_runner.dart
+NEW test/runtime/progress_issued_time_b2_live_test.dart
+NEW test/runtime/progress_issued_time_b2_offline_test.dart
+NEW tools/progress_runtime/issued_time_b2_runner.py
+NEW tools/progress_runtime/test_issued_time_b2_runner.py
+NEW tools/progress_runtime/issued_time_b2_offline_checks.py
+NEW tools/progress_runtime/issued_time_b2_metadata.READONLY.sql
+NEW tools/progress_runtime/run_issued_time_b2.ps1
+NEW tools/progress_runtime/README_ISSUED_TIME_B2.md
+NEW docs/m3/PROGRESS_M3_ISSUED_TIME_B2_MANIFEST_20261207.json
+NEW docs/m3/PROGRESS_M3_ISSUED_TIME_B2_PREP_APPROVAL_20261207.json
+NEW docs/m3/PROGRESS_M3_ISSUED_TIME_B2_PACKET_20261207.json
+NEW this review and PROGRESS_M3_ISSUED_TIME_B2_REVIEW_20261207.receipt.json
+UPDATED only STATUS.md, PLAN.md, DECISIONS.md and AI_PROJECT_BOARD.json.
+No frozen B1/clock/UI/product/SQL source changed. NativeNP remains NOT_RUN.
+
+Next decision, not an action taken
+Owner reviews the manifest, read-only A-alias boolean, numerical timing retention,
+scope/budget/stop policy and M2 session impact. Only a later explicit live approval
+and current M2-idle acknowledgement can create a pinned new B2_START record and
+activate this exact packet, then fresh admin preflight and hidden-input terminal.
+This preparation creates neither that approval nor any live claim/call.

@@ -1,0 +1,299 @@
+{
+  "kind": "NOURA_M3_C1_PREPARATION_REVIEW",
+  "prepared_on": "2026-12-10",
+  "status": "READY_FOR_OWNER_PREPARATION_REVIEW_UI_PENDING",
+  "owner_approval": null,
+  "live_start_allowed": false,
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "purpose": "Prepare a functional SMOKE C1 APK for the main flow, NEVER launched under this scope; full security QA is not yet startable.",
+  "baseline": {
+    "C0_APK_SHA256": "bf64cbca7160773ae8993f7fdb74cac6433d8fb99389fb70f94f1ac9a0eadbc8",
+    "C0_is_historical_not_current_counter_code": true,
+    "C0_receipt_sha256": "b32ba169a3a56803a7ad5434f2607560f717bcd1c9178b6628a79ef7afdd5ac7",
+    "R1_D2_replay": false
+  },
+  "requested_preparation_scope": {
+    "MCP": {
+      "connector": "supabase_noura_scoped",
+      "max_requests": 1,
+      "tool": "mcp__supabase_noura_scoped__get_project",
+      "arguments": {
+        "id": "wuhxwgbhioooibquvbrt"
+      },
+      "expected_status": "ACTIVE_HEALTHY",
+      "retry": false,
+      "not_DB_catalog_or_runtime_proof": true
+    },
+    "client_config": {
+      "source": "C:/dev/noura/config/dev.json",
+      "fields": [
+        "SUPABASE_URL",
+        "SUPABASE_PUBLISHABLE_KEY"
+      ],
+      "read_now": false,
+      "expected_origin": "https://wuhxwgbhioooibquvbrt.supabase.co",
+      "accepted_key": "sb_publishable_ OR legacy JWT role=anon only",
+      "reject": "Management PAT/sb_secret/service_role/authenticated-user JWT/unexpected config fields",
+      "key_value_in_chat_or_logs": false,
+      "key_value_in_APK": "ONLY_APPROVED_PUBLIC_FRONTEND_KEY_NOT_SERVER_SECRET",
+      "receipt": "origin/key-format/fingerprint and define hashes; no raw key value"
+    },
+    "APK": {
+      "target": "lib/main_progress_candidate.dart",
+      "package": "com.example.noura.progressm3candidate",
+      "versionCode": 5002,
+      "ABI": "x86_64",
+      "debug": true,
+      "minSdk": 28,
+      "candidate_only_compile_flags": {
+        "START_AUTH": true,
+        "READ": true,
+        "WRITE": true,
+        "NATIVE": true,
+        "QA_PROBES": true
+      },
+      "native_Gradle_opt_in": true,
+      "ordinary_app_policy": "CLOSED",
+      "backend_toggle": "FORBIDDEN",
+      "source_build_changes": "only reviewed UI copy outputs + one Page argument binding; no business changes; remaining full QA invocation work deferred until real SDK smoke informs the minimum needed change",
+      "build_runs": 1,
+      "missing_cache": "STOP_NO_DOWNLOAD_INSTALL_UPGRADE",
+      "Gradle": "cached9.1 offline, absolute project-dir, one worker, per-command heap2G/metaspace1G/codecache128m, Kotlin in-process",
+      "after_build": "inspect exact APK/signature/source/defines; new SHA/cert; retain C0; NO INSTALL OR LAUNCH",
+      "candidate_actor_defines": {
+        "OWNER_A": "accounts[role=A].owner_id",
+        "OWNER_B": "accounts[role=B].owner_id",
+        "source": "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY4.json",
+        "use": "IDENTITY_BINDING_ONLY_NOT_REPLAY_OR_OLD_APPROVAL",
+        "A": "new QA fixture mutations only",
+        "B": "own snapshot/negative probe only",
+        "other_owner": "M3 RPC/Storage blocked before HTTP",
+        "not_bound": "stop before SDK initialization"
+      },
+      "scope": "FUNCTIONAL_SMOKE_NOT_FINAL_ANDROID_ACCEPTANCE"
+    },
+    "local_AVD": {
+      "owner_choice": "existing emulator x86_64",
+      "filesystem_inventory_only": true,
+      "AvdId": "Pixel_7",
+      "API": 36,
+      "RAM_MiB_configured": 2048,
+      "config_sha256": "f0b09b210654d14d174ad3aac6527efe72b0fade2ec57356bc694c658d98b8ab",
+      "ADB_inventory": "NOT_ALLOWED_THIS_PREPARATION",
+      "start_or_restart": "FORBIDDEN",
+      "edit_configuration": "FORBIDDEN",
+      "clear_uninstall_data": "FORBIDDEN"
+    }
+  },
+  "not_in_scope": [
+    "Auth/login/refresh/logout",
+    "Storage HTTP/upload/download/remove/sign/list",
+    "fixture/object writes",
+    "SQL read/write or apply_migration",
+    "runtime activation/closure",
+    "APK install/launch/adb/emulator start",
+    "R1/D2 replay",
+    "real private credential read/input",
+    "host/trial/tool install/resource/global config changes"
+  ],
+  "UI_prerequisite": {
+    "task": "docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_TASK_20261210.txt",
+    "pins": "docs/m3/PROGRESS_M3_CANDIDATE_LOCAL_COPY_SOURCE_PINS_20261210.json",
+    "status": "AWAITING_MANUAL_OWNER_RELAY_AND_OUTPUT",
+    "must_review_before_APK": true,
+    "integration": "Codex binds optional serverConfirmationAvailable to submission.isEnabled only after review; canCommit remains false"
+  },
+  "future_execution_proposal_NOT_AUTHORITY": {
+    "M2_idle_and_possible_relogin_ack": "REQUIRED_BEFORE_LIVE_AUTH",
+    "same_final_APK_required": true,
+    "exact_APK_SHA256": null,
+    "device_serial": null,
+    "request_envelope": {
+      "hard_cap_per_process": 120,
+      "reserved_local_logout_slots": 3,
+      "hard_max_logins_per_process": 3,
+      "process_work_duration_minutes": 45,
+      "max_owner_approved_process_starts_proposed": 5,
+      "whole_QA_HTTP_upper_bound_if_5_starts": 600,
+      "mechanical_budget_scope": "RAM_PER_PROCESS_NOT_DURABLE_GLOBAL",
+      "worst_case_Auth_per_5_starts": 30,
+      "expected_manual_Auth": "A/B/A login + local logout =6; extra/failed Auth stops lane, not automatic retry",
+      "background_refresh_signup_global_logout": "DENIED_BY_CANDIDATE_HTTP",
+      "absolute_global_budget_enforcement": false
+    },
+    "fixture_proposal": {
+      "status": "NOT_APPROVED_NO_WRITES",
+      "owner": "M2 A",
+      "B": "M2 B negative reads only",
+      "phase": [
+        "2026-11-29",
+        "2026-12-05"
+      ],
+      "metric_dates": [
+        "2026-11-29",
+        "2026-12-05"
+      ],
+      "metric_values": [
+        [
+          70,
+          80
+        ],
+        [
+          71,
+          79
+        ]
+      ],
+      "edit_last": "71.5 then71 same daily row ID",
+      "golden_photo_dates": [
+        "2026-11-29",
+        "2026-12-05"
+      ],
+      "quota_day": "2026-12-01",
+      "unknown_writer_day": "2026-12-02",
+      "upload_delete_race_day": "2026-12-03",
+      "retention_proposed": "golden phase/metrics/two ready photos for M4; adversarial exact IDs/pending retained until authorized verified cleanup",
+      "historic_W1_ranges_do_not_reuse": [
+        [
+          "2026-12-06",
+          "2026-12-12"
+        ],
+        [
+          "2026-12-13",
+          "2026-12-19"
+        ]
+      ],
+      "fresh_check": "owner calendar/preferences, ALL existing rows including tombstones; conflict =>STOP, no automatic replacement dates or restore/delete",
+      "IDs": "fresh SDK UUID staged once after explicit confirmation; record exact IDs for approval-bound selector before negative probes; never old keys",
+      "scope_reference": "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY4.json (metadata only; no old claim replay)",
+      "negative_mutation_target_day": "2026-12-04 (separate from retained golden pair)",
+      "local_synthetic_sources_manifest": "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-qa-request-admission-offline/fixtures/manifest.json"
+    },
+    "remaining_security_runtime": "explicit B/anon probes and quota/race invocation on exact APK need a reviewed accessible invocation path; current helpers are not a QA screen/launcher; no fake Android PASS",
+    "server_gate": "separate bounded operational UPDATE sdk_photo_runtime and closure only after source/catalog preflight; never via apply_migration or broader token; legacy stays false",
+    "acceptance": "18cases remain NOT_RUN, test A/B/anon, JPEG preview/confirm/cancel, restart, TTL RAM, exact absence and same-intent pending recovery before AC acceptance",
+    "candidate_navigation": "Progress landing + existing Profile logout only; Today/Diary/Add/Workout redirected; normal app unchanged",
+    "stage_first": "After separate exact-APK/runtime approval: positive A main-flow smoke with synthetic images; full18-case acceptance still NOT_STARTABLE until probe/fault invocation is reviewed; if source changes, rebuild and rerun all acceptance on ONE final exact APK."
+  },
+  "input_sha256": {
+    "AGENTS.md": "317c144fc62882532587034ccdb9434f5beda3a42748b0257282c7daaf88b070",
+    "android/app/build.gradle.kts": "b78311206fb80e1825b873765c24b902477b9b822608f45232c14b9f099afad7",
+    "android/app/src/debug/AndroidManifest.xml": "6af4f8ca1eea21ccf0f3b5a32ea30bc5c57134b5500a171568e4ec77d40d306a",
+    "android/app/src/debug/res/xml/food_dev_data_extraction_rules.xml": "796e38d2762c435d7ca455778e0fc558106aef44396609856df2e6372cfd01ee",
+    "android/app/src/main/AndroidManifest.xml": "ae4f5bb406d041b435c44271e6adf27ef2adde09ded40b977e6c961c94033b61",
+    "android/app/src/main/java/com/example/noura/ProgressPhotoJpegEncoder.java": "f9a390f936d6b27643cfd95b3a51fb834061b50c64eff2ce3ccacc1fcd1476c9",
+    "android/app/src/main/kotlin/com/example/noura/MainActivity.kt": "56cf8bc461f8a75e46560a5c7b167344f5a45478d0f23474e5f063d0972544ae",
+    "android/app/src/main/kotlin/com/example/noura/ProgressPhotoPickerPlugin.kt": "b57460f2d3277c4a29757f94ccbbe8a585b127a1527b8c85365dfb8f5b3e38ad",
+    "android/app/src/progressCandidate/AndroidManifest.xml": "949446ca593b44e03490df3b50460d7463b5ff5beb9ad05284ae6e455ede6203",
+    "android/gradle.properties": "357153b52685336a588be24dfe580919478aab041c06e4dbb649681971545a5e",
+    "android/gradle/wrapper/gradle-wrapper.properties": "670071e5c2e25f86f82bc9db52f5d8d7c8f7b1788686a9d4c967753c69d9a2b4",
+    "docs/AI_PROJECT_BOARD.json": "d1bb4fe51ff033e7fb8c6eb97c3a1aa44418563e41c06939fa3e0d072e3ed12c",
+    "docs/DECISIONS.md": "607ed9c36a8c6d6d0d755eec6101a285c7bd39ce89fde0732e7a655fd493571f",
+    "docs/PLAN.md": "9629e78c83ea0a8dd1c491c9196f5e7f3547f82b503435e8486a21c5bb48ec01",
+    "docs/STATUS.md": "c2250a9df06e1528cabd00757e7306a4a0f632ec21ec75baa8710ddd15eafff9",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_TASK_20261210.txt": "c6c73ba58361838623f0b46bc7c1071c852124eb69c98353183246278f9e8f3e",
+    "docs/m3/PROGRESS_M3_ANDROID_CANDIDATE_QA_PACKAGE_20261210.txt": "a585221bc4959f44fd735e35aeb0520a8c878ba19287ed8de36fc7953c7850e5",
+    "docs/m3/PROGRESS_M3_ANDROID_CLOSED_APK_BUILD_20261210.receipt.json": "b32ba169a3a56803a7ad5434f2607560f717bcd1c9178b6628a79ef7afdd5ac7",
+    "docs/m3/PROGRESS_M3_CANDIDATE_LOCAL_COPY_SOURCE_PINS_20261210.json": "97c8183312b0d254ff4c1b37b2ca7c74bed74405703690b6ac6adb52adfd8824",
+    "docs/m3/PROGRESS_M3_FREE_DEV_R1_LIVE_20261210.receipt.json": "4c5938ad4edcdf34ce1db11199b344c15c0c626ac5c88a63fd76442a2571fb86",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY4.json": "3e13d03435cdb3ad8e82e5501b2d6e1d936f55565e494308aa5eb30a12c24cf0",
+    "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+    "lib/app/noura_app.dart": "4cb946d2692e7a495e88c335fc77d7382edb027cbcf22a992ebe6c9b4105d578",
+    "lib/app/router/app_router.dart": "23c9e52a511717f3ecfa3b111b6f689840606ec9640bb6a39b853309cc998215",
+    "lib/core/config/progress_dev_origin.dart": "715643124d7eb19cc20416eec4b82386e402bf6018c3f418b6066acccbba0795",
+    "lib/core/config/supabase_config.dart": "80a8286519c30079009d4c76c6e0a7a52caeca030f159ea4a0792c717d25b3f8",
+    "lib/dev/progress_candidate_qa_probes.dart": "670e9c9a25a6af5fbe4b4533862a3ea95903626c477617c6954d444eb0a994a8",
+    "lib/features/auth/data/supabase_authentication_gateway.dart": "3456d9b8939f36fe0af9a901c55d83539e15117b23113a7525d1b5f7baaea547",
+    "lib/features/progress/application/progress_android_photo_providers.dart": "2900730f1fb614666245fbb794d74c0eb341d5808e84102567c98261a3df6f59",
+    "lib/features/progress/application/progress_comparison_media_binding.dart": "a49a83270a00024cbc0c4d4a49503d09d7dd364a9dfbdd194c54a81fe265fcdc",
+    "lib/features/progress/application/progress_controller.dart": "cddf6bebd64f7a3ebfbbd733d0386d5281654a9f2fff9f5721d68eca78f637b5",
+    "lib/features/progress/application/progress_draft_submission.dart": "ece9776b5a479e2f9b0c29038229c77b6af247321815c84590658638e13677d3",
+    "lib/features/progress/application/progress_host_binding.dart": "e7cec9b45734eecbd5af3045c062482d0474d09ad984e143da474118974d5aad",
+    "lib/features/progress/application/progress_host_providers.dart": "ae164b31f7b0a932bd33ed53874fa2df763bcf29f983f7c85c2ca4520a44b6ad",
+    "lib/features/progress/application/progress_media_host_binding.dart": "ecf73ab1abdb0e4e8b4fd87bc8cf4941e98388162d501ed29a3c208245be63b1",
+    "lib/features/progress/application/progress_media_providers.dart": "dc28667a4266841a24f7f188c82a55b38bf10a2d8921e87191cda00aad179251",
+    "lib/features/progress/application/progress_pending.dart": "d98ca7e01b846dd51cc7d232ff83235bf696422d262c08e71722ad2c0cdae6df",
+    "lib/features/progress/application/progress_photo_deletion.dart": "2d82ac18c7dc066e5c083e7165c4822ce89379a8a58b6a14c71eb21df767b997",
+    "lib/features/progress/application/progress_photo_deletion_controller.dart": "aae79ceccdc0364d1a4db2a5d64f2a8cd7755b0875da896dbc7d0614406546e9",
+    "lib/features/progress/application/progress_photo_deletion_providers.dart": "0cc3db00cc5ea6a50060b1b18e7b0ae751d5c814e399807106fe3a8f326ebf4f",
+    "lib/features/progress/application/progress_photo_entry_controller.dart": "cb78e763717c6d5d116447cc5fd6968c61fe148308db74ac2381c05d2f54c0a7",
+    "lib/features/progress/application/progress_photo_entry_providers.dart": "17c3b91e592865ac8bef1caea2a14709e3b95ccc89862d99ba786666bb89166c",
+    "lib/features/progress/application/progress_photo_submission.dart": "ef360054d963326b13bfa6981fbaea054596ab42669b9a41afd9ceda0bf73cbf",
+    "lib/features/progress/application/progress_private_media_controller.dart": "defca31c1fda037019fa9b757b44b7509d53f590838d0afdaec1ea630a4ea877",
+    "lib/features/progress/application/progress_protocol.dart": "ddad7a26c43d694e4331d3cabf729a1371030dc6efa03b48eb2353b60c5a3184",
+    "lib/features/progress/application/progress_review_projection.dart": "cac4d47bf3f33151bf4cc7b084a6125eade987b89552f741fa1ca9d6c96a299a",
+    "lib/features/progress/application/progress_runtime_policy.dart": "58030c5be47cf0aad67ceb1045e3c9b67fe1b6f5abb0de5faf8c24946b8ac8d7",
+    "lib/features/progress/application/progress_submission_providers.dart": "81bc3737ad56a14c5ab2de10c5bfd4546dda7caaa86ccb53c919426f9bbbe7ea",
+    "lib/features/progress/data/progress_candidate_http.dart": "562f6b935cbe17184e85783210688af6c04f2b73c4922fa0a92c9a038c7f888e",
+    "lib/features/progress/data/progress_direct_photo_gateway.dart": "53166301507176a962391130aa381ef07a614aac0e2ae22d436af28810a3116c",
+    "lib/features/progress/data/progress_media_grant_http_io_v01.dart": "ebbdf11bfd42e2e105beb0fbbfff69fc505d952c64225dee8d330ac4a9e95c93",
+    "lib/features/progress/data/progress_media_grant_http_v01.dart": "8c68a1d840c194b3e40a1c8594a7e867b93b766c37edc599bdf6ca6b73ef9730",
+    "lib/features/progress/data/progress_media_grant_source_v01.dart": "c9ab2006a86c3de5e088b63a8eb06a843171696f2ac0f0a291238d92cc209d48",
+    "lib/features/progress/data/progress_media_http.dart": "1123816fd96d5f82568b5e3a2dea4a68ea740fe0534b69d55cc2832a676c0c23",
+    "lib/features/progress/data/progress_media_http_io.dart": "f8aed010ddb727dad09e0280f36a0604b0de9f0ea2bd90135ddbf957fd43b5af",
+    "lib/features/progress/data/progress_media_http_unsupported.dart": "e6eaaa48305e127593f2bd3df680c7a11bad5c0424d47c795d3d08911d68e5e3",
+    "lib/features/progress/data/progress_media_transport.dart": "b6815a5f5c101c758fa7b0df15a7a51f2d23c5c8b96537461ca0fa53b567c457",
+    "lib/features/progress/data/progress_native_photo_picker.dart": "e2523527a91086f319b5fa1955025bbbb91abcac844d803eb855521ecc5b6c22",
+    "lib/features/progress/data/progress_normalized_photo_picker.dart": "484272680ec9271f4e9925a187e89c2e2e0514a19baa3834fc09b247ba22d461",
+    "lib/features/progress/data/progress_photo_delete_gateway.dart": "e2bcf007199572e178400148a1246c817991f2c0912da81a204d1d15bce6dc5d",
+    "lib/features/progress/data/progress_photo_delete_http.dart": "7be70ccda247df27deac8c18b607e251e3ecc7544fdfc9b59e1d503a211d5f2d",
+    "lib/features/progress/data/progress_photo_delete_http_io.dart": "3cc6c599cc1cc64c22272571c0927e1702c614031879bcfd831b8af172f1b2cc",
+    "lib/features/progress/data/progress_photo_delete_http_unsupported.dart": "df6c5deb19856357e31bcf595df7024307f4565e2d87986faaad5a07cf1351d0",
+    "lib/features/progress/data/progress_photo_delete_runtime.dart": "8dbd67c292a71672a2c6ada7b06238abffa3450842326c0c6cf6f32a71ba70c6",
+    "lib/features/progress/data/progress_photo_upload_gateway.dart": "16903d18996bc3e09a7fad0370c9ae98df44df6f486eface631c3465214955d1",
+    "lib/features/progress/data/progress_photo_upload_http.dart": "145f15c62c79d9954cde251c1af80cf41206e294c0ebf49d91e7d1221728f948",
+    "lib/features/progress/data/progress_photo_upload_http_io.dart": "54a05262253743f9e871984749c22934b4fa1eb4b9116cbda2cead09af290b3f",
+    "lib/features/progress/data/progress_photo_upload_http_unsupported.dart": "f53146ed2bc015da09477a79c3c891963f14b9fa995e52b0e589b9484eabffa9",
+    "lib/features/progress/data/progress_photo_upload_runtime.dart": "d0443fef72f64bddcfb10ab9b68c3195c075ecd3235a9a3135f7c116365bde73",
+    "lib/features/progress/data/progress_private_media_runtime.dart": "0c459907bbe8c4f50a6966979e283721a386e30138bcb88de962830fb163e621",
+    "lib/features/progress/data/sqlite_progress_pending_store.dart": "0c947b4cfe1f4af32825573acc95ee39006aa6149ab22674f7dd61ba113b449e",
+    "lib/features/progress/data/sqlite_progress_photo_delete_journal.dart": "12942ab915db3f7c0e1c11ad961c65b50c36927a127b892178652bc7d5fe76c2",
+    "lib/features/progress/data/sqlite_progress_photo_journal.dart": "474807d7f3bbc4a97bc18e33e2d125506de66a8ede130b10b9ed03b143b50124",
+    "lib/features/progress/data/supabase_direct_photo_io.dart": "040c18c67dbc3a2769e449602c4890c589ffb41142599179f73d8994847bea85",
+    "lib/features/progress/data/supabase_progress_gateway.dart": "c35876e9de3b321dbb601ada5455a12314fb7b8fd6aa67bf4d10b63c9e88f674",
+    "lib/features/progress/data/supabase_progress_media_credentials.dart": "66696efcfb7cf627a3383f0e8bc18f8783ae30a91fba772fb63f5ee4f28a9897",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "lib/features/progress/presentation/progress_media_section.dart": "afde61bd69cba987082e960a7c91e3e9287d5acd630c9449ea9040a82a576a3e",
+    "lib/features/progress/presentation/progress_page.dart": "cd4085be6882502bb66951f243955197de00c158d8af6156af159db5582742fe",
+    "lib/features/progress/presentation/widgets/progress_confirmation_section.dart": "43eb07f6fd899626585468a7ffe8647633da395d1550d112ef579817f02dbb47",
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "00c6708df45e27509678f27d56373d39fb807e5c238ed979c64ba63d2050af1e",
+    "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart": "851c415a59c4828606e0d3f994137bd9b03c56b4f7ea08239554851cabc54d35",
+    "lib/features/progress/presentation/widgets/progress_photo_entry_section.dart": "3d3d03b0f52987c169919664f173e0da7f78fc245df33d349c3ef766af29e754",
+    "lib/features/progress/presentation/widgets/progress_private_photo_panel.dart": "2f71219c90c86a649cd78754eebf511c7155f231256eb4716fe68a26041dc087",
+    "lib/main.dart": "584bbf13e74cba3c258d76cd731b225249d3f7b0ea4e38e36cd98927fb4698d2",
+    "lib/main_progress_candidate.dart": "5d454d65063df0911f9c7627f88a009fd3f435dc0cf16d1220787f6d621998b1",
+    "pubspec.lock": "9de4c8bbca6f2a73e0243fb6e9face50605bb56066a3699c38cf07a05e8d40b2",
+    "pubspec.yaml": "3b4de43a5c361fbbbb91458073ad0c593c667bc6aafcfadedb9a1b87237075dd",
+    "test/app/router/auth_routing_test.dart": "ad9e0ecde624d31f4e540bf7d484eca37eead5701bcc2f431c2d0860327cbc31",
+    "test/features/progress/progress_android_photo_providers_test.dart": "2d325243ca228692dcd558f785683f2169da9133078134d7de77b57906354c9a",
+    "test/features/progress/progress_candidate_bootstrap_test.dart": "8a4032c2add70a44ef8d159bd2ed30414433d2943bafbcd504db2ed9fac3f326",
+    "test/features/progress/progress_candidate_http_test.dart": "4682b857d2459918dfa7680c56df944124d895ae603458dfabf984cef2bd4aa5",
+    "test/features/progress/progress_candidate_qa_probes_test.dart": "fd1d1038f4e1c6378b5b62164a08992b2842233e5bcad9ea67b61c9834bb39ea",
+    "test/features/progress/progress_direct_photo_gateway_test.dart": "3f382e7a631b8eb82d8b01b056629286cdfd2e118ec0a6dc05918ef668563514",
+    "test/features/progress/progress_review_projection_test.dart": "21ac5a186cf459a7c299d27cfafea3d25e73687ba8d89b58b4d862185c2c6388",
+    "test/features/progress/progress_runtime_policy_test.dart": "565d35794167dd8d073794e20a9587710a366998b57db1c191774f97800153eb",
+    "tools/progress_runtime/progress_candidate_apk.py": "f0674978765cec305dd35075d6c7519c4938193518ec6269e9938cc46c94b3d6",
+    "tools/progress_runtime/test_progress_candidate_apk.py": "03925b176a551aa5fde389b6bec13c41999f7329e1fc820913e3aacc868f107a"
+  },
+  "source_pins_status": "CURRENT_SOURCE_FROZEN_FOR_PREPARATION_REVIEW; PLANNED_UI_DELTA_REQUIRES_OWN_RECEIPT_AND_CODEX_REVIEW",
+  "planned_UI_delta_only": {
+    "existing": [
+      "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+      "test/features/progress/progress_local_panel_test.dart",
+      "lib/features/progress/presentation/progress_page.dart"
+    ],
+    "rule": "do not repin this/historical package; attach reviewed AG output hashes and new C1 build receipt; other inputs exact; rolling docs checkpoint only"
+  },
+  "local_validation": {
+    "focused_before_final_read_policy_wire": 92,
+    "final_full_PASS": 1740,
+    "SKIP": 25,
+    "fail": 0,
+    "analyze": 0,
+    "format_source_files": 358,
+    "format_source_changes": 0,
+    "Web": "PASS_existing_font_warning",
+    "Android_after_this_source_change": "NOT_BUILT_NOT_RUN"
+  }
+}

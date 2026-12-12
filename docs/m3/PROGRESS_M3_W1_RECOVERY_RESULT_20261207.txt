@@ -1,0 +1,83 @@
+NOURA M3 — W1 RECOVERY sanitized result and admin postflight — 2026-12-07
+
+Verdict: PASS_W1_RECOVERY_W16_DISPOSITION_BOUND_EVIDENCE
+Evidence: LIVE_JWT_POSTGREST_W1_RECOVERY_RAW_HTTP; author source/artifact review.
+M3 remains PARTIAL. This is scoped runtime verification, not owner M3 acceptance.
+
+1. Provenance and authority
+Workspace: C:/dev/noura-m2-workout-20261202-151651-verified
+Branch: feat/ai-workflow-v2; HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7.
+Inherited dirty/untracked M3 work preserved; no stage/commit/push/reset.
+User separately approved recovery scope/build and explicitly authorized live start
+with M2 idle. Exact M2 A/B UID bindings verified by getUser; no credentials retained.
+Run: 20b17311-ce0a-41fd-a191-d0cf317d15ce; parent RETRY1: 6e4a8306-5fba-447a-bd8a-87cf374cd286.
+Scope SHA256: aaf6913aab7729f81b2e070f53cc482c711002e707cce9935a784a25da0cdfb4
+Claimed wrapper SHA256: 721c607ce49d72ca11b712874edac8637f849a22fe297356510971a65cc6471a
+All88 source pins and nested original/RETRY1 evidence checks MATCH.
+Consumed claim/start/wrapper bytes preserved; no Auth/RPC/retry after completion.
+Post-run work only read-only admin metadata, offline artifact review and docs.
+
+2. Execution observed
+Started: 2026-12-07T10:07:40.586092+07:00
+Finished: 2026-12-07T10:12:59.242457+07:00
+Launcher exit0;31requests in exact manifest order:6Auth/25PostgREST RPC.
+All request bindings VERIFIED. RC001–RC029 HTTP200; RC030/RC031 local logout204.
+Checks: VERIFY_RETAINED25, RECONCILE_OLD_EXPIRY, W16_RECHECK, D01, D02,
+FINAL_VERIFY all PASS. No transport/Auth errors, no emergency recovery lookup used.
+Fresh same-key preview waited 302.000344s naturally; bound
+expiry rejection and lookup verified, then A snapshot remained v4=72kg/82cm.
+Only then D01 two original phase deletes and D02 two original metric deletes ran.
+Four successful delete receipts bound; all five journals resolved, no pending file.
+A_EXPIRED journal resolves this fresh proof rejection only, never old RETRY1 execute.
+
+3. Independent admin postflight and approved retention
+Preflight observed: 2026-12-07T10:06:08.233341+07:00; exact25rows.
+Postflight observed: 2026-12-07T10:20:56.322567+07:00; exact34rows.
+Project noura-dev/wuhxwgbhioooibquvbrt ACTIVE_HEALTHY; expected schema/ACL/history,
+PG17.11/account guard checks and exact namespace oracle accepted by finalizer.
+No broad account/session inventory or confirmation_secret query.
+Counts:
+  A: preferences1, phases2, metrics1, photos0, previews12, receipts10 =26.
+  B: preferences1, phases0, metrics1, photos0, previews3, receipts3 =8.
+Both UTCpreferences remain v1. Two A phases are v2 tombstones. Metrics dated
+2026-12-06/UTC are A v5 and B v2 tombstones, weight/waist current values null.
+All original10previews/9historical receipt snapshots remain; recovery adds exactly
+5previews/4receipts. Total15previews/13receipts plus6business rows=34.
+Two expired previews retain same A_EXPIRED key/envelope; zero receipt for that key.
+Historical receipt snapshots deliberately retain approved synthetic values.
+Storage buckets0, Progress photos0, Storage operations0. No hard delete, ledger
+cleanup, new command/entity key, old preview overwrite or empty-baseline claim.
+
+4. Case lineage and limits
+New ledger PROGRESS_M3_W1_RECOVERY_RESULTS_20261207.json:25PASS/3NOT_RUN.
+Prior7 R0 basic cases and W01–W15 are carried from their original evidence;
+W16 is a fresh proof recheck PASS, D01/D02 now PASS from this recovery.
+R07–R09 remain NOT_RUN. Prior RETRY1 ledger22PASS/1FAIL/5NOT_RUN stays immutable.
+Old W16 transport FAIL remains historical; old execute outcome unconfirmed and
+old key not retired. New rejection/not_found does not prove old non-application.
+This separate31request continuation is not original73request single-run PASS.
+Both current-run local logout requests accepted204; session revocation/older
+session cleanup not proven. No repeated Auth/global logout/revoke was attempted.
+Raw HTTP verification does not establish Flutter SDK/durable SQLite/native writer
+E2E, Android power-loss survival, app composition, Storage/media or AC-P/S acceptance.
+Flutter const progressWritesEnabled=false and ordinary SDK gate unchanged/closed.
+
+5. Offline result review and artifact preservation
+Package88pins/nested old evidence verified. Raw result, final, pre/post hashes,
+claim/launcher identity, exact trace,31bindings,6checks,302s wait,5resolvedjournals,
+4receipts and metadata schema/state validated offline. Finalized status was created
+once by strict live finalizer after fresh postflight; final/raw files not rewritten.
+No runtime source changed in this reporting task. Full Flutter build/test not
+repeated for docs/read-only review; prior runner checks remain separate evidence.
+git diff --check and report/receipt/ledger/hash/scope checks required before handoff.
+Raw sanitized run folder (outside Git): C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-w1-recovery-live/20b17311-ce0a-41fd-a191-d0cf317d15ce
+Preflight: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-recovery-start-1796612734315/preflight.json
+Postflight: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-recovery-postflight-1796613653005/postflight.json
+Raw result SHA256: 9a1f6a4d63a383016f20a5398ca1ce157c30fbb12d3a11dc8fe8eacc37fc2706
+Finalized SHA256: 024f03ae6a6af0f4073662fef649459e9ab799d82d601c6d31b06506fa692e6a
+Preflight SHA256: b191419072eb0a383563859b97c61d0e474a8f472b446481186e5225d745feb7
+Postflight SHA256: ca277fe95e8df3434fbb8f6fac6f620351ae41fa15dde1a52c3c3d9f0e75c0fd
+See accompanying receipt for all output/run/raw-input hashes. Receipt excludes itself.
+
+Next: scope SDK/session/composition/native validation with gate closed; any live
+Auth/writes/media/Storage need the relevant authorized scope. No automatic rerun.

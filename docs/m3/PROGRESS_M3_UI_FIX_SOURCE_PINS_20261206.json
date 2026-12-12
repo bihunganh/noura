@@ -1,0 +1,101 @@
+{
+  "status": "READY_FOR_OWNER_MANUAL_RELAY_F1_P2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "branch": "feat/ai-workflow-v2",
+  "recoverable_baseline": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline",
+  "hash_kind": "raw_working_bytes_sha256_same_checkout",
+  "expected_to_change_in_fix": [
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+    "test/features/progress/progress_local_panel_test.dart"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "sha256": "f93c280ecf7355289953cc154cc0ce67951ef9d1898e8891925b83468dd733ad",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\AGENTS.md"
+    },
+    "lib/features/progress/domain/progress.dart": {
+      "sha256": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\features\\progress\\domain\\progress.dart"
+    },
+    "lib/features/progress/application/progress_controller.dart": {
+      "sha256": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\features\\progress\\application\\progress_controller.dart"
+    },
+    "test/features/progress/progress_domain_test.dart": {
+      "sha256": "986c06bea067ab83a62b0503e73329fe84bc2c7782d4c6446e2d08f299d99db0",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\test\\features\\progress\\progress_domain_test.dart"
+    },
+    "test/features/progress/progress_controller_test.dart": {
+      "sha256": "2077fd41688efced03e2c5e85a2e0d4b796f6b398b7abf05027c18861ec10891",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\test\\features\\progress\\progress_controller_test.dart"
+    },
+    "docs/m3/fixtures/progress_m3_v01.json": {
+      "sha256": "5115243e0f5be12ab9c138882d6cb356f02fb18b7ce267d876e8c61e269ab019",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\docs\\m3\\fixtures\\progress_m3_v01.json"
+    },
+    "docs/m3/PROGRESS_M3_IMPLEMENTATION_BASELINE_20261206.md": {
+      "sha256": "5cdd3da0b4599d90acb3bdf3d8a062e0020f7bb8d0ff06146b2ea34d572a2fc0",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\docs\\m3\\PROGRESS_M3_IMPLEMENTATION_BASELINE_20261206.md"
+    },
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_TASK_20261206.txt": {
+      "sha256": "dc364334e56dbfee567f98be0791d691f5da6052ff118b96d07aebcdf534d197",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\docs\\m3\\ANTIGRAVITY_PROGRESS_LOCAL_UI_TASK_20261206.txt"
+    },
+    "lib/core/theme/app_colors.dart": {
+      "sha256": "2d14acfe2f8a684745273c239a56d5ec421ceb7a289259aa3b0c2d92ffdf460c",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\core\\theme\\app_colors.dart"
+    },
+    "lib/core/theme/app_tokens.dart": {
+      "sha256": "0608e7fee2255dff9dc8f73a7bf75d0ea5a50133e6aade2444ea00e4ef1bd0fa",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\core\\theme\\app_tokens.dart"
+    },
+    "lib/core/theme/noura_theme.dart": {
+      "sha256": "a09f37ddc3223d0ef63ec7ea10983885e92bc5df16a740114533464ca9d2273e",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\core\\theme\\noura_theme.dart"
+    },
+    "lib/core/widgets/noura_buttons.dart": {
+      "sha256": "a2a7826b6dd8d0ce408b1a7314a9fecc5da50e7aa2e5ca18f7f7ea08edcf5acd",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\core\\widgets\\noura_buttons.dart"
+    },
+    "lib/core/widgets/noura_surface.dart": {
+      "sha256": "38eaa3b06bd33fa7e03affebd5b06e65dd7adaa05323d759a39021019f0b9b5b",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\core\\widgets\\noura_surface.dart"
+    },
+    "lib/core/widgets/noura_inline_message.dart": {
+      "sha256": "92b8ae6d3e8042d86af6c23069a0274d3bbe6b2b998d0a2c6e82da5b2d75852e",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\core\\widgets\\noura_inline_message.dart"
+    },
+    "lib/core/widgets/noura_empty_state.dart": {
+      "sha256": "af898a61b7a248d4ff445fe69213a9b48fce540fbe9506a87569ecda5fe03fe8",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\core\\widgets\\noura_empty_state.dart"
+    },
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": {
+      "sha256": "694a74b7eccb687822e0dc5c78c4ac06ec0cf2b1aabbdabe63763daf1647f374",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\lib\\features\\progress\\presentation\\widgets\\progress_local_panel.dart"
+    },
+    "test/features/progress/progress_local_panel_test.dart": {
+      "sha256": "3731ace43e5edcdda6e8c38aeafc869ad592ad9c946eef3fffdf11f30ae1e0fa",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\test\\features\\progress\\progress_local_panel_test.dart"
+    },
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.txt": {
+      "sha256": "3f5a726eda0e668d53a270ac13d0537e5c7c468c3a7f00ca3235ae9ebf087ce6",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\docs\\m3\\ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.txt"
+    },
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.receipt.json": {
+      "sha256": "a7229fa6cf62bb522fb1d483b4e55aa62d407801d851564303dd8ca838ace203",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\docs\\m3\\ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.receipt.json"
+    },
+    "test/features/progress/progress_local_panel_review_test.dart": {
+      "sha256": "4e818c38c42fab6e1cd18b909a53b9e6dd487d37ed4f3d015d1365f3ccf75f8e",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\test\\features\\progress\\progress_local_panel_review_test.dart"
+    },
+    "docs/m3/CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.txt": {
+      "sha256": "c84c8392fa72a0043c6cdfbf632c6f065036f029223d72a51091fd672ba4c03d",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\docs\\m3\\CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.txt"
+    },
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_TASK_20261206.txt": {
+      "sha256": "3a3c97c78258f9c67ed91e40cdf349c4f7a4219d1e1a1684efbf798917769f38",
+      "baseline_copy": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\fix-input-baseline\\docs\\m3\\ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_TASK_20261206.txt"
+    }
+  }
+}

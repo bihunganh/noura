@@ -1,0 +1,95 @@
+NOURA M3 — D2 INPUT / CLAIM / RECORDER — OFFLINE BINDING — 10/12/2026
+
+Phạm vi
+Lớp nối mới dùng đúng manifest D2 và 14 caller slots đã đề xuất. Không sửa
+manifest, pins, receipt hay claim cũ; không replay D1. Packet mới tham chiếu
+SHA manifest/pins cũ và nguồn của lớp nối. Các trường readiness=false trong
+gói cũ là lịch sử, không được sửa thành true. Gói hiện tại không kèm owner
+grant thật và không cấp quyền input hoặc thực thi. Không dựng thêm scheduler,
+MCP client, vòng retry, socket control framework hay cơ chế lưu provider key.
+
+Phân chia trách nhiệm
+Journal tiêu thụ claim và intent của cả 14 slot. Trusted operator gọi MCP bằng
+đúng DTO được tạo từ payload đã pin; module không tự gọi MCP hoặc diễn giải
+nội dung tool thành lệnh. PrivateWorker chỉ nhận STATUS/BIND/HTTP/CLOSE, tự tạo
+headers RAM-only cho đúng 7 slot HTTPS. Worker không nhận URL, header, SQL,
+provider key hoặc callback code qua thông điệp. serve_connection tái sử dụng
+authenticated Windows named pipe, frame JSON/HMAC và kernel peer PID đã có;
+giữ handle của đúng tiến trình cha, không chỉ tin PID trong JSON.
+
+Đây là lớp nối cho host/operator console hiện có, không tự mở cửa sổ hay tự
+tạo owner grant. CLI chỉ có --check; import/default không thu input, mở listener,
+gọi DEV hoặc tạo claim. Console host trong lượt start được duyệt sau này phải
+cấp control seal RAM/DPAPI theo cơ chế cũ, giữ raw child output không ghi log,
+gọi collect bằng reader getpass kín và TTY thật. Không được chuyển provider
+key vào argv, environment, file, IPC, log, hash hoặc Flutter. Seal dùng để ký
+control metadata khác provider key. Python không bảo đảm xóa sạch immutable
+string khỏi bộ nhớ; clear chỉ loại bỏ tham chiếu, không tuyên bố zeroization.
+
+Input và bind hai pha
+Owner grant mới phải gắn run/input UUID4 mới, đúng project, SHA packet và SHA
+manifest, xác nhận M2 idle tới hết postflight, cho phép input/start và guarded
+permission attempt. Không tự nâng quyền. Các ID đã ghi trong gói cũ bị từ chối.
+Claim tạo thư mục mới bằng exclusive create; không tái dùng run folder.
+Input UUID cũng có registry exclusive trong cùng vùng D2; đổi run UUID không
+cho phép tái dùng input ID đã tiêu thụ. Dấu dở dang vẫn giữ nguyên để review.
+
+Trước lần gọi reader đầu tiên phải fsync INPUT_STARTED. Từ chối no-TTY, echo
+fallback warning, interrupt, key sai loại/whitespace/control character, expiry
+hoặc parent chết. Key không được trim/sửa. Reopen worker trên cùng claim không
+được thu input lần nữa. READY chỉ chứng minh local format, không chứng minh key
+hợp lệ trên provider hoặc cấp quyền mạng. Input hold tối đa 3600s; READY tối đa
+30s; execution tối đa 1800s và không vượt hold/grant. Không sửa clock hay TTL.
+
+Sau READY, operator dùng PROJECT_PRE duy nhất của claim đó; worker chỉ BIND
+khi project đúng và kết quả còn mới. Trước mutation phải có đủ sáu preflight
+được kiểm tra: project, namespace stage0 nguyên baseline, audit media vắng và
+Storage RLS/client-role safe, hai config không expose media/schema và đáp ứng
+policy, NoSuchBucket semantic404 từ response mới. HTTP400 chung không đủ.
+Quyền DDL thật không được suy từ catalog observer. Guard bên SQL vẫn là điều
+kiện độc lập, chưa được DB-tested trong các lát offline này.
+
+Durable recorder và không replay
+Mỗi event được exclusive-create, flush và fsync; chuỗi sequence/previous hash,
+claim hash và control HMAC bị kiểm lại khi mở. Source proof giữ ngữ nghĩa tĩnh,
+rehash byte nguồn và Git HEAD/branch/index; không cache owner grant, thời gian,
+worker readiness hay kết quả preflight. Mỗi slot chỉ có một INTENT. HTTPS thêm
+DISPATCH trước connect. OUTCOME đã lọc được fsync trước ACK IPC.
+Event append dùng head/sequence CAS trước exclusive create: hai journal cạnh
+tranh không được cùng nhận một intent. Reply MAC buộc request hash, claim và
+PID worker; ACK của request/worker khác không được chấp nhận.
+
+File thừa, event rách/lệch HMAC, drift nguồn, write/fsync error, replay nonce,
+peer sai, mất kết quả hay lỗi quan sát đều không giải phóng claim/slot. Sau lỗi
+chỉ còn các slot POST chưa dùng. Không tự gửi lại mutation, không repair/drop.
+Khi outcome đã bền vững mà ACK bị mất, đọc lại outcome để báo cáo; không gọi
+provider lại. Nếu record hỏng không đọc được, kết luận UNRESOLVED và giữ bytes.
+Nếu worker/kênh chết và mất key thì báo postflight còn thiếu; không tự mở input
+lại. Postflight không gia hạn thời gian giữ credentials.
+
+Mức độ chứng minh của recorder
+MCP response được đọc trong RAM và bỏ raw body sau khi tạo projection. Chỉ giữ
+các dữ kiện/counter/boolean/hash schema đã chọn; không exception message hay
+Auth/application rows. HTTPS dùng codec cũ giữ HTTP thật và semantic error riêng.
+Unknown apply result chặn bucket create. Call apply thành công chỉ mang trạng
+thái CALL_COMPLETED_NOT_ACCEPTED; phải tiếp tục postflight trước khi kết luận.
+
+Recorder không có oracle tự động cho toàn bộ catalog mới/ACL/history/namespace
+postflight. Các kết quả đó vẫn UNVERIFIED, có projection đã lọc để operator so
+sánh theo runbook D2. Không gắn PASS từ success HTTP/MCP hoặc từ mock. Operator
+phải kiểm chính xác toàn bộ postconditions, không tăng budget hoặc chạy lại
+query để bù kết quả thiếu nếu chưa có scope được duyệt. Chưa có deployment
+acceptance hoặc bằng chứng Android. Gate Dart/native/host luôn đóng.
+
+Kiểm tra và giới hạn
+Tests chỉ dùng key/response tổng hợp trong thư mục Temp được đánh dấu SYNTHETIC;
+mode này từ chối giá trị key ngoài fixture cố định và không tạo TLS provider.
+Có smoke test child process + authenticated Windows named pipe với kernel peer
+PID và ParentHandle thật. Worker server nhận reader trên daemon thread trong
+dedicated child: main loop vẫn kiểm liveness khi reader chờ; CLOSE kết thúc
+child ngay cả khi lượt đọc thứ hai bị chặn. Host phải kết thúc dedicated child
+khi serve_connection trả về, không quay lại vòng lặp thu key khác. Idle liveness
+không lặp duyệt toàn bộ nguồn; mọi command vẫn phải qua source proof. Không
+có console/key/provider/DEV thật. Đây
+không phải bằng chứng terminal hiển thị/hidden-input UX hoặc quyền MCP/DDL thật.
+Giữ rõ author review của Codex, không gọi đó là independent review.

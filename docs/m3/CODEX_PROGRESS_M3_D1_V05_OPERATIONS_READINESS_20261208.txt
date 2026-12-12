@@ -1,0 +1,65 @@
+NOURA M3 — GÓI VẬN HÀNH D1v05 — 08/12/2026
+KẾT LUẬN: PREPARED_PENDING_EXPLICIT_OWNER_START. Chỉ chuẩn bị/review offline.
+Codex tự review trong phạm vi; không tuyên bố phản biện độc lập.
+
+PHẠM VI ĐỀ NGHỊ DUYỆT CHẠY, CHƯA ĐƯỢC CHẠY
+Đúng20request:17đọc +2SQL đã pin +1tạo bucket private rỗng progress-private.
+Không Auth, fixture, upload/object, tạo/đổi key, nâng quyền principal triển khai,
+retry tự động, đổi clock/TTL hoặc mở gate Flutter. Các GRANT/REVOKE đúng2SQL đã pin
+thuộc phạm vi đề nghị; không thay quyền triển khai ngoài chúng. D1PASS cũng không
+nghiệm thu M3/native/ảnh hay mở read/config/media/write của app.
+M2 phải được owner xác nhận đang và giữ idle cho tới khi postflight xong.
+Dùng hai key quản trị hiện có (PAT sbp_, Storage sb_secret_ của noura-dev), nhập
+kín tại console sau approval; không phải email/password A/B M2, không gửi key chat.
+
+THỨ TỰ VÀ CHÍNH SÁCH CẦN DUYỆT RIÊNG
+Trước console chỉ kiểm repo/pins/manifest offline. Metadata DEV mới đọc SAU
+READY/BIND bằng3slot PRE đầu trong20request; không thêm request kiểm DEV trước
+console. Nếu muốn metadata trước console phải có manifest mở rộng được duyệt,
+không được lén thêm request21 hoặc dùng lại metadata v04 đã tiêu thụ.
+Input tuyệt đối tối đa60phút, READY mới<=30giây là ĐỀ XUẤT. Permit thực thi<=30phút
+và không vượt input expiry; PREfreshness<=5phút vẫn giữ. Grant hai pha phải được
+duyệt rõ collection+scope thực thi sau READY, rồi mới tạo file grant tại local.
+Lỗi HTTP chặn normal slots, chỉ giữ key cho POST còn được phép trong bound lease.
+Sau worker/lease expiry chỉ còn MCPPOST; không nhập lại key/thay key/giả HTTPSPOST.
+Mất ACK hoặc commit không rõ: giữ claim/bằng chứng, không replay hay rollback.
+Finalize tách sealedassessment khỏi worker-close code; UNCONFIRMED không thành
+đã đóng. Input/policy/start mới chưa được suy từ lời 'tiếp tục' trong scope offline.
+
+GÓI CỤ THỂ
+Operations manifest: docs/m3/PROGRESS_M3_D1_V05_OPERATIONS_MANIFEST_20261208.json
+SHA256: 03b039509a65b0e98e49e8d47c9059eacb6d012e5f58facb6af2df0bf31ffb44
+D1package: docs/m3/PROGRESS_M3_D1_V05_TWO_PHASE_PACKAGE_20261208.json
+SHA256: fd7d292d7420312327fce495f08ac5e7ed9b86551dc391505f3f2d20b07a5fc4
+RunID: d84cc9cf-f227-4dd3-929c-8afcbe18d7f0
+InputID: e07e6178-60d9-472d-afed-7126b2b76427
+Grant template: docs/m3/PROGRESS_M3_D1_V05_OWNER_GRANT_TEMPLATE_20261208.json
+Runbook: docs/m3/PROGRESS_M3_D1_V05_OPERATIONS_RUNBOOK_20261208.txt
+Mẫu grant có4booleans false và ngày null; không được chép thành approval hiện tại.
+Khi có approval thật, Codex tạo grant MỚI riêng, ghi owner_statement kèm approval
+và operationsSHA; không sửa template, manifest hay pins/receipt cũ.
+
+KIỂM TRA ĐÃ THỰC HIỆN LƯỢT NÀY
+782source/doc hashes và46D1v04runtime files+permit giữ nguyên. Nhánh implementation
+feat/m3-completion-20261207, checkout gốc feat/ai-workflow-v2; cùngHEAD baa3270.
+Đối chiếu20slot theo đúng thứ tự, canonical argumentsSHA,2SQLSHA/querySHA/bucketbody
+và17read/3mutation với code/manifest D1v05. Mẫu grant bị code thật từ chối trước
+prompt/socket trong kiểm tra local; không tạo grant ở authorization path thật.
+Tools get_project/execute_sql/apply_migration có trong host inventory; chỉ đọc tool
+schema, không gọi dịch vụ/không xác minh quyền kết nối. No grant/inputroot/execroot/
+execpermit thật, no process/window/key/DEV/Auth/SQL/Storage/fixture/native ở lượt này.
+Không thay Python/Dart/SQL/runtime/dependency; chỉ thêm tài liệu và4rolling docs
+trong implementation. Baseline156Python+1405Flutter/25skip/format/analyze/Web từ
+receipt trước có hash nguyên vẹn, được DẪN CHIẾU, không giả là đã chạy lại hôm nay.
+Không cần bộ Flutter/native mới cho gói thuần tài liệu; chỉ kiểm cấu trúc/hash/
+argument mapping/deny-before-prompt và git diff --check. Chi tiết proof trong
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1v05-operations-v01/operations-validation.json.
+
+GIỚI HẠN / CHECKPOINT
+Metadata dự án ở manifest là KỲ VỌNG, chưa mới quan sát. Không kết luận DB/Storage
+hiện tại thay đổi hay không thay đổi vì không đọc DEV ở lượt này. D1v04 vẫn sealed/
+consumed, nguyên nhân REQUEST cũUNKNOWN; không sửa result/claim hay tự repin.
+Không có P1/P2 tồn đọng được phát hiện trong review tài liệu/phạm vi này; không
+phải chứng nhận production/runtime. Gói chỉ sẵn sàng để owner duyệt chính sách/
+bắt đầu riêng và xác nhận M2idle; không phải authorization đã được cấp.
+M3PARTIAL, target10/12 highrisk; app15/12 và ưu tiên Review/voice giữ nguyên.

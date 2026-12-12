@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-09 Asia/Saigon",
+  "status": "HANDOFF_FOR_CODEX_REREVIEW",
+  "role": "MANUAL_USER_RELAY_ANTIGRAVITY_UI_FIX_ONLY",
+  "finding_addressed": "CUI-F1 / P2",
+  "integrated": false,
+  "m3_accepted": false,
+  "ac_p_s_accepted": false,
+  "workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "original_frozen_C_dev_checkout_accessed_or_mutated": false,
+  "git": {
+    "branch": "feat/m3-completion-20261207",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "commit_or_push": false,
+    "clean_stage_stash_reset_checkout": false,
+    "diff_check_exit_code": 0
+  },
+  "fix_task_file": "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_TASK_20261209.txt",
+  "fix_task_sha256": "00980a4fd8e353d2942f43633a3801627e939cb9b5b5db7b68a0b3b83afa0e77",
+  "codex_review_file": "docs/m3/CODEX_PROGRESS_CONFIRMATION_UI_REVIEW_20261209.txt",
+  "codex_review_sha256": "c3941d47f084d170f19b2ea6c86340afad320e6286118eab8c1acc8dfc3eb27d",
+  "codex_regression_test_file": "test/features/progress/progress_confirmation_section_review_test.dart",
+  "codex_regression_test_sha256": "8cf3fae668a62302ac80dac89e90b2b66d52d0192cf9eb4b550ddc17e7478d42",
+  "fix_source_pins_file": "docs/m3/PROGRESS_M3_CONFIRMATION_UI_FIX_SOURCE_PINS_20261209.json",
+  "fix_source_pins_sha256": "254f9ef1f46440a49e94676de543e13deccc4307004d7be2092fb998d32f14a6",
+  "subagents_spawned": false,
+  "source_pins": {
+    "manifest": "docs/m3/PROGRESS_M3_CONFIRMATION_UI_FIX_SOURCE_PINS_20261209.json",
+    "manifest_sha256": "254f9ef1f46440a49e94676de543e13deccc4307004d7be2092fb998d32f14a6",
+    "total_entries_checked_pre_edit": 28,
+    "pre_edit_mismatches": 0,
+    "readonly_total": 26,
+    "post_edit_readonly_mismatches": 0,
+    "new_outputs_absent_before_edit": true,
+    "editable_files_changed": {
+      "lib/features/progress/presentation/widgets/progress_confirmation_section.dart": {
+        "before_sha256": "a1708b4699d66c9fe3f4e3c967eed1bb35e82538458e93d3a8865439103e7758",
+        "after_sha256": "43eb07f6fd899626585468a7ffe8647633da395d1550d112ef579817f02dbb47"
+      },
+      "test/features/progress/progress_confirmation_section_test.dart": {
+        "before_sha256": "bca165c3e3fae13896e40cc4d089faf88e751cbf6be6d8d4506116ae960718d8",
+        "after_sha256": "f7013150bef7c735187633d2c61e39954eb705ac6f980a143bbdd6d43425673b"
+      }
+    }
+  },
+  "allowlist_files": {
+    "edited_existing": [
+      "lib/features/progress/presentation/widgets/progress_confirmation_section.dart",
+      "test/features/progress/progress_confirmation_section_test.dart"
+    ],
+    "new_outputs": [
+      "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_REPORT_20261209.txt",
+      "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_REPORT_20261209.receipt.json"
+    ]
+  },
+  "other_files_modified_by_antigravity": [],
+  "outputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_confirmation_section.dart": "43eb07f6fd899626585468a7ffe8647633da395d1550d112ef579817f02dbb47",
+    "test/features/progress/progress_confirmation_section_test.dart": "f7013150bef7c735187633d2c61e39954eb705ac6f980a143bbdd6d43425673b",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_REPORT_20261209.txt": "0cd64ff58264b76645919f30782ef5c41d3a8761099c26a567f1e7cb7fb1f093"
+  },
+  "hash_self_excluded": "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_REPORT_20261209.receipt.json",
+  "preflight_observation": {
+    "run_type": "complete_focused",
+    "command": [
+      "flutter",
+      "--suppress-analytics",
+      "--no-version-check",
+      "test",
+      "--no-pub",
+      "--reporter",
+      "expanded",
+      "test/features/progress/progress_confirmation_section_review_test.dart"
+    ],
+    "exit_code": 1,
+    "passed": 0,
+    "failed": 3,
+    "skipped": 0,
+    "summary": "Reproduced all 3 Codex CUI-F1/P2 failures (confirmDuringReload, recoveryDuringReload, confirmThenNewForm) before editing.",
+    "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_preflight_review_fail.log",
+    "log_sha256": "766792f7e6504898441d157aac3fdb9fdc6a096b827315d9f98dbbe7d12e982d"
+  },
+  "intermediate_failures_fixed": [
+    {
+      "stage": "run1_new_cui_f1_regression_tests",
+      "issue": "New test searched for find.byType(Checkbox), whereas _WarningAckTile renders an Icon + Semantics(toggled: checked).",
+      "fix": "Switched test assertion to inspect the warning tile check icon instead of Material Checkbox.",
+      "runs": [
+        {
+          "run_type": "complete_focused",
+          "exit_code": 1,
+          "passed": 16,
+          "failed": 1,
+          "skipped": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_focused_plus_review_run1.log",
+          "log_sha256": "e5283af9994d124321a6cd3304eb58b0af724744e2d4c0b697fcf0b570b27ebe"
+        },
+        {
+          "run_type": "complete_full_progress_suite",
+          "exit_code": 1,
+          "passed": 470,
+          "failed": 1,
+          "skipped": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_progress_suite_run1.log",
+          "log_sha256": "886e99eec92ed583ece257dc216c83ebf4b32a1debfe1d629cac00b9828d06bb"
+        }
+      ]
+    },
+    {
+      "stage": "run2_new_cui_f1_regression_tests",
+      "issue": "New test matched Icons.check_box instead of _WarningAckTile's Icons.check_box_rounded.",
+      "fix": "Updated matcher to Icons.check_box_rounded and tapped remaining waist_check toggle afterward to prove weight_check survived.",
+      "runs": [
+        {
+          "run_type": "complete_focused",
+          "exit_code": 1,
+          "passed": 16,
+          "failed": 1,
+          "skipped": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_focused_plus_review_run2.log",
+          "log_sha256": "9dc49f4362bfc053b49c872b3569c284109f0fb0d25761e590b51564ac789bfd"
+        },
+        {
+          "run_type": "complete_full_progress_suite",
+          "exit_code": 1,
+          "passed": 470,
+          "failed": 1,
+          "skipped": 0,
+          "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_progress_suite_run2.log",
+          "log_sha256": "864a2ac930a3e0a5975cdf40210af2600c81694eb8dac1b5b2884496f98376dd"
+        }
+      ]
+    }
+  ],
+  "final_checks": [
+    {
+      "name": "dart_format_check",
+      "run_type": "complete",
+      "command": [
+        "dart",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "lib/features/progress/presentation/widgets/progress_confirmation_section.dart",
+        "test/features/progress/progress_confirmation_section_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "Formatted 2 files (0 changed) in 0.05 seconds.",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_format_check_final.log",
+      "log_sha256": "cee618670d12af8bf6f1494a346c7a7ccff9e0bf2f5894aeb0973083b3bc8d76"
+    },
+    {
+      "name": "flutter_analyze",
+      "run_type": "complete",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "summary": "No issues found! (ran in 2.5s)",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_analyze_final.log",
+      "log_sha256": "834c89baf1f2478a5d47656d0acc2782960789ac1cf9e3eababdeeb5eed15617"
+    },
+    {
+      "name": "flutter_test_focused_plus_codex_review",
+      "run_type": "complete_focused",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress/progress_confirmation_section_test.dart",
+        "test/features/progress/progress_confirmation_section_review_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "00:02 +17: All tests passed!",
+      "passed": 17,
+      "original_author_tests": 11,
+      "new_cui_f1_regression_tests": 3,
+      "codex_readonly_review_tests": 3,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_focused_plus_review_final.log",
+      "log_sha256": "0e6f6cf49e0c1e4d4125a4463fabc5c1baac0bf9d0143adbd9b2e6218e6be681"
+    },
+    {
+      "name": "flutter_test_progress_suite",
+      "run_type": "complete_full_progress_suite",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency=1",
+        "test/features/progress"
+      ],
+      "exit_code": 0,
+      "summary": "00:57 +471: All tests passed!",
+      "passed": 471,
+      "preexisting_progress_tests": 454,
+      "author_confirmation_section_tests": 14,
+      "codex_readonly_review_tests": 3,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_progress_suite_final.log",
+      "log_sha256": "3bc7b4527ce3055fb46be3d8657942d0e8e08caf4c1528e607bcb1e6fef047ef"
+    },
+    {
+      "name": "git_diff_check",
+      "run_type": "complete",
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "summary": "Clean diff check (0 errors; only pre-existing LF->CRLF warnings on untouched docs).",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\cui_f1_git_diff_check_final.log",
+      "log_sha256": "f7f3d940a3d05a727b005022b84df66a418f15ae39dc34a942b165bbd7578599"
+    }
+  ],
+  "flutter_write_gate": false,
+  "auth_dev_storage_device_used": false,
+  "synthetic_ports_and_temp_sqlite_only": true,
+  "limits": [
+    "Standalone widget fix only; ProgressConfirmationSection remains unmounted from ProgressPage, routes, and app shell. Codex reviews and owns mounting afterward.",
+    "Production write gate remains closed (progressWritesEnabled == false), state.canCommit remains false, and media gateway remains null/unwired.",
+    "Offline host tests use synthetic gateways/stores, deterministic Completers, loopback-only ProgressDraftSubmission.forTesting hook, and a temporary host SQLite file; no Auth, DEV/live DB, Storage, SQL apply, key entry, fixture/object write, or Android device/emulator execution.",
+    "No claim of Android runtime, live persistence/RLS/TTL/delete, visual-fidelity, or M3 / AC-P/S acceptance."
+  ]
+}

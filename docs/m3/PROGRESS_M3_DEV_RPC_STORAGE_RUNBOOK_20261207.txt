@@ -1,0 +1,114 @@
+NOURA M3 — DEV RPC/STORAGE DEPLOYMENT DESIGN — 07/12/2026
+PENDING_OWNER_REVIEW / NOT_EXECUTABLE / NO LIVE AUTHORIZATION
+
+Read with PROGRESS_M3_PHOTO_POLICY_REVIEW_20261207.txt and the same-date
+PROGRESS_M3_DEV_RPC_STORAGE_MANIFEST_20261207.json. Manifest hashes bind bytes;
+no old capsule/pin/claim/result is rewritten. Only offline artifacts prepared.
+
+A. Proposed boundary D1: disabled infrastructure, not a working media service
+Target exactly noura-dev / wuhxwgbhioooibquvbrt, never another project.
+1. Apply progress_media_storage_deny_v01.sql once: two restrictive ALL policies
+   for anon/authenticated scoped only to progress-private; no allow policy.
+2. Apply exact existing progress_media_grants_v01.sql once: two new schemas,
+   four private tables, one explicit index, nine functions (three API wrappers),
+   RLS/ACL, one runtime_config(false) seed. Other three tables stay empty.
+3. Storage API create one STANDARD private empty progress-private bucket,
+   5242880-byte file limit, image/jpeg only, versioning_status=DISABLED.
+   No objects, lifecycle rule, upsert, public conversion or existing bucket reuse.
+Supabase migration-history entries for two SQL applies are expected control data.
+No table Storage DML, overwrite old migration, secret, API setting, deployed
+function, worker, background job, Auth/session or business/photo fixture change.
+No app wiring/gates changed. PostgREST exposure of noura_media_api is DEFERRED;
+SQL creation alone will not make its RPC routes available through PostgREST.
+
+B. Hard predecessors, all unresolved unless backed by fresh evidence
+B1. Owner PH01–PH08 decisions, then offline executor and SQL runtime review.
+    New deny SQL has STATIC review only, not parsed/executed on PostgreSQL.
+    Test restrictive policy behavior for all CRUD/list/sign, broad permissive
+    policies, owner/non-owner/null path, other buckets unchanged, role inheritance,
+    non-owner apply failure, collisions/rollback, concurrent provisioning.
+B2. SDK SR2 real frozen34/schema run PASS with separate reviewed live adapter,
+    actual admin receipts and owner start. Current loopback package cannot run
+    DEV by flipping a flag. Alternative baseline change needs separate approval;
+    this manifest does not authorize that alternative or extra Auth.
+B3. Provision driver ready: connector has no Storage bucket create/update tool.
+    Build/review a fixed-target local server-key Storage API adapter (or separately
+    reviewed manual Dashboard procedure), hidden local secret entry, bounded
+    journal and redaction. Never request/store server keys in chat/Flutter/logs.
+    No such provisioning executor or credential prompt ships in this packet.
+B4. Verify deployed Storage supports explicit DISABLED and read-back. Public
+    master source accepts versioning_status, but is not DEV capability evidence.
+    Missing field/unknown version/migration => STOP; omission is not proof OFF.
+    No silent fallback, dependency upgrade, versioning toggle or bucket update.
+B5. Table policy-owner permission and role graph audited without privilege
+    changes; if postgres cannot CREATE POLICY on managed Storage tables, STOP.
+    Audit PUBLIC/anon/authenticated inherited policies and callable privileged
+    functions; a privileged bypass cannot be cured by a table policy alone.
+B6. A later executable capsule must bind preflight queries, schema/namespace
+    oracles, admin adapter/tool versions and migration names to exact hashes,
+    fixed request slots/budget, new single-use run ID/claim and owner start.
+    They are deliberately unset here; do not invent a run ID or count retries.
+
+C. Fresh preflight for that future run, before ANY mutation
+- Verify worktree/branch/HEAD, empty index, all source+policy/manifest hashes,
+  original runtime/evidence/consumed claims unchanged; writefalse/readfalse/
+  runtime confignull/media gatewaynull. Do not touch Antigravity pinned files.
+- Resolve project ref/name/status/environment and stop on mismatch/non-DEV.
+- Require current exact SDK-approved baseline and exact retained namespace34
+  structural digest/rows (not count alone); photos remain zero if that is the
+  separately accepted baseline. No health/body values or tokens in logs.
+- Capture schema/RPC/ACL/policy/role/default-privilege/exposed-schema baseline;
+  auth schema checks are ADMIN CATALOG only, no user login/session activity.
+  Neither noura_media_api nor noura_media_private may already be listed as
+  exposed (including a wildcard): creating a schema must not implicitly expose
+  its routes. Unknown API config => STOP; do not edit config in D1.
+- Both noura_media schemas and both named deny policies absent; target bucket
+  and all its object/version metadata absent. Collision => STOP, not adopt/reuse.
+- Storage objects/buckets RLS enabled and apply role authorized. Existing policies,
+  role membership, privileged callable functions do not bypass proposed isolation.
+  Never disable RLS/change ownership/revoke global privileges to force success.
+- Capture existing bucket settings/objects/policies by digest for non-target
+  parity. Identify Storage version/capability and explicit versioning read-back.
+- Capture migration list + exact intended migration names and tool semantics;
+  no unknown drift. Expired preflight or operator interleaving => stop/review.
+
+D. One-shot operations and postflight (design; not an executable launcher)
+Reserve/flush exclusive claim and each intent before dispatch; raw child output
+discarded, sanitized receipt only. No automatic retries. SQL apply goes through
+approved migration facility once per artifact; API create once, never upsert.
+After operation1 verify only the two proposed restrictive policies appeared;
+after operation2 verify exact definitions/owners/search_path/ACL/RLS/index and
+config false. Assert service-only function rights and zero client table/schema
+rights; account for inherited PUBLIC/default ACL, not merely explicit grants.
+After operation3 GET exact bucket and admin metadata agree on id/name/type,
+private, 5MiB, JPEG-only, explicit versioning DISABLED, no lifecycle and zero
+objects/current/noncurrent/delete markers. Unsupported check => NOT VERIFIED.
+Final postflight even after failure: project, baseline namespace34/old schema,
+unrelated bucket/policy parity, known new DDL only, normalizer_builds/artifacts/
+read_grants zero, runtime_config exactly singletonfalse, Flutter gate/defaults
+unchanged; migration history matches only confirmed applies. No user RPC/Auth/
+upload/read/fixture probes. Gate remains closed even after D1 PASS.
+Do not report runtime access isolation PASS from catalogs or an empty bucket;
+real JWT/PostgREST and actual byte/Storage denial tests need a later approved run.
+
+E. Failure, ambiguity and rollback
+Each SQL artifact is transactional, not atomic with the other artifact or API.
+On timeout, network loss, collision, unexpected response or postflight mismatch:
+stop all ordinary operations; preserve claim/result/intents; read-only admin
+reconciliation may determine whether mutation committed. Do not resend/create.
+Default rollback is containment: no endpoint/config enable, leave exact partial
+disabled infrastructure, report evidence and ask owner for bounded recovery.
+No DROP CASCADE, policy removal, bucket empty/delete, unrelated migration revert,
+object cleanup or key rotation in this scope. Destructive rollback needs its own
+review, current object/data ownership proof and explicit owner approval.
+
+F. Separate later activation, NOT part of D1 approval
+Build Linux/server codec capsule, immutable upload/read-back, quota/reservation,
+delete/reconciliation/export and deployment/secret/rate-limiter controls; verify
+provider backup/deletion limits. Prepare exact exposed-schema merge preserving
+current API config, endpoint/worker deployment manifest and rollback. Then obtain
+fresh owner approval for live Auth/fixture/media tests and eventually activation.
+Never expose noura_media_private, never grant user RPC/table permissions, never
+ship sb_secret_/service keys to clients. No widening old SQL pins to add missing
+features; new artifacts/capsules and tests are required.
+M3 remains PARTIAL; D1 is not AC-P/S acceptance, native proof or production readiness.

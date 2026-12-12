@@ -1,0 +1,94 @@
+{
+  "status": "READY_FOR_SCOPED_OWNER_APPROVAL_NOT_APPLIED",
+  "owner_apply_approved": false,
+  "date": "2026-12-06",
+  "target": {
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "project_name": "noura-dev",
+    "region": "ap-southeast-1",
+    "last_observed_postgres": "17.11",
+    "metadata_refresh_required": true
+  },
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "steps": [
+    {
+      "order": 1,
+      "tool": "apply_migration",
+      "name": "m3_progress_extension_v1",
+      "file": "supabase/proposals/progress_extension_v01.sql",
+      "sha256": "484c69329bc7cdd77f354ac2734bc37e118956767c8ebcb9cd576c9092ff2c57",
+      "atomicity": "one transaction per file; prior successful files remain"
+    },
+    {
+      "order": 2,
+      "tool": "apply_migration",
+      "name": "m3_progress_foundation_v1",
+      "file": "supabase/proposals/progress_foundation_v01.sql",
+      "sha256": "c3ca21d620e25c077ee8270f78aa92fbac51fdaa1de5192d77457fd95c19407e",
+      "atomicity": "one transaction per file; prior successful files remain"
+    },
+    {
+      "order": 3,
+      "tool": "apply_migration",
+      "name": "m3_progress_api_v1",
+      "file": "supabase/proposals/progress_api_v01.sql",
+      "sha256": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+      "atomicity": "one transaction per file; prior successful files remain"
+    }
+  ],
+  "dependency": {
+    "name": "btree_gist",
+    "schema": "extensions",
+    "version": "1.7",
+    "must_be_available_and_not_installed": true
+  },
+  "postflight": {
+    "file": "supabase/proposals/progress_api_postflight_v01.sql",
+    "sha256": "2229d0f643862242e3c359583765932e1fd5eecdf1fdfd0a2976e22e95ca932f",
+    "expected_fixture": "docs/m3/fixtures/progress_api_schema_v01.json",
+    "expected_fixture_sha256": "7c8cfcf98e9e108f238530c02f7098f34d7d89af69f5ee6b4e319280edd0ea4a",
+    "expected_counts": {
+      "private_tables": 6,
+      "rls_tables": 6,
+      "private_policies": 0,
+      "columns": 57,
+      "constraints": 54,
+      "indexes": 17,
+      "functions": 21,
+      "public_invokers": 5,
+      "private_definers": 1,
+      "authenticated_executable_capabilities": 6,
+      "anon_executable_capabilities": 0
+    }
+  },
+  "conditional_failure_closure": {
+    "file": "supabase/proposals/progress_api_disable_v01.sql",
+    "sha256": "e4dd13a5255c9f2b2b2683a30cfe627ade15b5ff22dc49e2cd63043c9deaf14f",
+    "scope": "Only when this owned API succeeded but unsafe postflight requires closing its six new authenticated capabilities; preserve all data and existing capabilities. Unclear provenance: stop and ask."
+  },
+  "backend_authorization_scope": "All authenticated registered users with eligible live session and complete profile; owner scoped; NOT an A/B allowlist. Closed Flutter gate is not backend authorization.",
+  "prohibited_in_this_apply": [
+    "production",
+    "Storage provisioning or bytes",
+    "account creation/reset or settings",
+    "seed/test preview/execute requests",
+    "profile/Nutrition/Workout mutation",
+    "device/install/backup operations",
+    "app gate/route/provider activation",
+    "drop/reset/history repair",
+    "dependency upgrades",
+    "Git commit/push"
+  ],
+  "transport_ambiguity": "UNKNOWN: inspect real migration history and owned object hashes before any retry; never blind replay.",
+  "source_contract": "docs/m3/PROGRESS_M3_API_CONTRACT_V01_20261206.md",
+  "scope_proposal": "docs/m3/PROGRESS_M3_DEV_APPLY_PROPOSAL_20261206.txt",
+  "local_validation": {
+    "passed": 130,
+    "postgres": "17.12",
+    "synthetic_auth_only": true,
+    "cluster_stopped": true,
+    "run_result_sha256": "7ff588b73cd4390c346565b18e92af3242662cedbe90d0ae25fa8f1f7e4696c4"
+  }
+}

@@ -1,0 +1,88 @@
+NOURA M3 — MEDIA PRODUCT INTEGRATION CONTRACT — 09/12/2026
+IMPLEMENTED/TESTED OFFLINE; NOT LIVE AUTHORITY OR ANDROID ACCEPTANCE.
+
+APPROVED RULES RETAINED
+PH01–PH08 owner approval is recorded in PHOTO_D1_OWNER_APPROVAL_20261207;
+do not relabel the older proposed-policy document as a new approval. Preserve
+one editable metric/account/day, inclusive nonoverlap phases, server normalization,
+3photo slots/account/logical date,15minute reservations, immutable private JPEG,
+per-request Auth/owner/session checks,<=60s grant/no-store/no direct Storage URL,
+pending/confirmation/idempotency and proof before physical-deletion completion.
+
+ANDROID SDK COMPOSITION — NOT SELECTED BY DEFAULT
+ProgressPrivateMediaRuntime composes existing SDK credentials, grant source,
+native grant HTTP, media transport and native image HTTP. Factory fromSdk rejects
+Web/non-Android and invalid fixed-project config before native port construction.
+No constructor request, login/getUser/refresh or server key in Flutter. Dispose
+cancels both grant and image operations. The caller first locks/disposes its media
+controller to revoke already-returned frames; runtime disposal alone cannot erase
+bytes already handed to another owner. No all-VM-copy erasure claim.
+Default app gateway remains null. Grant mint is metadata write and is NOT covered
+by old SR2 read authority. Selecting this runtime requires future reviewed host
+composition, backend activation and separately authorized live media scope.
+
+APP COMPARISON BINDING — INSTALLED, NO NEW I/O
+ProgressPage now watches progressComparisonMediaBindingProvider. Existing page
+widgets/layout remain; no Antigravity UI rewritten. Successful explicit image
+selection synchronizes exact photo dates/IDs/versions into the existing metric
+comparison and M3 Review source, using the same tracked snapshot and scope.
+A metric-date change revokes the prior image frames immediately without fetching
+replacement images. Reload/session/profile ownership stays with the existing
+host binding. New/same-owner replacement sessions cannot reuse old provenance.
+Pending photo selection owns the exact Progress state/binding at its start; later
+metric selection/form preparation wins. Late images cannot overwrite a new date
+selection or discard a local/server-confirmation preview. Failed image attempts
+do not create a new successful comparison. The last completed comparison remains
+the comparison until an explicit successful replacement; no nearest-date filling.
+Old Page bytes are backed up in the external evidence directory. Historical pins
+remain unchanged; this is an intentional NEW Page baseline, not old-pin parity.
+Use ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_CURRENT_TASK_20261209.txt for manual relay.
+
+BACKEND JOB SQL — NEW PROPOSAL, OUTSIDE D1
+progress_photo_upload_intents.sql adds one private RLS table and service-only
+invoker wrappers over narrow definer helpers with empty search_path. No existing
+function/table/policy definition changes, no API exposure/runtime enabling or
+Storage operation. An owner advisory lock precedes existing actor/profile/photo
+locks so competing reservation counts cannot exceed3. Current stored preference
+and timezone must match; logical date stays the explicitly supplied valid date,
+not EXIF/device UTC. No new future-date restriction is silently introduced.
+Reservation replay preserves original expiry and target; changed binding rejects.
+Expired/failed/unknown/delete-pending slots remain occupied unless physical absence
+is verified; existing failed/deleted rows without evidence are counted safely.
+No absence verifier populates absence_verified_at in production in this slice.
+The one test that sets it directly is synthetic catalog-predicate verification,
+not proof of Storage erasure or an implementation of cleanup.
+
+Begin uses photo CAS reserved vN -> processing vN+1, replay without extra increment.
+Claim commits normalizer build/policy/hash/size/dimensions and immutable intent ID
+BEFORE Storage dispatch. Exact replay returns dispatchAllowed=false; changed target
+rejects. Losing the claim reply does not grant resend. Actor expiry is rechecked
+after real lock waits and after writes, rolling back an expired intent atomically.
+New publish wrapper requires exact committed intent, then delegates to unchanged
+publisher for live actor/build and processing->ready CAS/idempotent replay.
+No PUBLIC/anon/authenticated RPC execution or service-role direct job DML granted.
+
+SERVER PORTS — EXPLICIT INJECTION, NO DEPLOYMENT
+progress_media_artifact_ports.mjs supplies job reserve/begin/claim RPC transport,
+immutable upload, full readback and intent-bound publication. All targets fixed
+to noura-dev/progress-private; only server apikey, never secret-as-JWT/client key.
+Require trusted already-verified principal and durable claim port. No default
+in-memory admission or public upload handler. New module never reads env/keys,
+starts a listener, creates a bucket, signs a URL, deletes objects or retries.
+Actual pinned Python worker is still the authoritative decoder/metadata stripper.
+Node adds bounded baseline JPEG framing/metadata/dimension/hash checks as defense
+in depth. Verify full readback before minting an opaque, expiring, single-use
+publication witness. Recheck target and exact SQL receipt. Unknown upload keeps
+job/slot pending; recovery reads only, no re-upload. Unknown publish consumes the
+witness; new readback can reconcile same-descriptor idempotent SQL publication.
+15s bounded operations/cancellation; readback+publication witness budget cannot
+be renewed. Future HTTP host must also enforce whole-request budget/rate limits.
+
+LIVE/PRODUCT LIMITS
+New SQL is NOT in the frozen D1 manifest/catalog oracle: never append/apply it
+under the old D1 grant or rewrite old pins. D1 has not succeeded. This slice does
+not deploy endpoints, expose schemas, enable builds, upload fixtures or authorize
+Auth. Windows normalizer evidence is not a reviewed Linux/Edge deployment build.
+Native image input/upload UI, confirmation UI mounting, deployment/worker hosting,
+physical delete/absence verification, retention purge/24h monitoring and exact APK
+privacy/durability tests remain. M3 stays PARTIAL; mock/localPG/Web are not acceptance.

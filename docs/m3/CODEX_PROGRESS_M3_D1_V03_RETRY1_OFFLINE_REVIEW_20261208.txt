@@ -1,0 +1,21 @@
+D1v03 RETRY1 OFFLINE REVIEW — 08/12/2026
+Bounded Codex source/self-review; no independent agent verdict claimed.
+New attempt21603107-62ab-4459-9e20-cc7f8b44e33f; owner authorized prepare/start
+same scope after keys prepared/M2 idle. New package/authority/claim; no old reuse.
+Mechanical diff reviewed: new module/package/transport/test bindings and read-only
+predecessor proof validation only. Mutation/observer/seal/privacy/clock behavior,
+SQL bytes/names,20slots/bucket body and5minute freshness are unchanged.
+721 frozen sources +27 old-run files hash-verified. Old manifest/receipts untouched.
+No new P1/P2 found within this bounded offline review. Managed declaration remains
+candidate; nativefalse/versionunknown unchanged, actual DDL not yet proven.
+29/29 Python +8/8 localPG PASS. Full Flutter1405PASS/25SKIP;
+format290/0/analyze0/WebPASS. Loopback/synthetic positiveflow, real localPG negative
+recorder, no hosted policy hook claimed. No Dart/business/SQL changes.
+Default begin/worker denies without fresh new permit. Real permit only issued
+under current explicit owner start, <=30minutes. Source/Git/freshness/manual
+source review/config/namespace checks still required; gate remains closed.
+PRE source inventory may reuse the prior bound manual source review ONLY when
+fresh complete inventory +invariant hashes match every pinned identity/body;
+new receipt is separately reviewed/bound. Any source drift requires full review
+or STOP, never historical capability as fresh permission. Unknown/stale=>STOP
+and postflight, no retry or metadata-refresh outside20slots.

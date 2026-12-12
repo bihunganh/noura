@@ -1,0 +1,52 @@
+NOURA M3 — BOUNDED AUTHOR REVIEW — 10/12/2026
+PASS_BOUNDED_LOCAL; NOT LIVE-START READY; NOT ANDROID ACCEPTED.
+
+Reviewer Codex is author/operator of the new composition/P2 fixes, not an
+independent re-reviewer. External review hashes/CSV copies were checked before
+fixing both reported P2s. Before-fix regressions really failed, after-fix and
+final full-source checks passed. No reviewer/source identity is fabricated.
+
+Reviewed concrete execution paths
+- App confirmed upload: _acceptCalendar validates final calendar, timer is
+  stopped before SDK handoff. Token/scope/snapshot/disposal checks remain after
+  await. New fake-time cases cover all3upload outcomes, A->B/same-owner new
+  session and pre-confirm expiry. Existing draft/date/reload guards retained.
+- Delete-status: private transaction returns exactly1scalar; SQL NULL preserved
+  only for JSONB APIs. Actual handler returns unresolved/false/no version, not
+  completed. Invalid deleted proof/query/shape/row counts fail; exactly one lookup
+  and no erasure mutation. Actual local PG also exercises nullable SQL return.
+- Bridge: fixed13signatures, no client identifiers/SQL; typed bind values and
+  role/search_path/timeouts per transaction. commit-before-response; abort/error/
+  unknown destroys once, late connection cleaned. No retry or schema exposure.
+  Auth/storage forwarding fixed origin/paths, no arbitrary server-key egress.
+- Service: existing fenced upload and read/grant final actor checks reused.
+  Physical erasure not exposed to HTTP. Mandatory provider proof and worker
+  admission cannot be replaced by client body or permissive defaults. Worker
+  whole budget includes admission, late permit cleanup and cancel/gate checks.
+- Local SQL flow: lost upload ACK does NOT settle writer; original-ID readback
+  can publish but physical delete still waits for writer settlement. Lost
+  DELETE reply can finish only via exact absence proof, never another DELETE.
+  Auth/Storage proofs here are synthetic/RAM and cannot qualify hosted erasure.
+- Android: prepared provider owned-runtime/sameSDK fixedorigin checks; every
+  production gate closed before config/source initialization. No ordinary app
+  main/router/Gradle/native change. Existing isolated headless APK is not UI QA.
+- Review: existing saved snapshot projection reused; endpoint null/empty pair
+  and immutable owner/range/revision lease preserved. No raw-media export or
+  Nutrition/Workout atomicity promise added.
+
+Verification: Node334PASS; new localPG24checksPASS; Flutter1674PASS/25SKIP;
+format343/0changed,analyze0,WebbuildPASS with retained warnings; same1408inputs.
+Old1397inputs preserved plus one authorized4line controller delta. Historical
+pins/receipts/claims/D2outcomes untouched; branch/HEAD/index unchanged. Four
+new-harness failures and initial import/P2 failures retained, not promoted.
+
+Open integration findings (P1 still open)
+Real host/OS/fixed routing, production TLS driver authority, shared ingress/
+admission, trusted provider contract and worker job source are NOT implemented
+or verified on a selected host by these factories. Windows pinned codec is not
+an Edge artifact. No entrypoint/secrets/deployment/role upgrade is implicitly
+authorized. No UI APK build/install/QA, realJWT/provider/network or gate opening.
+Candidate manifest explicitly records missing package/version/entry/SHA and
+permissions. Continue via smallest reviewed post-D2 package after host choice,
+never replay D2 or add another audit/queue/coordinator framework.
+M3/AC-P1/P2/P3/S remain unaccepted;10/12 HIGH RISK,15/12 unchanged.

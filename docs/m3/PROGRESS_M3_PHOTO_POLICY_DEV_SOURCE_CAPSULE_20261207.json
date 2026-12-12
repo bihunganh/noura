@@ -1,0 +1,47 @@
+{
+  "kind": "NOURA_M3_PHOTO_POLICY_DEV_MANIFEST_OFFLINE_CAPSULE_V1",
+  "workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "status": "PENDING_OWNER_REVIEW_NOT_EXECUTABLE",
+  "Flutter_write_gate": false,
+  "DEV_Auth_SQL_Storage_execution_permitted": false,
+  "M3": "PARTIAL",
+  "existing_implementation_edits": 0,
+  "old_sources_preserved": 627,
+  "old_pin_files_sha256": {
+    "docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_FIX_SOURCE_PINS_20261207.json": "5b3f35ee937f86a297e8a20aefd8a4ec1bc7405ac9acd6393c3959ed1c144596",
+    "docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_SOURCE_PINS_20261207.json": "c65b05731d4b8f929c35df239a7eded3cbd348b624283407c08002ba0aace025",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_SOURCE_PINS_20261207.json": "d9fe894a3d6e53913f891d8f24a17e1905d92ac2d17f3b42c9cd16d865f78293",
+    "docs/m3/PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json": "5e8ea3a75ca8aa2b6e0d3fcf29929b374b42f88bfe052ee3dbfa09005dff1024",
+    "docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json": "4cb677a4236b120076384dfa70d7d4a5c8e9b7ea5d891bc35937e4591aa11ca3"
+  },
+  "before_snapshot_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-photo-policy-dev-manifest-v1\\before.json",
+  "before_snapshot_sha256": "6ae6f8c16f19dd004965260025ba38c53066d2706d9b156232b4ccddb8ef4103",
+  "prior_capsule_sha256": "8a111fd6c18cd12b261dbe896fd3eb15fa5fdbc23cbe67fa8a0aaf012cfc8f70",
+  "source_sha256": {
+    "docs/m3/PROGRESS_M3_PHOTO_POLICY_REVIEW_20261207.txt": "bb12f51258cea4480c728a25f1934a6cd67afe1f8b4c8b7f24850123be305461",
+    "docs/m3/PROGRESS_M3_DEV_RPC_STORAGE_RUNBOOK_20261207.txt": "ee85d7175cf10d094b7348f8e257f91785b8387d27f2d3f065fec3f5bb955968",
+    "docs/m3/PROGRESS_M3_DEV_RPC_STORAGE_MANIFEST_20261207.json": "913760d26517576f98b82555588163fef960dfbabed3a54af7ffdb089ab5ee3e",
+    "supabase/proposals/progress_media_storage_deny_v01.sql": "564fb71f79514acccf60f336141e57a7ec5a793eb3ff81b95aafe9e87a970397",
+    "docs/m3/CODEX_PROGRESS_M3_PHOTO_POLICY_DEV_MANIFEST_REVIEW_20261207.txt": "0eb97ef51a6c0f65d4fa56f10d69a60585d896f669de410188fadc296cc460d4"
+  },
+  "operational_docs_after_sha256": {
+    "docs/STATUS.md": "ab31369f9d87c726a0700cf0b5c3e884dc7697ffa2af15ee517cb8936248c915",
+    "docs/PLAN.md": "a54e7c39d050ee1f2fb5b2c76f55b4482fcff257996018599ba1c91442efe398",
+    "docs/DECISIONS.md": "d4423173d99702ba3987b1fbf806ea10f56eab58211b432a37143b07638808a9",
+    "docs/AI_PROJECT_BOARD.json": "337000006d09030f82813ab9f9002c12d1a1e97aec3ba6a2e6cae03045fb973b"
+  },
+  "validation_script_sha256": "e4b09a2925b2d573857e9f53405a562ba48df8c3143c6905aba5c1473838c5d8",
+  "validation_result_sha256": "75cbec03f80bb0685163a7ee4ea3e27178497523a01d30f0b4a157ced40be1ce",
+  "sql_candidate_runtime_verified": false,
+  "new_files": [
+    "docs/m3/PROGRESS_M3_PHOTO_POLICY_REVIEW_20261207.txt",
+    "docs/m3/PROGRESS_M3_DEV_RPC_STORAGE_RUNBOOK_20261207.txt",
+    "docs/m3/PROGRESS_M3_DEV_RPC_STORAGE_MANIFEST_20261207.json",
+    "supabase/proposals/progress_media_storage_deny_v01.sql",
+    "docs/m3/CODEX_PROGRESS_M3_PHOTO_POLICY_DEV_MANIFEST_REVIEW_20261207.txt",
+    "docs/m3/PROGRESS_M3_PHOTO_POLICY_DEV_SOURCE_CAPSULE_20261207.json",
+    "docs/m3/CODEX_PROGRESS_M3_PHOTO_POLICY_DEV_MANIFEST_REVIEW_20261207.receipt.json"
+  ]
+}

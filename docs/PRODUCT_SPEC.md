@@ -1,5 +1,20 @@
 # Đặc tả sản phẩm NOURA — bản cốt lõi hiện hành
 
+## Ưu tiên app15/12 — quyết định08/12/2026
+
+[Kế hoạch mới](DELIVERY_PLAN_20261215.md) thay giả định tháng02. Điểm nhấn:
+Review liên kết ăn uống, thành tích tập, metrics và ảnh cùng phase; AI giải thích
+trên dữ liệu thật, báo thiếu. Ưu tiên voice giảm thao tác nhưng phải đo mới được
+tuyên bố nhanh hơn. Đây là yêu cầu PLANNED, chưa phải implementation/nghiệm thu.
+
+Voice đầu: thu tiếng Việt → transcript sửa được → trích ý định → backend chọn
+một món được phép + gram/ngày/bữa → preview → sửa/xác nhận/hủy → ACT chung/receipt.
+Thiếu/mơ hồ/sống-chín/ngoài catalog phải hỏi/chọn; không bịa lượng/nguồn/calories
+hoặc publish món. Provider và audio-retention cần chốt trước runtime; không key
+client/log hay raw audio trong receipt. Mic/lỗi mạng/quota có fallback nhập tay.
+AC-V1–V3 bổ sung, không thay AC-A3/P3. Nhiều món, voice Workout/metrics không là
+lát voice đầu; ảnh món ăn không là cam kết15/12, khác ảnh Progress bắt buộc.
+
 ## Quyền điều hành và mục tiêu
 
 Phạm vi theo quyết định chủ dự án ngày 29/11/2026 và đối chiếu đề cương tại
@@ -48,10 +63,13 @@ ghi tay vẫn dùng được. Không tự gửi lại thao tác có kết quả 
 Giữ nguyên deterministic calculations, snapshot/provenance/review, RLS,
 storage private mặc định, URL ký có hạn, quyền xem/xuất/xóa theo phạm vi công bố,
 xác nhận thao tác và kiểm thử hai tài khoản. Không đưa private key vào client.
-Q3 đã chốt: app chính theo Supabase, ngày local hôm nay tới 365 ngày trước,
+Q3 Nutrition đã chốt: app chính theo Supabase, ngày local hôm nay tới 365 ngày trước,
 server giữ UTC envelope; lịch sử dùng snapshot, sửa món/lượng tạo snapshot mới
 từ nguồn đang chọn. Pilot SQLite giữ hợp đồng riêng. Chức năng sửa/xóa khi đưa
 ra UI phải giữ quy tắc đã duyệt; không hạ gate an toàn để rút ngắn scope.
+M3 không tự kế thừa cửa sổ365ngày. Đọc approval/contract M3 mới nhất;
+[draft06/12](m3/PROGRESS_M3_CONTRACT_DRAFT_20261206.md) là checkpoint cũ,
+không đưa rule đã duyệt sau đó về trạng thái chưa chốt.
 
 Không đặt mốc 100 món làm điều kiện phát triển/demo module khác. Canonical40
 reviewed/unpublished giữ nguyên. Owner đã duyệt riêng sáu món gram-only trên
@@ -81,8 +99,8 @@ cương được duyệt. Không chuyển Workout, Progress hoặc AI thành hư
 Luồng tích hợp có đủ ba miền dữ liệu và ảnh đúng phase, số liệu tái hiện được,
 AI giải thích cùng số liệu và thao tác chỉ xảy ra sau xác nhận; bộ ca an toàn
 không có truy cập chéo/ghi trước xác nhận. Android cần nghiệm thu bản cụ thể
-có provenance build. Usability/hiệu năng phải đo và báo cả hạn chế; hạn khoảng
-tháng 2/2027 chưa có ngày cụ thể. Không coi build Web hay số lượng test là hoàn
+có provenance build. Usability/hiệu năng phải đo và báo cả hạn chế; hạn app
+15/12/2026, sau đó tập trung quyển; ngày bảo vệ cụ thể chưa rõ. Không coi build Web hay số lượng test là hoàn
 thành sản phẩm. Cập nhật phạm vi này chỉ sửa tài liệu, không cấp thêm quyền
 runtime, database, catalog, dependency hay phát hành.
 

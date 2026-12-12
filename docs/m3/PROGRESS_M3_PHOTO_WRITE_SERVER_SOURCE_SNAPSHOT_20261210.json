@@ -1,0 +1,21 @@
+{
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "source_sha256": {
+    "supabase/proposals/progress_photo_write_server.mjs": "fb6fd54cb82d648a80903fd26a3e153c1f35fdbf17b242e79e513ec21908df6a",
+    "tools/progress_runtime/test_progress_photo_write_server.mjs": "d0750c10b98cd893da5c79138c989aeaa410b28c1c6a2c529690466771ff964b"
+  },
+  "all_old_inputs_unchanged": 1317,
+  "historical_pins_receipts_claims_unchanged": true,
+  "read_only_UI_pins_unchanged": 47,
+  "UI_concurrent_outputs_not_owned_or_reviewed": [
+    "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart",
+    "test/features/progress/progress_photo_deletion_section_test.dart",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.receipt.json"
+  ],
+  "no_existing_source_transition": true,
+  "backend_validation_manifest": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-write-server-offline\\backend-validation-source.json",
+  "backend_validation_manifest_sha256": "18738913264b50a2686e86a16b013b0d7aafe562560c649617c1b62cdbcdf6a1"
+}

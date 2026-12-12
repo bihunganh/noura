@@ -1,0 +1,56 @@
+NOURA — D2 OFFLINE AUTHOR REVIEW — 10/12/2026
+VERDICT: SCOPE/PAYLOAD REVIEW READY; NOT LIVE-START READY.
+Codex authored/reviewed this preparation; no independent reviewer/subagent or
+DB/hosted/native acceptance claimed. No old D1 package/controller modified.
+
+Concrete changes
+Six immutable SQL proposals assembled into1new guarded transaction,27function
+body fingerprints. Transaction wrappers removed only for known SHA-checked
+sources, not general SQL text. New catalog projection extends oldread-onlyaudit
+with source hashes and explicit RLS/count visibility; masked zeros are NULL/
+unverified. Closed postguard requires1falseconfig,6emptytables,RLS7tables,
+no clientfunction EXECUTE,old unfenced service claims revoked,still no bucket.
+This is SQL transaction scope, not proof of provider migration-history atomicity.
+
+Review of sources / authorizations
+Source mismatch,unreviewed boundary,unknown slot or invalid generated artifact
+blocks. Scoped MCP argument shapes match available tool declarations without
+calling them. Fixed14slots,only APPLY_BUNDLE and BUCKET_CREATE mutations. No
+Auth/image/fixture/runtime/host/worker/APIexposure or role/token elevation.
+Reuse existing executor guard as AST literal and old HTTPS observers; no old
+live Wire/controller replay. Thin adapter requires caller-owned D2 admission
+and durable intent recording before connect; exact host/method/path/body,realTLS
+hostname/certificate/443/<=15stimeout/no tunnel,strict distinct key header kinds.
+No key prompt/socket at import/check. Same-response error projection preserves
+actual HTTP400 and old rejected verdict; only NEW exact NoSuchBucket404 can be
+a missing-bucket prerequisite, never authorization or key-validity proof.
+
+25offline tests pass (16package+9binding). They exercise source/boundary drift,
+noauthority defaults,exact scope/argument shapes,RLSvisibility clauses,slot replay
+denied by mandatory recorder,wrong key kind/header destination,real existing
+observer/parser on NEW synthetic400response with no rawbody retention. No old
+discarded body reconstructed. All tests run without any DEV/DB/Storage operation.
+Initial boundary tests caught overlapping delimiter count and missing marker;
+fixed before final freeze. Both failed logs retained, not relabeledPASS.
+
+Limits that BLOCK START (not hidden under test PASS)
+Composed SQL guard/postguard/audit NOT parsed/applied/tested by a DB in this
+slice; guard_DB_tested=false. Old53localPG checks are historical per-source
+evidence only, not proof of this bundle. Migration executor/token permission
+not pre-proven. Tool declarations do not establish current connection/grants.
+Scope review is NOT start approval. New D2 owner grant/claim and concrete
+private input/admission/recorder binding remain absent. No live launcher shipped;
+old private channel cannot be reused by bypassing its oldmanifest checks.
+Minimal next offline task is binding/review of these existing mechanisms for
+the unchanged14slotpacket; do it before requesting keys or a start approval.
+No new control framework or blind repeated input attempt is warranted.
+
+Live eventual postflight must prove readable counts,exactcatalog/27bodyhashes,
+1newmigrationhistory+oldhistorypreserved,bucketprivateSTANDARD/DISABLED/empty,
+oldnamespace34/configunchanged. Unknown/masked/timeout is UNVERIFIED. Consumed
+claim never replayed,never rollbackDROP/dataerase/autorunmorecalls. Each proposed
+slot consumes an invocation,not a claim about provider-internal HTTP requests.
+
+Gates stay closed. M3 PARTIAL;10/12 HIGH RISK; realhost/admission/provider/worker,
+targetOScodec and exact Android save/reopen/privacy/TTL/erase acceptance remain.
+See RUNBOOK/manifest/SOURCE_PINS/preparation results and receipt.

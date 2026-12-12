@@ -1,0 +1,147 @@
+{
+  "status": "STOPPED_NOT_PASS_SDK_READ_ADMIN_POSTFLIGHT_EXACT34_UNCHANGED",
+  "run_id": "30725eab-cf53-4774-ba5e-ad0cd7cb3afb",
+  "source_pin_count": 246,
+  "wrapper_sha256": "18942af9d94fbce7a72bfced0901858302731e35b2c2f19e80ae541959fe9034",
+  "run_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-sdk-read-live\\30725eab-cf53-4774-ba5e-ad0cd7cb3afb",
+  "run_files_sha256": {
+    "claim.json": "1255c9876a423b79a36b98d977ce23d38726e50344c340c4effa698afc4332cb",
+    "launcher-status.json": "1c474213e0c33d261cc7b7d0f2c6ce54490bc5fa12a90b962df40d271b1aaa56",
+    "result.json": "0057bdb8fd2d311a73e9b365ecaf3db57c05bb8d8c68d1fc0b9405d7e27a2445",
+    "started.json": "8777346bc3fd0f5bda03c4226976d3b0472b51a930fa4cf6768e00859d4569aa"
+  },
+  "preflight_sha256": "454da35653fee74fd9490e21baa9162f55ffe56214ff753ff5311ae1d25fde85",
+  "postflight_sha256": "aef77a9079a3d786eea946d659e28ee7f1770a0446f44a6260512fa77fbafb4b",
+  "postflight_observed_at": "2026-12-07T04:34:53.290227+00:00",
+  "pre_post_namespace_unchanged": true,
+  "rows": 34,
+  "request_trace": [
+    {
+      "request_id": "SRQ01",
+      "actor": "A",
+      "channel": "auth",
+      "http_status": 200,
+      "binding": "VERIFIED"
+    },
+    {
+      "request_id": "SRQ02",
+      "actor": "A",
+      "channel": "auth",
+      "http_status": 200,
+      "binding": "VERIFIED"
+    },
+    {
+      "request_id": "SRQ03",
+      "actor": "B",
+      "channel": "auth",
+      "http_status": 200,
+      "binding": "VERIFIED"
+    },
+    {
+      "request_id": "SRQ04",
+      "actor": "B",
+      "channel": "auth",
+      "http_status": 200,
+      "binding": "VERIFIED"
+    },
+    {
+      "request_id": "SRQ05",
+      "actor": "A",
+      "channel": "postgrest",
+      "http_status": 200,
+      "binding": "NONE"
+    },
+    {
+      "request_id": "SRQ17",
+      "actor": "A",
+      "channel": "auth",
+      "http_status": 204,
+      "binding": "VERIFIED"
+    },
+    {
+      "request_id": "SRQ18",
+      "actor": "B",
+      "channel": "auth",
+      "http_status": 204,
+      "binding": "VERIFIED"
+    }
+  ],
+  "raw_cases": {
+    "SR01": "PASS",
+    "SR02": "NOT_RUN",
+    "SR03": "NOT_RUN",
+    "SR04": "NOT_RUN",
+    "SR05": "NOT_RUN",
+    "SR06": "NOT_RUN",
+    "SR07": "NOT_RUN",
+    "SR08": "NOT_RUN"
+  },
+  "assessed_cases": [
+    {
+      "id": "SR01",
+      "status": "PASS",
+      "raw_status": "PASS"
+    },
+    {
+      "id": "SR02",
+      "status": "FAIL",
+      "raw_status": "NOT_RUN",
+      "failure_class": "HTTP200_CONTEXT_NOT_SDK_VALIDATED",
+      "detail": "Execution/verification incomplete; does not prove backend defect, credential error or network failure"
+    },
+    {
+      "id": "SR03",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR04",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR05",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR06",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR07",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    },
+    {
+      "id": "SR08",
+      "status": "NOT_RUN",
+      "raw_status": "NOT_RUN"
+    }
+  ],
+  "cleanup": {
+    "A": "LOCAL_REQUEST_ACCEPTED_NOT_REVOKE_PROOF",
+    "B": "LOCAL_REQUEST_ACCEPTED_NOT_REVOKE_PROOF"
+  },
+  "SDK_cause": "NOT_ESTABLISHED",
+  "new_Auth_retry_authorized": false,
+  "native_operations": 0,
+  "fixture_writes": 0,
+  "Storage_operations": 0,
+  "flutter_write_gate": false,
+  "old_expired_attempt_retired": false,
+  "M3": "PARTIAL",
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_SDK_READ_RESULT_20261207.txt": "4cdec7567487145a0774438ad22fbe6ef51681e6d5c9ce3fb14b2b4b262ac5cb",
+    "docs/m3/PROGRESS_M3_SDK_READ_RESULTS_20261207.json": "3ed1ed7324dd5783ed14e8eed2ec5d51f37ff7b6cae7220734b038f398a15a75"
+  },
+  "external_admin_evidence_sha256": {
+    "clock-probe.json": "74922a2290fd37826e73aba6da35abcf6e74ff301d21692fcb5ae5a16f19ec3e",
+    "postflight.json": "aef77a9079a3d786eea946d659e28ee7f1770a0446f44a6260512fa77fbafb4b",
+    "project-result.json": "6ab14d9c150d6bfdb78a369d48947ed26339711d8e62c1de2205f8187c809e19",
+    "run-files-preserved.json": "048e24e2f7522fc17987da7cb80c343c6f54d8a04a6dabaeb04a949537d8cd7c",
+    "sql-result.json": "90a8beab114e5e6380a140f3bc67012560c4958a90644bdcd21f74d7a8c6afe7"
+  },
+  "receipt_self_excluded": true
+}

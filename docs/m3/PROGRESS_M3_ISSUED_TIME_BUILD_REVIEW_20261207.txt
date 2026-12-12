@@ -1,0 +1,137 @@
+NOURA M3 - issued-time B1 offline build / author review - 2026-12-07
+Verdict: PASS_B1_OFFLINE_ONLY / LIVE_CLOSED / M3 PARTIAL.
+This is author self-review, not independent review or live SDK/native acceptance.
+
+Authority / repository / preservation
+Owner approved building and reviewing the separate offline runner according to
+the new manifest, with no Auth/DEV measurement/settings/fixture/Storage actions.
+Separate BUILD_APPROVAL records that B1 decision; the older proposal/manifest
+and its historical awaiting-approval flags are not rewritten. B2 remains closed.
+Repo C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2,
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, empty index. Inherited changes
+retained. Before status-doc updates, all880 baseline tracked/untracked files
+matched their initial bytes. No commit/push, tool/dependency/Android upgrade.
+Build capsule pins311 sources,92 prior external evidence files and3 toolchain
+files; all MATCH. Includes old301/295/283/271/262/246 sources, consumed claims,
+raw results, clock brackets, original analysis/test evidence and source packets.
+No consumed capsule, activation, claim, old result or ledger is edited.
+
+Implementation
+1. progress_issued_time_observation.dart: separate RAM-only observer, default
+native DateTime.now().toUtc() hook records and returns that same unadjusted value.
+I=issued, U=until, O=post-decode observer, G=exact SDK return, T0=pre-dispatch.
+Only signed integer differences, monotonic/bracket durations, bounded callback
+count and fixed enums/flags are serialized. No absolute UTC/counter endpoints,
+response/body hash, owner/nonce/token/session, error/stack or credential output.
+Missing/multiple/wrong-order hook or invalid frame binding means null fields.
+Signed bound +/-86400000000us, monotonic bound0..120000000us, count0..16; overflow
+or accepted-future inconsistency clears numeric fields. No zero fabrication.
+Late hook callbacks cannot alter the returned report. Retained time references
+are cleared after finish; secure RAM zeroization is not claimed.
+
+2. progress_issued_time_runner.dart: only synthetic credential + literal-loopback
+constructor can run in B1. The existing frozen SDK testing constructor has no
+mutation flag and runs unchanged RPC/context/dispose/lease validation. Exactly
+four reserved slots at most: A login, A getUser/UID bind, context, own verified
+local logout. A/B UIDs stay the approved M2 pair, but B has no request/credentials.
+Foreign origins, localhost DNS, changed queries/body/header/key/bearer, B alias,
+refresh/retry, other RPC/write/Storage, redirect/proxy/cert-bypass paths denied.
+Body validation ACK precedes dispatch. Complete response vs unknown transport
+is explicit; an unknown dispatched request blocks all further requests/cleanup.
+Known context rejection may use only the reserved own-A logout. A replacement
+unverified session/token cannot be logged out.204 is request acceptance only.
+Source clock is not wrapped; only the gateway context clock hook is instrumented.
+Observer read failure is observerUnavailable, independent of SDK acceptance.
+Returned trace is a deep snapshot; later producer mutations cannot rewrite it.
+
+3. issued_time_runner.py: strict independent JSON/result/trace/timing validator,
+duplicate-key/field/enum/type/range/equation/binding/cleanup checks. The synthetic
+controller journals exclusive reserve -> dispatch ACK -> reply in five steps:
+PROJECT_PRE / EXACT34_PRE / APP_OFFLINE / EXACT34_POST / PROJECT_POST. It has no
+MCP/network connector, real Auth input or live ID. Its TEMP claim is explicitly
+SYNTHETIC/run_id=null and cannot reuse the old live roots. Frozen exact34/schema/
+ACL/account/freshness/Storage0 oracles remain unchanged; all admin payloads in
+these tests are synthetic, not fresh DEV evidence. Unknown replies stop further
+actions; a known valid SDK rejection can reach the reserved postflight model.
+The offline launcher uses pinned existing Flutter, sanitized Windows bootstrap
+environment, closed stdin and discarded child stdout/stderr. Only its exclusive
+TEMP result is parsed. Actual Dart receipt then traverses the real synthetic
+controller/oracle with four fake admin replies. This complete local chain PASS.
+
+4. issued_time_offline_checks.py: all inherited tests run with locked TEMP-only
+preparation models for consumed capsules, including latest adapter295. Actual
+capsule flags/claims remain unchanged. Literal-loopback socket/DNS fencing is
+inherited. Empty Windows Git config values survive unittest environment mocks
+through an explicit exact environment for Git read checks; no config is removed
+and no branch/HEAD/index check bypassed. All real pins verified before/after.
+
+Sealed watchdogs and limits
+Request/connection15s, source readiness2s, App core90s/all requests120s; controller
+reserve15s/reply15s (offline App150s), total180s; parent offline child150s.
+Watchdog/unknown failure grants no retry or extra call. This does not certify
+Windows descendant-process termination after a parent bootstrap timeout.
+Observer buffers at most4259840bytes. The unchanged SDK parses its response
+before its own existing size check; no new global SDK memory-bound proof.
+Instrumented timings add overhead and are not calibrated clock accuracy/offset.
+The100ms margin from the old clock plan is never used as SDK tolerance here.
+
+Validation of final sources
+- Dart format all250 files:0changed, exit0.
+- flutter analyze --no-pub:0issues, exit0.
+- Full Flutter VM tests:1203PASS,22SKIP,0FAIL. Includes38 new issued-time tests:
+  all14 approved SDK/parser fixtures, actual4-slot flow,1us/both-clock distinction,
+  wrong identity/token/header/body/route/query, implicit retry denial, redirects,
+  oversize/malformed/wrong-owner/nonce, unknown disconnect, source rebind,
+  dispose failure, observer clock failure, missing/multiple/late/overflow/
+  inconsistent hooks, deep trace snapshot, total/core watchdog and one-shot reuse.
+  Optional SQL/live tests stayed skipped; Auth/DEV opt-in env values absent.
+- Full Python suites:248PASS (235runtime +13contract;30new issued-time tests).
+- Frozen Node bridge/adapter regressions:26PASS,0FAIL.
+- Real offline launcher:exit0, ISSUED_OFFLINE_ONLY_PASS_NO_DEV_AUTH; runs Dart
+  fixture producer, independent Python schema and five-step synthetic postflight.
+- Web build --no-pub:PASS. Existing CupertinoIcons font and wasm dry-run warnings
+  remain in the log; no Web/deployment/native acceptance is claimed.
+- git diff --check:PASS;311source/92external/3tool pins MATCH; gate remains false.
+Final commands/logs/hashes are in the separate build receipt and evidence root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-issued-time-build-v1
+
+Intermediate failures retained, not used as final evidence
+Initial analyzer found unused-import/brace lint items; corrected in new files.
+Review separated observer clock exceptions from invalid JSON and added regression.
+An initial Python environment mock exposed Windows empty Git-config restoration;
+new helper uses pure environment filtering, new suite adapter preserves exact Git
+environment. One in-progress pin audit correctly rejected a changing build source;
+final source revision was sealed and the full suite rerun successfully.
+First quiet offline launcher stopped before Dart: PROGRAMFILES(X86) absent from
+the whitelist. A local synthetic-only reproduction isolated the fixed bootstrap
+message. Added required Windows bootstrap fields plus regression, retaining all
+Auth/credential/DEV opt-in/proxy exclusions. Final launcher and full Python suite
+rerun PASS. Failed launcher/debug/intermediate logs retained separately outside Git.
+
+Files changed by this task
+NEW test/runtime/support/progress_issued_time_observation.dart
+NEW test/runtime/support/progress_issued_time_runner.dart
+NEW test/runtime/progress_issued_time_offline_test.dart
+NEW tools/progress_runtime/issued_time_runner.py
+NEW tools/progress_runtime/test_issued_time_runner.py
+NEW tools/progress_runtime/issued_time_offline_checks.py
+NEW tools/progress_runtime/README_ISSUED_TIME.md
+NEW docs/m3/PROGRESS_M3_ISSUED_TIME_BUILD_APPROVAL_20261207.json
+NEW docs/m3/PROGRESS_M3_ISSUED_TIME_BUILD_20261207.json
+NEW this review and PROGRESS_M3_ISSUED_TIME_BUILD_REVIEW_20261207.receipt.json
+UPDATED only docs/STATUS.md, docs/PLAN.md, docs/DECISIONS.md, docs/AI_PROJECT_BOARD.json.
+No product Dart/UI/route/provider/SQL/dependency/Android source changed.
+
+Remaining boundary / next step
+No Auth/DEV metadata/clock/RPC, clock/timezone/JWT/TTL/freshness/SDK-guard setting,
+Progress fixture/Storage/native device or gate operation occurred in this task.
+No credentials requested or visible secret-input terminal started. No live root,
+claim or run identity is created. Native NP NOT_RUN and M3 PARTIAL remain.
+The old issuedAfterObserverClock observation and three later INCONCLUSIVE clock
+intervals remain historical evidence, not a now-established old private branch.
+This build cannot run real Auth just by switching a capsule flag: live/serve/start
+modes and Dart live entry fail closed before inputs/resources. A future B2 needs
+a separately reviewed sealed PRODUCTION entry, run/start/metadata/secret-input
+packet and explicit owner approval/M2 idle/session impact acknowledgement.
+Proposed budget remains A-only3Auth+1context and4admin reads,0B/extra clock/other
+RPC/write/Storage; not an18-request SR completion or a new M3 acceptance.

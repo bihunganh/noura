@@ -1,0 +1,97 @@
+NOURA M3 — APPROVED DEV APPLY AND SELF-POSTFLIGHT — 06/12/2026
+STATUS: APPLIED_SELF_POSTFLIGHT_PASS / M3_PARTIAL / FLUTTER_WRITE_GATE_CLOSED.
+
+1. Authorization and immutable scope
+Owner explicitly approved the three SQL files on noura-dev according to
+PROGRESS_M3_DEV_APPLY_MANIFEST_20261206.json and the exact accompanying proposal.
+Original proposal/manifest/local receipt remain frozen pre-approval evidence;
+their historical NOT_APPLIED/owner_apply_approved=false fields are superseded
+by this apply record, not silently rewritten.
+Target ONLY wuhxwgbhioooibquvbrt / noura-dev / ap-southeast-1 / PG17.11.
+Branch feat/ai-workflow-v2; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Source package hashes and prior local receipt verified before remote changes.
+Two Q5 business approvals retained; this apply approval adds no new business rule.
+
+2. Preflight
+Project ACTIVE_HEALTHY; administrator current_user postgres. Required auth.uid/
+auth.jwt, nine Auth/session/profile columns and existing extensions schema found.
+btree_gist1.7 available and absent. No Progress schema/relation/type/function
+collision;13pre-existing migration entries captured. Storage bucket count0.
+Saved full metadata baseline:6schemas,57relations,582columns,188indexes,
+312constraints,15policies,27non-internal triggers,62functions; no views.
+Captured metadata/functions/ACL definitions or hashes for public/auth/storage/
+noura_workout_* without actual user rows or secrets. This is not a data backup.
+
+3. Applied exactly once, in manifest order
+20261206110138 m3_progress_extension_v1
+  supabase/proposals/progress_extension_v01.sql
+20261206110230 m3_progress_foundation_v1
+  supabase/proposals/progress_foundation_v01.sql
+20261206110313 m3_progress_api_v1
+  supabase/proposals/progress_api_v01.sql
+Each tool returned success. Verified extension and empty private foundation
+before next step; no retry, migration repair or destructive rollback.
+Extra extension-owner assertion initially expected postgres; managed project
+reports supabase_admin. Approved manifest pins extension version1.7/schema,
+not extension owner. Reconciled exact version/schema/history and platform
+metadata; no ownership alteration and no SQL source modification.
+
+4. Postflight
+All seven expected metadata sections match local PG17.12 schema fixture EXACTLY
+on DEV PG17.11: extension,6private RLS tables,0policies,57columns,
+54constraints,17indexes,21function identities/bodies/config/definer/client ACL.
+Five public wrappers INVOKER; one private dispatcher DEFINER. Authenticated
+execute capabilities6 total (five wrappers + dispatcher), anon0. All21functions
+owned by postgres; helpers are not executable by anon/authenticated.
+Private table/schema access denied to anon/authenticated; direct table grants0.
+API schema USAGE authenticated only among these client roles.
+Six private table row counts ALL0, including previews/receipts/photos.
+Storage buckets remain0. No preview/execute/test fixture/account request.
+Legacy metadata baseline matches with only the five approved public wrappers
+excluded from the comparison. All13old migrations unchanged; exactly3new ones.
+Safety closure was NOT required or executed; no data/schema/extension removed.
+
+5. Advisors, deliberate limits
+Security WARN unchanged:8existing public DEFINER RPC notices and1existing leaked
+password protection notice. No new WARN. New INFO:6private deny-all RLS tables
+without policies. These are intended private tables; adding blanket policies
+would change the reviewed access design.
+https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy
+Performance INFO unused indexes5->10:5new indexes on empty Progress tables,
+including overlap constraint index. Keep planned constraints/read indexes.
+https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index
+Existing WARN reference:
+https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable
+https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
+No unrelated policy/grant/index/Auth-setting changes made to silence advisors.
+
+6. Application and evidence boundary
+progressWritesEnabled=false; state.canCommit=false remain unchanged.
+Backend SQL capabilities now granted to ALL eligible authenticated registered
+owners with valid live session and complete profile, not an A/B allowlist.
+Flutter gate is not backend authorization. No route/provider/UI composition.
+This is schema/ACL metadata self-postflight, not real JWT/PostgREST/native
+acceptance. No body/user test data, Auth settings, Storage/media/device, SDK
+activation, dependency upgrade, Git commit/push or original C:/dev/noura access.
+No subagent/non-author review performed; no independent security-review claim.
+M2 acceptance and recovered4003 historical exception unchanged. M3 remains
+PARTIAL; SDK lease/wire/pending/confirmation, composition, private media
+rights/TTL/delete/export and scoped real JWT/native validation remain.
+
+7. Local verification and files
+Fresh post-apply regression commands/results and SHA256 logs are in sibling
+receipt: Dart format, Flutter analyze/test/build web, fixture oracle, diff-check.
+Results:223formatted files/0changed, analyzer0issues,1005FlutterPASS+2runtime
+opt-inSKIP, Web exit0,61offline fixtures PASS, diff-check0. Web retains the
+existing missing CupertinoIcons font warning; no asset/dependency change here.
+Retained M2 SQL-wire fixture enables17tests; it is not fresh M2 SQL execution.
+Runtime Auth opt-ins explicitly removed from regression environment, no device.
+Only existing docs/STATUS.md,docs/DECISIONS.md,docs/PLAN.md,
+docs/AI_PROJECT_BOARD.json updated; new apply report/JSON/receipt added.
+SQL/Dart/tests/original manifests unchanged. Receipt checks all670prior file
+hashes, allowing only these four documentation updates, plus exact new files.
+Raw tool evidence and local logs retained outside Git under:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-dev-apply
+Portable summary: PROGRESS_M3_DEV_APPLY_20261206.json.
+Hashes, migration IDs, schema comparison, preservation and final regressions:
+PROGRESS_M3_DEV_APPLY_20261206.receipt.json.

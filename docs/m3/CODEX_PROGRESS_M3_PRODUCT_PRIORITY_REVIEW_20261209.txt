@@ -1,0 +1,73 @@
+NOURA M3 — AUTHOR REVIEW / PRODUCT PRIORITY — 09/12/2026
+Review type: author source review plus executed checks. No independent reviewer
+or sub-agent was used; no claim of independent acceptance.
+
+SAFE CHECKPOINT
+D1v07 RETRY1 remains consumed and stopped at BUCKET_PRE HTTP400. Its journal,
+receipt, input claims and postflight are preserved. No newer live D1 result was
+found. Three unfinished offline-tool drafts were copied byte-for-byte into the
+external safe checkpoint; no worker/controller/live attempt resumed.
+
+PRODUCT SOURCE REVIEW
+New bridge reuses existing controller/command/SDK/pending store; no new queue,
+retry, ID policy, auth flow, database schema or dependency. Production gate is
+checked before key generation, context, store access or preview. App providers
+remain default-disabled and no mutation SDK/store is selected under that gate.
+Confirmation is bound to issuer, exact scope object (also new same-owner session),
+snapshot and local form identity, account calendar and server target. Reentrant
+key factory/form replacement cannot dispatch. Duplicate tap/cancel consumes the
+in-memory ticket; durable pending is staged before execute. Unknown response is
+not retired or resent. A late A execute leaves A pending and does not reload B.
+Warning acknowledgment remains exact; no phase overlap or future date relaxation.
+
+Review projection uses saved complete snapshot only, checks selected phase
+version/range and exact endpoint dates, and exports integer hundredths. Missing
+record remains null. Explicit ready-photo IDs are metadata only. Deep immutability
+and lease invalidation prevent retained state being treated as current. Consumers
+must clear prior copied data on invalidation. No M4 cross-domain atomicity claim.
+
+SMALLEST TOOL FIX REVIEW
+Existing bounded Storage error codec was tested, then joined to the existing
+observer through a small read-only adapter. It parses the SAME response without
+a second request, preserves the existing HTTP rejection, closes the connection
+through the existing observer, and cannot accept BUCKET_CREATE. Tests distinguish
+HTTP400 from NoSuchBucket/InvalidJWT/InvalidRequest semantic codes. Unknown or
+conflicting/oversized/invalid content stays non-authoritative. No raw body/message
+or header/key is returned. Socket deadline/verified target/admission remain the
+caller's existing responsibility; this seam is not a live execution package.
+No frozen runner/guard/recorder was changed or wired automatically. No deployment
+verdict was upgraded. The separate recorded-outcome and MCP-metadata drafts are
+still suspended/unreviewed; they are not prerequisites to local app development.
+
+ISSUES FOUND AND FIXED IN THIS SLICE
+- Initial Dart compile: nullable gateway access in the loopback-only test factory;
+  corrected before the first successful focused run.
+- Provider test initially replaced the shared read-session provider with a throw,
+  which also intercepted existing controller construction. Test now injects an
+  idle controller to isolate mutation composition; no production bypass added.
+- Analyze identified six missing braces in new files; fixed. Failed provider and
+  analyze logs retained separately from final successful logs.
+- Added state-identity recheck after callbacks so reentrant scope/clock callbacks
+  cannot validate a replaced state. Added late A completion and key-hook regressions.
+
+OPEN PRODUCT GAPS / NOT ACCEPTED
+Server-confirmation UI has a manual Antigravity task, not an implementation.
+ProgressPage and historical widgets are unchanged; new submission provider is
+available but not mounted by that page. Photo gateway selection remains null.
+D1 media SQL/private bucket were not applied/created. Native save/reopen, photo
+upload/view/compare/recovery, A own photo vs B/anon, TTL and deletion need authorized
+exact-APK/device evidence. Mock gateways/file SQLite/Web cannot accept these.
+Previous W1 recovery and SR2 actual SDK read/lookup evidence remain valid only in
+their original bounds, not evidence that this new bridge ran against DEV.
+
+NEXT BOUNDED ACTION
+UI work can proceed offline through the manual task while Codex retains business/
+integration responsibility. To settle the remote bucket blocker, the smallest
+new observation is one fixed-target GET bucket with bounded error projection in
+a separately reviewed/authorized packet. It is not a replay of D1, permission to
+apply SQL/create Storage, or a request to enter keys now. No new live packet has
+been started. Do not ask for key rotation or additional privilege from HTTP400.
+
+CHECK RESULTS
+See PROGRESS_M3_PRODUCT_PRIORITY_RESULTS_20261209.json for final command statuses
+and logs; old failed suite results remain historical, not relabeled by this run.

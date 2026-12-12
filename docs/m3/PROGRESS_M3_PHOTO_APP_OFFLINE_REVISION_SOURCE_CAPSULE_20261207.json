@@ -1,0 +1,79 @@
+{
+  "kind": "NOURA_M3_PHOTO_APP_OFFLINE_REVISION_V1",
+  "workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "status": "OFFLINE_INTEGRATED_NOT_RUNTIME_ACCEPTED",
+  "Flutter_write_gate": false,
+  "live_permitted": false,
+  "old_pin_files_sha256": {
+    "docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_FIX_SOURCE_PINS_20261207.json": "5b3f35ee937f86a297e8a20aefd8a4ec1bc7405ac9acd6393c3959ed1c144596",
+    "docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_SOURCE_PINS_20261207.json": "c65b05731d4b8f929c35df239a7eded3cbd348b624283407c08002ba0aace025",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_SOURCE_PINS_20261207.json": "d9fe894a3d6e53913f891d8f24a17e1905d92ac2d17f3b42c9cd16d865f78293",
+    "docs/m3/PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json": "5e8ea3a75ca8aa2b6e0d3fcf29929b374b42f88bfe052ee3dbfa09005dff1024",
+    "docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json": "4cb677a4236b120076384dfa70d7d4a5c8e9b7ea5d891bc35937e4591aa11ca3"
+  },
+  "old_UI_readonly_matching": 59,
+  "authorized_existing_source_changes": {
+    "lib/features/progress/application/progress_host_providers.dart": {
+      "before_sha256": "15321f11d33b9afd43bbc741e1c9bf5a7a23f3632e2af69fc0e67f526d45dde4",
+      "after_sha256": "54f4a86dd560b938abac12e13d80c264661d3fa614f6fb43f874fb0a506aff0b"
+    },
+    "lib/features/progress/presentation/progress_page.dart": {
+      "before_sha256": "d69bba90db0d856718c2ed5b5df83c3766cb98d637844bddc48d73d78a6b2b11",
+      "after_sha256": "e9beb373f559e5b39e0f0b84b34a4f1e43276a568a4475abc68da2d70fe7316e"
+    }
+  },
+  "new_files": [
+    "lib/features/progress/application/progress_media_host_binding.dart",
+    "lib/features/progress/application/progress_media_providers.dart",
+    "lib/features/progress/data/progress_media_http.dart",
+    "lib/features/progress/data/progress_media_http_io.dart",
+    "lib/features/progress/data/progress_media_http_unsupported.dart",
+    "lib/features/progress/data/progress_media_transport.dart",
+    "lib/features/progress/data/supabase_progress_media_credentials.dart",
+    "lib/features/progress/presentation/progress_media_section.dart",
+    "test/features/progress/progress_media_host_integration_test.dart",
+    "test/features/progress/progress_media_transport_test.dart",
+    "test/features/progress/supabase_progress_media_credentials_test.dart",
+    "tools/progress_runtime/sr2_durable_offline_operator.py",
+    "tools/progress_runtime/test_progress_media_server_adapters_v01.mjs",
+    "tools/progress_runtime/test_sr2_durable_offline_operator.py",
+    "supabase/proposals/progress_media_server_adapters_v01.mjs",
+    "docs/m3/PROGRESS_M3_PHOTO_APP_SDK_BACKEND_OFFLINE_V01_20261207.txt"
+  ],
+  "source_sha256": {
+    "lib/features/progress/application/progress_host_providers.dart": "54f4a86dd560b938abac12e13d80c264661d3fa614f6fb43f874fb0a506aff0b",
+    "lib/features/progress/presentation/progress_page.dart": "e9beb373f559e5b39e0f0b84b34a4f1e43276a568a4475abc68da2d70fe7316e",
+    "lib/features/progress/application/progress_media_host_binding.dart": "ecf73ab1abdb0e4e8b4fd87bc8cf4941e98388162d501ed29a3c208245be63b1",
+    "lib/features/progress/application/progress_media_providers.dart": "dc28667a4266841a24f7f188c82a55b38bf10a2d8921e87191cda00aad179251",
+    "lib/features/progress/data/progress_media_http.dart": "1123816fd96d5f82568b5e3a2dea4a68ea740fe0534b69d55cc2832a676c0c23",
+    "lib/features/progress/data/progress_media_http_io.dart": "f8aed010ddb727dad09e0280f36a0604b0de9f0ea2bd90135ddbf957fd43b5af",
+    "lib/features/progress/data/progress_media_http_unsupported.dart": "e6eaaa48305e127593f2bd3df680c7a11bad5c0424d47c795d3d08911d68e5e3",
+    "lib/features/progress/data/progress_media_transport.dart": "239c4c91d1020542892ed0090534825e5627dcb72440aae2e8c056e7b70303fb",
+    "lib/features/progress/data/supabase_progress_media_credentials.dart": "66696efcfb7cf627a3383f0e8bc18f8783ae30a91fba772fb63f5ee4f28a9897",
+    "lib/features/progress/presentation/progress_media_section.dart": "afde61bd69cba987082e960a7c91e3e9287d5acd630c9449ea9040a82a576a3e",
+    "test/features/progress/progress_media_host_integration_test.dart": "a138c1d8dbf425753f43605e6ef9194f4738dddeae3bafdef1b1ff7948333a06",
+    "test/features/progress/progress_media_transport_test.dart": "999c95237788d2c8fdbd7677b148022fe21ca1612511eb3dee04d848a67348d6",
+    "test/features/progress/supabase_progress_media_credentials_test.dart": "b06d4eee10461b83c071baa94a4be2a0338abbc005251aad307f6dee4a5f36c6",
+    "tools/progress_runtime/sr2_durable_offline_operator.py": "d716e937ae2787e77506250d1dfbf7e4da09ebe0736d80832d6fe8dcf623e71b",
+    "tools/progress_runtime/test_progress_media_server_adapters_v01.mjs": "f0c8a91eb4e28502fdeda0522861bdacc13e6105f2e86337c9873e5eb5dfd788",
+    "tools/progress_runtime/test_sr2_durable_offline_operator.py": "99c090af99952ea68ce2e6855ea85fb901d4fa43df321e5684580051029f833c",
+    "supabase/proposals/progress_media_server_adapters_v01.mjs": "cdbbb0ad1f9b814fd29b38529abca821dde9f5816afbed016c8c6ceb92143d1d",
+    "docs/m3/PROGRESS_M3_PHOTO_APP_SDK_BACKEND_OFFLINE_V01_20261207.txt": "ac18a4882979293d5675c93ee0e2945ee727f9af032c4fd4de8e02a27626c774",
+    "docs/m3/CODEX_PROGRESS_M3_PHOTO_APP_SDK_BACKEND_OFFLINE_REVIEW_20261207.txt": "9c4c6c8739eb72d33b86b072bece1f4fa910c120780b74293a3672ef532ec8cd"
+  },
+  "historical_Antigravity_fix_outputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_private_photo_panel.dart": "2f71219c90c86a649cd78754eebf511c7155f231256eb4716fe68a26041dc087",
+    "test/features/progress/progress_private_photo_panel_test.dart": "813886f03d5b3e21ae1190208e203ccc9e9be670d497ffe4a92d914df687a0ad",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_FIX_REPORT_20261207.txt": "787b314894581fdad9fb8a6d7ffcf3b0f34800c3d549a2e72cb4408857bf6f51"
+  },
+  "prior_SDK_backend_capsule_sha256": "4f417a994ffd47e49e8abe781d4148193f742338369c59f08a135513cc799709",
+  "before_snapshot_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-photo-app-sdk-backend-v1\\before.json",
+  "before_snapshot_sha256": "14001709b3567778086fda008020ba9ff17d2b3c0b8271566d83032ac93b463b",
+  "effective_snapshot_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-photo-app-sdk-backend-v1\\effective-before-final.json",
+  "effective_snapshot_sha256": "e584a932bbb729e62ee79db74291cd0d63143d35775ee22e367dec43c56f900e",
+  "runtime_original_source_pins_preserved": 341,
+  "M3": "PARTIAL",
+  "accepted": false
+}

@@ -1,0 +1,87 @@
+NOURA M3 — PHOTO POLICY / DEV RPC-STORAGE MANIFEST REVIEW — 2026-12-07
+PASS_BOUNDED_PREPARATION / PENDING_OWNER_REVIEW / NOT_EXECUTABLE
+
+Authorization
+Owner requested photo policy and a concrete DEV RPC/Storage manifest to review.
+Preserve old pins; Flutter write gate closed; no Auth, SQL apply, fixture or
+Storage creation. No live authority inferred from historical approvals.
+
+Verified Git/source scope
+Implementation: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Original: C:/dev/noura-m2-workout-20261202-151651-verified,
+branch feat/ai-workflow-v2, same HEAD. Both indexes empty; caller-owned dirty
+files remain. All627 prior scoped implementation/doc bytes and5old pin manifest
+bytes match before snapshot. Original runtime341sources,126external evidence
+files and4toolchain files match protected hashes. Historical old UI pin inputs
+include intentional prior integration transitions; this is NOT a claim that
+every old UI input matches the current integrated source revision.
+
+Prepared deliverables
+1. PROGRESS_M3_PHOTO_POLICY_REVIEW_20261207.txt: approved gateway/Q5 decisions
+   separate from PH01–PH08 proposed codec, quota, retention/delete/export and
+   deployment/order choices. No threshold silently owner-approved.
+2. PROGRESS_M3_DEV_RPC_STORAGE_RUNBOOK_20261207.txt: disabled D1 scope, hard
+   predecessors, fresh preflight, per-operation postflight, unknown-outcome
+   handling and containment. No destructive automatic rollback.
+3. PROGRESS_M3_DEV_RPC_STORAGE_MANIFEST_20261207.json: exact DEV project,
+   13hashed inputs, two SQL artifact hashes + one exact private bucket API body.
+   Proposed maximum3mutation dispatches, no retries; live permissionfalse,
+   no run ID/claim/request schedule or credential launcher. Unset is STOP.
+4. supabase/proposals/progress_media_storage_deny_v01.sql: new STATIC-ONLY
+   candidate with2target-only restrictive policies, RLS/role/collision guards.
+   No SQL execution, managed Storage record DML or global role/owner/RLS change.
+5. New source capsule and receipt for this revision; old capsules unchanged.
+Only4operational docs updated: STATUS, PLAN, DECISIONS, AI_PROJECT_BOARD.
+Policy/manifest/runbook/review/capsule/receipt and operational docs mirrored into
+original docs for handoff; SQL candidate remains in implementation checkout.
+Manifest.repo.implementation_workspace is authoritative for artifact resolution.
+
+Review findings resolved in proposal
+- Restrictive target-only policies address old broad permissive policies, but
+  do not establish safety of privileged bypass functions or role inheritance.
+  Fresh owner/bypass audit is a hard prerequisite; never elevate to force apply.
+- Missing/unknown bucket versioning field is not proof OFF. Require explicit
+  deployed support and read-back DISABLED; no toggle/versioning fallback.
+- Neither media schema may be pre-listed/wildcard-exposed in API config;
+  otherwise creating the schema could expose RPC unintentionally. STOP instead
+  of changing API config inside D1. API exposure/endpoint deployment deferred.
+- Existing grant SQL does not prove object existence or provide upload/quota/
+  cleanup. Bucket stays EMPTY; backend configfalse, build list empty.
+- Actual SDK SR2 against frozen34/schema must precede media DDL. No live SDK
+  entry/admin binding exists yet; no silent rebaseline or consumed run retry.
+- Supabase connector has no bucket-create capability; fixed-target local API
+  executor or exact manual procedure needs separate offline build/review.
+
+Validation actually performed
+External folder:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-photo-policy-dev-manifest-v1
+before.json: captured627source hashes, protected runtime/evidence/tools/pins,
+Git status/index and operational-doc BEFORE hashes before current edits.
+validate.py ->29static consistency/preservation checks PASS (validation.json).
+Checks cover source/Git parity, exact proposal body/order/hashes, closed flags,
+namespace binding, SQL inventory/deny-only lexical boundary and containment.
+These checks are supporting evidence, NOT SQL parsing/RLS/HTTP runtime tests.
+git diff --check exit0; existing LF/CRLF normalization warnings only.
+Initial inline checker stopped on Windows default text encoding; changed the
+checker to explicit UTF-8 and saved reproducible validator; final run passed.
+Public Supabase/PostgreSQL docs only were read online; no project/DEV metadata
+observed this preparation. References are in policy; mutable upstream master
+source is not proof of the version deployed on DEV.
+
+Not rerun: Flutter/analyze/Web/component suites, since existing implementation
+bytes unchanged and new SQL is not executed. Prior395Progress/1392fullFlutter,
+106Node/42Python/38localPG results remain historical offline evidence only;
+they do NOT validate the new deny SQL or hosted provisioning.
+
+Open gates / disposition
+PH01–PH08 and D1 design await owner review. No approved live execution package:
+new deny SQL needs isolated runtime/concurrency review; executor/credential
+handling, deployed API support, exact admin query capsule, migration names and
+bounded request schedule still missing. Real SDK baseline predecessor unresolved.
+Provider backup/deletion limits and server codec/upload/quota/delete/export/
+rate-limit/endpoint/API exposure tests required before media activation.
+0hosted DEV requests,0Auth,0SQL execution,0fixture/image writes,0Storage actions,
+0device actions; no clock/TTL/dependency change, no Git stage/commit/push.
+Flutter writefalse/readfalse/runtime confignull/media gatewaynull unchanged.
+M3 remains PARTIAL; no AC-P/S, native or production acceptance.

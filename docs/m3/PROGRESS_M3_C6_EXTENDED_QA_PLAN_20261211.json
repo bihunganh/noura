@@ -1,0 +1,47 @@
+{
+  "kind": "C6_EXTENDED_QA_AUTHORIZED",
+  "apk_sha256": "26a986b25fc2113219a85b87bf6d1c6d31cc6dd843658a8d0b7c95ef07ae0579",
+  "owner_scope_expansion_approved": true,
+  "authority": "User explicitly authorized remaining M3 QA and necessary runtime scope expansion; keep29Nov and close gates",
+  "project": "noura-dev",
+  "device": "Pixel_7/emulator-5554",
+  "retained_readonly_photo": "9da4e77a-1835-4447-87a5-349de7b9de23",
+  "old_phase_and_metrics_readonly": true,
+  "new_phase": {
+    "name": "M3-C6-EXT-20261211",
+    "start": "2026-12-07",
+    "end": "2026-12-11",
+    "reason": "Avoid retained29Nov..05Dec phase and06Dec tombstone; both bounds past/current in A UTC"
+  },
+  "new_metric_dates": [
+    "2026-12-07",
+    "2026-12-11"
+  ],
+  "metric_values": [
+    [
+      70,
+      80
+    ],
+    [
+      71,
+      79
+    ]
+  ],
+  "edit_end_weight": [
+    71.5,
+    71
+  ],
+  "new_photos": "Two synthetic native picks on07Dec/11Dec with explicit confirmation; cancel separately0writes; do not touch29Nov",
+  "budget": {
+    "requests_per_process": 120,
+    "minutes_per_process": 45,
+    "max_logins": 3,
+    "max_logouts": 3,
+    "existing_C6_process_starts": 3,
+    "hard_total_C6_starts": 5,
+    "maximum_additional_starts": 2
+  },
+  "advanced_probe_scope": "Review local first; only real reviewed invocation. No debugger SDK eval/token export; no unreviewed mutations or silent reset.",
+  "end": "Close SDK/legacy, restore network, preserve unknown intents. No DDL/R1/D2/infrastructure.",
+  "status": "PREPARING_CORE_C6_RUNTIME_LOCAL_RELATED31PASS"
+}

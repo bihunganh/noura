@@ -1,0 +1,17 @@
+{
+  "kind": "NOURA_REVIEW_MOCK_BASELINE_V00",
+  "live_allowed": false,
+  "UI_edit_authorization": false,
+  "source_sha256": {
+    "docs/ACCEPTANCE_CRITERIA.md": "448528145e3e64770d9e8691764584804746e71870020e36f6bd07a733eb8747",
+    "docs/DELIVERY_PLAN_20261215.md": "988f2584b817b039289ead0502ff8b1960a89a17aebe3f5062db3f24c1213efc",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "lib/features/workout/domain/workout.dart": "c72d13ba2be1a46c576da124bf4e337bbc2173f5c4ea5acb3e107758718670e5",
+    "lib/features/workout/domain/workout_summary.dart": "bbf0b4cde5f00be2e6edc118ef92b123484710140bb0e6360377f9d5676be3d2",
+    "lib/features/nutrition_diary/domain/nutrition_diary_read.dart": "96498c0987ca127a5c1019cc95c3a1b20801a04fab87c458a0a83fdb3bbb7a7a",
+    "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574",
+    "lib/features/food_logging/domain/food_diary.dart": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d",
+    "docs/m4/REVIEW_M4_DATA_HANDOFF_V00_20261208.txt": "d240ab070e713a2bdcac2a8bed3d05997660feae84c0671a0ec9c53b3f171c11",
+    "docs/m4/REVIEW_M4_MOCK_FIXTURES_V00_20261208.json": "5ffe52cd0f3bffa0b2b6ee390fef5e49ab6bc553f777063ca61f2520aafcf30e"
+  }
+}

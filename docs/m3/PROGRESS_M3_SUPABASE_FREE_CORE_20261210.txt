@@ -1,0 +1,162 @@
+NOURA M3 — SUPABASE FREE CORE — checkpoint offline 10/12/2026
+Status: PARTIAL; implementation/review by Codex author, not independent review.
+Workspace: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Index untouched; pre-existing dirty/untracked work preserved. No commit/push.
+
+1. DECISION / AUTHORITY
+Owner approved Free/0VND incremental infrastructure, local synthetic tests,
+code and migration preparation. Resume offline. VM/relay/Python normalizer/
+separate erasure worker stopped for core. H1/D2 source, pins and receipts
+remain history; D2 is CLOSED and not replayed. Old architecture approval is
+not activation authority for this delta. No credentials, DEV/Auth/SQL/Storage
+requests, real fixture/object, host, Linux install, device/emulator or gate.
+
+2. NEW SQL PROPOSAL (NOT APPLIED / NO VERSIONED MIGRATION INVENTED)
+supabase/proposals/progress_photo_sdk_free_delta.sql. Supabase CLI absent;
+proposal is the delta body for review, not a timestamped deployed migration.
+Baseline guards: postgres/owner API, Storage operation helper, role safety,
+RLS enabled, legacy media runtime disabled, exact old restrictive policies,
+private progress-private/JPEG/5242880/versioning DISABLED. New runtime=false.
+- ALTER existing RESTRICTIVE object guard; adding ALLOW alone cannot work.
+- Narrow authenticated INSERT: operation object.upload + owner-derived session
+  + reserved immutable owner/photo_id.jpg + dispatched unsettled intent.
+- SELECT ready only object.get_authenticated; pending-delete SELECT only
+  object.delete_many. Same owner only. No list/sign/sign-upload/copy/move/S3.
+- DELETE only delete_pending + same owner + delete_many. No UPDATE policy;
+  trigger forbids target-bucket update/path reuse. SDK also rejects upsert.
+- Actual publish barrier/ledger triggers serialize on the owner advisory lock,
+  recheck photo state, owner/path/runtime, reject late publish after tombstone.
+  Permission probes roll back; only committed catalog publish settles writer.
+- Other buckets pass through trigger unchanged. Existing bucket-admin policy
+  unchanged. No metadata RPC directly mutates storage.objects or file bytes.
+- Four authenticated metadata RPCs: sdk_photo_reserve/begin/inspect/delete.
+  Owner comes from existing owner() session/profile validation, not parameters.
+  No table grants to clients. Private predicate EXECUTE/schema USAGE only.
+  inspect uses row_security=off: errors if owner would receive masked rows;
+  this setting does NOT grant bypass. Cannot accept RLS-filtered empty as proof.
+
+3. RECOVERY / LIVENESS (IMPLEMENTED, SYNTHETICALLY TESTED)
+One stable photo_id in existing SQLite intent journal BEFORE first network.
+New path only, reserve exact descriptor idempotent, begin dispatch once.
+Preview/cancel -> no journal/RPC/Storage; double tap -> one dispatch.
+Lost upload/finalize ACK -> inspect same ID/version; ready requires verified
+catalog identity/size/MIME plus authenticated byte download/SHA check before
+reporting saved/retiring journal. Never auto-upload again on unknown outcome.
+Restart -> load same SQLite intent; no original bytes, hash, token or key on
+local disk. Metadata-only reconcile; null/unknown stays pending. A crash before
+reserve/begin may need explicit recovery; no timeout release or blind resend.
+Delete -> journal same command + tombstone/CAS before Storage remove, quarantine
+viewer/compare/M4 immediately through existing controller. Remove error/empty/
+400/404 is not proof. Explicit reconcile may repeat REMOVE only after exact
+positive object presence, same immutable path/intent, settled writer.
+Remove ACK lost + privileged exact absence -> terminal same command/version.
+Unknown writer + absent catalog -> remains pending and holds quota indefinitely;
+no timer claims settled. Never-dispatched reservation can retire by exact absence.
+Concurrent final catalog publish before delete is serialized; delete sees it
+and stays pending until remove+absence. Publish after tombstone is rejected.
+Permanent tombstone/ID prevents reappearance after reported deletion. Unknown
+provider bytes may be orphaned; access stays denied, no physical-wipe claim.
+Verified terminal deletion also retires an old upload journal as cancellation,
+NOT saved; prevents an already-deleted ID blocking the local upload journal.
+Owner/session replacement discards stale callbacks and preserves old intent.
+
+4. DELETION SCOPE / NORMALIZATION LIMITS
+absence_verified means STORAGE_CATALOG_AND_ACCESS_REVOCATION_NOT_PROVIDER_BYTE_ERASURE:
+exact unmasked catalog absence + writer settled/never dispatched + permanently
+revoked/reusable-never path. It does not prove immediate provider byte erasure,
+CDN/backups/orphans, copies already downloaded or screenshots. No time-based
+claim of complete physical cleanup, and no custom worker for core.
+Android28+ ImageDecoder software -> repaint pixels/white -> JPEG85, <=2048edge,
+input JPEG/PNG <=10MiB/source<=20MP, reject APNG, bounded output<=5MiB; one worker,
+15s cooperative timeout/cancel, no disk/URI/network/secret in encoder.
+Picker previews the exact encoded JPEG that the upload port receives. Metadata
+markers/size/dimensions/SHA are checked by Dart; buffers owned/wiped on stale,
+cancel, completion. This is not secure erasure of all VM/OS copies.
+Storage MIME/size and RPC client-attested dimensions/hash do NOT prove real
+server decoding or metadata stripping against malicious clients. No server
+image normalizer remains. Native orientation/codec/OOM/lifecycle actual behavior
+still requires exact Android runtime proof; javac is compile evidence only.
+No signed URL or server grant TTL. Authenticated SDK requests check session/RLS.
+Existing viewer's <=60s monotonic RAM window is LOCAL display lifetime; it does
+not prove instant revocation of bytes already delivered. Local deletion/session/
+lifecycle guards revoke frames and image caches, not screenshots or all copies.
+
+5. APP WIRING / REUSE
+New direct gateway + frozen session transport reused by existing upload/delete
+runtimes and Android candidate provider. One existing SDK supplies session;
+short-lived request clients freeze bearer and close on source/session change,
+no Auth login/refresh. Guard fixed project origin, exact RPC/Storage routes,
+no redirects/cookies, bounded streams, no upload retry. Locked storage_client
+uses multipart upload and GET /object/bucket/path with empty '?'; tests found
+and fixed route/query mismatch before activation. Real SDK exercised with
+in-memory HTTP, not actual Storage API.
+Existing phase/metrics/UI/SQLite/session guards/P2 fixes preserved. Two P2:
+preview timer cannot revoke after SDK handoff; nullable private RPC SQL NULL
+stays JSON null. Legacy bridge still source-identical and regression tested.
+M4 ProgressReviewProjection stays owner/range/revision/scope leased, reports
+metric deltas and ready-only pair IDs/dates/versions, empty/incomplete flag
+when missing; no Nutrition/Workout atomicity or fake data claim.
+All default Flutter/native/backend gates remain CLOSED; canCommit hardfalse,
+read candidate=false. No APK built/installed/SHA or Android acceptance here.
+Copy task for Antigravity flags legacy physical-erasure wording; do not ship
+current UI as evidence of the narrower published contract until copy reviewed.
+
+6. VALIDATION (READ EXACT LOGS; OLD FAILURES PRESERVED)
+Evidence root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-supabase-free-core
+- flutter pub get --offline: PASS. Existing locked http1.6.0/crypto3.0.7 made
+  direct; versions/hashes unchanged. No package upgrades/downloads.
+- python tools/progress_runtime/test_photo_sdk_free_postgres.py:22PASS latest,
+  sql-5604947d30614dc7863fab0a0711bee7/results.json, sql-final2.log.
+  Real disposable local PG17, synthetic auth/users/Storage operation helper/
+  catalog writes; checks concurrency, RLS, exact role proof, other bucket.
+  NOT hosted helper/Storage HTTP/file bytes/provider proof. Test admin BypassRLS
+  is synthetic only, never a proposed grant. No original D2 bundle replay.
+- flutter analyze --no-pub: PASS,0issues, analyze-final.log.
+- flutter test --no-pub --reporter expanded --concurrency=1:1697PASS,25SKIP,
+  0FAIL, flutter-full-final.log. Skipped live/one-shot tests were NOT run;
+  counts do not imply Auth/DEV/device checks. Progress includes 3 new actual-SDK
+  HTTP-mock cases,11 gateway/journal cases,3 normalized picker cases.
+- node --test tools/progress_runtime/test_progress_private_rpc_delete_status_review.mjs:
+  9PASS,0FAIL; network-disabled legacy nullable SQL NULL/handler regression.
+- javac --release17 with cached android36 + Flutter embedding: PASS,
+  native-java-final.log (exit recorded externally); NOT Gradle/APK/native runtime.
+- Final dart format/Web/git/history outcomes: see final validation-results.json
+  in evidence root; pending results must never inherit historical H1 PASS.
+Failures retained: early SQL expectation anon denied SELECT was corrected from
+expecting exception to count0; early SDK test expected raw JPEG but SDK is
+multipart; tightened GET guard exposed actual locked SDK route/empty query and
+was corrected. Earlier style/nullability logs retained; final analyze is clean.
+
+7. WHAT STILL REQUIRES LIVE AUTHORITY / NO AUTOMATIC RUN
+A. Separate reviewed DEV delta scope: fresh read-only post-D2 catalog/policy/
+helper/trigger-owner/versioning baseline, apply ONLY new SQL body atomically,
+verify grants/other buckets/disabled runtime, no D2/bucket recreation. Requires
+appropriate migration authority; current offline approval does not grant it.
+Hosted storage schema/trigger restrictions/API version compatibility must be
+checked; fail closed if helper absent or proof owner masked. No broadening
+RLS or bucket public to make tests pass. No paid fallback.
+B. Separate bounded activation/Auth A/B/anon/fixture/object permission to test
+actual Storage API: multipart upload/finalize, remove SELECT context, no sign/
+list/copy/move/upsert/tus/S3, ACK loss/restart, concurrent writer/delete.
+No current request budget or consumed D2 claim reused for this.
+C. Separate candidate activation/build/device install/run/real photo QA scope;
+exact APK SHA/version, preserve existing app/session/data. Native format/orient/
+EXIF, phase/metrics/reopen/deltas/two-photo compare, TTL RAM, A/B/anon, pending,
+network loss/session change/late callbacks and deletion need same-APK evidence.
+No secret in APK. Build/install work must respect owner video-edit resource hold.
+15/12 core remains at risk until A/B/C pass. Offline completion is not M3/AC-P3
+acceptance and does not prove Supabase project Free usage/quota eligibility.
+
+8. PUBLIC REFERENCE BASIS (NOT DEV VERSION ATTESTATION)
+https://supabase.com/docs/guides/storage/schema/helper-functions
+https://supabase.com/docs/guides/storage/security/permissions
+https://raw.githubusercontent.com/supabase/storage/master/src/storage/uploader.ts
+https://raw.githubusercontent.com/supabase/storage/master/src/storage/database/pg.ts
+https://raw.githubusercontent.com/supabase/storage/master/src/http/routes/object/getObject.ts
+Public current source shows rolled-back caller permission probes before actual
+privileged catalog publish; trigger is needed for that TOCTOU gap. GET plain
+and authenticated route map to same authenticated operation. Exact hosted
+version behavior remains unverified. Physical provider cleanup is not inferred
+from catalog deletion. No source excerpts or historical error bodies fabricated.

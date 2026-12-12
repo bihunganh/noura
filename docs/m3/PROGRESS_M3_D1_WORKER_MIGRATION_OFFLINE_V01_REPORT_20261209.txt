@@ -1,0 +1,47 @@
+NOURA M3 — WORKER / MIGRATION OFFLINE V01 — 09/12/2026
+
+KẾT QUẢ
+Hoàn tất xây/test/review tác giả cho reader adapter, worker-process link, durable
+synthetic observation và migration permission/proposal. Verdict:
+PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS. M3 vẫnPARTIAL/gateđóng.
+
+THAY ĐỔI
+- d1_key_worker_offline_v01.py: callback nhập kín, TTY/echo-warning/header checks,
+  locked RAM lifecycle, expiry/parent/clock/late-reader protection; không reader
+  mặc định hoặc mode nhập thật. Test callback giả, không nhập credentials.
+- d1_worker_link_offline_v01.py: child Python hidden -I, keysSYNTHETIC tạo trong
+  child, framed control pipes không key. READY/BIND/fresh metadata +readonly
+  Session đã nối; reserved slot/result sanitize+seal+exclusivewrite+fsync trước
+  ACK. Local readback không gửi lại HTTP hoặc renewexpiry; lỗi giữunknown.
+- d1_migration_permission_offline_v01.py: táchscope/catalog/clientreadOnly/
+  executorproof; luônmutationfalse. Builder2guarded payload đề xuất mới, giữbody
+  DDL cũ, không elevate/SQLfallback. NewargsSHA cần reviewmanifest/start mới.
+  Guard chưa DBtest; chưa chứng minh quyền migration DEV.
+- 3file test,scope/capsule/contract,review/results/receipt mới;4rollingdocs cập
+  nhật checkpoint. Không sửa code/SQL/pins/claim/receipt lịch sử hoặc Dart.
+
+KIỂM CHỨNG
+26new tests PASS;105frozen regressions PASS. Lượt cuối8hidden worker processes
+trong6testprocess: full14observation/6HTTP simulations,2ACK lost/localrecovery,
+no replay,childexit0; rejected commands/EOF/redaction/writefailure/tamperPASS.
+Realkey/DEV/Auth/SQL/Storage không chạy. Không PG/localDB fixture trong lượt.
+Format290/0changed,analyze0issues,Flutter1405PASS/25SKIP,WebPASS;knownfontwarning.
+879source/288external/341originalruntime giữhash;D1v06 inventories69+30 giữ.
+Git2repoHEAD baa327057527ba9c3648e0a270e02e3f05b132f7/index nguyên;diff--checkPASS.
+Firstsuite25PASS/1test-spyERROR được giữ; sửa spy,final26/26PASS,không bypassguard.
+
+Evidence/commands/hash:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-d1-worker-migration-offline-v01
+python -m unittest -v test_d1_migration_permission_offline_v01 test_d1_key_worker_offline_v01 test_d1_worker_link_offline_v01
+(cwd tools/progress_runtime). Regression selection/Flutter/probe/smoke vàhash nằm
+trongRESULTS/receipt. Không rerun frozen env native probe ghi vào evidence cũ;
+8env test khác vẫn chạy. Source/reference7files được bind,không nângversion.
+
+GIỚI HẠN
+Review tác giả,không independent/real-input/nativeFlutter/provider acceptance.
+Chưa real-input entrypoint có fresh owner authority và GUI/private-console test;
+chưa live durable capability. Migration quyền/guard DB behavior chưa kiểm thực tế.
+Không suy scope declaration/catalog thành executorproof hoặc coi builderSQL là
+đãapply. 3mutation trong Session vẫn chặn. D1v06 không được start/retry/repin.
+Đề xuất tiếp: operational packet/review riêng và exact guarded manifest trước
+mọi đề nghị start; hiện chưa có quyền nhập key thật,DEV/Auth/applySQL/Storage.

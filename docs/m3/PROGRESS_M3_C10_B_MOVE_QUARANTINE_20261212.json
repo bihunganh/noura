@@ -1,0 +1,17 @@
+{
+  "status": "UNKNOWN_RETAINED_NOT_RETRIED_NOT_BACKEND_DENIAL",
+  "project_ref": "wuhxwgbhioooibquvbrt",
+  "APK": "a58e1781d9fb07b63c2ee3fdb10b71c7df232b8b76b84093b4ea08471f8e0b80",
+  "actor": "B",
+  "source_photo": "80603184-4690-4782-8c67-a313b93c1e8f",
+  "copy_destination": "231a65be-8811-4e69-aa9f-0204717413fc",
+  "move_destination": "5dab73e6-9456-4ca1-86d5-363de8ef0d4f",
+  "native_report": "B:move:04: unresolved; HTTP null; code none",
+  "original_attempt": "process5, admitted request counter44; QA halted; immediate both-gate closure",
+  "provider_wire_row": "Unavailable in bounded initial and final diagnostic windows. No conclusion about pre-wire failure versus missing reply.",
+  "independent_postflight": "Source ready3/object1/SHA34a676f8..., both destination objects0, all original photo/intent hashes unchanged through final8 check. This establishes current catalog state, not a returned backend denial or an ever-no-effect guarantee.",
+  "not_retried_in_process6_7_8": true,
+  "next_allowed_local_work": "Use existing scoped read-only source/destination/catalog queries and preserved wire window; keep evidence. Do not replay move/copy/upload, re-key source, delete failure control or modify03 pending to manufacture completion. Any future independent runtime probe must preserve this original unknown and bind its own reviewed target and exact APK.",
+  "evidence_receipt": "PROGRESS_M3_C10_RUNTIME_20261212.receipt.json",
+  "extra_cost_vnd": 0
+}

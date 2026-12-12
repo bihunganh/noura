@@ -1,0 +1,70 @@
+NOURA M3 — DUI-F1 FIX RE-REVIEW / APP INTEGRATION — 10/12/2026
+VERDICT BOUNDED_FIX_PASS; REVIEWED UI MOUNTED, GATES CLOSED. M3 PARTIAL.
+
+Actual delivery verified before integration
+4fix outputs,51readonly pins and6logs match exact receipt/task/review/contract.
+Widget804ad0f0c1a1cbd07f8c29417cae2da609b979537173b9d0dd349e9b3467782c.
+Test6ce0e7e79a35d2a70eea2c14fb6a57f5a2a4c4e9bb6e98e518477807682b5fdd.
+Receiptc0ffe68e6666d8417b492276f080b9c7224004ccd353d986576bed0e3bd2b451.
+Original outputs/report/receipt/5regressions and failed evidence retained.
+Codex reran unchanged focused combination:46PASS, including all5readonly
+regressions that originally failed. Callbacks now check mounted/controller/
+binding/renderedstate/capability and exact displayed photo/pending intent.
+Old ABA/form/session/unmount actions have no effect. MenuAnchor and injected
+service ownership remain. No new finding in the bounded reviewed scope.
+Codex non-author of widget/test but author of SDK/controller/integration;
+not independent whole-feature, Android, privacy or M3/AC-P/S acceptance.
+
+Implemented integration
+ONE old file ProgressPage: import reviewed section, retain the existing provider
+value and mount ProgressPhotoDeletionSection after the private viewer.
+No new provider, route, shell, SDK/Auth/backend/native/theme/dependency/gate.
+RawPage before and newSHA snapshot retained. After this authorized change,
+50/51readonly old fix pins match; Page is one explicit historical transition,
+not a rewritten pin manifest. All4AGfix outputs still match exactly.
+ONE new progress_photo_deletion_app_integration_test.dart has3tests:
+actual mounted Page/default gate ->0SDK/native/pending IO across profile changes;
+tracked synthetic A->B and same-owner new session, preserving metric draft on
+confirm, suppressing stale completion, recovering original pending by status
+without another submit. forTesting only in tests; production gates stayFALSE.
+
+Validation and intermediate failures
+Initial new app tests:1PASS/2FAIL from reused06/12 calendar expiring under the
+default real clock. Fixed only NEW test controller's injected fixture clock.
+No actual clock/TTL, old controller/test or business rule changed. Rerun3PASS.
+Initial analysis exit1:unused import +2brace style issues in NEW app test.
+Raw test bytes/cleanup hashes retained; no expectation/async/app behavior change.
+Initial focused49/full1659PASS+25SKIP retained separately, not promoted as the
+final-source full result after cleanup. Complete full suite rerun after cleanup.
+
+Final checks (exact commands/exits/timestamps in evidence JSONs)
+- dart format --output=none --set-exit-if-changed .:exit0,340files/0changed.
+- flutter analyze --no-pub:exit0,0issues.
+- Final focused49PASS/0FAIL/0SKIP:20AGwidget+5Codexregressions+18controller+
+  3old app-binding+3NEW Page integration.
+- Final full --no-pub --reporter expanded --concurrency=2:exit0,
+  1659PASS/25SKIP/0FAIL on the SAME580final source/config inputs.
+- Webbuild --no-pub:exit0. Application sources unchanged across the test-only
+  lint cleanup; font/Wasm diagnostics retained. No Wasm/native/visual proof.
+No Node/PG/APK/device checks rerun here;296Node/53PG remain prior evidence,
+with preserved backend receipt/output/log hashes. No spliced full-suite PASS.
+
+Dashboard additionally requested
+Read-only dashboard serves current worktree at http://127.0.0.1:8767/.
+GET /api/state HTTP200 verified; Codex browser-open queued. Direct foreground
+server session left running for owner. Initial background launch was blocked
+automatically; direct local-server launch succeeded without escalation.
+No dashboard source change, writable endpoint or Supabase request. API observes
+updated board documents. This service is not a deployment/runtime gate.
+
+Preservation and remaining acceptance
+1347old inputs:onlyPage transition;1346unchanged.4rolling M3 documents updated
+with rawbefore copies. Manager documents, original checkout, SDK/UI/SQL/deps,
+claims/pins/receipts preserved. Index empty, branch/HEAD unchanged; no Git writes.
+Original53fix pin bytes kept. No repin to make the new Page match old baseline.
+0DEV/Auth/key/SQL/Storage/fixture/object/device/ADB; host/Dart/native gatesFALSE.
+Still need real host/admission/provider/targetOSnormalizer/worker/revieweddeploy
+and exact Android APK save/reopen/compare, A-read/B-anon denial, TTL/deletion/
+verifiedabsence. No24h SLA/all-copy erasure/reference visual fidelity promise.
+M3/AC-P/S unaccepted;10/12 HIGH RISK, core-app15/12 fixed.
+See FIX_REREVIEW,RESULTS,SOURCE_SNAPSHOT and receipt for source/log hashes.

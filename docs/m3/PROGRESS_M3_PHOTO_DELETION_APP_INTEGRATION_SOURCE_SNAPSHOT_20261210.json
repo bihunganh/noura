@@ -1,0 +1,42 @@
+{
+  "kind": "NEW_MOUNT_BASELINE_NOT_HISTORICAL_REPIN",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "source_sha256": {
+    "lib/features/progress/presentation/progress_page.dart": "cd4085be6882502bb66951f243955197de00c158d8af6156af159db5582742fe",
+    "test/features/progress/progress_photo_deletion_app_integration_test.dart": "b9f16a8cee5e623b2b336d8b50f8d1019b84d7b24691b614c7600b1b32004cfc"
+  },
+  "reviewed_AG_fix_outputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart": "804ad0f0c1a1cbd07f8c29417cae2da609b979537173b9d0dd349e9b3467782c",
+    "test/features/progress/progress_photo_deletion_section_test.dart": "6ce0e7e79a35d2a70eea2c14fb6a57f5a2a4c4e9bb6e98e518477807682b5fdd",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_REPORT_20261210.txt": "6cab2259f321662f050b1cc64f0cf355670a1f20b2753488ab8a52a54ba3ef43",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_REPORT_20261210.receipt.json": "c0ffe68e6666d8417b492276f080b9c7224004ccd353d986576bed0e3bd2b451"
+  },
+  "reviewed_AG_logs_verified": 6,
+  "old_source_transition": {
+    "path": "lib/features/progress/presentation/progress_page.dart",
+    "before_sha256": "44ce81b4569afe037799c824c6839a15cd4e4548e0cc21d4a32ee2932428a412",
+    "after_sha256": "cd4085be6882502bb66951f243955197de00c158d8af6156af159db5582742fe",
+    "raw_before": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-deletion-ui-fix-integration\\source-before\\lib\\features\\progress\\presentation\\progress_page.dart",
+    "change": "Mount reviewed standalone deletion widget using retained existing provider; gate unchanged"
+  },
+  "old_inputs_total": 1347,
+  "old_inputs_unchanged": 1346,
+  "original_fix_readonly_pins_verified_before_mount": 51,
+  "original_fix_readonly_pins_unchanged_after_mount": 50,
+  "original_fix_readonly_known_Page_transition": 1,
+  "original_fix_pins_bytes_not_modified": true,
+  "validation_final_manifest": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-deletion-ui-fix-integration\\validation-source-final.json",
+  "validation_final_manifest_sha256": "de85c2fe4634956b779b9c921b5102935a3e396e82702d33e5c0114c446323c9",
+  "validation_final_input_count": 580,
+  "intermediate_test_only_style_cleanup": {
+    "at_utc": "2026-12-10T02:24:34.801455+00:00",
+    "file": "test/features/progress/progress_photo_deletion_app_integration_test.dart",
+    "before_sha256": "4c9c70e8c0d4d4d42acc2546ee7df9ebbb1b499c9712cb4a0795fce3144dbdd7",
+    "after_sha256": "b9f16a8cee5e623b2b336d8b50f8d1019b84d7b24691b614c7600b1b32004cfc",
+    "change": "Remove unused import; enclose for/if body in braces. No test expectation, async behavior or app source change."
+  },
+  "dashboard_URL": "http://127.0.0.1:8767/",
+  "all_gates_closed": true
+}

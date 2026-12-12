@@ -1,0 +1,40 @@
+AUTHOR_OFFLINE_REVIEW_PASS_WITH_EXISTING_D1V07_LIMITS
+
+NOURA D1v07 RETRY1 — PHIÊN NHẬP MỚI THEO YÊU CẦU OWNER — 09/12/2026
+
+Owner đã duyệt D1v07 tối đa 20 request, chấp nhận giới hạn executor/guard và M2
+idle đến hết postflight; sau đó báo dán nhầm key và yêu cầu mở terminal mới.
+D1v07 cũ đã thoát trước backend: run root/permit/controller intent không tồn tại,
+0 request DEV/SQL/Auth/Storage. Giữ nguyên input claim, grant và mọi bằng chứng.
+Không dùng lại claim hoặc mở lại cửa sổ trên lượt cũ.
+
+RETRY1 dùng input 5f314b5a-5954-45e7-a30e-25e05bb934b3
+và run faa41448-7d96-49bc-b40d-5cf3317b757f trong namespace mới. Toàn bộ 20 slot, thứ tự,
+guarded arguments, SQL gốc, migration names, bucket, timing và key policy giống
+manifest D1v07 đã duyệt. Tổng D1v07 cũ + RETRY1 tối đa 20 request (0 + tối đa20).
+Đây là lượt nhập lại do owner yêu cầu, không phải automatic retry. Không tăng
+scope/quyền, Auth, fixture/object hoặc gate; M3 vẫn PARTIAL.
+
+LỖI LOCAL VÀ KIỂM CHỨNG
+Controller khởi động từ node host thiếu APPDATA và ProgramData, bị helper chặn
+trước controller intent và mọi request. Không nới validator; cung cấp environment
+allowlist đã xác minh từ PowerShell host. Node child dry environment/source check
+PASS, không đọc key hoặc bắt đầu controller. Environment file chỉ chứa allowlist
+đường dẫn Windows và encoding, không provider key.
+21 case RETRY1 PASS: 16 operating/launcher đã xong trong log đầu; 1 process case
+PASS bằng module runner và 4 controller case còn lại PASS riêng. Lượt gọi test
+process từ stdin không hợp lệ trên Windows, đã dừng đúng process test, giữ log;
+không sửa source để bỏ test hoặc coi lượt đầu là whole-suite PASS.
+Giữ 911 historical source, 359 external evidence, 341 original runtime và 7
+reference/toolchain pins. SQL guard và quyền executor vẫn chưa kiểm thực tế DB.
+Review tác giả, không independent/real-input/DEV acceptance.
+
+Package SHA256: 6ff4639ef26acc77dda5cf73433096eeb9c89dc51aa3507b0908677af22812ac
+Manifest SHA256: b43eb5e27cec9c911b9b8e90e38987a0726081be2c9e7ce002241ccd1cc3bdd2
+Manifest: docs/m3/PROGRESS_M3_D1_V07_RETRY1_OPERATIONS_MANIFEST_20261209.json
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-d1-v07-retry1-prepared-offline
+Actual grant/claim/console mới chỉ tạo sau kiểm admission, theo hai duyệt owner
+nêu trên. Template/package vẫn giữ false; không tự sửa frozen source để cấp quyền.
+Giữ M2 idle, gate đóng. Không Auth/fixture/object; không tự retry tiếp nếu lỗi.
+
+Không phải độc lập; không có migration permission proof hoặc DB guard test.

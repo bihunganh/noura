@@ -1,0 +1,49 @@
+NOURA M3 — C1 PREPARATION CHECKPOINT — 11/12/2026
+Status: OWNER_APPROVED_PREPARATION_WAITING_FOR_COMPLETED_UI_REVIEW. M3 PARTIAL.
+
+Owner approved existing C1 package, with build only AFTER Antigravity UI review.
+Manifest SHA256 e9a135636f97fec11165a3481bfe609ecc454cada5df93f331e240f224617277.
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+1049 dirty/untracked paths at entry; index empty. Existing work preserved.
+
+Actual checks in this slice:
+- C1 input pins: 97/98 MATCH; only editable progress_local_panel.dart differs.
+- UI task pins: 8/8 read-only MATCH; both allowed widget/test inputs differ.
+- Previous QA receipt: 97/98 inputs MATCH, same permitted widget difference;
+  all5 output hashes MATCH; receipt itself SHA256 9b546a27c5bf2f06630059c139f1049c9079cdb30a555eb2cfcdca21baee6ec2.
+- No completed AG UI report or receipt was present. Changed UI files are IN-FLIGHT,
+  not yet reviewed or accepted. No history repin, restore, integration or overwrite.
+- ui-before/ is a capture observed DURING Antigravity edits, NOT the immutable
+  task baseline. Original expected input hashes remain in the frozen task pins.
+- Existing Flutter, JDK, cached Gradle9.1, aapt2 and apksigner paths exist.
+  This is filesystem availability, not a new build/cache-completeness PASS.
+- Pixel_7 AVD config SHA unchanged: f0b09b210654d14d174ad3aac6527efe72b0fade2ec57356bc694c658d98b8ab.
+  No ADB, emulator, device or resource configuration operation.
+
+Execution deliberately not started before UI receipt:
+0 config-content reads; 0 scoped project calls (approved maximum1 remains unused);
+0 Auth/Storage/SQL calls; 0 fixture/object writes; 0 build/install/launch.
+No key entry needed. Public config file existence checked only.
+Backend gate was not queried or changed; its most recent verified closed state
+remains HISTORICAL R1 evidence, not refreshed proof. Default source opt-ins unchanged.
+No R1/D2/old claim replay. Old source/pins/receipts not rewritten.
+
+Next within approval, without asking the same permission again:
+1. Verify AG completed report/receipt, exact4file allowlist/output hashes and8
+   read-only pins; inspect both text occurrences/default/toggle behavior and
+   preservation of F1/P2 guards; run narrow regressions. Do not review partial edits.
+2. If accepted, wire ONLY ProgressPage argument serverConfirmationAvailable:
+   submission.isEnabled. Run required source validation and record actual outcomes.
+3. Validate existing public2field frontend config privately (reject secrets/extra
+   fields); exactly1 scoped get_project, fixed noura-dev/ACTIVE_HEALTHY, no retry.
+4. One cached offline C1 build, reviewed target/x86_64/debug5002/five opt-ins/native,
+   M2 A/B UUID metadata only; inspect new APK SHA/certificate and source/define
+   fingerprints, preserve C0. No key value in report/log/chat.
+
+No source behavior was changed by Codex in this slice; no test suite rerun.
+Prior1740PASS/25SKIP is previous-slice evidence, NOT a current UI or C1 PASS.
+C1 remains NOT_BUILT. All18 Android cases remain NOT_RUN; no AC accepted.
+Auth/runtime activation/device/synthetic fixture writes still require separately
+bound approval after an exact APK exists. C1 approval does not grant these actions.
+Target15/12 remains at risk until real SDK/Storage/Android evidence; no completion claim.
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261211-m3-c1-preparation

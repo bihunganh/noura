@@ -1,0 +1,78 @@
+NOURA M3 — CONFIRMED PHOTO SAVE / RECONCILIATION — OFFLINE CONTRACT
+Owner authorization: continue SDK/backend offline; no DEV/Auth/SQL/Storage start.
+PH01–PH08 approval remains the existing PHOTO_D1_OWNER_APPROVAL_20261207 record.
+This adds implementation and an internal server API, not a new business decision,
+public HTTP contract, deployment grant, frontend gate override or M3 acceptance.
+
+PRODUCT BEHAVIOR IMPLEMENTED
+createProgressPhotoUploadServer composes the EXISTING verifier, job/claim and
+immutable artifact/readback/publication ports. Construction makes no call and
+does not read keys from environment. The host injects trusted fetch/server keys,
+approved normalizer build and decoder. Keys and primitives are not Flutter code.
+submitConfirmed requires an explicit true confirmation, exact photo UUID,
+logical date, timezone/preference version and 1..10485760 input bytes. It snapshots
+primitives/copies bytes before awaits; no caller owner/path/URL is used. Invalid
+calendar dates, oversized/unconfirmed input reject before any port call.
+
+Order: verify bearer -> isolated pinned decoder -> verify same owner/session/exp
+again -> reserve exact date/zone/preference -> processing CAS -> durable intent
+claim before immutable upload -> full readback -> verify same principal again ->
+publish exact intent witness. APPLIED is returned only for the exact ready/version/
+hash receipt. Only photoId/version/outcome cross this internal result boundary.
+No original image, descriptor, raw provider error, secret, filename or URL returns.
+Decoder failure/wrong approved build cannot consume a slot. SQL independently
+checks live user/session/profile/config after locks; getUser alone is not the
+database authorization guard. Existing one/day metrics and nonoverlap phases do
+not change. The supplied date is explicit; no EXIF/device-UTC date inference.
+
+UNKNOWN / RECOVERY
+Reservation or later uncertainty returns UNRESOLVED, never an automatic upload
+retry, new photo ID, pending retirement, DELETE or quota release. REJECTED also
+does NOT prove absence of a previous attempt; the future SDK must keep its journal
+until an authoritative matching receipt resolves that attempt.
+Explicit reconcile requires confirmation, bearer and the SAME photo UUID. It
+calls new lookup_progress_photo_upload (SELECT/locks only), obtains the committed
+server intent, reads/validates the existing object and idempotently publishes.
+It never normalizes/reserves/begins/claims or uploads. Publication CAN write the
+ready metadata transaction: the entire reconciliation is NOT a read-only endpoint.
+An already-ready job reconciles using its original processing intent version.
+Lookup null means unresolved, not absent/safe to resubmit. Missing object/error
+does not cause re-upload. Early failures leaving no committed intent stay pending;
+this slice does not implement a safe resume/cleanup workflow for those jobs.
+
+DECODER BRIDGE
+progress_photo_normalizer_port.mjs runs the unchanged media_normalize_v01.py
+worker with -B -S, exact Python/worker/capsule SHA checks and the existing codec
+verification. Original image travels only through RAM/stdin, never a file/argv.
+No ambient provider keys, PYTHONPATH or credentials enter the child environment;
+stderr is discarded. Framed output is bounded to 5MiB+4104 bytes and checked with
+the existing JPEG descriptor verifier. Parent timeout/abort kills and waits for
+the child; existing worker applies 512MiB/process and15s policy limits. Owned
+buffers are cleared, including late decoder output after cancellation; no claim
+that every VM/OS copy is erased. Caller retains ownership of its input buffer.
+The complete use case shares a15s budget including decoding and all downstream
+ports; outer cancellation cannot renew it. Future HTTP body streaming/admission
+must be included in the host's whole-request budget as well.
+The Windows capsule is still offline evidence, NOT a Linux/Edge/container build.
+
+NEW LOOKUP SQL — OUTSIDE D1
+progress_photo_upload_lookup.sql is additive after photo_upload_intents. Private
+definer helper: service/runtime guard -> same owner advisory lock order -> live
+actor -> own photo/job -> approved enabled build -> actor recheck after waits.
+Only processing/ready with exact committed intent/version and no absence proof
+is returned. Tombstoned/foreign/missing/ineligible jobs return null. No job DML,
+new dispatch, lease extension, object URL, Storage operation or quota release.
+Invoker API wrapper; PUBLIC/anon/authenticated EXECUTE revoked on both functions.
+No existing functions, tables, policies, exposed schemas or grants are rewritten.
+Do NOT append this SQL to frozen D1 or replay consumed claims. A future backend
+execution package must review the new SQL and old blockers in its own baseline.
+
+STILL MISSING BEFORE ANDROID ACCEPTANCE
+No public upload HTTP handler/listener, host rate/concurrency admission, hosted
+codec capsule/worker deployment, native picker/upload transport or client durable
+photo journal/composition is provided here. Existing metrics pending is not a
+photo upload journal. App still cannot call this path and no gate is opened.
+Physical deletion/absence verification, retention/purge/monitoring and exact APK
+save/reopen/A-B-anon/TTL/delete tests remain. UI confirmation fix remains with
+Antigravity. M3 stays PARTIAL; SDK photo transport must bind to a reviewed hosted
+protocol and durable journal, not invoke service-only SQL or Storage directly.

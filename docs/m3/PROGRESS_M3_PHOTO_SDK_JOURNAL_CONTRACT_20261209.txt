@@ -1,0 +1,103 @@
+NOURA M3 — PHOTO SDK / DURABLE JOURNAL — OFFLINE CONTRACT
+Implemented offline; NO DEV/Auth/SQL/Storage/device/gate activation authority.
+Business rules remain PH01–PH08 as approved in PHOTO_D1_OWNER_APPROVAL_20261207.
+One editable metric/account/day and inclusive nonoverlap phases are unchanged.
+
+SDK COMPOSITION
+ProgressPhotoUploadRuntime.fromSdk is explicit Android-only composition of the
+existing SDK lease credentials, new binary HTTP gateway, photo submission flow
+and a separate SQLite photo journal. Construction performs no file/network/Auth
+operation. It receives the existing client/source and never signs in, getUser,
+refreshes, signs out or disposes them. The SERVER still verifies JWT/actor/RLS.
+progressWritesEnabled=false closes runtime/flow/gateway/native port before ID
+generation, journal open, credentials or HTTP. No provider/route/UI opts it in.
+Loopback-only test factories accept literal http://127.0.0.1 or http://[::1],
+not DEV, DNS localhost, arbitrary origin/path/userinfo/query or production bypass.
+
+CONFIRMATION / JOURNAL
+Caller supplies current ProgressSessionScope, explicit userConfirmed=true,
+selected logical date, timezone, preference version and original bytes in RAM.
+SDK checks bounds1..10485760 and metadata shape; full JPEG/PNG/decoded-pixel/
+EXIF/metadata policy is still enforced by the pinned SERVER decoder. Host/native
+picker/UI must preview/filter supported input before calling this low-level port.
+Some scheduling fixtures use synthetic non-decoded bytes and are not codec proof.
+The flow copies input before its first await; caller's buffer is not modified.
+Before generating a fresh photo UUID it checks that account's pending slot.
+Then an exclusive INSERT commits durable metadata BEFORE gateway dispatch.
+PRIMARY KEY(backend,owner_id) admits at most1 unresolved photo per account. This
+is a serialized SDK implementation restriction, NOT a new1photo/day policy: after
+successful retirement, another photo is possible subject to backend3/day quota.
+
+Separate Android file: noura_pending_progress_photos_v1.db, schema1, FULL sync.
+Only6 columns: backend,owner_id,photo_id,logical_date,timezone,preference_version.
+No original/normalized bytes, input hash, filename/path, token, SDK session, secret
+or grant. App-private SQLite metadata is not encrypted by this implementation.
+No modification/migration of Nutrition/Workout/existing metrics databases.
+Memory/URI/non-absolute DB, unknown schema/extra tables/triggers fail closed;
+format/shape errors do not clear rows. Each native journal owns its own connection
+(singleInstance=false), so closing another owner cannot close this connection.
+Insert-first admission avoids a read->write lock-upgrade race across connections.
+Current-scope guard is rechecked inside stage/retire transaction; a failed guard
+rolls back. Retirement DELETE compares all6 metadata fields and exact context.
+No generic clear/cancel/force-retire/purge/resend API exists.
+
+RECOVERY AND SESSION OWNERSHIP
+Only an APPLIED receipt bound to backend/owner/photo and fresh-photo ready v3 may
+retire. UNRESOLVED, REJECTED, transport/parser failure, null lookup and stale result
+retain pending. Even an identical duplicate stage never re-grants dispatch.
+After close/reopen reconcile loads the SAME photo ID; no bytes/new photo UUID,
+reservation/claim/upload. Request nonce is new per HTTP request; it is NOT a new
+photo/idempotency identity. Reconciliation may publish ready metadata on server,
+so it is not an endpoint covered by old read-only approvals.
+Crash after journal commit but before HTTP leaves a conservative unresolved row.
+No automatic resume/cleanup for an unclaimed/not-found job is introduced. A later
+reviewed authoritative backend disposition is needed to safely resolve that case.
+Do not label REJECTED/notFound as absence or use it to silently free the slot.
+
+Scope identity AND isCurrent must match before/after awaits and before retirement.
+New session same owner can reconcile that owner's durable row while stale old
+callbacks cannot retire it or unlock the new busy operation. B cannot query A's
+journal through this flow. Logout/expiry cannot undo a request already dispatched;
+server live checks and immutable intent remain authoritative.
+Runtime.close invalidates flow, cancels gateway requests, awaits its operations,
+then closes SQLite. It never deletes unresolved metadata or closes caller SDK.
+Owned request buffers clear on completion/cancellation; no all-VM-copy guarantee.
+
+CANDIDATE HTTP PROTOCOL — IMPLEMENTED OFFLINE, NOT APPROVED/DEPLOYED HOST API
+Version noura-progress-photo-upload-v1; fixed noura-dev origin in production port.
+POST /functions/v1/progress-media/upload: application/octet-stream original bytes.
+POST /functions/v1/progress-media/reconcile: empty body, SAME photo UUID.
+Both require existing bearer + client publishable key + no-store, and headers:
+x-noura-photo-protocol, x-noura-photo-id, x-noura-request-id,
+x-noura-user-confirmed=true. Upload only adds x-noura-photo-date,
+x-noura-timezone, x-noura-preference-version; recovery denies those fields.
+No caller owner/bucket/object-path/URL/descriptor/TTL field.
+JSON response: protocol,owner_id,photo_id,request_id,outcome; APPLIED alone adds
+version=3. Outcomes APPLIED/UNRESOLVED/REJECTED. SDK validates exact unique keys,
+UTF8, all bindings/version,4096byte bound, length, JSON content-type/no-store and
+denies redirects, cookies, content encoding and arbitrary extra values.
+One15s SDK budget spans HTTP/stream; no retry. Dispose aborts pending requests
+and cancels late/unread response bodies. Each native request has a private client.
+
+SERVER ADAPTER
+progress_photo_upload_http.mjs is a Request/Response adapter, NO listener or
+environment/key loading. Mandatory trusted verifyPrincipal + admission + useCase
+ports. Verify before body; admission must supply reviewed host rate/concurrency
+enforcement (no permissive production default). Body/normalization/use case share
+the outer15s request budget. Recheck same principal after core completion; no
+APPLIED envelope after session replacement. Output generic errors/no-store;
+release admission exactly once, including late cancellation, without exposing
+provider errors. Existing upload core/SQL/decoder sources stay unchanged.
+Test fixture binds only127.0.0.1 with an explicit synthetic environment marker;
+its verifier/admission/use case are mocks, not a production authentication host.
+
+EVIDENCE / LIMITS
+Real file-backed SQLite close/reopen + two independent connections + real Dart
+HttpClient -> Node candidate adapter interoperability. These prove local storage
+and protocol behavior only. Full Android process kill/power-loss/device filesystem,
+actual JWT/PostgREST/Storage, rate-limit effectiveness, visual fidelity and native
+save/reopen/privacy/TTL/delete are NOT acceptance from these tests.
+No real Auth/token input, SQL apply or Storage creation/write in this slice.
+Native picker/UI mounting, hosted codec/transport deployment, unclaimed-job
+disposition, physical delete/absence/retention and exact APK tests remain.
+Old pins/manifests/receipts/claims are immutable; no replay or D1 delta implicit.

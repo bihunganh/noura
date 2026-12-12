@@ -1,0 +1,1810 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_FOR_OWNER_REVIEW",
+  "synthetic_only": true,
+  "product_implementation": false,
+  "baseline_commit": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "clock_utc": "2026-12-20T17:30:00Z",
+  "decisions": {
+    "Q5-M3-A": "owner_approved",
+    "Q5-M3-B": "owner_approved",
+    "SCOPE-M3": "scope_required",
+    "P-DATE": "proposal",
+    "P-WINDOW": "proposal",
+    "P-ZONE-HISTORY": "proposal",
+    "P-PHASE": "proposal",
+    "P-METRIC": "proposal",
+    "P-WARN": "proposal",
+    "P-WRITE": "proposal",
+    "P-COMMAND": "proposal",
+    "P-COMPARE": "proposal",
+    "P-PHOTO": "proposal",
+    "P-ACCESS": "proposal",
+    "P-SIGNED-ALT": "proposal",
+    "P-DELETE": "proposal",
+    "P-EXPORT": "proposal"
+  },
+  "metrics": [
+    {
+      "id": "a-before",
+      "owner": "A",
+      "date": "2026-11-30",
+      "weight_kg": "69.00",
+      "waist_cm": "81.00",
+      "version": 1
+    },
+    {
+      "id": "a-01",
+      "owner": "A",
+      "date": "2026-12-01",
+      "weight_kg": "70.00",
+      "waist_cm": "80.00",
+      "version": 1
+    },
+    {
+      "id": "a-06",
+      "owner": "A",
+      "date": "2026-12-06",
+      "weight_kg": "71.00",
+      "waist_cm": "79.00",
+      "version": 1
+    },
+    {
+      "id": "a-07",
+      "owner": "A",
+      "date": "2026-12-07",
+      "weight_kg": null,
+      "waist_cm": "78.00",
+      "version": 1
+    },
+    {
+      "id": "a-08",
+      "owner": "A",
+      "date": "2026-12-08",
+      "weight_kg": "71.00",
+      "waist_cm": null,
+      "version": 1
+    },
+    {
+      "id": "a-12",
+      "owner": "A",
+      "date": "2026-12-12",
+      "weight_kg": "72.00",
+      "waist_cm": "77.00",
+      "version": 1
+    },
+    {
+      "id": "a-after",
+      "owner": "A",
+      "date": "2026-12-13",
+      "weight_kg": "73.00",
+      "waist_cm": "76.00",
+      "version": 1
+    },
+    {
+      "id": "b-01",
+      "owner": "B",
+      "date": "2026-12-01",
+      "weight_kg": "90.00",
+      "waist_cm": "95.00",
+      "version": 1
+    },
+    {
+      "id": "b-06",
+      "owner": "B",
+      "date": "2026-12-06",
+      "weight_kg": "89.00",
+      "waist_cm": "94.00",
+      "version": 1
+    }
+  ],
+  "photos": [
+    {
+      "id": "photo-a-01",
+      "owner": "A",
+      "date": "2026-12-01",
+      "state": "ready",
+      "synthetic": true
+    },
+    {
+      "id": "photo-a-06",
+      "owner": "A",
+      "date": "2026-12-06",
+      "state": "ready",
+      "synthetic": true
+    },
+    {
+      "id": "photo-a-06b",
+      "owner": "A",
+      "date": "2026-12-06",
+      "state": "ready",
+      "synthetic": true
+    },
+    {
+      "id": "photo-a-upload",
+      "owner": "A",
+      "date": "2026-12-07",
+      "state": "uploading",
+      "synthetic": true
+    },
+    {
+      "id": "photo-a-failed",
+      "owner": "A",
+      "date": "2026-12-08",
+      "state": "failed",
+      "synthetic": true
+    },
+    {
+      "id": "photo-a-deleted",
+      "owner": "A",
+      "date": "2026-12-09",
+      "state": "delete_pending",
+      "synthetic": true
+    },
+    {
+      "id": "photo-b-06",
+      "owner": "B",
+      "date": "2026-12-06",
+      "state": "ready",
+      "synthetic": true
+    }
+  ],
+  "cases": {
+    "phase": [
+      {
+        "id": "PH-SHARED-END",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "candidate",
+          "owner": "A",
+          "start": "2026-12-12",
+          "end": "2026-12-20"
+        },
+        "expected": "overlap"
+      },
+      {
+        "id": "PH-ADJACENT",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "candidate",
+          "owner": "A",
+          "start": "2026-12-13",
+          "end": "2026-12-20"
+        },
+        "expected": "allowed"
+      },
+      {
+        "id": "PH-SHARED-START",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "candidate",
+          "owner": "A",
+          "start": "2026-11-20",
+          "end": "2026-12-01"
+        },
+        "expected": "overlap"
+      },
+      {
+        "id": "PH-PREVIOUS-ADJACENT",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "candidate",
+          "owner": "A",
+          "start": "2026-11-20",
+          "end": "2026-11-30"
+        },
+        "expected": "allowed"
+      },
+      {
+        "id": "PH-CONTAINED",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "candidate",
+          "owner": "A",
+          "start": "2026-12-04",
+          "end": "2026-12-05"
+        },
+        "expected": "overlap"
+      },
+      {
+        "id": "PH-CONTAINS",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "candidate",
+          "owner": "A",
+          "start": "2026-11-01",
+          "end": "2026-12-30"
+        },
+        "expected": "overlap"
+      },
+      {
+        "id": "PH-EXACT",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "candidate",
+          "owner": "A",
+          "start": "2026-12-01",
+          "end": "2026-12-12"
+        },
+        "expected": "overlap"
+      },
+      {
+        "id": "PH-SAME-DAY",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "candidate",
+          "owner": "A",
+          "start": "2026-12-06",
+          "end": "2026-12-06"
+        },
+        "expected": "overlap"
+      },
+      {
+        "id": "PH-OWNER-B",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "candidate",
+          "owner": "B",
+          "start": "2026-12-01",
+          "end": "2026-12-12"
+        },
+        "expected": "allowed"
+      },
+      {
+        "id": "PH-INVALID-ORDER",
+        "decision_status": "scope_required",
+        "decision_refs": [
+          "SCOPE-M3"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "new",
+          "owner": "A",
+          "start": "2026-12-08",
+          "end": "2026-12-07"
+        },
+        "expected": "invalid_order"
+      },
+      {
+        "id": "PH-EDIT-SELF",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHASE",
+          "Q5-M3-A"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12"
+          }
+        ],
+        "candidate": {
+          "id": "phase-A1",
+          "owner": "A",
+          "start": "2026-12-01",
+          "end": "2026-12-15"
+        },
+        "expected": "allowed"
+      },
+      {
+        "id": "PH-TOMBSTONE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHASE"
+        ],
+        "existing": [
+          {
+            "id": "phase-A1",
+            "owner": "A",
+            "start": "2026-12-01",
+            "end": "2026-12-12",
+            "deleted": true
+          }
+        ],
+        "candidate": {
+          "id": "new",
+          "owner": "A",
+          "start": "2026-12-01",
+          "end": "2026-12-12"
+        },
+        "expected": "allowed"
+      }
+    ],
+    "daily_identity": [
+      {
+        "id": "DM-SAME-DAY",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-B"
+        ],
+        "left": {
+          "owner": "A",
+          "date": "2026-12-06"
+        },
+        "right": {
+          "owner": "A",
+          "date": "2026-12-06"
+        },
+        "same_record": true
+      },
+      {
+        "id": "DM-NEXT-DAY",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-B"
+        ],
+        "left": {
+          "owner": "A",
+          "date": "2026-12-06"
+        },
+        "right": {
+          "owner": "A",
+          "date": "2026-12-07"
+        },
+        "same_record": false
+      },
+      {
+        "id": "DM-OWNER-B",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-B"
+        ],
+        "left": {
+          "owner": "A",
+          "date": "2026-12-06"
+        },
+        "right": {
+          "owner": "B",
+          "date": "2026-12-06"
+        },
+        "same_record": false
+      }
+    ],
+    "daily_commands": [
+      {
+        "id": "DM-CREATE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE",
+          "Q5-M3-B"
+        ],
+        "owner": "A",
+        "date": "2026-12-06",
+        "current": null,
+        "command": {
+          "operation": "create",
+          "expected_version": 0,
+          "id": "metric-A-06",
+          "patch": {
+            "weight_kg": "70.00",
+            "waist_cm": null
+          }
+        },
+        "expected": {
+          "outcome": "saved",
+          "record": {
+            "id": "metric-A-06",
+            "weight_kg": "70.00",
+            "waist_cm": null,
+            "version": 1,
+            "deleted": false
+          }
+        }
+      },
+      {
+        "id": "DM-PATCH-WEIGHT",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE",
+          "Q5-M3-B"
+        ],
+        "owner": "A",
+        "date": "2026-12-06",
+        "current": {
+          "id": "metric-A-06",
+          "weight_kg": "70.00",
+          "waist_cm": "80.00",
+          "version": 1,
+          "deleted": false
+        },
+        "command": {
+          "operation": "patch",
+          "expected_version": 1,
+          "patch": {
+            "weight_kg": "71.00"
+          }
+        },
+        "expected": {
+          "outcome": "saved",
+          "record": {
+            "id": "metric-A-06",
+            "weight_kg": "71.00",
+            "waist_cm": "80.00",
+            "version": 2,
+            "deleted": false
+          }
+        }
+      },
+      {
+        "id": "DM-CLEAR-WAIST",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE",
+          "Q5-M3-B"
+        ],
+        "owner": "A",
+        "date": "2026-12-06",
+        "current": {
+          "id": "metric-A-06",
+          "weight_kg": "70.00",
+          "waist_cm": "80.00",
+          "version": 1,
+          "deleted": false
+        },
+        "command": {
+          "operation": "patch",
+          "expected_version": 1,
+          "patch": {
+            "waist_cm": null
+          }
+        },
+        "expected": {
+          "outcome": "saved",
+          "record": {
+            "id": "metric-A-06",
+            "weight_kg": "70.00",
+            "waist_cm": null,
+            "version": 2,
+            "deleted": false
+          }
+        }
+      },
+      {
+        "id": "DM-CLEAR-BOTH",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE",
+          "Q5-M3-B"
+        ],
+        "owner": "A",
+        "date": "2026-12-06",
+        "current": {
+          "id": "metric-A-06",
+          "weight_kg": "70.00",
+          "waist_cm": "80.00",
+          "version": 1,
+          "deleted": false
+        },
+        "command": {
+          "operation": "patch",
+          "expected_version": 1,
+          "patch": {
+            "weight_kg": null,
+            "waist_cm": null
+          }
+        },
+        "expected": {
+          "outcome": "at_least_one_required",
+          "record": {
+            "id": "metric-A-06",
+            "weight_kg": "70.00",
+            "waist_cm": "80.00",
+            "version": 1,
+            "deleted": false
+          }
+        }
+      },
+      {
+        "id": "DM-STALE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE",
+          "Q5-M3-B"
+        ],
+        "owner": "A",
+        "date": "2026-12-06",
+        "current": {
+          "id": "metric-A-06",
+          "weight_kg": "70.00",
+          "waist_cm": "80.00",
+          "version": 2,
+          "deleted": false
+        },
+        "command": {
+          "operation": "patch",
+          "expected_version": 1,
+          "patch": {
+            "weight_kg": "71.00"
+          }
+        },
+        "expected": {
+          "outcome": "conflict",
+          "record": {
+            "id": "metric-A-06",
+            "weight_kg": "70.00",
+            "waist_cm": "80.00",
+            "version": 2,
+            "deleted": false
+          }
+        }
+      },
+      {
+        "id": "DM-CREATE-EXISTS",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE",
+          "Q5-M3-B"
+        ],
+        "owner": "A",
+        "date": "2026-12-06",
+        "current": {
+          "id": "metric-A-06",
+          "weight_kg": "70.00",
+          "waist_cm": "80.00",
+          "version": 1,
+          "deleted": false
+        },
+        "command": {
+          "operation": "create",
+          "expected_version": 0,
+          "id": "different-id",
+          "patch": {
+            "weight_kg": "71.00"
+          }
+        },
+        "expected": {
+          "outcome": "conflict",
+          "record": {
+            "id": "metric-A-06",
+            "weight_kg": "70.00",
+            "waist_cm": "80.00",
+            "version": 1,
+            "deleted": false
+          }
+        }
+      },
+      {
+        "id": "DM-DELETE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE",
+          "Q5-M3-B"
+        ],
+        "owner": "A",
+        "date": "2026-12-06",
+        "current": {
+          "id": "metric-A-06",
+          "weight_kg": "70.00",
+          "waist_cm": "80.00",
+          "version": 1,
+          "deleted": false
+        },
+        "command": {
+          "operation": "delete",
+          "expected_version": 1
+        },
+        "expected": {
+          "outcome": "saved",
+          "record": {
+            "id": "metric-A-06",
+            "weight_kg": null,
+            "waist_cm": null,
+            "version": 2,
+            "deleted": true
+          }
+        }
+      },
+      {
+        "id": "DM-CREATE-TOMBSTONE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE",
+          "Q5-M3-B"
+        ],
+        "owner": "A",
+        "date": "2026-12-06",
+        "current": {
+          "id": "metric-A-06",
+          "weight_kg": null,
+          "waist_cm": null,
+          "version": 2,
+          "deleted": true
+        },
+        "command": {
+          "operation": "create",
+          "expected_version": 0,
+          "id": "different-id",
+          "patch": {
+            "weight_kg": "71.00"
+          }
+        },
+        "expected": {
+          "outcome": "conflict",
+          "record": {
+            "id": "metric-A-06",
+            "weight_kg": null,
+            "waist_cm": null,
+            "version": 2,
+            "deleted": true
+          }
+        }
+      },
+      {
+        "id": "DM-RESTORE-SAME-ID",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE",
+          "Q5-M3-B"
+        ],
+        "owner": "A",
+        "date": "2026-12-06",
+        "current": {
+          "id": "metric-A-06",
+          "weight_kg": null,
+          "waist_cm": null,
+          "version": 2,
+          "deleted": true
+        },
+        "command": {
+          "operation": "restore",
+          "expected_version": 2,
+          "patch": {
+            "waist_cm": "79.00"
+          }
+        },
+        "expected": {
+          "outcome": "saved",
+          "record": {
+            "id": "metric-A-06",
+            "weight_kg": null,
+            "waist_cm": "79.00",
+            "version": 3,
+            "deleted": false
+          }
+        }
+      }
+    ],
+    "comparison": [
+      {
+        "id": "CMP-BASE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-01",
+          "2026-12-06"
+        ],
+        "expected": {
+          "dates": [
+            "2026-12-01",
+            "2026-12-06"
+          ],
+          "source_ids": [
+            "a-01",
+            "a-06"
+          ],
+          "weight_kg": "1.00",
+          "waist_cm": "-1.00"
+        }
+      },
+      {
+        "id": "CMP-REVERSED",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-06",
+          "2026-12-01"
+        ],
+        "expected": {
+          "dates": [
+            "2026-12-01",
+            "2026-12-06"
+          ],
+          "source_ids": [
+            "a-01",
+            "a-06"
+          ],
+          "weight_kg": "1.00",
+          "waist_cm": "-1.00"
+        }
+      },
+      {
+        "id": "CMP-MISSING-WEIGHT",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-06",
+          "2026-12-07"
+        ],
+        "expected": {
+          "dates": [
+            "2026-12-06",
+            "2026-12-07"
+          ],
+          "source_ids": [
+            "a-06",
+            "a-07"
+          ],
+          "weight_kg": null,
+          "waist_cm": "-1.00"
+        }
+      },
+      {
+        "id": "CMP-ZERO-REAL",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-06",
+          "2026-12-08"
+        ],
+        "expected": {
+          "dates": [
+            "2026-12-06",
+            "2026-12-08"
+          ],
+          "source_ids": [
+            "a-06",
+            "a-08"
+          ],
+          "weight_kg": "0.00",
+          "waist_cm": null
+        }
+      },
+      {
+        "id": "CMP-ONE-ROW",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-05",
+          "2026-12-06"
+        ],
+        "expected": {
+          "dates": [
+            "2026-12-05",
+            "2026-12-06"
+          ],
+          "source_ids": [
+            null,
+            "a-06"
+          ],
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      },
+      {
+        "id": "CMP-NO-ROW",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-02",
+          "2026-12-03"
+        ],
+        "expected": {
+          "dates": [
+            "2026-12-02",
+            "2026-12-03"
+          ],
+          "source_ids": [
+            null,
+            null
+          ],
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      },
+      {
+        "id": "CMP-OWNER-B",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE"
+        ],
+        "owner": "B",
+        "dates": [
+          "2026-12-01",
+          "2026-12-06"
+        ],
+        "expected": {
+          "dates": [
+            "2026-12-01",
+            "2026-12-06"
+          ],
+          "source_ids": [
+            "b-01",
+            "b-06"
+          ],
+          "weight_kg": "-1.00",
+          "waist_cm": "-1.00"
+        }
+      },
+      {
+        "id": "CMP-SAME-DATE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-06",
+          "2026-12-06"
+        ],
+        "expected": {
+          "status": "distinct_dates_required"
+        }
+      }
+    ],
+    "range": [
+      {
+        "id": "RANGE-BOTH-BOUNDS",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE",
+          "P-DATE"
+        ],
+        "owner": "A",
+        "range": [
+          "2026-12-01",
+          "2026-12-12"
+        ],
+        "expected_ids": [
+          "a-01",
+          "a-06",
+          "a-07",
+          "a-08",
+          "a-12"
+        ]
+      },
+      {
+        "id": "RANGE-EMPTY",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE",
+          "P-DATE"
+        ],
+        "owner": "A",
+        "range": [
+          "2026-10-01",
+          "2026-10-31"
+        ],
+        "expected_ids": []
+      },
+      {
+        "id": "RANGE-ONE-DAY",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE",
+          "P-DATE"
+        ],
+        "owner": "A",
+        "range": [
+          "2026-12-06",
+          "2026-12-06"
+        ],
+        "expected_ids": [
+          "a-06"
+        ]
+      },
+      {
+        "id": "RANGE-OWNER-B",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMPARE",
+          "P-DATE"
+        ],
+        "owner": "B",
+        "range": [
+          "2026-12-01",
+          "2026-12-12"
+        ],
+        "expected_ids": [
+          "b-01",
+          "b-06"
+        ]
+      }
+    ],
+    "values": [
+      {
+        "id": "VAL-01",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "0",
+        "unit": "kg",
+        "expected": "invalid"
+      },
+      {
+        "id": "VAL-02",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "-1",
+        "unit": "kg",
+        "expected": "invalid"
+      },
+      {
+        "id": "VAL-03",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "NaN",
+        "unit": "kg",
+        "expected": "invalid"
+      },
+      {
+        "id": "VAL-04",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "Infinity",
+        "unit": "kg",
+        "expected": "invalid"
+      },
+      {
+        "id": "VAL-05",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "70.001",
+        "unit": "kg",
+        "expected": "invalid"
+      },
+      {
+        "id": "VAL-06",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "1e2",
+        "unit": "kg",
+        "expected": "invalid"
+      },
+      {
+        "id": "VAL-07",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "1000.01",
+        "unit": "kg",
+        "expected": "invalid"
+      },
+      {
+        "id": "VAL-08",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "1000.00",
+        "unit": "kg",
+        "expected": "warning"
+      },
+      {
+        "id": "VAL-09",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "0.01",
+        "unit": "kg",
+        "expected": "warning"
+      },
+      {
+        "id": "VAL-10",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "29.99",
+        "unit": "kg",
+        "expected": "warning"
+      },
+      {
+        "id": "VAL-11",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "30.00",
+        "unit": "kg",
+        "expected": "valid"
+      },
+      {
+        "id": "VAL-12",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "350.00",
+        "unit": "kg",
+        "expected": "valid"
+      },
+      {
+        "id": "VAL-13",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "350.01",
+        "unit": "kg",
+        "expected": "warning"
+      },
+      {
+        "id": "VAL-14",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "250.00",
+        "unit": "cm",
+        "expected": "valid"
+      },
+      {
+        "id": "VAL-15",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "250.01",
+        "unit": "cm",
+        "expected": "warning"
+      },
+      {
+        "id": "VAL-16",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "80.00",
+        "unit": "cm",
+        "expected": "valid"
+      },
+      {
+        "id": "VAL-17",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "input": "",
+        "unit": "cm",
+        "expected": "invalid"
+      }
+    ],
+    "photos": [
+      {
+        "id": "PHOTO-ZERO",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO",
+          "P-COMPARE",
+          "P-DELETE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-01",
+          "2026-12-06"
+        ],
+        "photo_ids": [
+          null,
+          null
+        ],
+        "expected": {
+          "status": "insufficient",
+          "ids": []
+        }
+      },
+      {
+        "id": "PHOTO-ONE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO",
+          "P-COMPARE",
+          "P-DELETE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-01",
+          "2026-12-06"
+        ],
+        "photo_ids": [
+          "photo-a-01",
+          null
+        ],
+        "expected": {
+          "status": "insufficient",
+          "ids": []
+        }
+      },
+      {
+        "id": "PHOTO-TWO",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO",
+          "P-COMPARE",
+          "P-DELETE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-01",
+          "2026-12-06"
+        ],
+        "photo_ids": [
+          "photo-a-01",
+          "photo-a-06"
+        ],
+        "expected": {
+          "status": "pair",
+          "ids": [
+            "photo-a-01",
+            "photo-a-06"
+          ]
+        }
+      },
+      {
+        "id": "PHOTO-SAME-DAY",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO",
+          "P-COMPARE",
+          "P-DELETE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-06",
+          "2026-12-06"
+        ],
+        "photo_ids": [
+          "photo-a-06",
+          "photo-a-06b"
+        ],
+        "expected": {
+          "status": "distinct_dates_required",
+          "ids": []
+        }
+      },
+      {
+        "id": "PHOTO-UPLOADING",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO",
+          "P-COMPARE",
+          "P-DELETE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-01",
+          "2026-12-07"
+        ],
+        "photo_ids": [
+          "photo-a-01",
+          "photo-a-upload"
+        ],
+        "expected": {
+          "status": "insufficient",
+          "ids": []
+        }
+      },
+      {
+        "id": "PHOTO-FAILED",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO",
+          "P-COMPARE",
+          "P-DELETE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-01",
+          "2026-12-08"
+        ],
+        "photo_ids": [
+          "photo-a-01",
+          "photo-a-failed"
+        ],
+        "expected": {
+          "status": "insufficient",
+          "ids": []
+        }
+      },
+      {
+        "id": "PHOTO-DELETED",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO",
+          "P-COMPARE",
+          "P-DELETE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-01",
+          "2026-12-09"
+        ],
+        "photo_ids": [
+          "photo-a-01",
+          "photo-a-deleted"
+        ],
+        "expected": {
+          "status": "insufficient",
+          "ids": []
+        }
+      },
+      {
+        "id": "PHOTO-OWNER-B",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO",
+          "P-COMPARE",
+          "P-DELETE"
+        ],
+        "owner": "A",
+        "dates": [
+          "2026-12-01",
+          "2026-12-06"
+        ],
+        "photo_ids": [
+          "photo-a-01",
+          "photo-b-06"
+        ],
+        "expected": {
+          "status": "insufficient",
+          "ids": []
+        }
+      }
+    ],
+    "runtime": [
+      {
+        "id": "RT-PH-RACE",
+        "decision_status": "owner_approved",
+        "decision_refs": [
+          "Q5-M3-A"
+        ],
+        "ac": [
+          "AC-P1"
+        ],
+        "preconditions": "Concurrent overlapping phase creates.",
+        "expected_assertions": [
+          "Exactly1commit; loser overlap; A/B independent."
+        ],
+        "required_layers": [
+          "local_postgres_two_connections",
+          "real_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-PH-EDIT",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHASE"
+        ],
+        "ac": [
+          "AC-P1"
+        ],
+        "preconditions": "Concurrent same-version phase editors.",
+        "expected_assertions": [
+          "CAS1winner; stale0write; overlap rechecked."
+        ],
+        "required_layers": [
+          "local_postgres",
+          "real_backend",
+          "native"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-PH-DELETE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHASE"
+        ],
+        "ac": [
+          "AC-P1"
+        ],
+        "preconditions": "Phase selected with underlying records.",
+        "expected_assertions": [
+          "Delete invalidates selection; metrics/photos content/date/owner unchanged."
+        ],
+        "required_layers": [
+          "real_backend",
+          "native"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-DAILY-RACE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "Q5-M3-B",
+          "P-WRITE"
+        ],
+        "ac": [
+          "AC-P2"
+        ],
+        "preconditions": "Two same-day creates expected0.",
+        "expected_assertions": [
+          "One row; loser conflict; no silent overwrite."
+        ],
+        "required_layers": [
+          "local_postgres_two_connections",
+          "real_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-AUTH",
+        "decision_status": "scope_required",
+        "decision_refs": [
+          "SCOPE-M3"
+        ],
+        "ac": [
+          "AC-S1"
+        ],
+        "preconditions": "Real A/B/anon/revoked/expired/incomplete-profile sessions.",
+        "expected_assertions": [
+          "Deny every unauthorized read/write/receipt/compare/export path."
+        ],
+        "required_layers": [
+          "real_jwt_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-DIRECT",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-WRITE"
+        ],
+        "ac": [
+          "AC-S1"
+        ],
+        "preconditions": "Direct DML, owner spoof and reassignment.",
+        "expected_assertions": [
+          "No direct DML or RPC owner reassignment."
+        ],
+        "required_layers": [
+          "real_jwt_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-REPLAY",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMMAND"
+        ],
+        "ac": [
+          "AC-P2",
+          "AC-S2"
+        ],
+        "preconditions": "Confirmed command replay after success and later deletion.",
+        "expected_assertions": [
+          "One mutation; immutable receipt; changed payload denied; replay cannot resurrect deleted record."
+        ],
+        "required_layers": [
+          "local_postgres",
+          "real_jwt_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-AMBIGUOUS",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMMAND"
+        ],
+        "ac": [
+          "AC-P2",
+          "AC-S2"
+        ],
+        "preconditions": "Committed response discarded; durable pending survives restart.",
+        "expected_assertions": [
+          "Same key/envelope/confirmation; lookup before action; no blind resend."
+        ],
+        "required_layers": [
+          "controller_sqlite",
+          "real_backend",
+          "native"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-STALE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMMAND"
+        ],
+        "ac": [
+          "AC-P2",
+          "AC-S2"
+        ],
+        "preconditions": "Preview then value/session/zone/version changes.",
+        "expected_assertions": [
+          "Old confirm invalid; cancel0business writes; edits require new preview."
+        ],
+        "required_layers": [
+          "controller",
+          "real_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-SWITCH",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-COMMAND",
+          "P-ACCESS"
+        ],
+        "ac": [
+          "AC-S1"
+        ],
+        "preconditions": "A pending/image download, then B login.",
+        "expected_assertions": [
+          "No late A callback/cache published to B; pending remains owner-scoped."
+        ],
+        "required_layers": [
+          "controller",
+          "native",
+          "real_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-PHOTO-RIGHTS",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-ACCESS"
+        ],
+        "ac": [
+          "AC-P3",
+          "AC-S1"
+        ],
+        "preconditions": "A ready object; B/anon guessed IDs/path.",
+        "expected_assertions": [
+          "Deny list/read/sign/upload/upsert/move/copy/delete/export/gateway bypass; A allowed."
+        ],
+        "required_layers": [
+          "real_storage",
+          "real_gateway",
+          "real_jwt_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-PHOTO-TTL",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-ACCESS",
+          "P-SIGNED-ALT"
+        ],
+        "ac": [
+          "AC-P3"
+        ],
+        "preconditions": "Access design pinned, TTL60s, cold/warm caches.",
+        "expected_assertions": [
+          "t59 allowed with valid session; t60/t61 denied under chosen design; capture headers; signed-URL cache failure blocks acceptance."
+        ],
+        "required_layers": [
+          "real_storage",
+          "real_gateway",
+          "wall_clock"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-PHOTO-DELETE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-DELETE"
+        ],
+        "ac": [
+          "AC-P3",
+          "AC-S3"
+        ],
+        "preconditions": "Remove fails after tombstone; object may exist.",
+        "expected_assertions": [
+          "New access denied; delete_pending until confirmed; retry exact path; no orphan/versions under scope; disclose downloaded copies."
+        ],
+        "required_layers": [
+          "real_storage",
+          "real_gateway",
+          "native"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-PHOTO-PARTIAL",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO",
+          "P-DELETE"
+        ],
+        "ac": [
+          "AC-P3"
+        ],
+        "preconditions": "Upload success then finalize response lost and restart.",
+        "expected_assertions": [
+          "No ready until validation; reconcile exact reservation/path; expired reservation cannot publish."
+        ],
+        "required_layers": [
+          "real_storage",
+          "real_backend",
+          "native"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-PHOTO-CONTENT",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO"
+        ],
+        "ac": [
+          "AC-P3",
+          "AC-S2"
+        ],
+        "preconditions": "Synthetic EXIF/GPS image, wrong MIME and decoded-size bombs.",
+        "expected_assertions": [
+          "Byte validation and normalize; strip EXIF/GPS/XMP/IPTC; no raw private content/URL logs."
+        ],
+        "required_layers": [
+          "server_byte_validation",
+          "real_storage"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-PHOTO-QUOTA",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-PHOTO"
+        ],
+        "ac": [
+          "AC-P3"
+        ],
+        "preconditions": "Concurrent reservations exceed proposed3/day.",
+        "expected_assertions": [
+          "Ready+reserved never exceeds3; expiry cleanup tracked; no blind resubmit."
+        ],
+        "required_layers": [
+          "local_postgres_two_connections",
+          "real_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-EXPORT-DELETE",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-EXPORT"
+        ],
+        "ac": [
+          "AC-S3"
+        ],
+        "preconditions": "Mixed active/tombstone/photo states.",
+        "expected_assertions": [
+          "Owner/version snapshot JSON+manifest; no token/signedURL; deny B; disclose M3-only scope."
+        ],
+        "required_layers": [
+          "real_backend",
+          "real_storage",
+          "native"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-NATIVE",
+        "decision_status": "scope_required",
+        "decision_refs": [
+          "SCOPE-M3"
+        ],
+        "ac": [
+          "AC-P1",
+          "AC-P2",
+          "AC-P3",
+          "AC-E1"
+        ],
+        "preconditions": "Approved isolated package/source/device+preservation.",
+        "expected_assertions": [
+          "Create/edit phase+dailyrecord;2syntheticphotos;compare+1kg/-1cm;restart;empty/error/conflict/readonly/accessibility states."
+        ],
+        "required_layers": [
+          "native"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-DATE-WINDOW",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-DATE",
+          "P-WINDOW",
+          "P-ZONE-HISTORY"
+        ],
+        "ac": [
+          "AC-P1",
+          "AC-P2",
+          "AC-P3"
+        ],
+        "preconditions": "UTC2026-12-06T17:30Z; A Asia/Ho_Chi_Minh; B America/Los_Angeles.",
+        "expected_assertions": [
+          "A today07/12;B06/12;reject metric/photo08/12;future phase allowed;1900/2100 bounds;no365limit;zone change preserves date."
+        ],
+        "required_layers": [
+          "domain",
+          "local_postgres",
+          "real_backend"
+        ],
+        "status": "NOT_RUN"
+      },
+      {
+        "id": "RT-METRIC-WARN",
+        "decision_status": "proposal",
+        "decision_refs": [
+          "P-METRIC",
+          "P-WARN"
+        ],
+        "ac": [
+          "AC-P2",
+          "AC-S2"
+        ],
+        "preconditions": "Proposed limits approved and boundary inputs.",
+        "expected_assertions": [
+          "Hundredths parity; rejectNaN/negative/3decimals; pin server warnings and require confirmation."
+        ],
+        "required_layers": [
+          "domain",
+          "local_postgres",
+          "real_backend",
+          "native"
+        ],
+        "status": "NOT_RUN"
+      }
+    ]
+  },
+  "metrics_note": "Synthetic read/range baseline clock is 20/12/2026; runtime RT-DATE-WINDOW has its own earlier clock06/12 to check timezone and future-write denial. Never seed these records into live accounts automatically."
+}

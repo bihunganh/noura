@@ -1,0 +1,210 @@
+{
+  "status": "TEMPLATE_ONLY_NOT_RUN_NOT_WRITE_AUTHORIZATION",
+  "target": "wuhxwgbhioooibquvbrt",
+  "account_ids": {
+    "A": null,
+    "B": null
+  },
+  "exact_dates_and_payload_manifest": "Resolve from fresh server context and owner-approved dedicated account scope before write approval",
+  "candidate_run_id": "m3-17eb6a577440",
+  "candidate_ids": {
+    "phase_a_one": "3fdaa6f3-3ece-4a2c-b4de-a1941a07d0cb",
+    "phase_a_two": "57690a7a-39ac-44d0-8560-78c7abdb811b",
+    "metric_a": "e8cea87a-121d-464b-b86b-c9872d1f9fbf",
+    "metric_b": "de91dbcf-bb62-4ca8-be27-d88f4d6e51e6"
+  },
+  "budgets": {
+    "A": {
+      "phases": 2,
+      "daily_metrics": 1,
+      "preferences": 1,
+      "previews_max": 11,
+      "receipts_max": 10
+    },
+    "B": {
+      "phases": 0,
+      "daily_metrics": 1,
+      "preferences": 1,
+      "previews_max": 3,
+      "receipts_max": 3
+    },
+    "photos": 0,
+    "storage_objects": 0
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "stage": "read_only",
+      "purpose": "URL/RPC/binding/timeout",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R02",
+      "stage": "read_only",
+      "purpose": "No bearer/tampered/malformed JWT denied",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R03",
+      "stage": "read_only",
+      "purpose": "A context/snapshot",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R04",
+      "stage": "read_only",
+      "purpose": "B scope; empty not sufficient isolation proof",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05",
+      "stage": "read_only",
+      "purpose": "Private table denied/unexposed",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R06",
+      "stage": "read_only",
+      "purpose": "Lookup absent remains ambiguous",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R07",
+      "stage": "read_only",
+      "purpose": "Account/same-owner session replacement",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R08",
+      "stage": "read_only",
+      "purpose": "Refresh captured token/new-session lookup",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R09",
+      "stage": "read_only",
+      "purpose": "Natural expiry/session-only revoke; NOT_RUN if unavailable",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R10",
+      "stage": "read_only",
+      "purpose": "No Progress row-count changes",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W01",
+      "stage": "write_fixture",
+      "purpose": "A preference UTC",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W02",
+      "stage": "write_fixture",
+      "purpose": "B preference UTC",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W03",
+      "stage": "write_fixture",
+      "purpose": "A phase one",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W04",
+      "stage": "write_fixture",
+      "purpose": "A overlap preview denied",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W05",
+      "stage": "write_fixture",
+      "purpose": "A adjacent phase",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W06",
+      "stage": "write_fixture",
+      "purpose": "A daily create",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W07",
+      "stage": "write_fixture",
+      "purpose": "Same-day duplicate rejected",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W08",
+      "stage": "write_fixture",
+      "purpose": "A patch with lost response and receipt lookup",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W09",
+      "stage": "write_fixture",
+      "purpose": "Stale CAS rejected",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W10",
+      "stage": "write_fixture",
+      "purpose": "A delete",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W11",
+      "stage": "write_fixture",
+      "purpose": "Historical replay no resurrection",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W12",
+      "stage": "write_fixture",
+      "purpose": "A restore same ID/day",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W13",
+      "stage": "write_fixture",
+      "purpose": "B same-day distinct owner metric",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W14",
+      "stage": "write_fixture",
+      "purpose": "B lookup A key absent; no A receipt disclosure",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W15",
+      "stage": "write_fixture",
+      "purpose": "B/anon isolation with real distinct records",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "W16",
+      "stage": "write_fixture",
+      "purpose": "A expired preview denied, no additional receipt",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D01",
+      "stage": "disposition",
+      "purpose": "A phase deletes x2",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D02",
+      "stage": "disposition",
+      "purpose": "A/B metric delete; no hard cleanup",
+      "status": "NOT_RUN"
+    }
+  ],
+  "remaining_prerequisites": [
+    "Owner-approved dedicated accounts and Auth-session side effects",
+    "R0 evidence",
+    "Exact dates/command keys/envelope hashes and row budget approved for W1",
+    "Separate reviewed diagnostic opt-in for real SDK writer; loopback hook must not bypass current gate"
+  ]
+}

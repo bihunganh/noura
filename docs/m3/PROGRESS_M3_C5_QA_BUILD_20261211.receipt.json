@@ -1,0 +1,179 @@
+{
+  "status": "PARTIAL_C5_QA_BUILT_AWAITING_EXACT_SHA_RUNTIME_APPROVAL",
+  "date": "2026-12-11",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "authority": "Owner explicitly authorized local QA completion and a new cached APK build; exact APK runtime approval still required",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c5-qa-build\\noura-progress-C5-5002-x86_64.apk",
+    "apk_sha256": "8ffacd9d929b1371ce859432f5cd9ce308124358e7aceb917831b32e2de4e0cc",
+    "size_bytes": 132225673,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c5-qa-build\\source.json",
+  "source_receipt_sha256": "56205a280a7395120579f73d18711f6e61b2d2eb12e24c9188f4834aa17a094e",
+  "source_inputs": 105,
+  "source_rechecked_after_build": true,
+  "new_QA_define": {
+    "name": "NOURA_PROGRESS_CANDIDATE_QA_LAUNCHER",
+    "default": false,
+    "C5": true,
+    "ordinary_main": "NOT_MOUNTED"
+  },
+  "candidate_opt_ins": {
+    "START_AUTH": true,
+    "READ": true,
+    "WRITE": true,
+    "NATIVE": true,
+    "QA_PROBES": true,
+    "QA_LAUNCHER": true
+  },
+  "added_behavior": [
+    "Explicit candidate QA overlay accessible on Progress and signed-out Welcome; no QA dispatch on mount",
+    "One fixed retained A-photo owner control validates actual JPEG SHA and wipes bytes; B/true anon use same authenticated download endpoint",
+    "NoSuchKey/not_found produces maskedNotFound, not automatic backend denial PASS; auth rejection and generic failure remain distinct",
+    "Shared admission budget is preserved; each explicit read probe can run once per process, including across panel close/reopen",
+    "Scope-bound simulated offline affects only A image reads before send; Auth/logout and other owners retain their normal paths",
+    "Upload/remove ACK discarded only after actual bounded 2xx response, then one matching inspect blocked before send to keep real durable journal pending",
+    "No fabricated responses, alternate host, exported bearer, automatic new ID, resend, journal editing or fixture cleanup"
+  ],
+  "test_results": {
+    "focused_pass": 42,
+    "enabled_launcher_widget_pass": 1,
+    "full_flutter_pass": 1756,
+    "skipped": 25,
+    "failed": 0,
+    "analyze": "PASS",
+    "web": "PASS_EXISTING_FONT_ADVISORY",
+    "source_format": "331_FILES_0_CHANGED",
+    "root_format": "FAIL_EXISTING_GENERATED_WINDOWS_PATH",
+    "commands": [
+      {
+        "check": "format-root",
+        "exit_code": 1
+      },
+      {
+        "check": "launcher-enabled",
+        "exit_code": 0
+      },
+      {
+        "check": "focused",
+        "exit_code": 0
+      },
+      {
+        "check": "format-source",
+        "exit_code": 0
+      },
+      {
+        "check": "analyze",
+        "exit_code": 0
+      },
+      {
+        "check": "tests",
+        "exit_code": 0
+      },
+      {
+        "check": "web",
+        "exit_code": 0
+      }
+    ]
+  },
+  "validation_scope": "LOCAL_SYNTHETIC_AND_PACKAGING_ONLY_NOT_C5_ANDROID_ACCEPTANCE",
+  "runtime_plan": "docs/m3/PROGRESS_M3_C5_QA_PLAN_20261211.md",
+  "runtime_plan_sha256": "53f9d7c2c1e268b64a38ccdfe54146d06f053ea8748be45111e443a386175d6f",
+  "runtime_proposal": {
+    "device": "Pixel_7/emulator-5554",
+    "backend": "noura-dev/wuhxwgbhioooibquvbrt",
+    "protected_photo": "9da4e77a-1835-4447-87a5-349de7b9de23",
+    "protected_photo_day": "2026-11-29",
+    "protected_photo_sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+    "new_fixture": "One synthetic A photo dated 2026-12-05; UUID generated once on confirmation, retain ID for restart/upload/delete reconciliation",
+    "B": "Own snapshot and one exact A-photo GET, no B mutations",
+    "anon": "One exact A-photo GET without user JWT, no anonymous sign-in/new account",
+    "network": "Temporarily interrupt/restore Pixel_7 network only for read-only image loads; preserve original settings",
+    "duplicate": "Repeated confirm while busy; verify one upload/remove and stable journal ID",
+    "lost_ACK": "Actual upload/delete HTTP ACK discarded by reviewed boundary; blocked next inspect; restart and reconcile same intent",
+    "maximum_starts": 5,
+    "planned_starts": 3,
+    "requests_per_process": 120,
+    "process_minutes": 45,
+    "max_logins_per_process": 3,
+    "cleanup": "Disarm faults, restore network, close SDK gate, verify SDK and legacy false; retain original photo/phase/metrics; no manual journal edits"
+  },
+  "runtime_approval": "PENDING_EXACT_C5_SHA_AND_BOUND_SCOPE",
+  "Android_C5": "NOT_INSTALLED_NOT_RUN",
+  "DEV_calls_this_slice": {
+    "get_project": 0,
+    "Auth": 0,
+    "Storage": 0,
+    "fixture_mutations": 0,
+    "DDL": 0,
+    "gate_mutations": 0,
+    "metadata_only_gate_checks": 2
+  },
+  "final_sdk_gate": false,
+  "final_legacy_gate": false,
+  "read_info_function_md5": "f6f8dabbe7cea6f8796dbb2ca36f3453",
+  "full_M3_acceptance": false,
+  "full_18_case_matrix": "NOT_COMPLETE",
+  "C4_evidence": "Historical C4 smoke remains valid only for C4; not transferred to C5",
+  "not_in_scope": "No quota/race/sign/upsert/copy/move runtime probes, backend changes, R1/D2 replay, infrastructure/tool installation or dependency upgrade",
+  "cost_increment_vnd": 0,
+  "self_review": "Codex author review, not independent security acceptance",
+  "source_changes": [
+    "lib/main.dart",
+    "lib/main_progress_candidate.dart",
+    "lib/dev/progress_candidate_qa_probes.dart",
+    "lib/dev/progress_candidate_qa_shell.dart",
+    "lib/features/progress/data/progress_candidate_http.dart",
+    "lib/features/progress/data/progress_candidate_faults.dart",
+    "test/features/progress/progress_candidate_qa_probes_test.dart",
+    "test/features/progress/progress_candidate_faults_test.dart",
+    "test/features/progress/progress_candidate_qa_shell_test.dart"
+  ],
+  "build_log_sha256": "8cc4f2eed9f71c4efb88fdfd43657a27ec208fa7c30f1f3dc5df1fc374ddb13e",
+  "validation_evidence_sha256": {
+    "analyze-first-failed.log": "5d76e15f8fb89d8c4a893ab028602e609f6c1474f034ab11179a2c75985623c1",
+    "analyze.log": "fe042b368efce6291caec48680c2c9eaa01feb0836267af17e39fb5ab2b25c20",
+    "closed-gates-after-build.json": "b572ea9670193f5905b6b56c22d968f7107ce45eb6918fc9bc68ec69370323a7",
+    "closed-gates-before-build.json": "b572ea9670193f5905b6b56c22d968f7107ce45eb6918fc9bc68ec69370323a7",
+    "focused.log": "0f254be32e1cd11f579ed7200fdd8dc704a618ebb797189462fbc3ffb32e566b",
+    "format-root.log": "19402e4db2b0caec3bd5d077bd5ffeb254240d0f71af478d52d307193881d1ff",
+    "format-source.log": "6aeebdd6927fe79e4891e8ddf6db7c76e7632229d085ed1e51fdb4ee5e9b2f9f",
+    "launcher-enabled.log": "a323f0e08ceb8f67969b34003e29ebad97a5f012a88c66820bdb8d0763270ca3",
+    "tests.log": "a033432f222cc40398219760b514586fbee911ae0e2e5960e10c648a8fa4b5ac",
+    "validation.json": "a045e98960850e5fba1c0eb8343ef36b12423f0b95f4722719b2fb68fe541fce",
+    "web.log": "005cb59da04804fb3617674003cc8e66d82086d6927a08dbde6cbc61cdcc6d6b"
+  },
+  "post_build_documentation_changes": [
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/STATUS.md"
+  ],
+  "runtime_and_test_inputs_still_match_build": true
+}

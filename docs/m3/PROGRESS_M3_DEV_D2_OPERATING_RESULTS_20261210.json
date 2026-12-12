@@ -1,0 +1,152 @@
+{
+  "kind": "M3_DEV_D2_OPERATING_OFFLINE_RESULTS",
+  "date": "2026-12-10",
+  "status": "OFFLINE_REVIEW_PASS_READY_FOR_OWNER_REVIEW_NOT_AUTHORIZED_TO_START",
+  "execution_authorized": false,
+  "input_collection_authorized": false,
+  "owner_grant_shipped": false,
+  "Python_final": {
+    "command": "python -B -m unittest discover -s tools/progress_runtime -p test_media_dev_d2*.py -v",
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 278.333,
+    "counts": {
+      "channel": 36,
+      "config_transport": 7,
+      "console": 13,
+      "https": 9,
+      "package": 16,
+      "postflight": 11
+    },
+    "packet_inputs": 86,
+    "log": "all-d2-operating-final.log"
+  },
+  "Node_host": {
+    "command": "node --test tools/progress_runtime/media_dev_d2_operator_host.test.mjs",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "log": "node-host-first.log"
+  },
+  "actual_offline_probes": {
+    "hidden_PowerShell_metadata": true,
+    "Node_REPL_adapter_two_calls": true,
+    "ordinary_exec_stdin_EOF_observed": true,
+    "DPAPI_control_cap_roundtrip": true,
+    "real_private_input_window": false,
+    "real_key_input": false,
+    "DEV_calls": 0
+  },
+  "Flutter": {
+    "commands_and_exits": [
+      {
+        "name": "format",
+        "command": [
+          "C:/flutter/bin/dart.bat",
+          "--suppress-analytics",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T04:11:44.632752+00:00"
+      },
+      {
+        "name": "analyze",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T04:12:15.874082+00:00"
+      },
+      {
+        "name": "full",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded",
+          "--concurrency=2"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T04:17:37.743451+00:00"
+      },
+      {
+        "name": "web",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T04:19:50.806605+00:00"
+      }
+    ],
+    "format_files": 340,
+    "format_changed": 0,
+    "analyze_issues": 0,
+    "full_passed": 1659,
+    "full_skipped": 25,
+    "full_failed": 0,
+    "Web": "PASS_WITH_RETAINED_WARNINGS",
+    "unchanged_inputs": 595
+  },
+  "final_fixed_union": 609,
+  "operating_packet_inputs": 86,
+  "preservation": {
+    "old_inputs": 1376,
+    "fixed_inputs": 609,
+    "prior_outputs_sha256": 8,
+    "prior_evidence_sha256": 126,
+    "external_sha256": 522,
+    "reference_sha256": 214,
+    "original_runtime_sha256": 341,
+    "at_utc": "2026-12-10T04:29:57.158312+00:00"
+  },
+  "scope": {
+    "caller_slots_max": 14,
+    "MCP_max": 7,
+    "HTTPS_max": 7,
+    "mutations_max": 2,
+    "auth_or_fixture_object_scope": false
+  },
+  "postflight": {
+    "automatic_checks": true,
+    "manual_checkboxes_required": 3,
+    "manual_signoff_binds_run_claim_packet_catalog": true,
+    "no_unknown_override": true,
+    "SQL_DB_tested": false,
+    "executor_permission_preproven": false,
+    "infra_can_only_be_verified_disabled": true
+  },
+  "config_policy": "Hash selected non-secret fields only; full comparison in worker RAM; no raw/config-secret digest retained",
+  "no_real_D2_claim_created": true,
+  "new_DEV_Auth_SQL_Storage_fixture_object_device_ADB_calls": 0,
+  "historical_pins_claims_receipts_changed": false,
+  "gate_opened": false,
+  "independent_review": false,
+  "M3": "PARTIAL",
+  "Android_accepted": false,
+  "deadline_20261210": "HIGH_RISK",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-d2-operating-offline",
+  "limits": [
+    "Visible private console/real getpass UX not exercised",
+    "Fresh project/MCP/DDL/TLS provider authority not proven",
+    "Composed SQL guard not run on any DB in this slice",
+    "Manual exact constraint/index/catalog review still required on future fresh AUDIT_POST",
+    "Host reset/loss stops with preserved claims, never auto retry",
+    "Real host/worker/codec/provider deployment and exact Android QA remain"
+  ]
+}

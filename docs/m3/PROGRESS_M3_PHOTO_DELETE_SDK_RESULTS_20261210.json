@@ -1,0 +1,234 @@
+{
+  "status": "OFFLINE_TYPED_DELETION_SDK_DURABLE_PENDING_AUTHOR_REVIEWED_M3_PARTIAL",
+  "at_utc": "2026-12-09T17:37:56.324289+00:00",
+  "Dart_focused": {
+    "pass": 50,
+    "fail": 0,
+    "skip": 0,
+    "journal_flow": 17,
+    "gateway_transport": 30,
+    "runtime": 3,
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-delete-sdk-offline\\focused-final.log"
+  },
+  "Flutter_full": {
+    "pass": 1610,
+    "skip": 25,
+    "fail": 0,
+    "exit": 0,
+    "source_fixed_through_all_checks": true,
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-delete-sdk-offline\\flutter-full-final.log"
+  },
+  "format": {
+    "files": 332,
+    "changed": 0,
+    "exit": 0
+  },
+  "analyze": {
+    "issues": 0,
+    "exit": 0
+  },
+  "Web": {
+    "exit": 0,
+    "existing_CupertinoIcons_warning": true,
+    "new_SDK_unmounted": true,
+    "native_or_SDK_Web_acceptance": false
+  },
+  "commands": [
+    {
+      "name": "format-final",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "ended_utc": "2026-12-09T17:27:30.543765+00:00"
+    },
+    {
+      "name": "analyze-final",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "ended_utc": "2026-12-09T17:27:38.078776+00:00"
+    },
+    {
+      "name": "focused-final",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress/progress_photo_delete_gateway_test.dart",
+        "test/features/progress/progress_photo_delete_journal_test.dart",
+        "test/features/progress/progress_photo_delete_runtime_test.dart"
+      ],
+      "exit_code": 0,
+      "ended_utc": "2026-12-09T17:27:46.561516+00:00"
+    },
+    {
+      "name": "flutter-full-final",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "ended_utc": "2026-12-09T17:30:25.501060+00:00"
+    },
+    {
+      "name": "web-final",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "ended_utc": "2026-12-09T17:33:38.964211+00:00"
+    }
+  ],
+  "Node": {
+    "pass": 246,
+    "new_facade_tests": 26,
+    "fail": 0,
+    "skip": 0,
+    "exit": 0,
+    "command": [
+      "node",
+      "--test",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_media_artifact_ports.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_media_grant_core_v01.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_media_read_core_v01.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_media_server_adapters_v01.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_photo_delete_http.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_photo_erasure.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_photo_upload_core.mjs",
+      "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\tools\\progress_runtime\\test_progress_photo_upload_http.mjs"
+    ],
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-delete-sdk-offline\\node-final.log"
+  },
+  "actual_local_SQL": {
+    "checks": 53,
+    "reused_erasure_checks": 39,
+    "new_client_lookup_checks": 14,
+    "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-delete-sdk-offline\\local-pg-2cffa64a4d474f39aa63a200d42b661b\\result.json",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-delete-sdk-offline\\postgres-first.log",
+    "cluster_stopped": true,
+    "Storage": "SIMULATED_RAM",
+    "DEV_Auth_Storage_calls": 0
+  },
+  "interop": {
+    "actual_Dart_loopback_HTTP_to_Node_candidate": true,
+    "SQLite_file_close_reopen": true,
+    "request_count": 1,
+    "service_lookup_count_including_initial_classification": 3,
+    "private_worker_Storage_calls": 0,
+    "synthetic_completion_only": true
+  },
+  "initial_failures": {
+    "focused_first": {
+      "pass": 46,
+      "fail": 2,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-delete-sdk-offline\\focused-first.log"
+    },
+    "focused_second": {
+      "pass": 48,
+      "fail": 0,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-delete-sdk-offline\\focused-second.log"
+    },
+    "analyze_brace_infos": {
+      "count": 8,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-delete-sdk-offline\\analyze-reviewed.log"
+    },
+    "corrections": "New test matcher timing; synthetic fixture literal-IP listener; braces only. Failed logs preserved, no source edit after final freeze."
+  },
+  "preservation": {
+    "old_inputs": 1284,
+    "mismatch": [],
+    "frozen_final_inputs": 568,
+    "frozen_changed": [],
+    "recent_receipts": [
+      {
+        "file": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\docs\\m3\\PROGRESS_M3_PHOTO_ENTRY_APP_INTEGRATION_20261210.receipt.json",
+        "sha256": "c6fb6e011c1cb4d6600d835df6a26b88d6179c3da0f4db3fef91bf5c5f47a9af",
+        "outputs": 10,
+        "evidence": 96
+      },
+      {
+        "file": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\docs\\m3\\PROGRESS_M3_PHOTO_ERASURE_20261209.receipt.json",
+        "sha256": "d040e9ac7b1a580eeb3652206b1576a334add685b0bc82f4f1af53f36d2fc87f",
+        "outputs": 10,
+        "evidence": 110
+      }
+    ],
+    "historical_external": {
+      "external_sha256": {
+        "count": 522,
+        "mismatch": []
+      },
+      "reference_sha256": {
+        "count": 214,
+        "mismatch": []
+      },
+      "original_runtime_sha256": {
+        "count": 341,
+        "mismatch": []
+      }
+    },
+    "index_empty": true,
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "branch": "feat/m3-completion-20261207",
+    "no_old_source_modified": true,
+    "gates_false": true,
+    "git_diff_check_exit": 0
+  },
+  "new_sources": [
+    "lib/features/progress/application/progress_photo_deletion.dart",
+    "lib/features/progress/data/progress_photo_delete_gateway.dart",
+    "lib/features/progress/data/progress_photo_delete_http.dart",
+    "lib/features/progress/data/progress_photo_delete_http_io.dart",
+    "lib/features/progress/data/progress_photo_delete_http_unsupported.dart",
+    "lib/features/progress/data/progress_photo_delete_runtime.dart",
+    "lib/features/progress/data/sqlite_progress_photo_delete_journal.dart",
+    "supabase/proposals/progress_photo_erasure_client_http.mjs",
+    "supabase/proposals/progress_photo_erasure_client_lookup.sql",
+    "test/features/progress/progress_photo_delete_gateway_test.dart",
+    "test/features/progress/progress_photo_delete_journal_test.dart",
+    "test/features/progress/progress_photo_delete_runtime_test.dart",
+    "tools/progress_runtime/photo_delete_loopback_fixture.mjs",
+    "tools/progress_runtime/test_photo_delete_client_postgres.py",
+    "tools/progress_runtime/test_progress_photo_delete_http.mjs"
+  ],
+  "review": "AUTHOR_NOT_INDEPENDENT",
+  "runtime_mounted": false,
+  "deployed": false,
+  "gate_opened": false,
+  "credentials_requested": false,
+  "new_DEV_Auth_hosted_SQL_Storage_object_device_calls": 0,
+  "M3": "PARTIAL",
+  "target_20261210": "HIGH_RISK",
+  "remaining": [
+    "typed deletion controller/private image invalidation and UI binding",
+    "confirmation UI review/integration",
+    "host/provider-contract/worker/rate enforcement and reviewed deployment",
+    "real Android persistence/comparison/A-B-anon/TTL/delete tests against exact APK",
+    "explicit disposition for crash-before-request/null-status pending"
+  ]
+}

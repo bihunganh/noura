@@ -1,0 +1,615 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_EXECUTION_AUTHORIZATION",
+  "version": "m3-sdk-native-plan-v1",
+  "date": "2026-12-07",
+  "preparation_authorized": true,
+  "scope_approved": false,
+  "runner_build_approved": false,
+  "auth_start_approved": false,
+  "device_build_approved": false,
+  "device_install_run_approved": false,
+  "fixture_writes_approved": false,
+  "diagnostic_writer_capability_approved": false,
+  "flutter_write_gate": false,
+  "storage_allowed": false,
+  "run_id": null,
+  "git": {
+    "branch": "feat/ai-workflow-v2",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "index_empty": true,
+    "dirty_untracked_inherited": true,
+    "m3_source_hashes_required_in_addition_to_head": true
+  },
+  "source_pins": {
+    "file": "docs/m3/PROGRESS_M3_SDK_NATIVE_SOURCE_PINS_20261207.json",
+    "sha256": "d9fe894a3d6e53913f891d8f24a17e1905d92ac2d17f3b42c9cd16d865f78293",
+    "count": 108
+  },
+  "approved_business_rules": [
+    "No inclusive-date goal-phase overlap per owner",
+    "One editable metrics row per owner/day"
+  ],
+  "completed_evidence_carried_not_new_pass": {
+    "ledger": "docs/m3/PROGRESS_M3_W1_RECOVERY_RESULTS_20261207.json",
+    "sha256": "cb9de5084fe8e3b73c497e45de5911c05988a4db6c7ff5906ac8fbab0cf9e270",
+    "summary": {
+      "PASS": 25,
+      "NOT_RUN": 3
+    },
+    "SDK_R0_basic_reader_already_executed_on_empty_baseline": true,
+    "recovery_raw_HTTP_not_SDK_writer_E2E": true,
+    "R07_R08_R09_remain_NOT_RUN": true
+  },
+  "last_observed_baseline_not_fresh_preflight": {
+    "observed_at": "2026-12-07T03:20:56.322567+00:00",
+    "retained_rows": 34,
+    "counts": {
+      "A": {
+        "photos": 0,
+        "previews": 12,
+        "goal_phases": 2,
+        "daily_metrics": 1,
+        "mutation_receipts": 10,
+        "account_preferences": 1
+      },
+      "B": {
+        "photos": 0,
+        "previews": 3,
+        "goal_phases": 0,
+        "daily_metrics": 1,
+        "mutation_receipts": 3,
+        "account_preferences": 1
+      }
+    },
+    "receipt": "docs/m3/PROGRESS_M3_W1_RECOVERY_RESULT_20261207.receipt.json",
+    "receipt_sha256": "9b5c6344559deb6109faeb44ba210da1ac2f883bfba12bc88495d7e5cf5bcfe2",
+    "storage_bucket_count": 0,
+    "preserve_all_old_keys_and_historical_ambiguous_attempt": true
+  },
+  "target": {
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "url": "https://wuhxwgbhioooibquvbrt.supabase.co",
+    "accounts": {
+      "A": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+      "B": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+    }
+  },
+  "approval_steps_proposed": {
+    "A": "Build/review SR and NP source/harness/allowlists plus offline APK build/inspection using existing tooling; no Auth/device install/run/DEV fixture/Storage",
+    "B": "After runner review, explicit SR start with fresh exact34 metadata and M2 idle/hidden input",
+    "C": "After inspected APK and pinned target, explicit NP install/process-stop/dedicated reboot start; offline APK build already covered by approved A",
+    "D": "After SR/NP PASS, consider diagnostic writer design and exact manifest/retention; no implicit grant"
+  },
+  "SR": {
+    "status": "NOT_RUN_PROPOSED_BUILD_FIRST",
+    "request_count": 18,
+    "channels": {
+      "auth": 6,
+      "postgrest": 12
+    },
+    "schedule": [
+      {
+        "id": "SRQ01",
+        "actor": "A",
+        "channel": "auth",
+        "action": "password_login",
+        "expected_http": 200
+      },
+      {
+        "id": "SRQ02",
+        "actor": "A",
+        "channel": "auth",
+        "action": "getUser",
+        "expected_http": 200,
+        "expected_owner": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e"
+      },
+      {
+        "id": "SRQ03",
+        "actor": "B",
+        "channel": "auth",
+        "action": "password_login",
+        "expected_http": 200
+      },
+      {
+        "id": "SRQ04",
+        "actor": "B",
+        "channel": "auth",
+        "action": "getUser",
+        "expected_http": 200,
+        "expected_owner": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+      },
+      {
+        "id": "SRQ05",
+        "actor": "A",
+        "channel": "postgrest",
+        "action": "context",
+        "expected_http": 200
+      },
+      {
+        "id": "SRQ06",
+        "actor": "A",
+        "channel": "postgrest",
+        "action": "read",
+        "date_range": [
+          "2026-12-06",
+          "2026-12-19"
+        ],
+        "expected_http": 200
+      },
+      {
+        "id": "SRQ07",
+        "actor": "B",
+        "channel": "postgrest",
+        "action": "context",
+        "expected_http": 200
+      },
+      {
+        "id": "SRQ08",
+        "actor": "B",
+        "channel": "postgrest",
+        "action": "read",
+        "date_range": [
+          "2026-12-06",
+          "2026-12-19"
+        ],
+        "expected_http": 200
+      },
+      {
+        "id": "SRQ09",
+        "actor": "A",
+        "channel": "postgrest",
+        "action": "lookup",
+        "command_reference": {
+          "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+          "alias": "A_FINAL_DELETE",
+          "key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+          "envelope_sha256": "460d3300f04d6153e5c65e6801fc44bb2dfada6461bf0811c94e6a81574df08a",
+          "lookup_only": true
+        },
+        "expected_outcome": "applied",
+        "expected_http": 200,
+        "replayed": true
+      },
+      {
+        "id": "SRQ10",
+        "actor": "B",
+        "channel": "postgrest",
+        "action": "lookup",
+        "command_reference": {
+          "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+          "alias": "B_FINAL_DELETE",
+          "key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+          "envelope_sha256": "4f81373a6d7377c2d33f9c0546c7fb010362bf2e568911317958b6be1d92fccb",
+          "lookup_only": true
+        },
+        "expected_outcome": "applied",
+        "expected_http": 200,
+        "replayed": true
+      },
+      {
+        "id": "SRQ11",
+        "actor": "A",
+        "channel": "postgrest",
+        "action": "lookup",
+        "command_reference": {
+          "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+          "alias": "A_METRIC_CREATE",
+          "key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+          "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f",
+          "lookup_only": true
+        },
+        "expected_outcome": "applied",
+        "expected_http": 200,
+        "replayed": true
+      },
+      {
+        "id": "SRQ12",
+        "actor": "B",
+        "channel": "postgrest",
+        "action": "lookup",
+        "command_reference": {
+          "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+          "alias": "A_METRIC_CREATE",
+          "key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+          "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f",
+          "lookup_only": true
+        },
+        "expected_outcome": "not_found",
+        "expected_http": 200,
+        "known_not_applied": false
+      },
+      {
+        "id": "SRQ13",
+        "actor": "A",
+        "channel": "postgrest",
+        "action": "lookup",
+        "command_reference": {
+          "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+          "alias": "A_EXPIRED",
+          "key": "97a04647-5e61-4201-ad18-0761264f63bb",
+          "envelope_sha256": "31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb",
+          "lookup_only": true
+        },
+        "expected_outcome": "not_found",
+        "expected_http": 200,
+        "known_not_applied": false
+      },
+      {
+        "id": "SRQ14",
+        "actor": "A",
+        "channel": "postgrest",
+        "action": "read",
+        "date_range": [
+          "2026-12-05",
+          "2026-12-05"
+        ],
+        "expected_http": 200
+      },
+      {
+        "id": "SRQ15",
+        "actor": "A",
+        "channel": "postgrest",
+        "action": "read",
+        "date_range": [
+          "2026-12-06",
+          "2026-12-06"
+        ],
+        "expected_http": 200
+      },
+      {
+        "id": "SRQ16",
+        "actor": "B",
+        "channel": "postgrest",
+        "action": "read",
+        "date_range": [
+          "2026-12-06",
+          "2026-12-06"
+        ],
+        "expected_http": 200
+      },
+      {
+        "id": "SRQ17",
+        "actor": "A",
+        "channel": "auth",
+        "action": "logout_local_verified_owned_session_only",
+        "expected_http": 204
+      },
+      {
+        "id": "SRQ18",
+        "actor": "B",
+        "channel": "auth",
+        "action": "logout_local_verified_owned_session_only",
+        "expected_http": 204
+      }
+    ],
+    "new_auth_sessions_cap": 2,
+    "auth_auto_refresh": false,
+    "persist_auth_session": false,
+    "request_timeout_seconds": 15,
+    "core_cap_seconds": 600,
+    "cleanup_reserve_seconds": 60,
+    "total_cap_seconds": 660,
+    "preflight_max_age_seconds": 300,
+    "mutations": 0,
+    "previews": 0,
+    "executes": 0,
+    "new_progress_rows": 0,
+    "local_pending_writes": 0,
+    "storage_operations": 0,
+    "expected_final_rows": 34,
+    "preflight_and_postflight": "Fresh exact34 namespace/schema/account/ACL/history checks; volatile calendar checked separately; no proof/session inventory",
+    "no_retry_refresh_or_extra_lookup": true,
+    "one_shot": true
+  },
+  "NP": {
+    "status": "NOT_RUN_BLOCKED_ON_HARNESS_APK_TARGET_AND_APPROVAL",
+    "proposed_package": "com.example.noura.progressm3diag",
+    "proposed_build_sequence": 5001,
+    "target_serial": null,
+    "target_build_fingerprint": null,
+    "target_API_ABI": null,
+    "apk_sha256": null,
+    "prefer_dedicated_AVD_from_already_installed_image": true,
+    "tooling_or_dependency_install_allowed": false,
+    "default_android_store_cases": [
+      "NP01",
+      "NP02",
+      "NP03",
+      "NP04",
+      "NP05",
+      "NP07"
+    ],
+    "corrupt_copy_case_label": "NP06_INJECTED_PATH_ANDROID_SQFLITE_NOT_DEFAULT_PATH",
+    "network_permission": "MUST_ABSENT_IN_INSPECTED_OFFLINE_APK",
+    "auth_clients": 0,
+    "synthetic_gateway_only": true,
+    "synthetic_pending_slots_cap": 20,
+    "install_cap": 1,
+    "force_stop_cold_launch_pairs_cap": 10,
+    "dedicated_AVD_orderly_reboot_cap": 1,
+    "pm_clear_uninstall_auto_cleanup_allowed": false,
+    "normal_food_workout_packages_and_private_data_out_of_scope": true,
+    "retention": "Keep diagnostic package/AVD/DB/evidence until separately approved disposition",
+    "physical_power_loss_proven": false
+  },
+  "NW_future_proposal_only": {
+    "status": "DESIGN_AND_BUDGET_PROPOSAL_NOT_IMPLEMENTED_NOT_AUTHORIZED",
+    "existing_loopback_hook_cannot_target_DEV": true,
+    "ordinary_gate_remains_false": true,
+    "new_metric_entities": 2,
+    "successful_mutations_cap": 5,
+    "preview_rows_cap": 5,
+    "new_receipts_cap": 5,
+    "baseline_if_unchanged": 34,
+    "proposed_retained_final_rows": 46,
+    "proposed_owner_totals": {
+      "A": 33,
+      "B": 13
+    },
+    "preference_phase_photo_writes": 0,
+    "storage_operations": 0,
+    "exact_date_ids_keys_nonces_auth_request_schedule": null,
+    "new_fixed_date_must_not_reuse_old_2026_12_06_tombstone": true,
+    "partial_failure_disposition_manifest_required": true,
+    "same_SDK_wire_decoder_lease_coordinator_store_required": true,
+    "no_raw_HTTP_or_loopback_proxy_substitution": true
+  },
+  "cases": [
+    {
+      "id": "SR01",
+      "stage": "SR",
+      "purpose": "Correct A/B getUser, matching SDK auth event and captured lease",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "LIVE_SDK_REAL_JWT_READ_ONLY_WITH_EXACT34_ADMIN_PREFLIGHT_POSTFLIGHT",
+      "request_ids": [
+        "SRQ01",
+        "SRQ02",
+        "SRQ03",
+        "SRQ04"
+      ]
+    },
+    {
+      "id": "SR02",
+      "stage": "SR",
+      "purpose": "Fresh UTC1 server calendar; no local JWT authorization claim",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "LIVE_SDK_REAL_JWT_READ_ONLY_WITH_EXACT34_ADMIN_PREFLIGHT_POSTFLIGHT",
+      "request_ids": [
+        "SRQ05",
+        "SRQ07"
+      ]
+    },
+    {
+      "id": "SR03",
+      "stage": "SR",
+      "purpose": "Distinct owner nonempty tombstone snapshots with exact null current values",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "LIVE_SDK_REAL_JWT_READ_ONLY_WITH_EXACT34_ADMIN_PREFLIGHT_POSTFLIGHT",
+      "request_ids": [
+        "SRQ06",
+        "SRQ08"
+      ]
+    },
+    {
+      "id": "SR04",
+      "stage": "SR",
+      "purpose": "Historical applied receipt binds original command/version, not current snapshot",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "LIVE_SDK_REAL_JWT_READ_ONLY_WITH_EXACT34_ADMIN_PREFLIGHT_POSTFLIGHT",
+      "request_ids": [
+        "SRQ09",
+        "SRQ10",
+        "SRQ11"
+      ]
+    },
+    {
+      "id": "SR05",
+      "stage": "SR",
+      "purpose": "B lookup of A command discloses no A target/receipt",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "LIVE_SDK_REAL_JWT_READ_ONLY_WITH_EXACT34_ADMIN_PREFLIGHT_POSTFLIGHT",
+      "request_ids": [
+        "SRQ12"
+      ]
+    },
+    {
+      "id": "SR06",
+      "stage": "SR",
+      "purpose": "Old expired key lookup remains ambiguous; no stage/retire/execute",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "LIVE_SDK_REAL_JWT_READ_ONLY_WITH_EXACT34_ADMIN_PREFLIGHT_POSTFLIGHT",
+      "request_ids": [
+        "SRQ13"
+      ]
+    },
+    {
+      "id": "SR07",
+      "stage": "SR",
+      "purpose": "Inclusive metric range and ALL phases including outside-range tombstones",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "LIVE_SDK_REAL_JWT_READ_ONLY_WITH_EXACT34_ADMIN_PREFLIGHT_POSTFLIGHT",
+      "request_ids": [
+        "SRQ14",
+        "SRQ15",
+        "SRQ16"
+      ]
+    },
+    {
+      "id": "SR08",
+      "stage": "SR",
+      "purpose": "Ordinary SDK preview/execute closed gate with zero mutation dispatch",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "LIVE_SDK_REAL_JWT_READ_ONLY_WITH_EXACT34_ADMIN_PREFLIGHT_POSTFLIGHT",
+      "local_checks_only": true,
+      "no_pending_store_write": true
+    },
+    {
+      "id": "NP01",
+      "stage": "NP",
+      "purpose": "Default Android DB/schema/FULL and exact stage/load",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "ANDROID_DEFAULT_SQFLITE_REAL_PROCESS_RESTART_SYNTHETIC_GATEWAY_NO_AUTH_NETWORK",
+      "remote_auth_count": 0,
+      "remote_fixture_writes": 0
+    },
+    {
+      "id": "NP02",
+      "stage": "NP",
+      "purpose": "Committed stage before execute survives package force-stop and new process",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "ANDROID_DEFAULT_SQFLITE_REAL_PROCESS_RESTART_SYNTHETIC_GATEWAY_NO_AUTH_NETWORK",
+      "remote_auth_count": 0,
+      "remote_fixture_writes": 0
+    },
+    {
+      "id": "NP03",
+      "stage": "NP",
+      "purpose": "Synthetic applied withheld response then kill; only explicit lookup retires pending",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "ANDROID_DEFAULT_SQFLITE_REAL_PROCESS_RESTART_SYNTHETIC_GATEWAY_NO_AUTH_NETWORK",
+      "remote_auth_count": 0,
+      "remote_fixture_writes": 0
+    },
+    {
+      "id": "NP04",
+      "stage": "NP",
+      "purpose": "Four isolated not_found/unknown/rejected/error partitions retain pending across process death",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "ANDROID_DEFAULT_SQFLITE_REAL_PROCESS_RESTART_SYNTHETIC_GATEWAY_NO_AUTH_NETWORK",
+      "remote_auth_count": 0,
+      "remote_fixture_writes": 0
+    },
+    {
+      "id": "NP05",
+      "stage": "NP",
+      "purpose": "Owner/backend slots, duplicate stage, overwrite denied and invalidated-scope rollback",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "ANDROID_DEFAULT_SQFLITE_REAL_PROCESS_RESTART_SYNTHETIC_GATEWAY_NO_AUTH_NETWORK",
+      "remote_auth_count": 0,
+      "remote_fixture_writes": 0
+    },
+    {
+      "id": "NP06",
+      "stage": "NP",
+      "purpose": "Disposable corrupted/future-schema/open-failure Android files fail closed; real disk-full optional NOT_RUN",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "ANDROID_DEFAULT_SQFLITE_REAL_PROCESS_RESTART_SYNTHETIC_GATEWAY_NO_AUTH_NETWORK",
+      "remote_auth_count": 0,
+      "remote_fixture_writes": 0
+    },
+    {
+      "id": "NP07",
+      "stage": "NP",
+      "purpose": "Orderly reboot of dedicated AVD preserves committed pending; not sudden power-loss",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "ANDROID_DEFAULT_SQFLITE_REAL_PROCESS_RESTART_SYNTHETIC_GATEWAY_NO_AUTH_NETWORK",
+      "remote_auth_count": 0,
+      "remote_fixture_writes": 0
+    },
+    {
+      "id": "NP08",
+      "stage": "NP",
+      "purpose": "Native ordinary SDK write gate false; no DEV/Auth/Storage traffic",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "ANDROID_DEFAULT_SQFLITE_REAL_PROCESS_RESTART_SYNTHETIC_GATEWAY_NO_AUTH_NETWORK",
+      "remote_auth_count": 0,
+      "remote_fixture_writes": 0
+    },
+    {
+      "id": "NW01",
+      "stage": "NW",
+      "purpose": "A new-date metric create70/80; controlled applied-response window and process recovery",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "FUTURE_DIAGNOSTIC_SDK_ANDROID_WRITER_REQUIRES_SEPARATE_APPROVAL",
+      "blocked_by": [
+        "SR_PASS",
+        "NP_PASS",
+        "DIAGNOSTIC_CAPABILITY_REVIEW",
+        "EXACT_WRITER_SCOPE_APPROVAL",
+        "EXPLICIT_WRITER_START"
+      ]
+    },
+    {
+      "id": "NW02",
+      "stage": "NW",
+      "purpose": "A patch71/79 with exact expectedVersion1",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "FUTURE_DIAGNOSTIC_SDK_ANDROID_WRITER_REQUIRES_SEPARATE_APPROVAL",
+      "blocked_by": [
+        "SR_PASS",
+        "NP_PASS",
+        "DIAGNOSTIC_CAPABILITY_REVIEW",
+        "EXACT_WRITER_SCOPE_APPROVAL",
+        "EXPLICIT_WRITER_START"
+      ]
+    },
+    {
+      "id": "NW03",
+      "stage": "NW",
+      "purpose": "B distinct owner create90/100 on same new fixed date",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "FUTURE_DIAGNOSTIC_SDK_ANDROID_WRITER_REQUIRES_SEPARATE_APPROVAL",
+      "blocked_by": [
+        "SR_PASS",
+        "NP_PASS",
+        "DIAGNOSTIC_CAPABILITY_REVIEW",
+        "EXACT_WRITER_SCOPE_APPROVAL",
+        "EXPLICIT_WRITER_START"
+      ]
+    },
+    {
+      "id": "NW04",
+      "stage": "NW",
+      "purpose": "A metric soft delete expectedVersion2 to v3 null tombstone",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "FUTURE_DIAGNOSTIC_SDK_ANDROID_WRITER_REQUIRES_SEPARATE_APPROVAL",
+      "blocked_by": [
+        "SR_PASS",
+        "NP_PASS",
+        "DIAGNOSTIC_CAPABILITY_REVIEW",
+        "EXACT_WRITER_SCOPE_APPROVAL",
+        "EXPLICIT_WRITER_START"
+      ]
+    },
+    {
+      "id": "NW05",
+      "stage": "NW",
+      "purpose": "B metric soft delete expectedVersion1 to v2 null tombstone",
+      "status": "NOT_RUN",
+      "evidence_kind_required": "FUTURE_DIAGNOSTIC_SDK_ANDROID_WRITER_REQUIRES_SEPARATE_APPROVAL",
+      "blocked_by": [
+        "SR_PASS",
+        "NP_PASS",
+        "DIAGNOSTIC_CAPABILITY_REVIEW",
+        "EXACT_WRITER_SCOPE_APPROVAL",
+        "EXPLICIT_WRITER_START"
+      ]
+    }
+  ],
+  "new_case_summary": {
+    "NOT_RUN": 21
+  },
+  "M3": "PARTIAL",
+  "exclusions": [
+    "Storage/media",
+    "product composition",
+    "R07-R09 live session matrix",
+    "physical sudden power-loss",
+    "production/Web gate opening",
+    "M3/AC-P-S acceptance",
+    "old ambiguous key retirement"
+  ],
+  "roles": {
+    "Codex": "business/data/permissions/integration/native orchestration/review",
+    "Antigravity": "Flutter UI only through owner-relayed task/report; no task sent now"
+  },
+  "public_references_checked_20261207": [
+    "https://supabase.com/changelog/supabase-flutter-v3",
+    "https://supabase.com/changelog/cbc-tls-ciphers-deprecated",
+    "https://supabase.com/docs/guides/auth/signout",
+    "https://supabase.com/docs/guides/auth/sessions",
+    "https://www.sqlite.org/atomiccommit.html",
+    "https://developer.android.com/tools/adb"
+  ]
+}

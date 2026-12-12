@@ -1,0 +1,60 @@
+NOURA M3 — PRODUCT DATA HANDOFF — 09/12/2026
+Status: LOCAL_IMPLEMENTATION; NOT Android/DEV acceptance. M3 PARTIAL.
+
+OWNER-APPROVED RULES (unchanged)
+One editable metric per account/logical date; goal phases for one account may
+not overlap, including shared boundary dates. Keep confirmation, warning ack,
+CAS/version, idempotency and durable pending. Private photos use authenticated
+gateway per request, <=60s/no-store; no direct Storage URL or secret in Flutter.
+Priority: Android Progress by10/12, core app15/12. No new live authority.
+
+IMPLEMENTED BUSINESS GLUE (new additive source, old pins untouched)
+application/progress_draft_submission.dart maps the existing local preview to
+the existing canonical command, obtains and validates the server preview, then
+requires an opaque single-use confirmation ticket. It checks session identity,
+snapshot/form identity and fresh account calendar around async boundaries.
+The existing ProgressPendingCoordinator stages to existing durable SQLite before
+execute, blocks another command while unresolved, and recovers by lookup only.
+Applied response must match the exact target before retirement. Cancellation
+does not stage/execute; stale account/form callbacks cannot clear a new form.
+No queue, automatic retry or alternative store was introduced.
+application/progress_submission_providers.dart provides this app service; the
+production gate remains false and prevents mutation SDK/store/context creation.
+Existing page/panels have NOT mounted server-confirm/save UI yet. Provider tests
+inject an idle controller to isolate mutation construction from existing reads.
+
+M3 SOURCE FOR REVIEW: IMPLEMENTED LOCAL CONTRACT
+application/progress_review_projection.dart, contract noura-m3-review-source-v1.
+capture(controller,currentScope) returns a lease, not a global cached result.
+read() returns a deeply immutable map only for a current ready/empty saved
+snapshot. Loading/failed/locked/unavailable throws, never fabricates empty.
+Selection/session/state changes invalidate the lease; consumers must clear any
+previous copied result and request a fresh lease. Owner is the verified scope,
+not a free-form UI input. This does not implement or accept M4 aggregation.
+
+Fields:
+- contract, owner_id, revision: M3 source identity/revision only.
+- selection: phase_id/version or null for custom range; from/to inclusive.
+  Selected phase must match its saved ID/version and exact range.
+- metrics: saved active rows in the complete selected snapshot; id/date/version,
+  timezone_snapshot, weight_hundredths_kg and waist_hundredths_cm (nullable).
+- comparison: null before two dates are selected; otherwise exact from/to,
+  endpoint records (nullable), end-minus-start deltas in integer hundredths.
+  No nearest-date filling, uncommitted form data, or deleted records.
+- photo_pair: only two explicitly selected ready IDs with date/version, or [].
+  has_complete_photo_pair labels completeness; no URLs/keys/grants/image bytes.
+- atomic_with_other_domains: false. No cross-domain transaction claim.
+
+M4 PROPOSALS STILL DISTINCT / NOT APPROVED BY THIS IMPLEMENTATION
+Cross-domain read envelope/status/freshness, Nutrition range adapter, averages/
+coverage/denominators/adherence and Workout grouping remain in the separate M4
+handoff. This M3 source does not finalize their formulas or implement M4 UI.
+Do not equate missing log with no eating/training or infer causal change.
+
+VERIFICATION LIMITS
+Product tests use a synthetic gateway and real TEMP file-backed SQLite FFI.
+Reopen tests verify persistence of pending, not remote saved data or Android
+process durability. No Supabase/Auth/SQL/Storage/device/network acceptance.
+Real gateway/grant/upload/delete deployment, UI confirmation, native media
+selection/normalization/recovery and exact-APK A/B/anon/TTL/delete still require
+integration and authorized evidence. Existing M0/M1/M2 acceptance unchanged.

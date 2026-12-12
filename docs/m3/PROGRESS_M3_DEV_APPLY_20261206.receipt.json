@@ -1,0 +1,317 @@
+{
+  "status": "APPLIED_SELF_POSTFLIGHT_PASS_M3_PARTIAL",
+  "owner_apply_approved": true,
+  "approval": {
+    "date": "2026-12-06",
+    "text": "Duyệt apply 3 SQL lên noura-dev theo đúng manifest và phạm vi đã chốt. Tiếp tục kiểm tra preflight, apply và postflight; giữ cổng ghi Flutter đóng, chưa tạo Storage hay ghi dữ liệu thử."
+  },
+  "target": {
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "postgres": "17.11"
+  },
+  "manifest": "docs/m3/PROGRESS_M3_DEV_APPLY_MANIFEST_20261206.json",
+  "manifest_sha256": "94a4f0dd5ed7bb0289b1160a8fd49668caebad89811bc7bc8ce254fe6df2328a",
+  "source_sha256": {
+    "supabase/proposals/progress_extension_v01.sql": "484c69329bc7cdd77f354ac2734bc37e118956767c8ebcb9cd576c9092ff2c57",
+    "supabase/proposals/progress_foundation_v01.sql": "c3ca21d620e25c077ee8270f78aa92fbac51fdaa1de5192d77457fd95c19407e",
+    "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264"
+  },
+  "remote_migrations": [
+    {
+      "version": "20261206110138",
+      "name": "m3_progress_extension_v1"
+    },
+    {
+      "version": "20261206110230",
+      "name": "m3_progress_foundation_v1"
+    },
+    {
+      "version": "20261206110313",
+      "name": "m3_progress_api_v1"
+    }
+  ],
+  "schema_comparison": {
+    "status": "EXACT_MATCH",
+    "expected_fixture": "docs/m3/fixtures/progress_api_schema_v01.json",
+    "expected_fixture_sha256": "7c8cfcf98e9e108f238530c02f7098f34d7d89af69f5ee6b4e319280edd0ea4a",
+    "matched_sections": [
+      "columns",
+      "indexes",
+      "extension",
+      "functions",
+      "constraints",
+      "private_tables",
+      "private_policies"
+    ],
+    "differences": []
+  },
+  "legacy_comparison": {
+    "status": "EXACT_MATCH_EXCEPT_APPROVED_FIVE_NEW_PUBLIC_WRAPPERS",
+    "differences": [],
+    "schemas": 6,
+    "relations": 57,
+    "columns": 582,
+    "indexes": 188,
+    "constraints": 312,
+    "policies": 15,
+    "non_internal_triggers": 27,
+    "functions": 62,
+    "old_migrations_preserved": 13
+  },
+  "postflight": {
+    "status": "APPLIED_SELF_POSTFLIGHT_PASS_M3_PARTIAL",
+    "owner_apply_approved": true,
+    "approval_date": "2026-12-06",
+    "manifest_sha256": "94a4f0dd5ed7bb0289b1160a8fd49668caebad89811bc7bc8ce254fe6df2328a",
+    "target": {
+      "project_ref": "wuhxwgbhioooibquvbrt",
+      "name": "noura-dev",
+      "postgres": "17.11"
+    },
+    "preflight_observed_at": "2026-12-06T11:00:42.301863+00:00",
+    "postflight_observed_at": "2026-12-06T11:03:25.206878+00:00",
+    "migrations": [
+      {
+        "version": "20261206110138",
+        "name": "m3_progress_extension_v1"
+      },
+      {
+        "version": "20261206110230",
+        "name": "m3_progress_foundation_v1"
+      },
+      {
+        "version": "20261206110313",
+        "name": "m3_progress_api_v1"
+      }
+    ],
+    "schema_expected_sections_matched": [
+      "columns",
+      "indexes",
+      "extension",
+      "functions",
+      "constraints",
+      "private_tables",
+      "private_policies"
+    ],
+    "schema_differences": [],
+    "legacy_differences": [],
+    "table_counts": {
+      "photos": 0,
+      "previews": 0,
+      "goal_phases": 0,
+      "daily_metrics": 0,
+      "mutation_receipts": 0,
+      "account_preferences": 0
+    },
+    "client_table_grants": 0,
+    "authenticated_execute_capabilities": 6,
+    "anon_execute_capabilities": 0,
+    "storage_buckets": 0,
+    "flutter_write_gate_closed": true,
+    "capability_closure_used": false,
+    "extension_owner_reconciliation": "An extra local verification initially assumed extension owner postgres, which is not pinned by the approved manifest. Managed DEV reports supabase_admin as extension owner, like existing managed extensions. Exact applied SQL, btree_gist1.7, extensions schema and migration history match scope; no ownership change attempted.",
+    "advisor_summary": {
+      "security": [
+        {
+          "name": "rls_enabled_no_policy",
+          "level": "INFO",
+          "before_count": 4,
+          "after_count": 10,
+          "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+        },
+        {
+          "name": "authenticated_security_definer_function_executable",
+          "level": "WARN",
+          "before_count": 8,
+          "after_count": 8,
+          "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+        },
+        {
+          "name": "auth_leaked_password_protection",
+          "level": "WARN",
+          "before_count": 1,
+          "after_count": 1,
+          "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+        }
+      ],
+      "performance": [
+        {
+          "name": "unused_index",
+          "level": "INFO",
+          "before_count": 5,
+          "after_count": 10,
+          "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index"
+        }
+      ]
+    },
+    "limits": [
+      "Metadata and ACL self-postflight only; no real JWT/PostgREST runtime requests",
+      "No seed, account/profile writes, Auth settings, Storage, device or app activation",
+      "No SDK/pending/UI composition/native or M3 acceptance",
+      "Original proposal/manifest/local receipt preserved as historical pre-approval evidence"
+    ]
+  },
+  "scope": {
+    "flutter_write_gate_closed": true,
+    "can_commit": false,
+    "remote_test_or_seed_writes": false,
+    "storage_provisioned": false,
+    "auth_settings_changed": false,
+    "device_operations": false,
+    "app_composition_or_activation": false,
+    "dependency_changes": false,
+    "git_commit_push": false,
+    "subagents_or_independent_review": false,
+    "real_jwt_or_postgrest_runtime_evidence": false,
+    "capability_closure_used": false
+  },
+  "remaining": [
+    "SDK transport/lease/decoder",
+    "Durable pending and explicit confirmation",
+    "Reviewed UI composition",
+    "Scoped real JWT A/B/anon and native evidence",
+    "Private media rights/TTL/deletion/export"
+  ],
+  "evidence_root": "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-dev-apply",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "fresh_post_apply_regression": {
+    "checks": [
+      {
+        "name": "format",
+        "command": [
+          "C:\\flutter\\bin\\dart.bat",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit_code": 0,
+        "seconds": 2.86,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\format.log",
+        "log_sha256": "c08671e9129a1e0f3cd830c1ba82890b065d443e19aa3dc90420f0adbce70bb7"
+      },
+      {
+        "name": "analyze",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "seconds": 6.03,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\analyze.log",
+        "log_sha256": "6a33e38516a16c8ed5f16f9830248ac931c9881d76e77621c558ac9440b0ff05"
+      },
+      {
+        "name": "full_flutter",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded"
+        ],
+        "exit_code": 0,
+        "seconds": 62.12,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\full_flutter.log",
+        "log_sha256": "83706364c448db694d6b07dd1b1f2b6e00b3ed0bcd9d8eb152ab12ee86a285aa"
+      },
+      {
+        "name": "web",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "seconds": 43.42,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\web.log",
+        "log_sha256": "1f1c09bd3044d2941952658388f6ca7b928d77058e51fc70096107b6af5cec2c"
+      },
+      {
+        "name": "fixture_oracle",
+        "command": [
+          "python",
+          "-B",
+          "tools/progress_contract/validate_m3_fixture.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.08,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\fixture_oracle.log",
+        "log_sha256": "5c9364cc7ded9e0a7fb4394e1d0d15d22a94fb2fbc20e7fd9f6c0ecad6d51043"
+      },
+      {
+        "name": "diff_check",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "seconds": 0.08,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\diff_check.log",
+        "log_sha256": "e2ce7ee4f2a3d0dede67f51d95e9d9aa3130c0b8997cf8320d64851dc4527344"
+      }
+    ],
+    "flutter_passed": 1005,
+    "runtime_opt_in_skipped": 2,
+    "format_files": 223,
+    "format_changed": 0,
+    "analyzer_issues": 0,
+    "offline_fixture_passed": 61,
+    "retained_m2_sql_wire_enabled": 17,
+    "retained_fixture_is_not_fresh_m2_sql": true,
+    "runtime_auth_opt_ins_removed": true,
+    "known_warning": "Existing missing CupertinoIcons font warning retained; Web build exit0, no asset/dependency change."
+  },
+  "source_preservation": {
+    "baseline_evidence": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\preflight.json",
+    "baseline_evidence_sha256": "a720ac3527e17ba59ff8700d1024f84a5ba500cc77a5ae7d503510b8781b7e1a",
+    "baseline_file_count": 670,
+    "unchanged_baseline_files": 666,
+    "modified_existing": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md"
+    ],
+    "new_files": [
+      "docs/m3/PROGRESS_M3_DEV_APPLY_20261206.json",
+      "docs/m3/PROGRESS_M3_DEV_APPLY_20261206.receipt.json",
+      "docs/m3/PROGRESS_M3_DEV_APPLY_20261206.txt"
+    ],
+    "git_index_empty": true,
+    "sql_dart_tests_prior_manifests_unchanged": true,
+    "original_workspace_not_accessed": true
+  },
+  "raw_evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\analyze.log": "6a33e38516a16c8ed5f16f9830248ac931c9881d76e77621c558ac9440b0ff05",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\api-postflight.json": "170a17c3d774f54263f82246f8da859a2ba10d54f40d50d80c5e6cee077ab709",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\diff_check.log": "e2ce7ee4f2a3d0dede67f51d95e9d9aa3130c0b8997cf8320d64851dc4527344",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\final-postflight.json": "a893bc269f4e9c5a683363ad0449448d8fa5d7a676626d180a996008ae0363db",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\fixture_oracle.log": "5c9364cc7ded9e0a7fb4394e1d0d15d22a94fb2fbc20e7fd9f6c0ecad6d51043",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\format.log": "c08671e9129a1e0f3cd830c1ba82890b065d443e19aa3dc90420f0adbce70bb7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\full_flutter.log": "83706364c448db694d6b07dd1b1f2b6e00b3ed0bcd9d8eb152ab12ee86a285aa",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\preflight.json": "a720ac3527e17ba59ff8700d1024f84a5ba500cc77a5ae7d503510b8781b7e1a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\regression_checks.json": "8586391c9101f513dcaa92eb29657901cbc172b5ac15686b588cea858fe56276",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\run_regression.py": "dfaa968ef70fda308a567690d56240a9261f5713c453a575f3cb6b5eadda0550",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\step-1-reconciliation.json": "e7b487dc23ce96e474cdcb5ebc21f5f73704f602616ed426a5dd3b1defaa6e4c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\step-1-result.json": "9c8f0fcbb6f7f07ee4e7c3f700985fa229a7e47d36f6c8fc3de9064d153d5ad7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\step-2-postflight.json": "ca2cbc4351c6aa4e9ced171595132c64d6f0d6c0b06532a1e0c394e756f546e1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\step-2-result.json": "7f8bad577b4ef701e4d2b8fb7b598544eac83a503b5e2e4b8f3e97bd34a4f625",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\step-3-result.json": "985126f7d1035aa926ded8da878fa4621274e4bfa8a8d40cb0519f4d21b7d1da",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-dev-apply\\web.log": "1f1c09bd3044d2941952658388f6ca7b928d77058e51fc70096107b6af5cec2c"
+  },
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "6a9d7ddcdd4bf19ce79e1534419f0465b1e80642404512ba9b65bf45ecb5fdab",
+    "docs/DECISIONS.md": "08be96f4523e6ecada9d481576b7619429718b46383fe564c333dd046be9bb37",
+    "docs/PLAN.md": "0a02b1ba0efb730e01c4c1b0549a6ab960a9349960d3453916e6c6081b82993e",
+    "docs/STATUS.md": "fc6418e023953b7d2582f2d93ee308d63a7bd572ec89133124ebefbca71c7486",
+    "docs/m3/PROGRESS_M3_DEV_APPLY_20261206.json": "351c388184ccfdfa74240ec86066741e3352700bdf821fb44defa6c3da7c3da2",
+    "docs/m3/PROGRESS_M3_DEV_APPLY_20261206.txt": "604b5e413a5c9b46550e9d41360a5fc6b8f8e63a2d2e08400517e5e04a79620b"
+  },
+  "self_excluded_from_outputs": "docs/m3/PROGRESS_M3_DEV_APPLY_20261206.receipt.json"
+}

@@ -1,0 +1,76 @@
+NOURA M3 — PRIVATE MEDIA HOST COMPOSITION — OFFLINE10/12/2026
+
+Concrete product gap
+The four write/status routes already use mandatory host admission. Existing
+read/grant Request adapters do not. This NEW small host factory composes all six
+existing SDK protocols and applies the same trusted admission boundary to
+read/grant before reading client body or sending service SQL/Storage requests.
+No old adapter/core/SQL/protocol/pins/manifest changes, no new framework, launcher,
+key collector, listener, deployment entrypoint, environment loading or dependency.
+
+API
+createProgressMediaHost({isEnabled=()=>false,admit,fetch,publicKey,serverKey,
+normalize,approvedBuildSha256,wallNow,monotonicNow}) -> async Request/Response.
+Construction makes zero gate/Auth/admission/network calls. Known SDK routes
+read,grant,upload,reconcile,delete,delete-status require POST and fixed project
+origin/path with no query/fragment/credentials. Worker/complete/unknown routes
+are not public. Default host gate is false before any request IO; no deployment
+or Flutter/native/runtime gate is activated by adding this factory.
+Gate is a trusted server callback, not a client header. Exception/truthy non-true
+fails closed. Guarded fetch refuses new upstream dispatch after closure. Already
+sent writes can still commit; existing pending/lookup semantics remain required.
+
+Admission / identity / reuse
+Same injected admit receives verified principal + signal + operation labels
+media-read/media-grant/photo-upload/photo-delete across all six routes. NO
+permissive or process-local/distributed-limiter substitute is supplied. The real
+implementation must enforce shared owner/global concurrency/rate across instances,
+not treat operation labels as independent capacity pools or trust user input.
+Real pre-Auth ingress limits are still required at hosting infrastructure.
+For read/grant, strict JSON header/declared4KiB bound and bearer syntax checked
+without reading body. Existing Auth/user verifier runs before admission. Null or
+ineligible actor is denied before permit/service SQL. Verified actor is frozen,
+per request, never accepted from owner/session JSON or user_metadata.
+Reuse that exact verified actor only for the inner core's FIRST Auth check;
+keep its real final Auth and before/after live SQL checks. Exactly two Auth calls
+on ordinary read/grant, no new third request, no cross-request token/actor cache.
+Write routes delegate unchanged fenced write factory, protocols and confirmation.
+No worker or physical erasure side effect becomes reachable through this host.
+
+Body and permit lifecycle
+Admission occurs BEFORE reading read/grant input or generating a capability.
+Denial cancels incoming body without consuming it. Existing parsers/UUID/nonce/
+owner/version/hash/descriptor limits are reused; no client path/URL authority.
+Successful read/grant responses use a zero-prefetch stream. Keep the logical
+request's permit while response is unread or being consumed. Release exactly
+once at EOF, client cancellation, error or request budget expiry. Late admission
+after cancellation releases its returned permit without work. Cleanup exceptions
+are redacted and do not escape; pending non-cooperative work never grants a
+late success. Trusted production fetch/decoder/host must honor cancellation and
+bound real resources; logical permit release is not proof a remote writer stopped.
+Existing outer15second budget now also covers response consumption; never reset
+it per await. Read's remaining capability budget adds an earlier conservative
+monotonic deadline and timer (including unread response). Waiting for a consumer
+cannot renew TTL or restore RPC elapsed time. Monotonic reversal denies bytes.
+No server/client wall clock or configured TTL modified. Grant response retains
+existing SDK remaining_ms accounting; it is not renewed while buffered. Already
+downloaded/emitted bytes cannot be recalled; no all-copy/screenshot erasure claim.
+
+Scope / remaining
+No SQL authored/applied, local PostgreSQL/DEV/Auth/Storage/object/fixture/device/
+ADB or key used. Tests are RAM mock HTTP with network guards; the existing pinned
+local normalizer is exercised by combined prior suites, not a target server OS
+capsule or proof of real provider/host deployment. No ephemeral proof fabricated.
+Need real distributed admission, ingress/transport/resource validation, target
+OS decoder capsule, JWT/origin/secret host configuration, provider authority and
+physical worker/scheduling; reviewed deployment package and exact Android QA.
+Physical absence still requires private STANDARD, never-versioned unmasked
+strong read, exclusive fenced writers and opaque witness. No24h SLA/purge claim.
+PH01–PH08/business rules unchanged. Old D1 runs stay consumed; no new live grant.
+UI DUI-F1 repair stays with Antigravity via owner; no UI source touched here.
+M3 PARTIAL, target10/12 HIGH RISK; core-app15/12 unchanged.
+
+Public docs only, no project metadata calls
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/functions/auth.md
+No SDK/CLI upgrade or config/JWT/RLS relaxation adopted from examples.

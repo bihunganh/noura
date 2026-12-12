@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,7 @@ import 'package:noura/app/router/app_router.dart';
 import 'package:noura/app/router/app_routes.dart';
 import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/auth/domain/auth_models.dart';
+import 'package:noura/features/progress/presentation/progress_page.dart';
 
 import '../../helpers/auth_fakes.dart';
 
@@ -15,6 +17,7 @@ void main() {
     required String location,
     required AuthViewState authState,
     String nicknameDraft = 'Noura user',
+    bool progressCandidateLanding = false,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
@@ -24,6 +27,7 @@ void main() {
     addTearDown(gateway.dispose);
     final router = createAppRouter(
       initialLocation: location,
+      progressCandidateLanding: progressCandidateLanding,
       readAuth: () => authState,
       readNicknameDraft: () => nicknameDraft,
     );
@@ -45,6 +49,36 @@ void main() {
       await tester.pumpAndSettle();
     }
   }
+
+  testWidgets('Review deep link requires a completed profile', (tester) async {
+    await pumpRoute(
+      tester,
+      location: AppRoutes.reviewPath,
+      authState: const AuthViewState(
+        session: AuthSessionState(status: AuthStatus.signedOut),
+      ),
+    );
+    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Tổng kết giai đoạn'), findsNothing);
+  });
+
+  testWidgets('C11 candidate stays confined to Progress on Review links', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: AppRoutes.reviewPath,
+      progressCandidateLanding: true,
+      authState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInComplete,
+          userId: 'user-1',
+        ),
+      ),
+    );
+    expect(find.byType(ProgressPage), findsOneWidget);
+    expect(find.text('Xem tổng kết giai đoạn'), findsNothing);
+  });
 
   Future<void> pumpBootstrapResolution(
     WidgetTester tester, {
@@ -98,6 +132,103 @@ void main() {
   }
 
   for (final path in [AppRoutes.workoutPath, AppRoutes.workoutSettingsPath]) {
+    testWidgets(
+      'candidate can reach existing Profile logout and return to Welcome',
+      (tester) async {
+        final gateway = FakeAuthenticationGateway(
+          session: const AuthUserSession(userId: 'user-1'),
+          onboardingComplete: true,
+        );
+        addTearDown(gateway.dispose);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              authenticationGatewayProvider.overrideWithValue(gateway),
+              onboardingPersistenceGatewayProvider.overrideWithValue(
+                FakeOnboardingPersistenceGateway(),
+              ),
+            ],
+            child: const NouraApp(
+              progressCandidateLanding: true,
+              minimumSplashDuration: Duration.zero,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final router = GoRouter.of(tester.element(find.byType(ProgressPage)));
+        router.go(AppRoutes.profilePath);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('profile-sign-out')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('profile-sign-out')));
+        await tester.pumpAndSettle();
+        expect(gateway.signOutCalls, 1);
+        expect(
+          router.routeInformationProvider.value.uri.path,
+          AppRoutes.welcomePath,
+        );
+        expect(find.byType(ProgressPage), findsNothing);
+      },
+    );
+
+    for (final status in [
+      AuthStatus.signedOut,
+      AuthStatus.signedInIncomplete,
+      AuthStatus.signedInNeedsNickname,
+    ]) {
+      testWidgets(
+        'candidate landing preserves Auth/profile guard for $status',
+        (tester) async {
+          await pumpRoute(
+            tester,
+            location: '/progress',
+            progressCandidateLanding: true,
+            authState: AuthViewState(
+              session: AuthSessionState(
+                status: status,
+                userId: status == AuthStatus.signedOut ? null : 'user-1',
+              ),
+            ),
+          );
+          expect(find.byType(ProgressPage), findsNothing);
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+    for (final location in ['/bootstrap', '/today', '/auth/sign-in']) {
+      testWidgets(
+        'candidate complete session lands only on Progress from $location',
+        (tester) async {
+          final gateway = FakeAuthenticationGateway();
+          addTearDown(gateway.dispose);
+          final router = createAppRouter(
+            initialLocation: location,
+            progressCandidateLanding: true,
+            readAuth: () => const AuthViewState(
+              session: AuthSessionState(
+                status: AuthStatus.signedInComplete,
+                userId: 'user-1',
+              ),
+            ),
+          );
+          addTearDown(router.dispose);
+          await tester.pumpWidget(
+            ProviderScope(
+              overrides: [
+                authenticationGatewayProvider.overrideWithValue(gateway),
+                onboardingPersistenceGatewayProvider.overrideWithValue(
+                  FakeOnboardingPersistenceGateway(),
+                ),
+              ],
+              child: MaterialApp.router(routerConfig: router),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(router.routeInformationProvider.value.uri.path, '/progress');
+          expect(find.byType(ProgressPage), findsOneWidget);
+        },
+      );
+    }
+
     testWidgets('signed out cannot open $path', (tester) async {
       await pumpRoute(
         tester,
@@ -225,7 +356,7 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedDestination: find.text('Progress foundation ready'),
+      expectedDestination: find.byType(ProgressPage),
       selectedIndex: 3,
     );
   });

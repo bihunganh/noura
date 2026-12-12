@@ -1,0 +1,531 @@
+{
+  "milestone": "M3",
+  "status": "COMPLETE",
+  "scope": "Android DEV • Pixel_7/emulator-5554 • noura-dev • C11",
+  "date": "2026-12-12",
+  "result": {
+    "passed": 18,
+    "failed": 0,
+    "not_run": 0
+  },
+  "criteria": "AC-P1 / AC-P2 / AC-P3 • M3A01–M3A18",
+  "APK": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+  "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+  "package": "com.example.noura.progressm3candidate",
+  "version_code": 5002,
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "dirty_worktree": true,
+  "source_manifest": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c11-acceptance-build\\source.json",
+  "source_sha256": "9c72157a2ca054ec07b5503e4ee02faffa1b67e25a389a3bc82c6b4550a3618e",
+  "input_count": 400,
+  "postbuild_document_exceptions": {
+    "docs/STATUS.md": "770104f35ac135d67a6e31e41c0f402c84d6f89cc2dea351ec20d0fe3f784a0e",
+    "docs/DECISIONS.md": "a1901990f082d2e519caba6f43e79b7155354a58f9f202c5abf95dd0dd8abe76",
+    "docs/PLAN.md": "ad7d5c64dd2a53f39ea28186a5d6723752510e0c653a4c36496b3454f1953b42",
+    "docs/ACCEPTANCE_CRITERIA.md": "08c5b6d9f5f83ffd6e6ac9d7c92f63c5eb2e8edcc6b33f0739b9672bad3f2230",
+    "docs/AI_PROJECT_BOARD.json": "7297be11b0097e35e579c50127712ab1c5285df39f17be160d8d401e6fbce671"
+  },
+  "inputs_rechecked_before_publication": true,
+  "preparation_local": {
+    "Flutter": 1846,
+    "skip": 25,
+    "Edge_Node": 29,
+    "SQL_local": 41
+  },
+  "extra_cost_vnd": 0,
+  "documents_sha256": {
+    "PROGRESS_M3_C11_ACCEPTANCE_BUILD_20261212.receipt.json": "01a1aa3c34b6117ffdfe5b7df11f0a43e2055f5b2f0b8558c553bab8b2f233de",
+    "PROGRESS_M3_C11_ACCEPTANCE_MATRIX_20261212.json": "af89f9540a0b3a01ace012c7ca914529a55a97584fa029c62262586114548d21",
+    "PROGRESS_M3_C11_ACCEPTANCE_PLAN_20261212.md": "56a7bb113c61643fee1e733e30ac307a4233b81c1df1699288150e51622a9258",
+    "PROGRESS_M3_C11_FIXED_TARGETS_20261212.json": "d13965bf04794934a514a68ac07a8a837701afea6dc1c7591974278d9496b509",
+    "PROGRESS_M3_C11_RUNTIME_APPROVAL_20261212.json": "ed29596ba6e63efaf432d30b4c4a88e21b2227b8b7da375d22752f7cdfe53103",
+    "PROGRESS_M3_C11_PREPARATION_REVIEW_20261212.json": "f9fef9729f528002e1f9ad5f0590eac3a9bde0ec1f2a506ca781d73d7df8ff2a",
+    "PROGRESS_M3_C11_RUNTIME_MATRIX_20261212.json": "342f54ab3361f24bae3284e89a3c0982c9165b9e50ed8ef073789f60fa7941d4"
+  },
+  "starts": [
+    {
+      "start": 1,
+      "APK": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+      "pid": "27775",
+      "purpose": "Group1: exact C11 admission, A phase/metrics CRUD and native golden20/26 photos; finalizeACK negative22 before cold reopen",
+      "utc": "2026-12-12T06:55:08.626882+00:00"
+    },
+    {
+      "start": 2,
+      "APK": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+      "pid": "3885",
+      "purpose": "Group2: cold reopen exact finalize22 journal recovery; core reopen and read/probe QA; ordinary25 upload ACK pending before second restart",
+      "utc": "2026-12-12T07:22:32.905649+00:00"
+    },
+    {
+      "start": 3,
+      "APK": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+      "pid": "6984",
+      "purpose": "Group3: retained read-only calendar precondition failure isolated; first actual quota contender dispatch only after fresh fixed seed/absent contender guard; cleanup; cold golden pair/RAM/offline; ordinary25 upload ACK recovery fixture",
+      "utc": "2026-12-12T07:42:08.330522+00:00"
+    },
+    {
+      "start": 4,
+      "APK": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+      "pid": "10592",
+      "purpose": "Group4: real Android duplicate/offline, upload ACK25 durable pending and offline reconciliation. Reopen in Group5 for selected delete.",
+      "utc": "2026-12-12T09:06:05.089710+00:00"
+    },
+    {
+      "start": 5,
+      "APK": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+      "pid": "12826",
+      "purpose": "Group5: reconcile same 25 intent after offline restart, missing endpoint Review, delete selected with ACK loss, A B signed-out account isolation and late response",
+      "utc": "2026-12-12T09:44:40.441359+00:00"
+    },
+    {
+      "start": 6,
+      "APK": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+      "pid": "16124",
+      "purpose": "Group6: last process for A to B late read and local draft plus cleanup. Group5 completed race23 first to retain logout capacity.",
+      "utc": "2026-12-12T09:56:16.991199+00:00"
+    }
+  ],
+  "observed_peaks_by_pid_requests_logins_logouts": {
+    "10592": [
+      17,
+      1,
+      0
+    ],
+    "12826": [
+      47,
+      2,
+      2
+    ],
+    "16124": [
+      15,
+      1,
+      2
+    ],
+    "27775": [
+      55,
+      1,
+      0
+    ],
+    "3885": [
+      21,
+      0,
+      0
+    ],
+    "6984": [
+      22,
+      0,
+      0
+    ]
+  },
+  "runtime_evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c11-runtime",
+  "runtime_evidence_sha256": {
+    "after-c11-update-journals.json": "8f2ac71b81fcd29b69500d050109e5d275b0806f64d845050b47ffe7b0bf7b04",
+    "before-c11-update-journals.json": "8f2ac71b81fcd29b69500d050109e5d275b0806f64d845050b47ffe7b0bf7b04",
+    "edge-source-preflight.json": "712775fa2cb0f09f66d8c0de338a543509f52e7538530bada1f78253710d0af1",
+    "final-both-closed.json": "9e0bb7f1335b48932a62fb8617d0bafb851d93b4a81f3cdf9b946e9155f1b6e4",
+    "final-device.json": "1c97b89eb6dda5c791bde68e82d08d2b7b80ae4acd20a39a6cf678106d75ef8b",
+    "final-exact-sources.json": "27f64706ec3b84e469e15bd7fa2d8cc3700360ea167c552d4e6e3afe224f9de5",
+    "final-gate-check.json": "1dab6d80f428215ca22f4d46ce19ac2c2bab5d499e3f9b94559250d1b4b5e8fc",
+    "final-journals.json": "6c2d703f5cd08743494c9bc0a4b436128771af06cb3d1edd70c775b080d91706",
+    "final-metrics.json": "59e70f6ff7cf4e6be84a9b8f311a233bf80bb0acd59eebd56014dfdbab50db32",
+    "final-photo-catalog.json": "773dc16acabb2c7e421d2413c348fb02c8eb1fdc9958586b17cdbbbf8b902886",
+    "final-preview-dispatches.json": "e78aabc708ed36314c1968ef31f2f78a5548ea3c4bcac1a43e4df670654bac5a",
+    "final-protected.json": "c9ccab7bdcc7289e044d70795fbfe927c122cb929bb16f2b6d9f4871f1fd35b3",
+    "final-ttl-requests.json": "d4536a7e19f878a701c42f046bd8b7cba1861d6bf47657cffc94f39a9011c94b",
+    "fixture-inputs.json": "dd54d43a3735ddbabc01bdb5cca0b97f81e411f12d740abf932d61eef3344f70",
+    "g4-ack-journals.json": "8f7e2cbade366fc126ab334b22af203c402c05ffa77cfd8e2e8252bb3a684c11",
+    "g4-ack25.json": "6b8c5c9fa344d8cb0fb340fa08418e276d269cb45b5e34dac2c292dfd1a46f08",
+    "g4-double-result.json": "a156092ae1704038e64807d11307c14c9d6277d98fc0bc30c068cf60546e3fc6",
+    "g4-network.json": "318e3f3f7dc4226481aefff480cadf60550fe5727058deef0d939b2cc39e4eef",
+    "g4-offline-journals.json": "8f7e2cbade366fc126ab334b22af203c402c05ffa77cfd8e2e8252bb3a684c11",
+    "g4-offline-read.json": "816b1d88048dc1d7cb72d2e65837ed586621b6bf91604be9de6f767ad02d5f44",
+    "g4-offline25.json": "72e379c152ce53034867df4dcf3797b22951c2fe25277abe08947192549e087f",
+    "g4-open.json": "2cc95e87008d420b88b0ffa333a6a0fc920b01424e1d505a3ccfd5707a6b5a27",
+    "g4-read-network.json": "7aab0282175af116f88f72a99f2ab32ca34efc3eeb740728a929c7b445b8f636",
+    "g4-start-double.json": "b1640cdd6cc2562cc4b9ad322518741098dcdc0cbed1d4e21de29cdd28472853",
+    "g4-upload25.json": "02e027fc62dfd384c2485b70c41a1622cc83b3355cfb3c1a8202ec00364dfb3b",
+    "g45-wire.json": "640720f52e0f805e81b72b02a81b74558a77930c52e7332f7f1fd0a7c1dedc07",
+    "g5-23-before.json": "628e7f5e594c3c9e375c4eafd48ef5da54a999767b132147b3c86ffb8f329450",
+    "g5-25ready.json": "200327caccde38064dd89065f677428e0aebcd23ae0202f93a45fa0a27dc02d7",
+    "g5-A-back.json": "d91ad5046767952db6ea6cb5aeebd1db482cb84af720cf531d33e6a416a2a98f",
+    "g5-B-panel.json": "f5958bb3b237fb395fd9e096e97e30bc0d62094e06d04fd66151ae570067bae6",
+    "g5-B-session.json": "7cf95102c87b898b5352d9560a92186029529d2be3ff9b7a3ebcbb68ee8a677c",
+    "g5-B-ui.json": "cf6843ae2d3319f52ae95680660f0ea88aad5ff1e0a43c29f3e02e2053cafc00",
+    "g5-after-remove.json": "8816c76a6e3d7cd8dae89ceff5a1b6c4607176f62735c13f474ddd06b5c3d007",
+    "g5-anon-list-0.json": "5f71e4ae8f0bf7d499843263819e32601adb863839a00295b1036551f4fadbad",
+    "g5-anon-session.json": "2fca9889163644f2db00ebebf465b28758aba250a980aaffea13d30ade8cdae1",
+    "g5-before-delete-confirm.json": "da93281b0a2ca9692f9582309aad5509c9c879cba8e628e1117cd1169de15bac",
+    "g5-clock.json": "6141e12831a7ffb36e6cf50187d94dc59be484c0e70c07c70729f43e0ed6e910",
+    "g5-cold-journals.json": "8f7e2cbade366fc126ab334b22af203c402c05ffa77cfd8e2e8252bb3a684c11",
+    "g5-delete-done.json": "993235d52b662c8ca357cc29b9f0daf30ebef8133248ca7b29a9994f76402987",
+    "g5-delete25-selected.json": "da93281b0a2ca9692f9582309aad5509c9c879cba8e628e1117cd1169de15bac",
+    "g5-end-journals.json": "6c2d703f5cd08743494c9bc0a4b436128771af06cb3d1edd70c775b080d91706",
+    "g5-pair25-ready.json": "da30a8c65f784efffb9465b3b988e953ddc1cd2f643dd584d0c651a8418148fc",
+    "g5-post-actors.json": "69f8d89d933ac21083e49b251e509920f2723b7dd4c97b605ebe8ff6cd41781a",
+    "g5-postrace-closed.json": "050b3f22e229e200e660d2d75665aa37dfb485b37e55a37e8cc968f79d2f0f6c",
+    "g5-projection-after-delete.json": "c883f3075b55460c695e9f714bdb06dee6d4a91faedefc74fbc8e6bcae152e04",
+    "g5-projection-before-delete.json": "98de8ec8c954cd631e8574eaeee99e6074e91477069653d6441d52e57186091b",
+    "g5-race-catalog.json": "c2f48541a058c57707eb4d5c861d039a9aa30268f791e161b3178549bb7d2f80",
+    "g5-race-wire.json": "b40d446e367238f631b8ccd8bc2e11e104a5dffd59d22fc2eb83528fb8986c06",
+    "g5-race23-dialog.json": "ac8e8895f0597c2bac59ba8554aeb42d65479e23ccbbd97d7f590dcd962d21d6",
+    "g5-race23-state.json": "e126a20e6b7fb70a7ac26cab22894313f0378a9bebbb37f3e4cab10f4225dc19",
+    "g5-reconciled-journals.json": "1f51313a4b191a8222f76656bdeee4e647717d6a00576c2168c091304031c801",
+    "g5-recovered-delete.json": "f23c929d7cffba211b7b2389baba9561c25f130fd428d07bf0fd889a77747b8e",
+    "g5-recovered-ui.json": "8fc9653ca2f9edbcb3a88287a003a102e7f046b4d950fc465a0ed40e7b670c36",
+    "g5-remove-journals.json": "8c74c29b857452ce1fea19cfdcc1f26007c46242a02a0f48fc9d1a8d2b8ff9ec",
+    "g5-remove-pending.json": "1f1fad264f43a339ab2905f9572f9906cb97464fd8fdcb4e225b19ebba0e499e",
+    "g5-removed.json": "e2867dd17bcd4f1d170841346d34e9bc25e92f189deb2d0dadf4b5838d515abb",
+    "g5-wire.json": "cf956ac0243680b3d85331b1474fe70f3fb83441bb019e94535ad15695ea047a",
+    "g6-B-preview.json": "b68303e761ef1feab3bfb7fe6723a8e12873288e3da1b2fa1f3916a637014543",
+    "g6-Bdraft-after.json": "d08186c59d0f74fd56af5d9b37d78c8c0ecb30190b82a776cbfd95f58834f5c4",
+    "g6-Bdraft-before.json": "b2b50cf7049f5bcf9192720e34f56a028bac6e662e6f8cfae5ba21803d48441f",
+    "g6-base.json": "401f63592a6f77c4af634e0ca946346d97424c0b076941587e0787f87c791ad0",
+    "g6-control.json": "3d3c50e309a75e35cb0dc206ffa62a88745fd57785dd65e9269bd5e90b67c587",
+    "g6-end.json": "1104cc3f0432709d17aee8c45a4cd8f435903f05ac50bec7681891ebf08e5190",
+    "g6-held1.json": "e3caf828bddd35012307d22e658a85d506e8b59cb653ce8f0913c9be61e9a52e",
+    "g6-open.json": "52f0270ff8884a08793c4b8aec85890b569ff61e0940e0e1152c359b2aa3ed88",
+    "g6-release-dialog.json": "9e0f88ea05a980985744d4baefadc7662076058f793e50bae4fcc9a7727120b8",
+    "g6-selected.json": "d457d3dc0e2e599a4d2e19d0428d5296340a16d30756c04b799e6cc52dd2740d",
+    "g6-session.json": "355ee9d8c285b46fc5e6b7f939f73d5ba5adcc108b04b177c8da1a2a00bd177a",
+    "g6-signed-out.json": "7f76367e0e25551a0b5437a404ae8a782f8093c9b7e8eb344076af070917dba1",
+    "golden-after-home-resume-state.json": "16570b28472250a42258a91d2ce769a08dc952ea09dc952f7bc01837bc999eaf",
+    "golden-home-resume-action.json": "1d5847ad3549655a5bcc60b189eba7cba86b6731e20ff8feb5c4afc83692f915",
+    "golden-native-pair-ready-state.json": "a2fb1870189fe583bc7ca38b5022176f833afad19981904b1764b98cd6034fec",
+    "golden-pair-created-catalog.json": "b98c871297374470dd55215e08b278da7845ea26368bff313da68204d689117d",
+    "golden-refresh-before-select-phase-ui.json": "6251151eb0be69ee1bae053de19f7414da45ba6c630f3a4ac0b813c80b666d6e",
+    "golden-review-projection-ui.json": "f107f03cc422f7ffc9067884cb4b0aad536aff8964ebf7e0c411a9b5817d11ca",
+    "group1-after-preview-cancel-state.json": "8cb692276d1d2aebed1549729748855ba90b9f3a4b33a5ec1126b7af3b7165ea",
+    "group1-finalize22-after-stop-journals.json": "d6d17c75bb4489cae531dd282870dd5c8625ab925216bd743fb08c261747f065",
+    "group1-finalize22-after-submit-state.json": "ba728db46fb071bbcf528dd60172e1090417520edea80eaabab584fe6754fe00",
+    "group1-finalize22-before-restart-journals.json": "d6d17c75bb4489cae531dd282870dd5c8625ab925216bd743fb08c261747f065",
+    "group1-finalize22-catalog.json": "ab7f9ec1f5e5d7f4b75b7e061917bcda5316cbb67e4b54e797710c3a265a659b",
+    "group1-finalize22-containment-closed.json": "974a7de6037c398981c580e4ab6d5f413fbf5ec8b569eb482174fccd5161a416",
+    "group1-native20-after-confirm-state.json": "3900b2b8ed6e593eefd70bb4fd0499c6d73ff11c9546544c3a2d0eebf2f8eaf4",
+    "group1-native26-auto-refresh-state.json": "20716a66817fb0f72391dc0a783762e542b747ae004ac40627d69801c8b8d77c",
+    "group1-provider-photo-path-witness.json": "a1a019f9fcd385b9c93de9d95da27ec872cc122954e5a9f7cfa687b7f2c7f32f",
+    "group1-start-ui.json": "aa07ef302eb86fd94760d1ab507d4cb562d39d7564f0e0d799b1cb21ea926e1f",
+    "group2-A-list-state0.json": "33a919f3e41a74e84c5269dcaad15a9d9208f59db3797813cafc0e8764bb386c",
+    "group2-A-negative-source-dest-catalog.json": "43599919e7d5a3d2299c2822e870cac7c81910dff8753fb0f7536df0f6af46d8",
+    "group2-after-reconcile22-journals.json": "64e25295220a6395876d3888d86cdb40e3381c686a83c93d2f7a09f41ec1edb9",
+    "group2-cold-open-journals.json": "d6d17c75bb4489cae531dd282870dd5c8625ab925216bd743fb08c261747f065",
+    "group2-owner22-positive-state.json": "676b805134dbdcda15d8e2fb1b3065af23fe0474de84447baba1c91bc0210032",
+    "group2-quota-contenders-state.json": "f5059292385dec6ec67020059720922e6ccec5df6f2b30c2d8af16f3da1a0181",
+    "group2-quota-halt-both-closed.json": "5c773e85b449cf5a1f33104acfb28297c873e0a5acac87bef9049eb1a9f517ec",
+    "group2-quota-two-seeds-catalog.json": "e6c6a9412db347420689a24e69a9d9a76dc982f38a65af5ae1d7ecdf27dbd787",
+    "group2-recovered22-state.json": "fc091907e13baa15e2e820194723f88a830a954e7d6be80cdc38841aff133a1a",
+    "group2-recovery22-window-open.json": "be7617b91e9843f574526e02b59916738a1a8f7cdecbaca9adbe6057ce9cfb48",
+    "group3-cold-golden-both-frames-ui.json": "0d50121ee039bfdacdf48adcbd3b32a7aa73c2f3200ddaf224319e71da3ebe80",
+    "group3-cold-golden-frames-ui.json": "0c3c488f86b225fdbe5afb997daa0241403926a7110780fe11fa2689bd38e2c9",
+    "group3-cold-golden-pair-selected-ui.json": "8f4c52534da2b2873bafb8caf0368c30daede0c58d5afe746192f94c12c5c874",
+    "group3-cold-open-ui.json": "3d6ee59ee0300a6891e87ce1ee54c4b94a1f5b39f7f439c9ec2a7dc4b269e26d",
+    "group3-cold-pair-visible-state.json": "88d96cebc0d5d1cceefb3f75f4ed59113cd1c91787d8f8c0390c4f69381e7a8a",
+    "group3-expired-closed.json": "3efbaf831c1d21e736e52b7740458332a1687a688013b9785c7cca04095e6f6d",
+    "group3-golden-delta-after-cold-open-ui.json": "66152d9db43f6a575651d402edd755505eb8519c2e062025c73cd5707a2fc881",
+    "group3-golden-load-clock.json": "19e0784e550c54b390efaf29ae7fed3b802dd8c16d9989afeccc5488abab01f5",
+    "group3-golden-phase-reopened-ui.json": "6251151eb0be69ee1bae053de19f7414da45ba6c630f3a4ac0b813c80b666d6e",
+    "group3-locked-ui.json": "7a0da9bf8e51c85887beb32d6cdf1b87cb88bb09598063239013c8a9fb2646e3",
+    "group3-phase-overlap-result-top-ui.json": "a506215b22566996e9d2f34a9057024ed16e8e733228d34c9773f56dc289799e",
+    "group3-quota-cleanup-catalog.json": "37262dbb1aa75d74d82ac72038aec1ceba15cb6eaeb4a6538b6239cfddb4caf9",
+    "group3-quota-contenders-state.json": "5cda88767a008454ac7cc98b232d65e383fe88d6786341d08147f39c4fbfdc4a",
+    "group3-quota-exactly-three-catalog.json": "1e57c1e5b417bfbfa995493f1e5388b4cbcc025aa41127dca20cf42f1b335010",
+    "group3-quota-wire-reserve-delete-witness.json": "8c7b4cd7f74d8e57a0c8f1d6e32ddbbf1e81f157fd434086dc0820df4dbfe7d9",
+    "group3-readonly-precondition-recovery-decision.json": "2c3df7c8a2e887a88be6752a2fb618528531e63d4187ac5bb78aed70eca083aa",
+    "group3-resume-expiry.json": "ba9738161a14aefc42246450b25700a2d733795fd627edf1cf751aeef764553f",
+    "group3-window-open-guarded.json": "49cff33d93b5af06f48fb9918820163fab72e20db1aa510db39a39ded17b0cba",
+    "installed.json": "5b93933ab3635fdbba026570d734d3c2747692a5f483bba03cdebf6863bef6ab",
+    "metric20-created.json": "7de35406fc115d28af45ee4a3025a64781dc457b6e9bdd0282ffb1884b61c532",
+    "metric26-edit71-confirm.json": "63da8aa534ac3c0d0060adb1281daf1648b235082abe77b7dbcf4ad20fdec0de",
+    "metric26-edit715-confirm.json": "4f8cdfb1f4f6cd10377e6f905770eb4830cddc1639ef8708144cd0b33967ce3d",
+    "metric26-final-v3.json": "61a53929548437c81e66aa6d3f371a6ade0f8beccb51a8843d011c56f01fb6ca",
+    "metric26-settled-ui.json": "1c047ba4bdbad14d7e50bbcc93e2081e2550204cc41c427e992959ab07743113",
+    "metrics-before-edit71-catalog.json": "fde9055afa21755ed6ec468c6f74d3a1a70ada5380239e9e4d88ef84785ce0d4",
+    "native20-cancel-ui.json": "2d4cbbbf3fba93363760fe71e8063c21ea2b8fb773caefafb33061c7fce372b0",
+    "native20-confirm-ui.json": "6e861f641326f7a0842a92bdac3d051cf833bb468f48388ad8aae1e79ab108f2",
+    "native20-picker-binding-preview1.json": "e912b36c592ab1044e92041cf3c93b8a5d22d4537ee9776828a3ad28ffb87c23",
+    "native20-preview-unsaved-catalog.json": "278c94754ea33418a7024116811cae02f74d42d0b3556bce7b749bc776b84c90",
+    "native20-selected-preview1.json": "f317dc7ead1c237cd323036818b4956bf301a81a387fe1791c71513fc6b8d4bc",
+    "native20-selected-save1.json": "413d9e888fc3cf0ce98fb88e68e8b083c329145a3ad62884760a06685fa458ed",
+    "native26-confirm-ui.json": "7fa659f6db0860ca734d702106918384d47a11651f1cd39c4024b4a7864acd47",
+    "native26-selected-save1.json": "41789c7241e7feb30eb63204599466f5c8ea7a6a32a17fa0e503d3734ea96271",
+    "phase-before-confirm.json": "96d9961543e085f3f419950de53ebb83d9c78e90a2b6fac290429bf4bf7c1b51",
+    "phase-confirm-ui.json": "d104be5d55a91013da725051bc5e05c1940bcb3f7d6ade207c9bcc4eae64234e",
+    "phase-created-catalog.json": "33293a954a55c18213c08780c746240ef8b04dca1973b1d273bdf352f4e394a5",
+    "phase-local-preview-original-ui.json": "c8d64fdacf868692f924ea3e1f8f7d04cbf16134336d30a5bd797cb701f631d1",
+    "phase-server-preview-ui.json": "c86d36d76656eb0e8007ee2eaa7deb3d2cfc87d44011c3b77d051749ecbd60af",
+    "preflight.json": "17dcd19e86059b503156c9ff3c932c64b17c139fb7b038e00ff05662b2d9ec03",
+    "process-starts.json": "f31b08c8125aa44f11298f71f22cdcc9dde30274e93b3d9db1e05da16bdd5a23"
+  },
+  "phase": {
+    "id": "c73700ec-8533-47a2-81ed-0f3072dd0250",
+    "start_date": "2026-11-20",
+    "end_date": "2026-11-26",
+    "version": 1,
+    "name": "M3-C11-GOLDEN-20261212",
+    "deleted": false
+  },
+  "metrics": [
+    {
+      "phases": 1,
+      "b_metrics": 0,
+      "b_photos": 0,
+      "id": "55f98983-b4a3-4626-a872-1ed17ad6a082",
+      "metric_date": "2026-11-20",
+      "weight_kg": "70.00",
+      "waist_cm": "80.00",
+      "version": 1,
+      "active": true
+    },
+    {
+      "phases": 1,
+      "b_metrics": 0,
+      "b_photos": 0,
+      "id": "d093eec9-2bd5-4c21-8142-049a5539c6a6",
+      "metric_date": "2026-11-26",
+      "weight_kg": "71.00",
+      "waist_cm": "79.00",
+      "version": 3,
+      "active": true
+    }
+  ],
+  "review_pair": [
+    {
+      "id": "07d21939-4bf5-4c55-b893-aa0c17d5103c",
+      "date": "2026-11-20",
+      "version": 3
+    },
+    {
+      "id": "f2a4d16e-9e95-4508-98ad-a44aa371c18a",
+      "date": "2026-11-26",
+      "version": 3
+    }
+  ],
+  "synthetic_photos_and_intents": [
+    {
+      "id": "07d21939-4bf5-4c55-b893-aa0c17d5103c",
+      "photo_date": "2026-11-20",
+      "state": "ready",
+      "version": 3,
+      "sha": "51871031fb469c79fabd76355d4b2c1d7830536de0927a3a2874c1797dc42027",
+      "dispatched": true,
+      "settled": true,
+      "cmd": null,
+      "base": null,
+      "verified": false,
+      "objects": 1
+    },
+    {
+      "id": "9d86f6cb-bcfb-43e4-a591-ddc214cd2779",
+      "photo_date": "2026-11-21",
+      "state": "deleted",
+      "version": 3,
+      "sha": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+      "dispatched": false,
+      "settled": false,
+      "cmd": "d42f293f-b0e3-4836-aae1-6b19157c5588",
+      "base": 1,
+      "verified": true,
+      "objects": 0
+    },
+    {
+      "id": "1aa88784-8d4e-485d-a098-2a9927a00b81",
+      "photo_date": "2026-11-21",
+      "state": "deleted",
+      "version": 3,
+      "sha": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+      "dispatched": false,
+      "settled": false,
+      "cmd": "b215952e-6e9a-4d3a-969b-eac1d2061f6a",
+      "base": 1,
+      "verified": true,
+      "objects": 0
+    },
+    {
+      "id": "817080d4-3205-49b7-8ed1-bbae26f85e9a",
+      "photo_date": "2026-11-21",
+      "state": "deleted",
+      "version": 3,
+      "sha": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+      "dispatched": false,
+      "settled": false,
+      "cmd": "f87d50ce-cbc9-4d07-beb3-48e4a222f1ae",
+      "base": 1,
+      "verified": true,
+      "objects": 0
+    },
+    {
+      "id": "1a7f962d-3031-4384-8b66-903b1888bea6",
+      "photo_date": "2026-11-22",
+      "state": "ready",
+      "version": 3,
+      "sha": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+      "dispatched": true,
+      "settled": true,
+      "cmd": null,
+      "base": null,
+      "verified": false,
+      "objects": 1
+    },
+    {
+      "id": "8eebe978-73f1-474f-ac6c-4144f9927826",
+      "photo_date": "2026-11-23",
+      "state": "delete_pending",
+      "version": 3,
+      "sha": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+      "dispatched": true,
+      "settled": false,
+      "cmd": "843dc7a4-526d-4f95-afae-63a47568d953",
+      "base": 2,
+      "verified": false,
+      "objects": 0
+    },
+    {
+      "id": "5669f620-0070-4cbf-a2a0-18999031835b",
+      "photo_date": "2026-11-25",
+      "state": "deleted",
+      "version": 5,
+      "sha": "51871031fb469c79fabd76355d4b2c1d7830536de0927a3a2874c1797dc42027",
+      "dispatched": true,
+      "settled": true,
+      "cmd": "974dd36d-773f-403f-a2f5-27387532154b",
+      "base": 3,
+      "verified": true,
+      "objects": 0
+    },
+    {
+      "id": "f2a4d16e-9e95-4508-98ad-a44aa371c18a",
+      "photo_date": "2026-11-26",
+      "state": "ready",
+      "version": 3,
+      "sha": "4cf57f456f619a1ac39f1968caca7e823079c97199019bfb09ca999609dd272e",
+      "dispatched": true,
+      "settled": true,
+      "cmd": null,
+      "base": null,
+      "verified": false,
+      "objects": 1
+    }
+  ],
+  "preserved": {
+    "old_metadata_digest": {
+      "ph": "72cb5b92ffd24635f768ea7903ba3901",
+      "ih": "19257003cd1626f7f4ab7c5d4517f05e",
+      "origin": "246d2acb888fcef764b88dc1348c0e8c"
+    },
+    "exact_ready_sources": [
+      {
+        "id": "9da4e77a-1835-4447-87a5-349de7b9de23",
+        "state": "ready",
+        "version": 3,
+        "content_sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+        "writer_settled": true,
+        "exact_source": 1,
+        "destinations": 0
+      },
+      {
+        "id": "f1871315-f1a0-40de-a1ba-eb6bb25d29d2",
+        "state": "ready",
+        "version": 3,
+        "content_sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+        "writer_settled": true,
+        "exact_source": 1,
+        "destinations": 0
+      },
+      {
+        "id": "80603184-4690-4782-8c67-a313b93c1e8f",
+        "state": "ready",
+        "version": 3,
+        "content_sha256": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+        "writer_settled": true,
+        "exact_source": 1,
+        "destinations": 0
+      },
+      {
+        "id": "1a7f962d-3031-4384-8b66-903b1888bea6",
+        "state": "ready",
+        "version": 3,
+        "content_sha256": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+        "writer_settled": true,
+        "exact_source": 1,
+        "destinations": 0
+      }
+    ],
+    "dec03": {
+      "id": "6aeb3cf2-0037-4a11-9cb7-7f2429cfa0b0",
+      "photo_date": "2026-12-03",
+      "state": "delete_pending",
+      "version": 3,
+      "sha": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+      "dispatched": true,
+      "settled": false,
+      "cmd": "cc758043-ecc2-4fbb-b167-6f59cdd815ce",
+      "base": 2,
+      "verified": false,
+      "objects": 0
+    },
+    "C10_B_move": "UNKNOWN_QUARANTINED_NOT_REPLAYED",
+    "nov23": {
+      "id": "8eebe978-73f1-474f-ac6c-4144f9927826",
+      "photo_date": "2026-11-23",
+      "state": "delete_pending",
+      "version": 3,
+      "sha": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+      "dispatched": true,
+      "settled": false,
+      "cmd": "843dc7a4-526d-4f95-afae-63a47568d953",
+      "base": 2,
+      "verified": false,
+      "objects": 0
+    }
+  },
+  "postflight": {
+    "gates": {
+      "clock_timestamp": "2026-12-12 10:03:07.587371+00",
+      "sdk": false,
+      "edge_read_attested_at": null,
+      "legacy": false
+    },
+    "device": {
+      "apk": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+      "wifi": "1",
+      "data": "1",
+      "forwards": 0,
+      "pid": null,
+      "utc": "2026-12-12T09:59:58.3075368Z"
+    },
+    "signed_out": true,
+    "local_journals": {
+      "commands": {
+        "rows": 0,
+        "sha256": "c2bd8677467f73bb9f47289387c7984c587ab6edd6c247553dcac97d170c5802"
+      },
+      "photos": {
+        "rows": 0,
+        "sha256": "adc6c4ce1967aba80b3ed6674072faaf53e5f5f28223cc36c8940a78a5ead81c"
+      },
+      "deletions": {
+        "rows": 0,
+        "sha256": "5eb477d01330601d2b4d45b24608cfca757896ced06db11bcc8ad2a506452f28"
+      }
+    },
+    "edge_version": 4,
+    "edge_preflight_bundle_sha256": "2f45c4b5e3fa7ba3942842e725ee57704a6168a2eaa84a159b2f9fd1b5f84d53"
+  },
+  "limitations": [
+    "Nghiệm thu kỹ thuật trên Android DEV theo đúng 18 ca. Chưa nghiệm thu production, Web, bản tích hợp cả app, M4 liên miền, AI, giọng nói, xuất hoặc xóa toàn tài khoản.",
+    "Lượt 3 có khoảng gián đoạn. Cổng SDK còn bật khi phiên hết hạn. Tại lần quan sát tiếp theo khoảng 09:05 UTC, phạm vi đã khóa, khung ảnh bằng 0, bộ đếm vẫn 22. Đã đóng cả hai cổng trước lượt tiếp. Không có bằng chứng giám sát liên tục trong khoảng trống.",
+    "Lượt 2 dừng trước khi gửi hai yêu cầu cạnh tranh vì lỗi đọc lịch. Sau kiểm tra độc lập, lượt 3 mới thực hiện tranh chấp. Lượt 5 chạy ca 23/11 trước, lượt 6 dành cho đổi phiên và đăng xuất. Số đếm theo tiến trình là mức cao nhất quan sát trong tệp đính kèm.",
+    "List trả 200 rỗng được giữ là unresolved. Đối chứng đọc và đối soát nguồn, đích được kiểm riêng. Không kết luận quyền bị từ chối từ danh sách rỗng. Các nhãn 04 và race03 trong chẩn đoán là tên cũ, đối chiếu ID theo FIXED_TARGETS và dữ liệu thực 22/11, 23/11.",
+    "Hoàn tất đọc cũ được thả theo nhánh lỗi sau khi nhận 2xx thật. Không tái tạo payload thành công. Không thử lại ca B move C10. Xóa chỉ xác nhận theo danh mục và trạng thái writer, không cam kết xóa mọi bản sao ngoài hệ thống.",
+    "Tải lại thủ công sau ảnh 26/11 khi trạng thái biểu mẫu chặn tự cập nhật. Một số nhãn chỉ đọc và hộp thoại QA C9 còn cũ. Ảnh đầu vào tổng hợp vẫn ở thư viện Pixel_7.",
+    "Kiểm tra local thuộc đợt build. Lệnh format toàn repo gặp đường dẫn Windows sinh tự động, format nguồn đạt. Web còn cảnh báo font Cupertino. Không sửa nguồn, build lại hoặc chuyển kết quả APK khác sang C11."
+  ],
+  "publication_sha256": {
+    "docs/m3/PROGRESS_M3_C11_RUNTIME_MATRIX_20261212.json": "342f54ab3361f24bae3284e89a3c0982c9165b9e50ed8ef073789f60fa7941d4",
+    "docs/AI_PROJECT_BOARD.json": "2dbeb944e99e8de3afc813fff8e4a0ad005e51c8f7ccb7efa7c40eb8b681810d",
+    "docs/STATUS.md": "1dbf55c351f5f306c008545fc226361f62e6823effe2d61dbf7821e8ec97bfcc",
+    "docs/PLAN.md": "5acb4a35c2acafbd4d5be75497b7e4345694bef73d2d6a10afa91e302a7edc51",
+    "docs/ACCEPTANCE_CRITERIA.md": "8b1b52f45d92ff7503e79a875e170382a1ab63e15c4ace902f904f8922eceb06"
+  }
+}

@@ -1,0 +1,80 @@
+M3 FREE PHOTO — UI REVIEW / READ-ONLY ADMISSION R1 — 10/12/2026
+UI: COPY_REVIEW_PASS_BOUNDED_OFFLINE. M3 PARTIAL; no Android acceptance.
+DEV: old run stopped before migration; R1 package awaits owner start.
+Codex author/operator self-review, not independent review of Codex backend.
+
+UI REVIEW
+5/5 Antigravity output hashes match. Both original widget files found in the
+review-D2 snapshot match exact task input hashes before comparison. Diff is
+text strings/wrapping only, no layout/state/recovery/key changes. Selected
+sections + DUI-F1 rerun:36PASS. progress_page.dart already mounts both sections.
+Codex followed up controller messages only: pending does not confirm catalog
+absence/access withdrawal and holds slot; success does not imply provider wipe.
+No state logic or test changed. Original controller bytes saved externally.
+Final controller/sections/DUI-F1 suite:54PASS/0FAIL/0SKIP; format5files0changes,
+analyze0issues. Earlier selected run had1 copy assertion failure expecting the
+explicit uncertainty phrase; retained that phrase, did not weaken the test.
+Failure log retained. No full Flutter/Web rerun for copy, no exact APK proof.
+Antigravity source/report remain as delivered; controller is separate follow-up.
+
+LIVE PREFLIGHT — DO NOT REPLAY
+Run614652da-9f56-48da-9efd-75c3f68b93b9:2read calls,0DDL.
+Exact noura-dev/wuhxwgbhioooibquvbrt ACTIVE_HEALTHY/ap-southeast-1/PG17.11.0.003.
+Catalog: old singleton1closed, bucket private/JPEG5MiB/versioningDISABLED/
+objects0, phase2/metrics2/photos0, SDK tables0, RLS on.
+Observer supabase_read_only_user; original manifest incorrectly demanded
+postgres and trigger privileges on the read-only observer. Admission stopped.
+No migration intent, Auth/Storage HTTP/fixture/object/device/gate operation.
+Initial response decoder matched the tag mention in wrapper prose before the
+actual data boundary. Decoded the SAME held result, no extra network read;
+freshness expired. Never reuse old observation for a new admission.
+This was an avoidable preparation error: the09/12 sanitized connection-ready
+report already declared Database ReadOnly/Migrations ReadWrite/project-only.
+No evidence key is bad; no need to ask for key input or expanded privileges.
+That historical declaration is not fresh executor permission proof.
+
+R1 — MINIMUM CORRECTION
+Keep original SQL migration/payload/wire hash and all15original pins unchanged.
+Preserve original manifest/report/claim/receipt. Reuse the existing D1 principle:
+observer is not executor; pg_catalog declarations never prove execution.
+Add one READ ONLY observer/executor-catalog query, no privileged helper calls,
+role switch, actual permission change, transport/runner/audit framework.
+Existing local PG harness reused:1test/5checks passed, fixture stopped. Synthetic
+readonly identity, separate catalog identity, private client grant absence,
+no executor/elevation attestation and real readonly DDL rejection verified.
+Old harness emits unclosed-file ResourceWarnings; historical harness not edited.
+Synthetic BYPASSRLS/read-all role exists only inside isolated fixture.
+
+New R1 run normal/max6requests: project, original catalog, new role catalog,
+same one migration, original postflight, project. No extra recovery slot.
+If apply ACK unknown, slot5 uses original catalog inspection instead and stops
+UNVERIFIED; no seventh call/replay/repair. M2 idle through end; project<=5min,
+final role/preflight-to-apply<=30s. Original policy/RLS/privacy checks unchanged.
+Read-only observer must remain honestly supabase_read_only_user/read_only on,
+read-all member, not super; trusted server observer BYPASSRLS is observation,
+never a proposed client grant. Lack of trigger privilege is expected there.
+Postgres catalog is not session identity or executor proof. Existing migration
+SQL checks current_user=postgres and PostgreSQL enforces actual DDL permissions.
+No role escalation, Database Write upgrade, broad OAuth, new keys or secrets.
+If actual migration fails, consume its single intent and stop, never retry as
+permission diagnosis. Stage3 also explicitly reads old private table grants.
+
+AUTHORITY
+Existing approval of intended delta is retained; stopped run not reused.
+Changed admission/new metadata step requires owner start for R1. No new
+privilege requested. Old2reads plus new<=6 means combined maximum8requests.
+No Auth/Storage API/fixture/object/bucket/runtime activation/device/D2 replay.
+
+EVIDENCE
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-free-delta-review/
+ codex-ui-copy-review-tests.log (36PASS)
+ copy-controller-final-tests.log (retained1failure)
+ copy-controller-final2-tests.log (54PASS)
+ copy-controller-analyze.log (0issues)
+ executor-inspection-tests.log (1test/5checks)
+ executor-inspection/cluster-4d69f4da86bb43e38d1acbe7634a7951/result.json
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-free-core-dev-disabled/614652da-9f56-48da-9efd-75c3f68b93b9/
+ claim.json,intent/result001-002.json,terminal.json. No raw credentials/bodies.
+
+Public docs: https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/mcp-scoped-access
+Local PAT scope declaration is distinct evidence, not inferred from OAuth docs.

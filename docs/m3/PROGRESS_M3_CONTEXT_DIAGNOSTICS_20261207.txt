@@ -1,0 +1,76 @@
+NOURA M3 — Context diagnostics offline review — 2026-12-07
+Verdict: IMPLEMENTED_SELF_REVIEWED_OFFLINE; LIVE_INTEGRATION_NOT_STARTED.
+Historical SR cause: NOT_ESTABLISHED. M3 remains PARTIAL.
+
+Authorization and repository
+Owner: “ok chốt, tiếp tục triển khai chẩn đoán”. Offline diagnostic construction only.
+Workspace C:/dev/noura-m2-workout-20261202-151651-verified; feat/ai-workflow-v2;
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7; inherited dirty work preserved, index empty.
+No commit/push. Six new files and four project-status documentation edits in this turn.
+814 protected baseline files unchanged; all 246 consumed SR source pins MATCH.
+Nested historical recovery capsule validates; no old capsule flag/hash altered.
+
+Implementation and review
+Separate pure RAM classifier and literal-loopback-only one-shot HTTP observer call
+the unchanged genuine SDK context path. No product UI, gateway, protocol, dependency,
+SQL, Android or live runner source change. Source246 was not repinned or replaced.
+Fixed output: version/evidence_kind/candidate/sdk_outcome/runner_policy/scope_before/
+scope_after/dispose_failed/route_blocked/http_status. Only enums, booleans and public
+HTTP status; no body/prefix/hash/length, owner, nonce, timestamp, token, raw error or stack.
+Synthetic-loopback evidence kind is fixed; no live producer or retry ID was created.
+Observer separates envelope/action/owner/nonce/shape, preference/calendar/date/time/TTL,
+SDK accepted/null/rejected, public scope, HttpClient close, SR UTC/version1/expiry policy.
+Loopback origin/route/method/request-count restrictions reject DEV, redirect and reuse.
+Observer RAM cap is 4259840 bytes; overflow clears observer buffer without altering SDK bytes.
+No SDK validation relaxation, request retry, pending retirement or authorization derived from candidate.
+
+Verification
+31 targeted tests PASS using actual pinned SDK, synthetic in-memory session and local HTTP peer.
+No sign-in/refresh/logout; auto-refresh disabled; no server JWT signature or live backend proved.
+Cases include retained PG17 fixture, wire bindings, timestamp/TTL/date guards, unconfigured
+calendar, stale/replaced scope, close failure, timeout, redirect, RAM cap and redaction.
+Independent runner-clock test distinguishes SDK acceptance from an expired runner deadline.
+Retained PG17 version2 fixture can pass SDK but fail runner UTC/version1 policy; fixture
+is historical, not a fresh server observation or diagnosis of SRQ05.
+dart --suppress-analytics format --output=none --set-exit-if-changed .: 242 files, 0 changed, exit0.
+flutter --suppress-analytics --no-version-check analyze --no-pub: 0 issues, exit0.
+flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded:
+1130 PASS / 21 SKIP, exit0. Optional SQL/live cases remain SKIP; no live opt-ins passed.
+flutter --suppress-analytics --no-version-check build web --no-pub: exit0;
+existing CupertinoIcons font warning retained; no SDK/tooling installation or upgrade.
+Python offline checks: 174 PASS (161 runtime + 13 scope), loopback-fenced, exit0.
+sdk_read_runner.py --check: SDK_READ_OFFLINE_CHECK_PASS; git diff --check: exit0.
+Review is Codex self-review, not independent author acceptance or native proof.
+
+Preserved evidence and limits
+SR run30725eab-cf53-4774-ba5e-ad0cd7cb3afb remains consumed and stopped at SRQ05.
+Wrapper SHA256 18942af9d94fbce7a72bfced0901858302731e35b2c2f19e80ae541959fe9034.
+Claim/started/result/launcher-status hashes unchanged; no finalized.json created.
+Original body/exception discarded: synthetic reproduction cannot identify that old failure.
+Observer clock/stopwatch differs from private SDK timing; public scope is not private lease.
+dispose_failed covers wrapped HttpClient.close only. Candidate is never PASS or authorization.
+No host/server clock, JWT, Auth, TTL, strict finalizer or historical assessment changes.
+Historical SR assessment1PASS/1incompleteFAIL/6NOT_RUN and W1/R0 ledger25PASS/3NOT_RUN unchanged;
+old W16 failure/ambiguous key remain. Native NP cases NOT_RUN; prior APK unchanged.
+No new Auth/DEV RPC/admin SQL/fixture/Storage/device/queue operations. Ordinary Flutter/SDK
+write gate stays closed (progressWritesEnabled=false). No new server-state proof claimed.
+
+Next scope — proposal only
+Implement/review a separate diagnostic runner/capsule offline before any new explicit Auth
+start. Preserve old source246, one-shot claims and 18-request budget; no diagnostic extra RPC.
+Parent must validate exact enum-only schema; a live evidence producer requires its own review.
+Never relabel synthetic output as live or recover raw errors by printing them.
+
+Changed files / SHA256
+test/runtime/support/progress_context_diagnostics.dart 4eb76a04173f65a2a6074766e227ea815613fa0d6e7bdfc4e27d1d1bdce8c77b
+test/features/progress/progress_context_diagnostics_test.dart 85ce3a6a3cafcce4dc10c433cb347984a1b53afdcfe0392a8c0d137e89aa9266
+tools/progress_runtime/README_CONTEXT_DIAGNOSTICS.md 80682cfbcd2405d82e98c1f308463d933e55c3e50e9463544cb9041769c4c578
+docs/m3/PROGRESS_M3_CONTEXT_DIAGNOSTICS_20261207.json 54ac8adcb6257f060aaa0e660114a5f62f4994c2b9ce3798a75f3c9433f05679
+docs/AI_PROJECT_BOARD.json
+docs/DECISIONS.md
+docs/PLAN.md
+docs/STATUS.md
+
+Evidence directory: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-context-diagnostics
+Receipt hashes this report, new outputs, four mutable documents and closed validation logs.
+Receipt self-excludes. Earlier logs retained; *-final logs supersede the pre-deadline check.

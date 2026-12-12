@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/nutrition_diary_read.dart';
@@ -21,6 +24,30 @@ final class SupabaseNutritionDiarySource implements NutritionDiaryPageSource {
   String? _date;
   Session? _authSession;
   Future<List<Map<String, Object?>>>? _snapshot;
+  bool _forReview = false;
+  late int _exactCount;
+  late String _revision;
+  late DateTime _observed;
+
+  /// Starts exactly one day read. Later logical pages reuse this same response.
+  Future<
+    ({int count, String revision, DateTime observed, bool Function() current})
+  >
+  captureDay(String owner, String date) async {
+    if (_snapshot != null) throw StateError('Day source already used.');
+    _forReview = true;
+    await readPage(ownerId: owner, date: date, offset: 0, limit: 1);
+    _requireSession(owner);
+    return (
+      count: _exactCount,
+      revision: _revision,
+      observed: _observed,
+      current: () {
+        _requireSession(owner);
+        return true;
+      },
+    );
+  }
 
   @override
   Future<NutritionDiaryPage> readPage({
@@ -72,7 +99,7 @@ final class SupabaseNutritionDiarySource implements NutritionDiaryPageSource {
   ) async {
     final response = await _client
         .from('food_log_entries')
-        .select(_projection)
+        .select(_forReview ? '$_projection,updated_at' : _projection)
         .eq('user_id', ownerId)
         .eq('diary_date', date)
         .order('id', ascending: true)
@@ -101,10 +128,25 @@ final class SupabaseNutritionDiarySource implements NutritionDiaryPageSource {
         }
       }
     }
+    if (_forReview) {
+      _exactCount = response.count;
+      _revision = nutritionDayRevision(
+        ownerId,
+        date,
+        response.count,
+        response.data,
+      );
+      _observed = DateTime.now().toUtc();
+    }
     // Retain decimal text. The reader validates every saved value, owner/date
     // and duplicate ID before publishing a day; no catalog recomputation.
     return List.unmodifiable([
-      for (final row in response.data) Map<String, Object?>.unmodifiable(row),
+      for (final row in response.data)
+        Map<String, Object?>.unmodifiable(
+          _forReview
+              ? (Map<String, Object?>.of(row)..remove('updated_at'))
+              : row,
+        ),
     ]);
   }
 
@@ -118,4 +160,29 @@ final class SupabaseNutritionDiarySource implements NutritionDiaryPageSource {
       );
     }
   }
+}
+
+/// Fingerprint of the observed row versions and saved values, not a server
+/// transaction ID. The exact empty response has its own owner/day fingerprint.
+String nutritionDayRevision(
+  String owner,
+  String date,
+  int count,
+  List<Map<String, Object?>> rows,
+) {
+  if (count != rows.length || count > SupabaseNutritionDiarySource.maxRows) {
+    throw StateError('Incomplete diary snapshot.');
+  }
+  final versions = <Object>[];
+  for (final row in rows) {
+    final updated = row['updated_at'];
+    if (row['user_id'] != owner ||
+        row['diary_date'] != date ||
+        updated is! String ||
+        !(DateTime.tryParse(updated)?.isUtc ?? false)) {
+      throw StateError('Diary version unavailable.');
+    }
+    versions.add({for (final key in row.keys.toList()..sort()) key: row[key]});
+  }
+  return 'm1-content-v1:${sha256.convert(utf8.encode(jsonEncode([owner, date, count, versions])))}';
 }

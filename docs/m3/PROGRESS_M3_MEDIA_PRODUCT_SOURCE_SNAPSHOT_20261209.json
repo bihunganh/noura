@@ -1,0 +1,22 @@
+{
+  "status": "OFFLINE_REVIEWED_NOT_DEPLOYED",
+  "source_sha256": {
+    "lib/features/progress/data/progress_private_media_runtime.dart": "0c459907bbe8c4f50a6966979e283721a386e30138bcb88de962830fb163e621",
+    "test/features/progress/progress_private_media_runtime_test.dart": "346db3ede15bf89938d85f3c5e6d9bbe5442cabe2a2e49b21ef799bcb9643aa4",
+    "lib/features/progress/application/progress_comparison_media_binding.dart": "a49a83270a00024cbc0c4d4a49503d09d7dd364a9dfbdd194c54a81fe265fcdc",
+    "test/features/progress/progress_comparison_media_binding_test.dart": "236a03b0e8b2ca1dbda90bf08de5d988d2832460bdaa1cb7cf507ae6f3b5d49f",
+    "lib/features/progress/presentation/progress_page.dart": "e36bf4a861bd07d444e5e93a321152dfa8089d0d20b3cd2cc8d98b843cea450b",
+    "supabase/proposals/progress_media_artifact_ports.mjs": "0a9798f04a4eee05966caed6584b63ce58f7cf93140963661f5106dbd8eb4f3b",
+    "supabase/proposals/progress_photo_upload_intents.sql": "22349092cb64310a1e53feaa2bde6ce33fc96356f3c06569636badf8aa2f6865",
+    "tools/progress_runtime/test_progress_media_artifact_ports.mjs": "32d24e74e6a920251ca4d261942e464e090f6f94c0fa829d6fc0ef950c4c52d2",
+    "tools/progress_runtime/test_photo_upload_intents_postgres.py": "998918248fda25a61b4e573eb09a7b1019eaa2bbac523ec55f4e0d2373ae4d8f",
+    "tools/progress_runtime/test_photo_artifact_postgres_flow.mjs": "9940b3b5445a40b664358013a8143b540e9a5ca338be35b9fe8bdb1c73ba2440",
+    "docs/m3/PROGRESS_M3_MEDIA_PRODUCT_CONTRACT_20261209.txt": "e1cb1661c24033ebeb10592cdf81a29bef75b37232f484391b89993d003b1927",
+    "docs/m3/CODEX_PROGRESS_M3_MEDIA_PRODUCT_REVIEW_20261209.txt": "e69f1f25620c02c7d6e38e8b58730832e0abd4d057fe3b3ee01263ff137266ec",
+    "docs/m3/PROGRESS_M3_MEDIA_PRODUCT_REPORT_20261209.txt": "8d6babe7ae0eeca053d845a0c02dff96fdefb716b82442eb0f8fedf635bc43eb"
+  },
+  "frozen_flutter_baseline_sha256": "a30fd4ccff8d983541f7c2607f6ecaffc3f64a16e53eca8383efe5a801f24646",
+  "raw_copies": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-media-product-offline\\source-capsule",
+  "old_page_backup_sha256": "e9beb373f559e5b39e0f0b84b34a4f1e43276a568a4475abc68da2d70fe7316e",
+  "historical_pin_rewrite": false
+}

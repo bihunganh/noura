@@ -1,0 +1,83 @@
+NOURA M3 — SDK/BACKEND OFFLINE PREPARATION — 2026-12-07
+Verdict:BOUNDED_OFFLINE_COMPONENT_PASS / NOT_READY_FOR_LIVE_EXECUTION / M3 PARTIAL.
+Current user explicitly permits offline SDK/backend preparation while Antigravity
+fixes F1/P2. Flutter write gate remains closed; no Auth, DEV metadata/query, Progress
+fixture, Storage or device operation. Public documentation lookups only.
+
+1. Source preservation and concurrent work
+Implementation checkout:C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura, feat/m3-completion-20261207.
+Frozen runtime authority:C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2.
+Both HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, empty index, no commit/push.
+Before/after:61UI-fix readonly files +manifest bytes MATCH;341original runtime
+source files,126prior external files,4runtime tool hashes +active B2 packet MATCH.
+No existing source pin file or pinned implementation was edited/rebased.
+Codex writes only new SDK-contract/backend-proposal/tests/docs plus mutable status
+docs. Concurrent UI editable files changed:0; their hashes are
+recorded separately, not overwritten/repinned or treated as Codex edits.
+Antigravity fix receipt now available:True. Re-review is a separate step;
+this preparation does not close F1/P2 or integrate the UI.
+
+2. SDK SR2 offline contract
+New planned identity:f8019858-0f9f-4cc8-ac6b-55a002eb399e; no admin/Auth live root or claim exists.
+Compiled plan22slots:6Auth +2context+5snapshot+5lookup +4admin reads. Exact A/B M2,
+old lookup-only keys/envelopes/saved targets and34-row namespace are referenced
+from frozen SDK_READ_SCOPE without generating any new fixture or command key.
+Strict flags false, actor/UID/alias/budget/oracle hashes; RAM-only ordering model
+stops rejected/unverified/unknown replies. No credential input or network path.
+CLI exposes only --check/--show-plan. --live explicitly returns2 before any source
+check/input/root allocation. This is an OFFLINE CONTRACT, not a durable live
+operator/launcher/Dart entry and cannot be activated by flipping a flag.
+Those components still need offline implementation/review before proposing Auth.
+Future execution needs a new explicit start scope, current M2 idle, A/B session
+impact, fresh metadata/alias checks and exact source/tool/claim/postflight binding.
+No clock/TTL/calendar guard relaxation or automatic retry; old claims stay consumed.
+
+3. Executable backend media read core
+New supabase/proposals/progress_media_read_core_v01.mjs is a server core only:
+mandatory trusted verifier/DB-authorizer/bounded-object-reader ports, no listener,
+Supabase client, secret loading, driver/index/config/deployment or grant mint.
+Flat unique-key JSON; body cannot select owner/session/bucket/path/URL/TTL/clock.
+Per-read verifier and DB guard before/after fetch; exact owner/session/photo/version/
+grant/proof/nonce, live user/profile/session and ready state. Preserve verified JWT
+exp through DB lock waits; DB effective remaining lifetime must include JWT/session
+and grant. Secret proof/digest checks, immutable path and descriptor, owned bytes,
+hash/length/JPEG framing, no-store/allowlisted headers, generic errors without raw
+error formatting, monotonic budget/15s request bound, abort/late-buffer clearing.
+No actual JPEG decode/EXIF stripping, real JWT verification, DB grants/RLS/locking,
+bounded network adapter, Storage policy/deletion or live expiry/cache proof.
+Required ports are missing production adapters, NOT default mocks. Descriptor
+normalization_version is a proposed trusted readiness witness; it is not a column
+in the applied photos table. Existing stored-byte/dimension CHECKs do not prove
+normalization. Future server/grants/schema/normalizer/provision work remains gated.
+Technical route/DTO/schema names are proposals; owner approved access strategy
+only, not all photo quota/retention/codec/deployment details.
+
+4. Verification
+12Python contract tests PASS.56Node server policy/component tests PASS (68total),
+Node syntax PASS, SDK package check PASS, explicit live-mode denial PASS(expected2).
+Checks use whitelisted environment with Auth/DEV opt-ins absent. Metadata models
+and6byte marker buffers are synthetic RAM data, not real Auth/normalized photos.
+Self-review added verified JWT exp propagation and live-user DB check so a prior
+verifier result cannot stand in for final authorization after waiting on DB.
+No Flutter/Dart/library/dependency/Android source changed; no global format edit,
+Flutter test/build or analyzer was rerun against Antigravity's concurrently edited
+files. This is not a new full-app PASS; UI tests need a separate stable re-review.
+git diff --check PASS in both checkouts. Logs/checks:C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-backend-prep-v1
+
+5. Documentation review, not DEV observation
+Public Supabase changelog/Flutterv3 note checked; pinned supabase_flutter2.17.2,
+supabase2.16.1 and gotrue2.27.2 unchanged. No upgrades/tool installs/new dependency.
+CDN/signed-token expiry independence and function-user authorization docs inform
+the chosen gateway; real adapters/denial/cache/race tests are not established.
+Sources linked in PROGRESS_M3_MEDIA_BACKEND_READ_CONTRACT_V01_20261207.txt.
+No new healthy-project/account/schema/namespace observation was fetched. Last
+B2 postflight is historical/context-only, never a substitute for future preflight.
+
+6. Next boundaries
+Read Antigravity fix report, independently rerun F1 regressions and review without
+modifying61readonly inputs. Keep UI integration/pinned-file edits separate.
+Implement/review a real SR2 operator/entry/launcher offline before any new Auth.
+Backend adapters/SQL/normalizer/grant-mint require further exact local review;
+DDL/provision/fixture/runtime/device actions require their own approved manifests.
+SR2 old34/schema proof must precede media DDL or use a separately reviewed new
+baseline; do not change old oracles/pins to make drift pass. M3/AC-P/S not accepted.

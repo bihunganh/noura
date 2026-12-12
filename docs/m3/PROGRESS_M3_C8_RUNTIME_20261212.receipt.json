@@ -1,0 +1,378 @@
+{
+  "kind": "C8_EXACT_APK_HOME_RESUME_AND_A_B_BOUNDED_ANDROID_QA",
+  "date": "2026-12-12",
+  "status": "PASS_BOUNDED_C8_LIFECYCLE_READ_QA_M3_STILL_PARTIAL",
+  "apk_sha256": "1b3245df616298272e304d1196161d57783bdeb73eded143b486b1f338e5a235",
+  "build_receipt": "docs/m3/PROGRESS_M3_C8_LIFECYCLE_BUILD_20261212.receipt.json",
+  "package": "com.example.noura.progressm3candidate",
+  "device": "Pixel_7/emulator-5554/API36/x86_64",
+  "project": "noura-dev",
+  "project_ref": "wuhxwgbhioooibquvbrt",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "owner_approval": "Exact C8 approved12Dec; Home/resume then approved A/B QA; retain29Nov and close both gates",
+  "runtime_window_utc": [
+    "2026-12-11T17:30:00Z",
+    "2026-12-11T17:43:20Z"
+  ],
+  "installed": {
+    "utc": "2026-12-11T17:30:35.578265+00:00",
+    "sha256": "1b3245df616298272e304d1196161d57783bdeb73eded143b486b1f338e5a235",
+    "replace_install": true,
+    "data_clear": false
+  },
+  "process_starts": 1,
+  "planned_starts": 3,
+  "hard_limit": 5,
+  "data_clear": false,
+  "preflight": "Exact artifact/source117 verified, only3documentation drift. C7 session naturally expired/locked; local-scope signout before upgrade. Three pre-upgrade journals empty.",
+  "results": {
+    "Home_resume": {
+      "status": "PASS_BOUND_C8_ANDROID",
+      "proof": {
+        "kind": "C8_REAL_HOME_RESUME_READ_ONLY",
+        "pause": false,
+        "eval": false,
+        "sdkInvocation": false,
+        "samples": [
+          {
+            "utc": "2026-12-11T17:34:59.119191+00:00",
+            "phase": "ready",
+            "frames": 2,
+            "foreground": "true",
+            "ownedProviders": 2,
+            "forwarded": "8",
+            "stage": "ready_before_home"
+          },
+          {
+            "utc": "2026-12-11T17:35:04.286402+00:00",
+            "phase": "idle",
+            "frames": 0,
+            "foreground": "false",
+            "ownedProviders": 0,
+            "forwarded": "8",
+            "stage": "background_after_3s"
+          },
+          {
+            "utc": "2026-12-11T17:35:06.130809+00:00",
+            "phase": "idle",
+            "frames": 0,
+            "foreground": "true",
+            "ownedProviders": 0,
+            "forwarded": "8",
+            "stage": "same_process_resume"
+          }
+        ],
+        "same_process": true,
+        "elapsedSeconds": 17.711,
+        "immediateClearPassed": true,
+        "noAutomaticNetworkOnResume": true
+      },
+      "description": "Actual Android Home3s and same-process resume before TTL. Ready2frames/2owned providers -> background0/0 -> resumed0/0; forwarded8 unchanged, no automatic request. No debugger pause/SDK eval."
+    },
+    "timed_expiry": {
+      "status": "PASS_BOUND_C8_ANDROID",
+      "ready_to_hidden_observed_upper_bound_seconds": 52.265,
+      "frames_after": 0,
+      "samples": 40,
+      "pause_or_clock_change": false,
+      "secure_RAM_erasure_claim": false
+    },
+    "offline_read": {
+      "status": "PASS_BOUND_C8_ANDROID",
+      "proof": {
+        "kind": "C8_REAL_ANDROID_OFFLINE_READ",
+        "pause": false,
+        "eval": false,
+        "samples": [
+          {
+            "utc": "2026-12-11T17:38:21.336281+00:00",
+            "phase": "ready",
+            "frames": 2,
+            "foreground": "true",
+            "ownedProviders": 2,
+            "forwarded": "16",
+            "stage": "ready_before_offline"
+          },
+          {
+            "utc": "2026-12-11T17:38:29.087292+00:00",
+            "phase": "failed",
+            "frames": 0,
+            "foreground": "true",
+            "ownedProviders": 0,
+            "forwarded": "17",
+            "stage": "offline_failed"
+          }
+        ],
+        "originalNetworkSettings": {
+          "wifi_on": "1",
+          "mobile_data": "1"
+        },
+        "offlineNetworkSettings": {
+          "wifi_on": "0",
+          "mobile_data": "0"
+        },
+        "offlineDefaultNetworkSignal": [
+          "Active default network: none"
+        ],
+        "restoredNetworkSettings": {
+          "wifi_on": "1",
+          "mobile_data": "1"
+        }
+      },
+      "description": "WiFi/data0 and Active default network:none; explicit read failed and removed old frames/providers. Restore exact original1/1, no false403 claim."
+    },
+    "explicit_restore_and_repeat": {
+      "status": "PASS_BOUND_C8_ANDROID",
+      "proof": {
+        "kind": "C8_EXPLICIT_NETWORK_RESTORE_AND_REPEATED_INPUT",
+        "pause": false,
+        "eval": false,
+        "restoredDefaultNetworkSignal": [
+          "Active default network: 106"
+        ],
+        "before": {
+          "utc": "2026-12-11T17:39:16.956359+00:00",
+          "phase": "failed",
+          "frames": 0,
+          "foreground": "true",
+          "ownedProviders": 0,
+          "forwarded": "17"
+        },
+        "after": {
+          "utc": "2026-12-11T17:39:28.056851+00:00",
+          "phase": "ready",
+          "frames": 2,
+          "foreground": "true",
+          "ownedProviders": 2,
+          "forwarded": "21"
+        },
+        "taps": 2,
+        "admittedRequests": 4,
+        "singlePairOnly": true
+      },
+      "description": "After actual network restore, two rapid load taps admitted one pair:2inspect RPC+2authenticatedGET, ready2frames. This is client busy fencing, not backend quota concurrency."
+    },
+    "A_B_anon": {
+      "status": "PASS_BOUND_C8_READ_NON_DISCLOSURE",
+      "UI": {
+        "utc": "2026-12-11T17:42:06.029931+00:00",
+        "reports": [
+          "Phiên: B. Không tự chạy khi mở màn.",
+          "ownerRead: verifiedOwnerRead; HTTP 200; code none",
+          "anonymousRead: maskedNotFound; HTTP 400; code NoSuchKey",
+          "foreignRead: maskedNotFound; HTTP 400; code NoSuchKey"
+        ],
+        "B_snapshot_no_A": true,
+        "no403claim": true
+      },
+      "server_controls": [
+        {
+          "actor": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "method": "GET",
+          "path": "/storage/v1/object/authenticated/progress-private/618d36e7-fbef-4ae2-91f4-48f05e3e9a1e/9da4e77a-1835-4447-87a5-349de7b9de23.jpg",
+          "status": "200",
+          "timestamp": "2026-12-11T17:34:52.646000"
+        },
+        {
+          "actor": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "method": "GET",
+          "path": "/storage/v1/object/authenticated/progress-private/618d36e7-fbef-4ae2-91f4-48f05e3e9a1e/9da4e77a-1835-4447-87a5-349de7b9de23.jpg",
+          "status": "200",
+          "timestamp": "2026-12-11T17:35:56.813000"
+        },
+        {
+          "actor": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "method": "GET",
+          "path": "/storage/v1/object/authenticated/progress-private/618d36e7-fbef-4ae2-91f4-48f05e3e9a1e/9da4e77a-1835-4447-87a5-349de7b9de23.jpg",
+          "status": "200",
+          "timestamp": "2026-12-11T17:38:13.939000"
+        },
+        {
+          "actor": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "method": "GET",
+          "path": "/storage/v1/object/authenticated/progress-private/618d36e7-fbef-4ae2-91f4-48f05e3e9a1e/9da4e77a-1835-4447-87a5-349de7b9de23.jpg",
+          "status": "200",
+          "timestamp": "2026-12-11T17:39:21.870000"
+        },
+        {
+          "actor": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "method": "GET",
+          "path": "/storage/v1/object/authenticated/progress-private/618d36e7-fbef-4ae2-91f4-48f05e3e9a1e/9da4e77a-1835-4447-87a5-349de7b9de23.jpg",
+          "status": "200",
+          "timestamp": "2026-12-11T17:39:49.795000"
+        },
+        {
+          "actor": "",
+          "method": "GET",
+          "path": "/storage/v1/object/authenticated/progress-private/618d36e7-fbef-4ae2-91f4-48f05e3e9a1e/9da4e77a-1835-4447-87a5-349de7b9de23.jpg",
+          "status": "400",
+          "timestamp": "2026-12-11T17:40:37.568000"
+        },
+        {
+          "actor": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "method": "GET",
+          "path": "/storage/v1/object/authenticated/progress-private/618d36e7-fbef-4ae2-91f4-48f05e3e9a1e/9da4e77a-1835-4447-87a5-349de7b9de23.jpg",
+          "status": "400",
+          "timestamp": "2026-12-11T17:41:41.695000"
+        }
+      ],
+      "A_control": "HTTP200 exact pinned JPEG SHA",
+      "B_snapshot": "Only own empty progress/Dec6 tombstone; no A phases/metrics/photos",
+      "B_direct": "HTTP400 NoSuchKey; authenticated B actor",
+      "anon_direct": "HTTP400 NoSuchKey; empty actor/no user JWT",
+      "not_claimed": "Not explicit403, all Storage permissions, stale-token backend denial or delete proof from400/404/list"
+    },
+    "A_B_A_switch": "Settled A->anon->B->A, fresh current-owner snapshots; not a real in-flight late-callback case.",
+    "fixture_writes": "NONE_C8_RUNTIME: no new phase/metric/photo/reservation/upload/delete, no old-key execute. Prior C7 writes remain historical."
+  },
+  "final_backend": {
+    "photos": [
+      {
+        "id": "9da4e77a-1835-4447-87a5-349de7b9de23",
+        "date": "2026-11-29",
+        "bytes": 5106,
+        "state": "ready",
+        "sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+        "objects": 1,
+        "version": 3
+      },
+      {
+        "id": "f1871315-f1a0-40de-a1ba-eb6bb25d29d2",
+        "date": "2026-12-07",
+        "bytes": 5106,
+        "state": "ready",
+        "sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+        "objects": 1,
+        "version": 3
+      },
+      {
+        "id": "a522f02a-efac-4978-bdb2-06bcad43b76f",
+        "date": "2026-12-11",
+        "bytes": 5019,
+        "state": "deleted",
+        "sha256": "51c9d98bd52fff174b8e7c40cb502544b21f747b5113399a7df21ca993b765b4",
+        "objects": 0,
+        "version": 5
+      }
+    ],
+    "sdk_gate": false,
+    "end_metric": {
+      "id": "988ae22f-a6b4-4a02-83df-b2d7b2356e8e",
+      "waist": 79,
+      "weight": 71,
+      "version": 3
+    },
+    "legacy_gate": false,
+    "old_key_receipts": 1
+  },
+  "final_local": {
+    "utc": "2026-12-11T17:45:47.769207+00:00",
+    "journalCounts": {
+      "commands": 0,
+      "photos": 0,
+      "deletions": 0
+    },
+    "networkSettings": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "VMForwardListEmpty": true,
+    "sourceInputs": 117,
+    "documentOnlyDrift": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "runtimeSourceChanged": false,
+    "processStarts": 1,
+    "C8_installed": true,
+    "actor": "A"
+  },
+  "final_budget": {
+    "readOnly": true,
+    "paused": false,
+    "sdkInvoke": false,
+    "ProgressCandidateFaults": {
+      "_inspectPhoto": "null",
+      "_ackInFlight": "false"
+    },
+    "ProgressCandidateRequestBudget": {
+      "_forwarded": "34",
+      "_logins": "3",
+      "_logouts": "2",
+      "_workStopped": "false"
+    }
+  },
+  "cleanup": {
+    "sdk_gate": false,
+    "legacy_gate": false,
+    "network": "Restored exact original WiFi1/data1 and functional default network",
+    "faults": "No fault armed; inspectPhoto null/ackInFlight false",
+    "debugger_pause": false,
+    "SDK_eval_or_invoke": false,
+    "created_VM_forward_removed": true,
+    "actor": "A",
+    "journals": {
+      "commands": 0,
+      "photos": 0,
+      "deletions": 0
+    }
+  },
+  "source_code_changed_during_runtime": false,
+  "backend_DDL": false,
+  "get_project_calls": 0,
+  "extra_infrastructure_cost_vnd": 0,
+  "local_before_build": {
+    "full_pass": 1797,
+    "skip": 25,
+    "new_lifecycle_tests": 8,
+    "analyze": "PASS",
+    "web": "PASS",
+    "source_format": "335files0changed",
+    "root_format": "existing generated Windows path failure"
+  },
+  "full_M3_acceptance": false,
+  "remaining": [
+    "Actual stale/revoked session SDK probe on final candidate",
+    "Negative sign/upsert/copy/move/list concrete invocation",
+    "Real in-flight A->B/same-owner replacement",
+    "Actual upload/delete race and concurrent final slot",
+    "Offline-write/finalize-ACK variants",
+    "M4 route/producer projection acceptance",
+    "Earlier C7 native saves/cancel/selected-delete and C6 phase mutations are not relabeled exact-C8 PASS"
+  ],
+  "next_local_step": "Review and bind the existing dormant negative SDK leaves to disposable targets before dispatch; keep29Nov read-only. No runtime expansion question is needed for already authorized scope; any new APK still needs its exact SHA approval.",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c8-runtime",
+  "evidence_sha256": {
+    "A-owner-read-control.png": "96dae8997b58236330742f7921e92d5b6801f7c2f1bcd0b4feb73d78df1ea96e",
+    "after-commands.db": "e5c0a35933526bd89d8f984e63331470ec2b25b0945b8b73ff55c5bc0639f4a8",
+    "after-deletions.db": "f51fb5250bcada7a110ec57797afdb446eb2afe89960c8519bbb77ab904ae869",
+    "after-photos.db": "452fff06c048b9a676454ee2acbbe1d75ac9d70a084d3b1948180f516e0669dc",
+    "after-resume-no-pair.png": "6f18b6511f5c59b7523acfa491f2a55fb58c46acba325cf78faf76aeb0255515",
+    "android-home.png": "8d3038803ff3cca536ab498ae4a04e4a97feb5418ec11746e9e4180a1bd26c21",
+    "anon-read-control.png": "f8299327baa2908fd3e3c06896383160e6cf276140088f20d11160f235919c66",
+    "B-anon-read-results.png": "ec1ee8e85ec57b9d0cc384df6fb18e7e58ded4921087d0d4b60de5bfa14eff90",
+    "B-own-snapshot.png": "0d6c4f3944ba68af21163b37430ef829aa8091d8f29ed19fde8196f6473640d4",
+    "before-commands.db": "e5c0a35933526bd89d8f984e63331470ec2b25b0945b8b73ff55c5bc0639f4a8",
+    "before-deletions.db": "f51fb5250bcada7a110ec57797afdb446eb2afe89960c8519bbb77ab904ae869",
+    "before-photos.db": "452fff06c048b9a676454ee2acbbe1d75ac9d70a084d3b1948180f516e0669dc",
+    "final-backend.json": "30047c5d97137784f698c9aec1919cdcc48fdf3eb6cf480c07ff4e2892dddaf7",
+    "final-local-cleanup.json": "6832eca3b1b90e58e5d6d78805a0d9859b7961a61a608a6f4e2c782617a4dc29",
+    "home-resume-proof.json": "0ae64ac2db12a6af28fb193a912e7b5d3dc85743f8a1ba4df1c3b14a93bfd510",
+    "installed-sha.json": "e2f0c718a8a78f8a95fbc8620f9febb3569395db74136749c76e70fa83fc0b67",
+    "network-restored-repeated-input.json": "aa3e3336e1a6b81d761de736c51feec1746c6fe0477ec22d445841600bc7f9e5",
+    "offline-failed-no-old-pair.png": "d613ede06d607c9d74bec2b2dda0691166b48878e22939f76d0007547131ce34",
+    "offline-read-proof.json": "7c8345552f2249e67ece7ea7d914a46969cd140f0cf86caeaa8ac7ab5f6ae9eb",
+    "owner-approval.json": "b07d8e56bc48b56452df0c6b7ab1b44d5ee00caf18c20b220efeeffd3d4b473f",
+    "pair-before-home.png": "fa540f55bb80b3362a96cfc661e5e6897d4e680d606643702d1adcf3238b0040",
+    "QA-read-results.json": "4a972b58d70217750052d85cd9711723d097a203b30111fbd964706950a3f831",
+    "ready-before-offline.png": "94691d7a865fd542d5d967c04c24a766cbd2052c6acaa6215ba0ed1c43c1a711",
+    "restored-pair-after-repeat.png": "0a8d7b10b1f13c27d0ac50f3f4daeffc1c76e19650bcd10fe37e836c290bceb8",
+    "runtime-final-budget.json": "be663ecefcdd39420504b0f01e4722816be0c428b9add7a94f4b27aeba38ec91",
+    "sanitized-wire.json": "7074ecc61c6b9b10a0dc0a1aac23b9b8c0952973f08b540aaa07df1d2031f39b",
+    "timed-expiry-readonly.json": "c96eb87ccb2abe4f6df4b393fcef9c760e08d01b721534a311af0ec5abc4f920",
+    "timed-pair-expired.png": "e3cd3ef8e5bc2fdc471d4b00a20987dc38c21b8bccf719ebb1dd00804227e6b8",
+    "timed-pair-ready.png": "f78fdb88d07b61c8f34272d3cb3bd8461d7b70178a1528c3875d8e948b5aeaf4"
+  }
+}

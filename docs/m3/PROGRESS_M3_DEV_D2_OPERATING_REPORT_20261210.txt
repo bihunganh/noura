@@ -1,0 +1,101 @@
+NOURA M3 — D2 CONSOLE VẬN HÀNH / POSTFLIGHT — 10/12/2026
+Kết quả: OFFLINE REVIEW PASS, gói cụ thể sẵn sàng để chủ dự án duyệt.
+CHƯA ĐƯỢC DUYỆT INPUT/START DEV. M3 PARTIAL, chưa nghiệm thu Android.
+
+Đã hoàn thiện trong phạm vi offline
+Console .py/.ps1 nối owner authorization mới, source/executable pins, claim/
+DPAPI control caps, private child và operator metadata stream. Giữ đúng14slot
+D2:7MCP do operator gọi rõ ràng,7HTTPS ở worker; tối đa1migration sáuSQL và
+1bucket private rỗng. Không sửa manifest/core/observer/SQL/pins/receipt cũ.
+
+Trước input phải qua source/grant/run/input checks, launch/connection intents
+đơn dụng, PID/start ticks/executable, pipe auth/kernel peer và signed connected
+proof. Source check/default không thu key/tạo claim/mở console. Input, READY,
+execution và metadata giữ đúng giới hạn cũ, không gia hạn TTL/clock. Refresh
+READY là attestation local sau PROJECT_PRE, không thêm request provider.
+
+Đã xử lý hai blocker cụ thể
+1. Observer cũ hash toàn config có thể chứa JWT secret. Adapter mới chọn các
+trường non-secret trước khi observer băm; full config chỉ so sánh trong RAM,
+ghi boolean parity. Đổi secret nhưng selected fields giữ nguyên vẫn bị phát
+hiện, không ghi/hash secret. Cache clear cùng keys; không tuyên bố zeroize.
+2. Probe thật cho thấy exec_command thường đóng stdin ngay. Module Node host
+mỏng giữ cùng controller Python qua Node REPL đã có, metadata-only; không
+provider client/coordinator/retry. Child dùng environment whitelist snapshot,
+không kế thừa REPL secrets/proxy. Hai tool calls thật đã xác minh adapter giữ
+stdin, nhận status/close và child thoát0. Không mở private-input window thật.
+
+Postflight packet
+POSTFLIGHT_PLAN JSON gắn expected27body/header fingerprints, ACL, source SQL,
+column maps15/4/11 và checklist. Comparator kiểm schemas/function metadata,
+7RLS/tableACL,9relations gốc, visible counts/runtime false, bucket private/
+STANDARD/DISABLED/JPEG/5MiB/lifecycleNULL/rỗng, namespace34/schema/accounts/
+oldhistory nguyên +đúng1migration mới, non-media invariant, selected config
+và full RAM parity. Header đối chiếu9pg_get_functiondef lịch sử đã khớp.
+
+Ba mục thủ công bắt buộc: columns/defaults mới; constraints/indexes; inventory
+relation đầy đủ. Signoff gắn đúng run/claim/operating packet và post-catalogSHA;
+không đủ hoặc sai thì PENDING/UNVERIFIED. Không có checkbox nào ghi đè được
+predicate tự động thất bại. Raw AUDIT_POST được đối chiếu trong chính lượt đã
+cho phép trước khi bỏ khỏi RAM, không thêm query để bù. Kết quả đạt chỉ là
+D2_INFRASTRUCTURE_VERIFIED_DISABLED, không M3/Android accepted.
+
+Projection/assessment ở root vận hành riêng, ký/fsync, không sửa OUTCOME cũ.
+Exit recorder kiểm đúng console parent và cho ghi metadata local sau expiry.
+Archive reader xác minh chain/claims/signoff mà không tạo Journal hoạt động,
+không mở input hoặc gọi provider. Missing/torn/unknown luôn không được PASS.
+
+Kiểm tra thực sự chạy
+- Python cuối: python -B -m unittest discover -s tools/progress_runtime
+  -p test_media_dev_d2*.py -v:92PASS,0FAIL,0SKIP,exit0 (278.333s).
+  61test D2 cũ chạy lại cùng31test mới:7config,13console,11postflight.
+- Node host: node --test tools/progress_runtime/media_dev_d2_operator_host.test.mjs:
+  7PASS,0FAIL,0SKIP. Có negative bootstrap thực tế: không có owner grant thì
+  không được mở console hoặc tạo real operating claim; không tự spawn lại.
+- Hidden PowerShell wrapper probe thật:0key input/0DEV, không private window.
+  Windows named-pipe/child tests cũ và DPAPI control-cap roundtrip chạy lại;
+  operator/worker/postflight dùng fake keys/responses trong Temp.
+- Dart format:340files,0changed,exit0; analyze --no-pub:0issues,exit0.
+- Flutter test --no-pub --reporter expanded --concurrency=2:
+  1659PASS,25SKIP,0FAIL,exit0. Flutter build web --no-pub:exit0.
+  Giữ cảnh báo Wasm dry-run/CupertinoIcons trong log; không sửa dependency.
+- Flutter chạy trên595input cũ giữ nguyên suốt lát; Python/Node cuối trên
+  operating packet86source entries. Snapshot hợp nhất609input khớp hash.
+  Không gắn các kết quả này thành một lần kiểm DB hoặc Android thật.
+- Giữ log postflight-first11PASS,console-first12PASS và92PASS trước khi thêm
+  Node host. Sau bổ sung host đã chạy lại đủ92Python trên packet cuối;7Node
+  tests và hai-call adapter probe cũng dùng cùng source đã freeze. Không dùng
+  kết quả của packet trước thay cho lần cuối.
+
+Bảo toàn
+1376input cũ nguyên hash; receipt channel trước cùng8outputs/126evidence khớp.
+51pins D2 +channel packet cũ không repin.522external/214reference/341original
+runtime hashes khớp. Bốn rolling docs được thêm checkpoint sau raw backup;
+manager/product/thesis docs và các milestone khác giữ nguyên. Git HEAD/branch/
+index/diffcheck kiểm lại khi seal; không reset/stash/stage/commit/push.
+
+Những gì chưa được chứng minh
+Chưa có owner start grant thật. Chưa nhập PAT/Storage key thật, xác minh fresh
+project hoặc quyền executor qua DEV, parse/apply composedSQL bằng PostgreSQL,
+provider TLS, visible private-console/TTY UX thật hoặc exact APK. M2 idle là
+điều kiện của lượt start tương lai, không suy từ việc chuẩn bị offline này.
+REPL/session reset không bảo đảm hold availability; host mất thì dừng, giữ
+claim/bằng chứng và không tự mở lại. SQL guard/executor có thể từ chối an toàn,
+không nâng role/token hay ép rollback để vượt qua. Manual catalog review thật
+vẫn bắt buộc khi có dữ kiện mới; synthetic signoff không thay nó.
+
+Phạm vi quyền giữ nguyên
+0key thật/DEV/Auth/SQL/Storage/fixture/object/device/ADB ở lát này. Chỉ có
+synthetic claims/control caps trong Temp; không tạo real D2 run/claim. Mọi
+Flutter/native/host gate đóng. Không triển khai endpoint/worker/normalizer,
+expose media API hoặc mở runtime. Không Node/Flutter/package/tooling upgrade.
+Codex author review, không independent review hoặc toàn bộ M3 acceptance.
+
+Gói để duyệt
+PROGRESS_M3_DEV_D2_OPERATING_PACKET_20261210.json +OPERATING_RUNBOOK, source
+ENV/POSTFLIGHT_PLAN và CODEX_OPERATING_REVIEW. Duyệt gói không tự chạy; chỉ
+chuẩn bị owner authorization/UUID mới và mở console khi được duyệt start riêng.
+Còn deployment/realhost/provider/worker/codec và Android QA lưu/mở lại/so sánh/
+A-B-anon/TTL/xóa/absence. M3 PARTIAL;10/12 HIGH RISK,core15/12 giữ nguyên.
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-d2-operating-offline
+Xem OPERATING_RESULTS/SOURCE_SNAPSHOT và receipt để đối chiếu nguồn/bằng chứng.

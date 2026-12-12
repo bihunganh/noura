@@ -1,0 +1,64 @@
+NOURA M3 — C1 PREPARATION SCOPE FOR OWNER REVIEW — 10/12/2026
+This is NOT a live QA start manifest. No current authority to run this package.
+Owner chose existing x86_64 emulator. Filesystem confirms Pixel_7/API36/2GiB;
+no ADB/emulator/package/session was inspected, started, reset or changed.
+
+Why next permission is distinct from the completed closed C0 build:
+C0 has all opt-ins false and no config; it cannot exercise the product flow.
+C1 is a functional SMOKE candidate for the main flow, not final acceptance.
+C1 preparation would read only the existing public frontend DEV configuration,
+check project identity once, then compile a NEW candidate with scoped opt-ins.
+Those are beyond the owner's preceding closed-gate/zero-DEV/zero-key-read hold.
+The compiled APK would NOT be installed/launched or connected to any account.
+Public publishable/anon key is intentionally client-visible in the future APK;
+Management PAT/Storage secret/service_role/user JWT are never accepted in build.
+Key values must not appear in chat/log/report. Never request private keys now.
+
+Requested preparation only:
+1. First review Antigravity local-copy result and integrate one Page argument;
+   verify its allowlist/hash/tests without changing business or canCommit.
+2. Read C:/dev/noura/config/dev.json client fields only, validate exact noura-dev
+   origin and client-safe key; reject unexpected fields/secrets, no value output.
+3. One supabase_noura_scoped get_project for fixed project, healthy identity.
+   No SQL/Auth/Storage call; no retry/reconnect loop if unavailable/mismatch.
+4. One cached/offline Android build, exact main_progress_candidate target,
+   x86_64/debug/5002, independent native opt-in and five candidate flags true.
+   Compile exact M2 A/B UUIDs from retained RETRY4 scope as metadata only; not
+   reuse its consumed claim/approval. Candidate A may mutate QA fixtures, B is
+   read/negative-only; other owners cannot call M3 RPC/Storage. Missing/invalid
+   binding stops before SDK startup. Default normal app stays closed.
+   Existing Profile logout remains reachable; other module tabs stay blocked.
+   No backend gate changes. Inspect and bind
+   the NEW SHA/cert/source/defines, retain C0/rejected APKs/evidence.
+No install, launch, new login/session, fixture, object, bucket or SQL under this
+permission. Runtime/device/fixture/server activation needs a separate concrete
+approval AFTER C1 exists and exact APK/IDs/date/owner/device bindings are reviewed.
+If UI output is not ready, do local independent preparation and wait; don't spend
+fresh metadata/credential time or build an immediately stale functional artifact.
+
+New client limiter is not a deployment framework or backend authorization:
+117work+3reservedlocalLogout=120HTTP max per process,45min work lifetime,
+3password-login max per process, all existing clients share it. No signup/refresh/
+global logout/unrelated app routes. Outstanding ACKs aren't invalidated by budget
+expiry. Failed Auth stops more work; local cleanup remains. RPC automatic retries
+are disabled with locked SDK options. Restart resets RAM; it is NOT a durable
+global counter. Proposed5process starts gives conservative600HTTP/30Auth maximum;
+expected manual6Auth is not claimed as mechanical global enforcement.
+
+Future fixture proposal corrected from old today-minus6 draft:
+W1 already used06–19/12 (now historical/tombstones). New proposal29/11–05/12,
+golden metrics/photos at both boundaries, separate quota/unknown/race dates.
+No restore/edit/delete of W1/user rows. Fresh actual-context conflict =>STOP,
+no silent alternative dates. Fixtures/retention have NOT been approved here.
+Backend operation helper behavior and direct Storage RLS remain unproved on DEV.
+Private RPC error semantics, P2 fixes, journal and M4 projection are retained.
+
+Current work remains offline. Review JSON has the exact bounded preparation
+scope; it explicitly blocks live start and leaves runtime execution bindings null.
+No request for admin keys, host, broader OAuth or paid infrastructure.
+
+Main-flow smoke comes first after separate runtime approval. The existing bounded
+negative/fault helpers are not yet an accessible on-device QA interface. Do not
+build a new control framework speculatively: use real SDK smoke evidence to choose
+the minimum invocation/fix next. All18 acceptance cases remain NOT_RUN; if later
+source changes, build a new final artifact and rerun acceptance on ONE exact APK.

@@ -1,0 +1,107 @@
+{
+  "Auth": 0,
+  "D1v06_receipt_sha256": "2aa40979c8d720bc377b7c191ab261056d23126ad7d041da41401a92dbc18935",
+  "D1v06_retry_or_claim_reuse": false,
+  "DEV_executor_permission_proven": false,
+  "DEV_requests": 0,
+  "Flutter_write_gate": false,
+  "Git": [
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/m3-completion-20261207",
+      "index_empty": true,
+      "path": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura"
+    },
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/ai-workflow-v2",
+      "index_empty": true,
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified"
+    }
+  ],
+  "M3": "PARTIAL",
+  "SQL_executed": 0,
+  "bucket_create": 0,
+  "date": "2026-12-09",
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\analyze.log": "cfd581854323186af6afc65192ecdbe8010ef6bfd7c0fda92cc9004251792a6e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\before.json": "6bb6c6c601e7eec5e8e8174b40f691459bbeaf4a29a185c587135d1d2e334908",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\capsule-draft-first.json": "33e38fa92fddbf531b6c49a8c0be86c419173ddd64e78e207e0788812d4296b6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\cli-check.json": "856e8d11f107ad355d6b96b996fc895183b0c21dbbcfc469558c0e8bc77145d6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\final-verification.json": "ae63eb8c123b36c3876a94ee15e43fe8b1f548a7bdbc4db06a2e9f8240db7027",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\flutter_checks.py": "7cde4706bdad79c13b8086826565bc54be6d426470da89e598acd9914b5f4054",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\flutter_results.json": "7d3c250087f5b7be32978742753fca44374a5206d04384e5bc92903bc519c7e2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\format.log": "1e5c0e12f962508a39c85e4a1a44cf962db06a7c80e41bddb8972fc66b71bffa",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\integration-readonly-env-regression.log": "9b37aa242e998149664f770b9a6a8f2c74a9e08bf892adaeea3fee180200f022",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\linked-worker-smoke-ad1c97889e6d4d0fa63352376a707981.json": "05d86ca8f49f88596b4812e07fccd0a8571ebd655f785164143fbe70e2e68f13",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\linked-worker-smoke-ad5281046990405c8ccee724476b69f1.json": "a69d6ca7f481e4652e46fc46ed775ab719b769c7303d2a54b7dd5837781837c4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\migration-permission-synthetic-matrix.json": "ca268e45ebf77e35fcb2a70a86cf1d62f6a7dc79b630dc0c7a7122f4dc18a125",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\new-tests-final.log": "cd462191eb6de6a5f79747634c0ca3fcc3aefc4723b17172462e419322814b9f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\new-tests-first.log": "91f3656bf87dbb04f917f287a25c027125f720f9e1a10c06365ff58795ba115d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\preservation-before-docs.json": "e5ec7615f1b3521cc93c74953c19eba470f20d58e7321c372806360973f30e0b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\regression-results.json": "de9da28548b3d5ed44f5cf13825ae6b37a81910b8a4cc2249e89ba29bcdf55f9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\rolling-before-AI_PROJECT_BOARD.json": "f11439b0336f0d81ea56ceea4a86af8f825fb1f3fd8c0d6f394e0ec6ca16b310",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\rolling-before-DECISIONS.md": "820f8bcc2b15cdb9add044528d89c4ed775156a46207683abffed3dbc9eca8ea",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\rolling-before-PLAN.md": "9ec244a42f4cbc125478cb6faf2dd468fd8e22f8f0d42d2ed9c28d73a701ffaf",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\rolling-before-STATUS.md": "c487f5d90a6da3ac10919e758296d1f56bd0d8adf5f3feb7ba473bd8add0530a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\test.log": "e882d6486e7cd8fadc5441ab4deb6f313dcecd3a659de3ed396a8e224de9e1e0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\v06-regression.log": "0e05c3f06f91073f2b78e9076a19941c41015902358b0bcd7df358758dd09d5d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\web.log": "9a4c18ed419761994337479ae8f26e3f258ad38fdc909d41def9f96e49f3b497"
+  },
+  "fixtures_objects": 0,
+  "guard_DB_tested": false,
+  "historical_source_count": 879,
+  "historical_source_map_sha256": "1454de4d3ccffc1c4483383f5b4ec3bdfdc7a9c5efc1a5855ff8face5b513661",
+  "kind": "NOURA_M3_D1_WORKER_MIGRATION_OFFLINE_V01_RECEIPT",
+  "limits": [
+    "Author review only; not real input/DEV/native Flutter acceptance",
+    "Injected reader callback unit tests and fixed synthetic child collection only",
+    "No fresh owner-granted real key entrypoint/live capability",
+    "Proposed migration guards unexecuted/not DB verified; executor unproven",
+    "All three mutations remain blocked; new guarded args need separate manifest/start review"
+  ],
+  "local_PG_cluster": 0,
+  "next_live_start_authorized_by_this_packet": false,
+  "original_runtime_count": 341,
+  "original_runtime_map_sha256": "726fa505a4e3c25de5f64fb6e479d9ba3d54a2829c9faedd927c49e33618c72e",
+  "outputs_sha256": {
+    "docs/m3/CODEX_PROGRESS_M3_D1_WORKER_MIGRATION_OFFLINE_V01_REVIEW_20261209.txt": "d6bb27f26cd669ad5a02c382e5350e90cbea1f34e60ef48acea58fa4d2d65c18",
+    "docs/m3/PROGRESS_M3_D1_WORKER_MIGRATION_OFFLINE_V01_CAPSULE_20261209.json": "3f078af2391266275c282c04374e54f92beb7443e00e2e1b2c6675f281139b67",
+    "docs/m3/PROGRESS_M3_D1_WORKER_MIGRATION_OFFLINE_V01_CONTRACT_20261209.txt": "690cd0e275c65768c107baa82c01746ccbf2e0a38bf6daee0dab330e99c8f57d",
+    "docs/m3/PROGRESS_M3_D1_WORKER_MIGRATION_OFFLINE_V01_REPORT_20261209.txt": "f44bb9b7df574c6cc4762ea9690781e34c4122e370ad77f5ce94abb33547d057",
+    "docs/m3/PROGRESS_M3_D1_WORKER_MIGRATION_OFFLINE_V01_RESULTS_20261209.json": "939659c6c5fe7f5812800e4d62883c076ec762ed6e2c998b49398252ae95bad5",
+    "docs/m3/PROGRESS_M3_D1_WORKER_MIGRATION_OFFLINE_V01_SCOPE_20261209.json": "bc05e91c0e12d581e2ddf2aabfd6c66d0cd966b74a8d25c00b307a294543de1d",
+    "tools/progress_runtime/d1_key_worker_offline_v01.py": "05d4afe50790dd78f3cd48a5f6a877606c1bf40ba2f7efaafca5daacad637a54",
+    "tools/progress_runtime/d1_migration_permission_offline_v01.py": "a12a492b1b427f82231cdfa1adaff5501426e2f28a483dacf19fb17a100f8e01",
+    "tools/progress_runtime/d1_worker_link_offline_v01.py": "49a0c941d493fb3a70613f56df7dd9154a74f5b53c5eb3426214f5f95fc609cd",
+    "tools/progress_runtime/test_d1_key_worker_offline_v01.py": "9812a1bd3e8a57473e962a9ddcebe551e0fd68eb05725d98b24ab60cb1099022",
+    "tools/progress_runtime/test_d1_migration_permission_offline_v01.py": "3abf02d96a0a9302f6ea8e06a061f96a01d19d0da6b8134aca75080c13cc62b6",
+    "tools/progress_runtime/test_d1_worker_link_offline_v01.py": "04b62805c7ab6de6836940d7672fe2f261287c23396cb9e808cb1d52735c9a06"
+  },
+  "protected_external_count": 288,
+  "protected_external_map_sha256": "4bd0d26cd44178205ad60467af90a6f4f30bad7d096f627cd2aa47878a526a2e",
+  "real_key_input": 0,
+  "review_independent": false,
+  "rolling_documents_sha256_not_repinning_history": {
+    "docs/AI_PROJECT_BOARD.json": "7a348740819653e21ce3f8deef49a78ffd61718de6eb038f391dc7ffb4b9c183",
+    "docs/DECISIONS.md": "c466e72c51a2d99de9bfa787fd3d0df85f2270fd1a7364ec5d88ae1934024c89",
+    "docs/PLAN.md": "8c5022eff70e25e7683cea4bda64360c6d12218b1fe4b36e4c6f5b74c525406b",
+    "docs/STATUS.md": "5fa994a2de966493e10396d1977e85df156cbedd7a34546a26c7f261cd411ade"
+  },
+  "self_excluded_from_output_hashes": true,
+  "status": "PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS",
+  "timezone": "Asia/Saigon",
+  "token_elevation": 0,
+  "toolchain_and_MCP_reference_sha256": {
+    "C:\\Python314\\python.exe": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-437OMWI7.js": "5b15632f719157b0bfcd7317b6413ae3491c80233d2932c4e6ec44c41f1dbeb3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-437OMWI7.js.map": "277fadc9de04d4ba2d406f8e39bb1542727f1134736cf94b51fcc5183b7ce874",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-ZH2Y2BRY.js": "057da941ea47f7c929379234117b8825d208a51cbede42024e390722472b7f97",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-ZH2Y2BRY.js.map": "18806beb8ff1d20e68e9a618a62712f66409de350ea75fdb257c1be18d7786eb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\package.json": "9d5305f330e1d770d3179ab7b4f91e32831fe8d4bca5fb6c1f10f7880e7b2079",
+    "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe": "d8f182560210d43baaf767d482ad1dc1207372522e91413b9d5e515a875e552d"
+  },
+  "warnings": [
+    "Existing Web CupertinoIcons font warning"
+  ]
+}

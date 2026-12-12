@@ -1,0 +1,176 @@
+{
+  "status": "PARTIAL_C6_BUILT_AWAITING_EXACT_SHA_RUNTIME_APPROVAL",
+  "date": "2026-12-11",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "authority": "Existing owner authorization for local QA fixes and cached APK preparation; exact new APK runtime approval required by owner",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c6-issue-wait-build\\noura-progress-C6-5002-x86_64.apk",
+    "apk_sha256": "26a986b25fc2113219a85b87bf6d1c6d31cc6dd843658a8d0b7c95ef07ae0579",
+    "size_bytes": 132225821,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c6-issue-wait-build\\source.json",
+  "source_receipt_sha256": "1d7f24e676a512c442646698b8ed0d2e9df41b14e91be477578678f057fd96da",
+  "source_inputs": 107,
+  "source_rechecked_after_build": true,
+  "build_helper": "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C6_20261211\\prepare_c6.py",
+  "build_helper_sha256": "878a75e1f024154b8bf5b35de9056f682386bb090f6418bc1e668cad50bad8c1",
+  "build_method": "One cached Gradle9.1 offline build; existing C0 command template, one worker, no download/dependency/tooling upgrade; debug x86_64 native candidate",
+  "public_config_validation": "Two manifest-allowlisted public frontend fields, exact DEV origin and publishable/anon key shape/role checked without printing values; no get_project call",
+  "candidate_opt_ins": {
+    "START_AUTH": true,
+    "READ": true,
+    "WRITE": true,
+    "NATIVE": true,
+    "QA_PROBES": true,
+    "QA_LAUNCHER": true,
+    "WAIT_FOR_ISSUE": true
+  },
+  "source_changes_from_C5": [
+    "lib/features/progress/application/progress_runtime_policy.dart",
+    "lib/features/progress/data/supabase_progress_gateway.dart",
+    "test/features/progress/progress_runtime_policy_test.dart",
+    "test/features/progress/supabase_progress_gateway_test.dart"
+  ],
+  "change": "Candidate WAIT_FOR_ISSUE defaultfalse: context/snapshot/preview wait once for positive issued_at gap <=2seconds, then recheck real clock and original lease; strict now>=issued and absolute/monotonic deadlines retained. No clock/JWT/TTL adjustment, tolerance or extra HTTP/retry.",
+  "test_constructor": "Injected wait restricted to literal HTTP loopback; default diagnostics remain strict",
+  "tests": {
+    "focused_initial": 66,
+    "full_flutter_pass": 1766,
+    "skipped": 25,
+    "failed": 0,
+    "policy_default_after_extra_assertions": 6,
+    "policy_WAIT_FOR_ISSUE_true_after_extra_assertions": 6,
+    "analyze": "PASS",
+    "web": "PASS_EXISTING_FONT_ADVISORY",
+    "source_format": "331_FILES_0_CHANGED; final policy extra assertions individually formatted",
+    "root_format": "FAIL_EXISTING_GENERATED_WINDOWS_PATH_PathNotFoundException",
+    "chronology": "Full1766 suite passed before adding extra assertions within the existing policy test (no production change); that final file passed again with flag defaultfalse and true."
+  },
+  "validation_commands": [
+    {
+      "name": "format-root",
+      "argv": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit": 1
+    },
+    {
+      "name": "format-source",
+      "argv": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "lib",
+        "test"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "analyze",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "tests",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "web",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit": 0
+    }
+  ],
+  "focused_command": "flutter test --no-pub test/features/progress/supabase_progress_gateway_test.dart test/features/progress/progress_context_diagnostics_test.dart test/features/progress/progress_photo_entry_sdk_integration_test.dart",
+  "runtime_plan": "docs/m3/PROGRESS_M3_C6_ISSUE_WAIT_PLAN_20261211.md",
+  "runtime_scope": "Pixel_7/noura-dev; preserve app data/retained29Nov photo/phase/metrics; one new synthetic05Dec photo; repeat-confirm/upload+remove lost ACK, restart same-ID reconciliation, comparison, simulated and actual Android offline READS separately, B/anon non-disclosure; SDK gate open only within QA then close and verify both gatesfalse.",
+  "runtime_budget": {
+    "requests_per_process": 120,
+    "process_minutes": 45,
+    "max_logins": 3,
+    "max_logouts": 3,
+    "planned_starts": 3,
+    "hard_max_starts": 5
+  },
+  "runtime_approval": "PENDING_EXACT_C6_SHA_AND_BOUND_SCOPE",
+  "Android_C6": "NOT_INSTALLED_NOT_RUN",
+  "DEV_calls_this_slice": {
+    "get_project": 0,
+    "Auth": 0,
+    "Storage": 0,
+    "fixture_mutations": 0,
+    "DDL": 0,
+    "gate_mutations": 0,
+    "metadata_gate_checks": 2
+  },
+  "final_sdk_gate": false,
+  "final_legacy_gate": false,
+  "full_M3_acceptance": false,
+  "full_18_case_matrix": "NOT_COMPLETE",
+  "C5_evidence": "docs/m3/PROGRESS_M3_C5_RUNTIME_20261211.receipt.json; no transfer of C5 Android PASS to C6",
+  "cost_increment_vnd": 0,
+  "self_review": "Codex author review, not independent acceptance",
+  "build_log_sha256": "60067a48260ae9de762a55961ba085f2f1babff1d9b1c381f58d1e96df290a9f",
+  "validation_evidence_sha256": {
+    "analyze.log": "2d900fef04056a581c672777d60e1e231f35c276d1ccdbf8544387d731c2da25",
+    "closed-gates-after-build.json": "2b5a6121623fbf0b503090a2151d3f25dbd650f8894b6f4b7978a786dcded0d7",
+    "closed-gates-before-build.json": "2b5a6121623fbf0b503090a2151d3f25dbd650f8894b6f4b7978a786dcded0d7",
+    "focused-initial.log": "3fba9adb0b85b3f23c838dd21d9b9d98ed6f61bfb47ab385dc831158da1d321f",
+    "format-root.log": "19402e4db2b0caec3bd5d077bd5ffeb254240d0f71af478d52d307193881d1ff",
+    "format-source.log": "8a550c6d93c029078a4a6ffd2a7303c4b3de80c65aa65f95b1bdf1be1f3edc45",
+    "policy-default.log": "65823f7d1469e5f6fdd0fa5625b912de4e6132e37eadee7dc104d47c4318ac94",
+    "tests.log": "1bc716d73245dfed569fb39086df5a56bef25409db4882108af10e93966388d9",
+    "validation.json": "3bb10219d6ee37e84d308fb8381a3f0c89eb8525fd480ba0127b90e12e05b746",
+    "wait-flag-enabled.log": "65823f7d1469e5f6fdd0fa5625b912de4e6132e37eadee7dc104d47c4318ac94",
+    "web.log": "f91e9c155370efa5a7283124813faf70971e37729db2a8cd6ea8ed9065533ccb"
+  },
+  "post_build_documentation_changes": [
+    "docs/STATUS.md",
+    "docs/DECISIONS.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "runtime_and_test_inputs_still_match_build": true
+}

@@ -1,0 +1,109 @@
+NOURA M3 — PHOTO APP + SDK/BACKEND OFFLINE REVISION v0.1 — 2026-12-07
+IMPLEMENTED OFFLINE / NO LIVE AUTH, DEV QUERY, FIXTURE, STORAGE OR DEVICE PERMIT.
+
+Authority and source compatibility
+Owner now explicitly authorizes private-photo UI integration and continued offline
+SDK/backend work. Previous pin manifests, original reports, consumed claims,
+runtime roots and old envelopes remain immutable historical baselines. This new
+revision intentionally changes TWO existing integration callers only:
+lib/features/progress/application/progress_host_providers.dart
+lib/features/progress/presentation/progress_page.dart
+Their old hashes and new hashes belong in a NEW capsule. Do not claim all old61
+UI pins still describe the integrated checkout. All other old source inputs stay
+unchanged, including Antigravity widget/tests, Codex regressions, frozen SDK/core,
+dependencies, SQL and Android sources. Original C:/dev runtime341 pins stay exact.
+No old manifest is rebased or edited to make the integration appear unchanged.
+
+App composition
+ProgressPage contains the existing local panel and a media section in the same
+scrollable page, with no new business UI authored instead of Antigravity's panel.
+Read enable=false/runtime config=null and media gateway=null remain defaults.
+Opening Progress initializes no Progress SDK, media HTTP client, Auth request,
+SQLite or Storage. No mock/photo bytes/snapshot fallback is installed in app.
+Authenticated disconnected screen shows an unavailable source, not a false need
+to log in again. Loading/failure waits for a valid read before exposing selectors.
+
+An Expando registry records the exact scope of each validated real read result.
+Host binding requires completed profile, current actual SDK scope, matching owner,
+ready/empty Progress state and that snapshot's exact recorded scope identity.
+Equal owner alone cannot pair an old snapshot with a replacement session. Reload,
+failure, profile/session change, source error and disposal clear bound image data.
+Same snapshot/scope local preview/rebuild does not reset an active comparison.
+Existing F1/P2 inner-dropdown keys, stale callbacks and owned cache eviction remain
+unchanged. Caller owns controller/gateway/auth; host owns listeners only.
+
+New SDK media path, not activated
+ProgressMediaTransport requires explicit credentials, grant-source and HTTP ports.
+Existing-session credential adapter captures current SDK token, validates scope
+and local claim shape/expiry only as lifecycle hints; no login/getUser/refresh/
+logout and no signature/profile authorization claim. Token or session replacement
+invalidates in-flight lease; native request clients are request-scoped and closed
+on cancel/dispose/completion. Web factory fails closed; no direct Web media path.
+Only exact noura-dev HTTPS media/read route; no arbitrary URL, Storage signing,
+redirect, cookie cache, retry or persisted capability. No server key in Flutter.
+Request body is the frozen6-key read protocol. Response must bind protocol/nonce/
+photo/version and no-store headers. Stream cap5MiB checked before copying chunks,
+declared length and JPEG framing checked; owned buffers cleared on all exits.
+Monotonic15s cap and current-lease checks before/after waits/chunks; grants<=60s.
+Remaining publication budget is conservatively treated as budget at read start;
+the unchanged media controller subtracts its whole read duration. No RTT added
+back, clock changed, calendar issuedAt guard relaxed or TTL extended.
+Grant-source is an explicit UNIMPLEMENTED production issuer port. A future grant
+mint creates server metadata and needs a separately disclosed write scope. No
+grant record is minted by this revision or by proposed SR2 read/lookup scope.
+
+New server adapters, not deployed
+Explicit fetch/publicKey/serverKey/bucket configuration; construction/import has
+no network, env-secret loading, listener or deployed function export. Auth GET
+/auth/v1/user checks the caller token on the fixed Auth service before decoding
+claims for cross-checking sub/session/issuer/audience/role/expiry/anonymous flags.
+This is online verification code tested with fake fetch only, NOT a real getUser
+or JWT signature proof. No user_metadata authorization and no cached identity.
+Core still verifies Auth and DB guard both before and after downloading bytes.
+HTTP service adapter delegates only verified UID/session/JWT-exp plus photo/version/
+grant/proofSHA/nonce to a NEW service-only proposed RPC in noura_media_api schema.
+Modern server key appears only in apikey, not as a JWT bearer. No key read now.
+This RPC/schema is NOT implemented/applied/exposed by the adapter. Its required
+transaction must lock live user/session/profile/photo/grant/witness and recheck
+JWT/session/grant deadlines on DB clock AFTER waits, return conservative remaining
+milliseconds, deny delete_pending/normalization/version/digest drift uniformly.
+No assumption that existing photos rows carry the new normalization witness.
+Storage adapter GET uses only fixed proposed private bucket progress-private and
+validated immutable owner/photo.jpg descriptor. Bounded input/object/JSON streams,
+no redirects/cookies/cache, cancellation and15s handler budget, no alternate URLs.
+Core checks exact byte count/hash/JPEG markers and final owner/session/descriptor
+again before publishing no-store response. It is not a decoder/EXIF normalizer.
+
+SDK SR2 durable synthetic operator
+Separate new module preserves old compiler/proposal/package unchanged.22 slots
+compiled from frozen A/B M2 scope, no new fixture, mutation key or lookup target.
+File-exclusive claim plus flush/fsync reserve, dispatched and verified events;
+hash chain, strict order, reject/unknown stop. Audit is read-only; no resume/reset/
+retry API. Journal creation is restricted to synthetic OS-temp parent names.
+Only pre-recorded OfflineResponseTape accepted, not a callable/HTTP executor or
+credentials. CLI checks sources only and rejects --live before source/input work.
+No real SDK/Dart entry, credential launcher, admin receipt binding or live permit
+is supplied by this synthetic operator. Process restart/partial/disk-error paths
+are exercised; real power-loss/directory durability is NOT established by fsync.
+Its synthetic journal is NOT a consumed real SR2 claim and cannot authorize Auth.
+
+Approved strategy versus pending technical policy
+Approved:inclusive nonoverlap phases, one editable metrics row/account/day,
+authenticated per-request image gateway<=60s/no-store/no direct Storage URL.
+New route/adapter/RPC/schema/bucket names are technical proposals. Normalizer codec,
+input formats/caps, quota, retention, deletion/export semantics remain unapproved
+technical policy. No SQL migration, grant-mint endpoint, readiness publisher,
+normalizer, bucket/policy, upload/delete/export job or deployment is added here.
+Those missing pieces must not be replaced by a fake production adapter. Finish
+their exact offline contract/code review after the relevant policy is settled.
+SR2 old34-row/schema baseline must precede any media DDL or a new reviewed baseline
+must be prepared. No current DEV observation is inferred from old B2 postflight.
+M3/AC-P/S/native/backend privacy remain unaccepted; write gate stays false.
+
+Documentation consulted, not DEV observations
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/functions/auth
+https://supabase.com/docs/guides/functions/auth-headers
+https://supabase.com/docs/guides/getting-started/api-keys
+https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys
+Pinned SDKv2/dependencies unchanged; no upgrades/installation/config mutation.

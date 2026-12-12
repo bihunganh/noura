@@ -1,0 +1,72 @@
+NOURA M3 — HEADER INPUT + TWO-PHASE INPUT FLOW v01 — OFFLINE PREPARATION
+08/12/2026 / no real keys, prompt, DEV/Auth, SQL, fixture, Storage or new live run.
+
+APPROVED / PRESERVED
+Owner approved this offline preparation/review only. D1v04 manifest/claim and
+46runtime files remain immutable, as do older pins/receipts. Backend PRE freshness
+max5minutes and executable owner permit max30minutes remain unchanged. Flutter
+read/write/config/media gates stay closed. M3 PARTIAL, no native/media acceptance.
+Original observed2Management errors were UNCLASSIFIED atREQUEST with no status;
+StorageGET400 did not retain its body. Header input issue is a hypothesis, not
+proof of original keys/permissions/network. No old secret/RAM/console/clipboard/
+history read and no attempt to reconstruct old exceptions or request content.
+
+IMPLEMENTED OFFLINE HEADER CHECK
+Exact two string fields management/storage, old prefixes/max4096; reject empty,
+nonASCII/control/whitespace and exact documentation placeholders .../xxx. Do not
+trim/normalize or invent provider token alphabet/minimum length. Local HTTPclient
+putrequest/putheader buffers only; no endheaders/request/connect/send. Buffer
+references dropped. Valid means header-serializable, provider_verified alwaysfalse.
+Exception classifier distinguishes REQUEST UnicodeEncodeError, known invalidURL/
+request-state/value/type rejection classes. Other phases retain their phase and
+class-only code. Never str/repr/args/reason/errno or raw value/length/hash in output.
+Strict verdict encoding rejects arbitrary fields/strings/permission flips/bool-as-int.
+No CLI --key/--live/--prepare input/prompt; --check reads sources only.
+
+PROPOSED LIVE DESIGN — NOT YET APPROVED FOR REAL CREDENTIAL COLLECTION
+This is a pure in-RAM state/protocol MODEL, not a live terminal or D1v05 entrypoint.
+1.Input-only owner scope binds a new input UUID, planned execution UUID, target,
+ package/sourceSHA, worker/controllerPID and separate input sealing capability.
+ No executable owner permit or backend read begins when prompt opens. Input
+ scope must explicitly authorize secret collection but zero networking/mutations.
+2.Header-check keys in RAM; READY means local format only. Keep keys private,
+ never file/env/argv/IPC/status payload/receipt. Controller sends a fresh nonce
+ to a live PID-bound input worker, verifies exact signed READY metadata first.
+3.Only after READY verification, create a NEW real executable permit/claim under
+ matching reviewed manifest/target/run; issue its <=30minute interval then, not
+ at prompt time. Bind that claim/permitSHA to the latest status nonce/hash and
+ controller PID via a separate controller seal. Then start fresh normal PRE/
+ fullsource review/SDK34/config checks and existing D1 gates. READY alone grants
+ no backend permission and cannot replace deployed owner/capability evidence.
+4.Future reviewed integration may hand keys to the guarded transport IN THE SAME
+ process after real admission; never IPC/files. That adapter/key handoff and real
+ owner permit/source/peerPID verification are NOT implemented/claimed by this model.
+ It exposes no key-export method and accepts SYNTHETIC_OFFLINE admission only.
+5.Expiry/cancel/crash/finish is terminal. No restore/retry/renewal/reuse of input
+ or execution claim. Actual entrypoint must exit the key-holding process. Python
+ clearing dict/buffer references is not proof every immutable RAM byte is wiped.
+ No live worker/prompt/authorization files are created in this task.
+
+PROPOSED INPUT/LOCAL LIMITS, DISTINCT FROM APPROVED BACKEND LIMITS
+Input-only absolute max60minutes from preparation (proposal needing manifest/
+owner review before live); status reads and bind never extend it. A new signed
+local READY challenge is usable for <=30seconds in the model. These are new
+local limits, not changes to backend5min/owner30min or server JWT/TTL/clock.
+Execution expiry must be <=input absolute deadline AND <=issued+30minutes.
+Example: human returns after31min => ask new local status, then executable window
+maxremaining29min and PRE starts fresh. No backend calls were spent waiting.
+Near input expiry, stop/reprepare input; do not lengthen its lease. A monotonic
+idle watchdog clears model references on expiry even without client polling;
+wall-clock moves cannot renew the input lease. Real process termination/Android
+or OS crash behavior not proved here. No host clock/TTL adjustment performed.
+
+MODEL / SECURITY TEST BOUNDARIES
+WAITING_INPUT -> READY -> BOUND -> CONSUMED, with REJECTED/EXPIRED/CANCELLED/
+CLOCK_FAILED terminal states. Single submission, no auto-reprompt; stale/wrong
+context cancellation cannot clear another input. Separate input/controller seals,
+exact nonce/metadata hash/PID/package/source/target binding, no live permission
+flags. Duplicate/old challenges, old consumed D1 IDs, expired/future/backdated/
+overlong permit and input-deadline extension rejected. Input ready is not an
+Auth/permission test. Fake clocks/seals/keys are clearly synthetic; no new real
+claim/permit or zero-mutation receipt for a provider inferred from the model.
+Next slice is separate reviewed integration/manifest before any live operation.

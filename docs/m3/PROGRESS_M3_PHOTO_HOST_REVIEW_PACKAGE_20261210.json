@@ -1,0 +1,182 @@
+{
+  "kind": "M3_PHOTO_HOST_DESIGN_REVIEW_PACKAGE",
+  "date": "2026-12-10",
+  "status": "READY_FOR_OWNER_DESIGN_REVIEW_NOT_LIVE_EXECUTION",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "previous_checkpoint_receipt_sha256": "ceda3e7196afd43cb4875f71a84b8ac4ffcaa0bc680bdd202f71c8bdd3dcf836",
+  "source_reference_sha256": {
+    "supabase/proposals/progress_media_artifact_ports.mjs": "0a9798f04a4eee05966caed6584b63ce58f7cf93140963661f5106dbd8eb4f3b",
+    "supabase/proposals/progress_media_grant_core_v01.mjs": "93f5357d86a6e1bbb433612234a44a86fdcc461e6ccfedaab3169bb8f37efee9",
+    "supabase/proposals/progress_media_host.mjs": "1d9c089284f5a0c1e590d68e3ebfa5decbe71d6306dbb86fe94f7bbd0875a37d",
+    "supabase/proposals/progress_media_private_rpc.mjs": "9252676d89245a50edce06bce3564ea749e05e62910e0544fe2559f6ff55d029",
+    "supabase/proposals/progress_media_read_core_v01.mjs": "4625086bae52101f8097851452f9622c5f42e03a0a505a2de5981d9e13f28f97",
+    "supabase/proposals/progress_media_server_adapters_v01.mjs": "cdbbb0ad1f9b814fd29b38529abca821dde9f5816afbed016c8c6ceb92143d1d",
+    "supabase/proposals/progress_photo_erasure_client_http.mjs": "b469b5dae9c602685702057b7bde23a01bfda7f19e42926f22f8846b726aeb4d",
+    "supabase/proposals/progress_photo_erasure_ports.mjs": "d13d2f6bc7e32d44d635daf6ed15899eace1bcc87fc59a1ea10dd106a4c04467",
+    "supabase/proposals/progress_photo_normalizer_port.mjs": "c36d6d333b820b707832d512bc92e2de7a50beb1d06961020da8b6d6f98ea3cc",
+    "supabase/proposals/progress_photo_service.mjs": "1789f9878038b4e5e9fed288f3c859132c5d6c5e2e16adafb8892128a1e44e5c",
+    "supabase/proposals/progress_photo_upload_core.mjs": "da045a1db4feadd18c1851eaa9da2019e9e11f16187d8bffc3ae7ec13ee54a0f",
+    "supabase/proposals/progress_photo_upload_http.mjs": "67ccfc15b6fe17957112928dcb6217f9fff635e5034a4ef8b13b12671056789e",
+    "supabase/proposals/progress_photo_write_server.mjs": "fb6fd54cb82d648a80903fd26a3e153c1f35fdbf17b242e79e513ec21908df6a",
+    "supabase/proposals/media_normalize_v01.py": "d4353fe12f5be7ca093e75405b4d1237eba035c6e6c64411f77d0aba19f11324",
+    "docs/m3/PROGRESS_M3_NORMALIZER_CODEC_CAPSULE_20261207.json": "c7d820791872817a180fef8ece849b17948121fe8103966f75d91761e849aff2",
+    "supabase/proposals/progress_media_dev_d2_bundle.sql": "9d4a111454ff1453c0e472529b6638e9d5570964bb8879e0edfb69a1bc9cb45a",
+    "docs/m3/PROGRESS_M3_DEV_D2_LIVE_20261210.receipt.json": "941be02a55ca04f5b9dad0df201bad0a471f8593f69de7bee1730421a84a9b6d",
+    "docs/m3/PROGRESS_M3_PHOTO_SERVICE_ANDROID_20261210.receipt.json": "ceda3e7196afd43cb4875f71a84b8ac4ffcaa0bc680bdd202f71c8bdd3dcf836",
+    "lib/features/progress/application/progress_android_photo_providers.dart": "f2b54c3918f41460eab14eb85b136fe5732a845f3d605477d0d1582da42066d7"
+  },
+  "source_reference_count": 19,
+  "reference_code_is_not_target_OS_deployment_artifact": true,
+  "approved_decisions_preserved": [
+    "no overlapping inclusive goal phases",
+    "one metric per account/date, edits update original record",
+    "PH01-PH08 authenticated gateway/no-store<=60s; no public Storage or direct URL",
+    "confirm/idempotency/durable pending",
+    "tombstone then settled writer and verified exact absence before complete",
+    "D2 CLOSED; no replay or historical pin/receipt rewrite",
+    "all production gates closed"
+  ],
+  "proposals_not_approved": {
+    "host": "Detailed Linux VM sizing/vendor/region/Edge relay deployment; owner selected Linux direction only",
+    "new_capsule": "target OS ABI/binaries/driver/lock hashes, historical Windows capsule preserved",
+    "DB_TLS": "typed node-postgres + exact CA/hostname; direct when verified IPv6, explicit session pooler choice for IPv4",
+    "DB_authority": "two dedicated NOBYPASSRLS NOINHERIT roles, no membership service_role; separate addon helper and bridge binding",
+    "shared_admission": "small atomic DB lease/rate, common owner/global capacity; no new queue",
+    "worker_source": "bounded paginated metadata over existing erasure jobs; no public worker endpoint",
+    "secrets": "Bounded DEV foreground session, hidden RAM-only input; Edge holds no provider credentials; no persistence/auto-restart. Server secret manager is a later optional scope, not current critical path."
+  },
+  "owner_decisions": {
+    "existing_host_inventory": "CONFIRMED_NO_EXISTING_HOST",
+    "vendor": null,
+    "region": null,
+    "resource_id": null,
+    "monthly_budget": null,
+    "owner_architecture_approval": false,
+    "owner_new_runtime_role_design_approval": false,
+    "owner_server_secret_manager_policy_approval": false,
+    "owner_live_deployment_approval": false,
+    "selected_host_direction": "LINUX_VM_BASELINE_FROM_PROPOSAL",
+    "host_direction_owner_quote": "Chưa có host; dùng phương án đề xuất",
+    "host_direction_selection_is_not_provision_or_live_approval": true,
+    "owner_bounded_RAM_only_runtime_session_approval": false
+  },
+  "API_role_matrix_proposed": {
+    "gateway_role": "noura_media_gateway_runtime",
+    "gateway_existing_functions": [
+      "authorize_progress_media_read_v01",
+      "mint_progress_media_grant_v01",
+      "reserve_progress_photo_upload",
+      "begin_progress_photo_processing",
+      "claim_progress_photo_upload_fenced",
+      "acknowledge_progress_photo_writer",
+      "publish_progress_photo_job_artifact",
+      "lookup_progress_photo_upload",
+      "request_progress_photo_erasure",
+      "lookup_progress_photo_erasure_for_actor"
+    ],
+    "worker_role": "noura_media_erasure_runtime",
+    "worker_existing_functions": [
+      "lookup_progress_photo_erasure",
+      "claim_progress_photo_erasure",
+      "complete_progress_photo_erasure"
+    ],
+    "worker_metadata_function_materialized": false,
+    "new_admission_functions_materialized": false,
+    "helper_accepts_new_roles_now": false,
+    "current_bridge_role": "service_role",
+    "current_helper_role": "service_role",
+    "required_reviewed_transitions": [
+      "explicit bridge role binding, no driver SQL rewrite",
+      "require_service explicit allowlist while retaining enabled/actor/lock checks",
+      "grant exact API functions only, no table/private schema or admin role access",
+      "worker admission trusted owner binding and bounded internal job source"
+    ]
+  },
+  "phases": [
+    {
+      "id": "H0",
+      "scope": "CURRENT_OFFLINE_DESIGN_ONLY",
+      "DEV_budget": 0,
+      "mutations": 0,
+      "keys": false
+    },
+    {
+      "id": "H1",
+      "scope": "PROPOSED_OFFLINE_BUILD_AND_REVIEW_AFTER_DESIGN_APPROVAL",
+      "authorized": false,
+      "DEV_budget": 0,
+      "install_dependency_or_download_runtime_authorized": false
+    },
+    {
+      "id": "H2",
+      "scope": "FUTURE_NEW_POST_D2_DISABLED_DEPLOYMENT",
+      "authorized": false,
+      "execution_ready": false,
+      "request_budget": null,
+      "mutation_budget": null,
+      "exact_artifacts_SQL_host_binding_present": false,
+      "replay_D2": false,
+      "reapply_D2_bundle": false,
+      "create_bucket": false,
+      "enable_backend_runtime": false,
+      "Auth": false,
+      "user_fixture_object": false,
+      "device": false
+    },
+    {
+      "id": "H3",
+      "scope": "FUTURE_SEPARATE_ACTIVATION_AND_SAME_APK_QA",
+      "authorized": false,
+      "request_budget": null,
+      "exact_APK": null,
+      "device_id": null
+    }
+  ],
+  "forbidden_current_actions": [
+    "DEV metadata reads",
+    "Auth",
+    "SQL apply or role grants",
+    "VM/domain/billing provisioning",
+    "secret entry/store/create/rotate",
+    "fixture/object writes or deletion",
+    "runtime/read/write/native gate opening",
+    "device/ADB install/run",
+    "D2 replay",
+    "historical source/pin/receipt modification"
+  ],
+  "stop_conditions": [
+    "missing host identity/region/budget approval",
+    "unfrozen runtime/codec/driver/lock/TLS CA",
+    "current service_role bridge incompatible with proposed narrow role",
+    "no real shared admission or internal job source",
+    "no hosted provider absence contract proof",
+    "no new bounded H2 grant/request manifest after H1",
+    "any unsupported assumption about Node/Python on Edge",
+    "no approval of bounded RAM-only runtime session and private credential provisioning"
+  ],
+  "not_a_start_manifest": true,
+  "automatic_retry": false,
+  "M3_accepted": false,
+  "Android_AC_accepted": false,
+  "provider_budget_reference": {
+    "source": "https://www.digitalocean.com/pricing/droplets",
+    "checked_on": "2026-12-10",
+    "example_provider": "DigitalOcean",
+    "example_plan": "Basic Regular 2vCPU 4GiB 80GiB SSD",
+    "listed_compute_USD_per_month": 24,
+    "example_region_available": "SGP1",
+    "chosen_provider": null,
+    "chosen_region": null,
+    "purchase_approval": false,
+    "total_budget_approved": null,
+    "excluded_costs": [
+      "tax",
+      "domain",
+      "extra network/egress",
+      "other Supabase usage"
+    ],
+    "not_a_total_cost_guarantee": true
+  }
+}

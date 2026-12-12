@@ -1,0 +1,39 @@
+{
+  "kind": "NOURA_M3_SR2_OFFLINE_CONTRACT_V1",
+  "status": "PROPOSAL_OFFLINE_ONLY",
+  "planned_run_id": "f8019858-0f9f-4cc8-ac6b-55a002eb399e",
+  "frozen_scope_file": "docs/m3/PROGRESS_M3_SDK_READ_SCOPE_20261207.json",
+  "frozen_scope_sha256": "d28afd62c3ea0c5b9efc4ac91b673401a0fdcb7c9709f22f3e808c67c33feb14",
+  "schedule_sha256": "5c6e0b063345d88c9e9b988796a28fba10a00c7a8fd6dc03d139e9b5d95951ce",
+  "namespace_sha256": "bf80b04fe5af69f46665b8b42e3c005b032198cf0c05be54f30a2d3bc87beea6",
+  "actors": {
+    "A": {
+      "uid": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+      "email_alias": "hunganh@example.com"
+    },
+    "B": {
+      "uid": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+      "email_alias": "dev-b@example.test"
+    }
+  },
+  "budget": {
+    "total": 22,
+    "Auth": 6,
+    "context": 2,
+    "snapshot": 5,
+    "lookup": 5,
+    "admin_project": 2,
+    "admin_metadata": 2,
+    "mutation": 0,
+    "Storage": 0,
+    "refresh_retry": 0
+  },
+  "live_permitted": false,
+  "Auth_allowed": false,
+  "DEV_metadata_allowed": false,
+  "fixture_writes_allowed": false,
+  "Storage_allowed": false,
+  "Flutter_write_gate": false,
+  "live_operator_implemented": false,
+  "requires_new_owner_start": true
+}

@@ -1,0 +1,87 @@
+NOURA M3 — PRODUCT PRIORITY CHECKPOINT — 09/12/2026
+M3 PARTIAL. Target10/12 high risk. Core app deadline15/12 unchanged.
+
+WHAT CHANGED
+Stopped the unfinished deployment-tool slice at an offline safe checkpoint.
+Added product glue for local phase/metric preview -> canonical SDK command ->
+server preview -> explicit confirmation -> existing durable pending coordinator.
+Added default-closed app providers and a saved-snapshot M3 data source for Review.
+No framework, queue, retry engine or dependency added. Existing page and Flutter
+panels remain unchanged; server-confirm/save UI is NOT mounted in the app yet.
+
+Actual local flow verified: create phase -> select phase -> create/edit weight
+and waist using the same daily record ID/version -> second date -> exact delta.
+Synthetic gateway only for server behavior. Real file-backed SQLite FFI verifies
+pending is durable BEFORE execute and survives close/reopen after a lost reply;
+recovery is lookup only, no second execute. This does not prove Android durability
+or persistence/reopen of actual remote Progress data.
+Session/form replacement, same-owner new session, late A completion versus B,
+warning acknowledgments, double taps, cancellation and server-target mismatch
+are covered. Production gate stops context, key generation, store and dispatch.
+
+BLOCKER: KNOWN / UNKNOWN / MINIMUM NEXT OBSERVATION
+Latest live checkpoint is D1v07 RETRY1, stopped at BUCKET_PRE HTTP400. Consumed
+claim/run not replayed. No media SQL/bucket mutation occurred; POST audit stage0,
+bucket_present=false/media_enabled=false remains historical metadata only.
+Old body was discarded and cannot be recovered. HTTP400 does not identify a bad
+key or prove absence. Final MCP project error also lacks upstream status.
+The existing small error codec now has12tests including integration with the
+existing observer through a read-only adapter. The SAME response is parsed into
+bounded allowlisted HTTP/semantic codes; no second request or verdict promotion.
+Frozen transport rejection remains rejection. No live runner was changed/started.
+No new launcher, controller or parallel D1 package was built. The other two draft
+tool components (recorded outcome / MCP metadata) remain suspended/unreviewed.
+Smallest remote next step: one fixed-target GET bucket with this bounded error
+projection in a separately reviewed/authorized packet. No key entry is needed
+now. It is not permission for SQL/Storage, Auth or replay of the old20-slot run.
+
+REUSE / NO REDO
+Existing W1 recovery: scoped actual JWT/PostgREST evidence and approved retained
+state; old W16 ambiguity and skipped cases stay bounded in that report.
+Existing SR2v2: SR01–SR08 actual SDK read/lookup PASS,18SDK replies +4admin calls.
+Neither was rerun. Existing domain, controller, SDK, SQLite pending, private-photo
+UI/normalizer/transport code and earlier F1/P2 work were reused as inputs.
+
+CHECKS ACTUALLY RUN THIS SLICE
+- Focused product tests:23PASS (15submission/provider +8Review),0fail.
+- Bucket parser/adapter:12Python tests PASS, sockets/DNS blocked,0DEV.
+- dart format --output=none --set-exit-if-changed .:295files,0changed,exit0.
+- flutter analyze --no-pub:0issues,exit0.
+- flutter test --no-pub --concurrency=1 --reporter expanded:
+  1428PASS,25SKIP,0FAIL,exit0, one complete serial run (not stitched results).
+- Web build and final preservation/diff checks: exact final statuses/logs in
+  PROGRESS_M3_PRODUCT_PRIORITY_RESULTS_20261209.json.
+Earlier whole-suite1404PASS/25SKIP/1FAIL and isolated31PASS remain immutable;
+this serial run does not relabel the earlier failure. No timeout/source pin changed.
+Intermediate compile/provider-fixture/analyze issues are disclosed in author review;
+failed provider and analyze logs remain separate from final logs.
+
+FILES / HANDOFF
+New Dart: progress_draft_submission.dart, progress_submission_providers.dart,
+progress_review_projection.dart and two focused test files. Existing source not
+overwritten. New small bucket observer adapter +focused Python tests only; the
+existing draft codec bytes were preserved while tested.
+PROGRESS_M3_PRODUCT_DATA_HANDOFF_20261209.txt specifies the implemented M3 Review
+source and distinguishes approved rules from unfinalized M4 aggregation proposals.
+ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_TASK_20261209.txt +new16source pins are ready
+for OWNER MANUAL RELAY. Not automatically sent, implemented or accepted. Codex
+retains business/data/permission/integration/review; Antigravity handles Flutter UI.
+Only four mutable operational docs updated after raw-byte snapshots. Historical
+source pins/receipts/claims retained; no reset/stash/stage/commit/push.
+
+WHAT RUNS ON ANDROID / WHAT IS MISSING
+No new Android execution/acceptance evidence in this slice. No install/uninstall,
+device/account change, app data cleanup or runtime gate opening.
+Still missing: mount reviewed confirmation UI; approved app read/write composition;
+D1 media deployment/private empty bucket; live gateway/upload/view/delete path and
+native selection/recovery; exact APK save/reopen/compare; A allowed vs B/anon denied;
+TTL/no-store/deletion evidence per contract. Existing media provider remains null.
+Core phase/metric backend evidence already exists; D1 media SQL is the unexecuted
+deployment scope, not a reason to reapply the previously tested core schema.
+
+DELIVERY RISK
+Cannot honestly commit M3 acceptance by10/12 on current evidence. UI work can run
+offline in parallel through manual relay; remote bucket diagnosis, permitted media
+deployment/integration and Android privacy/durability testing are the critical path.
+No business rule/security weakening is proposed to meet the date.
+DEV/Auth/SQL/Storage/fixture/object/key entry this slice:0. Gates remain closed.

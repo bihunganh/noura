@@ -1,0 +1,57 @@
+{
+  "status": "OWNER_OFFLINE_BUILD_REVIEW_APPROVED",
+  "owner_statement": "Duyệt xây và review offline runner SDK đọc/lookup cùng harness Android, gồm build và kiểm APK theo kế hoạch. Giữ gate Flutter đóng, chưa chạy Auth, cài/chạy thiết bị, ghi fixture hay tạo Storage.",
+  "plan_file": "docs/m3/PROGRESS_M3_SDK_NATIVE_PLAN_20261207.json",
+  "plan_sha256": "60dcafbda2330eede3126eecf10d19abe2ce0e9383bf8ffb2776d9d89141fd8a",
+  "offline_runner_and_harness_build": true,
+  "offline_APK_build_inspect": true,
+  "auth_start": false,
+  "device_install_run": false,
+  "DEV_fixture_writes": false,
+  "storage": false,
+  "flutter_write_gate": false,
+  "allowed_existing_edits": [
+    "android/app/build.gradle.kts",
+    "docs/STATUS.md",
+    "docs/PLAN.md",
+    "docs/DECISIONS.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "new_runtime_paths": [
+    "test/runtime/progress_sdk_read_live_test.dart",
+    "test/runtime/support/progress_sdk_read_runner.dart",
+    "test/features/progress/progress_sdk_read_runner_test.dart",
+    "test/features/progress/progress_native_diag_test.dart",
+    "lib/dev/progress_native_diag.dart",
+    "lib/main_progress_native_diag.dart",
+    "android/app/src/progressDiag/",
+    "tools/progress_runtime/sdk_read*",
+    "tools/progress_runtime/progress_native*"
+  ],
+  "exact_new_build_files": [
+    "android/app/src/progressDiag/AndroidManifest.xml",
+    "android/app/src/progressDiag/kotlin/com/example/noura/ProgressDiagActivity.kt",
+    "docs/m3/PROGRESS_M3_NATIVE_OFFLINE_SCOPE_20261207.json",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_BUILD_APPROVAL_20261207.json",
+    "docs/m3/PROGRESS_M3_SDK_READ_SCOPE_20261207.json",
+    "lib/dev/progress_native_diag.dart",
+    "lib/main_progress_native_diag.dart",
+    "test/features/progress/progress_native_diag_test.dart",
+    "test/features/progress/progress_sdk_read_runner_test.dart",
+    "test/runtime/progress_sdk_read_live_test.dart",
+    "test/runtime/support/progress_sdk_read_runner.dart",
+    "tools/progress_runtime/README_SDK_NATIVE.md",
+    "tools/progress_runtime/progress_native_apk.py",
+    "tools/progress_runtime/sdk_read.READONLY.sql",
+    "tools/progress_runtime/sdk_read_offline_checks.py",
+    "tools/progress_runtime/sdk_read_runner.py",
+    "tools/progress_runtime/test_sdk_read_runner.py"
+  ],
+  "approved_input_delta": {
+    "file": "android/app/build.gradle.kts",
+    "before_sha256": "ae7a4cd7321d1121bfeb689d18535b7e4c5103e882e5aec96f9b769b205955a3",
+    "after_sha256": "16261bdaf945b8dea4cd4af1d34b1850c31a23b3ca455a8bd43ee51128fea0e6",
+    "reason": "Explicit Progress debug package/headless source set, mutually exclusive dev flags, release/listener fail-closed"
+  },
+  "not_an_auth_start_or_device_run": true
+}

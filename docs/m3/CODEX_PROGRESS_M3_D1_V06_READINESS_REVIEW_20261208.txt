@@ -1,0 +1,72 @@
+NOURA D1v06 — PASS_OFFLINE_AUTHOR_REVIEW / PENDING_OWNER_START — 08/12/2026
+
+Reviewer: Codex tác giả, không phải reviewer độc lập. Không live/native acceptance.
+Đối tượng:13source inputs +prepared package và runbook/manifest mới; frozen832
+pins,100external evidence files, old claims/receipts/grants không thay đổi.
+Package SHA256 379ee7db250c2dfdd8b6bbc7273ba6a50069ce14202d201cdb815f1b7ba79635
+Manifest SHA256 e3c96fd8f7b09a0ecaf41b639e741a982566d9fc72ad102822f226bdb96457a5
+
+1. PHÂN BIỆT QUYẾT ĐỊNH ĐÃ DUYỆT VÀ ĐỀ XUẤT
+Đã duyệt: chuẩn bị offline adapter/launcher/manifest để owner duyệt; giữ pins,
+claim/evidence, gate đóng, không key/DEV/Auth/SQL/fixture/Storage ở lượt này.
+Đã có quyết định PH01–PH08/gateway và migration proposals trước đây; không suy ra
+chúng cấp quyền start package mới. Replan15/12 không mở quyền runtime.
+Đề xuất đang chờ: D1v06 IDs mới, tối đa20request, credential/timing/failure policy
+và M2 idle đến hết POST. Template17fields false/null, actual grant chưa tồn tại.
+20 là cap cho approval mới được đề nghị, không tự gia hạn hoặc reset approval/
+claim cũ. RETRY2 giữ6MCPreads thực tế/0TLSsend/0mutation và partialPOST riêng.
+
+2. SOURCE / AUTHORITY / BUDGET
+VerifiedSources tái dùng static proof đã kiểm từ adapter offline frozen, chỉ
+add_expected tăng ràng buộc; không đổi callable frozen/hash cũ. Mỗi pass reread
+bytes/resolve, exact7inventories,Git2repo; không dựa mtime hay cache authority.
+Guard hiện1687files, cold21,33s và fresh1,17s trong lúc checks khác chạy; không SLA.
+Broker,audit_observation,observation_ready AST identical bản offline đã review.
+Wire chỉ bỏ hai offline-only fences synthetickey/injectedTLS, đổi2imports sang
+version mới; header,fixedhost/routes,one-shot,permit/binding/expiry,mutationguard,
+source/diagnostic/durable-outcome behavior không thay. Structural diff đã kiểm.
+Bridge chỉ đổi paths/grant/schema/context/prepare và parent-admission ở worker.
+Grant17fields bound exact package/manifest/target/IDs/credentialpolicy; oldgrant,
+templatefalse,scope mismatch,changedclaim/permit/HMAC/expired đều bị chặn.
+20slot arguments SHA/order/mutation/post flags và SQL/body khớp frozen Broker.
+Không routeAuth/object/fixture/key/elevation. Metadata sauREADY/BIND trong3slot
+đầu, không thêmrequest trướcconsole. Manual actual source review trướcslot4.
+Namespace stable34rows và config/capability baseline phải giữ nguyên trướcmutation.
+
+3. PRIVATE INPUT / LAUNCH / LIFECYCLE
+Mỗi input claim,consolelaunch,spawn,worker/controllerstart là exclusive; ghiintent
+trướcspawn, không retry khi helper/metadata/ACK mất. Không tái dùng oldclaim.
+Helper capture chỉ PID/start/executable; private child dùng console riêng, không
+redirect/tee/transcript. Safe child environment allowlist không provider variables.
+Worker kiểm signed launch/spawn/receipt +actualparentPID trướcgetpass, giữ kernel
+parenthandle. Không độc lập đo OS executable image của parent; không claimthêm.
+Key chỉ RAMworker; GetPassWarning/error/interrupt failclosed, không echo/rawerror.
+Parentdeath/expiry kết thúc ngay cả readerblocked. READY không providerproof.
+PS helper chỉ ASTparse +mockedspawn; chưa mở console GUI/nhập key thật.
+
+4. PERSISTENT CONTROLLER / FAILURE
+Normal flow cần process key-free giữ nguyên; coldsource trướcREADY, binaryframe
+4byteBE/max2MiB, strict actionfields. Không key/LOGIN/arbitraryroute; không tự MCP.
+REQUEST ->agent gọi exactMCP một lần ->ACCEPT sanitized receipt. HTTP vào fixed
+worker; phase diagnostics không rawkey/headers/error. Transient normalCLI denied.
+Controller EOF trướcintent có best-effort CLOSE; sauintent giữworker cho POST,
+không autoPOST/restart. Loss/expiry chỉ POST hợp lệ; unavailable không fullPASS.
+Durable outcome sealed trướcACK; verified localreadback, không replay hoặc clear
+rejection. Final assessment tách CLOSE/held-handleexit; missingreceipt không chứng
+minh nonapplication, không cleanup/SQL/bucketretry. Timeout/clock/TTL không đổi.
+
+5. BẰNG CHỨNG / KẾT LUẬN
+51v06tests PASS (37adapter gồm31inherited+6new,8launcher,6controller).
+51frozen channel-fix regressions PASS;31frozen private RETRY2 regressions PASS.
+Các suite có ca kế thừa trùng nhau, không gọi133case độc lập.
+Actual persistentcontroller +privateworker processes, realsourceverifier với
+MCP/TLS giả: HTTP2,934s (<RPC30s), POST/ownership guards và workerexit kiểm bằng
+fixtures. Khôngprovidertraffic. Five normalCLI actions denied và2defaultplanonly.
+Format290/0changed,analyze0issues,Flutter1405PASS/25conditionalSKIP,WebbuildPASS.
+Web còn warning CupertinoIconsfont hiện hữu; không sửa dependency trong scope.
+Giữ mọi log lỗi/draft trung gian; final suites0fail. Không independent review.
+Không finding P1/P2 chưa xử lý trong phạm vi offline vừa kiểm. Residual: GUI/input
+thật, Supabase permissions/currentmetadata/providerlatency, realD1 outcomes,
+Android/native/media và M3 acceptance chưa chứng minh. Start mới cần ownerduyệt.
+Không actualgrant/inputclaim/consoleintent/execpermit/root;0key/DEV/Auth/SQL/
+Storage/fixture/object. Tất cả Progress gates đóng; M3 PARTIAL.

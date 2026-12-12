@@ -1,0 +1,144 @@
+NOURA M3 — ANDROID CANDIDATE + QA REVIEW PACKAGE — 10/12/2026
+Status: OFFLINE_PREPARED / LIVE_QA_NOT_STARTABLE / M3 PARTIAL.
+This is a review package, not permission to activate, Auth, write fixtures or
+install/run a device. No R1/D2 replay or new infrastructure/tool installation.
+
+1. REUSED BASELINE / WORK DONE
+R1 receipt4c5938ad4edcdf34ce1db11199b344c15c0c626ac5c88a63fd76442a2571fb86
+records disabled schema6calls/19checks. It is historical reference, not fresh
+DEV admission. This offline slice made0DEV/Auth/Storage/device calls.
+Reuse existing phase/metrics, server confirmation/durable pending, native picker,
+JPEG encoder, direct SDK/photo journals, compare/deletion quarantine and M4 lease.
+Do not turn test-only loopback ports or diagnostic APK into live evidence.
+
+Four existing files changed, raw before bytes preserved externally:
+- lib/main_progress_candidate.dart: account-startup opt-in defaults false.
+  Valid DEV config can no longer initialize/restore/refresh Auth just because
+  a closed candidate was launched. Existing setup page reused, no Progress UI
+  layout change. No credential input is needed for the closed preparation stage.
+- test/features/progress/progress_candidate_bootstrap_test.dart: new valid-config
+  Android regression proves SDK singleton is not initialized while closed.
+- android/app/build.gradle.kts: candidate minSdk28 for ImageDecoder; other
+  variants retain their existing minSdk and identities.
+- android/app/src/progressCandidate/AndroidManifest.xml: explicit cleartext=false.
+All original Flutter write/native/read gates remain false, canCommit hardfalse.
+R1's21input pins, migration payload, receipts and old claims remain unchanged.
+
+New leaf packaging inspector: tools/progress_runtime/progress_candidate_apk.py,
+with8synthetic tests. Historical diagnostic inspector unchanged (it intentionally
+expects another package and no Internet). New inspector invokes only existing
+aapt2/JDK/apksigner, never adb/network/build. Checks package/version/launcher/
+API28+/backup/transfer5domains in each section/cleartext/debug/signature/cert/ABI
+and obvious credential-like asset names. It cannot prove compiled Dart flags,
+absence of all secrets, actual app behavior or Android acceptance.
+
+2. CANDIDATE IDENTITY / BUILD HOLD
+Target lib/main_progress_candidate.dart, debug only; explicit progressCandidate
+Gradle property. Package com.example.noura.progressm3candidate, versionCode5002,
+launcher com.example.noura.MainActivity. Candidate/workout/diagnostic/food flags
+are mutually exclusive. Never replace normal app or .workoutdev/.progressm3diag.
+Internet permission is expected for the eventual real SDK candidate; this is
+not the old no-Internet diagnostic APK. No broad gallery/camera/mic permission.
+Backup/transfer disabled, existing exclusions reused. No signing secret in APK.
+Account-startup define NOURA_PROGRESS_CANDIDATE_START_AUTH=false by default;
+setting it true is NOT allowed by this package and does not open Progress gates.
+
+No APK built: available RAM was about4.3GiB, Gradle's current8GiB heap plus4GiB
+metaspace exceed that envelope; owner editing-resource hold is still respected.
+No change to Gradle/system memory configuration, no restart/VM/emulator.
+Prepared build is CLOSED packaging only, not a functional QA artifact. A future
+live candidate must have reviewed wiring and NEW exact APK SHA; do not transfer
+PASS from a closed/older APK. APK/device/config/ABI bindings remain null.
+Proposed later build uses installed Gradle9.1/JDK/SDK only, cached dependencies,
+offline/no-daemon/one-worker; per-command smaller heap requires owner approval,
+no automatic heap increase/download/retry. --offline does not license missing
+wrapper/Flutter artifacts to download. Missing cache/tool =>STOP.
+Do not run integration_test listener.dart with current candidate flag: exact
+entry-point guard intentionally rejects it. No build-and-install shortcut.
+
+3. WIRING GAPS BEFORE ANY LIVE QA (CONCRETE, NOT A NEW FRAMEWORK)
+G1 candidate read: progressAndroidCandidateOverrides currently fixes read=false;
+  session source remains null. Future opt-in must be candidate-only/fixed DEV.
+G2 mutation: existing providers, gateway, draft/photo submission and SDK IO all
+  check progressWritesEnabled=false. Reuse existing ports with a reviewed scoped
+  policy; no global mutable override or forTesting bypass to DEV. Default normal
+  app stays closed. Preserve same-session/snapshot guards and durable intents.
+  canCommit belongs to local preparation; server confirmation uses submission.
+  isEnabled. Do not simply flip canCommit or allow local preview to save directly.
+G3 native: picker nativeGateOpen and JPEG gateOpen both hardfalse. Any future
+  opt-in must also check debug + exact candidate package; no channel argument
+  can open it and ordinary app native gates must stay false.
+G4 Auth/landing: normal startNouraApp initializes Auth and NouraApp router may
+  enter Today after sign-in, causing unrelated reads. Review candidate-only
+  Progress landing before claiming a bounded M3 request budget; preserve ordinary
+  router/deep-link/onboarding behavior. No direct bypass of Auth/profile checks.
+G5 backend: SDK runtime remains false; legacy media runtime must stay false.
+  Gate activation is a separate operational write, not R1 schema replay. Current
+  connection declares DatabaseReadOnly/MigrationsReadWrite: do not smuggle a
+  runtime toggle through DDL authority or upgrade permissions. Prepare a tiny
+  owner-operated SQL-editor activation/closure step later, after candidate review.
+G6 probes: app B hiding A's choice is not backend denial proof. Review bounded
+  real SDK B/anon/sign/upsert/copy/move probes, with actual user session/no service
+  key, before acceptance. No anonymous sign-in/new user: anon means no user JWT.
+  For lost ACK, use actual request then discard its ACK in a reviewed QA-only
+  boundary or an approved device network interruption; never return fake success,
+  proxy loopback to DEV, export bearers or change clock/TTL to make a test pass.
+
+Next approval requested is OFFLINE construction/review of G1-G4/G6 while keeping
+all opt-ins defaultfalse, then a bounded build when resource hold permits. It
+does not authorize live QA or G5 activation. No host/relay/worker/queue changes.
+
+4. FIXTURE AND RETENTION PROPOSAL (NEEDS OWNER APPROVAL BEFORE WRITES)
+Only approved M2 A/B identities, exact IDs from retained account manifest,
+freshly verified at start; no passwords/tokens in chat/logs. No new accounts.
+Dates derive from verified owner server calendar, not PC/emulator local day:
+phase[from=today-6,to=today], golden metrics/photos at both boundaries.
+Bind actual dates/timezone/preference before mutation; check all existing phase
+ranges and daily rows including tombstones. Conflict =>STOP, no restore/edit of
+historical fixtures or silent change of dates/account. All IDs new, generated
+once per explicit confirmation and journaled; never reuse W1/R0/R1 command IDs.
+Golden lane: A one phase,2daily metric rows (70/80 ->71/79),2JPEG photos on
+different dates. Edit second metric to71.5 then back71: same row ID, versions
+advance, delta+1kg/-1cm at final pair. Retain for M4 unless owner chooses cleanup.
+Allow existing preview/receipt retention; never purge ledgers to reset tests.
+Negative/adversarial lane separate from golden pair and separately authorized:
+quota day=today-5, unknown-writer day=today-4, upload-delete day=today-3,
+all inside new phase. Quota probe caps2seed slots +2concurrent reservations,
+one winner/one reject; requires a reviewed probe, not double-tapping one journal.
+At most1unknown-writer slot per adversarial case; it may remain pending forever.
+No automatic release, resend/rekey, provider cleanup or deletion of unknown data.
+Unexpected allow/signed capability =>STOP, no use/logging URL or automatic key
+rotation. Cleanup only new exact IDs with verified terminal results and explicit
+authority, never uninstall/clear app/data or delete historical/user photos.
+
+5. QA EVIDENCE RULES
+Machine-readable matrix lists each case/expected result as NOT_RUN. It is not
+a runner or live manifest. APK SHA/cert/config/ABI/device/server dates/fixtures/
+probe implementation/request caps/end-of-QA gate disposition are UNBOUND.
+Live start remains false until those are bound and separately reviewed/approved.
+Interactive SDK Auth refresh/reconnect/profile reads are not currently capped;
+do not invent a total HTTP budget from UI clicks. Disable/observe/bind background
+behavior in candidate before issuing a live request manifest. No retry loops.
+Installed gotrue2.27.2 signOut defaults local (verified source and current docs),
+not a global-logout assumption. Server session policies remain unverified;
+future Auth QA still requires M2 idle and accepted possible re-login impact.
+On the SAME final APK: phase boundaries, save/edit/reopen/deltas, exact JPEG
+preview,2dated ready photos/compare/restart, A/B/anon, RAM60s, duplicate/pending/
+lost ACK/session swap/late upload-delete, no completion without exact absence.
+Backend RLS probes must actually dispatch under B/no-user JWT; no UI-only PASS.
+M4 output same owner/range/revision; metric deltas and ready pair id/date/version,
+missing endpoint explicitly incomplete. No image bytes/URL/token in projection.
+Tests/localSQL/mocks/Web/packaging never mark an Android case PASS.
+
+6. VALIDATION / BOUNDARIES
+New bootstrap regression first caught setup-message overflow; shortened copy,
+retained failure log, no shared-widget/layout workaround or test suppression.
+Final focused Flutter24PASS; full Flutter1698PASS/25SKIP; analyze0issues;
+inspector8PASS on synthetic metadata only. No candidate APK/Gradle/runtime proof.
+Format/Web/final hashes are in the external final results when completed.
+Evidence root: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-android-candidate-qa-offline
+Self-review by Codex author; not independent backend/security review.
+No DEV/Auth/Storage/fixture/object/device calls; R1/D2 and receipt history intact.
+
+Reference: https://supabase.com/docs/reference/dart/auth-signout
+The locked local gotrue implementation, not an assumed SDK upgrade, was checked.

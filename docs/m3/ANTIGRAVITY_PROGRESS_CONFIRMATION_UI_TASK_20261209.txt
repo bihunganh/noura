@@ -1,0 +1,55 @@
+NOURA M3 — SERVER CONFIRMATION UI — OWNER MANUAL RELAY
+Status: READY_FOR_MANUAL_RELAY, not delivered or implemented.
+Workspace: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Check the accompanying PROGRESS_M3_CONFIRMATION_UI_SOURCE_PINS_20261209.json
+before editing. If mismatch or file already exists, stop and report; do not
+overwrite concurrent work or repin historical packages.
+
+ALLOWLIST: NEW FILES ONLY
+lib/features/progress/presentation/widgets/progress_confirmation_section.dart
+test/features/progress/progress_confirmation_section_test.dart
+docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.txt
+docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.receipt.json
+No changes to existing page/panels/providers/domain/SDK/pending/SQL/gates/docs.
+Codex owns app mounting/integration after review; no commit/stage/push/reset.
+
+USE THE EXISTING BUSINESS PORT, DO NOT REIMPLEMENT SAVE LOGIC
+Build a standalone ProgressConfirmationSection accepting ProgressController
+and ProgressDraftSubmission. The parent owns their lifecycle. Observe controller
+changes and clear stale presentation on replacement/session/form changes. Never
+dispose the injected controller/submission. No SDK/store/Auth in widget code.
+ProgressDraftSubmission.isEnabled=false: show controller.state.writeGateLabel,
+disable/omit server-preview/confirm/recovery actions. Do not bypass that gate or
+change state.canCommit (still false). Keep local preview visibly unsaved.
+When explicitly enabled in a future reviewed runtime/test injection, prepare()
+obtains an opaque PreparedProgressSubmission. Show its title/summary/warningCodes
+and require explicit confirmation plus exact warning acknowledgements. No auto
+confirm from entering a form, reload or rebuild. Cancel by confirm(ticket,
+userConfirmed:false,acknowledgedWarnings:[]) and discard ticket. A changed local
+form requires a new ticket. Never inspect proof/private fields or parse targets.
+confirm(ticket,userConfirmed:true,acknowledgedWarnings:...) saves through the
+existing coordinator. Applied result may be shown only while current; null or
+stale completion must not announce success. Exceptions show a bounded generic
+error, not raw backend/token/body text. Disable double taps while pending.
+After unknown response, show lookup-only recovery via reconcile(); never call
+execute again, make a new key, delete pending or say notFound means safe retry.
+Restoring UI actions after async account/session replacement must follow the
+same busy-ownership protections as the earlier F1/P2 review. Late finally from
+an old operation must not clear a new operation's busy state.
+
+REQUIRED FOCUSED WIDGET TESTS
+Closed gate (no callbacks/I/O); explicit prepare vs confirm/cancel; warnings;
+double tap; changed form; loading/empty/failure; same-controller rebind A->B and
+new session same owner; stale completion/old finally versus new busy operation;
+unknown response and lookup-only recovery; dispose/controller replacement.
+Use Completers and synthetic ports/real local SQLite as appropriate; no sleep,
+Auth/DEV/fixture writes, real photos/Storage, device install/run or gate override
+in production. Use existing loopback-only forTesting hook in host tests.
+
+CHECKS / REPORT
+Format only allowlisted Dart files. Run analyze --no-pub, focused widget tests
+and Progress tests. Preserve intermediate failures and report exactly what ran;
+do not infer Android, live persistence/RLS/TTL/delete or visual acceptance.
+Report file hashes, scope, logs, limitations and any non-allowlist changes seen.
+No live credentials or data. User manually returns report/receipt to Codex.

@@ -122,28 +122,27 @@ void main() {
     );
   });
 
-  testWidgets(
-    'nutrition destinations and remaining placeholders open correctly',
-    (tester) async {
-      await pumpNouraApp(tester);
+  testWidgets('nutrition, Progress and remaining destinations open correctly', (
+    tester,
+  ) async {
+    await pumpNouraApp(tester);
 
-      await tester.tap(find.text('Diary'));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('nutrition-diary-page')), findsOneWidget);
+    await tester.tap(find.text('Diary'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('nutrition-diary-page')), findsOneWidget);
 
-      await tester.tap(find.text('Progress'));
-      await tester.pumpAndSettle();
-      expect(find.text('Progress foundation ready'), findsOneWidget);
+    await tester.tap(find.text('Progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chưa kết nối nguồn tiến trình.'), findsOneWidget);
 
-      await tester.tap(find.text('Profile'));
-      await tester.pumpAndSettle();
-      expect(find.text('Profile foundation ready'), findsOneWidget);
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Profile foundation ready'), findsOneWidget);
 
-      await tester.tap(find.text('Today').last);
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
-    },
-  );
+    await tester.tap(find.text('Today').last);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
+  });
 
   testWidgets('tab body and selected indicator use the shared motion system', (
     tester,
@@ -229,7 +228,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
-    expect(find.text('Progress foundation ready'), findsOneWidget);
+    expect(find.text('Chưa kết nối nguồn tiến trình.'), findsOneWidget);
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
       3,

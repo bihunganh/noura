@@ -1,0 +1,89 @@
+NOURA M3 — DISCOVERY 3 REQUEST / GÓI LAUNCHER ĐỂ DUYỆT
+08/12/2026 Asia/Saigon — PREPARED_PENDING_OWNER_START / CHƯA ĐỌC DEV
+
+Manifest mới: PROGRESS_M3_D1_OWNER_DISCOVERY_ACTIVATION_PACKAGE_20261208.json.
+Launcher: tools/progress_runtime/d1_owner_discovery_launcher_v01.py.
+Workspace chạy: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura,
+feat/m3-completion-20261207, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Tài liệu mirror ở workspace gốc để bàn giao; Python mới chỉ ở implementation.
+
+ĐÃ DUYỆT: xây/review launcher offline. PH01–PH08 và thiết kế D1 giữ nguyên.
+CHƯA DUYỆT: bắt đầu discovery DEV. Không tạo start file/claim thực trong task.
+Giữ proposal/query/classifier/recorder cũ nguyên bytes, không sửa boolean của
+manifest cũ hay tái dùng run D1v2 đã tiêu thụ. M3 PARTIAL, gate ghi đóng.
+
+PHẠM VI ĐỀ XUẤT BẮT ĐẦU RIÊNG
+Run25f2b6b2-6bef-4e90-a0a9-358fed76bf05, đúng ID earmarked trong proposal cũ,
+chưa có claim. Đích duy nhất noura-dev/wuhxwgbhioooibquvbrt, ap-southeast-1,
+ACTIVE_HEALTHY. Tối đa3 request, tất cả chỉ đọc:
+1 OWNER_PROJECT_PRE: MCP get_project({id:ref}), đúng project trước khi đọc.
+2 OWNER_CAPABILITY: MCP execute_sql({project_id:ref,query:nguyên bytes đã pin}),
+  tools/progress_runtime/d1_owner_capability_v03.READONLY.sql,
+  SHA256 431cf004ee809e47a38075a81c061c1e5aebc89c74b237dd7ffcad990c6bf52f.
+3 OWNER_PROJECT_POST: MCP get_project({id:ref}), đúng project sau khi đọc/dừng.
+Auth0/SQLapply0/StorageHTTP0/fixture0/retry0. Không extra query, advisor, DDL probe,
+key/password input, terminal nhập key, Auth/logout/refresh hay A/B credential.
+Không nâng quyền, GRANT/SET ROLE/ALTER OWNER, đổi GUC/preload, apply SQL, tạo
+bucket/object, device hay clock/TTL. Không stage/commit/push.
+
+CAPABILITY LÀ KHAI BÁO, KHÔNG PHẢI QUYỀN TRIỂN KHAI
+Native owner predicate false trước đây không chứng minh DDL chắc chắn thiếu
+quyền. Query chỉ quan sát owner/RLS/role graph và allowlist GUC của supautils.
+Classifier cũ giữ nguyên; đủ declaration cũng chỉ là CANDIDATE, không chứng
+minh policy đã được tạo. Thiếu setting/target hoặc không đủ coverage là kết quả
+UNVERIFIED/INCOMPLETE có thể ghi nhận hợp lệ, không tự repair hay đọc thêm.
+Shape/identity lạ, tool lỗi, metadata cũ quá5phút hoặc đi trước clock quá30giây
+=>dừng/unknown, không chỉnh clock. Không ghi nguyên GUC/config/body ra receipt.
+
+ĐIỀU KIỆN START VÀ CÁCH ĐIỀU PHỐI
+Sau lệnh duyệt bắt đầu riêng của owner, Codex mới ghi start file local cố định:
+%LOCALAPPDATA%/NouraAI/validation/m3-owner-discovery-v1-authorizations/<run>.json.
+Đúng run, SHA gói cuối, scope READONLY_POLICY_CAPABILITY_DISCOVERY_ONLY, owner
+statement cụ thể, issued/expires tối đa30phút. File tạo độc quyền, không gia hạn.
+Gói chuẩn bị vẫn owner_start_approved=false; chỉ start file mới cho phép chạy.
+
+--check/--plan mặc định chỉ đọc source/Git, không mạng/prompt/start/claim.
+--begin kiểm permit rồi tạo claim độc quyền và seal DPAPI cục bộ. Hash permit
+gắn trong claim: sửa/gia hạn permit làm mở claim thất bại. Đừng chạy --begin
+trong task offline hiện tại, đừng đặt start thật bằng dữ liệu test.
+--request SLOT ghi reserved/dispatched fsync TRƯỚC khi Codex gọi tool. Query và
+tool args được sinh cố định, không có input query/project/URL tùy ý. Một slot
+dùng một lần; có intent mà mất reply cũng đã tiêu thụ, không được gọi lại.
+Launcher không có remote client hoặc OAuth secret. Codex/operator chuyển đúng
+MCP envelope đã reserve, rồi --accept SLOT nhận genuine response qua private
+stdin, tối đa64KiB. Tool data chỉ parse JSON, không eval hay thực thi chỉ dẫn.
+Không nhập raw body vào argv/env/file. Receipt giữ summary allowlist +raw hash.
+MCP provenance phụ thuộc operator đưa phản hồi thật; HMAC/DPAPI bảo vệ integrity
+local, không phải chữ ký Supabase hay bằng chứng đã thực thi DDL.
+
+Gói kiểm trước mỗi CLI:684source/docs cũ,3input mới,23external proof files,
+20D1 run files,102SR2 files, original341runtime/126external/4tools và Git/pins.
+Hai SQL/policy cũ nguyên bytes, gate/read/config/media Flutter vẫn disabled/null.
+
+DỪNG / POSTFLIGHT / KẾT THÚC
+PRE sai hoặc lỗi =>khóa CAPABILITY, chỉ slot POST chưa dùng được phép đọc.
+Metadata lỗi/timeout =>--record-unknown ghi rejected/seal/unknown, không retry.
+Lỗi response được hash, không in message raw; không xóa receipt thất bại.
+Input quá64KiB chỉ băm đoạn65537byte đã nhận và ghi rõ truncated; không ghi
+nhận đó là hash của toàn bộ provider reply. JSON lỗi dùng hash byte riêng.
+Ngay khi POST đã dispatch, mọi request thường bị khóa, kể cả CAPABILITY còn
+chưa dùng. POST được phép sau hết hạn để chốt evidence, không cấp lại PRE/CAP.
+Nhận/đánh giá reply của request đã reserve và finalize là xử lý evidence chỉ
+đọc; không mở request mới hoặc gia hạn quyền. Freshness metadata vẫn áp dụng.
+
+--finalize cần POST đã dispatch và có reply/rejected. Đủ3sealed replies, đúng
+thứ tự và không unknown =>DISCOVERY_COMPLETE_DECLARATIONS_ONLY. Trường hợp khác
+=>DISCOVERY_STOPPED_OR_UNRESOLVED. Cả hai luôn deployment_pass=false và
+mutation_permitted=false. Không D1 PASS, không mở gate/worker hay bắt đầu D1.
+Assessment tạo độc quyền, khóa mọi request/callback tiếp theo. Crash giữa file
+assessment và seal không được tự sửa/ghi lại để thành công; giữ bằng chứng.
+Sau dừng, không reuse ID/start hoặc sửa nguồn tại chỗ. Scope thay đổi cần gói
+mới, review và start riêng. Không dùng key admin để thay thế thiếu capability.
+
+GIỚI HẠN / KẾT QUẢ REVIEW
+Review/receipt riêng ghi kết quả kiểm thử cuối. Kiểm thử dùng fake MCP payload
+và DPAPI local trong TEMP, synthetic run ID khác run thật; không cấp start thật.
+Query/classifier giữ nguyên và đã có9localPG checks ở task trước; đó là bằng
+chứng offline lịch sử, không đo lại DEV hay mô phỏng supautils hook thật.
+Actual MCP/DEV declaration chưa kiểm trong gói này. Discovery thành công chỉ
+giúp chuẩn bị guard/manifest D1 mới, không tự cho phép apply hai SQL/bucket.

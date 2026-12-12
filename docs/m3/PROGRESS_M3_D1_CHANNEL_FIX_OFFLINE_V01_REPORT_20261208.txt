@@ -1,0 +1,75 @@
+NOURA M3 — BẢN SỬA KÊNH D1 OFFLINE V01 — 08/12/2026
+Kết quả: PASS_OFFLINE_AUTHOR_REVIEW. Chưa là gói live hay nghiệm thu M3.
+
+Đã sửa
+1.Source proof: full validator RETRY2 frozen chạy nguyên bản một lần trước READY/
+ listener. Giữ kết quả cấu trúc tĩnh trong RAM; mỗi pass vẫn đọc/SHA256 và resolve
+ lại toàn bộ dependency, exact file inventories, Git branch/HEAD/index. Không dùng
+ mtime/size để cache hash; không cache grant/session/claim/HMAC/expiry. Đối chiếu
+ đầu/cuối bootstrap bắt thay đổi cạnh tranh; dữ liệu plan trả deepcopy đã xác minh
+ để chặn race do parse lại file sau verification. Plan luôn false/disabled.
+2.Giảm quét trùng: HTTP worker kiểm authority mới khi nhận control, fullsource một
+ lần trước TLS +fresh dynamic binding; sau HTTP kiểm fullsource +binding trước khi
+ lưu outcome. Không còn3full scans nối tiếp trước TLS. Public require_binding vẫn
+ fullsource+authority. Mutation gates/SQL/bucketbody/20slots/timing giữ nguyên.
+3.Chẩn đoán phase/code/elapsed allowlist cho SOURCE,CONNECT,FRAME,BINDING,TRANSPORT,
+ OUTCOME,CLOSE. Tách connect timeout với read timeout; không lưu exception strings,
+ raw headers/key/arguments. Chỉ control xác thực nhận diagnostic; flags quyềnfalse.
+4.Worker ghi sanitized,claim/request/nonce-bound,HMAC-sealed outcome trước ACK.
+ Mất ACK chỉ đọc packet local rồi kiểm lại source/binding/expiry/codec cũ; không
+ gửi request lần2. Packet sai/thiếu hoặc đã có rejection thì không tự xóa/reset.
+
+Bằng chứng cuối
+- Ca real Windows process/RPC với validator mới đầy đủ, fake keys/fake HTTPS:
+ roundtrip3,2833s, giữ RPC timeout30s. Guard1668files,7inventories,2Git repos.
+ Cold bootstrap10,7865s chạy trước listener/READY. Đây là phép đo cục bộ dưới tải
+ tại lúc chạy, không là SLA Internet/DEV hay bằng chứng key/provider hợp lệ.
+-51test bản sửa PASS:31guard kế thừa +20case bổ sung. Bao gồm same-size/same-mtime
+ source tamper, thêm/xóa file inventory, Git index drift, thay đổi cạnh tranh trong
+ bootstrap, cấm source writes/delete, codec redaction, connect/read timeout, key/
+ root/live-entry fences, mất ACK, packet sai, unknown không replay, parse-race plan,
+ full verifier qua RPC và POST đang xếp hàng rồi CLOSE trong thời hạn30s cũ.
+-31test frozen RETRY2 PASS nguyên bản; không xóa/sửa test cũ để đạt kết quả.
+- dart --suppress-analytics format --output=none --set-exit-if-changed .:
+ 290files/0changed; flutter analyze --no-pub:0issues; flutter test --no-pub
+ --reporter expanded:1405PASS/25SKIP; flutter build web --no-pub:PASS.
+ Các lệnh Flutter có --suppress-analytics --no-version-check như log; Flutter
+ sources/dependencies/toolchain không đổi trong toàn bộ lượt xây/review.
+- git diff --check PASS; Broker class và7authority functions giữ AST parity;
+ SQL hashes/slots/budget/body/timing giống RETRY2. Không chỉnh clock/TTL/gate.
+
+Lỗi trung gian được giữ lại
+Bootstrap từng từ chối cache.pyc tạm và chuỗi Git serialize của Windows. Đã sửa
+adapter I/O: tắt bytecode writes có scope và whitelist đúng3lệnh Git, không mở quyền
+ghi. Vòng review từng49PASS/1FAIL do mốc đồng bộ fixture10s trước TLS khi chạy cùng
+Flutter. Log fail166,720s còn nguyên; sửa mốc fixture25s trong giới hạn RPC30s,
+đồng thời bỏ rõ các full scans trước TLS. Bộ cuối51PASS/0FAIL. Mọi draft chưa duyệt
+của gói mới được giữ trong evidence; không repin gói/claim/receipt lịch sử.
+
+Bảo toàn và file thay đổi
+819pins cũ +100file evidence ngoài repo nguyên SHA, gồm claim/grant/permit và48run/
+6inputfiles RETRY2. Handoff HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, đúng2nhánh,
+index rỗng. Không stage/commit/push/restore hoặc can thiệp checkout gốc.
+Thêm7file Python riêng: source-pass compiler,phase codec,3adapter copies,2test files;
+contract/package/report/results/review/receipt mới. Chỉ cập nhật4tài liệu rolling:
+STATUS,PLAN,DECISIONS,AI_PROJECT_BOARD. Runner/SQL/Flutter và pins lịch sử giữ nguyên.
+Các draft nguồn của công việc mới chưa từng cấp grant/live authority.
+
+Hàng rào và giới hạn
+CLI mới chỉ plan/check; không live HTTP/key input entrypoint. Temp root phải đúng
+SYNTHETIC; Wire chỉ nhận fake key constants và injected fake constructor/loopback.
+Test processes chặn hosted DNS/connect/datagrams, không đọc clipboard/private
+console/provider key. Không tạo grant/claim/permit tại planned live roots. Toàn bộ
+synthetic children đã join/cleanup.0DEV/Auth/SQL/Storage/fixture/object, gate đóng.
+Static proof compiler dành cho pure frozen validator tin cậy, không phải Python
+sandbox hay snapshot filesystem atomic. Bootstrap dự kiến đơn luồng trước listener.
+Cold/warm và tải máy có thể biến thiên; timeout vẫn có thể xảy ra và phải fail closed.
+Durable observation là local sealed file, chưa chứng minh native crash/power-loss.
+Review của tác giả trong chat, không độc lập. M3PARTIAL, không product/native/DEV pass.
+
+Bước tiếp theo
+Chuẩn bị adapter vận hành/launcher và manifest riêng từ code đã review nếu owner
+chọn bước đó; thêm target/metadata/preflight/one-shot authority cụ thể trước live.
+Không dùng gói offline này để nhập key, chạy lại RETRY2, dùng claim cũ, apply SQL
+hay tạo Storage. Không có quyền live mới phát sinh từ report/receipt.
+Chi tiết review: CODEX_PROGRESS_M3_D1_CHANNEL_FIX_OFFLINE_V01_REVIEW_20261208.txt.

@@ -1,0 +1,184 @@
+{
+  "Flutter_write_gate": false,
+  "Git": [
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/m3-completion-20261207",
+      "diff_check": 0,
+      "index_empty": true,
+      "path": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura"
+    },
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/ai-workflow-v2",
+      "diff_check": 0,
+      "index_empty": true,
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified"
+    }
+  ],
+  "M3": "PARTIAL",
+  "Progress_gates": "CLOSED",
+  "accepted_D1_reply_count": 2,
+  "actual_HTTPS_responses": 3,
+  "actual_MCP_returned": 5,
+  "actual_mutations": {
+    "Auth_AB": 0,
+    "SQL_apply": 0,
+    "bucket_create": 0,
+    "fixture": 0,
+    "gate_activation": 0,
+    "objects": 0,
+    "privilege_elevation": 0
+  },
+  "actual_total_requests": 8,
+  "already_recorded_connection_setup_metadata_reads_outside_D1": 1,
+  "assessment_sha256": "6d39fe1f52929f6cab3aaf6db2d5df0a2c5a009e62ae73009d58031781c37f23",
+  "assessment_status": "D1_STOPPED_OR_UNRESOLVED",
+  "binding_review_sha256": "df92cc0f5b81805f711b0bd4e6e93b83c8d43b622d8ebb75591c84240f71ec4c",
+  "bound_MCP_server": "supabase_noura_scoped",
+  "console_cache_side_effect": {
+    "first_cleanup_identity_check_failed_before_mutation_due_DateTime_coercion": true,
+    "frozen_launcher_not_changed": true,
+    "no_recursive_delete": true,
+    "offline_hypothesis": "Reviewed safe_environment omitted SystemDrive; Windows launch created literal %SystemDrive% cache path before private reader; offline fix needs a new version.",
+    "owned_console_closed_after_private_worker_exit": true,
+    "preserved_outside_workspace": [
+      {
+        "before_private_reader": true,
+        "created_at_UTC": "2026-12-09T04:48:32.9399715Z",
+        "last_write_UTC": "2026-12-09T04:48:32.9399715Z",
+        "preserved_at": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-v06-start-admission\\console-cache-quarantine\\cversions.2.db",
+        "sha256": "de800ec458c404e412158787a7bc6660fe54a2bc3b6903b31d07a661325056f0",
+        "source": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\%SystemDrive%\\ProgramData\\Microsoft\\Windows\\Caches\\cversions.2.db"
+      },
+      {
+        "before_private_reader": true,
+        "created_at_UTC": "2026-12-09T04:48:32.9493406Z",
+        "last_write_UTC": "2026-12-09T04:48:32.9493406Z",
+        "preserved_at": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-v06-start-admission\\console-cache-quarantine\\{6AF0698E-D558-4F6E-9B3C-3716689AF493}.2.ver0x0000000000000001.db",
+        "sha256": "f8c44c22dd6df252e2ade2ec1258b2696e5fe75d77704f43a660c21a6b7603fe",
+        "source": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\%SystemDrive%\\ProgramData\\Microsoft\\Windows\\Caches\\{6AF0698E-D558-4F6E-9B3C-3716689AF493}.2.ver0x0000000000000001.db"
+      },
+      {
+        "before_private_reader": true,
+        "created_at_UTC": "2026-12-09T04:48:32.9430227Z",
+        "last_write_UTC": "2026-12-09T04:48:32.9430227Z",
+        "preserved_at": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-v06-start-admission\\console-cache-quarantine\\{DDF571F2-BE98-426D-8288-1A9A39C3FDA2}.2.ver0x0000000000000001.db",
+        "sha256": "625c0a819692e275b77c4c75d223155bce311cc79392b993524b14784e8501c6",
+        "source": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\%SystemDrive%\\ProgramData\\Microsoft\\Windows\\Caches\\{DDF571F2-BE98-426D-8288-1A9A39C3FDA2}.2.ver0x0000000000000001.db"
+      }
+    ],
+    "unexpected_file_count": 3,
+    "workspace_literal_path": "%SystemDrive%/ProgramData/Microsoft/Windows/Caches"
+  },
+  "controller_assessment_finalized": true,
+  "date": "2026-12-09",
+  "historical_preservation": {
+    "external_evidence_files": 100,
+    "mismatch": 0,
+    "prepared_D1v06_outputs": 17,
+    "prepared_evidence_files": 25,
+    "source_pins": 832
+  },
+  "input_id": "c21a3a00-dc39-48ef-91c4-c5dbe6d52633",
+  "kind": "NOURA_D1V06_LIVE_SANITIZED_RESULT",
+  "local_recorder_issue": "AUDIT_POST raw MCP result550879JSONchars exceeded direct tool-code delivery; same stored response transferred in RAM chunks and recorded; no SQL replay",
+  "manifest_sha256": "e3c96fd8f7b09a0ecaf41b639e741a982566d9fc72ad102822f226bdb96457a5",
+  "new_Flutter_tests_run": false,
+  "next_step_proposed": "Offline new preflight/recorder package compatible with read-only MCP role, preserve namespace semantics/privacy/guards; review and new owner start required. Do not elevate token/grant helper EXECUTE or change frozen SQL/manifest/claims. New launcher version must also cover SystemDrive environment and actual GUI filesystem side effects.",
+  "not_run_count": 12,
+  "not_run_slots": [
+    "AUDIT_PRE",
+    "REST_CONFIG_PRE",
+    "STORAGE_CONFIG_PRE",
+    "BUCKET_PRE",
+    "NAMESPACE_READY",
+    "AUDIT_READY",
+    "APPLY_DENY",
+    "AUDIT_DENY",
+    "APPLY_RPC",
+    "AUDIT_RPC",
+    "BUCKET_CREATE",
+    "BUCKET_VERIFY"
+  ],
+  "observed_at": "2026-12-09T04:58:42.559089+00:00",
+  "package_sha256": "379ee7db250c2dfdd8b6bbc7273ba6a50069ce14202d201cdb815f1b7ba79635",
+  "postflight": {
+    "AUDIT_POST": "REMOTE_RETURNED_CATALOG_METADATA_BUT_D1_RECORDER_REJECTED",
+    "HTTPS": {
+      "BUCKET_POST": {
+        "evaluation": "TRANSPORT_REJECTED",
+        "outcome_sha256": "e352d50030d29a6a70683c5428b7fc84ec9a8a25be85d7299470aca8792ef6d5",
+        "response_received": true,
+        "status": 400,
+        "transport_diagnostic_code": "HTTP_STATUS_UNEXPECTED"
+      },
+      "REST_CONFIG_POST": {
+        "evaluation": "NO_PRE_BASELINE",
+        "outcome_sha256": "fad4d54f1609ac74d21c3feb81b61ad29f762fd6d8e29ea7c8542598974fa4e6",
+        "response_received": true,
+        "status": 200,
+        "transport_diagnostic_code": "ACCEPTED"
+      },
+      "STORAGE_CONFIG_POST": {
+        "evaluation": "NO_PRE_BASELINE",
+        "outcome_sha256": "1e4616e5d306ecbbe944ee62e46bcc884541914e6f628ead20f98c97f93f5ffa",
+        "response_received": true,
+        "status": 200,
+        "transport_diagnostic_code": "ACCEPTED"
+      }
+    },
+    "NAMESPACE_POST": "SQLSTATE42501_PHASE_JSON_PERMISSION_DENIED",
+    "config_PRE_POST_parity": "UNCONFIRMED_NO_PRE_BASELINE",
+    "namespace_34_row_parity": "UNCONFIRMED",
+    "project_status": "ACTIVE_HEALTHY",
+    "sanitized_audit_observation": {
+      "artifact_rows": null,
+      "client_role_graph_safe": true,
+      "current_user": "supabase_read_only_user",
+      "deny_policy_count": 0,
+      "does_not_establish_postflight_pass": true,
+      "enabled_rows": null,
+      "kind": "D1V06_SANITIZED_AUDIT_POST_OBSERVATION_NOT_ACCEPTED_RECEIPT",
+      "media_function_count": 0,
+      "media_relation_count": 0,
+      "media_schema_count": 0,
+      "no_PRE_audit_baseline": true,
+      "object_counts": {},
+      "observed_at": "2026-12-09T04:53:38.992083+00:00",
+      "policy_owner_ok": false,
+      "runtime_rows": null,
+      "session_user": "supabase_read_only_user",
+      "storage_rls": true,
+      "visible_target_buckets": []
+    },
+    "status": "PARTIAL_NOT_PASS"
+  },
+  "private_worker_exit_code": 0,
+  "provider_keys_not_retained": true,
+  "recorded_HTTPS_error_label_not_literal_missing_outcome": true,
+  "remote_retries": 0,
+  "request_cap": 20,
+  "reserved_count": 8,
+  "reserved_slots": [
+    "PROJECT_PRE",
+    "NAMESPACE_PRE",
+    "AUDIT_POST",
+    "NAMESPACE_POST",
+    "REST_CONFIG_POST",
+    "STORAGE_CONFIG_POST",
+    "BUCKET_POST",
+    "PROJECT_POST"
+  ],
+  "run_id": "6307c157-7329-48c7-9102-4b720d6dcac0",
+  "status": "STOPPED_AT_NAMESPACE_PRE_PERMISSION_DENIED_POSTFLIGHT_PARTIAL",
+  "stop_diagnostic": {
+    "SQLSTATE": "42501",
+    "code": "PERMISSION_DENIED_FOR_FUNCTION",
+    "function": "phase_json",
+    "observed_MCP_current_user": "supabase_read_only_user"
+  },
+  "stop_slot": "NAMESPACE_PRE",
+  "timezone": "Asia/Saigon",
+  "worker_close": "OWNED_WORKER_EXIT_OBSERVED"
+}

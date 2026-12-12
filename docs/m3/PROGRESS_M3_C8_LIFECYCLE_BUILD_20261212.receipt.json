@@ -1,0 +1,151 @@
+{
+  "status": "PARTIAL_C8_BUILT_PENDING_EXACT_APK_RUNTIME_APPROVAL",
+  "date": "2026-12-12",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "authority": "Remaining local preparation and expanded QA already authorized. New exact APK runtime approval is still required by the owner artifact binding.",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c8-lifecycle-build\\noura-progress-C8-5002-x86_64.apk",
+    "apk_sha256": "1b3245df616298272e304d1196161d57783bdeb73eded143b486b1f338e5a235",
+    "size_bytes": 132243934,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c8-lifecycle-build\\source.json",
+  "source_receipt_sha256": "266717b4168921828c8978e7d354b5dfd4a30508e5bcccd02e526d1feba5de5b",
+  "source_inputs": 117,
+  "source_rechecked_after_build": true,
+  "C7_apk_preserved": true,
+  "build_helper": "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C8_20261212\\prepare_c8.py",
+  "build_helper_sha256": "6c1fe210f1b0c743c17d2645a34f3bc0b0681975c9dea2a4a34d8b9fcd6cc954",
+  "build_method": "One cached Gradle9.1 offline/native/debug/x86_64 build, one worker; original reviewed command template and same C7 define fingerprints. No install/run.",
+  "config_validation": "Exactly2 approved public frontend fields, expected DEV origin, publishable shape and exact C7 define hashes checked privately. No value logged; get_project0.",
+  "candidate_opt_ins": {
+    "START_AUTH": true,
+    "READ": true,
+    "WRITE": true,
+    "NATIVE": true,
+    "QA_PROBES": true,
+    "QA_LAUNCHER": true,
+    "WAIT_FOR_ISSUE": true
+  },
+  "source_changes": [
+    "lib/features/progress/application/progress_media_providers.dart",
+    "lib/features/progress/application/progress_private_media_controller.dart"
+  ],
+  "new_tests": [
+    "test/features/progress/progress_media_lifecycle_test.dart"
+  ],
+  "change": "Provider-owned OS lifecycle observer: only resumed foreground. Media epoch/binding invalidated and held buffers revoked on transitions; viewer owns decoded-cache eviction. Background cannot start a read; pre-suspension replies cannot publish after resume/new scope. Resume explicit-only. Auth/drafts/native preview/journals/TTL preserved; no global cache clear or secure RAM-erasure claim.",
+  "tests": {
+    "focused_pass": 8,
+    "full_flutter_pass": 1797,
+    "skipped": 25,
+    "failed": 0,
+    "analyze": "PASS",
+    "web": "PASS_EXISTING_FONT_ADVISORY",
+    "source_format": "335_FILES_0_CHANGED",
+    "root_format": "FAIL_EXISTING_GENERATED_WINDOWS_PATH",
+    "commands": [
+      {
+        "name": "format-root",
+        "argv": [
+          "C:\\flutter\\bin\\dart.bat",
+          "format",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit": 1
+      },
+      {
+        "name": "format-source",
+        "argv": [
+          "C:\\flutter\\bin\\dart.bat",
+          "format",
+          "--set-exit-if-changed",
+          "lib",
+          "test"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "analyze",
+        "argv": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "tests",
+        "argv": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "test",
+          "--no-pub",
+          "--concurrency=2"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "web",
+        "argv": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit": 0
+      }
+    ],
+    "initial_attempts": "New focused cache test awaited decoder in fakeAsync; corrected to runAsync,8finalPASS. First analyze found1unnecessary_import, removed before full final clean sequence."
+  },
+  "QA_source": "docs/m3/PROGRESS_M3_C7_RUNTIME_20261211.receipt.json",
+  "runtime_plan": "docs/m3/PROGRESS_M3_C8_LIFECYCLE_PLAN_20261212.md",
+  "runtime_status": "C8_NOT_INSTALLED_OR_RUN; Pixel_7 retains C7. C7 Android lifecycle failure is not relabeled PASS from C8 local tests.",
+  "gates": {
+    "sdk": false,
+    "legacy": false
+  },
+  "retention": "29Nov and07Dec readyv3 retained;11Dec deletedv5; metric71/79v3 and exact recovered old receipt retained; journals0 at C7 window end.",
+  "extra_infrastructure_cost_vnd": 0,
+  "get_project_calls": 0,
+  "backend_change": false,
+  "dependency_or_tool_upgrade": false,
+  "limitations": [
+    "M3 remains PARTIAL; same-APK Android lifecycle/timed test is pending.",
+    "Full18cases, advanced Storage negatives/race/quota/in-flight session replacement/offline-write and M4 integration are not accepted by this build.",
+    "Root formatter has an existing generated long Windows path failure; source format/analyze/tests/web pass."
+  ],
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c8-lifecycle-build",
+  "evidence_sha256": {
+    "apk.json": "37777d756df93e0a2e9b6402d29c1048f96dc2d328e6670ca3834b207b6be5d5",
+    "gradle.log": "55355e2b01813e1535a0b3e3711ea00413dc4b60fd09394f680122f5d9d56895",
+    "noura-progress-C8-5002-x86_64.apk": "1b3245df616298272e304d1196161d57783bdeb73eded143b486b1f338e5a235",
+    "source.json": "266717b4168921828c8978e7d354b5dfd4a30508e5bcccd02e526d1feba5de5b"
+  }
+}

@@ -1,0 +1,79 @@
+NOURA M3 — AUTHOR REVIEW: MEDIA PRODUCT INTEGRATION — 09/12/2026
+Author review + actual local checks. No independent reviewer/sub-agent used.
+M3 PARTIAL. No DEV/SQL/Storage/Auth/device start or runtime gate authority.
+
+DELIVERED PRODUCT WORK
+1. Owned Android SDK media composition, using existing credential/grant/read
+   implementations. No native/SDK request at construction; factory rejects Web/
+   desktop before constructing native transports. Dispose cancels grant and read.
+2. Durable backend reservation/processing/dispatch claim and intent-bound publish
+   SQL, plus actual server transport for these RPCs and immutable Storage write/
+   readback. No in-memory replacement for the durable pre-dispatch requirement.
+3. App comparison binding: same tracked owner/session/snapshot, exact photo dates,
+   metric comparison and M3 Review selection. ProgressPage adds only an import and
+   provider watch; existing widgets/layout/style are not rewritten.
+
+SECURITY / DATA REVIEW
+- Backend job table RLS, direct service DML revoked, new service-only wrappers,
+  empty search_path, explicit role/runtime/live actor checks. No existing RLS/
+  function definition or PUBLIC/client grant changed. This SQL is outside D1.
+- Owner advisory serialization + row locks protect quota and single dispatch.
+  Identical reservation does not renew15minutes. Unknown/expired/failed without
+  physical-absence evidence keeps its slot. No automatic job/object deletion.
+- Actor expiry after waits and after intent write rejects/rolls back. A committed
+  intent cannot re-grant dispatch even from a replacement factory/process client.
+- Immutable POST x-upsert=false and fixed UUID path; no raw originals, filename,
+  URL or client key in server output. Actual pinned normalizer produces JPEG;
+  server port adds size/hash/dimension/metadata-framing checks and full readback.
+- A verified readback witness is opaque, short-lived, issuer-bound and single-use.
+  New job publisher requires the exact committed intent before calling unchanged
+  publisher. Lost upload/publish reply is unknown, never automatic retry or cleanup.
+  Explicit new readback can reconcile idempotent same-descriptor publication.
+- Job ports require an existing trusted verifier result; they are NOT a public
+  Auth endpoint. No user_metadata authorization or frontend server key. Actual
+  HTTP host must perform verifier/rate/total-request-budget/normalizer-build checks.
+- Comparison binding never fetches/saves. New metric/form intent wins over old
+  image completion. New or same-owner session invalidates old provenance. Disposal
+  releases only listeners; caller controllers remain owned by existing host.
+
+ISSUES FOUND / FIXED / RETAINED
+- First Node suite22cases had3failures: strict publication parser rejected the
+  digit-bearing content_sha256 key; public async wrapper could throw synchronously.
+  Fixed these, retained first log; later27case and133case batches are distinct.
+- Analyze initially found one missing brace in the new runtime test, fixed.
+- First added SQL post-write-expiry case did not receive expected42501. The old
+  output did not establish which early branch returned; no claim of SQL bypass.
+  Rebuilt synthetic test to compute expiry on DB within the statement, prove the
+  delay trigger active, wait naturally3seconds and assert rollback. No host clock,
+  actual token/session TTL or existing pinned timeout changed.
+- New comparison test initially used an untyped ValueNotifier; compile failed,
+  fixed the fixture type, retained log. Missing braces fixed in new source.
+- Review caught late photo completion overwriting a newer metric/date/form. Added
+  selection-start state/binding ownership and two regressions; do not discard a
+  form confirmation or auto-load a new pair.
+- An integration full batch started before those race fixes finished. It observed
+  the2new failures and was canceled after preserving log; ONLY the exact owned
+  test shell/child tree was stopped. It is NOT PASS or a completed batch. Source
+  was then frozen (final-test-source-baseline.json) for a separate complete run.
+  Final full statuses are in RESULTS, never stitched from focused runs.
+
+SOURCE TRANSITION / HANDOFF
+Historical manifests, claims and receipts remain byte-identical. Current Page
+intentionally differs from its old input hash; exact previous bytes and before/
+after transition are in external evidence. Do NOT claim all old UI pins still
+match this integrated checkout. Current UI task has18new pins; it supersedes only
+the previous confirmation-task input baseline, not historical evidence.
+No existing Antigravity widget/test, domain/controller/SDK/pending implementation,
+dependency, Android source or original runtime source was changed.
+
+OPEN BEFORE LIVE / NATIVE ACCEPTANCE
+No physical-delete/absence verifier/retention job or public upload handler, native
+image picker/upload/confirmation UI mounting, hosted normalizer build/capsule,
+endpoint deployment, API exposure or media activation delivered here. The existing
+controller photoLabel still describes the disconnected source; Codex must make
+that label neutral in a future reviewed activation/UI baseline. It is currently
+accurate for default-null gateway; do not claim active-media visual acceptance.
+New SQL must have its own future deployment scope, never be appended to D1's
+frozen catalog/manifest. Windows worker evidence is not a Linux/Edge build.
+Exact APK save/reopen/compare, A/B/anon denial, TTL/no-store and delete proof remain
+unrun. No native or whole-M3 acceptance;10/12 target still high risk.
