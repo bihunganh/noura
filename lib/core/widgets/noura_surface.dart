@@ -34,16 +34,18 @@ class NouraSurface extends StatelessWidget {
           boxShadow: elevated ? AppShadows.surface : null,
         ),
         child: Material(
-          color: color ?? AppColors.surfacePrimary,
+          color: color ?? AppColors.of(context).surfacePrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadii.card),
-            side: BorderSide(color: borderColor ?? AppColors.divider),
+            side: BorderSide(
+              color: borderColor ?? AppColors.of(context).divider,
+            ),
           ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
-            focusColor: AppColors.primary.withValues(alpha: 0.12),
-            hoverColor: AppColors.surfaceInteractive,
+            focusColor: AppColors.of(context).primary.withValues(alpha: 0.12),
+            hoverColor: AppColors.of(context).surfaceInteractive,
             child: Padding(padding: padding, child: child),
           ),
         ),

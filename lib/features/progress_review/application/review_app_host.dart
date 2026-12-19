@@ -5,6 +5,7 @@ import '../data/module_review_source.dart';
 import '../data/progress_review_capture.dart';
 import '../data/review_progress_gateway.dart';
 import '../domain/progress_review.dart';
+import '../domain/nutrition_adherence.dart';
 import 'review_controller.dart';
 import 'review_session_phase_bridge.dart';
 
@@ -17,9 +18,14 @@ final class ReviewAppHost extends ChangeNotifier implements ReviewModulePorts {
     required this.gateway,
     required this.currentScope,
     required this.maxDays,
+    Future<GoalHistory> Function(ReviewModuleLease)? goalReader,
   }) {
     controller = ReviewController(
-      ModuleReviewSource(ports: this, maxNutritionDays: maxDays),
+      ModuleReviewSource(
+        ports: this,
+        maxNutritionDays: maxDays,
+        goalReader: goalReader,
+      ),
     );
     bridge = ReviewSessionPhaseBridge(controller)..bindSession(session);
   }

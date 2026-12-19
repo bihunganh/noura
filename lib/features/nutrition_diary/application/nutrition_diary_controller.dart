@@ -18,6 +18,11 @@ final nutritionDiarySourceProvider = Provider<NutritionDiarySourceFactory?>(
 final nutritionDiaryClockProvider = Provider<DateTime Function()>(
   (ref) => DateTime.now,
 );
+
+/// A civil date for grouping meals, never used to check a credential expiry.
+final nutritionDiaryCalendarProvider = Provider<DateTime Function()>(
+  (ref) => ref.watch(nutritionDiaryClockProvider),
+);
 final nutritionDiaryTimeoutProvider = Provider<Duration>(
   (ref) => const Duration(seconds: 15),
 );
@@ -47,10 +52,21 @@ class NutritionDiaryController extends Notifier<NutritionDiaryViewState> {
   bool _closed = false;
   bool _awaitingProfile = false;
 
-  String get _today => diaryDate(ref.read(nutritionDiaryClockProvider)());
+  late String _lastCivilDate;
+  Future<void> checkDayBoundary() async {
+    if (_closed || !ref.mounted) return;
+    final previous = _lastCivilDate;
+    final today = _today;
+    if (today == previous) return;
+    _lastCivilDate = today;
+    if (state.date == previous) await selectDate(today);
+  }
+
+  String get _today => diaryDate(ref.read(nutritionDiaryCalendarProvider)());
 
   @override
   NutritionDiaryViewState build() {
+    _lastCivilDate = _today;
     final gateway = ref.read(authenticationGatewayProvider);
     final auth = ref.read(authControllerProvider).session;
     _session = _createSession(auth);
@@ -68,6 +84,7 @@ class NutritionDiaryController extends Notifier<NutritionDiaryViewState> {
     ref.listen(authControllerProvider, (previous, next) {
       if (identical(previous?.session, next.session)) return;
       _awaitingProfile = false;
+      _lastCivilDate = _today;
       _session = _createSession(next.session);
       _request++;
       state = NutritionDiaryViewState(date: _today, phase: _idlePhase);
@@ -126,7 +143,11 @@ class NutritionDiaryController extends Notifier<NutritionDiaryViewState> {
   }
 
   void _scheduleLoad() {
+    // An explicit refresh, date selection, or auth change may have taken
+    // ownership before this deferred initial read gets a chance to start.
+    final scheduled = _request;
     Future.microtask(() {
+      if (scheduled != _request) return;
       if (!_closed && ref.mounted) unawaited(reload());
     });
   }

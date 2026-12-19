@@ -5,10 +5,11 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/noura_mascot_stage.dart';
-import '../../../core/widgets/noura_scene_background.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_profile.dart';
+import 'widgets/onboarding_guide.dart';
 import 'widgets/onboarding_step_scaffold.dart';
+import '../../../core/widgets/noura_wrap_text.dart';
 
 class GoalPage extends ConsumerWidget {
   const GoalPage({super.key});
@@ -19,86 +20,72 @@ class GoalPage extends ConsumerWidget {
     final controller = ref.read(onboardingControllerProvider.notifier);
     return OnboardingStepScaffold(
       step: 1,
-      stepLabel: 'Goal',
-      title: 'What should your nutrition plan support?',
-      subtitle:
-          'Choose a focus, then select the outcome that matters most to you.',
-      actionLabel: 'Continue',
+      stepLabel: 'Mục tiêu',
+      title: 'Bạn muốn đạt mục tiêu gì?',
+      subtitle: 'Chọn điều quan trọng nhất với bạn lúc này.',
+      actionLabel: 'Tiếp tục',
       mascotAsset:
           profile.nutritionFocus == NutritionFocus.muscleAndBodyComposition
           ? NouraMascotAssets.holdingDumbbell
           : NouraMascotAssets.pointingUp,
-      mascotLabel: 'NOURA helps you choose a nutrition goal',
-      mascotPlacement: NouraMascotPlacement.fullBodyTrailing,
-      // Mascot: x (-1 left, 0 center, 1 right), y (-1 top, 1 bottom).
-      mascotAlignment: const Alignment(1, 1),
-      mascotHeight: 380,
-      compactMascotHeight: 172,
-      mascotMaxWidth: 420,
-      cardOverlap: 350,
-      backgroundAsset: NouraBackgroundAssets.goal,
+      mascotLabel: 'NOURA giúp bạn chọn mục tiêu dinh dưỡng',
       onAction: profile.hasValidGoal
           ? () => context.pushNamed(AppRoutes.bodyName)
           : null,
       children: [
-        Text('Nutrition focus', style: Theme.of(context).textTheme.labelLarge),
+        const OnboardingGuide(
+          key: Key('goal-guide'),
+          title: 'Tôi chưa biết nên chọn mục tiêu nào',
+          children: [
+            NouraWrapText(
+              'Bạn muốn thấy con số trên cân thay đổi? Hãy chọn Giảm cân hoặc Tăng cân. Nếu muốn cân nặng ổn định, chọn Giữ cân.',
+            ),
+            SizedBox(height: AppSpacing.xs),
+            NouraWrapText(
+              'Bạn quan tâm đến vóc dáng hơn số cân? Chọn Giảm mỡ, Tăng cơ hoặc kết hợp cả hai. Bạn có thể quay lại đổi lựa chọn trước khi lưu.',
+            ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.xs),
-        for (final focus in NutritionFocus.values) ...[
-          OnboardingSelectionCard(
-            key: Key('focus-${focus.name}'),
-            title: focus.label,
-            description: focus.description,
-            selected: profile.nutritionFocus == focus,
-            onTap: () => controller.selectFocus(focus),
-            icon: focus == NutritionFocus.weightManagement
-                ? Icons.monitor_weight_outlined
-                : Icons.accessibility_new_rounded,
+        for (final goal in const [
+          NutritionGoalSelection.weightManagement(WeightGoal.loseWeight),
+          NutritionGoalSelection.bodyComposition(BodyCompositionGoal.loseFat),
+          NutritionGoalSelection.weightManagement(WeightGoal.gainWeight),
+          NutritionGoalSelection.bodyComposition(
+            BodyCompositionGoal.buildMuscle,
           ),
-          if (focus != NutritionFocus.values.last)
-            const SizedBox(height: AppSpacing.xs),
-        ],
-        if (profile.nutritionFocus != null) ...[
-          const SizedBox(height: AppSpacing.lg),
-          Text(
-            'Choose an outcome',
-            style: Theme.of(context).textTheme.labelLarge,
+          NutritionGoalSelection.weightManagement(WeightGoal.maintainWeight),
+          NutritionGoalSelection.bodyComposition(
+            BodyCompositionGoal.recomposition,
           ),
+        ]) ...[
+          if (goal.weightGoal case final weight?)
+            OnboardingSelectionCard(
+              key: Key('weight-goal-${weight.name}'),
+              title: weight.label,
+              description: weight.description,
+              selected: profile.weightGoal == weight,
+              onTap: () => controller.selectWeightGoal(weight),
+              icon: switch (weight) {
+                WeightGoal.loseWeight => Icons.south_east_rounded,
+                WeightGoal.maintainWeight => Icons.balance_rounded,
+                WeightGoal.gainWeight => Icons.north_east_rounded,
+              },
+            )
+          else if (goal.bodyCompositionGoal case final body?)
+            OnboardingSelectionCard(
+              key: Key('body-goal-${body.name}'),
+              title: body.label,
+              description: body.description,
+              selected: profile.bodyCompositionGoal == body,
+              onTap: () => controller.selectBodyCompositionGoal(body),
+              icon: switch (body) {
+                BodyCompositionGoal.loseFat => Icons.trending_down_rounded,
+                BodyCompositionGoal.buildMuscle => Icons.fitness_center_rounded,
+                BodyCompositionGoal.recomposition => Icons.sync_rounded,
+              },
+            ),
           const SizedBox(height: AppSpacing.xs),
-          if (profile.nutritionFocus == NutritionFocus.weightManagement)
-            for (final goal in WeightGoal.values) ...[
-              OnboardingSelectionCard(
-                key: Key('weight-goal-${goal.name}'),
-                title: goal.label,
-                description: goal.description,
-                selected: profile.weightGoal == goal,
-                onTap: () => controller.selectWeightGoal(goal),
-                icon: switch (goal) {
-                  WeightGoal.loseWeight => Icons.south_east_rounded,
-                  WeightGoal.maintainWeight => Icons.balance_rounded,
-                  WeightGoal.gainWeight => Icons.north_east_rounded,
-                },
-              ),
-              if (goal != WeightGoal.values.last)
-                const SizedBox(height: AppSpacing.xs),
-            ]
-          else
-            for (final goal in BodyCompositionGoal.values) ...[
-              OnboardingSelectionCard(
-                key: Key('body-goal-${goal.name}'),
-                title: goal.label,
-                description: goal.description,
-                selected: profile.bodyCompositionGoal == goal,
-                onTap: () => controller.selectBodyCompositionGoal(goal),
-                icon: switch (goal) {
-                  BodyCompositionGoal.loseFat => Icons.trending_down_rounded,
-                  BodyCompositionGoal.buildMuscle =>
-                    Icons.fitness_center_rounded,
-                  BodyCompositionGoal.recomposition => Icons.sync_rounded,
-                },
-              ),
-              if (goal != BodyCompositionGoal.values.last)
-                const SizedBox(height: AppSpacing.xs),
-            ],
         ],
       ],
     );

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show debugPrint;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -63,6 +64,7 @@ void main() {
   late ProviderContainer container;
 
   ProviderContainer create({
+    DateTime Function()? clock,
     NutritionDiaryPageSource? source,
     NutritionDiarySourceFactory? sourceFactory,
     Duration timeout = const Duration(seconds: 15),
@@ -71,7 +73,7 @@ void main() {
       overrides: [
         authenticationGatewayProvider.overrideWithValue(auth),
         nutritionDiaryClockProvider.overrideWithValue(
-          () => DateTime(2026, 11, 29),
+          clock ?? () => DateTime(2026, 11, 29),
         ),
         nutritionDiarySourceProvider.overrideWithValue(
           sourceFactory ?? (source == null ? null : () => source),
@@ -107,6 +109,62 @@ void main() {
     },
   );
 
+  test(
+    'rolls over today once, keeps history and respects a manually selected date',
+    () async {
+      var now = DateTime(2026, 11, 29, 23, 59);
+      final source = ControlledDiarySource(
+        (query) => NutritionDiaryPage(
+          rows: query.date == '2026-11-29'
+              ? [diaryRow(date: query.date, name: 'Bữa tối')]
+              : [],
+          isComplete: true,
+        ),
+      );
+      create(clock: () => now, source: source);
+      await flushDiary();
+      final controller = container.read(
+        nutritionDiaryControllerProvider.notifier,
+      );
+      final loads = source.queries.length;
+      now = DateTime(2026, 11, 30);
+      await controller.checkDayBoundary();
+      await controller.checkDayBoundary();
+      expect(view().date, '2026-11-30');
+      expect(source.queries.length, loads + 1);
+      expect(view().day!.groups.values.expand((x) => x), isEmpty);
+      await controller.selectDate('2026-11-29');
+      now = DateTime(2026, 12, 1);
+      await controller.checkDayBoundary();
+      expect(view().date, '2026-11-29');
+      expect(view().day!.groups.values.expand((x) => x), hasLength(1));
+    },
+  );
+
+  test('immediate date selection supersedes queued initial load', () async {
+    final source = ControlledDiarySource(
+      (q) =>
+          NutritionDiaryPage(rows: [diaryRow(date: q.date)], isComplete: true),
+    );
+    container = ProviderContainer(
+      overrides: [
+        authenticationGatewayProvider.overrideWithValue(auth),
+        nutritionDiaryClockProvider.overrideWithValue(
+          () => DateTime.utc(2026, 11, 29),
+        ),
+        nutritionDiarySourceProvider.overrideWithValue(() => source),
+      ],
+    );
+    container.read(authControllerProvider);
+    await flushDiary();
+    await container
+        .read(nutritionDiaryControllerProvider.notifier)
+        .selectDate('2026-11-28');
+    await flushDiary();
+    debugPrint('QA initial select: diary reads ${source.queries.length}');
+    expect(source.queries.map((query) => query.date), ['2026-11-28']);
+    expect(view().phase, NutritionDiaryPhase.ready);
+  });
   test('creates an isolated source for refresh and date changes', () async {
     var loads = 0;
     create(

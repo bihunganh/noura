@@ -31,8 +31,14 @@ public final class ProgressPhotoJpegEncoder implements FlutterPlugin, MethodChan
     private Job active;
     private boolean detached;
     // Independent native gate; no MethodChannel input can activate it.
-    private boolean gateOpen() { return BuildConfig.DEBUG && BuildConfig.PROGRESS_PHOTO_NATIVE_ENABLED
-        && BuildConfig.APPLICATION_ID.equals("com.example.noura.progressm3candidate"); }
+    private boolean gateOpen() {
+        return (BuildConfig.DEBUG || (BuildConfig.M6_PROFILE_DEV
+            && BuildConfig.BUILD_TYPE.equals("profile")
+            && BuildConfig.APPLICATION_ID.equals("com.example.noura.assistantm6dev"))) && ((BuildConfig.PROGRESS_PHOTO_NATIVE_ENABLED
+            && BuildConfig.APPLICATION_ID.equals("com.example.noura.progressm3candidate"))
+            || (BuildConfig.M6_PRIVATE_PHOTOS && BuildConfig.M5_RECORDS_DEV
+            && BuildConfig.ASSISTANT_DEV && BuildConfig.APPLICATION_ID.equals("com.example.noura.assistantm6dev")));
+    }
     private static final class Job {
         final String id; final AtomicBoolean cancelled = new AtomicBoolean();
         MethodChannel.Result result;

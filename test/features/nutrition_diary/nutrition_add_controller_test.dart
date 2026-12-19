@@ -156,6 +156,33 @@ void main() {
       );
     },
   );
+  test(
+    'old snack selections create snack logs, pending replays retain the original payload',
+    () async {
+      create();
+      await find();
+      await ctrl().save(
+        food: view().foods.first,
+        date: '2026-11-29',
+        grams: '75',
+        mealNumber: 8,
+      );
+      expect(gateway.writes.single.command.mealNumber, isNull);
+      container.dispose();
+      final old = NutritionLogCommand.fromJson({
+        ...gateway.writes.single.command.toJson(),
+        'key': nutritionUuid(),
+        'meal_number': 8,
+      });
+      await store.save('owner-a', old);
+      create();
+      await flushAdd();
+      expect(view().pending!.mealNumber, 8);
+      await ctrl().retryPending();
+      expect(gateway.writes, hasLength(2));
+      expect(gateway.writes.last.command.toJson(), old.toJson());
+    },
+  );
   test('no write before confirm and validates amount/date/meal', () async {
     create();
     await find();
@@ -262,6 +289,64 @@ void main() {
     expect(view().phase, NutritionAddPhase.unknown);
     expect(await store.load('owner-a'), isNotNull);
   });
+  test('8026 ignores a late shelf response after account switch', () async {
+    create();
+    await find();
+    final delayed = Completer<List<NutritionFood>>();
+    gateway.respond = (_, _) => delayed.future;
+    final original = testFood();
+    final lookup = ctrl().resolveShelfFood(view().generation, (
+      identity: original.identity,
+      name: original.name,
+      favorite: true,
+      recent: 0,
+    ), stillSelected: () => true);
+    auth.emit(const AuthUserSession(userId: 'owner-b'));
+    await flushAdd();
+    delayed.complete([original]);
+    expect(await lookup, isNull);
+    expect(view().shelfFood, isNull);
+    await ctrl().save(
+      food: original,
+      date: '2026-11-29',
+      grams: '80',
+      mealNumber: 1,
+    );
+    expect(gateway.writes, isEmpty);
+  });
+
+  test(
+    '8026 only the fresh selected identity can be logged, even on a later page',
+    () async {
+      create();
+      await find();
+      final prior = view().foods;
+      final target = testFood('30000000-0000-4000-8000-000000000005');
+      gateway.respond = (_, offset) => offset == 0
+          ? [for (var i = 0; i < 21; i++) testFood(nutritionUuid())]
+          : [target];
+      final selection = await ctrl().resolveShelfFood(view().generation, (
+        identity: target.identity,
+        name: target.name,
+        favorite: false,
+        recent: 1,
+      ), stillSelected: () => true);
+      expect(selection, same(target));
+      expect(gateway.searches.last.offset, 20);
+      expect(view().foods, same(prior));
+      expect(view().query, 'com');
+      ctrl().closeShelfFood(view().generation);
+      expect(view().shelfFood, isNull);
+      await ctrl().save(
+        food: target,
+        date: '2026-11-29',
+        grams: '80',
+        mealNumber: 1,
+      );
+      expect(gateway.writes, isEmpty);
+    },
+  );
+
   test('late old search and late page cannot replace a new query', () async {
     create();
     await flushAdd();

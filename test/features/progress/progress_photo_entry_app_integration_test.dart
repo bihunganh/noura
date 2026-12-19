@@ -84,6 +84,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('progress-tab-photos')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('progress-tab-photos')));
+      await tester.pumpAndSettle();
       final entry = container.read(progressPhotoEntryControllerProvider);
       expect(find.byType(ProgressPhotoEntrySection), findsOneWidget);
       expect(
@@ -190,6 +194,12 @@ void main() {
               child: const MaterialApp(home: ProgressPage()),
             ),
           );
+          await tester.pumpAndSettle();
+          await tester.ensureVisible(
+            find.byKey(const Key('progress-tab-photos')),
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('progress-tab-photos')));
           await tester.pumpAndSettle();
           final choose = find.byKey(ProgressPhotoEntrySection.pickButtonKey);
           await tester.ensureVisible(choose);

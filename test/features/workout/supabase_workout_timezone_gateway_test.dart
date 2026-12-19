@@ -453,6 +453,39 @@ void main() {
     await finished.future;
     expect(requests, hasLength(1));
   });
+
+  test(
+    'Slow preference read fits the startup budget without extending settings save',
+    () async {
+      final adapter = SupabaseWorkoutTimezoneGateway.forTesting(
+        config: config,
+        requestTimeout: const Duration(milliseconds: 200),
+        readTimeout: const Duration(seconds: 3),
+      );
+      respond = (r) async {
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+        try {
+          await reply(r, preference());
+        } catch (_) {
+          /* timed out */
+        }
+      };
+      final binding = await adapter.readBinding(lease());
+      expect(binding.timezoneIana, 'Asia/Ho_Chi_Minh');
+      await expectLater(
+        adapter.save(
+          lease(),
+          previous: before(),
+          timezoneIana: 'Asia/Ho_Chi_Minh',
+        ),
+        rejected(WorkoutTimezoneFailureReason.uncertain, written: true),
+      );
+      expect(requests.map((r) => r.uri.path), [
+        '/rest/v1/rpc/read_workout_timezone',
+        '/rest/v1/rpc/set_workout_timezone',
+      ]);
+    },
+  );
   test(
     'read enforces owner/version/null shape and never exposes raw details',
     () async {

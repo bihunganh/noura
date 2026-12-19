@@ -37,10 +37,19 @@ final class WorkoutCalendarResolver {
   Duration get _tick => monotonicNow?.call() ?? _watch.elapsed;
   final _entries = <String, _Witness>{};
   final _requests = <String, int>{};
+  // A provider rebuild can start two initial reads for the same live session.
+  // Share only the in-flight startup call. Picker refreshes remain independent.
+  ({
+    WorkoutSessionLease lease,
+    WorkoutTimezoneGateway preferences,
+    Future<WorkoutTimezoneBinding> result,
+  })?
+  _startup;
   int _epoch = 0, _serial = 0;
   bool _disposed = false;
   void _invalidate() {
     _epoch++;
+    _startup = null;
     _entries.clear();
     _requests.clear();
   }
@@ -121,12 +130,50 @@ final class WorkoutCalendarResolver {
     await refresh(source.capture(identity), zone);
   }
 
+  Future<WorkoutTimezoneBinding> initialBinding(
+    WorkoutSessionLease lease,
+    WorkoutTimezoneGateway preferences,
+  ) async {
+    if (_disposed ||
+        !lease.isCurrent ||
+        !identical(source.identity, lease.identity)) {
+      throw const WorkoutCalendarFailure();
+    }
+    final pending = _startup;
+    final epoch = _epoch;
+    final join =
+        pending != null &&
+        identical(pending.preferences, preferences) &&
+        identical(pending.lease.identity, lease.identity) &&
+        pending.lease.isCurrent &&
+        pending.lease.accessToken == lease.accessToken;
+    final result = join ? pending.result : accountBinding(lease, preferences);
+    if (!join) {
+      _startup = (lease: lease, preferences: preferences, result: result);
+    }
+    try {
+      final binding = await result;
+      if (_disposed ||
+          _epoch != epoch ||
+          !lease.isCurrent ||
+          !identical(binding.identity, lease.identity)) {
+        throw const WorkoutCalendarFailure();
+      }
+      todayForTimezone(binding.timezoneIana);
+      return binding;
+    } finally {
+      if (identical(_startup?.result, result)) _startup = null;
+    }
+  }
+
   Future<WorkoutTimezoneBinding> accountBinding(
     WorkoutSessionLease lease,
     WorkoutTimezoneGateway preferences,
   ) async {
     final binding = await preferences.readBinding(lease);
-    if (!identical(binding.identity, lease.identity)) {
+    if (_disposed ||
+        !lease.isCurrent ||
+        !identical(binding.identity, lease.identity)) {
       throw const WorkoutCalendarFailure();
     }
     await refresh(lease, binding.timezoneIana);

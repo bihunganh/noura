@@ -274,7 +274,7 @@ void main() {
 
   group('Closed gate and explicit pick/preview/cancel/confirm flow', () {
     testWidgets(
-      'closed default gate displays writeGateLabel, omits actions, and triggers zero callbacks',
+      'closed default gate displays the photo-specific restriction, omits actions, and triggers zero callbacks',
       (tester) async {
         final entry = makeEntry(production: true);
         try {
@@ -285,7 +285,17 @@ void main() {
             find.byKey(ProgressPhotoEntrySection.closedGateKey),
             findsOneWidget,
           );
-          expect(find.text(entry.writeGateLabel), findsOneWidget);
+          expect(find.text('Hiện chưa thể thêm ảnh riêng tư.'), findsOneWidget);
+          expect(find.textContaining('Tiến trình → So sánh'), findsOneWidget);
+          expect(find.textContaining('Máy ảnh'), findsNothing);
+          final guide = find.byKey(const Key('progress-photo-guide'));
+          await tester.ensureVisible(guide);
+          await tester.tap(guide);
+          await tester.pumpAndSettle();
+          expect(find.textContaining('Máy ảnh'), findsOneWidget);
+          expect(find.textContaining('cùng góc'), findsOneWidget);
+          expect(find.byType(RawImage), findsNothing);
+          expect(find.text(entry.writeGateLabel), findsNothing);
           expect(
             find.byKey(ProgressPhotoEntrySection.dateFieldKey),
             findsNothing,
@@ -345,18 +355,26 @@ void main() {
             findsOneWidget,
           );
           expect(find.text('Chưa lưu'), findsOneWidget);
-          expect(find.textContaining('2026-12-06'), findsWidgets);
+          expect(find.text('Ngày lưu vào nhật ký: 06/12/2026'), findsOneWidget);
           expect(find.textContaining('UTC'), findsOneWidget);
           expect(
             find.byKey(ProgressPhotoEntrySection.normalizationNoticeKey),
             findsOneWidget,
           );
+          expect(find.textContaining('tối đa 3 ảnh/ngày'), findsOneWidget);
           expect(
-            find.textContaining('Android đã chuẩn bị đúng bản JPEG này'),
+            find.textContaining('Ảnh gốc và thông tin kèm ảnh'),
             findsOneWidget,
           );
+          expect(find.textContaining('EXIF'), findsNothing);
+          await tester.ensureVisible(
+            find.byKey(ProgressPhotoEntrySection.techInfoButtonKey),
+          );
+          await tester.tap(
+            find.byKey(ProgressPhotoEntrySection.techInfoButtonKey),
+          );
+          await tester.pumpAndSettle();
           expect(find.textContaining('JPEG ≤ 5 MiB'), findsOneWidget);
-          expect(find.textContaining('tối đa 3 ảnh/ngày'), findsOneWidget);
           expect(
             find.textContaining('không bảo đảm chuẩn hóa phía máy chủ'),
             findsOneWidget,
@@ -365,6 +383,7 @@ void main() {
             find.textContaining('không cam kết xóa vĩnh viễn ảnh gốc'),
             findsOneWidget,
           );
+          expect(find.textContaining('EXIF'), findsOneWidget);
 
           final rawImage = tester.widget<RawImage>(
             find.byKey(ProgressPhotoEntrySection.previewImageKey),
@@ -1290,9 +1309,7 @@ void main() {
               expect(tester.takeException(), isNull);
 
               expect(
-                find.bySemanticsLabel(
-                  'Xem trước ảnh tiến trình cục bộ chưa lưu',
-                ),
+                find.bySemanticsLabel('Ảnh tiến trình trên thiết bị, chưa lưu'),
                 findsOneWidget,
               );
 

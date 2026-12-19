@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../domain/nutrition_adherence.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/auth_models.dart';
@@ -15,7 +16,7 @@ import '../data/workout_review_capture.dart';
 import 'review_app_host.dart';
 import 'review_session_phase_bridge.dart';
 
-/// Sequential M1 request budget. Longer selections still show Workout/Progress.
+/// M1 calendar-day budget. Longer selections still show Workout/Progress.
 final reviewNutritionDaysProvider = Provider<int>((_) => 31);
 
 final reviewVerifiedReadProvider = Provider.autoDispose<ReviewVerifiedRead?>((
@@ -60,6 +61,7 @@ final reviewAppHostProvider = Provider.autoDispose<ReviewAppHost?>((ref) {
       ref.mounted &&
       raw.currentSession?.userId == owner &&
       identical(ref.read(authControllerProvider).session, auth);
+  final windows = Expando<Map<String, SupabaseNutritionDiarySource>>();
   final host = ReviewAppHost(
     maxDays: ref.watch(reviewNutritionDaysProvider),
     session: ReviewHostSession(ownerId: owner, isCurrent: current),
@@ -67,12 +69,51 @@ final reviewAppHostProvider = Provider.autoDispose<ReviewAppHost?>((ref) {
     gateway: read == null
         ? null
         : ReviewProgressGateway(read, () => source?.scope),
+    goalReader: (lease) async {
+      lease.requireCurrent(lease.request);
+      final client = ref.read(supabaseClientProvider);
+      final identity = client.auth.currentSession;
+      if (identity == null ||
+          identity.user.id != owner ||
+          lease.owner != owner) {
+        throw StateError('Goal context expired');
+      }
+      // One version per civil day, plus the latest preceding version.
+      final rows = await client
+          .from('noura_daily_goals')
+          .select(
+            'user_id,effective_on,recorded_at,daily_calories,protein_grams,immediate',
+          )
+          .eq('user_id', owner)
+          .lte('effective_on', lease.request.selection.range.end.value)
+          .order('effective_on', ascending: false)
+          .limit(32);
+      lease.requireCurrent(lease.request);
+      if (!current() || !identical(client.auth.currentSession, identity)) {
+        throw StateError('Goal session replaced');
+      }
+      return GoalHistory(owner, DateTime.now().toUtc(), rows);
+    },
     day: (lease, date) async {
       lease.requireCurrent(lease.request);
-      final day = diary?.call();
-      if (day is! SupabaseNutritionDiarySource) {
-        throw StateError('Diary unavailable.');
+      var days = windows[lease];
+      if (days == null) {
+        final source = diary?.call();
+        if (source is! SupabaseNutritionDiarySource) {
+          throw StateError('Diary unavailable.');
+        }
+        final range = lease.request.selection.range;
+        days = await source.captureReviewWindow(
+          owner: owner,
+          first: range.start.value,
+          last: range.end.value,
+          requireCurrent: () => lease.requireCurrent(lease.request),
+        );
+        lease.requireCurrent(lease.request);
+        windows[lease] = days;
       }
+      final day = days[date];
+      if (day == null) throw StateError('Day is outside the selected range.');
       final receipt = await day.captureDay(owner, date);
       lease.requireCurrent(lease.request);
       return ReviewNutritionDayLease(

@@ -44,6 +44,7 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
     required WorkoutSessionController editor,
     required this._history,
     this.refreshCalendar,
+    this.recentOnly = false,
   }) : _editor = editor {
     if (!editor.requiresServerConfirmation) {
       throw ArgumentError('Workout workspace requires server confirmation.');
@@ -55,7 +56,64 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
     _history.addListener(_changed);
   }
 
+  final bool recentOnly;
   final WorkoutSessionController _editor;
+  String? get signedOwner => _ready ? _identity?.ownerId : null;
+  WorkoutHistoryScope _range(DateTime start, DateTime end) {
+    WorkoutDate date(DateTime d) =>
+        WorkoutDate.parse(d.toIso8601String().split('T').first);
+    return WorkoutHistoryScope(from: date(start), to: date(end));
+  }
+
+  Future<void>? _openingHistory;
+  Future<List<WorkoutSession>> readRange(DateTime start, DateTime end) async {
+    final identity = _identity;
+    final epoch = _epoch;
+    if (!_canNavigate || identity == null) throw StateError('Phiên đã đổi');
+    final scope = _range(start, end);
+    // A quick tap on Calendar or History can request a month while the
+    // opening two-month snapshot is still in flight. Never cache a finished
+    // snapshot, join across owners or use a partial page.
+    final opening = _openingHistory;
+    final window = _history.state.scope;
+    if (opening != null &&
+        _history.state.phase == WorkoutHistoryPhase.loading &&
+        window.exerciseId == null &&
+        window.from != null &&
+        window.to != null &&
+        scope.from!.compareTo(window.from!) >= 0 &&
+        scope.to!.compareTo(window.to!) <= 0) {
+      await opening;
+      final result = _history.state;
+      if (!_current(epoch, identity) ||
+          !identical(result.scope, window) ||
+          result.phase != WorkoutHistoryPhase.ready) {
+        throw StateError('Chưa đọc đủ lịch sử');
+      }
+      return List.unmodifiable(result.sessions.where(scope.contains));
+    }
+    final reader = WorkoutHistoryController(gateway: _history.gateway);
+    try {
+      await reader.activate(identity, scope: scope);
+      if (!_current(epoch, identity) ||
+          reader.state.phase != WorkoutHistoryPhase.ready) {
+        throw StateError('Chưa đọc đủ lịch sử');
+      }
+      return reader.state.sessions;
+    } finally {
+      reader.dispose();
+    }
+  }
+
+  WorkoutHistoryScope? get recentScope {
+    if (!recentOnly) return null;
+    final now = DateTime.now();
+    return _range(
+      DateTime(now.year, now.month - 1, 1),
+      DateTime(now.year, now.month + 1, 0),
+    );
+  }
+
   final WorkoutHistoryController _history;
   final Future<void> Function(WorkoutIdentity identity, String zone)?
   refreshCalendar;
@@ -125,10 +183,23 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
     if (!_disposed) notifyListeners();
   }
 
+  // Local sentence input survives only an explicit rename. A different
+  // draft (even with the same record id), date, or session gets a fresh key.
+  Object _inputScope = Object();
+  Object get inputScope => _inputScope;
+  WorkoutSessionDraft? _inputDraft;
+  WorkoutSessionDraft? _renaming;
+
   void _editorChanged() {
     if (_disposed) return;
     _actionMessage = null;
     final draft = _editor.state.draft;
+    if (!identical(draft, _inputDraft)) {
+      if (draft == null || !identical(draft, _renaming)) {
+        _inputScope = Object();
+      }
+      _inputDraft = draft;
+    }
     _fields = draft == null
         ? null
         : WorkoutEditorFields(draft, requireComplete: _completeFields);
@@ -136,6 +207,7 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
       _tab = WorkoutWorkspaceTab.editor;
       if (_historyActive) {
         _historyActive = false;
+        _openingHistory = null;
         unawaited(_history.activate(null));
       }
     }
@@ -167,6 +239,8 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
   }
 
   Future<void> _bind(WorkoutIdentity? identity) async {
+    _inputScope = Object();
+    _inputDraft = null;
     final epoch = ++_epoch;
     _binding = true;
     _fields = null;
@@ -174,6 +248,7 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
     _actionMessage = null;
     _identity = identity;
     _historyActive = false;
+    _openingHistory = null;
     _tab = WorkoutWorkspaceTab.history;
     // Both calls synchronously clear visible data before either async restore.
     final restore = _editor.activate(identity);
@@ -183,14 +258,27 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
     _binding = false;
     if (identity != null && _pending) _tab = WorkoutWorkspaceTab.editor;
     _changed();
-    if (identity != null && _canNavigate) await _refreshHistory();
+    if (identity == null || !_canNavigate) return;
+    // The planner can open as soon as the durable queue is restored. History
+    // clears synchronously, then publishes a complete, session-bound snapshot.
+    final refresh = _refreshHistory();
+    if (recentOnly) {
+      _openingHistory = refresh;
+      unawaited(
+        refresh.whenComplete(() {
+          if (identical(_openingHistory, refresh)) _openingHistory = null;
+        }),
+      );
+    } else {
+      await refresh;
+    }
   }
 
   Future<void> _refreshHistory() async {
     if (!_canNavigate) return;
     if (!_historyActive) {
       _historyActive = true;
-      await _history.activate(_identity);
+      await _history.activate(_identity, scope: recentScope);
     } else {
       await _history.refresh();
     }
@@ -272,7 +360,10 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
   bool duplicateSet(String entry, String set) =>
       _applyDraft((d) => _draftEditor.duplicateSet(d, entry, set));
 
-  bool _applyDraft(WorkoutSessionDraft Function(WorkoutSessionDraft) action) {
+  bool _applyDraft(
+    WorkoutSessionDraft Function(WorkoutSessionDraft) action, {
+    bool rename = false,
+  }) {
     final previous = _editor.state.draft;
     if (!_canEdit || previous == null) return false;
     final epoch = _epoch, identity = _identity!;
@@ -284,7 +375,13 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
         return false;
       }
       _actionMessage = null;
-      return _editor.edit(next);
+      if (!rename) return _editor.edit(next);
+      _renaming = next;
+      try {
+        return _editor.edit(next);
+      } finally {
+        _renaming = null;
+      }
     } catch (_) {
       if (!_current(epoch, identity)) return false;
       _actionMessage =
@@ -358,7 +455,46 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
     ),
   );
   bool setTitle(String title) =>
-      _applyDraft((d) => _draftEditor.details(d, title: title));
+      _applyDraft((d) => _draftEditor.details(d, title: title), rename: true);
+
+  /// Interpret "today" against the same owner calendar as manual date edits.
+  /// A missing or expired calendar cannot safely resolve relative dates.
+  bool get draftIsToday {
+    final draft = _editor.state.draft;
+    if (!_canEdit || draft == null) return false;
+    try {
+      return draft.date.value ==
+          _editor.todayForTimezone(draft.timezoneIana).value;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Resolve an expired date hint for natural input without rebinding the
+  /// workspace, changing the selected date or requesting a save preview.
+  Future<bool> ensureDraftToday() async {
+    final draft = _editor.state.draft;
+    if (!_canEdit || draft == null) return false;
+    final epoch = _epoch, identity = _identity!;
+    bool current() =>
+        _current(epoch, identity) &&
+        _canEdit &&
+        identical(draft, _editor.state.draft);
+    try {
+      final today = _editor.todayForTimezone(draft.timezoneIana);
+      return current() && draft.date.value == today.value;
+    } catch (_) {
+      final refresh = refreshCalendar;
+      if (refresh == null || !current()) return false;
+      try {
+        await refresh(identity, draft.timezoneIana);
+        return current() && draftIsToday && current();
+      } catch (_) {
+        return false;
+      }
+    }
+  }
+
   bool setDate(WorkoutDate date) => _applyDraft((d) {
     if (!date.allowsWrite(
       today: _editor.todayForTimezone(d.timezoneIana),

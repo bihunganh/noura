@@ -87,7 +87,7 @@ void main() {
   }
 
   testWidgets(
-    'D3/D5 screen uses two places for all nutrients and defers adherence',
+    'D3/D5 screen uses two places for all nutrients and reports missing goal history',
     (tester) async {
       final c = ReviewController(mock(0));
       addTearDown(c.dispose);
@@ -108,7 +108,10 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('Adherence: tạm chưa tính'), findsOneWidget);
+      expect(
+        find.text('Bám mục tiêu: chưa đọc được lịch sử mục tiêu.'),
+        findsOneWidget,
+      );
       expect(find.text('-0.50 kg'), findsOneWidget);
       expect(c.nutrition.value!.totals.toJson()['kcal'], '3000.0000');
     },

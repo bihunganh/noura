@@ -8,10 +8,59 @@ import 'progress_host_providers.dart';
 import 'progress_pending.dart';
 import 'progress_runtime_policy.dart';
 
+/// Set only by a dedicated DEV host with a verified SDK session. Read-only
+/// and candidate hosts retain their original submission behavior.
+final assistantWeightOwnerProvider = Provider<String?>((ref) => null);
+
+final assistantWeightSubmissionProvider =
+    Provider.autoDispose<ProgressDraftSubmission>((ref) {
+      final owner = ref.watch(assistantWeightOwnerProvider);
+      if (owner == null) return ref.watch(progressDraftSubmissionProvider);
+      final config = ref.watch(progressRuntimeConfigProvider);
+      final source = ref.watch(progressSdkSessionSourceProvider);
+      // The SDK source waits for its own matching auth event. It can be
+      // unbound on the first frame even when the host already knows A.
+      if (source != null) {
+        void changed() => ref.invalidateSelf();
+        source.addListener(changed);
+        ref.onDispose(() => source.removeListener(changed));
+      }
+      if (config == null || source == null || source.scope?.ownerId != owner) {
+        return ref.watch(progressDraftSubmissionProvider);
+      }
+      final policy = ProgressRuntimePolicy.forAssistantWeight(config, owner);
+      final gateway = SupabaseProgressGateway(
+        config: config,
+        source: source,
+        policy: policy,
+      );
+      ref.onDispose(gateway.dispose);
+      final pending = ProgressPendingCoordinator(
+        gateway: gateway,
+        store: ref.watch(progressDurablePendingStoreProvider),
+      );
+      final service = ProgressDraftSubmission(
+        policy: policy,
+        controller: ref.watch(progressControllerProvider),
+        gateway: gateway,
+        pending: pending,
+        currentScope: () => source.scope,
+        calendarFor: gateway.context,
+        commandKey: newProgressUuid,
+      );
+      ref.onDispose(service.dispose);
+      return service;
+    });
+
+/// Separate from the media and assistant opt-ins.
+final progressManualPolicyProvider = Provider<ProgressRuntimePolicy>(
+  (ref) => ref.watch(progressRuntimePolicyProvider),
+);
+
 /// No SDK, context or SQLite initialization while the production gate is closed.
 final progressMutationGatewayProvider =
     Provider.autoDispose<SupabaseProgressGateway?>((ref) {
-      if (!ref.watch(progressRuntimePolicyProvider).writes ||
+      if (!ref.watch(progressManualPolicyProvider).writes ||
           kIsWeb ||
           defaultTargetPlatform != TargetPlatform.android) {
         return null;
@@ -19,7 +68,7 @@ final progressMutationGatewayProvider =
       final config = ref.watch(progressRuntimeConfigProvider);
       if (config == null ||
           !ref
-              .watch(progressRuntimePolicyProvider)
+              .watch(progressManualPolicyProvider)
               .allowsWritesTo(config.normalizedUrl)) {
         return null;
       }
@@ -28,7 +77,7 @@ final progressMutationGatewayProvider =
       final gateway = SupabaseProgressGateway(
         config: config,
         source: source,
-        policy: ref.watch(progressRuntimePolicyProvider),
+        policy: ref.watch(progressManualPolicyProvider),
       );
       ref.onDispose(gateway.dispose);
       return gateway;
@@ -55,7 +104,7 @@ final progressDraftSubmissionProvider =
     Provider.autoDispose<ProgressDraftSubmission>((ref) {
       final gateway = ref.watch(progressMutationGatewayProvider);
       final flow = ProgressDraftSubmission(
-        policy: ref.watch(progressRuntimePolicyProvider),
+        policy: ref.watch(progressManualPolicyProvider),
         controller: ref.watch(progressControllerProvider),
         gateway: gateway,
         pending: ref.watch(progressPendingCoordinatorProvider),

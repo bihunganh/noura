@@ -280,6 +280,7 @@ final class SupabaseWorkoutReadGateway
 
   static WorkoutSession _history(WorkoutSavedSession s) => WorkoutSession(
     id: s.draft.id,
+    title: s.draft.title,
     ownerId: s.ownerId,
     date: s.draft.date,
     timezoneIana: s.draft.timezoneIana,

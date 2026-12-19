@@ -4,7 +4,9 @@ import '../../progress/domain/progress.dart';
 import '../../workout/domain/workout.dart';
 import '../../workout/domain/workout_summary.dart';
 
-/// Owner-approved D1/D2/D4/D5, 10/12/2026; D3 adherence explicitly deferred.
+import 'nutrition_adherence.dart';
+
+/// The v03 fixture schema stays compatible. Goal history is optional.
 /// Local mock implementation only; carries no authentication authority.
 const progressReviewContractVersion = 'noura-review-local-v03';
 
@@ -58,6 +60,7 @@ final class ReviewRead<T> {
     required this.loadedAt,
     required this.complete,
     required this.rowCount,
+    this.goals,
   });
   final ReviewRequest request;
   final T value;
@@ -65,6 +68,7 @@ final class ReviewRead<T> {
   final DateTime loadedAt;
   final bool complete;
   final int rowCount;
+  final GoalHistory? goals;
   void validate(ReviewRequest expected, int actualCount) {
     if (!identical(request, expected) ||
         !complete ||
@@ -83,24 +87,45 @@ abstract interface class ReviewSource {
 }
 
 final class ReviewNutrition {
-  ReviewNutrition._(this.totals, this.loggedDays, this.selectedDays);
+  ReviewNutrition._(
+    this.totals,
+    this.loggedDays,
+    this.selectedDays,
+    this.adherence,
+  );
   factory ReviewNutrition.calculate(
     ReviewRequest r,
     ReviewRead<List<NutritionDiarySnapshot>> read,
   ) {
     read.validate(r, read.value.length);
     var total = FoodNutrition({for (final k in FoodNutrition.keys) k: '0'});
-    final ids = <String>{}, days = <String>{};
+    final ids = <String>{};
+    final days = <String, FoodNutrition>{};
     for (final row in read.value) {
       if (row.ownerId != r.selection.owner ||
           !ids.add(row.id) ||
           !r.selection.range.contains(ProgressDate.parse(row.date))) {
         throw const FormatException('Nguồn dinh dưỡng không nhất quán.');
       }
-      days.add(row.date);
+      days.update(
+        row.date,
+        (v) => v + row.nutrition,
+        ifAbsent: () => row.nutrition,
+      );
       total += row.nutrition;
     }
-    return ReviewNutrition._(total, days.length, r.selection.selectedDays);
+    final goals = read.goals;
+    if (goals != null && goals.owner != r.selection.owner) {
+      throw const FormatException('Goal owner mismatch');
+    }
+    return ReviewNutrition._(
+      total,
+      days.length,
+      r.selection.selectedDays,
+      goals == null || days.isEmpty
+          ? null
+          : NutritionAdherence.calculate(days, goals),
+    );
   }
   final FoodNutrition totals;
   final int loggedDays, selectedDays;
@@ -119,8 +144,12 @@ final class ReviewNutrition {
     return '${text.substring(0, text.length - 4)}.${text.substring(text.length - 4)}';
   }
 
-  // D3 owner decision: temporarily not calculated; never infer a formula/goal.
-  Object? get adherence => null;
+  final NutritionAdherence? adherence;
+  String get adherenceText =>
+      adherence?.summary ??
+      (loggedDays == 0
+          ? 'Bám mục tiêu: chưa có ngày ghi nhật ký.'
+          : 'Bám mục tiêu: chưa đọc được lịch sử mục tiêu.');
 }
 
 WorkoutSummary reviewWorkout(

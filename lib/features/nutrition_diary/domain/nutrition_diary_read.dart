@@ -34,6 +34,8 @@ final class NutritionDiarySnapshot {
     required this.meal,
     required this.grams,
     required this.foodName,
+    required this.sourceReference,
+    required this.sourceVersion,
     required this.nutrition,
   });
 
@@ -54,7 +56,17 @@ final class NutritionDiarySnapshot {
       throw const FormatException('Invalid meal_kind/meal_number pair.');
     }
 
+    final ref = row['source_reference_snapshot'];
+    final version = row['source_version_snapshot'];
+    final isFdc =
+        row['source_kind_snapshot'] == 'catalog' &&
+        ref is String &&
+        RegExp(r'^fdc:[0-9]+$').hasMatch(ref) &&
+        version is String &&
+        version.isNotEmpty;
     return NutritionDiarySnapshot._(
+      sourceReference: isFdc ? ref : null,
+      sourceVersion: isFdc ? version : null,
       id: _readText(row, 'id', 36),
       ownerId: _readText(row, 'user_id', 36),
       date: date,
@@ -76,6 +88,10 @@ final class NutritionDiarySnapshot {
   final NutritionDiaryMeal meal;
   final FoodAmount grams;
   final String foodName;
+
+  /// Pinned FDC identity only. Older projections and private foods omit it.
+  final String? sourceReference;
+  final String? sourceVersion;
   final FoodNutrition nutrition;
 }
 

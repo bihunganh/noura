@@ -101,7 +101,6 @@ void main() {
       config: config,
       source: source,
       clock: () => now,
-      timeout: const Duration(milliseconds: 200),
     );
   });
   tearDown(() async {
@@ -401,6 +400,16 @@ void main() {
   test(
     'deadline no response retains no raw exception and never retries',
     () async {
+      // Only this case simulates a missed deadline. The response-shape
+      // tests above use the gateway default so a slow loopback connection
+      // cannot turn an expected HTTP status into an unrelated timeout.
+      gateway.dispose();
+      gateway = SupabaseProgressGateway.forTesting(
+        config: config,
+        source: source,
+        clock: () => now,
+        timeout: const Duration(milliseconds: 200),
+      );
       hold = true;
       final result = await probe();
       expect(result.sdkOutcome, ContextSdkOutcome.rejected);

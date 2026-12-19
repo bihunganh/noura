@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../domain/nutrition_adherence.dart';
 import '../../nutrition_diary/data/nutrition_diary_reader.dart';
 import '../../nutrition_diary/domain/nutrition_diary_read.dart';
 import '../../progress/domain/progress.dart';
@@ -101,6 +102,7 @@ final class ModuleReviewSource implements ReviewSource {
   ModuleReviewSource({
     required this.ports,
     required this.maxNutritionDays,
+    this.goalReader,
     this.nutritionDayTimeout = const Duration(seconds: 15),
     this.captureTimeout = const Duration(seconds: 15),
   }) {
@@ -111,6 +113,7 @@ final class ModuleReviewSource implements ReviewSource {
     }
   }
   final ReviewModulePorts ports;
+  final Future<GoalHistory> Function(ReviewModuleLease)? goalReader;
   // Explicit transport budget supplied by host, not a business date restriction.
   final int maxNutritionDays;
   final Duration nutritionDayTimeout;
@@ -197,13 +200,26 @@ final class ModuleReviewSource implements ReviewSource {
       date = date.add(const Duration(days: 1));
     }
     lease.requireCurrent(r);
+    GoalHistory? goals;
+    if (goalReader != null && rows.isNotEmpty) {
+      try {
+        goals = await goalReader!(lease).timeout(captureTimeout);
+      } catch (_) {
+        // Target transport failure does not invalidate complete diary facts.
+        goals = null;
+      }
+    }
+    lease.requireCurrent(r);
     for (final require in captures) {
       require();
     }
     final read = ReviewRead(
       request: r,
       value: List<NutritionDiarySnapshot>.unmodifiable(rows),
-      revision: 'm1-day-vector:${jsonEncode(revisions)}',
+      goals: goals,
+      revision:
+          'm1-day-vector:${jsonEncode(revisions)}'
+          '${goals == null ? "" : "|goals:${goals.revision}"}',
       loadedAt: earliest!,
       complete: true,
       rowCount: rows.length,

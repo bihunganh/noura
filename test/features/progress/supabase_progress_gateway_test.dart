@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noura/core/config/progress_dev_origin.dart';
 import 'package:noura/core/config/supabase_config.dart';
 import 'package:noura/features/progress/application/progress_controller.dart';
 import 'package:noura/features/progress/application/progress_protocol.dart';
@@ -214,6 +216,59 @@ void main() {
     }
     expect(requests, isEmpty);
   });
+
+  test(
+    'M5 natural wait is restricted to the Android DEV origin and read flags',
+    () {
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      bool enabled(String origin) {
+        final instance = SupabaseProgressGateway(
+          config: SupabaseConfig(
+            url: origin,
+            publishableKey: 'sb_publishable_synthetic_test_value_1234567890',
+          ),
+          source: source,
+        );
+        addTearDown(instance.dispose);
+        expect(instance.policy.writes, isFalse);
+        expect(instance.policy.native, isFalse);
+        return instance.naturalWaitEnabled;
+      }
+
+      expect(
+        enabled(progressMediaOrigin),
+        const bool.fromEnvironment('NOURA_REVIEW_FULL_READ_V1') &&
+            const bool.fromEnvironment('NOURA_M5_WAIT_FOR_ISSUE'),
+      );
+      expect(enabled('https://unrelated.invalid'), isFalse);
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      expect(enabled(progressMediaOrigin), isFalse);
+    },
+  );
+
+  test(
+    'M5 half second lag preserves strict receipt and single snapshot read',
+    () async {
+      const gap = Duration(milliseconds: 510);
+      final issued = now.add(gap);
+      var waits = 0;
+      bindIssueWait((d) async {
+        expect(d, gap);
+        waits++;
+        now = now.add(d);
+      });
+      futureCalendar(gap, snapshot: true);
+      final calendar = (await gateway.read(source.scope!, range)).calendar!;
+      expect(calendar.observedAtUtc, issued);
+      expect(
+        calendar.expiresAtUtc.isAfter(issued.add(const Duration(minutes: 2))),
+        isFalse,
+      );
+      expect(waits, 1);
+      expect(requests.length, 1);
+    },
+  );
 
   for (final snapshot in [false, true]) {
     test(

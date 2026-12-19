@@ -58,7 +58,7 @@ void main() {
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
     );
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
     expect(find.text('Tổng kết giai đoạn'), findsNothing);
   });
 
@@ -237,7 +237,7 @@ void main() {
           session: AuthSessionState(status: AuthStatus.signedOut),
         ),
       );
-      expect(find.text('Fuel your progress.'), findsOneWidget);
+      expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
     });
     testWidgets(
       'complete bootstrap restores $path safely without configured backend',
@@ -269,9 +269,7 @@ void main() {
             userId: 'user-1',
           ),
         ),
-        expectedDestination: find.text(
-          'What should your nutrition plan support?',
-        ),
+        expectedDestination: find.text('Bạn muốn đạt mục tiêu gì?'),
       );
     });
   }
@@ -284,7 +282,7 @@ void main() {
       authState: const AuthViewState(),
     );
     expect(find.byKey(const Key('splash-brand')), findsOneWidget);
-    expect(find.text('Fuel your progress.'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsNothing);
   });
 
   testWidgets('auth-stream failure shows safe retry UI without raw details', (
@@ -316,11 +314,9 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
 
-    expect(find.text('Retry'), findsOneWidget);
+    expect(find.text('Thử lại'), findsOneWidget);
     expect(
-      find.text(
-        "We couldn't complete your request right now. Please try again later.",
-      ),
+      find.text('Chưa thể xử lý yêu cầu. Vui lòng thử lại sau.'),
       findsOneWidget,
     );
     expect(find.textContaining('raw network detail'), findsNothing);
@@ -370,7 +366,7 @@ void main() {
       resolvedState: const AuthViewState(
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
-      expectedDestination: find.text('Fuel your progress.'),
+      expectedDestination: find.text('Cùng bắt đầu nhé!'),
     );
   });
 
@@ -386,9 +382,7 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedDestination: find.text(
-        'What should your nutrition plan support?',
-      ),
+      expectedDestination: find.text('Bạn muốn đạt mục tiêu gì?'),
     );
   });
 
@@ -419,7 +413,7 @@ void main() {
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
     );
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
   });
 
   testWidgets('signed-out session may enter the public intro route', (
@@ -432,7 +426,7 @@ void main() {
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
     );
-    expect(find.text('Welcome to NOURA'), findsOneWidget);
+    expect(find.text('Chào bạn đến với NOURA'), findsOneWidget);
   });
 
   testWidgets('logged-out launch never redirects Intro to nickname', (
@@ -447,8 +441,8 @@ void main() {
       nicknameDraft: '',
     );
 
-    expect(find.text('Welcome to NOURA'), findsOneWidget);
-    expect(find.text('What should we call you?'), findsNothing);
+    expect(find.text('Chào bạn đến với NOURA'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsNothing);
   });
 
   testWidgets('completed session skips the intro and opens Today', (
@@ -512,8 +506,8 @@ void main() {
     );
     refresh.value++;
     await tester.pumpAndSettle();
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome to NOURA'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào bạn đến với NOURA'), findsNothing);
   });
 
   testWidgets('completed session skips public flow and opens Today', (
@@ -545,10 +539,7 @@ void main() {
         ),
       ),
     );
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
   });
 
   testWidgets('completed legacy profile is gated before Today', (tester) async {
@@ -564,7 +555,7 @@ void main() {
       nicknameDraft: '',
     );
 
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
   });
 
@@ -583,7 +574,7 @@ void main() {
     );
 
     expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
-    expect(find.text('What should we call you?'), findsNothing);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsNothing);
   });
 
   testWidgets('OTP route without pending email resumes onboarding safely', (
@@ -596,11 +587,8 @@ void main() {
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
     );
-    expect(find.text('Save your plan'), findsNothing);
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
-    expect(find.text('Check your email'), findsNothing);
+    expect(find.text('Lưu kế hoạch của bạn'), findsNothing);
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
+    expect(find.text('Kiểm tra email'), findsNothing);
   });
 }

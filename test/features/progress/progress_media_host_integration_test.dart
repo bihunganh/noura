@@ -215,15 +215,14 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('progress-tab-photos')));
+        await tester.pumpAndSettle();
         expect(reads, 1);
         expect(gateway.calls, 0);
         await tester.ensureVisible(
-          find.byKey(ProgressPrivatePhotoPanel.firstPhotoDropdownKey),
+          find.byKey(ProgressPrivatePhotoPanel.albumKey),
         );
-        expect(
-          find.byKey(ProgressPrivatePhotoPanel.firstPhotoDropdownKey),
-          findsOneWidget,
-        );
+        expect(find.byKey(ProgressPrivatePhotoPanel.albumKey), findsOneWidget);
         expect(
           container.read(progressPrivateMediaControllerProvider).state.phase,
           ProgressPrivateMediaPhase.idle,

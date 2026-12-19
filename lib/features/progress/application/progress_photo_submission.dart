@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
+
 import '../domain/progress.dart';
 import 'progress_controller.dart';
 import 'progress_protocol.dart';
@@ -58,6 +60,34 @@ final class ProgressPhotoIntent {
 
 enum ProgressPhotoUploadOutcome { applied, unresolved, rejected }
 
+/// In-memory proof from an explicit inspection. No URI, JPEG or hash is
+/// added to the durable journal. The submission consumes this exact object.
+final class ProgressPhotoReservation {
+  ProgressPhotoReservation(this.scope, this.intent, this._digest, this._size);
+  final ProgressSessionScope scope;
+  final ProgressPhotoIntent intent;
+  final String _digest;
+  final int _size;
+  bool matches(Uint8List jpeg) =>
+      jpeg.length == _size && sha256.convert(jpeg).toString() == _digest;
+  bool matchesCalendar(ProgressCalendar calendar) =>
+      identical(calendar.scope, scope) &&
+      calendar.timezone == intent.timezone &&
+      calendar.preferenceVersion == intent.preferenceVersion &&
+      intent.date.compareTo(calendar.today) <= 0;
+  @override
+  String toString() => 'ProgressPhotoReservation(redacted)';
+}
+
+abstract interface class ProgressFirstUploadGateway {
+  Future<ProgressPhotoUploadResult> beginReserved(
+    ProgressPhotoReservation reservation,
+    Uint8List jpeg, {
+    required Future<void> Function() verifyLocal,
+    required bool Function() isCurrent,
+  });
+}
+
 final class ProgressPhotoUploadResult {
   ProgressPhotoUploadResult({
     required this.backend,
@@ -66,6 +96,7 @@ final class ProgressPhotoUploadResult {
     required this.outcome,
     this.version,
     this.cancelledByVerifiedDeletion = false,
+    this.reservation,
   }) {
     progressWireUuid(ownerId);
     progressWireUuid(photoId);
@@ -86,6 +117,7 @@ final class ProgressPhotoUploadResult {
   final ProgressPhotoUploadOutcome outcome;
   final int? version;
   final bool cancelledByVerifiedDeletion;
+  final ProgressPhotoReservation? reservation;
   bool appliesTo(ProgressPhotoIntent intent) =>
       outcome == ProgressPhotoUploadOutcome.applied &&
       version == 3 &&
@@ -143,6 +175,7 @@ final class ProgressPhotoSubmission {
     required this.journal,
     required this.currentScope,
     required this.newPhotoId,
+    this.noPendingDelete,
   }) : _loopbackOnly = false;
 
   ProgressPhotoSubmission.forTesting({
@@ -150,6 +183,7 @@ final class ProgressPhotoSubmission {
     required this.journal,
     required this.currentScope,
     required this.newPhotoId,
+    this.noPendingDelete,
   }) : policy = const ProgressRuntimePolicy.closed(),
        _loopbackOnly = true {
     final uri = Uri.tryParse(gateway.backend);
@@ -161,6 +195,12 @@ final class ProgressPhotoSubmission {
   final ProgressPhotoJournal journal;
   final ProgressSessionScope? Function() currentScope;
   final String Function() newPhotoId;
+  final Future<bool> Function(ProgressSessionScope)? noPendingDelete;
+  ProgressPhotoReservation? _approved;
+  bool get _canResume =>
+      (policy.privatePhotosOnly || _loopbackOnly) &&
+      gateway is ProgressFirstUploadGateway &&
+      noPendingDelete != null;
   final ProgressRuntimePolicy policy;
   final bool _loopbackOnly;
   final _busy = <String, ProgressSessionScope>{};
@@ -204,6 +244,7 @@ final class ProgressPhotoSubmission {
       }
       _enter(key, scope);
       entered = true;
+      _approved = null;
       owned = Uint8List.fromList(original);
       final previous = await journal.load(gateway.backend, scope.ownerId);
       _check(scope);
@@ -244,6 +285,7 @@ final class ProgressPhotoSubmission {
       }
       _enter(key, scope);
       entered = true;
+      _approved = null;
       final intent = await journal.load(gateway.backend, scope.ownerId);
       _check(scope);
       if (intent == null) return null;
@@ -255,11 +297,81 @@ final class ProgressPhotoSubmission {
       _check(scope);
       await _finish(scope, intent, result);
       _check(scope);
+      final proof = result.reservation;
+      if (proof != null) {
+        if (!_canResume ||
+            result.outcome != ProgressPhotoUploadOutcome.unresolved ||
+            !identical(proof.scope, scope) ||
+            !proof.intent.sameAs(intent) ||
+            !await noPendingDelete!(scope)) {
+          throw const ProgressPhotoSubmissionFailure();
+        }
+        _check(scope);
+        _approved = proof;
+      }
       return result;
     } catch (_) {
       throw const ProgressPhotoSubmissionFailure();
     } finally {
       if (entered && identical(_busy[key], scope)) _busy.remove(key);
+    }
+  }
+
+  /// Only an explicit check can issue the one-use proof. This path never
+  /// creates an ID, reserves a slot, stages a second intent, or retries.
+  Future<ProgressPhotoUploadResult> continueFirstUpload(
+    ProgressPhotoReservation proof, {
+    required Uint8List jpeg,
+    required bool userConfirmed,
+    required bool Function() isCurrent,
+    required Future<ProgressCalendar?> Function() readCalendar,
+  }) async {
+    final scope = proof.scope, intent = proof.intent;
+    final key = '${gateway.backend}/${scope.ownerId}';
+    _check(scope);
+    if (!userConfirmed ||
+        !_canResume ||
+        !identical(proof, _approved) ||
+        !isCurrent() ||
+        !proof.matches(jpeg)) {
+      throw const ProgressPhotoSubmissionFailure();
+    }
+    _enter(key, scope);
+    _approved = null;
+    final owned = Uint8List.fromList(jpeg);
+    bool current() => _current(scope) && isCurrent();
+    Future<void> verifyLocal() async {
+      if (!current() || !await noPendingDelete!(scope) || !current()) {
+        throw const ProgressPhotoSubmissionFailure();
+      }
+      final row = await journal.load(gateway.backend, scope.ownerId);
+      if (row == null || !row.sameAs(intent) || !current()) {
+        throw const ProgressPhotoSubmissionFailure();
+      }
+    }
+
+    try {
+      final calendar = await readCalendar();
+      if (calendar == null || !proof.matchesCalendar(calendar) || !current()) {
+        throw const ProgressPhotoSubmissionFailure();
+      }
+      await verifyLocal();
+      final result = await (gateway as ProgressFirstUploadGateway)
+          .beginReserved(
+            proof,
+            owned,
+            verifyLocal: verifyLocal,
+            isCurrent: current,
+          );
+      _check(scope);
+      await _finish(scope, intent, result);
+      _check(scope);
+      return result;
+    } catch (_) {
+      throw const ProgressPhotoSubmissionFailure();
+    } finally {
+      owned.fillRange(0, owned.length, 0);
+      if (identical(_busy[key], scope)) _busy.remove(key);
     }
   }
 

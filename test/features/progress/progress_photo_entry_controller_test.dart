@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:crypto/crypto.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +13,8 @@ import 'package:noura/features/progress/data/progress_native_photo_picker.dart';
 import 'package:noura/features/progress/domain/progress.dart';
 
 import 'progress_draft_submission_test.dart' show ProductGateway;
-import 'progress_native_photo_picker_test.dart' show entryTestSelection;
+import 'progress_native_photo_picker_test.dart'
+    show entryTestSelection, entryTestJpeg;
 import 'progress_sdk_fixtures.dart';
 
 class EntryTestPicker implements ProgressPhotoPicker {
@@ -77,6 +80,56 @@ class EntryTestUpload implements ProgressPhotoEntryUpload {
   }
 }
 
+class _FirstUpload extends EntryTestUpload
+    implements ProgressPhotoFirstUploadPort {
+  int continuations = 0;
+  bool wrong = false;
+  @override
+  Future<ProgressPhotoUploadResult?> reconcile(
+    ProgressSessionScope scope,
+  ) async {
+    lookups++;
+    final jpeg = entryTestJpeg();
+    if (wrong) jpeg[20] ^= 1;
+    final intent = ProgressPhotoIntent(
+      backend: backend,
+      ownerId: scope.ownerId,
+      photoId: sdkRow,
+      date: ProgressDate.parse('2026-12-05'),
+      timezone: 'UTC',
+      preferenceVersion: 1,
+    );
+    return ProgressPhotoUploadResult(
+      backend: backend,
+      ownerId: scope.ownerId,
+      photoId: sdkRow,
+      outcome: ProgressPhotoUploadOutcome.unresolved,
+      reservation: ProgressPhotoReservation(
+        scope,
+        intent,
+        sha256.convert(jpeg).toString(),
+        jpeg.length,
+      ),
+    );
+  }
+
+  @override
+  Future<ProgressPhotoUploadResult> continueFirstUpload(
+    ProgressPhotoReservation proof, {
+    required Uint8List jpeg,
+    required bool userConfirmed,
+    required bool Function() isCurrent,
+    required Future<ProgressCalendar?> Function() readCalendar,
+  }) async {
+    expect(userConfirmed, isTrue);
+    expect(proof.matches(jpeg), isTrue);
+    expect(proof.matchesCalendar((await readCalendar())!), isTrue);
+    expect(isCurrent(), isTrue);
+    continuations++;
+    return result(proof.scope);
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late ProductGateway reader;
@@ -138,6 +191,41 @@ void main() {
     picker.dispose();
     progress.dispose();
   });
+  test(
+    'only explicit check + matching re-pick + confirm continues the same reservation',
+    () async {
+      entry.dispose();
+      final port = _FirstUpload();
+      upload = port;
+      entry = make();
+      await entry.reconcile(userConfirmed: false);
+      expect(entry.state.firstUpload, isFalse);
+      expect(port.lookups, 0);
+      port.wrong = true;
+      await entry.reconcile(userConfirmed: true);
+      expect(entry.state.firstUpload, isTrue);
+      expect(entry.state.date!.value, '2026-12-05');
+      expect(entry.setDate(ProgressDate.parse('2026-12-06')), isFalse);
+      await entry.pick();
+      expect(entry.canConfirm, isFalse);
+      expect(entry.state.preview, isNull);
+      expect(entry.state.message, contains('không khớp'));
+      expect(port.continuations, 0);
+      port.wrong = false;
+      await entry.reconcile(userConfirmed: true);
+      await entry.pick();
+      expect(entry.canConfirm, isTrue);
+      expect(entry.state.firstUpload, isTrue);
+      await entry.confirm(userConfirmed: false);
+      expect(port.continuations, 0);
+      await entry.confirm(userConfirmed: true);
+      expect(port.continuations, 1);
+      expect(port.submits, 0);
+      expect(entry.state.phase, ProgressPhotoEntryPhase.saved);
+      expect(entry.state.firstUpload, isFalse);
+    },
+  );
+
   test(
     'production gate/provider closes before context/native/SDK/journal',
     () async {

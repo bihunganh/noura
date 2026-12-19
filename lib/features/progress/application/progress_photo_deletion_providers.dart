@@ -12,7 +12,7 @@ import 'progress_runtime_policy.dart';
 /// Gate precedes config, SDK/source, journal and transport construction.
 final progressPhotoDeleteRuntimeProvider =
     Provider.autoDispose<ProgressPhotoDeleteRuntime?>((ref) {
-      if (!ref.watch(progressRuntimePolicyProvider).writes ||
+      if (!ref.watch(progressPhotoPolicyProvider).writes ||
           kIsWeb ||
           defaultTargetPlatform != TargetPlatform.android) {
         return null;
@@ -20,14 +20,14 @@ final progressPhotoDeleteRuntimeProvider =
       final config = ref.watch(progressRuntimeConfigProvider);
       if (config == null ||
           !ref
-              .watch(progressRuntimePolicyProvider)
+              .watch(progressPhotoPolicyProvider)
               .allowsWritesTo(config.normalizedUrl)) {
         return null;
       }
       final source = ref.watch(progressSdkSessionSourceProvider);
       if (source == null) return null;
       final runtime = ProgressPhotoDeleteRuntime.fromDirectSdk(
-        policy: ref.watch(progressRuntimePolicyProvider),
+        policy: ref.watch(progressPhotoPolicyProvider),
         config: config,
         client: ref.watch(supabaseClientProvider),
         source: source,
@@ -46,7 +46,7 @@ final progressPhotoDeletionControllerProvider =
           ? null
           : ref.watch(progressSdkSessionSourceProvider);
       final controller = ProgressPhotoDeletionController(
-        policy: ref.watch(progressRuntimePolicyProvider),
+        policy: ref.watch(progressPhotoPolicyProvider),
         progress: ref.watch(progressControllerProvider),
         media: ref.watch(progressPrivateMediaControllerProvider),
         bindings: ref.watch(progressMediaSnapshotBindingsProvider),

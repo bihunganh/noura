@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'dart:convert';
+import 'package:crypto/crypto.dart';
 
 import '../../food_logging/domain/food_diary.dart';
 
@@ -125,8 +126,13 @@ final class NutritionLogCommand {
     required this.mealNumber,
     this.portionId,
     this.foodName,
+    this.assistant = false,
+    this.namedMeal = false,
   }) {
     nutritionId(key);
+    if (assistant && (kind != 'catalog' || portionId != null)) {
+      throw const FormatException('Invalid assistant command.');
+    }
     nutritionId(foodId);
     if (foodName != null) nutritionText(foodName, 160);
     if (portionId != null) nutritionId(portionId);
@@ -146,6 +152,10 @@ final class NutritionLogCommand {
   factory NutritionLogCommand.fromJson(Map<String, dynamic> json) =>
       NutritionLogCommand(
         key: json['key'] as String,
+        namedMeal: json['named_meal_v1'] == true,
+        assistant: json.containsKey('assistant')
+            ? json['assistant'] as bool
+            : false,
         foodId: json['food_id'] as String,
         kind: json['kind'] as String,
         date: json['date'] as String,
@@ -156,6 +166,9 @@ final class NutritionLogCommand {
       );
 
   final String key;
+  final bool assistant;
+  // Local metadata. Never sent to the writer or included in a proof.
+  final bool namedMeal;
   final String foodId;
   final String kind;
   final String date;
@@ -165,6 +178,8 @@ final class NutritionLogCommand {
   final String? foodName;
   Map<String, Object?> toJson() => {
     'key': key,
+    if (assistant) 'assistant': true,
+    if (namedMeal) 'named_meal_v1': true,
     'food_id': foodId,
     'kind': kind,
     'date': date,
@@ -206,7 +221,161 @@ abstract interface class NutritionPendingStore {
   Future<void> remove(String ownerId, String key);
 }
 
-final class MemoryNutritionPendingStore implements NutritionPendingStore {
+/// This optional, device-local index stores only digests of confirmed row identities.
+/// A missing index is never evidence that the original slot was breakfast.
+abstract interface class MealLabelIndex {
+  Future<void> markNamed(String hash);
+  Future<Set<String>> matches(Set<String> hashes);
+}
+
+String mealDigest(String owner, String id, String date, int number) => sha256
+    .convert(utf8.encode(jsonEncode(['meal-v1', owner, id, date, number])))
+    .toString();
+
+Future<void> rememberMeal(
+  NutritionPendingStore store,
+  String owner,
+  NutritionLogCommand command,
+  NutritionLogReceipt receipt,
+) async {
+  if (!command.namedMeal ||
+      command.mealNumber == null ||
+      receipt.version != 1 ||
+      store is! MealLabelIndex) {
+    return;
+  }
+  try {
+    await (store as MealLabelIndex)
+        .markNamed(
+          mealDigest(owner, receipt.id, command.date, command.mealNumber!),
+        )
+        .timeout(const Duration(seconds: 2));
+  } catch (_) {
+    // A local label failure must never resubmit a confirmed write.
+  }
+}
+
+abstract interface class RecipeStorage {
+  Future<Map<String, String>> readRecipes(String owner);
+  Future<void> writeRecipe(String owner, String id, String payload);
+}
+
+/// Local-only metadata. No snapshot on this shelf authorizes a diary write.
+typedef ShelfItem = ({String identity, String name, bool favorite, int recent});
+typedef RecipeCursor = ({
+  String id,
+  String payload,
+  String day,
+  int meal,
+  int index,
+});
+
+abstract interface class FoodLibrary {
+  Future<List<ShelfItem>> shelf(String owner);
+  Future<void> favorite(String owner, NutritionFood food, bool enabled);
+  Future<RecipeCursor?> cursor(String owner);
+  Future<void> discard(String owner, RecipeCursor expected);
+  Future<void> stage(
+    String owner,
+    NutritionLogCommand command,
+    RecipeCursor step,
+  );
+  Future<void> finish(String owner, NutritionLogCommand command);
+}
+
+final class MemoryNutritionPendingStore
+    implements
+        NutritionPendingStore,
+        MealLabelIndex,
+        RecipeStorage,
+        FoodLibrary {
+  final _shelf = <String, Map<String, ShelfItem>>{};
+  final _cursors = <String, RecipeCursor>{};
+  final _flight = <String, (String, RecipeCursor)>{};
+  int _sequence = 0;
+  @override
+  Future<List<ShelfItem>> shelf(String owner) async =>
+      _shelf[owner]?.values.toList() ?? [];
+  @override
+  Future<void> favorite(String owner, NutritionFood food, bool enabled) async {
+    final rows = _shelf[owner] ??= {};
+    rows[food.identity] = (
+      identity: food.identity,
+      name: food.name,
+      favorite: enabled,
+      recent: rows[food.identity]?.recent ?? 0,
+    );
+  }
+
+  @override
+  Future<RecipeCursor?> cursor(String owner) async => _cursors[owner];
+  @override
+  Future<void> discard(String owner, RecipeCursor expected) async {
+    if (_commands[owner] != null || _cursors[owner] != expected) {
+      throw StateError('Changed');
+    }
+    _cursors.remove(owner);
+  }
+
+  @override
+  Future<void> stage(
+    String owner,
+    NutritionLogCommand command,
+    RecipeCursor step,
+  ) async {
+    if (_commands[owner] != null ||
+        _cursors[owner] != (step.index == 0 ? null : step)) {
+      throw StateError('Changed');
+    }
+    _commands[owner] = command;
+    _flight[owner] = (command.key, step);
+  }
+
+  @override
+  Future<void> finish(String owner, NutritionLogCommand command) async {
+    if (_commands[owner]?.key != command.key) throw StateError('Changed');
+    final pair = _flight[owner];
+    if (pair != null && pair.$1 == command.key) {
+      final s = pair.$2;
+      _cursors[owner] = (
+        id: s.id,
+        payload: s.payload,
+        day: s.day,
+        meal: s.meal,
+        index: s.index + 1,
+      );
+    }
+    if (command.foodName case final name?) {
+      final rows = _shelf[owner] ??= {};
+      final key = '${command.kind}:${command.foodId}';
+      rows[key] = (
+        identity: key,
+        name: name,
+        favorite: rows[key]?.favorite ?? false,
+        recent: ++_sequence,
+      );
+    }
+    await remove(owner, command.key);
+  }
+
+  final _books = <String, Map<String, String>>{};
+  @override
+  Future<Map<String, String>> readRecipes(String owner) async =>
+      Map.of(_books[owner] ?? const {});
+  @override
+  Future<void> writeRecipe(String owner, String id, String payload) async {
+    (_books[owner] ??= {})[id] = payload;
+  }
+
+  final _labels = <String>{};
+  @override
+  Future<void> markNamed(String hash) async {
+    _labels.add(hash);
+  }
+
+  @override
+  Future<Set<String>> matches(Set<String> hashes) async =>
+      hashes.intersection(_labels);
   final _commands = <String, NutritionLogCommand>{};
   @override
   Future<NutritionLogCommand?> load(String ownerId) async => _commands[ownerId];
@@ -223,6 +392,7 @@ final class MemoryNutritionPendingStore implements NutritionPendingStore {
   @override
   Future<void> remove(String ownerId, String key) async {
     if (_commands[ownerId]?.key == key) _commands.remove(ownerId);
+    _flight.remove(ownerId);
   }
 }
 

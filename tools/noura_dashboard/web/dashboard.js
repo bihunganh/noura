@@ -34,7 +34,7 @@ function badge(value, style) {
   const tone = style || ({ACCEPTED: 'good', PASS: 'good', BLOCKED: 'bad', FAIL: 'bad', NEEDS_FIX: 'bad',
     IN_PROGRESS: 'caution', READY_FOR_CHECKS: 'caution', UNVERIFIED: 'caution', PARTIAL: 'caution'})[value] || '';
   const labels = {ACCEPTED:'Đã nghiệm thu', PASS:'Đạt', BLOCKED:'Bị chặn', FAIL:'Không đạt',
-    NEEDS_FIX:'Cần sửa', IN_PROGRESS:'Chưa kết thúc', READY_FOR_CHECKS:'Chờ kiểm tra',
+    NEEDS_FIX:'Cần sửa', IMPLEMENTED:'Đã triển khai', LOCALLY_VERIFIED:'Đã kiểm cục bộ', DEV_VERIFIED:'Đã kiểm DEV', IN_PROGRESS:'Đang làm', READY_FOR_CHECKS:'Chờ kiểm tra',
     UNVERIFIED:'Chưa xác minh', PARTIAL:'Đang dở', PLANNED:'Chưa triển khai', READY:'Sẵn sàng'};
   return node('span', labels[value] ? `${labels[value]} · ${value}` : value || 'Chưa xác minh', `badge ${tone}`);
 }

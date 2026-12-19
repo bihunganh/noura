@@ -1,0 +1,1002 @@
+[
+  {
+    "code": "8936036023633",
+    "name": "Orion · Bánh Choco Pie",
+    "asset": "assets/retail/8936036023633.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936036023633",
+    "url": "https://images.openfoodfacts.org/images/products/893/603/602/3633/front_en.12.400.jpg",
+    "match": "ean",
+    "sha256": "a34d40898b3969d00b9727a4311f50d34909b9ddfa74660fc0e0c91e3acd57df"
+  },
+  {
+    "code": "8934803054590",
+    "name": "Oishi · Bánh nhân kem Pillows",
+    "asset": "assets/retail/8934803054590.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8934803054590",
+    "url": "https://images.openfoodfacts.org/images/products/893/480/305/4590/front_en.6.400.jpg",
+    "match": "ean",
+    "sha256": "aabcc9d1c37cfe1078fa6d12e7dcc42619c87af4e0ce025473f5798c7894dcd9"
+  },
+  {
+    "code": "8936036021646",
+    "name": "O’Star · Snack khoai tây vị tảo biển",
+    "asset": "assets/retail/8936036021646.webp",
+    "author": "icheck.vn",
+    "source": "https://icheck.vn/san-pham/snack-khoai-tay-vi-ta-o-bie-n-o-star-goi-58g-8936036021646",
+    "url": "https://photos.icheckcdn.net/C9OaEdAweSumQmOZjrQOMi-o0e40stve0lscts_jetw.jpg",
+    "match": "ean",
+    "sha256": "09cd10146f5125fd234507221eac90ee3f800e46807468f1abfef148e59c9254"
+  },
+  {
+    "code": "8936074609950",
+    "name": "Ichi · Bánh gạo Nhật",
+    "asset": "assets/retail/8936074609950.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936074609950",
+    "url": "https://images.openfoodfacts.org/images/products/893/607/460/9950/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "fd454eaeae27e6073c9e482332049ed72a468a98b5690a6c0569f1b22b1ba575"
+  },
+  {
+    "code": "8938506170892",
+    "name": "Karo · Bánh trứng tươi chà bông",
+    "asset": "assets/retail/8938506170892.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8938506170892",
+    "url": "https://images.openfoodfacts.org/images/products/893/850/617/0892/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "d347b3503f79c8e08810d3f5799d011eeb04500d1e9c959c2730ac066d6a13bc"
+  },
+  {
+    "code": "8934637011523",
+    "name": "Cholimex · Tương ớt",
+    "asset": "assets/retail/8934637011523.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8934637011523",
+    "url": "https://images.openfoodfacts.org/images/products/893/463/701/1523/front_vi.13.400.jpg",
+    "match": "ean",
+    "sha256": "b708fce9017d192e77bd7370414c744abd4146870fbc53269d6eec0cda6a7d76"
+  },
+  {
+    "code": "8934803024814",
+    "name": "Oishi · Snack Indo Chip",
+    "asset": "assets/retail/8934803024814.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8934803024814",
+    "url": "https://images.openfoodfacts.org/images/products/893/480/302/4814/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "9e43bac87929e8a3c9e13314d54d0ece6d0899ca5779431362194b43518a77db"
+  },
+  {
+    "code": "8936006344485",
+    "name": "JOJO · Đậu Hà Lan vị bò nướng cay",
+    "asset": "assets/retail/8936006344485.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936006344485",
+    "url": "https://images.openfoodfacts.org/images/products/893/600/634/4485/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "7479d946dddab712aa5627e957a296313ffd6a287483025c50217d84c9b4e7fa"
+  },
+  {
+    "code": "8938516953072",
+    "name": "Kobee · Khô heo cháy tỏi",
+    "asset": "assets/retail/8938516953072.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8938516953072",
+    "url": "https://images.openfoodfacts.org/images/products/893/851/695/3072/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "af07e7fcf951fcf4efd9489cb1eaff6586298c41bfcbf880a7322a711d1d8866"
+  },
+  {
+    "code": "8938505214740",
+    "name": "Marou · Sô cô la đen Tiền Giang 80%",
+    "asset": "assets/retail/8938505214740.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8938505214740",
+    "url": "https://images.openfoodfacts.org/images/products/893/850/521/4740/front_en.18.400.jpg",
+    "match": "ean",
+    "sha256": "4c7f1331efb178cc5d602001897df6d3ed3761a05c5e174bc2574b6e4c00add8"
+  },
+  {
+    "code": "8934563712150",
+    "name": "Hảo Hảo · Mì vị hành phi cay",
+    "asset": "assets/retail/8934563712150.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8934563712150",
+    "url": "https://images.openfoodfacts.org/images/products/893/456/371/2150/front_nb.21.400.jpg",
+    "match": "ean",
+    "sha256": "e3f28e562ba06992d0a4d5112d73276638d291319b746dd9f9ed4c7198e9b25e"
+  },
+  {
+    "code": "8934637515465",
+    "name": "Cholimex · Gia vị thịt kho",
+    "asset": "assets/retail/8934637515465.webp",
+    "author": "LOTTE Mart Việt Nam",
+    "source": "https://www.lottemart.vn/media/catalog/product/cache/300x300/8/9/8934637515465.jpg.webp",
+    "url": "https://www.lottemart.vn/media/catalog/product/cache/300x300/8/9/8934637515465.jpg.webp",
+    "match": "ean",
+    "sha256": "6e3778d3f779347b1933726480245aa729517a2e0136346ca1a7f8ef2b4a33e6"
+  },
+  {
+    "code": "8935297103887",
+    "name": "Bibigo · Bánh xếp tôm hẹ",
+    "asset": "assets/retail/8935297103887.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8935297103887",
+    "url": "https://images.openfoodfacts.org/images/products/893/529/710/3887/front_en.10.400.jpg",
+    "match": "ean",
+    "sha256": "9cb7d425c40b4c7f98f98ce862295ca2ba4ed79e591e2e522344bb157db47faf"
+  },
+  {
+    "code": "8934760210688",
+    "name": "Momiji · Sandwich khoai tây gạo lứt",
+    "asset": "assets/retail/8934760210688.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8934760210688",
+    "url": "https://images.openfoodfacts.org/images/products/893/476/021/0688/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "5fb0c027b285e892e0b7a2c771a7e18deca1a1134658bafef458dc61abbc9f4a"
+  },
+  {
+    "code": "8936036027082",
+    "name": "Orion · Snack khoai tây O’Star",
+    "asset": "assets/retail/8936036027082.webp",
+    "author": "LOTTE Mart Việt Nam",
+    "source": "https://www.lottemart.vn/media/catalog/product/cache/300x300/8/9/8936036027082.jpg.webp",
+    "url": "https://www.lottemart.vn/media/catalog/product/cache/300x300/8/9/8936036027082.jpg.webp",
+    "match": "ean",
+    "sha256": "434d324bb08554ad0276e9a04b6c8e4f63e9e2f127ab3aea9a8cb50cb0377507"
+  },
+  {
+    "code": "8934563167165",
+    "name": "Acecook · Mì không chiên Mikochi vị sườn heo",
+    "asset": "assets/retail/8934563167165.webp",
+    "author": "LOTTE Mart Việt Nam",
+    "source": "https://www.lottemart.vn/media/catalog/product/cache/300x300/8/9/8934563167165.jpg.webp",
+    "url": "https://www.lottemart.vn/media/catalog/product/cache/300x300/8/9/8934563167165.jpg.webp",
+    "match": "ean",
+    "sha256": "4654f052379df125a56e4481630bc87e7211d1c535c37a2c12597592bf787e93"
+  },
+  {
+    "code": "8934563304157",
+    "name": "Phú Hương · Miến vị lẩu Thái tôm",
+    "asset": "assets/retail/8934563304157.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8934563304157",
+    "url": "https://images.openfoodfacts.org/images/products/893/456/330/4157/front_vi.3.400.jpg",
+    "match": "ean",
+    "sha256": "c18c4fe1836043ec192db462823e3e01f234dbe2412dad3c306d8e6f5b1f3356"
+  },
+  {
+    "code": "8934563550196",
+    "name": "Hảo Hảo · Mì trộn ăn liền",
+    "asset": "assets/retail/8934563550196.webp",
+    "author": "simyphamonline.com",
+    "source": "https://simyphamonline.com/san-pham/mi-tron-to-hao-hao-tom-chua-cay-3g-mi-hao-hao-acecook",
+    "url": "https://simyphamonline.com/image/thumb/mi-tron-to-hao-hao-tom-chua-cay-3g-mi-hao-hao-acecook-3-500x500.webp",
+    "match": "ean",
+    "sha256": "a857d5e0929a34a98b7d45c985a562564939d893e5c5235e841b6534dccbab16"
+  },
+  {
+    "code": "8934637514659",
+    "name": "Cholimex · Tương cà",
+    "asset": "assets/retail/8934637514659.webp",
+    "author": "cholimexfood.com.vn",
+    "source": "https://cholimexfood.com.vn/tuong-ca-cholimex-chai-pet-270g/",
+    "url": "https://cholimexfood.com.vn/wp-content/uploads/2019/12/tuong-ca-270-pet-FILEminimizer.jpg",
+    "match": "variant",
+    "sha256": "37bfac1c798205d2a91e42e688c87010dfebfaa391a7ddb248bf425c254b3105"
+  },
+  {
+    "code": "8934637517209",
+    "name": "Cholimex · Xốt gà chiên mắm",
+    "asset": "assets/retail/8934637517209.webp",
+    "author": "prolife.com.vn",
+    "source": "https://prolife.com.vn/products/gia-vi-xot-cholimex-ga-chien-nuoc-mam",
+    "url": "http://cdn.hstatic.net/products/1000281508/4fc40ca01b314e51aec9510f870e8e55_dfc785682b764f06953e2e5fd034c37c_grande.png",
+    "match": "ean",
+    "sha256": "c14e04f7de00a42ddfd901868d929a5b581fcd73af61f4ba062bfa72c2186cc7"
+  },
+  {
+    "code": "8934680011488",
+    "name": "Slide · Khoai tây vị BBQ",
+    "asset": "assets/retail/8934680011488.webp",
+    "author": "icheck.vn",
+    "source": "https://icheck.vn/san-pham/snack-khoai-tay-vi-thit-nuong-slide-lon-75g-8934680011488",
+    "url": "https://photos.icheckcdn.net/f0Nnq7AbudrwghGundDdyv3gwio2kTtUBAA4vZFwVcE.jpg",
+    "match": "ean",
+    "sha256": "47105fa5883813a6b7c21694d5b0b19aa64551c9fe74a35946cd747c6d7fb5e3"
+  },
+  {
+    "code": "8934680011686",
+    "name": "Slide · Khoai tây vị phô mai",
+    "asset": "assets/retail/8934680011686.webp",
+    "author": "linchidofood.com.vn",
+    "source": "https://linchidofood.com.vn/san-pham/snack-khoai-tay-vi-pho-mai-slide-lon-60g/",
+    "url": "https://linchidofood.com.vn/wp-content/uploads/2025/10/snack-khoai-tay-vi-pho-mai-slide-lon-60g-01.jpg",
+    "match": "variant",
+    "sha256": "2b41f24e57e04d7dc717deac21199aa0c2b69cb1634d2a1ec79cfd3cf8d22cf2"
+  },
+  {
+    "code": "8934680028035",
+    "name": "Kinh Đô · Bánh quy giòn vị bò bít tết",
+    "asset": "assets/retail/8934680028035.webp",
+    "author": "satomart.vn",
+    "source": "https://satomart.vn/banh-quy-afc-vi-bo-bit-tet-hop-172g-8-goi",
+    "url": "https://bizweb.dktcdn.net/thumb/grande/100/514/431/products/729d6416604ec0479ef33cbcc799d082.webp?v=1716438622830",
+    "match": "ean",
+    "sha256": "c677eaa98c63202d391b56c6319762053faa154d40844d87266d9bfce91deedc"
+  },
+  {
+    "code": "8934680047432",
+    "name": "Oreo · Bánh Chocolate Pie",
+    "asset": "assets/retail/8934680047432.webp",
+    "author": "sieuthihoaba.com.vn",
+    "source": "https://sieuthihoaba.com.vn/banh-keo-cac-loai/banh-socola-socola/hop-banh-oreo-socola-pie-360g",
+    "url": "https://sieuthihoaba.com.vn/wp-content/uploads/2021/12/6cca08f5289df064c76273640ce942b7.jpg",
+    "match": "variant",
+    "sha256": "d95eb8371c0f5ac421ff2266e9950ce62e9adb3cd4ad9dd273a567d2883ea460"
+  },
+  {
+    "code": "8934696005150",
+    "name": "Hạ Long · Pa tê Hải Phòng",
+    "asset": "assets/retail/8934696005150.webp",
+    "author": "halongcanfoco.myharavan.com",
+    "source": "https://halongcanfoco.myharavan.com/products/pate-cot-den-hai-phong-90g",
+    "url": "http://product.hstatic.net/200000513543/product/ptcdhn-01_a0d41ee905af40cdb4d17c3af13bd1c6_grande.png",
+    "match": "variant",
+    "sha256": "9addc31c4fb204f4b05f1d5dab437ee5ce498842bda4cadd9587e64189405a2b"
+  },
+  {
+    "code": "8934717401343",
+    "name": "Bibigo · Bánh xếp Mandu hải sản",
+    "asset": "assets/retail/8934717401343.webp",
+    "author": "cjfoods.com.vn",
+    "source": "https://cjfoods.com.vn/product/mandu-hai-san/",
+    "url": "https://cdn.cjfoods.com.vn/wp-content/uploads/2026/06/BBMT-Mandu-Hai-san-175.webp",
+    "match": "variant",
+    "sha256": "adca35899a27d89dfa6a2ae25e35f14fbb86a03e4cdd923b78fcfa731f3ab995"
+  },
+  {
+    "code": "8934760210374",
+    "name": "Staff · Sandwich chà bông sốt tiêu",
+    "asset": "assets/retail/8934760210374.webp",
+    "author": "huunghi.com.vn",
+    "source": "https://huunghi.com.vn/staff-sandwich-cha-bong-sot-tieu-60g-2/",
+    "url": "https://huunghi.com.vn/wp-content/uploads/2025/06/Cha-bong-sot-tieu-1400x788.png",
+    "match": "variant",
+    "sha256": "6dc72ed2ea87f352c4bc73189e2fca2e89a692271b11435d912a86e941021bc7"
+  },
+  {
+    "code": "8934781022567",
+    "name": "Ông Chà Và · Sốt thịt kho tàu",
+    "asset": "assets/retail/8934781022567.webp",
+    "author": "ongchava.com",
+    "source": "https://ongchava.com/products/sot-thit-kho-tau-ong-cha-va-90gr",
+    "url": "http://cdn.hstatic.net/products/200000884087/thi_t_k__ch_a_c__t_n__16__d7a8f718458641ab85771cb8f8785a59_grande.png",
+    "match": "variant",
+    "sha256": "39266c2f8a7bf71d4e5ba95f12508a5bb081180da713a0adfd5df02653233c38"
+  },
+  {
+    "code": "8934781130217",
+    "name": "Okenki · Rong biển nướng",
+    "asset": "assets/retail/8934781130217.webp",
+    "author": "ongchava.com",
+    "source": "https://ongchava.com/products/rong-bien-kimbap-nuong-16gr",
+    "url": "http://cdn.hstatic.net/products/200000884087/artboard_1_7828750b36254088a026c068dac1cf4b_grande.png",
+    "match": "variant",
+    "sha256": "2a7fb044d7943b4845ea40dc456dbfef45da9833307ff66e2ea29d52cab35dea"
+  },
+  {
+    "code": "8934803043129",
+    "name": "Oishi · Snack phô mai",
+    "asset": "assets/retail/8934803043129.webp",
+    "author": "icheck.vn",
+    "source": "https://icheck.vn/san-pham/snack-pho-mat-mieng-oishi-goi-40g-8934803043129",
+    "url": "https://photos.icheckcdn.net/wGnp6ZIap8Ky3cSxtgB7KgqFPZLvVhcWDhc8vGb5t2U.jpg",
+    "match": "ean",
+    "sha256": "ce5d290aa0dd423fef8b4cd5912256153c5126a75b0c5e3597244aff84496e09"
+  },
+  {
+    "code": "8934803043259",
+    "name": "Oishi · Snack tôm",
+    "asset": "assets/retail/8934803043259.webp",
+    "author": "genshai.com.vn",
+    "source": "https://genshai.com.vn/products/8934803043259",
+    "url": "https://product.hstatic.net/200000352097/product/8934803043259_7960d182dd634e3699dac025b430e326_grande.png",
+    "match": "ean",
+    "sha256": "fb28c1811a23b0609939c2b9192357ae341e49fc72e79f38f97c8819dff940ae"
+  },
+  {
+    "code": "8934803043730",
+    "name": "Oishi · Snack nhân đậu phộng Pinattsu",
+    "asset": "assets/retail/8934803043730.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8934803043730",
+    "url": "https://images.openfoodfacts.org/images/products/893/480/304/3730/front_fr.10.400.jpg",
+    "match": "ean",
+    "sha256": "3175c54fb1cdd6d38522660b5e5b42c1ea21a1d9bc540a780a2472946245eb55"
+  },
+  {
+    "code": "8934803061420",
+    "name": "Oishi · Bánh gạo Haku",
+    "asset": "assets/retail/8934803061420.webp",
+    "author": "imnuts.vn",
+    "source": "https://imnuts.vn/products/snack-banh-gao-nuong-haku-oishi-du-vi-dang-tui-tien-loi",
+    "url": "https://cdn.hstatic.net/products/200000495609/banh-gao-nuong-haku-oishi-du-vi-banh-keo-an-vat-imnuts-n2_e0c1189753274682979e641b70c0eff5_master.jpg",
+    "match": "variant",
+    "sha256": "e9af7c4bdc0be50dcc699dd7ce3433e976d6867847ccd72d219911644c01b40f"
+  },
+  {
+    "code": "8934831106605",
+    "name": "Nhabexims · Trái cây rau củ sấy",
+    "asset": "assets/retail/8934831106605.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8934831106605",
+    "url": "https://images.openfoodfacts.org/images/products/893/483/110/6605/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "5e5bb2c49c071a6b861a9aff7a0163d22f9be5b94a40b414b9b388be39c5d5c0"
+  },
+  {
+    "code": "8934952007348",
+    "name": "Kido’s Bakery · Bánh rán Dorayaki",
+    "asset": "assets/retail/8934952007348.webp",
+    "author": "7-eleven.vn",
+    "source": "https://7-eleven.vn/san-pham/banh-dorayaki-kido-nhan-cha-bong-goi-30g",
+    "url": "https://image-cdn.7-eleven.vn/resize?type=webp&width=900&height=900&url=https%3A%2F%2Fcdn.7-eleven.vn%2Fproduction%2Fattachment_v2s%2Ffiles%2F4726_1751564024_original.jpg%3F1751564024",
+    "match": "ean",
+    "sha256": "d9f48e6ae0cddc1d021f42e30684c6155993cd963b5f2a3c7bb50817d57b6ae7"
+  },
+  {
+    "code": "8934966032190",
+    "name": "3 Miền · Chả giò tôm cua",
+    "asset": "assets/retail/8934966032190.webp",
+    "author": "www.weee.com",
+    "source": "https://www.weee.com/vi/product/3-Mien-Frozen-Vietnamese-Crab---Shrimp-Net-Rolls/104695/",
+    "url": "https://img08.weeecdn.net/product/image/048/768/3FE62ABB08E4423D.png!c1536x0_q80.auto",
+    "match": "variant",
+    "sha256": "ed7386f1a7ec729d08912e320c3cac46a355be28ea5a4d2bb3b3bb5625d9152b"
+  },
+  {
+    "code": "8935001712527",
+    "name": "Alpenliebe · Kẹo mềm dâu nho",
+    "asset": "assets/retail/8935001712527.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8935001712527",
+    "url": "https://images.openfoodfacts.org/images/products/893/500/171/2527/front_en.9.400.jpg",
+    "match": "ean",
+    "sha256": "ecbc0f5a4b7261bef098e94220f89f64254dc64c179076c9281925d3a62d5054"
+  },
+  {
+    "code": "8935001717706",
+    "name": "Chupa Chups · Kẹo Topmix",
+    "asset": "assets/retail/8935001717706.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8935001717706",
+    "url": "https://images.openfoodfacts.org/images/products/893/500/171/7706/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "f53891d69ecc2ba97455e021e5ffa24a15545d52fe628da438191ff732063f9b"
+  },
+  {
+    "code": "8935006356320",
+    "name": "Otto · Bánh mì sandwich",
+    "asset": "assets/retail/8935006356320.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8935006356320",
+    "url": "https://images.openfoodfacts.org/images/products/893/500/635/6320/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "d2de5a9d3ca89fcb877f0f0d69f009d2a408a25a2a531f42a6f209178c74b66f"
+  },
+  {
+    "code": "8935006363588",
+    "name": "Otto · Bánh mì hạt",
+    "asset": "assets/retail/8935006363588.webp",
+    "author": "linchidofood.com.vn",
+    "source": "https://linchidofood.com.vn/san-pham/banh-mi-sieu-hat-dinh-duong-otto-145g/",
+    "url": "https://linchidofood.com.vn/wp-content/uploads/2026/10/banh-mi-sieu-hat-dinh-duong-otto-145g.jpg",
+    "match": "variant",
+    "sha256": "ab25ca1ef21fc83b59b88f0d4e62cd1f628553bf5ac78746a827f50b93d7045f"
+  },
+  {
+    "code": "8935011801433",
+    "name": "Việt Đài · Ngũ cốc dinh dưỡng",
+    "asset": "assets/retail/8935011801433.webp",
+    "author": "icheck.vn",
+    "source": "https://icheck.vn/san-pham/ngu-coc-dinh-duong-500g-20-goi-x-25g-8935011801433",
+    "url": "https://photos.icheckcdn.net/QHH9j3WK7ZPRrtuahdLsGXSafAzoWjnK-AEguC_lsK8.jpg",
+    "match": "ean",
+    "sha256": "a8934ea7ecb6f52a14fe0a13db57be6f7455eccaba1914af3785abd854723857"
+  },
+  {
+    "code": "8935032201151",
+    "name": "Tuấn Đạt · Mít sấy",
+    "asset": "assets/retail/8935032201151.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8935032201151",
+    "url": "https://images.openfoodfacts.org/images/products/893/503/220/1151/front_fr.3.400.jpg",
+    "match": "ean",
+    "sha256": "cc8d6cb0309cb7d9d181e015c87a35d2aab412155fcc8f012727caa3b75363ed"
+  },
+  {
+    "code": "8935049020226",
+    "name": "Nutifood · Sữa chua không đường",
+    "asset": "assets/retail/8935049020226.webp",
+    "author": "ngoinhadinhduong.com",
+    "source": "https://ngoinhadinhduong.com/products/nutimilk-sua-chua-khong-duong-hop-100g?variant=1164649289",
+    "url": "https://cdn.hstatic.net/products/200000821091/sca_kh_ng_d__ng_76c3d74bf93f4586ad68299eb1429c7f_grande.webp",
+    "match": "ean",
+    "sha256": "d6c944155b1131ccce78c7b301e1856a554546c7fb3c32c7a3e09d5613bcbe56"
+  },
+  {
+    "code": "8935105810099",
+    "name": "Sea Crown · Cá thu sốt cà",
+    "asset": "assets/retail/8935105810099.webp",
+    "author": "satomart.vn",
+    "source": "https://satomart.vn/ca-nuc-sot-ca-sea-crown-hop-155g",
+    "url": "https://bizweb.dktcdn.net/thumb/grande/100/514/431/products/ca-nuc-sot-ca-sea-crown-hop-155g.jpg?v=1716026280627",
+    "match": "ean",
+    "sha256": "3cbaed509e7c90cb8a8f650dc15512864855ceee03f75a195fe86dd894116b9b"
+  },
+  {
+    "code": "8935105810242",
+    "name": "Sea Crown · Cá mòi sốt cà",
+    "asset": "assets/retail/8935105810242.webp",
+    "author": "icheck.vn",
+    "source": "https://icheck.vn/san-pham/ca-trich-sot-ca-sea-crown-hop-125g-8935105810242",
+    "url": "https://photos.icheckcdn.net/6Tw0b8uHTwr69P-45Pinbim3edTpAC7NqZI8Su3XYmA.jpg",
+    "match": "ean",
+    "sha256": "fda51b7091c0c26996017d5ec8996c06fd2c76e01773b18c8779fdf2d0133fc8"
+  },
+  {
+    "code": "8935217420476",
+    "name": "TH true · Phô mai que",
+    "asset": "assets/retail/8935217420476.webp",
+    "author": "thtruemart.vn",
+    "source": "https://thtruemart.vn/products/phomat-que-mozzarella-th-true-cheese",
+    "url": "https://cdn.hstatic.net/products/200001185942/53_bb8d16a4d29949c1b6f1fff792020317_grande.jpg",
+    "match": "variant",
+    "sha256": "501256f91a08fc186da2b7357209f9710d872c9ee575d570d7a79bc3f8cda3fa"
+  },
+  {
+    "code": "8935217451319",
+    "name": "TH true MILK · Sữa chua ngũ cốc ca cao",
+    "asset": "assets/retail/8935217451319.webp",
+    "author": "dalatmilkshop.com",
+    "source": "https://dalatmilkshop.com/san-pham/th-sua-chua-ngu-coc-ca-cao",
+    "url": "https://dalatmilkshop.com/san-pham/images/th-sua-chua-an/THSuaChuaNguCocCaCaoTuNhien.webp",
+    "match": "ean",
+    "sha256": "b4d07675a96729b82bafca1e6b8d7bda3b85ccb7e24b0e0dd1e77f5980169172"
+  },
+  {
+    "code": "8935299645989",
+    "name": "Cobi Bread · Bánh mì kem phô mai trắng",
+    "asset": "assets/retail/8935299645989.webp",
+    "author": "cobibread.com",
+    "source": "https://cobibread.com/product/banh-mi-dong-lanh-kem-pho-mai-trang/",
+    "url": "https://cobibread.com/wp-content/uploads/2025/04/fresh-cheese-bread-1.jpg",
+    "match": "variant",
+    "sha256": "fc5905ea2cc287beed08f31a65bd03ef2b3e87bb5be893156fccfbb5afc573c9"
+  },
+  {
+    "code": "8935299646061",
+    "name": "Cobi Bread · Bánh mì kem bánh quy",
+    "asset": "assets/retail/8935299646061.webp",
+    "author": "tteokbokki.vn",
+    "source": "https://tteokbokki.vn/collections/banh-keo-nhap-khau/products/banh-mi-kem-tuoi-vi-cookie-cobi-bread-75g",
+    "url": "https://tteokbokki.vn/cdn/shop/files/banh-mi-kem-tuoi-vi-cookie-cobi-bread_1200x1200.png?v=1781595046",
+    "match": "ean",
+    "sha256": "eb448e00a823d0dca5def14662205b3167d3900e87526fbb1c707ebc594e976a"
+  },
+  {
+    "code": "8935299648614",
+    "name": "Cobi Bread · Bánh mì túi xúc xích phô mai",
+    "asset": "assets/retail/8935299648614.webp",
+    "author": "cobibread.com",
+    "source": "https://cobibread.com/product/banh-mi-nuong-nhan-xuc-xich-pho-mai/",
+    "url": "https://cobibread.com/wp-content/uploads/2025/04/xuc-xich-pho-mai.jpg",
+    "match": "variant",
+    "sha256": "1111e291a0b38e7963aa1880d77a6d51ac8a7a7dc1d274a1db1086bb3cfab9f7"
+  },
+  {
+    "code": "8935299653854",
+    "name": "Cobi Bread · Bánh mì kem dưa lưới Soboro",
+    "asset": "assets/retail/8935299653854.webp",
+    "author": "cobibread.com",
+    "source": "https://cobibread.com/product/banh-mi-soboro-kem-tuoi-dua-luoi/",
+    "url": "https://cobibread.com/wp-content/uploads/2025/08/melon1.jpg",
+    "match": "variant",
+    "sha256": "92e3074156c7ef023501ae78c98cef516803606893898f2f9daecc91798a7e63"
+  },
+  {
+    "code": "8935311100335",
+    "name": "Vifon · Mì Hoàng Gia thịt bằm",
+    "asset": "assets/retail/8935311100335.webp",
+    "author": "www.foodland-express.com",
+    "source": "https://www.foodland-express.com/instant-soups/instant-noodle-with-minced-pork-hoang-gia-130g/",
+    "url": "https://www.foodland-express.com/sub/foodland.sk/shop/product/instantna-polievka-s-mletym-bravcovym-masom-hoang-gia-130g-2528.jpg",
+    "match": "ean",
+    "sha256": "f3d13d147b4856e164c7e4e9316b2b3ef2c355f2f5294915233b2d0a71263ca3"
+  },
+  {
+    "code": "8935311103121",
+    "name": "Vifon · Mì chua cay",
+    "asset": "assets/retail/8935311103121.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8935311103121",
+    "url": "https://images.openfoodfacts.org/images/products/893/531/110/3121/front_vi.3.400.jpg",
+    "match": "ean",
+    "sha256": "e8396dcfe23b13e418b85be43b85c5578c46b2fe1cdf7334bde466871ec1c01c"
+  },
+  {
+    "code": "8935311110402",
+    "name": "Hoàng Gia · Hủ tiếu Nam Vang",
+    "asset": "assets/retail/8935311110402.webp",
+    "author": "www.foodland-express.com",
+    "source": "https://www.foodland-express.com/instant-soups/phnom-penh-instant-rice-noodles-vifon-120g/",
+    "url": "https://www.foodland-express.com/sub/foodland.sk/shop/product/instantna-polievka-s-ryzovymi-rezancami-phnom-penh-styl-vifon-12-2476.jpg",
+    "match": "ean",
+    "sha256": "6cd30fb08b7b93f09f0e680c15dac5e3a64a8bf934965e6ef517f1b6841736f0"
+  },
+  {
+    "code": "8935311110587",
+    "name": "Vifon · Cháo gói",
+    "asset": "assets/retail/8935311110587.webp",
+    "author": "vifon.com.vn",
+    "source": "https://vifon.com.vn/vn/chao-thit-bam-70g.html",
+    "url": "https://vifon.com.vn/vnt_upload/product/bằm.png",
+    "match": "variant",
+    "sha256": "b20ae0076e46559d5ac61fcb1ccda7af1a07bc7d6dfc1b34d8f3d93ba2a8dcc1"
+  },
+  {
+    "code": "8936003722064",
+    "name": "L’angfarm · Khô gà lá chanh",
+    "asset": "assets/retail/8936003722064.webp",
+    "author": "langfarm.com",
+    "source": "https://langfarm.com/en/products/kho-ga-cay-la-chanh-dac-san-langfarm",
+    "url": "https://prod-langfarm-bucketstack-bucketd7feb781-f2iejaoup3ga.s3.amazonaws.com/images/1727774533444_Kho_ga_cay_la_chanh_dac_san_Langfarm___00001.jpg",
+    "match": "variant",
+    "sha256": "d392bcc1f49cac914122c17efc03ec0af87dae3da1457ba44dbe07dd05044521"
+  },
+  {
+    "code": "8936010681675",
+    "name": "Cung Đình · Hủ tiếu Nam Vang",
+    "asset": "assets/retail/8936010681675.webp",
+    "author": "www.foodland-express.pl",
+    "source": "https://www.foodland-express.pl/wietnamskie-makarony-blyskawiczne-i-zupy/zupa-blyskawiczna-cung-dinh-o-smaku-owocow-morza-78-g/",
+    "url": "https://www.foodland-express.pl/sub/foodland.sk/shop/product/cung-dinh-instantna-polievka-s-prichutou-morske-plody-78-g-2757.jpg",
+    "match": "ean",
+    "sha256": "f6923b5efb3db493e1416bd8660c5e9babed5b3bf47c7dc652780484b2b21e90"
+  },
+  {
+    "code": "8936014313084",
+    "name": "Tân Huê Viên · Bánh pía",
+    "asset": "assets/retail/8936014313084.webp",
+    "author": "dailyhcm.congtytanhuevien.vn",
+    "source": "https://dailyhcm.congtytanhuevien.vn/san-pham/banh-pia-tan-hue-vien-4-sao-540g/",
+    "url": "https://dailyhcm.congtytanhuevien.vn/wp-content/uploads/2019/06/banh-pia-dau-xanh-sau-rieng-540f.jpg",
+    "match": "variant",
+    "sha256": "4a634afa12cf8d7e3cde567bddc2fa5f3872fba1b49f4b1938d3fe4b1c9adb7f"
+  },
+  {
+    "code": "8936014316610",
+    "name": "Tân Huê Viên · Bánh pía chay",
+    "asset": "assets/retail/8936014316610.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936014316610",
+    "url": "https://images.openfoodfacts.org/images/products/893/601/431/6610/front_vi.3.400.jpg",
+    "match": "ean",
+    "sha256": "725f5a75c614f3bbca7237cfab91d8d873b4c9e1ed7342d4d7d5bd7261e000be"
+  },
+  {
+    "code": "8936028044530",
+    "name": "Barona · Xốt nướng BBQ",
+    "asset": "assets/retail/8936028044530.webp",
+    "author": "minhcaumart.vn",
+    "source": "https://minhcaumart.vn/san-pham/thuc-pham-che-bien/dau-hao-do-kho-gia-vi-khac/xot-gia-vi-hoan-chinh-thit-nuong-bbq-barona-goi-80g.html",
+    "url": "https://minhcaumart.vn/media/com_eshop/products/8936028044530.jpg",
+    "match": "ean",
+    "sha256": "ce4ae2ef2b82b5bcff6eaa794b5101461493f6405fe1657be89691baae222989"
+  },
+  {
+    "code": "8936029425321",
+    "name": "O’Star × Swing · Snack 2MIX phô mai cay",
+    "asset": "assets/retail/8936029425321.webp",
+    "author": "orion.vn",
+    "source": "https://orion.vn/tin-tuc/thong-cao-bao-chi/o-star-x-swing-2mix-hai-lat-khoai-mix-bung-no-vi-giac/",
+    "url": "https://orion.vn/media/rnaegr22/2mix-kv_groupware.png?width=350",
+    "match": "variant",
+    "sha256": "44574c39856c5bd2b909f373915562fb61c856f5bc57e0e14275f11c91eb3316"
+  },
+  {
+    "code": "8936029427714",
+    "name": "O’Star · Snack vị xoài lắc muối ớt",
+    "asset": "assets/retail/8936029427714.webp",
+    "author": "orion.vn",
+    "source": "https://orion.vn/tin-tuc/thong-tin-san-pham/orion-ra-mat-bo-doi-snack-pho-len-moi-swing-kho-bo-xe-soi-va-o-star-xoai-lac-muoi-ot/",
+    "url": "https://orion.vn/media/15ajtoxj/1791441297122_3316890664347665786_3316890664347665786_33834508fd3391110de454e88079a590.jpg?width=350",
+    "match": "variant",
+    "sha256": "0ee3d22ed1d31ff601f1590fa27d9da0f643ea16b32aae94d156b81cd10be4b6"
+  },
+  {
+    "code": "8936034879034",
+    "name": "Ponnie · Xúc xích bắp",
+    "asset": "assets/retail/8936034879034.webp",
+    "author": "sieuthibigtrend.com",
+    "source": "https://sieuthibigtrend.com/products/xuc-xich-ponnie-vi-bap-120g/684169",
+    "url": "https://cdn2-retail-images.kiotviet.vn/2026/05/09/bigtrend/8d0c200a41e145e5937c0ced10ad9d5d.jpeg",
+    "match": "ean",
+    "sha256": "d5bc4148a6f0267caba793029c151e29503cea4b9ef6da314a51be779a34b8fe"
+  },
+  {
+    "code": "8936035440011",
+    "name": "Angst-Trường Vinh · Ba rọi xông khói",
+    "asset": "assets/retail/8936035440011.webp",
+    "author": "icheck.vn",
+    "source": "https://icheck.vn/san-pham/ba-roi-xong-khoi-xat-lat-angst-truong-vinh-goi-200g-8936035440011",
+    "url": "https://photos.icheckcdn.net/j2s2haZg-vbZQY5XaogOvMtqSQ_WOq26SUemewV8gDo.jpg",
+    "match": "ean",
+    "sha256": "ebeaca54f3037c60ee347343ce049747651232f0c5aea00e13246b1848c2c78f"
+  },
+  {
+    "code": "8936036021172",
+    "name": "Orion · Snack Marine Boy vị rong biển",
+    "asset": "assets/retail/8936036021172.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936036021172",
+    "url": "https://images.openfoodfacts.org/images/products/893/603/602/1172/front_en.4.400.jpg",
+    "match": "ean",
+    "sha256": "1df7711cb839d64aab520816bbd724df06f1877f0ad4273ff5c208aadfd620a8"
+  },
+  {
+    "code": "8936036026191",
+    "name": "An · Bánh gạo vị tảo biển",
+    "asset": "assets/retail/8936036026191.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936036026191",
+    "url": "https://images.openfoodfacts.org/images/products/893/603/602/6191/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "2cb6742a376ee12363a3afaa02c0adf716cf9c6d646804d35c8a057437723aa3"
+  },
+  {
+    "code": "8936036026962",
+    "name": "O’Star · Snack phô mai trứng muối",
+    "asset": "assets/retail/8936036026962.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936036026962",
+    "url": "https://images.openfoodfacts.org/images/products/893/603/602/6962/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "20796aae5325c7f6b8f0f63c5f467bb5e422923b5356b050137134374383353f"
+  },
+  {
+    "code": "8936036027518",
+    "name": "Orion · Bánh quy Gouté",
+    "asset": "assets/retail/8936036027518.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936036027518",
+    "url": "https://images.openfoodfacts.org/images/products/893/603/602/7518/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "eebb0fd07dc386f1c2b8b7ef2c0b391970a659180dcea360818fa78c58a49813"
+  },
+  {
+    "code": "8936036027891",
+    "name": "Swing · Snack Cheez",
+    "asset": "assets/retail/8936036027891.webp",
+    "author": "www.lottemart.vn",
+    "source": "https://www.lottemart.vn/vi-pto/product/banh-snack-khoai-tay-swing-double-cheese-goi-95g-8936036027891-p11685",
+    "url": "https://www.lottemart.vn/media/catalog/product/cache/300x300/8/9/8936036027891.jpg",
+    "match": "ean",
+    "sha256": "e0bfeadb79d7caabbeba0ca199beaafb5d0789dd8a2707242cebdfdea7e4db06"
+  },
+  {
+    "code": "8936036029475",
+    "name": "Swing · Khoai tây chiên vị bít tết",
+    "asset": "assets/retail/8936036029475.webp",
+    "author": "soibien.vn",
+    "source": "https://soibien.vn/swing-snack-kt-chien-vi-bit-tet-kieu-new-york-108g--s230500740",
+    "url": "https://lh3.googleusercontent.com/25nMmNjSQUz08zVheK286uVnDBrWazOr2RossPIMgJ_MUjJ93n5SqweWs93IbDUuMqA7zQt_6SXd3XyMJtPFJ0xjYk0wn0Y",
+    "match": "variant",
+    "sha256": "8555616873fd18ec08fcf13ad7fbe09077ddf1d15100ab4ed2d7ab86406deecb"
+  },
+  {
+    "code": "8936036029697",
+    "name": "Opera · Bánh vị sô cô la hạt phỉ",
+    "asset": "assets/retail/8936036029697.webp",
+    "author": "fmcg-viet.com",
+    "source": "https://fmcg-viet.com/product/orion-opera-chocolate-cake/",
+    "url": "https://fmcg-viet.com/wp-content/uploads/2023/04/Orion-opera-chocolate.jpg",
+    "match": "ean",
+    "sha256": "e3817d54c35cc5d55da9e6a70675f8312708fafefd247e8bd71b58f9e68e998d"
+  },
+  {
+    "code": "8936047447022",
+    "name": "Majestic · Bánh quy bơ",
+    "asset": "assets/retail/8936047447022.webp",
+    "author": "richy.com.vn",
+    "source": "https://richy.com.vn/banh-hop-thiec-majestic-382.html",
+    "url": "https://richy.com.vn/pic/Product/mjt-xanh-do_3714_hasthumb_thumb_1312.webp",
+    "match": "ean",
+    "sha256": "f96af7abbf6f75238dc2a681f4235550527a237a8d25c7e32209ff7f71c2094e"
+  },
+  {
+    "code": "8936048470760",
+    "name": "Reeva · Mì lẩu nấm chua cay",
+    "asset": "assets/retail/8936048470760.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936048470760",
+    "url": "https://images.openfoodfacts.org/images/products/893/604/847/0760/front_vi.3.400.jpg",
+    "match": "ean",
+    "sha256": "ade0cbf0cb0bdcd9e68a42faf428d378158d0f1d4d5777828d9b627c0dbff9e0"
+  },
+  {
+    "code": "8936067661149",
+    "name": "Coffee Braka · Bánh quy cà phê",
+    "asset": "assets/retail/8936067661149.webp",
+    "author": "vietnamlibra.com",
+    "source": "https://vietnamlibra.com/banh-quy/banh-cracker-ca-phe-p143.html",
+    "url": "https://vietnamlibra.com/images/products/2023/11/02/large/coffee-150g_1698912121.jpg",
+    "match": "variant",
+    "sha256": "5ab07051e9f7d9e18985ca47930e242387ca930a036ec48201f74af81ab23695"
+  },
+  {
+    "code": "8936074609646",
+    "name": "Ichi · Bánh gạo mini mật ong",
+    "asset": "assets/retail/8936074609646.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936074609646",
+    "url": "https://images.openfoodfacts.org/images/products/893/607/460/9646/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "d9390ac2f23b8906dae0686d014cdcffe1e9bc20d6d7955a96863d6631b23232"
+  },
+  {
+    "code": "8936078571932",
+    "name": "Bảo Ngọc · Sandwich sữa Hokkaido",
+    "asset": "assets/retail/8936078571932.webp",
+    "author": "icheck.vn",
+    "source": "https://icheck.vn/san-pham/banh-mi-sandwich-sua-tuoi-hokkaido-185g-8936078571932",
+    "url": "https://assets.icheck.vn/image/2022/icheck/11/598fd4f64b34f8e0f21afc1535b86cff.PNG",
+    "match": "ean",
+    "sha256": "60973c590804fcd49648d1baccbd15726bb1bde413b3aaa6d164a12da335e020"
+  },
+  {
+    "code": "8936079121716",
+    "name": "Poca · Snack bắp phô mai",
+    "asset": "assets/retail/8936079121716.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936079121716",
+    "url": "https://images.openfoodfacts.org/images/products/893/607/912/1716/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "18682709964e68a10d9923b81b872d4c036352a513b2c03824993ec3b9015707"
+  },
+  {
+    "code": "8936079121822",
+    "name": "Lay’s · Khoai tây vị rong biển gói gia đình",
+    "asset": "assets/retail/8936079121822.webp",
+    "author": "lym.vn",
+    "source": "https://lym.vn/en/product/snack-khoai-tay-lay-s-vi-tao-bien-nori-goi-150-g/",
+    "url": "https://minio.lym.vn/lym.vn/uploads/2026/10/lays-pep-fd-007-tao-bien-nori-150-g-main.webp",
+    "match": "ean",
+    "sha256": "892541d498c534b6bfb052630affcf90020bb6ffac487414fa21004f86df533f"
+  },
+  {
+    "code": "8936079122331",
+    "name": "Poca · Đậu phộng da cá",
+    "asset": "assets/retail/8936079122331.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936079122331",
+    "url": "https://images.openfoodfacts.org/images/products/893/607/912/2331/front_vi.3.400.jpg",
+    "match": "ean",
+    "sha256": "53a2c93bdf0f3772a4118ade836458071b9cc11199ceffb070f4ea5dea8088de"
+  },
+  {
+    "code": "8936079123864",
+    "name": "Lay’s · Khoai tây MAX vị kem chua hành",
+    "asset": "assets/retail/8936079123864.webp",
+    "author": "lym.vn",
+    "source": "https://lym.vn/en/product/snack-khoai-tay-lay-s-max-vi-kem-chua-hanh-goi-42-g/",
+    "url": "https://minio.lym.vn/lym.vn/uploads/2026/10/lays-pep-fd-026-kem-chua-hanh-42-g-main.webp",
+    "match": "ean",
+    "sha256": "02f14cece46b270dcc8225b401f8a8387e10196dac601b65081c53917d85c73c"
+  },
+  {
+    "code": "8938506090053",
+    "name": "Alluvia · Sô cô la đen ít đường 85%",
+    "asset": "assets/retail/8938506090053.webp",
+    "author": "www.socolaalluvia.com",
+    "source": "https://www.socolaalluvia.com/products/dark-chocolate-85",
+    "url": "https://cdn.hstatic.net/products/200001008465/13_6127990d360848cba2dc5119d3f73a93_grande.png",
+    "match": "variant",
+    "sha256": "9857bc44f9036aa816435475b902e3393ef525178649fcfbcb4708c71f74d6a4"
+  },
+  {
+    "code": "8936079124977",
+    "name": "Lay’s · Khoai tây MAX vị tảo biển",
+    "asset": "assets/retail/8936079124977.webp",
+    "author": "www.murraycashandcarry.com",
+    "source": "https://www.murraycashandcarry.com/shop/4977-lay-s-max-japanese-style-seaweed-75g-vietnam-46688",
+    "url": "https://www.murraycashandcarry.com/web/image/product.template/46688/image_1024?unique=4f9c208",
+    "match": "ean",
+    "sha256": "90fb2efb8a1368b9aef66b56328a11ff1d469f16f9bbdeeee9b1afc19343ee98"
+  },
+  {
+    "code": "8936101345929",
+    "name": "Tân Tân · Đậu phộng tỏi ớt",
+    "asset": "assets/retail/8936101345929.webp",
+    "author": "muaday.vn",
+    "source": "https://muaday.vn/c/8936101345929",
+    "url": "https://muaday.vn/image/83f30d6f-7b00-414f-b6b9-c194b2108661",
+    "match": "ean",
+    "sha256": "12461e4ac6bb43b153c7bf0450b68bb7981e9e22d0232c4130dbcf64342fe2ff"
+  },
+  {
+    "code": "8936125676542",
+    "name": "Hoàng Bách · Kẹo mè xửng",
+    "asset": "assets/retail/8936125676542.webp",
+    "author": "khamphahue.com.vn",
+    "source": "https://khamphahue.com.vn/Hue-24h/Chi-tiet/tid/Me-xung-Hue.html/pid/16206/cid/313",
+    "url": "https://khamphahue.com.vn/Portals/0/Medias/Nam2023/T11/Khamphahue-me-xung-hue.jpg",
+    "match": "type",
+    "sha256": "29a36d05ca680b3c23e57715ccfcf27de38e558ad0ec802dd0c34fb5ed52713a"
+  },
+  {
+    "code": "8936127150385",
+    "name": "Nuts Fami · Hạt điều rang không muối",
+    "asset": "assets/retail/8936127150385.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936127150385",
+    "url": "https://images.openfoodfacts.org/images/products/893/612/715/0385/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "8995fb34c57d18c8bb421f8083a65e52ca09cfc726cf93333652cf9497846cb4"
+  },
+  {
+    "code": "8936136164700",
+    "name": "Omachi · Mì ly xốt bò hầm",
+    "asset": "assets/retail/8936136164700.webp",
+    "author": "lsplace.com.vn",
+    "source": "https://lsplace.com.vn/products/omachi-mi-coc-vi-sot-bo-ham?view=en",
+    "url": "https://product.hstatic.net/200000438877/product/up-san-pham_a335c6ec38394c2582d641f55ec5ff14_grande.jpg",
+    "match": "ean",
+    "sha256": "6f25ff7bd108de567011ac81b7ba134683d7caf4dce9587fa518b7c3e07c3230"
+  },
+  {
+    "code": "8936177980185",
+    "name": "Fresh Garden · Bánh mì gối trắng",
+    "asset": "assets/retail/8936177980185.webp",
+    "author": "icheck.vn",
+    "source": "https://icheck.vn/san-pham/banh-my-goi-trang-330g-8936177980185",
+    "url": "https://assets.icheck.vn/image/2022/icheck/9/faebf59e8681097a11f17c1af9267393.jpg",
+    "match": "ean",
+    "sha256": "aa4ec80d054c5eba1a65f59883396b99d7ff085b44f74fc85279a97395a4378c"
+  },
+  {
+    "code": "8936177981403",
+    "name": "Fresh Garden · Bánh mì gối nguyên cám",
+    "asset": "assets/retail/8936177981403.webp",
+    "author": "www.freshgarden.vn",
+    "source": "https://www.freshgarden.vn/blogs/news/banh-mi-goi-fresh-garden",
+    "url": "https://file.hstatic.net/200000411281/file/banh-mi-goi-fresh-garden-4_a7a2b09976104caf8af701615f92c239_grande.jpg",
+    "match": "variant",
+    "sha256": "0e616df2e8276b2372ae03a7a7176bc4474b644bac78b5acbd547b41ad43cb6e"
+  },
+  {
+    "code": "8936185690878",
+    "name": "LB · Chuối sấy dẻo",
+    "asset": "assets/retail/8936185690878.webp",
+    "author": "vuonbaphan.com",
+    "source": "https://vuonbaphan.com/products/chuoi-gia-huong-say-deo",
+    "url": "https://vuonbaphan.com/cdn/shop/files/Chuoi_gia_huong_say_deo.jpg?v=1791683723",
+    "match": "type",
+    "sha256": "5d76bf480f7a1fc1411adf4fc98310c8e35f5510748acae4e3b9c95071597c6a"
+  },
+  {
+    "code": "8936221041817",
+    "name": "Omachi · Mì bắp bò hầm dưa chua",
+    "asset": "assets/retail/8936221041817.webp",
+    "author": "minhcaumart.vn",
+    "source": "https://minhcaumart.vn/san-pham/thuc-pham-che-bien/mi-an-lien/mi-omachi-dua-chua-120gr.html",
+    "url": "https://minhcaumart.vn/media/com_eshop/products/8936136161334.jpg",
+    "match": "ean",
+    "sha256": "b1eda98b1dcb4cc41d1d1bcd8393b41e9488f82eff306bfc3df85b9d1e2fefff"
+  },
+  {
+    "code": "8936221043064",
+    "name": "Omachi · Mì Tom Yum",
+    "asset": "assets/retail/8936221043064.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936221043064",
+    "url": "https://images.openfoodfacts.org/images/products/893/622/104/3064/front_en.3.400.jpg",
+    "match": "ean",
+    "sha256": "ad190e313a2bcd407ae6f91274de554889493eff8d03ad7e45d890d62cb77b21"
+  },
+  {
+    "code": "8936221043880",
+    "name": "Omachi · Mì trộn tôm phô mai trứng muối",
+    "asset": "assets/retail/8936221043880.webp",
+    "author": "sieuthituson.com",
+    "source": "https://sieuthituson.com/mi-tron-omachi-xot-tom-pho-mai-trung-muoi-92g-goi-block-5-goi/",
+    "url": "https://sieuthituson.com/wp-content/uploads/2026/04/232-1024x1024.jpg",
+    "match": "ean",
+    "sha256": "5f5b64e0e7d6e2ab3e8f8b47fcaa7c992880bab8293fa090ef0f4cbff5492ade"
+  },
+  {
+    "code": "8936221340125",
+    "name": "Gufoods · Bánh gạo lứt cỏ ngọt",
+    "asset": "assets/retail/8936221340125.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8936221340125",
+    "url": "https://images.openfoodfacts.org/images/products/893/622/134/0125/front_vi.3.400.jpg",
+    "match": "ean",
+    "sha256": "bdf567c286ecacc8ccd76c49c8ea49c557bd58b716b7b230bd3bd4d461eca04b"
+  },
+  {
+    "code": "8936236472071",
+    "name": "CHIN-SU · Tương ớt Sriracha",
+    "asset": "assets/retail/8936236472071.webp",
+    "author": "giavichinsu.com",
+    "source": "https://giavichinsu.com/san-pham/tuong-ot-chin-su-sriracha-250g",
+    "url": "https://giavichinsu.com/wp-content/uploads/2025/04/tuong-ot-chin-su-sriracha-250g-4.png",
+    "match": "variant",
+    "sha256": "68fb1beab8047b2a61f1b08ba909a3997eaa8bab9dcd4c61b1eef5be7ec06f11"
+  },
+  {
+    "code": "8938502525344",
+    "name": "Thọ Phát · Bánh bao thịt heo hai trứng cút",
+    "asset": "assets/retail/8938502525344.webp",
+    "author": "gyomujapan.vn",
+    "source": "https://gyomujapan.vn/banh-bao-nhan-thit-heo-trung-cut-600g-p8862.html",
+    "url": "https://pos.nvncdn.com/40ed96-201888/ps/20250329_eQGCJA0Db4.png?v=1743187118",
+    "match": "ean",
+    "sha256": "010dc598811beb3a36258a02c740664d7db38fe2a0cbcdb8525bb04764067626"
+  },
+  {
+    "code": "8938505214245",
+    "name": "Marou · Sô cô la đen Đồng Nai 72%",
+    "asset": "assets/retail/8938505214245.webp",
+    "author": "Open Food Facts contributors · CC BY-SA",
+    "source": "https://world.openfoodfacts.org/product/8938505214245",
+    "url": "https://images.openfoodfacts.org/images/products/893/850/521/4245/front_vi.14.400.jpg",
+    "match": "ean",
+    "sha256": "de1100ae153ab882ca38b2de7a106e2728e4112943e6deb299bb37fe96510e2f"
+  },
+  {
+    "code": "8938506900109",
+    "name": "Alluvia · Sô cô la đen bạc hà",
+    "asset": "assets/retail/8938506900109.webp",
+    "author": "www.socolaalluvia.com",
+    "source": "https://www.socolaalluvia.com/products/dark-chocolate-mint",
+    "url": "https://product.hstatic.net/200001008465/product/20_9e0c3386f43c483ea2b5fd6e36f97a5e_grande.jpg",
+    "match": "variant",
+    "sha256": "ff5dd9eb75edba1723fd28f3e8aaf8dbc4ff0708483c8f20edb15a11c312a21e"
+  },
+  {
+    "code": "8938506900581",
+    "name": "Alluvia · Sô cô la đen xoài",
+    "asset": "assets/retail/8938506900581.webp",
+    "author": "www.socolaalluvia.com",
+    "source": "https://www.socolaalluvia.com/products/dark-chocolate-mango",
+    "url": "http://product.hstatic.net/200001008465/product/18_21e2baa650d14b1aa11d54acff16ae05_grande.jpg",
+    "match": "ean",
+    "sha256": "3f21d5f805f0e5952dd477180456847a53cc55154540c3d0d07f2742fff87ff6"
+  },
+  {
+    "code": "8938518376497",
+    "name": "An An · Cơm sấy chà bông",
+    "asset": "assets/retail/8938518376497.webp",
+    "author": "banhtrangsg.com",
+    "source": "https://banhtrangsg.com/product/com-chay-sieu-cha-bong/",
+    "url": "https://banhtrangsg.com/wp-content/uploads/2026/11/cd-20-cha-bong-tui-20-600x600.webp",
+    "match": "type",
+    "sha256": "e4183a8eb76599432672d8a971f734df767521bbd02e192a5bc9ddcb0222d0f1"
+  },
+  {
+    "code": "8938539928002",
+    "name": "Lecka · Thanh năng lượng xoài dừa",
+    "asset": "assets/retail/8938539928002.webp",
+    "author": "lsplace.com.vn",
+    "source": "https://lsplace.com.vn/products/lecka-thanh-nang-luong-xoai-dua-1?view=en",
+    "url": "https://product.hstatic.net/200000438877/product/up-san-pham_b3c5c075d2074a8ea0f4dc05949fa42e_grande.jpg",
+    "match": "ean",
+    "sha256": "73d0fcaeb3a83f92e1f6ab0d84ff7176b869fb6f808cc154596388cf4a85879e"
+  }
+]

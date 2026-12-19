@@ -80,6 +80,17 @@ void main() {
     expect(loadField.controller!.text, '');
     expect(repsField.controller!.text, '');
     expect(calls, 0);
+    await tester.tap(find.byKey(WorkoutSetRow.loadFieldKey('s-empty')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Đóng'));
+    await tester.pumpAndSettle();
+    expect(calls, 0);
+    await tester.tap(find.byKey(WorkoutSetRow.repsFieldKey('s-empty')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('12 reps'));
+    await tester.pumpAndSettle();
+    expect(calls, 1);
+    expect(repsField.controller!.text, '12');
   });
 
   testWidgets('emits exact callback payloads and duplicate fires once', (
@@ -248,7 +259,7 @@ void main() {
 
     expect(find.byKey(WorkoutSetRow.loadFieldKey('bw-1')), findsNothing);
     expect(find.byKey(WorkoutSetRow.repsFieldKey('bw-1')), findsOneWidget);
-    expect(find.textContaining('N/A'), findsOneWidget);
+    expect(find.textContaining('Không áp dụng'), findsOneWidget);
 
     // If caller passes a contract load error in repsOnly mode, surface it.
     const invalidBw = WorkoutSetInput(
@@ -330,7 +341,7 @@ void main() {
       findsOneWidget,
     );
 
-    // Passing warning fixture (300.01 kg, 31 reps) displays both warning texts.
+    // Passing warning fixture (300,01 kg, 31 reps) displays both warning texts.
     const warnInput = WorkoutSetInput(
       id: 's-warn',
       mode: WorkoutLoadMode.externalTotal,

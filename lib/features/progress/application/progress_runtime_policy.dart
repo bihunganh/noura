@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/config/m6_dev_build.dart';
 import '../../../core/config/supabase_config.dart';
 import '../../../core/config/progress_dev_origin.dart';
 import '../data/progress_candidate_http.dart';
@@ -17,6 +18,9 @@ const progressCandidateAccountStartupApproved = bool.fromEnvironment(
 final class ProgressRuntimePolicy {
   const ProgressRuntimePolicy.closed()
     : backend = '',
+      assistantWeightOnly = false,
+      manualRecordsOnly = false,
+      privatePhotosOnly = false,
       reads = false,
       _writeOptIn = false,
       _nativeOptIn = false,
@@ -32,8 +36,147 @@ final class ProgressRuntimePolicy {
     this.requestBudget,
     this._ownerA,
     this._ownerB,
-    this._boundOwner,
-  );
+    this._boundOwner, {
+    this.assistantWeightOnly = false,
+    this.manualRecordsOnly = false,
+    this.privatePhotosOnly = false,
+  });
+
+  /// Private to the assistant submission provider. Never override the
+  /// general progress policy (which also controls media and phase writers).
+  factory ProgressRuntimePolicy.forAssistantWeight(
+    SupabaseConfig config,
+    String owner,
+  ) {
+    if (!m6DevBuild ||
+        kIsWeb ||
+        defaultTargetPlatform != TargetPlatform.android ||
+        !config.isValid ||
+        config.normalizedUrl != progressMediaOrigin ||
+        !RegExp(
+          r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$',
+        ).hasMatch(owner)) {
+      throw StateError('Assistant weight binding unavailable.');
+    }
+    return ProgressRuntimePolicy._(
+      progressMediaOrigin,
+      true,
+      true,
+      false,
+      null,
+      owner,
+      null,
+      owner,
+      assistantWeightOnly: true,
+    );
+  }
+
+  /// Only the enrolled M5 host can install this policy. The backend independently
+  /// verifies every write. Storage operations still require their own gates.
+  factory ProgressRuntimePolicy.integrated(
+    SupabaseConfig config,
+    String owner,
+  ) {
+    if (!const bool.fromEnvironment('NOURA_M5_RECORDS') ||
+        !m6DevBuild ||
+        kIsWeb ||
+        defaultTargetPlatform != TargetPlatform.android ||
+        !config.isValid ||
+        config.normalizedUrl != progressMediaOrigin ||
+        !RegExp(
+          r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$',
+        ).hasMatch(owner)) {
+      throw StateError('Progress integration unavailable');
+    }
+    return ProgressRuntimePolicy._(
+      progressMediaOrigin,
+      true,
+      true,
+      true,
+      null,
+      owner,
+      null,
+      owner,
+    );
+  }
+
+  /// Separate M6 DEV opt-in for manual private photo actions. The host supplies
+  /// its verified, completed profile owner. No pilot, candidate or RPC authority
+  /// for phase, metric, assistant or QA operations is implied.
+  factory ProgressRuntimePolicy.forM6PrivatePhotos(
+    SupabaseConfig config,
+    String? owner,
+  ) {
+    if (!const bool.fromEnvironment('NOURA_M6_PRIVATE_PHOTOS') ||
+        !const bool.fromEnvironment('NOURA_M6_MANUAL_LOG') ||
+        !const bool.fromEnvironment('NOURA_M5_RECORDS') ||
+        owner == null ||
+        !m6DevBuild ||
+        kIsWeb ||
+        defaultTargetPlatform != TargetPlatform.android ||
+        !config.isValid ||
+        config.normalizedUrl != progressMediaOrigin ||
+        !RegExp(
+          r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$',
+        ).hasMatch(owner)) {
+      return const ProgressRuntimePolicy.closed();
+    }
+    return ProgressRuntimePolicy._(
+      progressMediaOrigin,
+      true,
+      true,
+      true,
+      null,
+      owner,
+      null,
+      owner,
+      privatePhotosOnly: true,
+    );
+  }
+
+  final bool privatePhotosOnly;
+  final bool manualRecordsOnly;
+  // Bound to a single session owner. This policy is used only by the
+  // phase/metrics command gateway, never by the shared media providers.
+  factory ProgressRuntimePolicy.forManualRecords(
+    SupabaseConfig config,
+    String owner,
+  ) {
+    final validated = ProgressRuntimePolicy.forAssistantWeight(config, owner);
+    return ProgressRuntimePolicy._(
+      validated.backend,
+      true,
+      true,
+      false,
+      null,
+      owner,
+      null,
+      owner,
+      manualRecordsOnly: true,
+    );
+  }
+
+  final bool assistantWeightOnly;
+
+  bool allowsCommand(String operation, Map<String, dynamic> data) =>
+      privatePhotosOnly
+      ? false
+      : manualRecordsOnly
+      ? const {
+          'preference_set',
+          'metric_create',
+          'metric_patch',
+          'metric_delete',
+          'metric_restore',
+          'phase_create',
+          'phase_patch',
+          'phase_delete',
+          'phase_restore',
+        }.contains(operation)
+      : !assistantWeightOnly ||
+            ((operation == 'metric_create' || operation == 'metric_patch') &&
+                data['weight_kg'] != null &&
+                (operation != 'metric_create' || data['waist_cm'] == null));
 
   factory ProgressRuntimePolicy.forAndroidCandidate(SupabaseConfig config) {
     if (!kDebugMode ||
@@ -128,6 +271,10 @@ final class ProgressRuntimePolicy {
       _writeOptIn && (!actorBindingRequired || _boundOwner == _ownerA);
   bool get native => _nativeOptIn && writes;
   bool get allowsQaProbe =>
+      !privatePhotosOnly &&
+      !const bool.fromEnvironment('NOURA_M5_RECORDS') &&
+      !manualRecordsOnly &&
+      !assistantWeightOnly &&
       reads &&
       _writeOptIn &&
       (!actorBindingRequired ||
@@ -136,6 +283,9 @@ final class ProgressRuntimePolicy {
 
   /// Candidate-only opt-in. Waiting never grants a future-issued allowance.
   bool get waitsForIssuedTime =>
+      !privatePhotosOnly &&
+      !manualRecordsOnly &&
+      !assistantWeightOnly &&
       reads &&
       actorBindingRequired &&
       kDebugMode &&
@@ -157,6 +307,9 @@ final class ProgressRuntimePolicy {
           _ownerA,
           _ownerB,
           owner,
+          assistantWeightOnly: assistantWeightOnly,
+          manualRecordsOnly: manualRecordsOnly,
+          privatePhotosOnly: privatePhotosOnly,
         );
   static void _checkActors(String a, String b) {
     final uuid = RegExp(r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$');
@@ -167,6 +320,12 @@ final class ProgressRuntimePolicy {
 
   bool allowsWritesTo(String origin) => writes && origin == backend;
 }
+
+/// Existing M3/M5 hosts keep their own policy. M6 overrides only this provider
+/// to avoid expanding the privileges of metrics, phases, AI and QA.
+final progressPhotoPolicyProvider = Provider<ProgressRuntimePolicy>(
+  (ref) => ref.watch(progressRuntimePolicyProvider),
+);
 
 final progressRuntimePolicyProvider = Provider<ProgressRuntimePolicy>(
   (ref) => const ProgressRuntimePolicy.closed(),

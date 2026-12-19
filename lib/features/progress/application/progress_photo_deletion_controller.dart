@@ -142,6 +142,7 @@ final class ProgressPhotoDeletionController extends ChangeNotifier {
     try {
       final p = progress.state;
       return s != null &&
+          policy.allowsMutationOwner(s.ownerId) &&
           s.isCurrent() &&
           identical(s, _scope()) &&
           {
@@ -195,7 +196,16 @@ final class ProgressPhotoDeletionController extends ChangeNotifier {
   bool get canConfirm =>
       canSelect &&
       _selected != null &&
-      _choices.any((p) => identical(p, _selected));
+      _choices.any((p) => identical(p, _selected)) &&
+      (!policy.privatePhotosOnly ||
+          _selected!.state != ProgressPhotoState.ready ||
+          media.state.choices.any(
+            (p) =>
+                p.id == _selected!.id &&
+                p.version == _selected!.version &&
+                p.date == _selected!.date &&
+                p.ownerId == _selected!.ownerId,
+          ));
   bool get canReconcile =>
       canCheck &&
       (_pending != null || _phase == ProgressPhotoDeletionPhase.pending);
@@ -271,6 +281,7 @@ final class ProgressPhotoDeletionController extends ChangeNotifier {
         }
         return;
       }
+      if (s != null) progress.quarantinePhotos(s, _bans);
       progress.revokePhotoSelection(_bans);
       final photos = base.photos.where((p) => !_bans.contains(p.id)).toList();
       final expected = photos
@@ -398,7 +409,7 @@ final class ProgressPhotoDeletionController extends ChangeNotifier {
           r.intent.expectedVersion != photo.version) {
         throw const ProgressPhotoDeleteFailure();
       }
-      _result(r, epoch);
+      _result(r, epoch, s);
     } catch (_) {
       if (_owns(op, s)) {
         _phase = ProgressPhotoDeletionPhase.pending;
@@ -443,7 +454,7 @@ final class ProgressPhotoDeletionController extends ChangeNotifier {
           throw const ProgressPhotoDeleteFailure();
         }
         _hide(s.ownerId, r.intent.photoId);
-        _result(r, epoch);
+        _result(r, epoch, s);
       }
     } catch (_) {
       if (_owns(op, s)) {
@@ -467,10 +478,17 @@ final class ProgressPhotoDeletionController extends ChangeNotifier {
     }
   }
 
-  void _result(ProgressPhotoDeleteResult r, int epoch) {
+  void _result(
+    ProgressPhotoDeleteResult r,
+    int epoch,
+    ProgressSessionScope scope,
+  ) {
     _pending = r.outcome == ProgressPhotoDeleteOutcome.deleted
         ? null
         : r.intent;
+    if (r.completes(r.intent)) {
+      progress.noteVerifiedPhotoRemoval(scope, r.intent.photoId);
+    }
     if (epoch != _formEpoch) return;
     _phase = r.outcome == ProgressPhotoDeleteOutcome.deleted
         ? ProgressPhotoDeletionPhase.deleted

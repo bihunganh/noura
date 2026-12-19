@@ -433,13 +433,16 @@ void main() {
   test(
     'Expired/backward calendar removes preview and blocks prepare',
     () async {
+      expect(controller.measurementToday, isNull);
       await controller.bind(a);
+      expect(controller.measurementToday, d('2026-12-06'));
       controller.prepareMetric(
         date: d('2026-12-06'),
         operation: ProgressMetricOperation.patch,
         expectedVersion: 1,
       );
       clock = now.add(const Duration(minutes: 1));
+      expect(controller.measurementToday, isNull);
       expect(controller.state.preview, isNull);
       expect(controller.state.canPrepare, isFalse);
       expect(
@@ -451,6 +454,7 @@ void main() {
         isFalse,
       );
       clock = now.subtract(const Duration(seconds: 1));
+      expect(controller.measurementToday, isNull);
       expect(controller.state.canPrepare, isFalse);
     },
   );

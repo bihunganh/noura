@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noura/features/nutrition_diary/data/nutrition_diary_reader.dart';
 import 'package:noura/features/nutrition_diary/data/supabase_nutrition_diary_source.dart';
+import 'package:noura/features/nutrition_diary/domain/detailed_nutrients.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'nutrition_diary_controller_test.dart' show diaryRow, day, owner;
@@ -74,33 +75,61 @@ void main() {
     await server.close(force: true);
   });
 
+  test('GET selects only saved fields as exact text for one owner/date', () async {
+    final result = await page();
+    expect(result.isComplete, isTrue);
+    expect(result.rows.single['calories_snapshot'], '123.4');
+    final request = requests.single;
+    expect(request.method, 'GET');
+    expect(request.uri.path, '/rest/v1/food_log_entries');
+    expect(request.uri.queryParameters, {
+      'select':
+          'id,user_id,diary_date,meal_kind,meal_number,quantity_grams::text,'
+          'food_name_snapshot,calories_snapshot::text,'
+          'carbohydrate_snapshot::text,protein_snapshot::text,fat_snapshot::text,'
+          'source_kind_snapshot,source_reference_snapshot,source_version_snapshot',
+      'user_id': 'eq.$owner',
+      'diary_date': 'eq.$day',
+      'order': 'id.asc.nullslast',
+      'offset': '0',
+      'limit': '2000',
+    });
+    expect(request.headers.value('prefer'), contains('count=exact'));
+    expect(
+      request.headers.value('authorization'),
+      'Bearer synthetic-local-test-token',
+    );
+    expect(() => result.rows.clear(), throwsUnsupportedError);
+    expect(() => result.rows.single.clear(), throwsUnsupportedError);
+  });
+
   test(
-    'GET selects only saved fields as exact text for one owner/date',
+    'source metadata survives the diary reader without changing saved totals',
     () async {
-      final result = await page();
-      expect(result.isComplete, isTrue);
-      expect(result.rows.single['calories_snapshot'], '123.4');
-      final request = requests.single;
-      expect(request.method, 'GET');
-      expect(request.uri.path, '/rest/v1/food_log_entries');
-      expect(request.uri.queryParameters, {
-        'select':
-            'id,user_id,diary_date,meal_kind,meal_number,quantity_grams::text,'
-            'food_name_snapshot,calories_snapshot::text,'
-            'carbohydrate_snapshot::text,protein_snapshot::text,fat_snapshot::text',
-        'user_id': 'eq.$owner',
-        'diary_date': 'eq.$day',
-        'order': 'id.asc.nullslast',
-        'offset': '0',
-        'limit': '2000',
-      });
-      expect(request.headers.value('prefer'), contains('count=exact'));
-      expect(
-        request.headers.value('authorization'),
-        'Bearer synthetic-local-test-token',
+      respond = (request) => reply(request, [
+        {
+          ...diaryRow(),
+          'source_kind_snapshot': 'catalog',
+          'source_reference_snapshot': 'fdc:173424',
+          'source_version_snapshot': 'SR Legacy, April 2018',
+          'quantity_grams': '25',
+        },
+        diaryRow(id: 'legacy'),
+      ], range: '0-1/2');
+      final session = NutritionDiarySession(owner);
+      final reader = NutritionDiaryReader(
+        source: source,
+        currentSession: () => session,
       );
-      expect(() => result.rows.clear(), throwsUnsupportedError);
-      expect(() => result.rows.single.clear(), throwsUnsupportedError);
+      final entries = await reader.readDay(session: session, date: day);
+      final result = DetailedNutrients.forDay(entries);
+      expect(result.foodCount, 2);
+      expect(result.matchedCount, 1);
+      expect(result.rows.singleWhere((n) => n.id == 1008).value, 246.8);
+      final sodium = result.rows.singleWhere((n) => n.id == 1093);
+      expect(sodium.value, 31);
+      expect(sodium.partial, isTrue);
+      expect(requests, hasLength(1));
     },
   );
 

@@ -2,21 +2,39 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../planner/book.dart';
+import '../../planner/live_training.dart';
+import 'workout_exercise_title.dart';
+import 'workout_beginner_guide.dart';
+
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/catalog_art.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/noura_buttons.dart';
 import '../../../../core/widgets/noura_empty_state.dart';
 import '../../../../core/widgets/noura_inline_message.dart';
-import '../../../../core/widgets/noura_section_header.dart';
 import '../../../../core/widgets/noura_surface.dart';
+import '../../../assistant/application/module_actions.dart';
+import '../../application/workout_draft_editor.dart';
+import '../../data/supabase_workout_read_gateway.dart' show newWorkoutUuid;
+import '../../application/workout_personal.dart';
+import 'workout_personal_form.dart';
 import '../../application/workout_catalog_option.dart';
+import '../../application/workout_library.dart';
+import '../../application/workout_guide.dart';
+import '../../application/workout_guide_data.dart';
+import 'workout_library_filters.dart';
+import '../../application/workout_history_controller.dart';
 import '../../application/workout_session_controller.dart';
 import '../../application/workout_session_draft.dart';
+import '../../application/workout_sentence.dart';
 import '../../application/workout_workspace_controller.dart';
 import '../../domain/workout.dart';
 import '../../domain/workout_summary.dart';
 import 'workout_exercise_card.dart';
 import 'workout_review_warning_dialog.dart';
+import 'workout_sentence_panel.dart';
+import 'workout_set_assistant.dart';
 
 typedef WorkoutDateChooser =
     Future<WorkoutDate?> Function(WorkoutDate currentDate);
@@ -39,13 +57,23 @@ class WorkoutSessionEditorPanel extends StatefulWidget {
     required this.catalog,
     required this.chooseDate,
     this.saveAvailable = true,
+    this.createPersonal,
+    this.checkPersonal,
+    this.onStartWithExercise,
     super.key,
   });
 
   final WorkoutWorkspaceController controller;
   final bool saveAvailable;
+  final WorkoutPersonalCreate? createPersonal;
+  final WorkoutPersonalCreate? checkPersonal;
   final List<WorkoutCatalogOption> catalog;
   final WorkoutDateChooser chooseDate;
+
+  /// In standalone library mode, picking an exercise starts a new local
+  /// draft only after explicit confirmation through the owning workspace.
+  final void Function(WorkoutCatalogOption option, WorkoutSide side)?
+  onStartWithExercise;
 
   static const maskedStateKey = Key('workout-editor-masked');
   static const emptyDraftKey = Key('workout-editor-empty-draft');
@@ -54,10 +82,19 @@ class WorkoutSessionEditorPanel extends StatefulWidget {
   static const dateButtonKey = Key('workout-editor-date-button');
   static const actionMessageKey = Key('workout-editor-action-message');
   static const validationErrorsKey = Key('workout-editor-validation-errors');
+  static const searchKey = Key('workout-library-search');
+  static const personalKey = Key('workout-library-personal');
+  static const allKey = Key('workout-library-all');
+  static const searchClearKey = Key('workout-library-clear');
+  static Key pinKey(WorkoutCatalogOption option) =>
+      ValueKey(('pin', _optionKey(option)));
+
   static const emptyCatalogKey = Key('workout-editor-empty-catalog');
+  static const openCatalogKey = Key('workout-editor-open-catalog');
   static const addExerciseButtonKey = Key('workout-editor-add-exercise');
   static const exerciseCapNoticeKey = Key('workout-editor-exercise-cap');
   static const discardEditsButtonKey = Key('workout-editor-discard-edits');
+  static const moreActionsKey = Key('workout-editor-more-actions');
   static const saveDraftButtonKey = Key('workout-editor-save-draft');
   static const completeSessionButtonKey = Key('workout-editor-complete');
   static const guardDialogCancelKey = Key('workout-editor-dialog-cancel');
@@ -95,6 +132,7 @@ class WorkoutSessionEditorPanel extends StatefulWidget {
 }
 
 class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
+  final _trainingKey = GlobalKey<LiveTrainerState>();
   late final TextEditingController _titleController;
   int _controllerSwapEpoch = 0;
   bool _awaitingAsyncAction = false;
@@ -103,6 +141,43 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
   WorkoutWorkspacePhase? _lastGlobalPhase;
   WorkoutCatalogOptionKey? _selectedCatalogKey;
   WorkoutSide? _selectedSide;
+  bool _catalogOpen = false;
+  int _catalogPage = 0;
+  final _search = TextEditingController();
+  final _pinned = <WorkoutCatalogOptionKey>{};
+  bool _personal = false;
+  bool _creatingPersonal = false;
+  String? _justCreated;
+  String? _muscle;
+  String? _equipment;
+  WorkoutHistoryState? _cachedHistory;
+  late WorkoutLibrary _library;
+
+  void _clearFilters() {
+    _search.value = TextEditingValue.empty;
+    _catalogPage = 0;
+    _personal = false;
+    _creatingPersonal = false;
+    _justCreated = null;
+    _muscle = null;
+    _equipment = null;
+  }
+
+  void _clearChoice() {
+    _selectedCatalogKey = null;
+    _selectedSide = null;
+  }
+
+  void _setPersonal(bool personal) {
+    setState(() {
+      _personal = personal;
+      _catalogPage = 0;
+      _clearChoice();
+    });
+  }
+
+  final _addedAnchor = GlobalKey();
+  String? _addedEntryId;
   VoidCallback? _cleanupActiveGuard;
 
   @override
@@ -140,6 +215,7 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
     widget.controller.removeListener(_onControllerNotification);
     _cleanupActiveGuard?.call();
     _cleanupActiveGuard = null;
+    _search.dispose();
     _titleController.dispose();
     super.dispose();
   }
@@ -159,15 +235,27 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
         forceResetSelection ||
         globalMasked ||
         _lastGlobalPhase != state.phase ||
-        draft == null ||
-        draft.id != _lastDraftId ||
+        (draft == null && widget.onStartWithExercise == null) ||
+        draft?.id != _lastDraftId ||
         !identical(persisted, _lastPersisted);
 
     _lastGlobalPhase = state.phase;
     _lastDraftId = draft?.id;
     _lastPersisted = persisted;
 
+    if (contextReset) {
+      _catalogOpen = false;
+      _clearFilters();
+      _pinned.clear();
+      _cachedHistory = null;
+      _library = WorkoutLibrary(state.history);
+      _addedEntryId = null;
+    }
     if (draft == null) {
+      if (!contextReset && widget.onStartWithExercise != null) {
+        _reconcileCatalogSelection();
+        return;
+      }
       if (_titleController.text.isNotEmpty) {
         _titleController.value = TextEditingValue.empty;
       }
@@ -265,7 +353,7 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
         }
       }
     }
-    return 'Cơ sở lưu trữ: ${entry.basisId}';
+    return 'Thiết bị chưa xác định';
   }
 
   Future<void> _handleChooseDate(WorkoutDate currentDate) async {
@@ -412,7 +500,7 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
       final outcome = await _awaitOwnedDialog(
         observed: observed,
         builder: (dialogContext, closeWith) => _EditorGuardDialog(
-          title: 'Bỏ mục bài tập khỏi bản nháp?',
+          title: 'Bỏ bài tập khỏi bản nháp?',
           message:
               'Mục "${entry.displayName}" đang có ${entry.sets.length} hiệp '
               'trong bộ đệm chưa lưu. Thao tác này chỉ thay đổi bản nháp đang '
@@ -515,7 +603,7 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
             title: 'Chuyển buổi đã hoàn thành về bản nháp?',
             message:
                 'Buổi tập này đã được lưu ở trạng thái hoàn thành. Chuyển về '
-                'bản nháp sẽ tạm loại buổi tập khỏi tổng hợp và PR cho đến khi '
+                'bản nháp sẽ tạm loại buổi tập khỏi thống kê và kỷ lục cho đến khi '
                 'bạn hoàn thành lại.',
             cancelLabel: 'Giữ nguyên',
             approveLabel: 'Xác nhận chuyển về nháp',
@@ -565,6 +653,7 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
           if (preview.warnings.isNotEmpty) {
             return WorkoutReviewWarningDialog(
               warnings: preview.warnings,
+              draft: preview.command.draft,
               onEdit: () => closeWith(false),
               onConfirm: () => closeWith(true),
             );
@@ -604,6 +693,7 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
       }
 
       // Confirmation dialog is already closed; controller/frame expose saving.
+      _trainingKey.currentState?.beforeSave();
       await observed.confirm(preview);
     } finally {
       if (mounted &&
@@ -628,6 +718,17 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
       );
     }
 
+    if (widget.onStartWithExercise != null &&
+        state.tab == WorkoutWorkspaceTab.history &&
+        state.canNavigate &&
+        state.editor.pending == null &&
+        !state.requiresDiscardConfirmation) {
+      return _buildCatalogSelectorCard(
+        context,
+        interactive: true,
+        canAddExercise: true,
+      );
+    }
     final draft = state.editor.draft;
     if (draft == null) {
       return const NouraEmptyState(
@@ -654,7 +755,10 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
           entry.value,
     ];
 
-    return Column(
+    final book = PlanBook.maybeOf(context);
+    final liveLayout =
+        book != null && book.ready && book.active && draft.exercises.isNotEmpty;
+    final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (lockedStandalone) ...[
@@ -682,36 +786,75 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        _buildDetailsCard(
-          context,
-          state: state,
-          draft: draft,
-          interactive: interactive,
-          titleError: titleError,
-          dateError: dateError,
-        ),
+        if (!liveLayout)
+          _buildDetailsCard(
+            context,
+            state: state,
+            draft: draft,
+            interactive: interactive,
+            titleError: titleError,
+            dateError: dateError,
+          ),
         const SizedBox(height: AppSpacing.md),
-        _buildCatalogSelectorCard(
-          context,
-          interactive: interactive,
-          canAddExercise: editorFields?.canAddExercise ?? false,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        NouraSectionHeader(
-          title: 'Bài tập trong buổi (${draft.exercises.length})',
-          subtitle:
-              'Thay đổi tại đây chỉ lưu ở bộ đệm cho tới khi bạn xác nhận lưu.',
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        if (draft.exercises.isEmpty)
-          const NouraInlineMessage(
-            message:
-                'Chưa có bài tập nào trong buổi. Chọn bài từ danh mục phía '
-                'trên để thêm.',
-            tone: NouraMessageTone.information,
-          )
-        else
+        if (const bool.fromEnvironment('NOURA_M5_MODULE_TEXT') &&
+            widget.saveAvailable &&
+            interactive &&
+            draft.exercises.isEmpty &&
+            state.editor.persisted == null &&
+            state.editor.preview == null &&
+            state.editor.pending == null &&
+            (editorFields?.canAddExercise ?? false) &&
+            _activeCatalog.isNotEmpty) ...[
+          WorkoutSentencePanel(
+            key: ObjectKey(widget.controller.inputScope),
+            catalog: _activeCatalog,
+            dateLabel: _formatWorkoutDate(draft.date),
+            isToday: () => widget.controller.draftIsToday,
+            refreshToday: widget.controller.ensureDraftToday,
+            onStage: (groups) {
+              if (!mounted) return false;
+              final workspace = widget.controller;
+              final current = workspace.state;
+              if (!widget.saveAvailable ||
+                  !_isInteractive(current) ||
+                  !identical(current.editor, state.editor) ||
+                  !identical(current.editor.draft, draft) ||
+                  draft.exercises.isNotEmpty ||
+                  current.editor.persisted != null ||
+                  current.editor.preview != null ||
+                  current.editor.pending != null ||
+                  groups.any(
+                    (g) =>
+                        g.option.retired || !widget.catalog.contains(g.option),
+                  )) {
+                return false;
+              }
+              try {
+                final next = stageWorkoutSentence(
+                  draft,
+                  groups,
+                  WorkoutDraftEditor(newId: newWorkoutUuid),
+                );
+                if (!identical(workspace.state.editor, current.editor) ||
+                    !workspace.edit(next)) {
+                  return false;
+                }
+                _selectedCatalogKey = null;
+                _selectedSide = null;
+                _catalogOpen = false;
+                _clearFilters();
+                return true;
+              } on FormatException {
+                return false;
+              }
+            },
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
+        if (draft.exercises.isNotEmpty) ...[
           for (var i = 0; i < draft.exercises.length; i++) ...[
+            if (_addedEntryId == draft.exercises[i].entryId)
+              SizedBox(key: _addedAnchor),
             _buildExerciseEntry(
               context,
               entry: draft.exercises[i],
@@ -722,9 +865,64 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
             if (i < draft.exercises.length - 1)
               const SizedBox(height: AppSpacing.md),
           ],
+        ],
         const SizedBox(height: AppSpacing.lg),
+        if (liveLayout) ...[
+          _buildDetailsCard(
+            context,
+            state: state,
+            draft: draft,
+            interactive: interactive,
+            titleError: titleError,
+            dateError: dateError,
+            showDate: false,
+          ),
+          const SizedBox(height: 8),
+        ],
+        if (draft.exercises.isEmpty ||
+            _catalogOpen ||
+            !(editorFields?.canAddExercise ?? false))
+          _buildCatalogSelectorCard(
+            context,
+            interactive: interactive,
+            canAddExercise: editorFields?.canAddExercise ?? false,
+          )
+        else
+          NouraOutlinedButton(
+            key: WorkoutSessionEditorPanel.openCatalogKey,
+            label: 'Thêm bài',
+            leadingIcon: Icons.add_rounded,
+            onPressed: interactive
+                ? () => setState(() => _catalogOpen = true)
+                : null,
+          ),
+        const SizedBox(height: 12),
         _buildActionFooter(context, state: state, interactive: interactive),
       ],
+    );
+    if (book == null || !book.ready || !book.active) return content;
+    return LiveTrainer(
+      key: _trainingKey,
+      dateAction: !liveLayout
+          ? null
+          : TextButton.icon(
+              key: WorkoutSessionEditorPanel.dateButtonKey,
+              style: TextButton.styleFrom(
+                backgroundColor: AppColors.of(context).surfaceSelected,
+                foregroundColor: AppColors.of(context).textPrimary,
+                minimumSize: const Size(48, 40),
+              ),
+              icon: const Icon(Icons.calendar_today_outlined, size: 16),
+              onPressed: interactive
+                  ? () => unawaited(_handleChooseDate(draft.date))
+                  : null,
+              label: Text(_formatWorkoutDate(draft.date)),
+            ),
+      book: book,
+      draft: draft,
+      observed: widget.controller,
+      enabled: interactive,
+      child: content,
     );
   }
 
@@ -735,40 +933,38 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
     required bool interactive,
     required String? titleError,
     required String? dateError,
+    bool showDate = true,
   }) {
     final persisted = state.editor.persisted;
-    final persistedLabel = persisted == null
-        ? 'Bản nháp mới (chưa lưu)'
-        : persisted.status == WorkoutStatus.completed
-        ? 'Đã hoàn thành (phiên bản ${persisted.version})'
-        : 'Bản nháp đã lưu (phiên bản ${persisted.version})';
-
-    return NouraSurface(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (persisted != null) ...[
           Text(
-            'Thông tin buổi tập',
+            persisted.status == WorkoutStatus.completed
+                ? 'Buổi tập đã hoàn thành'
+                : 'Bản nháp đã lưu',
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          const SizedBox(height: AppSpacing.sm),
-          TextField(
-            key: WorkoutSessionEditorPanel.titleFieldKey,
-            controller: _titleController,
-            enabled: interactive,
-            textInputAction: TextInputAction.done,
-            onChanged: interactive
-                ? (raw) => widget.controller.setTitle(raw)
-                : null,
-            decoration: InputDecoration(
-              labelText: 'Tên buổi tập (tùy chọn)',
-              hintText: 'Ví dụ: Thân trên A',
-              errorText: titleError,
-              errorMaxLines: 3,
-            ),
+          const SizedBox(height: 12),
+        ],
+        TextField(
+          key: WorkoutSessionEditorPanel.titleFieldKey,
+          controller: _titleController,
+          enabled: interactive,
+          textInputAction: TextInputAction.done,
+          onChanged: interactive
+              ? (raw) => widget.controller.setTitle(raw)
+              : null,
+          decoration: InputDecoration(
+            labelText: 'Tên buổi tập (tùy chọn)',
+            hintText: 'Ví dụ: Thân trên A',
+            errorText: titleError,
+            errorMaxLines: 3,
           ),
-          const SizedBox(height: AppSpacing.sm),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        if (showDate)
           NouraOutlinedButton(
             key: WorkoutSessionEditorPanel.dateButtonKey,
             label: 'Ngày tập: ${_formatWorkoutDate(draft.date)}',
@@ -779,27 +975,11 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
                   }
                 : null,
           ),
-          if (dateError != null) ...[
-            const SizedBox(height: AppSpacing.xs),
-            NouraInlineMessage(
-              message: dateError,
-              tone: NouraMessageTone.error,
-            ),
-          ],
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.xs,
-            runSpacing: AppSpacing.xxs,
-            children: [
-              _ContextChip(label: persistedLabel),
-              _ContextChip(label: 'Múi giờ: ${draft.timezoneIana}'),
-              _ContextChip(
-                label: 'Tạo lúc (UTC): ${_formatUtcAudit(draft.createdAt)}',
-              ),
-            ],
-          ),
+        if (dateError != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          NouraInlineMessage(message: dateError, tone: NouraMessageTone.error),
         ],
-      ),
+      ],
     );
   }
 
@@ -808,8 +988,63 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
     required bool interactive,
     required bool canAddExercise,
   }) {
-    final activeOptions = _activeCatalog;
-    final selected = _selectedOption;
+    final catalog = _activeCatalog;
+    final history = widget.controller.state.history;
+    if (!identical(_cachedHistory, history)) {
+      _cachedHistory = history;
+      _library = WorkoutLibrary(history);
+    }
+    bool pinned(WorkoutCatalogOption option) =>
+        _pinned.contains(WorkoutSessionEditorPanel._optionKey(option));
+    bool personal(WorkoutCatalogOption option) =>
+        pinned(option) ||
+        WorkoutPersonalRequest.describe(option) != null ||
+        _library.lastSeen(option) != null;
+
+    bool filter(WorkoutGuide? guide) =>
+        (_muscle == null || guide?.muscle == _muscle) &&
+        (_equipment == null || guide?.equipment == _equipment);
+    final catalogIds = widget.catalog.map((o) => o.exerciseId).toSet();
+    final previews = [
+      if (!_personal)
+        for (final guide in workoutGuides.values)
+          if (!catalogIds.contains(guide.id) &&
+              filter(guide) &&
+              WorkoutLibrary.guideMatches(guide, _search.text))
+            guide,
+    ];
+    final matches = catalog
+        .where(
+          (option) =>
+              (!_personal || personal(option)) &&
+              filter(WorkoutLibrary.describe(option)) &&
+              WorkoutLibrary.matches(option, _search.text),
+        )
+        .toList();
+    if (_personal) {
+      matches.sort((a, b) {
+        if (a.exerciseId != b.exerciseId) {
+          if (a.exerciseId == _justCreated) return -1;
+          if (b.exerciseId == _justCreated) return 1;
+        }
+        if (pinned(a) != pinned(b)) return pinned(a) ? -1 : 1;
+        final dateA = _library.lastSeen(a);
+        final dateB = _library.lastSeen(b);
+        if (dateA == null && dateB != null) return 1;
+        if (dateB == null && dateA != null) return -1;
+        return dateB?.compareTo(dateA!) ??
+            a.displayName.compareTo(b.displayName);
+      });
+    }
+    WorkoutLibrary.prioritizeNames(matches, _search.text, (o) => o.displayName);
+    WorkoutLibrary.prioritizeNames(previews, _search.text, (g) => g.name);
+    const limit = 6;
+    final pages = (matches.length / limit).ceil();
+    final page = pages == 0 ? 0 : _catalogPage.clamp(0, pages - 1);
+    final shown = matches.skip(page * limit).take(limit).toList();
+    final selected = shown.contains(_selectedOption) ? _selectedOption : null;
+    final activeOptions = selected == null ? shown : [selected];
+    final enabled = interactive && canAddExercise;
     final allowedSides = selected == null
         ? const <WorkoutSide>[]
         : [
@@ -828,59 +1063,246 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'Thêm bài tập từ danh mục',
-            style: Theme.of(context).textTheme.titleMedium,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Thư viện bài tập',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              if (_catalogOpen)
+                IconButton(
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  tooltip: 'Thu gọn danh mục',
+                  onPressed: () => setState(() {
+                    _catalogOpen = false;
+                    _clearFilters();
+                    _selectedCatalogKey = null;
+                    _selectedSide = null;
+                  }),
+                  icon: const Icon(Icons.close_rounded),
+                ),
+            ],
           ),
           const SizedBox(height: AppSpacing.xs),
           if (!canAddExercise) ...[
             const NouraInlineMessage(
               key: WorkoutSessionEditorPanel.exerciseCapNoticeKey,
-              message: 'Đã đạt giới hạn tối đa số mục bài tập trong một buổi.',
+              message: 'Đã đạt số bài tối đa cho một buổi.',
               tone: NouraMessageTone.warning,
             ),
             const SizedBox(height: AppSpacing.sm),
           ],
-          if (activeOptions.isEmpty)
+          if (_creatingPersonal && widget.createPersonal != null)
+            WorkoutPersonalForm(
+              key: ValueKey((_controllerSwapEpoch, _lastDraftId)),
+              enabled: enabled,
+              create: widget.createPersonal!,
+              check: widget.checkPersonal,
+              onCancel: () => setState(() => _creatingPersonal = false),
+              onCreated: (id) => setState(() {
+                _clearFilters();
+                _personal = true;
+                _justCreated = id;
+                _clearChoice();
+              }),
+            )
+          else if (catalog.isEmpty)
             const NouraInlineMessage(
               key: WorkoutSessionEditorPanel.emptyCatalogKey,
-              message:
-                  'Danh mục bài tập khả dụng hiện trống. Chưa thể thêm bài mới '
-                  'cho đến khi danh mục được cấp quyền tải.',
+              message: 'Chưa có bài tập để chọn. Hãy thử lại sau.',
               tone: NouraMessageTone.information,
             )
           else ...[
-            for (var i = 0; i < activeOptions.length; i++) ...[
-              _CatalogOptionTile(
-                key: WorkoutSessionEditorPanel.catalogOptionKey(
-                  activeOptions[i],
+            if (selected == null) ...[
+              TextField(
+                key: WorkoutSessionEditorPanel.searchKey,
+                controller: _search,
+                enabled: enabled,
+                autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  labelText: 'Tìm bài tập',
+                  hintText: 'Tên bài hoặc dụng cụ',
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: _search.text.isEmpty
+                      ? null
+                      : IconButton(
+                          key: WorkoutSessionEditorPanel.searchClearKey,
+                          tooltip: 'Xóa từ khóa',
+                          icon: const Icon(Icons.close_rounded),
+                          onPressed: enabled
+                              ? () => setState(() {
+                                  _search.clear();
+                                  _catalogPage = 0;
+                                  _clearChoice();
+                                })
+                              : null,
+                        ),
                 ),
-                option: activeOptions[i],
-                selected:
-                    WorkoutSessionEditorPanel._optionKey(activeOptions[i]) ==
-                    _selectedCatalogKey,
-                enabled: interactive && canAddExercise,
-                onTap: () {
-                  final nextOption = activeOptions[i];
-                  setState(() {
-                    _selectedCatalogKey = WorkoutSessionEditorPanel._optionKey(
-                      nextOption,
-                    );
-                    _selectedSide = nextOption.allowedSides.length == 1
-                        ? nextOption.allowedSides.single
-                        : (nextOption.allowedSides.contains(_selectedSide)
-                              ? _selectedSide
-                              : null);
-                  });
-                },
+                onChanged: (_) => setState(() {
+                  _catalogPage = 0;
+                  _clearChoice();
+                }),
               ),
-              if (i < activeOptions.length - 1)
+              const SizedBox(height: AppSpacing.xs),
+              Wrap(
+                spacing: AppSpacing.sm,
+                children: [
+                  for (final mine in [false, true])
+                    ChoiceChip(
+                      key: mine
+                          ? WorkoutSessionEditorPanel.personalKey
+                          : WorkoutSessionEditorPanel.allKey,
+                      selected: _personal == mine,
+                      showCheckmark: false,
+                      label: Text(mine ? 'Bài của tôi' : 'Tất cả'),
+                      onSelected: enabled ? (_) => _setPersonal(mine) : null,
+                    ),
+                ],
+              ),
+              if (_personal && widget.createPersonal != null)
+                TextButton.icon(
+                  key: const Key('workout-personal-create'),
+                  onPressed: enabled
+                      ? () => setState(() => _creatingPersonal = true)
+                      : null,
+                  icon: const Icon(Icons.add_rounded),
+                  label: const Text('Tạo bài cá nhân'),
+                ),
+              WorkoutLibraryFilters(
+                enabled: enabled,
+                muscle: _muscle,
+                equipment: _equipment,
+                update: (muscle, equipment) => setState(() {
+                  _muscle = muscle;
+                  _equipment = equipment;
+                  _catalogPage = 0;
+                  _clearChoice();
+                }),
+              ),
+              if (_personal)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                  child: Text(
+                    _library.available
+                        ? widget.createPersonal != null
+                              ? 'Bài riêng, bài đã tập trong lịch sử đang xem và bài ghim tạm cho buổi này.'
+                              : 'Bài đã tập trong lịch sử đang xem và bài ghim tạm cho buổi này.'
+                        : 'Chưa tải được lịch sử. Bạn vẫn có thể ghim bài cho buổi này.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              const SizedBox(height: AppSpacing.xs),
+              if (enabled && activeOptions.isNotEmpty) ...[
+                Text(
+                  'Chạm tên để chọn, chạm sao để ghim.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 const SizedBox(height: AppSpacing.xs),
+              ],
+              if (activeOptions.isEmpty) ...[
+                Text(
+                  _personal && !catalog.any(personal)
+                      ? 'Chạm ngôi sao cạnh một bài trong Tất cả để ghim.'
+                      : previews.isNotEmpty
+                      ? 'Chỉ có bài tham khảo cho lựa chọn này.'
+                      : 'Chưa tìm thấy bài phù hợp. Thử tên ngắn hơn hoặc tên dụng cụ.',
+                ),
+                TextButton(
+                  onPressed: enabled
+                      ? () => setState(() {
+                          _clearFilters();
+                          _clearChoice();
+                        })
+                      : null,
+                  child: const Text('Xem toàn bộ thư viện'),
+                ),
+              ],
+            ] else
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: enabled ? () => setState(_clearChoice) : null,
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  label: const Text('Chọn bài khác'),
+                ),
+              ),
+            if (selected == null && pages > 1)
+              WorkoutLibraryPager(
+                page: page,
+                count: pages,
+                onPage: enabled
+                    ? (value) => setState(() {
+                        _catalogPage = value;
+                        _clearChoice();
+                      })
+                    : null,
+              ),
+            for (final option in activeOptions) ...[
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: _CatalogOptionTile(
+                      key: WorkoutSessionEditorPanel.catalogOptionKey(option),
+                      option: option,
+                      lastSeen: _library.lastSeen(option),
+                      selected: option == selected,
+                      enabled: enabled,
+                      onTap: () {
+                        FocusScope.of(context).unfocus();
+                        setState(() {
+                          if (selected == option) {
+                            _clearChoice();
+                            return;
+                          }
+                          _selectedCatalogKey =
+                              WorkoutSessionEditorPanel._optionKey(option);
+                          _selectedSide = option.allowedSides.length == 1
+                              ? option.allowedSides.single
+                              : null;
+                        });
+                      },
+                    ),
+                  ),
+                  if (selected == null)
+                    IconButton(
+                      key: WorkoutSessionEditorPanel.pinKey(option),
+                      tooltip: pinned(option)
+                          ? 'Bỏ ghim ${option.displayName} · ${option.basisLabel}'
+                          : 'Ghim ${option.displayName} · ${option.basisLabel} cho buổi này',
+                      color: AppColors.of(context).fitnessSuccess,
+                      icon: Icon(
+                        pinned(option)
+                            ? Icons.star_rounded
+                            : Icons.star_border_rounded,
+                      ),
+                      onPressed: enabled
+                          ? () => setState(() {
+                              final key = WorkoutSessionEditorPanel._optionKey(
+                                option,
+                              );
+                              if (!_pinned.add(key)) _pinned.remove(key);
+                              _clearChoice();
+                            })
+                          : null,
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xs),
             ],
-            if (selected != null) ...[
+            if (selected == null && previews.isNotEmpty)
+              WorkoutGuidePreview(previews),
+            if (selected != null && allowedSides.length > 1) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'Chọn bên thực hiện được phép:',
+                'Chọn bên tập',
                 style: Theme.of(context).textTheme.labelLarge,
               ),
               const SizedBox(height: AppSpacing.xs),
@@ -902,10 +1324,17 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
             const SizedBox(height: AppSpacing.sm),
             NouraOutlinedButton(
               key: WorkoutSessionEditorPanel.addExerciseButtonKey,
-              label: 'Thêm bài tập',
+              label: widget.onStartWithExercise == null
+                  ? 'Thêm bài tập'
+                  : 'Tạo buổi với bài này',
               leadingIcon: Icons.add_rounded,
               onPressed: canConfirmAdd
                   ? () {
+                      if (widget.onStartWithExercise case final start?) {
+                        FocusScope.of(context).unfocus();
+                        start(selected, _selectedSide!);
+                        return;
+                      }
                       final added = widget.controller.addExercise(
                         selected,
                         _selectedSide!,
@@ -914,6 +1343,37 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
                         setState(() {
                           _selectedCatalogKey = null;
                           _selectedSide = null;
+                          _catalogOpen = false;
+                          _clearFilters();
+                          _addedEntryId = widget
+                              .controller
+                              .state
+                              .editor
+                              .draft
+                              ?.exercises
+                              .lastOrNull
+                              ?.entryId;
+                        });
+                        final observed = widget.controller.state.editor.draft;
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (!mounted ||
+                              !identical(
+                                observed,
+                                widget.controller.state.editor.draft,
+                              )) {
+                            return;
+                          }
+                          final anchor = _addedAnchor.currentContext;
+                          if (anchor != null &&
+                              (observed?.exercises.length ?? 0) > 1) {
+                            unawaited(
+                              Scrollable.ensureVisible(
+                                anchor,
+                                alignment: 0.1,
+                                duration: const Duration(milliseconds: 220),
+                              ),
+                            );
+                          }
                         });
                       }
                     }
@@ -969,6 +1429,60 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
               input: entry,
               basisLabel: basisLabel,
               validations: entryValidations,
+              removeExercise: _RemoveEntryButton(
+                key: WorkoutSessionEditorPanel.removeExerciseButtonKey(
+                  entry.entryId,
+                ),
+                entryName: entry.displayName,
+                side: entry.side,
+                enabled: interactive,
+                onPressed: () => unawaited(_handleRemoveExercise(entry)),
+              ),
+              setAssistant:
+                  const bool.fromEnvironment('NOURA_M5_MODULE_TEXT') &&
+                      widget.saveAvailable &&
+                      interactive &&
+                      canAddSets &&
+                      state.editor.preview == null &&
+                      state.editor.pending == null
+                  ? WorkoutSetAssistant(
+                      // Drop unsent input if the draft changes, even on a
+                      // replacement session that reuses the same record ID.
+                      key: ObjectKey(state.editor.draft),
+                      mode: entry.mode,
+                      onDraft: (input) {
+                        final workspace = widget.controller;
+                        final now = workspace.state;
+                        final draft = now.editor.draft;
+                        if (!mounted ||
+                            !widget.saveAvailable ||
+                            !_isInteractive(now) ||
+                            now.editor.preview != null ||
+                            now.editor.pending != null ||
+                            !identical(now.editor, state.editor) ||
+                            draft == null ||
+                            !draft.exercises.contains(entry) ||
+                            !WorkoutDraftEditor.canAddSet(draft, entry)) {
+                          return false;
+                        }
+                        try {
+                          final next = appendWorkingSet(
+                            draft,
+                            entry.entryId,
+                            input,
+                            WorkoutDraftEditor(newId: newWorkoutUuid),
+                          );
+                          return identical(
+                                workspace.state.editor,
+                                now.editor,
+                              ) &&
+                              workspace.edit(next);
+                        } on FormatException {
+                          return false;
+                        }
+                      },
+                    )
+                  : null,
               enabled: interactive,
               onLoadChanged: (setId, raw) => widget.controller.updateSet(
                 entry.entryId,
@@ -982,8 +1496,19 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
               ),
               onKindChanged: (setId, kind) =>
                   widget.controller.updateSet(entry.entryId, setId, kind: kind),
-              onPerformedChanged: (setId, performed) => widget.controller
-                  .updateSet(entry.entryId, setId, performed: performed),
+              onPerformedChanged: (setId, performed) {
+                if (widget.controller.updateSet(
+                  entry.entryId,
+                  setId,
+                  performed: performed,
+                )) {
+                  _trainingKey.currentState?.completedSet(
+                    entry,
+                    setId,
+                    performed,
+                  );
+                }
+              },
               onDuplicate: (setId) {
                 if (!canAddSets) return;
                 widget.controller.duplicateSet(entry.entryId, setId);
@@ -996,21 +1521,6 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
               },
             ),
           ],
-          const SizedBox(height: AppSpacing.xs),
-          Align(
-            alignment: Alignment.centerRight,
-            child: _RemoveEntryButton(
-              key: WorkoutSessionEditorPanel.removeExerciseButtonKey(
-                entry.entryId,
-              ),
-              entryName: entry.displayName,
-              entryId: entry.entryId,
-              enabled: interactive && entryValidations != null,
-              onPressed: () {
-                unawaited(_handleRemoveExercise(entry));
-              },
-            ),
-          ),
         ],
       ),
     );
@@ -1026,43 +1536,50 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
         state.editor.phase == WorkoutSessionPhase.reviewing ||
         state.editor.phase == WorkoutSessionPhase.saving;
 
-    return NouraSurface(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          NouraPrimaryButton(
-            key: WorkoutSessionEditorPanel.completeSessionButtonKey,
-            label: 'Hoàn thành buổi tập',
-            isLoading: isReviewing,
-            onPressed: interactive && widget.saveAvailable
-                ? () {
-                    unawaited(_handleSave(WorkoutStatus.completed));
-                  }
-                : null,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        NouraOutlinedButton(
+          key: WorkoutSessionEditorPanel.completeSessionButtonKey,
+          label: 'Hoàn thành buổi tập',
+          isLoading: isReviewing,
+          onPressed: interactive && widget.saveAvailable
+              ? () {
+                  unawaited(_handleSave(WorkoutStatus.completed));
+                }
+              : null,
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        ExpansionTile(
+          key: WorkoutSessionEditorPanel.moreActionsKey,
+          shape: const Border(),
+          title: Text(
+            'Lưu nháp hoặc bỏ thay đổi',
+            style: Theme.of(context).textTheme.labelLarge,
           ),
-          const SizedBox(height: AppSpacing.sm),
-          NouraOutlinedButton(
-            key: WorkoutSessionEditorPanel.saveDraftButtonKey,
-            label: 'Lưu bản nháp',
-            onPressed: interactive && widget.saveAvailable
-                ? () {
-                    unawaited(_handleSave(WorkoutStatus.draft));
-                  }
-                : null,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          NouraOutlinedButton(
-            key: WorkoutSessionEditorPanel.discardEditsButtonKey,
-            label: 'Bỏ thay đổi chưa lưu',
-            onPressed: canDiscard
-                ? () {
-                    unawaited(_handleDiscardEdits());
-                  }
-                : null,
-          ),
-        ],
-      ),
+          children: [
+            NouraOutlinedButton(
+              key: WorkoutSessionEditorPanel.saveDraftButtonKey,
+              label: 'Lưu bản nháp',
+              onPressed: interactive && widget.saveAvailable
+                  ? () {
+                      unawaited(_handleSave(WorkoutStatus.draft));
+                    }
+                  : null,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            NouraOutlinedButton(
+              key: WorkoutSessionEditorPanel.discardEditsButtonKey,
+              label: 'Bỏ thay đổi chưa lưu',
+              onPressed: canDiscard
+                  ? () {
+                      unawaited(_handleDiscardEdits());
+                    }
+                  : null,
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -1071,18 +1588,18 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
     if (supplied != null && supplied.isNotEmpty) return supplied;
     return switch (state.editor.phase) {
       WorkoutSessionPhase.restoring =>
-        'Đang kiểm tra hàng đợi lưu cục bộ trước khi cho phép chỉnh sửa...',
+        'Đang kiểm tra các thay đổi chưa lưu trên thiết bị…',
       WorkoutSessionPhase.loading => 'Đang tải dữ liệu buổi tập...',
-      WorkoutSessionPhase.reviewing => 'Đang lấy xem trước từ máy chủ...',
+      WorkoutSessionPhase.reviewing => 'Đang tải bản xem trước…',
       WorkoutSessionPhase.saving =>
         'Đang lưu buổi tập; các trường nhập liệu tạm khóa.',
       WorkoutSessionPhase.conflict =>
-        'Buổi tập có xung đột phiên bản; cần tải lại trước khi chỉnh sửa tiếp.',
+        'Buổi tập đã thay đổi. Hãy tải lại trước khi chỉnh sửa tiếp.',
       WorkoutSessionPhase.ambiguous ||
       WorkoutSessionPhase.queueFailed ||
       WorkoutSessionPhase.cleanupFailed ||
       WorkoutSessionPhase.legacyPending =>
-        'Đang có yêu cầu lưu chờ xử lý; trình chỉnh sửa tạm khóa.',
+        'Hãy chờ xử lý xong yêu cầu lưu trước khi chỉnh sửa.',
       _ => 'Trình chỉnh sửa hiện đang tạm khóa.',
     };
   }
@@ -1099,31 +1616,10 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
       };
 }
 
-class _ContextChip extends StatelessWidget {
-  const _ContextChip({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.xs,
-        vertical: AppSpacing.xxs,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceInteractive,
-        borderRadius: BorderRadius.circular(AppRadii.small),
-        border: Border.all(color: AppColors.divider),
-      ),
-      child: Text(label, style: Theme.of(context).textTheme.labelSmall),
-    );
-  }
-}
-
 class _CatalogOptionTile extends StatelessWidget {
   const _CatalogOptionTile({
     required this.option,
+    required this.lastSeen,
     required this.selected,
     required this.enabled,
     required this.onTap,
@@ -1131,6 +1627,7 @@ class _CatalogOptionTile extends StatelessWidget {
   });
 
   final WorkoutCatalogOption option;
+  final WorkoutDate? lastSeen;
   final bool selected;
   final bool enabled;
   final VoidCallback onTap;
@@ -1138,39 +1635,51 @@ class _CatalogOptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final modeText = _modeLabel(option.mode);
-    final semanticLabel =
-        '${option.displayName}, ${option.basisLabel}, $modeText, '
-        'mã ${option.exerciseId}, phiên bản ${option.catalogVersion}';
+    final guide = WorkoutLibrary.describe(option);
+    final recent = lastSeen == null
+        ? null
+        : 'Đã tập ${_formatWorkoutDate(lastSeen!)}';
+    final semanticLabel = [
+      if (guide != null &&
+          guide.english.isNotEmpty &&
+          guide.english != option.displayName)
+        guide.english,
+      option.displayName,
+      option.basisLabel,
+      modeText,
+      ?recent,
+    ].join(', ');
 
     return Semantics(
       button: true,
       selected: selected,
       enabled: enabled,
       label: semanticLabel,
+      hint: enabled ? (selected ? 'Bỏ chọn bài' : 'Chọn bài') : null,
       excludeSemantics: true,
       onTap: enabled ? onTap : null,
       child: Material(
         color: !enabled
-            ? AppColors.background
+            ? AppColors.of(context).background
             : selected
-            ? AppColors.surfaceSelected
-            : AppColors.surfacePrimary,
+            ? AppColors.of(context).surfaceSelected
+            : AppColors.of(context).surfacePrimary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.control),
           side: BorderSide(
             color: !enabled
-                ? AppColors.divider
+                ? AppColors.of(context).divider
                 : selected
-                ? AppColors.fitnessSuccess
-                : AppColors.divider,
+                ? AppColors.of(context).fitnessSuccess
+                : AppColors.of(context).divider,
             width: selected ? 1.5 : 1,
           ),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: enabled ? onTap : null,
-          focusColor: AppColors.focus.withValues(alpha: 0.14),
-          hoverColor: AppColors.surfaceInteractive,
+          focusColor: AppColors.of(context).focus.withValues(alpha: 0.14),
+          hoverColor: AppColors.of(context).surfaceInteractive,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               minWidth: AppSizes.touchTarget,
@@ -1181,41 +1690,54 @@ class _CatalogOptionTile extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    selected
-                        ? Icons.check_circle_rounded
-                        : Icons.radio_button_unchecked_rounded,
-                    size: AppSizes.iconMedium,
-                    color: !enabled
-                        ? AppColors.textDisabled
-                        : selected
-                        ? AppColors.fitnessSuccess
-                        : AppColors.textSecondary,
+                  Stack(
+                    alignment: Alignment.bottomRight,
+                    children: [
+                      ExerciseIllustration(option.displayName),
+                      if (selected)
+                        CircleAvatar(
+                          radius: 11,
+                          backgroundColor: AppColors.of(context).primary,
+                          child: Icon(
+                            Icons.check_rounded,
+                            size: 16,
+                            color: AppColors.of(context).onPrimary,
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        WorkoutExerciseTitle(
+                          option.exerciseId,
                           option.displayName,
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
                                 color: enabled
-                                    ? AppColors.textPrimary
-                                    : AppColors.textDisabled,
+                                    ? AppColors.of(context).textPrimary
+                                    : AppColors.of(context).textDisabled,
                               ),
                         ),
                         const SizedBox(height: AppSpacing.xxs),
                         Text(
-                          '${option.basisLabel} • $modeText',
+                          guide == null
+                              ? '${option.basisLabel} • $modeText'
+                              : selected
+                              ? guide.hint
+                              : '${guide.muscle} · ${guide.equipment}',
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
-                        const SizedBox(height: AppSpacing.xxs),
-                        Text(
-                          'ID: ${option.exerciseId} • ${option.catalogVersion}',
-                          style: Theme.of(context).textTheme.labelSmall,
-                        ),
+                        if (recent != null)
+                          Text(
+                            recent,
+                            style: Theme.of(context).textTheme.labelMedium
+                                ?.copyWith(
+                                  color: AppColors.of(context).fitnessSuccess,
+                                ),
+                          ),
                       ],
                     ),
                   ),
@@ -1247,10 +1769,10 @@ class _SideChoiceChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final label = _sideLabel(side);
     final foreground = !enabled
-        ? AppColors.textDisabled
+        ? AppColors.of(context).textDisabled
         : selected
-        ? AppColors.primary
-        : AppColors.textPrimary;
+        ? AppColors.of(context).primary
+        : AppColors.of(context).textPrimary;
 
     return Semantics(
       button: true,
@@ -1261,24 +1783,24 @@ class _SideChoiceChip extends StatelessWidget {
       onTap: enabled ? onTap : null,
       child: Material(
         color: !enabled
-            ? AppColors.background
+            ? AppColors.of(context).background
             : selected
-            ? AppColors.secondaryContainer
-            : AppColors.surfaceInteractive,
+            ? AppColors.of(context).secondaryContainer
+            : AppColors.of(context).surfaceInteractive,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.control),
           side: BorderSide(
             color: !enabled
-                ? AppColors.divider
+                ? AppColors.of(context).divider
                 : selected
-                ? AppColors.primary
-                : AppColors.divider,
+                ? AppColors.of(context).primary
+                : AppColors.of(context).divider,
           ),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: enabled ? onTap : null,
-          focusColor: AppColors.focus.withValues(alpha: 0.14),
+          focusColor: AppColors.of(context).focus.withValues(alpha: 0.14),
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               minWidth: AppSizes.touchTarget,
@@ -1319,34 +1841,33 @@ class _SideChoiceChip extends StatelessWidget {
 class _RemoveEntryButton extends StatelessWidget {
   const _RemoveEntryButton({
     required this.entryName,
-    required this.entryId,
+    required this.side,
     required this.enabled,
     required this.onPressed,
     super.key,
   });
 
   final String entryName;
-  final String entryId;
+  final WorkoutSide side;
   final bool enabled;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final color = enabled ? AppColors.error : AppColors.textDisabled;
+    final color = enabled
+        ? AppColors.of(context).error
+        : AppColors.of(context).textDisabled;
     return Semantics(
       button: true,
       enabled: enabled,
-      label: 'Bỏ mục bài tập $entryName ($entryId)',
+      label: 'Bỏ bài $entryName, ${_sideLabel(side)}',
       excludeSemantics: true,
       onTap: enabled ? onPressed : null,
-      child: TextButton.icon(
+      child: IconButton(
         onPressed: enabled ? onPressed : null,
-        style: TextButton.styleFrom(
-          minimumSize: const Size(AppSizes.touchTarget, AppSizes.touchTarget),
-          foregroundColor: color,
-        ),
-        icon: Icon(Icons.delete_outline_rounded, color: color),
-        label: Text('Bỏ mục bài tập', style: TextStyle(color: color)),
+        tooltip: 'Bỏ bài tập',
+        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+        icon: Icon(Icons.remove_circle_outline_rounded, color: color, size: 22),
       ),
     );
   }
@@ -1368,23 +1889,21 @@ class _MissingEntryFieldsPlaceholder extends StatelessWidget {
       container: true,
       enabled: false,
       child: NouraSurface(
-        color: AppColors.background,
-        borderColor: AppColors.warning.withValues(alpha: 0.45),
+        color: AppColors.of(context).background,
+        borderColor: AppColors.of(context).warning.withValues(alpha: 0.45),
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
+            WorkoutExerciseTitle(
+              entry.exerciseId,
               entry.displayName,
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(color: AppColors.textDisabled),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: AppColors.of(context).textDisabled,
+              ),
             ),
             const SizedBox(height: AppSpacing.xxs),
-            Text(
-              '$basisLabel • Mã mục: ${entry.entryId}',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            Text(basisLabel, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: AppSpacing.sm),
             const NouraInlineMessage(
               message:
@@ -1488,7 +2007,6 @@ class _SaveConfirmDialog extends StatelessWidget {
     final title = isCompleting
         ? 'Xác nhận hoàn thành buổi tập?'
         : 'Xác nhận lưu bản nháp?';
-    final statusText = isCompleting ? 'Hoàn thành buổi tập' : 'Bản nháp';
     final viewportHeight = MediaQuery.sizeOf(context).height;
     final maxHeight = viewportHeight > 0
         ? viewportHeight * 0.85
@@ -1518,21 +2036,16 @@ class _SaveConfirmDialog extends StatelessWidget {
                 Text(title, style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  'Trạng thái lưu: $statusText\n'
                   'Ngày tập: ${_formatWorkoutDate(draft.date)} • '
-                  'Múi giờ: ${draft.timezoneIana}',
+                  'Múi giờ: ${draft.timezoneIana == 'Asia/Ho_Chi_Minh' ? 'Giờ Việt Nam' : draft.timezoneIana}',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 if (summary != null) ...[
                   const SizedBox(height: AppSpacing.sm),
                   NouraInlineMessage(
                     message:
-                        'Tổng hợp xem trước: ${summary!.exerciseCount} bài thực '
-                        'hiện • ${summary!.workingSets} hiệp chính '
-                        '(${summary!.loadedWorkingSets} có tải ngoài, '
-                        '${summary!.repsOnlyWorkingSets} tự trọng) • Khối lượng '
-                        'ngoài: '
-                        '${summary!.externalVolumeDecimal == null ? 'N/A' : '${summary!.externalVolumeDecimal} kg·rep'}.',
+                        '${summary!.exerciseCount} bài • ${summary!.workingSets} hiệp chính\n'
+                        '${summary!.loadedWorkingSets} hiệp có tạ • ${summary!.repsOnlyWorkingSets} hiệp tự trọng',
                     tone: NouraMessageTone.information,
                   ),
                 ] else ...[
@@ -1540,7 +2053,7 @@ class _SaveConfirmDialog extends StatelessWidget {
                   const NouraInlineMessage(
                     message:
                         'Bản nháp được lưu để tiếp tục sau và chưa tính vào '
-                        'tổng hợp hay PR của buổi hoàn thành.',
+                        'thống kê hay kỷ lục của buổi hoàn thành.',
                     tone: NouraMessageTone.information,
                   ),
                 ],
@@ -1572,13 +2085,6 @@ String _formatWorkoutDate(WorkoutDate date) {
   return '${parts[2]}/${parts[1]}/${parts[0]}';
 }
 
-String _formatUtcAudit(DateTime utc) {
-  final iso = utc.toUtc().toIso8601String();
-  return iso.length >= 16
-      ? '${iso.substring(0, 10)} ${iso.substring(11, 16)}Z'
-      : iso;
-}
-
 String _sideLabel(WorkoutSide side) => switch (side) {
   WorkoutSide.bilateral => 'Hai bên',
   WorkoutSide.left => 'Trái',
@@ -1586,6 +2092,6 @@ String _sideLabel(WorkoutSide side) => switch (side) {
 };
 
 String _modeLabel(WorkoutLoadMode mode) => switch (mode) {
-  WorkoutLoadMode.externalTotal => 'Tổng tải ngoài',
+  WorkoutLoadMode.externalTotal => 'Mức tạ mỗi lần',
   WorkoutLoadMode.repsOnly => 'Tự trọng — chỉ đếm số lần',
 };

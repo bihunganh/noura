@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../../workout/domain/workout_summary.dart';
+import '../../workout/domain/workout.dart';
+import '../../nutrition_diary/domain/nutrition_diary_read.dart';
 import '../domain/progress_review.dart';
 
 enum ReviewStatus { loading, ready, empty, unavailable }
@@ -32,7 +34,31 @@ final class ReviewController extends ChangeNotifier {
     ReviewStatus.loading,
   );
 
+  // Keep only the immutable rows validated for this exact Review request.
+  List<NutritionDiarySnapshot>? _meals;
+  List<WorkoutSession>? _sessions;
+
+  ({List<NutritionDiarySnapshot> meals, List<WorkoutSession> sessions})
+  exportRows(ReviewRequest request) {
+    if (_disposed ||
+        !identical(_request, request) ||
+        _meals == null ||
+        _sessions == null ||
+        nutrition.value == null ||
+        workout.value == null ||
+        progress.value == null) {
+      throw StateError('Review changed');
+    }
+    return (meals: _meals!, sessions: _sessions!);
+  }
+
+  void _releaseRows() {
+    _meals = null;
+    _sessions = null;
+  }
+
   Future<void> select(ReviewSelection choice) async {
+    _releaseRows();
     if (_disposed) return;
     final r = ReviewRequest(choice);
     _request = r;
@@ -44,14 +70,22 @@ final class ReviewController extends ChangeNotifier {
       _load(
         r,
         () => source.nutrition(r),
-        ReviewNutrition.calculate,
+        (request, read) {
+          final result = ReviewNutrition.calculate(request, read);
+          _meals = List.unmodifiable(read.value);
+          return result;
+        },
         (v) => v.loggedDays == 0,
         (v) => nutrition = v,
       ),
       _load(
         r,
         () => source.workout(r),
-        reviewWorkout,
+        (request, read) {
+          final result = reviewWorkout(request, read);
+          _sessions = List.unmodifiable(read.value);
+          return result;
+        },
         (v) => v.sessionCount == 0,
         (v) => workout = v,
       ),
@@ -96,6 +130,7 @@ final class ReviewController extends ChangeNotifier {
 
   /// Host must call synchronously on logout/session invalidation, including A→A.
   void clear() {
+    _releaseRows();
     if (_disposed) return;
     _request = null;
     nutrition = const ReviewDomain(ReviewStatus.loading);
@@ -106,6 +141,7 @@ final class ReviewController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _releaseRows();
     _disposed = true;
     _request = null;
     super.dispose();

@@ -8,6 +8,8 @@ import '../../../../core/widgets/noura_surface.dart';
 import '../../application/workout_session_draft.dart';
 import '../../application/workout_set_input.dart';
 import '../../domain/workout.dart';
+import '../../planner/live_training.dart';
+import 'workout_exercise_title.dart';
 import 'workout_set_row.dart';
 
 /// Controlled exercise card for workout session logging.
@@ -28,6 +30,8 @@ class WorkoutExerciseCard extends StatelessWidget {
     required this.onDelete,
     required this.onAddSet,
     this.enabled = true,
+    this.setAssistant,
+    this.removeExercise,
     super.key,
   });
 
@@ -42,6 +46,8 @@ class WorkoutExerciseCard extends StatelessWidget {
   final void Function(String setId) onDelete;
   final VoidCallback onAddSet;
   final bool enabled;
+  final Widget? setAssistant;
+  final Widget? removeExercise;
 
   static Key addSetButtonKey(String entryId) =>
       ValueKey('workout-exercise-$entryId-add-set');
@@ -54,116 +60,182 @@ class WorkoutExerciseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (modeLabel, modeIcon, modeColor) = switch (input.mode) {
-      WorkoutLoadMode.externalTotal => (
-        'Tổng tải ngoài',
-        Icons.fitness_center_rounded,
-        AppColors.primary,
-      ),
-      WorkoutLoadMode.repsOnly => (
-        'Tự trọng — chỉ đếm số lần',
-        Icons.accessibility_new_rounded,
-        AppColors.information,
-      ),
-    };
-    final (sideLabel, sideIcon) = switch (input.side) {
-      WorkoutSide.bilateral => ('Hai bên', Icons.compare_arrows_rounded),
-      WorkoutSide.left => ('Trái', Icons.chevron_left_rounded),
-      WorkoutSide.right => ('Phải', Icons.chevron_right_rounded),
+    final live = LiveEntry.of(context, input);
+    final modeLabel = input.mode == WorkoutLoadMode.externalTotal
+        ? 'Mức tạ mỗi lần'
+        : 'Tự trọng — chỉ đếm số lần';
+    final sideLabel = switch (input.side) {
+      WorkoutSide.bilateral => 'Hai bên',
+      WorkoutSide.left => 'Trái',
+      WorkoutSide.right => 'Phải',
     };
 
     final conventionMessage = switch ((input.mode, input.side)) {
       (WorkoutLoadMode.externalTotal, WorkoutSide.bilateral) =>
-        'Quy ước tổng tải ngoài: nhập tổng kg mỗi lần lặp (thanh đòn gồm '
-            'thanh và đĩa; hai tạ đơn cùng lúc nhập tổng hai quả).',
+        'Với thanh đòn, tính cả thanh và bánh tạ. Với hai tạ đơn nâng cùng lúc, cộng khối lượng hai quả.',
       (WorkoutLoadMode.externalTotal, WorkoutSide.left) =>
-        'Quy ước tải ngoài một bên (trái): nhập tổng tải của bên trái; '
-            'số lần không tự nhân đôi.',
+        'Chỉ ghi tạ của bên trái. Không nhân đôi số kg hoặc số lần.',
       (WorkoutLoadMode.externalTotal, WorkoutSide.right) =>
-        'Quy ước tải ngoài một bên (phải): nhập tổng tải của bên phải; '
-            'số lần không tự nhân đôi.',
+        'Chỉ ghi tạ của bên phải. Không nhân đôi số kg hoặc số lần.',
       (WorkoutLoadMode.repsOnly, _) =>
-        'Chế độ tự trọng (chỉ đếm số lần): không nhập tải ngoài; khối lượng '
-            'tải ngoài là N/A và không lấy cân nặng hồ sơ.',
+        'Bài tự trọng chỉ tính số lần. Cân nặng của bạn không được tính vào mức tạ.',
     };
+    final cardContextLabel = [
+      ?workoutEnglishName(input.exerciseId, input.displayName),
+      input.displayName,
+      sideLabel,
+      basisLabel,
+      modeLabel,
+    ].join(', ');
 
-    final cardContextLabel =
-        '${input.displayName}, $sideLabel, $basisLabel, $modeLabel, '
-        'mã mục ${input.entryId}';
-
+    final palette = AppColors.of(context);
+    final stackActions =
+        live != null &&
+        (MediaQuery.textScalerOf(context).scale(1) > 1.2 ||
+            MediaQuery.sizeOf(context).width < 355);
+    final help = ExpansionTile(
+      leading: const Icon(Icons.info_outline_rounded, size: 20),
+      title: Text(modeLabel, style: Theme.of(context).textTheme.labelLarge),
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: const EdgeInsets.only(bottom: 12),
+      shape: const Border(),
+      children: [
+        if (input.mode == WorkoutLoadMode.externalTotal) ...[
+          Text(
+            'Một tạ 10 kg × 10 lần → nhập 10 vào cả hai ô.',
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
+          const SizedBox(height: 6),
+        ],
+        Text(conventionMessage, style: Theme.of(context).textTheme.bodySmall),
+      ],
+    );
     return Semantics(
       container: true,
       explicitChildNodes: true,
       child: NouraSurface(
-        elevated: true,
-        padding: const EdgeInsets.all(AppSpacing.md),
+        elevated: live == null,
+        color: live == null ? palette.surfacePrimary : Colors.transparent,
+        borderColor: live == null ? palette.divider : Colors.transparent,
+        padding: live == null
+            ? const EdgeInsets.all(AppSpacing.md)
+            : EdgeInsets.zero,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Semantics(
-              container: true,
-              header: true,
-              label: cardContextLabel,
-              excludeSemantics: true,
-              child: Text(
-                input.displayName,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Wrap(
-              spacing: AppSpacing.xs,
-              runSpacing: AppSpacing.xs,
+            Row(
               children: [
-                _MetadataBadge(
-                  icon: Icons.tune_rounded,
-                  label: basisLabel,
-                  color: AppColors.textPrimary,
-                  backgroundColor: AppColors.surfaceInteractive,
+                if (live != null) ...[
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: palette.peach,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: SizedBox.square(
+                      dimension: 48,
+                      child: Icon(
+                        Icons.fitness_center_rounded,
+                        color: palette.onAccent,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                Expanded(
+                  child: Semantics(
+                    container: true,
+                    header: true,
+                    label: cardContextLabel,
+                    excludeSemantics: true,
+                    child: WorkoutExerciseTitle(
+                      input.exerciseId,
+                      input.displayName,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
                 ),
-                _MetadataBadge(
-                  icon: modeIcon,
-                  label: modeLabel,
-                  color: modeColor,
-                  backgroundColor: modeColor.withValues(alpha: 0.10),
-                ),
-                _MetadataBadge(
-                  icon: sideIcon,
-                  label: sideLabel,
-                  color: AppColors.secondary,
-                  backgroundColor: AppColors.secondaryContainer,
-                ),
+                if (live == null)
+                  ?removeExercise
+                else if (!stackActions)
+                  ?live.substituteAction,
               ],
             ),
-            const SizedBox(height: AppSpacing.sm),
-            NouraInlineMessage(
-              message: conventionMessage,
-              tone: NouraMessageTone.information,
-            ),
-            const SizedBox(height: AppSpacing.md),
+            if (stackActions && live.substituteAction != null)
+              Align(
+                alignment: Alignment.centerRight,
+                child: live.substituteAction,
+              ),
+            if (live == null)
+              Wrap(
+                spacing: 10,
+                runSpacing: 4,
+                children: [
+                  Text(
+                    basisLabel,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  Text(
+                    sideLabel,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: AppColors.of(context).fitnessSuccess,
+                    ),
+                  ),
+                ],
+              ),
+            if (live != null) ...[
+              Text(basisLabel, style: Theme.of(context).textTheme.bodySmall),
+              live.header(context, sideLabel),
+            ],
+            if (live == null) help,
             if (input.sets.isEmpty)
-              const NouraInlineMessage(
-                message:
-                    'Chưa có hiệp nào cho bài tập này. Chạm "Thêm hiệp" để bắt '
-                    'đầu ghi.',
-                tone: NouraMessageTone.information,
+              Text(
+                'Chưa có hiệp nào',
+                style: Theme.of(context).textTheme.bodySmall,
+                textAlign: TextAlign.center,
               )
             else
               for (var i = 0; i < input.sets.length; i++)
                 _buildSetItem(
                   context,
+                  live: live != null,
+                  tools: live?.row(context, i),
                   set: input.sets[i],
                   index: i,
                   isLast: i == input.sets.length - 1,
                   sideLabel: sideLabel,
                 ),
-            const SizedBox(height: AppSpacing.md),
-            NouraOutlinedButton(
-              key: addSetButtonKey(input.entryId),
-              label: 'Thêm hiệp',
-              leadingIcon: Icons.add_rounded,
-              onPressed: enabled ? onAddSet : null,
-            ),
+            const SizedBox(height: AppSpacing.xs),
+            if (live != null) ...[
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  TextButton.icon(
+                    key: addSetButtonKey(input.entryId),
+                    onPressed: enabled ? onAddSet : null,
+                    icon: const Icon(Icons.add_rounded),
+                    label: const Text('Thêm hiệp'),
+                  ),
+                  ?live.advancedControl,
+                ],
+              ),
+              Row(
+                children: [
+                  Expanded(child: help),
+                  ?removeExercise,
+                ],
+              ),
+            ] else
+              NouraOutlinedButton(
+                key: addSetButtonKey(input.entryId),
+                label: 'Thêm hiệp',
+                leadingIcon: Icons.add_rounded,
+                onPressed: enabled ? onAddSet : null,
+              ),
+            if (enabled && setAssistant != null) ...[
+              setAssistant!,
+              const SizedBox(height: AppSpacing.sm),
+            ],
           ],
         ),
       ),
@@ -172,15 +244,15 @@ class WorkoutExerciseCard extends StatelessWidget {
 
   Widget _buildSetItem(
     BuildContext context, {
+    required Widget? tools,
+    required bool live,
     required WorkoutSetInput set,
     required int index,
     required bool isLast,
     required String sideLabel,
   }) {
     final rowLabel = 'Hiệp ${index + 1}';
-    final rowSemanticsContext =
-        '${input.displayName} ($sideLabel, ${input.entryId}) • '
-        '$rowLabel (${set.id})';
+    final rowSemanticsContext = '${input.displayName} ($sideLabel) • $rowLabel';
     final validation = validations[set.id];
 
     return Padding(
@@ -195,9 +267,12 @@ class WorkoutExerciseCard extends StatelessWidget {
             ? WorkoutSetRow(
                 key: ValueKey(set.id),
                 input: set,
+                tools: tools,
+                live: live,
                 validation: validation,
                 enabled: enabled,
                 label: rowLabel,
+                setNumber: index + 1,
                 onLoadChanged: (rawText) => onLoadChanged(set.id, rawText),
                 onRepsChanged: (rawText) => onRepsChanged(set.id, rawText),
                 onKindChanged: (kind) => onKindChanged(set.id, kind),
@@ -211,50 +286,6 @@ class WorkoutExerciseCard extends StatelessWidget {
                 set: set,
                 label: rowLabel,
               ),
-      ),
-    );
-  }
-}
-
-class _MetadataBadge extends StatelessWidget {
-  const _MetadataBadge({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.backgroundColor,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color color;
-  final Color backgroundColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xxs + 2,
-      ),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(AppRadii.small),
-        border: Border.all(color: color.withValues(alpha: 0.24)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: AppSizes.iconSmall, color: color),
-          const SizedBox(width: AppSpacing.xs),
-          Flexible(
-            child: Text(
-              label,
-              style: Theme.of(
-                context,
-              ).textTheme.labelMedium?.copyWith(color: color),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -281,8 +312,8 @@ class _MissingValidationRowPlaceholder extends StatelessWidget {
       container: true,
       enabled: false,
       child: NouraSurface(
-        color: AppColors.background,
-        borderColor: AppColors.warning.withValues(alpha: 0.45),
+        color: AppColors.of(context).background,
+        borderColor: AppColors.of(context).warning.withValues(alpha: 0.45),
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -295,12 +326,8 @@ class _MissingValidationRowPlaceholder extends StatelessWidget {
                 Text(
                   label,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: AppColors.textDisabled,
+                    color: AppColors.of(context).textDisabled,
                   ),
-                ),
-                Text(
-                  '• Mã hiệp: ${set.id}',
-                  style: Theme.of(context).textTheme.labelMedium,
                 ),
               ],
             ),
@@ -310,11 +337,9 @@ class _MissingValidationRowPlaceholder extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: AppSpacing.sm),
-            NouraInlineMessage(
+            const NouraInlineMessage(
               message:
-                  'Chưa có dữ liệu kiểm tra hợp lệ từ hệ thống cho hiệp '
-                  '${set.id}. Hàng này tạm khóa để tránh sai lệch; hãy tải lại '
-                  'hoặc chờ đồng bộ trạng thái kiểm tra.',
+                  'Hiệp này tạm khóa vì chưa kiểm tra được dữ liệu. Hãy thử tải lại.',
               tone: NouraMessageTone.warning,
             ),
           ],

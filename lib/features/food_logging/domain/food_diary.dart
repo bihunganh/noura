@@ -41,7 +41,18 @@ final class FoodAmount {
   }
 
   /// Display rounding only; the stored value remains the four-place decimal.
-  String display(int places) => double.parse(decimal).toStringAsFixed(places);
+  String display(int places) {
+    RangeError.checkValueInInterval(places, 0, 20, 'places');
+    // Match positive NUMERIC half-up rounding without a binary conversion.
+    final factor = BigInt.from(10).pow((4 - places).abs());
+    final rounded = places >= 4
+        ? units * factor
+        : (units + (factor >> 1)) ~/ factor;
+    if (places == 0) return rounded.toString();
+    final digits = rounded.toString().padLeft(places + 1, '0');
+    final split = digits.length - places;
+    return '${digits.substring(0, split)}.${digits.substring(split)}';
+  }
 }
 
 final class FoodNutrition {

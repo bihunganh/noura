@@ -340,7 +340,7 @@ final class WorkoutSessionController extends ChangeNotifier {
               !_localOnlyForTests &&
                   pending != null &&
                   pending.confirmation == null
-              ? 'Có yêu cầu cũ đang chờ. Cần đối soát trước khi ghi thêm.'
+              ? 'Cần kiểm tra lần lưu cũ trước khi ghi thêm. Ứng dụng sẽ không tự gửi lại.'
               : null,
         ),
       );
@@ -660,7 +660,7 @@ final class WorkoutSessionController extends ChangeNotifier {
             phase: WorkoutSessionPhase.failed,
             draft: previous.draft,
             persisted: previous.persisted,
-            message: 'Không lấy được xem trước đã xác thực. Hãy thử lại.',
+            message: 'Chưa kiểm tra được bản xem trước. Hãy thử lại.',
           ),
         );
       }
@@ -831,7 +831,7 @@ final class WorkoutSessionController extends ChangeNotifier {
             pending: pending,
             draft: pending.command.draft,
             persisted: persisted,
-            message: 'Chưa lưu bền vững được yêu cầu. Chưa gửi lên máy chủ.',
+            message: 'Chưa lưu được trên máy nên buổi tập chưa được gửi đi.',
           ),
         );
       }
@@ -903,7 +903,8 @@ final class WorkoutSessionController extends ChangeNotifier {
           pending: pending,
           draft: pending.command.draft,
           persisted: persisted,
-          message: 'Chưa xác định kết quả lưu. Chỉ thử lại cùng yêu cầu.',
+          message:
+              'Chưa rõ buổi tập đã lưu chưa. Hãy gửi lại cùng nội dung để tránh ghi trùng.',
         ),
       );
     }
@@ -938,7 +939,8 @@ final class WorkoutSessionController extends ChangeNotifier {
             result: result,
             draft: pending.command.draft,
             persisted: state.persisted,
-            message: 'Đã nhận kết quả lưu; cần hoàn tất dọn yêu cầu chờ.',
+            message:
+                'Buổi tập đã lưu. Hãy hoàn tất trên máy này. Thao tác này không gửi lại buổi tập.',
           ),
         );
       }

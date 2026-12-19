@@ -80,6 +80,7 @@ Map<String, dynamic> progressClientJpegDescriptor(Uint8List bytes) {
 final class ProgressDirectPhotoGateway
     implements
         ProgressPhotoUploadGateway,
+        ProgressFirstUploadGateway,
         ProgressPhotoDeleteGateway,
         ProgressPrivateMediaGateway {
   ProgressDirectPhotoGateway({
@@ -153,6 +154,78 @@ final class ProgressDirectPhotoGateway
     return row;
   }
 
+  ProgressPhotoReservation? _reservation(
+    ProgressSessionScope scope,
+    ProgressPhotoIntent intent,
+    Map<String, dynamic>? row,
+  ) {
+    if (!(policy.privatePhotosOnly || _testOnly) ||
+        row == null ||
+        row['state'] != 'reserved' ||
+        row['version'] is! int ||
+        row['version'] != 1 ||
+        row['date'] != intent.date.value ||
+        row['dispatched'] != false ||
+        row['writer_settled'] != false ||
+        row['object_present'] != false ||
+        row['object_verified'] != false ||
+        row['absence_verified'] != false ||
+        !row.containsKey('delete_command') ||
+        row['delete_command'] != null ||
+        !row.containsKey('delete_base') ||
+        row['delete_base'] != null) {
+      return null;
+    }
+    final digest = row['content_sha256'], size = row['stored_bytes'];
+    if (digest is! String ||
+        !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest) ||
+        size is! int ||
+        size < 4 ||
+        size > 5242880) {
+      return null;
+    }
+    return ProgressPhotoReservation(scope, intent, digest, size);
+  }
+
+  @override
+  Future<ProgressPhotoUploadResult> beginReserved(
+    ProgressPhotoReservation reservation,
+    Uint8List jpeg, {
+    required Future<void> Function() verifyLocal,
+    required bool Function() isCurrent,
+  }) async {
+    final s = reservation.scope, i = reservation.intent;
+    _intent(s, i);
+    if (!(policy.privatePhotosOnly || _testOnly) ||
+        !isCurrent() ||
+        !reservation.matches(jpeg)) {
+      throw const ProgressPhotoSubmissionFailure();
+    }
+    progressClientJpegDescriptor(jpeg);
+    final row = _verified(
+      await _rpc(s, 'sdk_photo_inspect', {'p_photo': i.photoId}),
+      s,
+      i.photoId,
+    );
+    final fresh = _reservation(s, i, row);
+    if (!isCurrent() || fresh == null || !fresh.matches(jpeg)) {
+      throw const ProgressPhotoSubmissionFailure();
+    }
+    await verifyLocal();
+    if (!isCurrent() || !fresh.matches(jpeg)) {
+      throw const ProgressPhotoSubmissionFailure();
+    }
+    // The database changes reserved/v1 to uploading/v2 exactly once. A lost
+    // begin acknowledgement must never be interpreted as permission to send.
+    final begin = await _rpc(s, 'sdk_photo_begin', {'p_photo': i.photoId});
+    if (begin?['photo_id'] != i.photoId ||
+        begin?['dispatch_allowed'] != true ||
+        !isCurrent()) {
+      throw const ProgressPhotoSubmissionFailure();
+    }
+    return _uploadAndInspect(s, i, jpeg);
+  }
+
   ProgressPhotoUploadResult _uploadResult(
     ProgressSessionScope s,
     ProgressPhotoIntent i,
@@ -184,6 +257,7 @@ final class ProgressDirectPhotoGateway
       backend: backend,
       ownerId: s.ownerId,
       photoId: i.photoId,
+      reservation: _reservation(s, i, row),
       outcome:
           row?['state'] == 'ready' &&
               row?['version'] == 3 &&
@@ -223,6 +297,14 @@ final class ProgressDirectPhotoGateway
     if (begin?['photo_id'] != i.photoId || begin?['dispatch_allowed'] != true) {
       return reconcile(s, i);
     }
+    return _uploadAndInspect(s, i, jpeg);
+  }
+
+  Future<ProgressPhotoUploadResult> _uploadAndInspect(
+    ProgressSessionScope s,
+    ProgressPhotoIntent i,
+    Uint8List jpeg,
+  ) async {
     // Caller has already durably staged the stable ID before this first IO.
     // Unknown upload response is resolved from exact privileged catalog lookup.
     try {

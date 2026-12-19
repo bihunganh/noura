@@ -8,6 +8,7 @@ import 'package:noura/core/theme/noura_theme.dart';
 import 'package:noura/features/progress/application/progress_controller.dart';
 import 'package:noura/features/progress/domain/progress.dart';
 import 'package:noura/features/progress/presentation/widgets/progress_local_panel.dart';
+import 'package:noura/features/progress/presentation/widgets/progress_overview.dart';
 
 ProgressDate _d(String value) => ProgressDate.parse(value);
 final _defaultRange = ProgressRange(_d('2026-12-01'), _d('2026-12-12'));
@@ -167,6 +168,184 @@ void main() {
     scopeA = ProgressSessionScope(ownerId: 'account-A', isCurrent: () => true);
     scopeB = ProgressSessionScope(ownerId: 'account-B', isCurrent: () => true);
   });
+
+  testWidgets(
+    'phase filter resets to full history, survives offline retry and never follows account A to B',
+    (tester) async {
+      var offline = false;
+      final history = ProgressRange(_d('1900-01-01'), _d('2100-12-31'));
+      final controller = ProgressController(
+        gateway: _FakeGateway((scope, range) async {
+          if (offline) throw StateError('synthetic offline');
+          return _buildResult(scope, range);
+        }),
+        initialRange: history,
+        idFactory: () => 'new-metric',
+        clock: () => _now,
+      );
+      try {
+        await controller.bind(scopeA);
+        expect(await controller.selectPhase('phase-1', 1), isTrue);
+        expect(controller.state.range.key, _defaultRange.key);
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: NouraTheme.light,
+            home: Scaffold(
+              body: ProgressLocalPanel(
+                controller: controller,
+                section: ProgressSection.daily,
+              ),
+            ),
+          ),
+        );
+        final reset = find.byKey(const Key('progress-reset-range'));
+        expect(reset, findsOneWidget);
+        offline = true;
+        await _scrollAndTap(tester, reset);
+        expect(controller.state.phase, ProgressViewPhase.failed);
+        expect(controller.state.snapshot, isNull);
+        offline = false;
+        await _scrollAndTap(
+          tester,
+          find.byKey(ProgressLocalPanel.reloadButtonKey),
+        );
+        expect(controller.state.range.key, history.key);
+        expect(controller.state.phase, ProgressViewPhase.ready);
+        expect(controller.state.selectedPhaseId, isNull);
+        expect(reset, findsNothing);
+        expect(await controller.selectPhase('phase-1', 1), isTrue);
+        await controller.bind(scopeB);
+        expect(controller.state.range.key, history.key);
+        expect(controller.state.snapshot!.ownerId, scopeB.ownerId);
+        expect(controller.state.selectedPhaseId, isNull);
+      } finally {
+        controller.dispose();
+      }
+    },
+  );
+  testWidgets(
+    'album refresh keeps unfinished measurements only in the same session',
+    (tester) async {
+      var refreshed = false;
+      final controller = ProgressController(
+        gateway: _FakeGateway(
+          (scope, range) async => _buildResult(
+            scope,
+            range,
+            revision: refreshed ? 'photo-saved' : 'initial',
+            photos: [
+              if (refreshed)
+                ProgressPhoto(
+                  id: 'new-photo',
+                  ownerId: scope.ownerId,
+                  date: _d('2026-12-05'),
+                  version: 3,
+                  state: ProgressPhotoState.ready,
+                ),
+            ],
+          ),
+        ),
+        initialRange: _defaultRange,
+        idFactory: () => 'new-metric',
+        clock: () => _now,
+      );
+      try {
+        await controller.bind(scopeA);
+        await tester.pumpWidget(_wrapPanel(controller));
+        final date = find.byKey(ProgressLocalPanel.metricCreateDateFieldKey);
+        final kg = find.byKey(ProgressLocalPanel.metricCreateWeightFieldKey);
+        final waist = find.byKey(ProgressLocalPanel.metricCreateWaistFieldKey);
+        await _scrollAndEnterText(tester, date, '2026-12-05');
+        await _scrollAndEnterText(tester, kg, '69,5');
+        await _scrollAndEnterText(tester, waist, '79.5');
+        refreshed = true;
+        expect(await controller.refreshSavedPhotos(), isTrue);
+        await tester.pump();
+        expect(controller.state.snapshot!.photos.single.id, 'new-photo');
+        expect(controller.state.preview, isNull);
+        expect(find.text('69,5'), findsOneWidget);
+        expect(find.text('79.5'), findsOneWidget);
+        await _scrollAndTap(
+          tester,
+          find.byKey(ProgressLocalPanel.metricCreateSubmitKey),
+        );
+        expect(controller.state.preview!.metric!.date, _d('2026-12-05'));
+        expect(controller.state.preview!.metric!.weight!.hundredths, 6950);
+        expect(controller.state.preview!.metric!.waist!.hundredths, 7950);
+        for (final next in [scopeB, scopeA]) {
+          await controller.bind(next);
+          await tester.pump();
+          expect(controller.state.preview, isNull);
+          expect(find.text('69,5'), findsNothing);
+          expect(find.text('79.5'), findsNothing);
+        }
+      } finally {
+        controller.dispose();
+      }
+    },
+  );
+  testWidgets(
+    'manual measurements accept either decimal mark and reject mixed or repeated marks',
+    (tester) async {
+      final controller = ProgressController(
+        gateway: _FakeGateway(
+          (scope, range) async => _buildResult(scope, range),
+        ),
+        initialRange: _defaultRange,
+        idFactory: () => 'new-metric',
+        clock: () => _now,
+      );
+      try {
+        await controller.bind(scopeA);
+        await tester.pumpWidget(_wrapPanel(controller));
+        await tester.pumpAndSettle();
+        await _scrollAndEnterText(
+          tester,
+          find.byKey(ProgressLocalPanel.metricCreateDateFieldKey),
+          '2026-12-05',
+        );
+        Future<void> prepare(String kg, String cm) async {
+          await _scrollAndEnterText(
+            tester,
+            find.byKey(ProgressLocalPanel.metricCreateWeightFieldKey),
+            kg,
+          );
+          await _scrollAndEnterText(
+            tester,
+            find.byKey(ProgressLocalPanel.metricCreateWaistFieldKey),
+            cm,
+          );
+          await _scrollAndTap(
+            tester,
+            find.byKey(ProgressLocalPanel.metricCreateSubmitKey),
+          );
+        }
+
+        for (final (kg, cm) in [('70,5', '80.25'), ('70.5', '80,25')]) {
+          await prepare(kg, cm);
+          final metric = controller.state.preview!.metric!;
+          expect(metric.weight!.decimal, '70.50');
+          expect(metric.waist!.decimal, '80.25');
+          expect(find.text('05/12/2026 · 70,50 kg · 80,25 cm'), findsOneWidget);
+        }
+        for (final (kg, cm) in [
+          ('70,5.0', '80'),
+          ('71', '80.2,5'),
+          ('70,,5', '80'),
+          ('71', '80..25'),
+          ('70,501', ''),
+        ]) {
+          await prepare(kg, cm);
+          expect(controller.state.draftPhase, ProgressDraftPhase.invalid);
+          expect(controller.state.preview, isNull);
+          expect(find.textContaining('Số đo chưa hợp lệ.'), findsOneWidget);
+        }
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        controller.dispose();
+      }
+    },
+  );
 
   group('Core view phases and lifecycle', () {
     testWidgets(
@@ -576,7 +755,7 @@ void main() {
             findsOneWidget,
           );
           expect(
-            find.text('Giai đoạn chồng ngày · 2026-12-13 – 2026-12-20'),
+            find.text('Giai đoạn chồng ngày · 13/12/2026 – 20/12/2026'),
             findsOneWidget,
           );
           expect(controller.state.snapshot!.phases.length, 1);
@@ -683,7 +862,7 @@ void main() {
           await _scrollAndEnterText(
             tester,
             find.byKey(ProgressLocalPanel.metricEditWeightFieldKey),
-            '72.25',
+            '72,25',
           );
           await _scrollAndTap(
             tester,
@@ -693,7 +872,7 @@ void main() {
           expect(controller.state.preview!.metric!.id, 'm-2026-12-06');
           expect(controller.state.preview!.metric!.weight!.decimal, '72.25');
           expect(controller.state.preview!.metric!.waist!.decimal, '79.00');
-          expect(find.text('2026-12-06 · 72.25 kg · 79.00 cm'), findsOneWidget);
+          expect(find.text('06/12/2026 · 72,25 kg · 79,00 cm'), findsOneWidget);
 
           // Clear waist only (leave weight blank -> unchanged 71.00)
           await _scrollAndEnterText(
@@ -713,7 +892,7 @@ void main() {
           expect(controller.state.preview!.metric!.weight!.decimal, '71.00');
           expect(controller.state.preview!.metric!.waist, isNull);
           expect(
-            find.text('2026-12-06 · 71.00 kg · Chưa có cm'),
+            find.text('06/12/2026 · 71,00 kg · Chưa có số đo vòng eo'),
             findsOneWidget,
           );
 
@@ -767,7 +946,12 @@ void main() {
           await _scrollAndEnterText(
             tester,
             find.byKey(ProgressLocalPanel.metricRestoreWeightFieldKey),
-            '70.50',
+            '70,50',
+          );
+          await _scrollAndEnterText(
+            tester,
+            find.byKey(ProgressLocalPanel.metricRestoreWaistFieldKey),
+            '78,25',
           );
           await _scrollAndTap(
             tester,
@@ -780,6 +964,8 @@ void main() {
           expect(controller.state.preview!.expectedVersion, 3);
           expect(controller.state.preview!.metric!.id, 'm-tombstone');
           expect(controller.state.preview!.metric!.version, 4);
+          expect(controller.state.preview!.metric!.weight!.decimal, '70.50');
+          expect(controller.state.preview!.metric!.waist!.decimal, '78.25');
 
           // Stale version conflict primed on controller surfaces conflict message & reload
           controller.prepareMetric(
@@ -820,7 +1006,7 @@ void main() {
           await tester.pumpWidget(_wrapPanel(controller));
           await tester.pumpAndSettle();
 
-          // Trigger out-of-typical-range warning (350.01 kg)
+          // Trigger out-of-typical-range warning (350,01 kg)
           await _scrollAndTap(
             tester,
             find.byKey(ProgressLocalPanel.metricEditButtonKey('m-2026-12-06')),
@@ -887,7 +1073,7 @@ void main() {
 
   group('Comparison and photo metadata only', () {
     testWidgets(
-      'computes +1.00 kg / -1.00 cm for 01/12 vs 06/12 and shows missing labels '
+      'computes +1,00 kg / -1,00 cm for 01/12 vs 06/12 and shows missing labels '
       'without fake zero when field/day is missing',
       (tester) async {
         final controller = ProgressController(
@@ -935,7 +1121,7 @@ void main() {
           await tester.pumpWidget(_wrapPanel(controller));
           await tester.pumpAndSettle();
 
-          // A 01/12 (70kg/80cm) vs A 06/12 (71kg/79cm) => +1.00 kg / -1.00 cm
+          // A 01/12 (70kg/80cm) vs A 06/12 (71kg/79cm) => +1,00 kg / -1,00 cm
           await _scrollAndEnterText(
             tester,
             find.byKey(ProgressLocalPanel.compareFirstDateFieldKey),
@@ -954,8 +1140,8 @@ void main() {
             find.byKey(ProgressLocalPanel.comparisonResultKey),
             findsOneWidget,
           );
-          expect(find.text('+1.00 kg'), findsOneWidget);
-          expect(find.text('-1.00 cm'), findsOneWidget);
+          expect(find.text('+1,00 kg'), findsOneWidget);
+          expect(find.text('-1,00 cm'), findsOneWidget);
 
           // Missing waist field on 2026-12-04 => weight delta shown, waist missing label (no fake 0)
           await _scrollAndEnterText(
@@ -967,9 +1153,9 @@ void main() {
             tester,
             find.byKey(ProgressLocalPanel.compareButtonKey),
           );
-          expect(find.text('+0.50 kg'), findsOneWidget);
+          expect(find.text('+0,50 kg'), findsOneWidget);
           expect(find.text('Chưa đủ dữ liệu so sánh vòng eo'), findsOneWidget);
-          expect(find.text('-80.00 cm'), findsNothing);
+          expect(find.text('-80,00 cm'), findsNothing);
 
           // One missing day (2026-12-05 has no record) => both missing labels, no fake 0
           await _scrollAndEnterText(
@@ -983,8 +1169,8 @@ void main() {
           );
           expect(find.text('Chưa đủ dữ liệu so sánh cân nặng'), findsOneWidget);
           expect(find.text('Chưa đủ dữ liệu so sánh vòng eo'), findsOneWidget);
-          expect(find.text('0.00 kg'), findsNothing);
-          expect(find.text('0.00 cm'), findsNothing);
+          expect(find.text('0,00 kg'), findsNothing);
+          expect(find.text('0,00 cm'), findsNothing);
 
           // Neither day has metrics (2026-12-02 vs 2026-12-05)
           await _scrollAndEnterText(
@@ -1025,10 +1211,7 @@ void main() {
           await tester.pumpWidget(_wrapPanel(zeroCtrl));
           await tester.pumpAndSettle();
           expect(find.byType(Image), findsNothing);
-          expect(
-            find.text('Chưa đủ hai ảnh khác ngày để so sánh.'),
-            findsOneWidget,
-          );
+          expect(find.text('Chọn ảnh của hai ngày khác nhau.'), findsOneWidget);
 
           // One ready photo
           final oneCtrl = ProgressController(
@@ -1060,10 +1243,7 @@ void main() {
             find.byKey(ProgressLocalPanel.photoRowKey('photo-1')),
             findsOneWidget,
           );
-          expect(
-            find.text('Chưa đủ hai ảnh khác ngày để so sánh.'),
-            findsOneWidget,
-          );
+          expect(find.text('Chọn ảnh của hai ngày khác nhau.'), findsOneWidget);
 
           // Two ready photos on distinct dates + one non-ready photo
           final twoCtrl = ProgressController(
@@ -1122,10 +1302,7 @@ void main() {
             find.byKey(ProgressLocalPanel.comparePhotosButtonKey),
           );
           expect(twoCtrl.state.photoPair, isEmpty);
-          expect(
-            find.text('Chưa đủ hai ảnh khác ngày để so sánh.'),
-            findsOneWidget,
-          );
+          expect(find.text('Chọn ảnh của hai ngày khác nhau.'), findsOneWidget);
 
           // Select two ready distinct-date photos -> controller returns pair + metadata notice
           await _scrollAndTap(
@@ -1139,7 +1316,7 @@ void main() {
           expect(twoCtrl.state.photoPair, hasLength(2));
           expect(
             find.text(
-              'Đã chọn hai mốc ảnh; nguồn ảnh riêng tư chưa được kết nối.',
+              'Đã chọn hai mốc. Tại đây chỉ hiển thị ngày và trạng thái ảnh.',
             ),
             findsOneWidget,
           );
@@ -1391,6 +1568,9 @@ void main() {
             find.byKey(ProgressLocalPanel.compareFirstDateFieldKey),
           );
           await tester.pumpAndSettle();
+          expect(find.byType(DatePickerDialog), findsOneWidget);
+          await tester.tap(find.text('Hủy').last);
+          await tester.pumpAndSettle();
           await tester.enterText(
             find.byKey(ProgressLocalPanel.compareFirstDateFieldKey),
             '2026-12-01',
@@ -1419,7 +1599,7 @@ void main() {
           );
           compareNode.owner!.performAction(compareNode.id, SemanticsAction.tap);
           await tester.pumpAndSettle();
-          expect(find.text('+1.00 kg'), findsOneWidget);
+          expect(find.text('+1,00 kg'), findsOneWidget);
 
           // SemanticsAction.tap on metric create submit (local preview)
           await _scrollAndEnterText(
@@ -1427,10 +1607,24 @@ void main() {
             find.byKey(ProgressLocalPanel.metricCreateDateFieldKey),
             '2026-12-05',
           );
-          await _scrollAndEnterText(
-            tester,
-            find.byKey(ProgressLocalPanel.metricCreateWeightFieldKey),
+          final weightInput = find.byKey(
+            ProgressLocalPanel.metricCreateWeightFieldKey,
+          );
+          await tester.ensureVisible(weightInput);
+          await tester.tap(weightInput);
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('body-value-type')));
+          await tester.pumpAndSettle();
+          await tester.enterText(
+            find.byKey(const Key('body-value-keyboard')),
             '70.80',
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('body-value-use')));
+          await tester.pumpAndSettle();
+          expect(
+            tester.widget<TextField>(weightInput).controller!.text,
+            '70,8',
           );
           await tester.ensureVisible(
             find.byKey(ProgressLocalPanel.metricCreateSubmitKey),
@@ -1452,7 +1646,7 @@ void main() {
             findsOneWidget,
           );
           expect(
-            find.text('2026-12-05 · 70.80 kg · Chưa có cm'),
+            find.text('05/12/2026 · 70,80 kg · Chưa có số đo vòng eo'),
             findsOneWidget,
           );
 

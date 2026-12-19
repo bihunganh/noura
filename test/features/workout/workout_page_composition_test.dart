@@ -35,7 +35,7 @@ void main() {
       );
       await tester.pump();
       expect(tester.takeException(), isNull);
-      expect(find.text('Workout đang tạm khóa'), findsOneWidget);
+      expect(find.text('Tập luyện đang tạm khóa'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.runAsync(client.dispose);
     },

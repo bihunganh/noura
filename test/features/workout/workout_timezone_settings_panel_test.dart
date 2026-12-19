@@ -197,6 +197,103 @@ void main() {
     await client.dispose();
   });
 
+  final longOptions = {
+    for (var i = 0; i < 300; i++) 'Region/Place$i': 'Region/Place$i',
+    'Asia/Ho_Chi_Minh': 'Asia/Ho_Chi_Minh',
+    'America/New_York': 'America/New_York',
+  };
+
+  testWidgets(
+    '8009 Vietnam shortcut and save stay in the first mobile viewport without writing on select',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 780);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      late WorkoutTimezoneSettingsController controller;
+      await tester.runAsync(() async {
+        controller = createController();
+        await sdk.drain();
+      });
+      await tester.pumpWidget(
+        _wrap(
+          WorkoutTimezoneSettingsPanel(
+            controller: controller,
+            timezoneOptions: longOptions,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Việt Nam'), findsOneWidget);
+      expect(find.text('Asia/Ho_Chi_Minh'), findsOneWidget);
+      expect(find.text('Region/Place299'), findsNothing);
+      expect(controller.state.selection, isNull);
+      expect(_saveButton(tester).onPressed, isNull);
+      await tester.tap(
+        find.byKey(WorkoutTimezoneSettingsPanel.optionKey('Asia/Ho_Chi_Minh')),
+      );
+      await tester.pumpAndSettle();
+      expect(controller.state.selection, 'Asia/Ho_Chi_Minh');
+      expect(gateway.writes, 0);
+      final save = find.byKey(WorkoutTimezoneSettingsPanel.saveButtonKey);
+      expect(tester.getBottomLeft(save).dy, lessThan(780));
+      await tester.runAsync(() async {
+        await tester.tap(save);
+        await sdk.drain();
+      });
+      await tester.pumpAndSettle();
+      expect(gateway.savedZones, ['Asia/Ho_Chi_Minh']);
+      expect(_saveButton(tester).onPressed, isNull);
+    },
+  );
+
+  for (final switchAccount in [false, true]) {
+    testWidgets(
+      '8009 international search with no Vietnam option, account switch $switchAccount',
+      (tester) async {
+        late WorkoutTimezoneSettingsController controller;
+        await tester.runAsync(() async {
+          controller = createController();
+          await sdk.drain();
+        });
+        await tester.pumpWidget(
+          _wrap(
+            WorkoutTimezoneSettingsPanel(
+              controller: controller,
+              timezoneOptions: {...longOptions}..remove('Asia/Ho_Chi_Minh'),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Việt Nam'), findsNothing);
+        expect(controller.state.selection, isNull);
+        await _tapVisible(
+          tester,
+          find.byKey(WorkoutTimezoneSettingsPanel.searchButtonKey),
+        );
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'new york');
+        await tester.pumpAndSettle();
+        if (switchAccount) {
+          await tester.runAsync(() async {
+            await installSession('B', sdk.sidB);
+            auth.value = harness.auth('B');
+            await sdk.drain();
+          });
+          await tester.pumpAndSettle();
+        }
+        await tester.tap(find.text('America/New_York'));
+        await tester.pumpAndSettle();
+        expect(
+          controller.state.selection,
+          switchAccount ? null : 'America/New_York',
+        );
+        expect(_saveButton(tester).onPressed == null, switchAccount);
+        expect(gateway.writes, 0);
+      },
+    );
+  }
+
   for (final change in ['selection', 'account', 'unmount']) {
     testWidgets('old save callback is invalid after $change', (tester) async {
       late WorkoutTimezoneSettingsController controller;

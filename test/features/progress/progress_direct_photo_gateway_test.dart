@@ -6,6 +6,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noura/features/progress/application/progress_controller.dart';
+import 'package:noura/features/progress/domain/progress.dart';
 import 'package:noura/features/progress/application/progress_photo_submission.dart';
 import 'package:noura/features/progress/application/progress_photo_deletion.dart';
 import 'package:noura/features/progress/data/progress_direct_photo_gateway.dart';
@@ -20,7 +21,9 @@ import 'progress_photo_journal_test.dart'
 class DirectPhotoFakeIo implements ProgressDirectPhotoIo {
   Map<String, dynamic>? row;
   int uploads = 0, removes = 0, reserves = 0, begins = 0, inspects = 0;
-  bool uploadAckLost = false,
+  bool beginAckLost = false,
+      beginRace = false,
+      uploadAckLost = false,
       removeAckLost = false,
       unknownWriter = false,
       removeDoesNothing = false;
@@ -58,7 +61,8 @@ class DirectPhotoFakeIo implements ProgressDirectPhotoIo {
       row?['dispatched'] = true;
       row?['state'] = 'uploading';
       row?['version'] = 2;
-      return {'photo_id': id, 'dispatch_allowed': allowed};
+      if (beginAckLost) throw StateError('ACK lost');
+      return {'photo_id': id, 'dispatch_allowed': allowed && !beginRace};
     } else if (name == 'sdk_photo_delete') {
       row?['state'] = 'delete_pending';
       row?['version'] = (fields['p_expected'] as int) + 1;
@@ -207,6 +211,180 @@ void main() {
         preferenceVersion: 1,
         original: Uint8List.fromList(io.jpeg),
       );
+  group('M6 explicitly confirmed first upload of an existing reservation', () {
+    late ProgressPhotoReservation proof;
+    late bool deleteFree;
+    late int preference;
+    Future<ProgressPhotoUploadResult> resume({
+      Uint8List? bytes,
+      bool confirmed = true,
+    }) => upload.continueFirstUpload(
+      proof,
+      jpeg: bytes ?? io.jpeg,
+      userConfirmed: confirmed,
+      isCurrent: () => identical(scope, current),
+      readCalendar: () async => ProgressCalendar(
+        scope: scope,
+        today: ProgressDate.parse('2026-12-15'),
+        timezone: 'UTC',
+        preferenceVersion: preference,
+        observedAtUtc: DateTime.utc(2026, 12, 15),
+        expiresAtUtc: DateTime.utc(2026, 12, 15, 0, 1),
+      ),
+    );
+    setUp(() async {
+      deleteFree = true;
+      preference = 1;
+      upload.dispose();
+      gateway.dispose();
+      gateway = ProgressDirectPhotoGateway.forTesting(
+        backend: photoTestBackend,
+        io: io,
+        currentScope: () => current,
+      );
+      upload = ProgressPhotoSubmission.forTesting(
+        gateway: gateway,
+        journal: uploadJournal,
+        currentScope: () => current,
+        noPendingDelete: (s) async => deleteFree,
+        newPhotoId: () => throw StateError('no new ID'),
+      );
+      final intent = photoTestIntent();
+      await uploadJournal.stageOnce(intent, isCurrent: () => true);
+      final desc = progressClientJpegDescriptor(io.jpeg);
+      io.row = {
+        'photo_id': intent.photoId,
+        'owner_id': intent.ownerId,
+        'date': intent.date.value,
+        'state': 'reserved',
+        'version': 1,
+        'object_present': false,
+        'writer_settled': false,
+        'dispatched': false,
+        'delete_command': null,
+        'delete_base': null,
+        'absence_verified': false,
+        'proof_scope':
+            'STORAGE_CATALOG_AND_ACCESS_REVOCATION_NOT_PROVIDER_BYTE_ERASURE',
+        'content_sha256': desc['p_sha256'],
+        'stored_bytes': desc['p_bytes'],
+      };
+      proof = (await upload.reconcile(
+        scope,
+        userConfirmed: true,
+      ))!.reservation!;
+      expect(io.inspects, 1);
+      expect(io.begins, 0);
+      expect(io.uploads, 0);
+    });
+    test('exact JPEG, same intent and fresh inspect, once only', () async {
+      await expectLater(
+        resume(confirmed: false),
+        throwsA(isA<ProgressPhotoSubmissionFailure>()),
+      );
+      expect(io.begins, 0);
+      expect((await resume()).outcome, ProgressPhotoUploadOutcome.applied);
+      await expectLater(
+        resume(),
+        throwsA(isA<ProgressPhotoSubmissionFailure>()),
+      );
+      expect(io.reserves, 0);
+      expect(io.begins, 1);
+      expect(io.uploads, 1);
+      expect(io.inspects, 3);
+      expect(await uploadJournal.load(photoTestBackend, scope.ownerId), isNull);
+    });
+    for (final field in [
+      'dispatched',
+      'writer_settled',
+      'object_present',
+      'delete_command',
+      'delete_base',
+      'date',
+      'version',
+      'stored_bytes',
+      'content_sha256',
+      'owner_id',
+      'photo_id',
+      'state',
+      'missing',
+      'journal',
+      'scope',
+      'preference',
+      'delete-pending',
+      'wrong-jpeg',
+    ]) {
+      test('stale or unverified $field cannot begin', () async {
+        final bytes = Uint8List.fromList(io.jpeg);
+        switch (field) {
+          case 'missing':
+            io.row!.remove('delete_command');
+          case 'journal':
+            final db = await openUpload();
+            try {
+              await db.update('pending_progress_photos', {
+                'photo_id': photoTestId(99),
+              });
+            } finally {
+              await db.close();
+            }
+          case 'scope':
+            current = ProgressSessionScope(
+              ownerId: scope.ownerId,
+              isCurrent: () => true,
+            );
+          case 'preference':
+            preference++;
+          case 'delete-pending':
+            deleteFree = false;
+          case 'wrong-jpeg':
+            bytes[30] ^= 1;
+          case 'stored_bytes':
+            io.row![field] = bytes.length + 1;
+          case 'content_sha256':
+            io.row![field] = '0' * 64;
+          case 'dispatched' || 'writer_settled' || 'object_present':
+            io.row![field] = true;
+          default:
+            io.row![field] = 'changed';
+        }
+        await expectLater(
+          resume(bytes: bytes),
+          throwsA(isA<ProgressPhotoSubmissionFailure>()),
+        );
+        expect(io.reserves, 0);
+        expect(io.begins, 0);
+        expect(io.uploads, 0);
+        expect(
+          await uploadJournal.load(photoTestBackend, scope.ownerId),
+          isNotNull,
+        );
+      });
+    }
+    for (final lost in [true, false]) {
+      test(
+        'lost or refused begin, no bytes and no next offer (lost=$lost)',
+        () async {
+          io.beginAckLost = lost;
+          io.beginRace = !lost;
+          await expectLater(
+            resume(),
+            throwsA(isA<ProgressPhotoSubmissionFailure>()),
+          );
+          final check = await upload.reconcile(scope, userConfirmed: true);
+          expect(check!.reservation, isNull);
+          expect(io.begins, 1);
+          expect(io.uploads, 0);
+          expect(io.reserves, 0);
+          expect(
+            await uploadJournal.load(photoTestBackend, scope.ownerId),
+            isNotNull,
+          );
+        },
+      );
+    }
+  });
+
   test('preview/cancel creates no journal, ID dispatch or reserve', () async {
     await expectLater(
       submit(confirmed: false),

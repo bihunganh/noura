@@ -12,6 +12,8 @@ import 'package:noura/features/progress/application/progress_private_media_contr
 import 'package:noura/features/progress/domain/progress.dart';
 import 'package:noura/features/progress/presentation/widgets/progress_private_photo_panel.dart';
 
+import '../../helpers/m6_capture.dart';
+
 final _fixtureJson =
     jsonDecode(
           File(
@@ -60,13 +62,14 @@ ProgressPhoto _photo(
 ProgressSnapshot _snapshot(
   String ownerId, {
   List<ProgressPhoto>? photos,
+  List<ProgressDailyMetric> metrics = const [],
   String? revision,
 }) => ProgressSnapshot(
   ownerId: ownerId,
   range: _range,
   revision: revision ?? 'rev-$ownerId',
   phases: const [],
-  metrics: const [],
+  metrics: metrics,
   photos:
       photos ??
       [
@@ -144,7 +147,9 @@ Future<void> _selectDropdownChoice(
   await tester.pumpAndSettle();
   await tester.tap(dropdownFinder);
   await tester.pumpAndSettle();
-  final optionFinder = find.textContaining(photoId).last;
+  final optionFinder = find
+      .byKey(ProgressPrivatePhotoPanel.choiceKey(photoId))
+      .last;
   await tester.tap(optionFinder);
   await tester.pumpAndSettle();
 }
@@ -336,7 +341,7 @@ void main() {
                   find.byKey(ProgressPrivatePhotoPanel.photoDateLabelKey(0)),
                 )
                 .data,
-            'Mốc trước · 2026-12-01',
+            'Mốc trước · 01/12/2026',
           );
           expect(
             tester
@@ -344,7 +349,7 @@ void main() {
                   find.byKey(ProgressPrivatePhotoPanel.photoDateLabelKey(1)),
                 )
                 .data,
-            'Mốc sau · 2026-12-06',
+            'Mốc sau · 06/12/2026',
           );
 
           // Both synthetic JPEGs decoded cleanly with BoxFit.contain & gaplessPlayback=false
@@ -360,11 +365,11 @@ void main() {
           }
           expect(
             images[0].semanticLabel,
-            'Ảnh tiến trình Mốc trước ngày 2026-12-01',
+            'Ảnh tiến trình Mốc trước ngày 01/12/2026',
           );
           expect(
             images[1].semanticLabel,
-            'Ảnh tiến trình Mốc sau ngày 2026-12-06',
+            'Ảnh tiến trình Mốc sau ngày 06/12/2026',
           );
           expect(
             find.byKey(
@@ -432,7 +437,7 @@ void main() {
           await tester.pump();
 
           expect(
-            find.text('Không thể hiển thị ảnh cho mốc ngày 2026-12-01.'),
+            find.text('Không thể hiển thị ảnh cho mốc ngày 01/12/2026.'),
             findsOneWidget,
           );
           expect(find.textContaining('Exception'), findsNothing);
@@ -1148,7 +1153,7 @@ void main() {
             findsOneWidget,
           );
 
-          // Narrow widths 320px and 390px at textScale 1.0 and 1.8 -> vertical, 0 overflow, >=48px targets
+          // Mobile pairs share a row, then stack when text is enlarged.
           for (final width in [320.0, 390.0]) {
             for (final textScale in [1.0, 1.8]) {
               await tester.pumpWidget(
@@ -1162,7 +1167,11 @@ void main() {
               await tester.pumpAndSettle();
               expect(tester.takeException(), isNull);
               expect(
-                find.byKey(ProgressPrivatePhotoPanel.verticalLayoutKey),
+                find.byKey(
+                  textScale == 1.0
+                      ? ProgressPrivatePhotoPanel.sideBySideLayoutKey
+                      : ProgressPrivatePhotoPanel.verticalLayoutKey,
+                ),
                 findsOneWidget,
               );
 
@@ -1227,7 +1236,9 @@ void main() {
             await tester.tap(secondFinder);
             await tester.pumpAndSettle();
             expect(
-              find.text('2026-12-01 · old-second-photo-1'),
+              find.byKey(
+                ProgressPrivatePhotoPanel.choiceKey('old-second-photo-1'),
+              ),
               findsOneWidget,
             );
 
@@ -1248,8 +1259,18 @@ void main() {
             await tester.pumpAndSettle();
 
             expect(gateway.calls, 0);
-            expect(find.text('2026-12-01 · old-second-photo-1'), findsNothing);
-            expect(find.text('2026-12-02 · old-second-photo-2'), findsNothing);
+            expect(
+              find.byKey(
+                ProgressPrivatePhotoPanel.choiceKey('old-second-photo-1'),
+              ),
+              findsNothing,
+            );
+            expect(
+              find.byKey(
+                ProgressPrivatePhotoPanel.choiceKey('old-second-photo-2'),
+              ),
+              findsNothing,
+            );
             expect(
               tester.widget<DropdownButton<String>>(secondFinder).value,
               isNull,
@@ -1259,7 +1280,9 @@ void main() {
             await tester.tap(secondFinder);
             await tester.pumpAndSettle();
             expect(
-              find.text('2026-12-07 · new-second-photo-1'),
+              find.byKey(
+                ProgressPrivatePhotoPanel.choiceKey('new-second-photo-1'),
+              ),
               findsOneWidget,
             );
 
@@ -1275,7 +1298,9 @@ void main() {
               await tester.pumpAndSettle();
               // Menu overlay closed (item no longer visible in popup)
               expect(
-                find.text('2026-12-07 · new-second-photo-1'),
+                find.byKey(
+                  ProgressPrivatePhotoPanel.choiceKey('new-second-photo-1'),
+                ),
                 findsNothing,
               );
               expect(gateway.calls, 0);
@@ -1327,20 +1352,32 @@ void main() {
           await tester.pumpAndSettle();
           await tester.tap(secondFinder);
           await tester.pumpAndSettle();
-          expect(find.text('2026-12-01 · old-ctrl-photo-1'), findsOneWidget);
+          expect(
+            find.byKey(ProgressPrivatePhotoPanel.choiceKey('old-ctrl-photo-1')),
+            findsOneWidget,
+          );
 
           // Replace controller instance
           await tester.pumpWidget(_wrapPanel(newCtrl));
           await tester.pumpAndSettle();
 
           expect(gateway.calls, 0);
-          expect(find.text('2026-12-01 · old-ctrl-photo-1'), findsNothing);
-          expect(find.text('2026-12-02 · old-ctrl-photo-2'), findsNothing);
+          expect(
+            find.byKey(ProgressPrivatePhotoPanel.choiceKey('old-ctrl-photo-1')),
+            findsNothing,
+          );
+          expect(
+            find.byKey(ProgressPrivatePhotoPanel.choiceKey('old-ctrl-photo-2')),
+            findsNothing,
+          );
 
           // Replacement second menu works normally
           await tester.tap(secondFinder);
           await tester.pumpAndSettle();
-          expect(find.text('2026-12-09 · new-ctrl-photo-1'), findsOneWidget);
+          expect(
+            find.byKey(ProgressPrivatePhotoPanel.choiceKey('new-ctrl-photo-1')),
+            findsOneWidget,
+          );
 
           // Old controller was NOT disposed by widget
           oldCtrl.bind(null, null);
@@ -1392,7 +1429,9 @@ void main() {
           await tester.tap(firstFinder);
           await tester.pumpAndSettle();
           expect(
-            find.text('2026-12-01 · fixture-photo-a-start'),
+            find.byKey(
+              ProgressPrivatePhotoPanel.choiceKey('fixture-photo-a-start'),
+            ),
             findsOneWidget,
           );
 
@@ -1400,13 +1439,19 @@ void main() {
           await tester.pumpAndSettle();
           expect(find.text('parent-tick-1'), findsOneWidget);
           expect(
-            find.text('2026-12-01 · fixture-photo-a-start'),
+            find.byKey(
+              ProgressPrivatePhotoPanel.choiceKey('fixture-photo-a-start'),
+            ),
             findsOneWidget,
           );
 
           // Select first item from the preserved open menu
           await tester.tap(
-            find.text('2026-12-01 · fixture-photo-a-start').last,
+            find
+                .byKey(
+                  ProgressPrivatePhotoPanel.choiceKey('fixture-photo-a-start'),
+                )
+                .last,
           );
           await tester.pumpAndSettle();
           expect(
@@ -1421,14 +1466,30 @@ void main() {
           );
           await tester.tap(secondFinder);
           await tester.pumpAndSettle();
-          expect(find.text('2026-12-06 · fixture-photo-a-end'), findsOneWidget);
+          expect(
+            find.byKey(
+              ProgressPrivatePhotoPanel.choiceKey('fixture-photo-a-end'),
+            ),
+            findsOneWidget,
+          );
 
           parentTick.value = 2;
           await tester.pumpAndSettle();
           expect(find.text('parent-tick-2'), findsOneWidget);
-          expect(find.text('2026-12-06 · fixture-photo-a-end'), findsOneWidget);
+          expect(
+            find.byKey(
+              ProgressPrivatePhotoPanel.choiceKey('fixture-photo-a-end'),
+            ),
+            findsOneWidget,
+          );
 
-          await tester.tap(find.text('2026-12-06 · fixture-photo-a-end').last);
+          await tester.tap(
+            find
+                .byKey(
+                  ProgressPrivatePhotoPanel.choiceKey('fixture-photo-a-end'),
+                )
+                .last,
+          );
           await tester.pumpAndSettle();
           expect(
             tester.widget<DropdownButton<String>>(secondFinder).value,
@@ -1494,4 +1555,201 @@ void main() {
       },
     );
   });
+
+  testWidgets(
+    'one ready photo opens full screen and is revoked on close, pause and owner change',
+    (tester) async {
+      final gateway = _FakeMediaGateway((s, p) async => _payload(p));
+      final controller = ProgressPrivateMediaController(gateway: gateway);
+      final photo = _photo('only', scopeA.ownerId, '2026-12-01');
+      final single = _snapshot(scopeA.ownerId, photos: [photo]);
+      final open = find.byKey(ProgressPrivatePhotoPanel.openPhotoKey(photo.id));
+      final viewer = find.byKey(ProgressPrivatePhotoPanel.viewerKey);
+      try {
+        controller.bind(scopeA, single);
+        await tester.pumpWidget(_wrapPanel(controller));
+        expect(
+          await controller.selectSingle(photo.id, photo.version + 1),
+          isFalse,
+        );
+        expect(gateway.calls, 0);
+        for (final action in ['close', 'pause', 'switch']) {
+          await tester.tap(open);
+          await tester.pumpAndSettle();
+          expect(viewer, findsOneWidget);
+          expect(find.byType(InteractiveViewer), findsOneWidget);
+          expect(
+            tester
+                .widget<OverlayPortal>(
+                  find
+                      .ancestor(
+                        of: viewer,
+                        matching: find.byType(OverlayPortal),
+                      )
+                      .first,
+                )
+                .overlayLocation,
+            OverlayChildLocation.rootOverlay,
+          );
+          final frame = controller.state.frames.single;
+          expect(frame.imageBytes, isNotNull);
+          if (action == 'close') {
+            await tester.tap(
+              find.byKey(ProgressPrivatePhotoPanel.closeViewerKey),
+            );
+          } else if (action == 'pause') {
+            controller.setForeground(false);
+            controller.setForeground(true);
+          } else {
+            controller.bind(scopeB, _snapshot(scopeB.ownerId));
+          }
+          await tester.pumpAndSettle();
+          expect(viewer, findsNothing);
+          expect(find.byType(Image), findsNothing);
+          expect(frame.imageBytes, isNull);
+          expect(controller.metricFor(frame), isNull);
+        }
+        expect(gateway.calls, 3);
+        expect(open, findsNothing);
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        controller.dispose();
+      }
+    },
+  );
+
+  testWidgets(
+    'mobile before/after pair uses synthetic fixtures and no visible identifiers',
+    (tester) async {
+      await loadM6Fonts();
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final gateway = _FakeMediaGateway((s, p) async => _payload(p));
+      final controller = ProgressPrivateMediaController(gateway: gateway);
+      try {
+        controller.bind(
+          scopeA,
+          _snapshot(
+            scopeA.ownerId,
+            metrics: [
+              for (final (day, weight, waist) in [
+                ('2026-12-01', '70.50', '82.15'),
+                ('2026-12-05', '65.00', '75.80'),
+                ('2026-12-06', '70.10', null),
+              ])
+                ProgressDailyMetric(
+                  id: 'metric-$day',
+                  ownerId: scopeA.ownerId,
+                  date: _d(day),
+                  version: 1,
+                  timezoneSnapshot: 'Asia/Ho_Chi_Minh',
+                  weight: ProgressValue.parse(weight),
+                  waist: waist == null ? null : ProgressValue.parse(waist),
+                ),
+            ],
+          ),
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: NouraTheme.light,
+            debugShowCheckedModeBanner: false,
+            home: Scaffold(
+              body: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text('Minh họa bằng dữ liệu kiểm thử'),
+                    const SizedBox(height: 12),
+                    Expanded(
+                      child: ProgressPrivatePhotoPanel(controller: controller),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(gateway.calls, 0);
+        await _selectDropdownChoice(
+          tester,
+          ProgressPrivatePhotoPanel.firstPhotoDropdownKey,
+          'fixture-photo-a-start',
+        );
+        await _selectDropdownChoice(
+          tester,
+          ProgressPrivatePhotoPanel.secondPhotoDropdownKey,
+          'fixture-photo-a-end',
+        );
+        expect(gateway.calls, 0);
+        await _tapLoadPair(tester);
+        expect(gateway.calls, 2);
+        expect(
+          find.byKey(ProgressPrivatePhotoPanel.sideBySideLayoutKey),
+          findsOneWidget,
+        );
+        expect(find.textContaining('fixture-photo'), findsNothing);
+        // A mounted Image is not proof that the engine decoded both JPEGs.
+        final decoded = find.byWidgetPredicate(
+          (widget) => widget is RawImage && widget.image != null,
+        );
+        for (
+          var attempt = 0;
+          attempt < 40 && decoded.evaluate().length != 2;
+          attempt++
+        ) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump();
+        }
+        expect(decoded, findsNWidgets(2));
+        expect(tester.takeException(), isNull);
+        final first = find.byKey(ProgressPrivatePhotoPanel.photoCardKey(0));
+        final second = find.byKey(ProgressPrivatePhotoPanel.photoCardKey(1));
+        expect(
+          find.descendant(
+            of: first,
+            matching: find.text('70,50 kg · Eo 82,15 cm'),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: second, matching: find.text('70,10 kg')),
+          findsOneWidget,
+        );
+        expect(find.textContaining('75,80'), findsNothing);
+        await tester.ensureVisible(second);
+        await tester.pumpAndSettle();
+        await captureM6(tester, 'progress-photo-pair');
+        final image = find.descendant(of: first, matching: find.byType(Image));
+        await tester.ensureVisible(image);
+        await tester.pumpAndSettle();
+        await tester.tap(image);
+        await tester.pumpAndSettle();
+        final viewer = find.byKey(ProgressPrivatePhotoPanel.viewerKey);
+        expect(
+          find.descendant(
+            of: viewer,
+            matching: find.text('70,50 kg · Eo 82,15 cm'),
+          ),
+          findsOneWidget,
+        );
+        expect(find.descendant(of: viewer, matching: decoded), findsOneWidget);
+        expect(gateway.calls, 2);
+        await captureM6(tester, 'progress-photo-fullscreen');
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(viewer, findsNothing);
+        expect(decoded, findsNWidgets(2));
+        expect(gateway.calls, 2);
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        controller.dispose();
+      }
+    },
+  );
 }

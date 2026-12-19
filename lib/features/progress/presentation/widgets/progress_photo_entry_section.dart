@@ -1,3 +1,4 @@
+import '../../../../core/widgets/progress_value_picker.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 
@@ -11,6 +12,9 @@ import '../../../../core/widgets/noura_surface.dart';
 import '../../application/progress_photo_entry_controller.dart';
 import '../../data/progress_native_photo_picker.dart';
 import '../../domain/progress.dart';
+import 'm6_1g_info_toggle.dart';
+import 'progress_day_label.dart';
+import 'progress_display.dart';
 
 /// Standalone presentation section for local private photo selection, inline
 /// preview, explicit date binding, explicit save confirmation, and pending
@@ -22,7 +26,12 @@ import '../../domain/progress.dart';
 /// bytes or global [ImageCache], and disposes only its own [ui.Image] preview
 /// clones safely across the frame lifecycle.
 class ProgressPhotoEntrySection extends StatefulWidget {
-  const ProgressPhotoEntrySection({required this.controller, super.key});
+  const ProgressPhotoEntrySection({
+    required this.controller,
+    this.onCompareMetrics,
+    super.key,
+  });
+  final VoidCallback? onCompareMetrics;
 
   final ProgressPhotoEntryController controller;
 
@@ -39,6 +48,8 @@ class ProgressPhotoEntrySection extends StatefulWidget {
   static const normalizationNoticeKey = Key(
     'progress-photo-entry-normalization-notice',
   );
+  static const techInfoButtonKey = Key('progress-photo-tech-info');
+  static const entryHelpButtonKey = Key('progress-photo-entry-help');
   static const confirmButtonKey = Key('progress-photo-entry-confirm');
   static const cancelPreviewButtonKey = Key(
     'progress-photo-entry-cancel-preview',
@@ -192,7 +203,7 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
       return;
     }
 
-    if (next.date != _lastSyncedDate) {
+    if (next.firstUpload || next.date != _lastSyncedDate) {
       _lastSyncedDate = next.date;
       _dateError = null;
       _setDateFieldText(next.date?.value ?? '');
@@ -278,7 +289,8 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
       setState(() {
         _dateError = accepted
             ? null
-            : 'Chưa thể cập nhật ngày trong trạng thái hiện tại.';
+            : controller.state.message ??
+                  'Chưa thể cập nhật ngày trong trạng thái hiện tại.';
       });
     } finally {
       _inLocalDateGesture = false;
@@ -300,9 +312,8 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
 
   String? _busyNoticeFor(ProgressPhotoEntryPhase phase) => switch (phase) {
     ProgressPhotoEntryPhase.picking => 'Đang mở bộ chọn ảnh...',
-    ProgressPhotoEntryPhase.submitting => 'Đang gửi ảnh lên máy chủ...',
-    ProgressPhotoEntryPhase.reconciling =>
-      'Đang đối soát trạng thái ảnh chờ...',
+    ProgressPhotoEntryPhase.submitting => 'Đang tải ảnh lên…',
+    ProgressPhotoEntryPhase.reconciling => 'Đang kiểm tra kết quả tải ảnh…',
     _ => null,
   };
 
@@ -318,24 +329,28 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
       label: 'Thêm ảnh tiến trình riêng tư',
       child: KeyedSubtree(
         key: ProgressPhotoEntrySection.rootKey,
-        child: NouraSurface(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Ảnh tiến trình riêng tư', style: textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.sm),
-              if (isLocked)
-                NouraInlineMessage(
-                  key: ProgressPhotoEntrySection.closedGateKey,
-                  tone: NouraMessageTone.warning,
-                  message: controller.writeGateLabel,
-                )
-              else
-                _buildActiveContent(context, controller, state),
-            ],
-          ),
-        ),
+
+        child: isLocked
+            ? _PhotoAccessGuide(onCompareMetrics: widget.onCompareMetrics)
+            : NouraSurface(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('Thêm ảnh riêng tư', style: textTheme.titleLarge),
+                    const SizedBox(height: 2),
+                    const M61gInfoSection(
+                      toggleKey: ProgressPhotoEntrySection.entryHelpButtonKey,
+                      tooltip: 'Hướng dẫn chọn ảnh',
+                      summary: 'Ảnh mới? Chụp bằng camera rồi chọn từ máy.',
+                      details:
+                          'Chụp trước bằng Máy ảnh rồi chọn ảnh trên máy. NOURA chỉ mở bộ chọn ảnh hoặc tệp của thiết bị.',
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    _buildActiveContent(context, controller, state),
+                  ],
+                ),
+              ),
       ),
     );
   }
@@ -362,7 +377,10 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
         state.phase == ProgressPhotoEntryPhase.saved &&
         (_dateError != null || _dateController.text.trim() != expectedDateText);
     final visibleMessage =
-        rawMessage != null && rawMessage.isNotEmpty && !hideObsoleteSaved
+        rawMessage != null &&
+            rawMessage != _dateError &&
+            rawMessage.isNotEmpty &&
+            !hideObsoleteSaved
         ? rawMessage
         : null;
 
@@ -370,21 +388,45 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
+        const ProgressDayLabel('Ngày lưu vào nhật ký'),
         TextField(
+          minLines: 1,
+          maxLines: null,
           key: ProgressPhotoEntrySection.dateFieldKey,
           controller: _dateController,
-          enabled: !isBusy && state.phase != ProgressPhotoEntryPhase.pending,
-          keyboardType: TextInputType.datetime,
+          enabled:
+              !isBusy &&
+              !state.firstUpload &&
+              state.phase != ProgressPhotoEntryPhase.pending,
+          keyboardType: TextInputType.none,
+          showCursor: false,
+          onTap: () async {
+            final day = await pickJournalDay(
+              context,
+              'Ngày lưu vào nhật ký',
+              _dateController.text,
+            );
+            if (day != null &&
+                mounted &&
+                identical(controller, widget.controller) &&
+                identical(state, controller.state)) {
+              _dateController.text = day;
+              _onDateTextChanged(day);
+            }
+          },
           textInputAction: TextInputAction.done,
           maxLength: 10,
           onChanged: _onDateTextChanged,
           decoration: InputDecoration(
-            labelText: 'Ngày ảnh (YYYY-MM-DD)',
-            hintText: 'YYYY-MM-DD',
-            helperText: 'Để trống để dùng ngày mặc định theo lịch tài khoản.',
-            helperMaxLines: 2,
+            hintMaxLines: 3,
+            hintText: 'Chọn ngày',
+            suffixIcon: const Icon(Icons.calendar_month_outlined),
+            helperText: state.date == null
+                ? 'Để trống dùng hôm nay, có thể khác ngày chụp.'
+                : 'Ngày lưu có thể khác ngày chụp.',
+            helperMaxLines: 4,
             errorText: _dateError,
-            errorMaxLines: 2,
+            errorMaxLines: 4,
             counterText: '',
           ),
         ),
@@ -416,57 +458,63 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        NouraPrimaryButton(
-          key: ProgressPhotoEntrySection.pickButtonKey,
-          label: 'Chọn ảnh',
-          leadingIcon: Icons.photo_library_outlined,
-          isLoading: state.phase == ProgressPhotoEntryPhase.picking,
-          onPressed: canPickNow ? () => unawaited(controller.pick()) : null,
-        ),
+        if (!showPreview || !controller.policy.privatePhotosOnly)
+          NouraPrimaryButton(
+            key: ProgressPhotoEntrySection.pickButtonKey,
+            label: state.firstUpload ? 'Chọn lại đúng ảnh gốc' : 'Thêm ảnh',
+            leadingIcon: Icons.photo_library_outlined,
+            isLoading: state.phase == ProgressPhotoEntryPhase.picking,
+            onPressed: canPickNow ? () => unawaited(controller.pick()) : null,
+          ),
         const SizedBox(height: AppSpacing.md),
-        Container(
-          key: ProgressPhotoEntrySection.recoverySectionKey,
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          decoration: BoxDecoration(
-            color: AppColors.background,
-            borderRadius: BorderRadius.circular(AppRadii.card),
-            border: Border.all(
-              color: state.phase == ProgressPhotoEntryPhase.pending
-                  ? AppColors.warning
-                  : AppColors.divider,
+        if (!showPreview || !controller.policy.privatePhotosOnly)
+          Container(
+            key: ProgressPhotoEntrySection.recoverySectionKey,
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: AppColors.of(context).background,
+              borderRadius: BorderRadius.circular(AppRadii.card),
+              border: Border.all(
+                color: state.phase == ProgressPhotoEntryPhase.pending
+                    ? AppColors.of(context).warning
+                    : AppColors.of(context).divider,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  state.firstUpload
+                      ? 'Ảnh đã giữ chỗ'
+                      : state.phase == ProgressPhotoEntryPhase.pending
+                      ? 'Ảnh đang chờ xác nhận'
+                      : 'Lần lưu trước bị gián đoạn?',
+                  style: textTheme.titleSmall?.copyWith(
+                    color: AppColors.of(context).textPrimary,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  'Kiểm tra lần lưu trước mà không tải lại ảnh gốc.',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: AppColors.of(context).textSecondary,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                NouraOutlinedButton(
+                  key: ProgressPhotoEntrySection.reconcileButtonKey,
+                  label: 'Kiểm tra kết quả',
+                  leadingIcon: Icons.sync_rounded,
+                  isLoading: state.phase == ProgressPhotoEntryPhase.reconciling,
+                  onPressed: canReconcileNow
+                      ? () =>
+                            unawaited(controller.reconcile(userConfirmed: true))
+                      : null,
+                ),
+              ],
             ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Đối soát yêu cầu ảnh chờ',
-                style: textTheme.titleSmall?.copyWith(
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                'Chỉ kiểm tra và hoàn tất biên nhận đang chờ trên máy chủ, '
-                'không tải lại ảnh gốc và không xóa lệnh chờ.',
-                style: textTheme.bodySmall?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              NouraOutlinedButton(
-                key: ProgressPhotoEntrySection.reconcileButtonKey,
-                label: 'Đối soát ảnh chờ',
-                leadingIcon: Icons.sync_rounded,
-                isLoading: state.phase == ProgressPhotoEntryPhase.reconciling,
-                onPressed: canReconcileNow
-                    ? () => unawaited(controller.reconcile(userConfirmed: true))
-                    : null,
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }
@@ -480,16 +528,18 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
     required bool showCancelPreview,
   }) {
     final textTheme = Theme.of(context).textTheme;
-    final dateText = state.date?.value ?? '—';
-    final timezoneText = state.timezone ?? '—';
+    final dateText = state.date?.displayDay ?? '—';
+    final timezoneText = progressTimezoneDisplay(state.timezone);
 
     return Container(
       key: ProgressPhotoEntrySection.previewCardKey,
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: AppColors.of(context).background,
         borderRadius: BorderRadius.circular(AppRadii.card),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.35)),
+        border: Border.all(
+          color: AppColors.of(context).primary.withValues(alpha: 0.35),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -501,23 +551,37 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
             crossAxisAlignment: WrapCrossAlignment.center,
             alignment: WrapAlignment.spaceBetween,
             children: [
-              Text('Xem trước cục bộ', style: textTheme.titleSmall),
+              Text('Xem trước trên máy', style: textTheme.titleSmall),
               Container(
                 key: ProgressPhotoEntrySection.unsavedBadgeKey,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.xs,
+                  horizontal: AppSpacing.xs + 2,
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.warning.withValues(alpha: 0.14),
+                  color: AppColors.of(context).warning.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(AppRadii.pill),
-                  border: Border.all(color: AppColors.warning),
+                  border: Border.all(color: AppColors.of(context).warning),
                 ),
-                child: Text(
-                  'Chưa lưu',
-                  style: textTheme.labelMedium?.copyWith(
-                    color: AppColors.textPrimary,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.schedule_rounded,
+                      size: 14,
+                      color: AppColors.of(context).warning,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        'Chưa lưu',
+                        style: textTheme.labelMedium?.copyWith(
+                          color: AppColors.of(context).textPrimary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -531,11 +595,11 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
               final maxHeight = maxWidth < 340 ? 200.0 : 260.0;
               return Semantics(
                 image: true,
-                label: 'Xem trước ảnh tiến trình cục bộ chưa lưu',
+                label: 'Ảnh tiến trình trên thiết bị, chưa lưu',
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(AppRadii.control),
                   child: Container(
-                    color: AppColors.surfacePrimary,
+                    color: AppColors.of(context).surfacePrimary,
                     constraints: BoxConstraints(
                       maxWidth: maxWidth,
                       maxHeight: maxHeight,
@@ -558,29 +622,37 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Ngày lưu: $dateText', style: textTheme.bodyMedium),
+              Text(
+                'Ngày lưu vào nhật ký: $dateText',
+                style: textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
               const SizedBox(height: 2),
               Text(
-                'Múi giờ tài khoản: $timezoneText',
-                style: textTheme.bodySmall,
+                'Múi giờ: $timezoneText · có thể khác ngày chụp',
+                style: textTheme.bodySmall?.copyWith(
+                  color: AppColors.of(context).textSecondary,
+                ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Android đã chuẩn bị đúng bản JPEG này trước khi xem trước '
-            '(JPEG ≤ 5 MiB, tối đa 3 ảnh/ngày). Xử lý nằm trên thiết bị nên '
-            'không bảo đảm chuẩn hóa phía máy chủ với client bị chỉnh sửa và '
-            'không cam kết xóa vĩnh viễn ảnh gốc hay mọi bản sao EXIF trên máy.',
-            key: ProgressPhotoEntrySection.normalizationNoticeKey,
-            style: textTheme.bodySmall?.copyWith(
-              color: AppColors.textSecondary,
-            ),
+          M61gInfoSection(
+            toggleKey: ProgressPhotoEntrySection.techInfoButtonKey,
+            tooltip: 'Chi tiết kỹ thuật ảnh',
+            summaryKey: ProgressPhotoEntrySection.normalizationNoticeKey,
+            summary:
+                'Xử lý trên máy · tối đa 3 ảnh/ngày. Ảnh gốc và thông tin kèm ảnh vẫn còn trên máy.',
+            details:
+                'Ảnh được chuẩn hóa thành JPEG ≤ 5 MiB ngay trên thiết bị trước khi xem trước. '
+                'Xử lý trên máy không bảo đảm chuẩn hóa phía máy chủ nếu ứng dụng bị sửa đổi '
+                'và không cam kết xóa vĩnh viễn ảnh gốc hay mọi bản sao EXIF trên máy.',
           ),
           const SizedBox(height: AppSpacing.md),
           NouraPrimaryButton(
             key: ProgressPhotoEntrySection.confirmButtonKey,
-            label: 'Xác nhận lưu ảnh',
+            label: state.firstUpload ? 'Xác nhận tải lần đầu' : 'Lưu ảnh',
             leadingIcon: Icons.cloud_upload_outlined,
             isLoading: state.phase == ProgressPhotoEntryPhase.submitting,
             onPressed: canConfirmNow
@@ -596,6 +668,108 @@ class _ProgressPhotoEntrySectionState extends State<ProgressPhotoEntrySection> {
               onPressed: controller.cancelPreview,
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _PhotoAccessGuide extends StatelessWidget {
+  const _PhotoAccessGuide({this.onCompareMetrics});
+  final VoidCallback? onCompareMetrics;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    Widget step(IconData icon, String title, String description) => Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            radius: 18,
+            backgroundColor: AppColors.of(context).lilac,
+            child: Icon(icon, size: 20, color: AppColors.of(context).onAccent),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: theme.titleMedium),
+                const SizedBox(height: 2),
+                Text(description, style: theme.bodySmall),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    return NouraSurface(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.lock_outline_rounded,
+                color: AppColors.of(context).fitnessSuccess,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Hiện chưa thể thêm ảnh riêng tư.',
+                  key: ProgressPhotoEntrySection.closedGateKey,
+                  style: theme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Cần đăng nhập, tải được tiến trình và dùng bản Android đã mở quyền ảnh.',
+            style: theme.bodyMedium,
+          ),
+          const SizedBox(height: 10),
+          if (onCompareMetrics != null)
+            FilledButton.icon(
+              key: const Key('photo-compare-measurements'),
+              style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+              onPressed: onCompareMetrics,
+              icon: const Icon(Icons.compare_arrows_rounded),
+              label: const Text('So sánh số đo'),
+            )
+          else
+            Text(
+              'Đối chiếu số đo tại Tiến trình → So sánh.',
+              style: theme.labelLarge?.copyWith(
+                color: AppColors.of(context).fitnessSuccess,
+              ),
+            ),
+          ExpansionTile(
+            key: const Key('progress-photo-guide'),
+            title: Text('Cách thêm và xem ảnh', style: theme.titleMedium),
+            tilePadding: EdgeInsets.zero,
+            minTileHeight: 52,
+            shape: const Border(),
+            children: [
+              step(
+                Icons.photo_camera_outlined,
+                'Mở Máy ảnh',
+                'Chụp cùng góc và ánh sáng ở hai ngày khác nhau.',
+              ),
+              step(
+                Icons.photo_library_outlined,
+                'Khi được mở quyền',
+                'Chọn ảnh trên máy, kiểm tra ngày rồi bấm Lưu ảnh.',
+              ),
+              step(
+                Icons.compare_rounded,
+                'Xem trước và sau',
+                'Chọn hai ngày khác nhau trong lịch hoặc lưới ảnh.',
+              ),
+            ],
+          ),
         ],
       ),
     );

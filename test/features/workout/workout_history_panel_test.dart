@@ -139,6 +139,60 @@ void main() {
     );
   }
 
+  testWidgets('PR takes its name from the entry containing the winning set', (
+    tester,
+  ) async {
+    WorkoutExercise entry(String name, int reps) => WorkoutExercise(
+      entryId: 'entry-$reps',
+      exerciseId: 'same-exercise',
+      displayName: name,
+      basisId: 'reps',
+      side: WorkoutSide.bilateral,
+      mode: WorkoutLoadMode.repsOnly,
+      sets: [
+        WorkoutSet(
+          id: 's-$reps',
+          kind: WorkoutSetKind.working,
+          performed: true,
+          reps: reps,
+        ),
+      ],
+    );
+    final session = makeSession(
+      id: 'same-key',
+      date: '2026-12-02',
+      exercises: [entry('Tên trước', 5), entry('Tên lúc lập kỷ lục', 10)],
+    );
+    await tester.pumpWidget(
+      wrap(
+        WorkoutHistoryPanel(
+          state: WorkoutHistoryState(
+            phase: WorkoutHistoryPhase.ready,
+            scope: WorkoutHistoryScope(),
+            sessions: [session],
+            summary: WorkoutSummary.calculate(
+              ownerId: 'owner-a',
+              sessions: [session],
+            ),
+          ),
+          exerciseLabels: const {},
+          onRetry: () {},
+          onOpenSession: (_) {},
+        ),
+      ),
+    );
+    final card = find.byKey(
+      WorkoutHistoryPanel.prCardKey(session.exercises.first.key),
+    );
+    expect(
+      find.descendant(
+        of: card,
+        matching: find.textContaining('Tên lúc lập kỷ lục'),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('locked, unavailable, loading and failed hide stale data', (
     tester,
   ) async {
@@ -193,7 +247,7 @@ void main() {
     expect(find.byKey(WorkoutHistoryPanel.unavailableKey), findsOneWidget);
     expect(find.text('Chưa kết nối nguồn lịch sử tập luyện.'), findsOneWidget);
     expect(find.byKey(WorkoutHistoryPanel.summaryCardKey), findsNothing);
-    expect(find.textContaining('2265.00'), findsNothing);
+    expect(find.textContaining('2.265,00'), findsNothing);
 
     // 3. Partial loading shows receivedSessions count but suppresses PR/rows.
     await tester.pumpWidget(
@@ -216,7 +270,7 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     expect(find.textContaining('12 buổi tập'), findsOneWidget);
     expect(find.byKey(WorkoutHistoryPanel.summaryCardKey), findsNothing);
-    expect(find.textContaining('2265.00'), findsNothing);
+    expect(find.textContaining('2.265,00'), findsNothing);
     expect(
       find.byKey(WorkoutHistoryPanel.sessionCardKey('sess-mixed')),
       findsNothing,
@@ -273,10 +327,7 @@ void main() {
     );
 
     expect(find.byKey(WorkoutHistoryPanel.emptyKey), findsOneWidget);
-    expect(
-      find.text('Chưa có buổi tập đã hoàn thành trong phạm vi này'),
-      findsOneWidget,
-    );
+    expect(find.text('Chưa có buổi tập hoàn thành'), findsOneWidget);
     expect(find.byKey(WorkoutHistoryPanel.loadingKey), findsNothing);
     expect(find.byKey(WorkoutHistoryPanel.failedKey), findsNothing);
     expect(find.byKey(WorkoutHistoryPanel.retryButtonKey), findsNothing);
@@ -311,7 +362,7 @@ void main() {
       find.byKey(WorkoutHistoryPanel.sessionCardKey('sess-mixed')),
       findsNothing,
     );
-    expect(find.textContaining('0 kg·rep'), findsNothing);
+    expect(find.textContaining('0 kg·lần'), findsNothing);
   });
 
   testWidgets('date range and exercise ID scope never labels PR as all-time', (
@@ -349,20 +400,17 @@ void main() {
       ),
     );
 
+    expect(find.text('Hiệp chính'), findsWidgets);
+    expect(find.text('Working Sets'), findsNothing);
     expect(find.text('Chỉ buổi tập đã hoàn thành'), findsOneWidget);
     expect(
       find.text('Từ 02/12/2026 đến 03/12/2026 (bao gồm hai ngày biên)'),
       findsOneWidget,
     );
-    expect(find.text('Mã bài tập: ex-a'), findsOneWidget);
-    expect(
-      find.text('Kỷ lục cá nhân (PR) — Trong khoảng ngày đã chọn'),
-      findsOneWidget,
-    );
-    expect(
-      find.text('PR tải ngoài (trong khoảng ngày): 85.00 kg × 5 lần'),
-      findsOneWidget,
-    );
+    expect(find.text('Đang lọc • Đẩy ngực với thanh đòn'), findsOneWidget);
+    expect(find.textContaining('ex-a'), findsNothing);
+    expect(find.text('Kỷ lục trong khoảng đã chọn'), findsOneWidget);
+    expect(find.text('85,00 kg × 5 lần'), findsOneWidget);
     // Must never label a date-range PR as all-time.
     expect(find.textContaining('Toàn bộ lịch sử'), findsNothing);
     expect(find.textContaining('toàn bộ lịch sử'), findsNothing);
@@ -421,15 +469,17 @@ void main() {
       ),
     );
 
-    expect(find.text('N/A'), findsOneWidget);
-    expect(find.text('PR tự trọng (toàn bộ lịch sử): 15 lần'), findsOneWidget);
+    await tester.tap(find.text('Khối lượng tạ'));
+    await tester.pumpAndSettle();
+    expect(find.text('Không áp dụng'), findsOneWidget);
+    expect(find.text('15 lần'), findsOneWidget);
     expect(
       find.textContaining('0 hiệp có tải ngoài • 2 hiệp tự trọng'),
       findsOneWidget,
     );
-    expect(find.textContaining('0.00 kg·rep'), findsNothing);
+    expect(find.textContaining('0,00 kg·lần'), findsNothing);
 
-    // 2. Mixed session: 5 loaded + 2 reps-only = 7 working sets, 2265.00 kg·rep.
+    // 2. Mixed session: 5 loaded + 2 reps-only = 7 working sets, 2.265,00 kg·lần.
     final mixed = mixedFixtureSession();
     final mixedSummary = WorkoutSummary.calculate(
       ownerId: 'owner-a',
@@ -456,21 +506,25 @@ void main() {
       ),
     );
 
+    if (find.textContaining('5 hiệp có tải ngoài').evaluate().isEmpty) {
+      await tester.tap(find.text('Khối lượng tạ'));
+      await tester.pumpAndSettle();
+    }
+    await tester.ensureVisible(find.text('Thêm 1 kỷ lục'));
+    await tester.tap(find.text('Thêm 1 kỷ lục'));
+    await tester.pumpAndSettle();
     expect(find.text('7'), findsOneWidget);
-    expect(find.text('2265.00 kg·rep'), findsOneWidget);
+    expect(find.text('2.265,00 kg·lần'), findsOneWidget);
     expect(
       find.textContaining('5 hiệp có tải ngoài • 2 hiệp tự trọng'),
       findsOneWidget,
     );
-    expect(
-      find.text('PR tải ngoài (toàn bộ lịch sử): 85.00 kg × 5 lần'),
-      findsOneWidget,
-    );
-    expect(find.text('PR tự trọng (toàn bộ lịch sử): 12 lần'), findsOneWidget);
+    expect(find.text('85,00 kg × 5 lần'), findsOneWidget);
+    expect(find.text('12 lần'), findsOneWidget);
   });
 
   testWidgets(
-    'keeps duplicate display labels separate by grouping key and falls back to ID',
+    'keeps duplicate display labels separate by grouping key and uses historical labels without IDs',
     (tester) async {
       final session = makeSession(
         id: 'sess-dup',
@@ -549,7 +603,7 @@ void main() {
             exerciseLabels: {
               leftKey: 'Kéo tạ đơn một bên',
               rightKey: 'Kéo tạ đơn một bên',
-              // unlabeledKey intentionally omitted to verify exerciseId fallback.
+              // unlabeledKey intentionally omitted to verify historical name fallback.
             },
             onRetry: () {},
             onOpenSession: (_) {},
@@ -557,6 +611,9 @@ void main() {
         ),
       );
 
+      await tester.ensureVisible(find.text('Thêm 1 kỷ lục'));
+      await tester.tap(find.text('Thêm 1 kỷ lục'));
+      await tester.pumpAndSettle();
       expect(
         find.byKey(WorkoutHistoryPanel.prCardKey(leftKey)),
         findsOneWidget,
@@ -572,16 +629,11 @@ void main() {
       expect(find.text('Kéo tạ đơn một bên'), findsNWidgets(2));
       expect(find.text('Trái'), findsOneWidget);
       expect(find.text('Phải'), findsOneWidget);
-      expect(
-        find.text('PR tải ngoài (toàn bộ lịch sử): 24.00 kg × 10 lần'),
-        findsOneWidget,
-      );
-      expect(
-        find.text('PR tải ngoài (toàn bộ lịch sử): 22.00 kg × 12 lần'),
-        findsOneWidget,
-      );
-      expect(find.text('ex-unlabeled-id'), findsOneWidget);
-      expect(find.text('Cơ sở: machine-v2'), findsOneWidget);
+      expect(find.text('24,00 kg × 10 lần'), findsOneWidget);
+      expect(find.text('22,00 kg × 12 lần'), findsOneWidget);
+      expect(find.text('Bài chưa gắn nhãn'), findsOneWidget);
+      expect(find.textContaining('ex-unlabeled-id'), findsNothing);
+      expect(find.textContaining('machine-v2'), findsNothing);
     },
   );
 
@@ -841,7 +893,8 @@ void main() {
           find.byKey(WorkoutHistoryPanel.sessionCardKey('sess-mixed')),
         );
         expect(sessionSemantics.label, contains('02/12/2026'));
-        expect(sessionSemantics.label, contains('sess-mixed'));
+        expect(sessionSemantics.label, isNot(contains('sess-mixed')));
+        expect(sessionSemantics.label, contains('3 bài tập'));
         expect(
           sessionSemantics.getSemanticsData().hasAction(SemanticsAction.tap),
           enabled,
@@ -948,14 +1001,8 @@ void main() {
           findsOneWidget,
         );
       }
-      expect(
-        find.text('PR tải ngoài (toàn bộ lịch sử): 40.00 kg × 5 lần'),
-        findsOneWidget,
-      );
-      expect(
-        find.text('PR tải ngoài (toàn bộ lịch sử): 60.00 kg × 5 lần'),
-        findsOneWidget,
-      );
+      expect(find.text('40,00 kg × 5 lần'), findsOneWidget);
+      expect(find.text('60,00 kg × 5 lần'), findsOneWidget);
     },
   );
 }

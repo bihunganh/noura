@@ -1,0 +1,913 @@
+{
+  "archive": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+  "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "retrieved": "2026-12-15",
+  "sizes": [
+    {
+      "id": "83169",
+      "fdc_id": "168483",
+      "seq_num": "2",
+      "amount": "1",
+      "measure_unit_id": "9999",
+      "portion_description": "",
+      "modifier": "large",
+      "gram_weight": "180",
+      "data_points": "",
+      "footnote": "",
+      "min_year_acquired": ""
+    },
+    {
+      "id": "83171",
+      "fdc_id": "168483",
+      "seq_num": "4",
+      "amount": "1",
+      "measure_unit_id": "9999",
+      "portion_description": "",
+      "modifier": "small",
+      "gram_weight": "60",
+      "data_points": "",
+      "footnote": "",
+      "min_year_acquired": ""
+    },
+    {
+      "id": "84228",
+      "fdc_id": "169097",
+      "seq_num": "2",
+      "amount": "1",
+      "measure_unit_id": "9999",
+      "portion_description": "",
+      "modifier": "large (3-1/16\" dia)",
+      "gram_weight": "184",
+      "data_points": "",
+      "footnote": "",
+      "min_year_acquired": ""
+    },
+    {
+      "id": "84229",
+      "fdc_id": "169097",
+      "seq_num": "3",
+      "amount": "1",
+      "measure_unit_id": "9999",
+      "portion_description": "",
+      "modifier": "small (2-3/8\" dia)",
+      "gram_weight": "96",
+      "data_points": "",
+      "footnote": "",
+      "min_year_acquired": ""
+    },
+    {
+      "id": "86685",
+      "fdc_id": "170457",
+      "seq_num": "5",
+      "amount": "1",
+      "measure_unit_id": "9999",
+      "portion_description": "",
+      "modifier": "large whole (3\" dia)",
+      "gram_weight": "182",
+      "data_points": "",
+      "footnote": "",
+      "min_year_acquired": ""
+    },
+    {
+      "id": "86689",
+      "fdc_id": "170457",
+      "seq_num": "9",
+      "amount": "1",
+      "measure_unit_id": "9999",
+      "portion_description": "",
+      "modifier": "small whole (2-2/5\" dia)",
+      "gram_weight": "91",
+      "data_points": "",
+      "footnote": "",
+      "min_year_acquired": ""
+    },
+    {
+      "id": "89192",
+      "fdc_id": "171688",
+      "seq_num": "3",
+      "amount": "1",
+      "measure_unit_id": "9999",
+      "portion_description": "",
+      "modifier": "large (3-1/4\" dia)",
+      "gram_weight": "223",
+      "data_points": "113",
+      "footnote": "",
+      "min_year_acquired": ""
+    },
+    {
+      "id": "89194",
+      "fdc_id": "171688",
+      "seq_num": "5",
+      "amount": "1",
+      "measure_unit_id": "9999",
+      "portion_description": "",
+      "modifier": "small (2-3/4\" dia)",
+      "gram_weight": "149",
+      "data_points": "113",
+      "footnote": "",
+      "min_year_acquired": ""
+    }
+  ],
+  "foods": [
+    {
+      "name": "Cơm nếp trắng chín, không tăng cường vi chất",
+      "source": {
+        "fdc_id": "169711",
+        "data_type": "sr_legacy_food",
+        "description": "Rice, white, glutinous, unenriched, cooked",
+        "food_category_id": "20",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.19",
+        "1005": "21.09",
+        "1008": "97",
+        "1003": "2.02"
+      }
+    },
+    {
+      "name": "Khoai môn nấu chín, không muối",
+      "source": {
+        "fdc_id": "168486",
+        "data_type": "sr_legacy_food",
+        "description": "Taro, cooked, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1008": "142",
+        "1004": "0.11",
+        "1003": "0.52",
+        "1005": "34.6"
+      }
+    },
+    {
+      "name": "Thịt ba chỉ heo, sống",
+      "source": {
+        "fdc_id": "167812",
+        "data_type": "sr_legacy_food",
+        "description": "Pork, fresh, belly, raw",
+        "food_category_id": "10",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "53.01",
+        "1005": "0",
+        "1008": "518",
+        "1003": "9.34"
+      }
+    },
+    {
+      "name": "Thịt bò xay 90% nạc, đảo chín trên chảo",
+      "source": {
+        "fdc_id": "171794",
+        "data_type": "sr_legacy_food",
+        "description": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
+        "food_category_id": "13",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1008": "230",
+        "1005": "0",
+        "1003": "28.45",
+        "1004": "12.04"
+      }
+    },
+    {
+      "name": "Cánh gà nướng chín, thịt và da",
+      "source": {
+        "fdc_id": "173630",
+        "data_type": "sr_legacy_food",
+        "description": "Chicken, broilers or fryers, wing, meat and skin, cooked, roasted",
+        "food_category_id": "5",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "16.87",
+        "1008": "254",
+        "1003": "23.79",
+        "1005": "0"
+      }
+    },
+    {
+      "name": "Gan gà nấu chín liu riu",
+      "source": {
+        "fdc_id": "171061",
+        "data_type": "sr_legacy_food",
+        "description": "Chicken, liver, all classes, cooked, simmered",
+        "food_category_id": "5",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "6.51",
+        "1003": "24.46",
+        "1005": "0.87",
+        "1008": "167"
+      }
+    },
+    {
+      "name": "Thịt vịt nuôi quay chín, bỏ da",
+      "source": {
+        "fdc_id": "172411",
+        "data_type": "sr_legacy_food",
+        "description": "Duck, domesticated, meat only, cooked, roasted",
+        "food_category_id": "5",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "11.2",
+        "1005": "0",
+        "1008": "201",
+        "1003": "23.48"
+      }
+    },
+    {
+      "name": "Trứng gà nguyên quả, chiên",
+      "source": {
+        "fdc_id": "173423",
+        "data_type": "sr_legacy_food",
+        "description": "Egg, whole, cooked, fried",
+        "food_category_id": "1",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "13.61",
+        "1004": "14.84",
+        "1005": "0.83",
+        "1008": "196"
+      }
+    },
+    {
+      "name": "Trứng vịt nguyên quả, sống",
+      "source": {
+        "fdc_id": "172189",
+        "data_type": "sr_legacy_food",
+        "description": "Egg, duck, whole, fresh, raw",
+        "food_category_id": "1",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "12.81",
+        "1004": "13.77",
+        "1005": "1.45",
+        "1008": "185"
+      }
+    },
+    {
+      "name": "Trứng cút nguyên quả, sống",
+      "source": {
+        "fdc_id": "172191",
+        "data_type": "sr_legacy_food",
+        "description": "Egg, quail, whole, fresh, raw",
+        "food_category_id": "1",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "13.05",
+        "1004": "11.09",
+        "1005": "0.41",
+        "1008": "158"
+      }
+    },
+    {
+      "name": "Cá chép nấu chín bằng nhiệt khô",
+      "source": {
+        "fdc_id": "174185",
+        "data_type": "sr_legacy_food",
+        "description": "Fish, carp, cooked, dry heat",
+        "food_category_id": "15",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "22.86",
+        "1004": "7.17",
+        "1005": "0",
+        "1008": "162"
+      }
+    },
+    {
+      "name": "Cá mòi Đại Tây Dương ngâm dầu đóng hộp, để ráo, cả xương",
+      "source": {
+        "fdc_id": "175139",
+        "data_type": "sr_legacy_food",
+        "description": "Fish, sardine, Atlantic, canned in oil, drained solids with bone",
+        "food_category_id": "15",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "11.45",
+        "1005": "0",
+        "1008": "208",
+        "1003": "24.62"
+      }
+    },
+    {
+      "name": "Nghêu nhiều loài, nấu chín bằng nhiệt ẩm",
+      "source": {
+        "fdc_id": "171975",
+        "data_type": "sr_legacy_food",
+        "description": "Mollusks, clam, mixed species, cooked, moist heat",
+        "food_category_id": "15",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "1.95",
+        "1005": "5.13",
+        "1008": "148",
+        "1003": "25.55"
+      }
+    },
+    {
+      "name": "Mực nhiều loài, sống",
+      "source": {
+        "fdc_id": "174223",
+        "data_type": "sr_legacy_food",
+        "description": "Mollusks, squid, mixed species, raw",
+        "food_category_id": "15",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "15.58",
+        "1004": "1.38",
+        "1005": "3.08",
+        "1008": "92"
+      }
+    },
+    {
+      "name": "Mướp đắng luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "168394",
+        "data_type": "sr_legacy_food",
+        "description": "Balsam-pear (bitter gourd), pods, cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "4.32",
+        "1008": "19",
+        "1004": "0.18",
+        "1003": "0.84"
+      }
+    },
+    {
+      "name": "Bí đỏ luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "168449",
+        "data_type": "sr_legacy_food",
+        "description": "Pumpkin, cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "4.9",
+        "1008": "20",
+        "1003": "0.72",
+        "1004": "0.07"
+      }
+    },
+    {
+      "name": "Bí đao luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "170475",
+        "data_type": "sr_legacy_food",
+        "description": "Waxgourd, (chinese preserving melon), cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "0.4",
+        "1005": "3.04",
+        "1008": "14",
+        "1004": "0.2"
+      }
+    },
+    {
+      "name": "Củ cải trắng luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "168452",
+        "data_type": "sr_legacy_food",
+        "description": "Radishes, oriental, cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "3.43",
+        "1008": "17",
+        "1004": "0.24",
+        "1003": "0.67"
+      }
+    },
+    {
+      "name": "Giá đậu xanh luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "169137",
+        "data_type": "sr_legacy_food",
+        "description": "Mung beans, mature seeds, sprouted, cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "4.19",
+        "1008": "21",
+        "1004": "0.09",
+        "1003": "2.03"
+      }
+    },
+    {
+      "name": "Măng luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "169211",
+        "data_type": "sr_legacy_food",
+        "description": "Bamboo shoots, cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.22",
+        "1005": "1.92",
+        "1008": "12",
+        "1003": "1.53"
+      }
+    },
+    {
+      "name": "Đậu bắp luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "169261",
+        "data_type": "sr_legacy_food",
+        "description": "Okra, cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.21",
+        "1005": "4.51",
+        "1008": "22",
+        "1003": "1.87"
+      }
+    },
+    {
+      "name": "Cải thìa luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "170391",
+        "data_type": "sr_legacy_food",
+        "description": "Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "1.78",
+        "1008": "12",
+        "1004": "0.16",
+        "1003": "1.56"
+      }
+    },
+    {
+      "name": "Cải thảo luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "169980",
+        "data_type": "sr_legacy_food",
+        "description": "Cabbage, chinese (pe-tsai), cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.17",
+        "1005": "2.41",
+        "1008": "14",
+        "1003": "1.5"
+      }
+    },
+    {
+      "name": "Súp lơ trắng luộc, để ráo, không muối",
+      "source": {
+        "fdc_id": "170397",
+        "data_type": "sr_legacy_food",
+        "description": "Cauliflower, cooked, boiled, drained, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "4.11",
+        "1008": "23",
+        "1003": "1.84",
+        "1004": "0.45"
+      }
+    },
+    {
+      "name": "Xà lách lá xanh, sống",
+      "source": {
+        "fdc_id": "169249",
+        "data_type": "sr_legacy_food",
+        "description": "Lettuce, green leaf, raw",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "2.87",
+        "1008": "15",
+        "1003": "1.36",
+        "1004": "0.15"
+      }
+    },
+    {
+      "name": "Nấm hương nấu chín, không muối",
+      "source": {
+        "fdc_id": "168437",
+        "data_type": "sr_legacy_food",
+        "description": "Mushrooms, shiitake, cooked, without salt",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "14.39",
+        "1008": "56",
+        "1004": "0.22",
+        "1003": "1.56"
+      }
+    },
+    {
+      "name": "Nấm kim châm, sống",
+      "source": {
+        "fdc_id": "169382",
+        "data_type": "sr_legacy_food",
+        "description": "Mushrooms, enoki, raw",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "7.81",
+        "1008": "37",
+        "1004": "0.29",
+        "1003": "2.66"
+      }
+    },
+    {
+      "name": "Nấm bào ngư, sống",
+      "source": {
+        "fdc_id": "168580",
+        "data_type": "sr_legacy_food",
+        "description": "Mushrooms, oyster, raw",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "3.31",
+        "1004": "0.41",
+        "1005": "6.09",
+        "1008": "33"
+      }
+    },
+    {
+      "name": "Hành tây, sống",
+      "source": {
+        "fdc_id": "170000",
+        "data_type": "sr_legacy_food",
+        "description": "Onions, raw",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.1",
+        "1005": "9.34",
+        "1008": "40",
+        "1003": "1.1"
+      }
+    },
+    {
+      "name": "Hành lá cả củ, sống",
+      "source": {
+        "fdc_id": "170005",
+        "data_type": "sr_legacy_food",
+        "description": "Onions, spring or scallions (includes tops and bulb), raw",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1008": "32",
+        "1004": "0.19",
+        "1003": "1.83",
+        "1005": "7.34"
+      }
+    },
+    {
+      "name": "Tỏi, sống",
+      "source": {
+        "fdc_id": "169230",
+        "data_type": "sr_legacy_food",
+        "description": "Garlic, raw",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "33.06",
+        "1008": "149",
+        "1003": "6.36",
+        "1004": "0.5"
+      }
+    },
+    {
+      "name": "Gừng, sống",
+      "source": {
+        "fdc_id": "169231",
+        "data_type": "sr_legacy_food",
+        "description": "Ginger root, raw",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.75",
+        "1003": "1.82",
+        "1005": "17.77",
+        "1008": "80"
+      }
+    },
+    {
+      "name": "Lá rau mùi, sống",
+      "source": {
+        "fdc_id": "169997",
+        "data_type": "sr_legacy_food",
+        "description": "Coriander (cilantro) leaves, raw",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "2.13",
+        "1005": "3.67",
+        "1008": "23",
+        "1004": "0.52"
+      }
+    },
+    {
+      "name": "Ớt cay đỏ, tươi",
+      "source": {
+        "fdc_id": "170106",
+        "data_type": "sr_legacy_food",
+        "description": "Peppers, hot chili, red, raw",
+        "food_category_id": "11",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.44",
+        "1005": "8.81",
+        "1008": "40",
+        "1003": "1.87"
+      }
+    },
+    {
+      "name": "Bưởi tươi",
+      "source": {
+        "fdc_id": "167754",
+        "data_type": "sr_legacy_food",
+        "description": "Pummelo, raw",
+        "food_category_id": "9",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.04",
+        "1005": "9.62",
+        "1008": "38",
+        "1003": "0.76"
+      }
+    },
+    {
+      "name": "Dứa tươi, các giống",
+      "source": {
+        "fdc_id": "169124",
+        "data_type": "sr_legacy_food",
+        "description": "Pineapple, raw, all varieties",
+        "food_category_id": "9",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "0.54",
+        "1004": "0.12",
+        "1005": "13.12",
+        "1008": "50"
+      }
+    },
+    {
+      "name": "Ổi thường, tươi",
+      "source": {
+        "fdc_id": "173044",
+        "data_type": "sr_legacy_food",
+        "description": "Guavas, common, raw",
+        "food_category_id": "9",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1005": "14.32",
+        "1008": "68",
+        "1003": "2.55",
+        "1004": "0.95"
+      }
+    },
+    {
+      "name": "Quả vải tươi",
+      "source": {
+        "fdc_id": "169086",
+        "data_type": "sr_legacy_food",
+        "description": "Litchis, raw",
+        "food_category_id": "9",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.44",
+        "1005": "16.53",
+        "1008": "66",
+        "1003": "0.83"
+      }
+    },
+    {
+      "name": "Nhãn tươi",
+      "source": {
+        "fdc_id": "169089",
+        "data_type": "sr_legacy_food",
+        "description": "Longans, raw",
+        "food_category_id": "9",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "1.31",
+        "1004": "0.1",
+        "1005": "15.14",
+        "1008": "60"
+      }
+    },
+    {
+      "name": "Mít tươi",
+      "source": {
+        "fdc_id": "174687",
+        "data_type": "sr_legacy_food",
+        "description": "Jackfruit, raw",
+        "food_category_id": "9",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.64",
+        "1003": "1.72",
+        "1005": "23.25",
+        "1008": "95"
+      }
+    },
+    {
+      "name": "Cùi dừa tươi",
+      "source": {
+        "fdc_id": "170169",
+        "data_type": "sr_legacy_food",
+        "description": "Nuts, coconut meat, raw",
+        "food_category_id": "12",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "3.33",
+        "1004": "33.49",
+        "1005": "15.23",
+        "1008": "354"
+      }
+    },
+    {
+      "name": "Nước dừa tự nhiên",
+      "source": {
+        "fdc_id": "170174",
+        "data_type": "sr_legacy_food",
+        "description": "Nuts, coconut water (liquid from coconuts)",
+        "food_category_id": "12",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "0.72",
+        "1004": "0.2",
+        "1005": "3.71",
+        "1008": "19"
+      }
+    },
+    {
+      "name": "Nước cốt dừa từ cơm dừa nạo và nước, chưa nấu",
+      "source": {
+        "fdc_id": "170172",
+        "data_type": "sr_legacy_food",
+        "description": "Nuts, coconut milk, raw (liquid expressed from grated meat and water)",
+        "food_category_id": "12",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "2.29",
+        "1004": "23.84",
+        "1005": "5.54",
+        "1008": "230"
+      }
+    },
+    {
+      "name": "Đậu phộng rang khô, không muối",
+      "source": {
+        "fdc_id": "173806",
+        "data_type": "sr_legacy_food",
+        "description": "Peanuts, all types, dry-roasted, without salt",
+        "food_category_id": "16",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "24.35",
+        "1005": "21.26",
+        "1008": "587",
+        "1004": "49.66"
+      }
+    },
+    {
+      "name": "Hạt điều rang khô, không muối",
+      "source": {
+        "fdc_id": "170571",
+        "data_type": "sr_legacy_food",
+        "description": "Nuts, cashew nuts, dry roasted, without salt added",
+        "food_category_id": "12",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "46.35",
+        "1005": "32.69",
+        "1008": "574",
+        "1003": "15.31"
+      }
+    },
+    {
+      "name": "Dầu mè dùng cho salad hoặc nấu ăn",
+      "source": {
+        "fdc_id": "171016",
+        "data_type": "sr_legacy_food",
+        "description": "Oil, sesame, salad or cooking",
+        "food_category_id": "4",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "0",
+        "1004": "100",
+        "1005": "0",
+        "1008": "884"
+      }
+    },
+    {
+      "name": "Nước mắm dùng ngay",
+      "source": {
+        "fdc_id": "174531",
+        "data_type": "sr_legacy_food",
+        "description": "Sauce, fish, ready-to-serve",
+        "food_category_id": "6",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.01",
+        "1005": "3.64",
+        "1008": "35",
+        "1003": "5.06"
+      }
+    },
+    {
+      "name": "Nước tương shoyu từ đậu nành và lúa mì",
+      "source": {
+        "fdc_id": "174277",
+        "data_type": "sr_legacy_food",
+        "description": "Soy sauce made from soy and wheat (shoyu)",
+        "food_category_id": "16",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1004": "0.57",
+        "1005": "4.93",
+        "1003": "8.14",
+        "1008": "53"
+      }
+    },
+    {
+      "name": "Sữa đặc có đường đóng hộp",
+      "source": {
+        "fdc_id": "171275",
+        "data_type": "sr_legacy_food",
+        "description": "Milk, canned, condensed, sweetened",
+        "food_category_id": "1",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1008": "321",
+        "1004": "8.7",
+        "1005": "54.4",
+        "1003": "7.91"
+      }
+    },
+    {
+      "name": "Đường cát",
+      "source": {
+        "fdc_id": "169655",
+        "data_type": "sr_legacy_food",
+        "description": "Sugars, granulated",
+        "food_category_id": "19",
+        "publication_date": "2019-04-01"
+      },
+      "macros": {
+        "1003": "0",
+        "1004": "0",
+        "1008": "387",
+        "1005": "99.98"
+      }
+    }
+  ]
+}

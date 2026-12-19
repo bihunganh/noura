@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/noura_app.dart';
+import 'features/assistant/data/diary_recovery.dart';
+import 'features/assistant/data/food_preview_gateway.dart';
 import 'features/progress/application/progress_host_providers.dart';
 import 'features/workout/application/workout_host_providers.dart';
 import 'core/config/configuration_required_page.dart';
@@ -62,7 +64,9 @@ Future<void> startNouraApp({
       httpClient: progressCandidateHttp,
       postgrestOptions:
           progressCandidateRestOptions ?? const PostgrestClientOptions(),
-      debug: progressCandidateLanding ? false : null,
+      debug: progressCandidateLanding || authOptionsOverride != null
+          ? false
+          : null,
     );
     final client = Supabase.instance.client;
     runApp(
@@ -86,6 +90,17 @@ Future<void> startNouraApp({
               return auth.onboardingComplete &&
                   workoutWritePolicy(config, auth.userId);
             }),
+          if (!kIsWeb &&
+              defaultTargetPlatform == TargetPlatform.android &&
+              const bool.fromEnvironment('NOURA_M5_FOOD_RECOVERY') &&
+              config.normalizedUrl ==
+                  'https://wuhxwgbhioooibquvbrt.supabase.co')
+            diaryRecoveryProvider.overrideWithValue(
+              diaryRecovery(
+                (owner, current) =>
+                    SupabaseFoodProofGateway(client, owner, current),
+              ),
+            ),
           nutritionFoodGatewayProvider.overrideWithValue(
             SupabaseNutritionFoodGateway(client),
           ),

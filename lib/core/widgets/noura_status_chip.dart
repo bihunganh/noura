@@ -7,16 +7,17 @@ class NouraStatusChip extends StatelessWidget {
   const NouraStatusChip({
     required this.label,
     this.icon,
-    this.color = AppColors.primary,
+    this.color,
     super.key,
   });
 
   final String label;
   final IconData? icon;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.of(context).primary;
     return Semantics(
       label: label,
       child: Container(

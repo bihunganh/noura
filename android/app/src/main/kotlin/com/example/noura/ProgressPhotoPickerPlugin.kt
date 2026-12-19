@@ -23,9 +23,15 @@ import java.util.concurrent.atomic.AtomicBoolean
 class ProgressPhotoPickerPlugin : FlutterPlugin, ActivityAware,
     MethodChannel.MethodCallHandler, PluginRegistry.ActivityResultListener {
     // Deliberately closed independently of Dart. No channel argument can open it.
-    private fun nativeGateOpen(): Boolean = BuildConfig.DEBUG &&
-        BuildConfig.PROGRESS_PHOTO_NATIVE_ENABLED &&
-        BuildConfig.APPLICATION_ID == "com.example.noura.progressm3candidate"
+    private fun nativeGateOpen(): Boolean = (BuildConfig.DEBUG || (BuildConfig.M6_PROFILE_DEV &&
+            BuildConfig.BUILD_TYPE == "profile" &&
+            BuildConfig.APPLICATION_ID == "com.example.noura.assistantm6dev")) &&
+        ((BuildConfig.PROGRESS_PHOTO_NATIVE_ENABLED &&
+          BuildConfig.APPLICATION_ID == "com.example.noura.progressm3candidate") ||
+         (BuildConfig.M5_RECORDS_DEV && BuildConfig.ASSISTANT_DEV &&
+          BuildConfig.APPLICATION_ID == "com.example.noura.assistantm5dev") ||
+         (BuildConfig.M6_PRIVATE_PHOTOS && BuildConfig.M5_RECORDS_DEV &&
+          BuildConfig.ASSISTANT_DEV && BuildConfig.APPLICATION_ID == "com.example.noura.assistantm6dev"))
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor()
     private val watchdog = Executors.newSingleThreadScheduledExecutor()

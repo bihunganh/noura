@@ -614,7 +614,7 @@ void main() {
             findsOneWidget,
           );
           expect(
-            find.text('Đã hủy xác nhận máy chủ. Thay đổi chưa được lưu.'),
+            find.text('Đã hủy xác nhận. Thay đổi chưa được lưu.'),
             findsOneWidget,
           );
 
@@ -902,7 +902,7 @@ void main() {
               find.byKey(ProgressConfirmationSection.confirmationCardKey),
               findsOneWidget,
             );
-            expect(find.textContaining('72.00 kg'), findsOneWidget);
+            expect(find.textContaining('72,00 kg'), findsOneWidget);
           } finally {
             if (!aPreviewGate.isCompleted) aPreviewGate.complete();
             if (!bPreviewGate.isCompleted) bPreviewGate.complete();
@@ -994,7 +994,7 @@ void main() {
             find.byKey(ProgressConfirmationSection.confirmationCardKey),
             findsOneWidget,
           );
-          expect(find.textContaining('73.00 kg'), findsOneWidget);
+          expect(find.textContaining('73,00 kg'), findsOneWidget);
         } finally {
           if (!aExecuteGate.isCompleted) aExecuteGate.complete();
           if (!bPreviewGate.isCompleted) bPreviewGate.complete();
@@ -1034,7 +1034,7 @@ void main() {
           gateway.beforePreview = null;
           await tester.pumpWidget(_wrapSection(ctrl2, sub2));
           await tester.pumpAndSettle();
-          expect(find.textContaining('75.00 kg'), findsOneWidget);
+          expect(find.textContaining('75,00 kg'), findsOneWidget);
 
           // Complete old sub1 late -> must not corrupt ctrl2/sub2
           lateGate.complete();
@@ -1043,7 +1043,7 @@ void main() {
             find.byKey(ProgressConfirmationSection.confirmationCardKey),
             findsNothing,
           );
-          expect(find.textContaining('75.00 kg'), findsOneWidget);
+          expect(find.textContaining('75,00 kg'), findsOneWidget);
 
           // Start pending on sub2 then unmount before completion
           final unmountGate = Completer<void>();
@@ -1148,7 +1148,7 @@ void main() {
 
           expect((gateway.executes, gateway.lookups), (1, 0));
           expect(
-            find.textContaining('Kết quả từ máy chủ chưa rõ ràng'),
+            find.textContaining('Chưa rõ thay đổi đã được lưu chưa'),
             findsOneWidget,
           );
           expect(
@@ -1193,7 +1193,7 @@ void main() {
 
           expect((gateway.executes, gateway.lookups), (1, 1));
           expect(
-            find.textContaining('Chưa tìm thấy biên nhận trên máy chủ'),
+            find.textContaining('Chưa tìm thấy kết quả lưu'),
             findsOneWidget,
           );
           expect(
@@ -1221,9 +1221,7 @@ void main() {
 
           expect((gateway.executes, gateway.lookups), (1, 2));
           expect(
-            find.textContaining(
-              'Đã đối chiếu: thay đổi tiến trình đã được lưu',
-            ),
+            find.textContaining('Đã kiểm tra và xác nhận thay đổi đã được lưu'),
             findsOneWidget,
           );
           expect(
@@ -1392,9 +1390,7 @@ void main() {
             expect(gateway.lookups, 1);
             expect(gateway.rows[sdkRow]!['weight_kg'], '72.00');
             expect(
-              find.text(
-                'Đã đối chiếu: thay đổi tiến trình đã được lưu trên máy chủ.',
-              ),
+              find.text('Đã kiểm tra và xác nhận thay đổi đã được lưu.'),
               findsOneWidget,
             );
 
@@ -1406,9 +1402,7 @@ void main() {
             await tester.pumpAndSettle();
             expect(controller.state.preview!.metric!.weight!.decimal, '73.00');
             expect(
-              find.text(
-                'Đã đối chiếu: thay đổi tiến trình đã được lưu trên máy chủ.',
-              ),
+              find.text('Đã kiểm tra và xác nhận thay đổi đã được lưu.'),
               findsNothing,
             );
           } finally {
@@ -1481,7 +1475,7 @@ void main() {
               find.byKey(ProgressConfirmationSection.confirmationCardKey),
               findsOneWidget,
             );
-            expect(find.textContaining('27.00 kg'), findsOneWidget);
+            expect(find.textContaining('27,00 kg'), findsOneWidget);
 
             final weightToggle = find.byKey(
               ProgressConfirmationSection.warningToggleKey('weight_check'),
@@ -1519,7 +1513,7 @@ void main() {
               find.byKey(ProgressConfirmationSection.confirmationCardKey),
               findsOneWidget,
             );
-            expect(find.textContaining('27.00 kg'), findsOneWidget);
+            expect(find.textContaining('27,00 kg'), findsOneWidget);
             expect(weightIsChecked(), isTrue);
             expect(confirmBtn().onPressed, isNull);
             expect(
@@ -1625,7 +1619,7 @@ void main() {
               findsNothing,
             );
 
-            // Newer prepare completes cleanly and renders the 72.00 kg ticket
+            // Newer prepare completes cleanly and renders the 72,00 kg ticket
             gateway.beforePreview = null;
             newerPrepareGate.complete();
             await tester.pumpAndSettle();
@@ -1633,7 +1627,7 @@ void main() {
               find.byKey(ProgressConfirmationSection.confirmationCardKey),
               findsOneWidget,
             );
-            expect(find.textContaining('72.00 kg'), findsOneWidget);
+            expect(find.textContaining('72,00 kg'), findsOneWidget);
             expect(
               find.text('Đã lưu thay đổi tiến trình thành công.'),
               findsNothing,

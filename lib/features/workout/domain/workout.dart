@@ -162,7 +162,9 @@ final class WorkoutIssue {
 }
 
 final class WorkoutSession {
+  final String title;
   WorkoutSession({
+    this.title = '',
     required this.id,
     required this.ownerId,
     required this.date,

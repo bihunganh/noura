@@ -8,6 +8,7 @@ import '../../../../core/widgets/noura_surface.dart';
 import '../../application/progress_controller.dart';
 import '../../application/progress_draft_submission.dart';
 import '../../application/progress_protocol.dart';
+import 'progress_display.dart';
 
 /// Mounting reads no journal and sends nothing. Explicit review can only look
 /// up/preview the original pending command; a second action is needed to write.
@@ -15,10 +16,14 @@ class ProgressPendingRecoverySection extends StatefulWidget {
   const ProgressPendingRecoverySection({
     required this.controller,
     required this.submission,
+    this.compact = false,
+    this.showRecovery = true,
     super.key,
   });
   final ProgressController controller;
   final ProgressDraftSubmission submission;
+  final bool compact;
+  final bool showRecovery;
   static const reviewKey = Key('progress-pending-review');
   static const confirmKey = Key('progress-pending-confirm-original');
   static const cancelKey = Key('progress-pending-cancel-review');
@@ -103,12 +108,12 @@ class _RecoveryState extends State<ProgressPendingRecoverySection> {
       setState(() {
         ticket = prepared.canConfirm ? prepared : null;
         message = prepared.canConfirm
-            ? 'Chưa lưu thêm thay đổi. Kiểm tra nội dung gốc bên dưới và chỉ xác nhận nếu bạn vẫn muốn lưu thao tác này.'
+            ? 'Chưa lưu thêm thay đổi. Chỉ xác nhận nếu bạn vẫn muốn lưu nội dung bên dưới.'
             : !prepared.hasPending
             ? 'Không có thao tác tiến trình đang chờ trên máy.'
             : prepared.alreadyApplied
             ? 'Đã xác minh thao tác trước đó đã được lưu.'
-            : 'Chưa thể xác nhận lại thao tác này. Yêu cầu cũ được giữ nguyên để đối chiếu.';
+            : 'Chưa thể xác nhận lại. Yêu cầu vẫn được giữ để kiểm tra.';
       });
     } catch (_) {
       if (mounted && generation == epoch) {
@@ -160,7 +165,7 @@ class _RecoveryState extends State<ProgressPendingRecoverySection> {
         warnings.clear();
         message = result.outcome == ProgressOutcome.applied
             ? 'Đã xác minh và lưu thao tác gốc.'
-            : 'Kết quả chưa được xác minh là đã lưu. Yêu cầu gốc vẫn được giữ để đối chiếu.';
+            : 'Chưa rõ kết quả lưu. Yêu cầu vẫn được giữ để kiểm tra.';
       });
     } catch (_) {
       if (mounted && generation == epoch) {
@@ -168,7 +173,7 @@ class _RecoveryState extends State<ProgressPendingRecoverySection> {
           ticket = null;
           warnings.clear();
           message =
-              'Chưa xác định được kết quả. Giữ nguyên yêu cầu gốc; hãy đối chiếu trước khi xác nhận lại.';
+              'Chưa rõ kết quả. Hãy kiểm tra trạng thái trước khi xác nhận lại.';
         });
       }
     } finally {
@@ -180,17 +185,27 @@ class _RecoveryState extends State<ProgressPendingRecoverySection> {
   Widget build(BuildContext context) {
     if (!widget.submission.isEnabled) return const SizedBox.shrink();
     final observed = ticket;
+    if (widget.compact && observed == null && message == null && !busy) {
+      if (!widget.controller.state.canPrepare) return const SizedBox.shrink();
+      if (!widget.showRecovery) return const SizedBox.shrink();
+      return TextButton.icon(
+        key: ProgressPendingRecoverySection.reviewKey,
+        onPressed: review,
+        icon: const Icon(Icons.history_rounded),
+        label: const Text('Xem yêu cầu lưu đang chờ'),
+      );
+    }
     return NouraSurface(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Thao tác chưa rõ kết quả',
+            'Yêu cầu lưu đang chờ',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: AppSpacing.sm),
           const Text(
-            'Xem lại thao tác gốc đang chờ trước khi quyết định xác nhận lại. Đóng bản xem lại không xóa yêu cầu chờ.',
+            'Kiểm tra nội dung trước khi xác nhận. Đóng mục này vẫn giữ lần lưu đang chờ.',
           ),
           if (message != null) ...[
             const SizedBox(height: AppSpacing.sm),
@@ -203,7 +218,7 @@ class _RecoveryState extends State<ProgressPendingRecoverySection> {
           if (observed == null)
             NouraOutlinedButton(
               key: ProgressPendingRecoverySection.reviewKey,
-              label: 'Xem lại thao tác đang chờ',
+              label: 'Xem lại yêu cầu',
               isLoading: busy,
               onPressed: busy || !widget.controller.state.canPrepare
                   ? null
@@ -211,7 +226,7 @@ class _RecoveryState extends State<ProgressPendingRecoverySection> {
             )
           else ...[
             Text(observed.title, style: Theme.of(context).textTheme.titleSmall),
-            Text(observed.summary),
+            Text(progressSummaryDisplay(observed.summary)),
             for (final code in observed.warningCodes)
               CheckboxListTile(
                 title: Text(switch (code) {
@@ -233,7 +248,7 @@ class _RecoveryState extends State<ProgressPendingRecoverySection> {
             const SizedBox(height: AppSpacing.sm),
             NouraPrimaryButton(
               key: ProgressPendingRecoverySection.confirmKey,
-              label: 'Xác nhận lại thao tác gốc',
+              label: 'Xác nhận lại lần lưu này',
               isLoading: busy,
               onPressed:
                   busy ||

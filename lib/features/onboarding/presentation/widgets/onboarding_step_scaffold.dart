@@ -7,11 +7,10 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/noura_branded_page.dart';
 import '../../../../core/widgets/noura_buttons.dart';
-import '../../../../core/widgets/noura_mascot_stage.dart';
 import '../../../../core/widgets/noura_progress_header.dart';
-import '../../../../core/widgets/noura_scene_background.dart';
 import '../../../auth/application/auth_controller.dart';
 import '../../../auth/domain/auth_models.dart';
+import '../../../../core/widgets/noura_wrap_text.dart';
 
 class OnboardingStepScaffold extends ConsumerWidget {
   const OnboardingStepScaffold({
@@ -24,16 +23,9 @@ class OnboardingStepScaffold extends ConsumerWidget {
     required this.onAction,
     this.onBack,
     this.actionIsLoading = false,
-    this.mascotAsset = NouraMascotAssets.pointingUp,
+    this.afterAction = const [],
+    this.mascotAsset,
     this.mascotLabel,
-    this.mascotPlacement = NouraMascotPlacement.cardOverlap,
-    this.mascotHeight = 184,
-    this.compactMascotHeight = 112,
-    this.mascotMaxWidth = 260,
-    this.mascotAlignment,
-    this.cardOverlap = 44,
-    this.sceneVariant = NouraSceneVariant.onboarding,
-    required this.backgroundAsset,
     super.key,
   });
 
@@ -43,19 +35,12 @@ class OnboardingStepScaffold extends ConsumerWidget {
   final String subtitle;
   final List<Widget> children;
   final String actionLabel;
+  final List<Widget> afterAction;
   final VoidCallback? onAction;
   final VoidCallback? onBack;
   final bool actionIsLoading;
-  final String mascotAsset;
+  final String? mascotAsset;
   final String? mascotLabel;
-  final NouraMascotPlacement mascotPlacement;
-  final double mascotHeight;
-  final double compactMascotHeight;
-  final double mascotMaxWidth;
-  final Alignment? mascotAlignment;
-  final double cardOverlap;
-  final NouraSceneVariant sceneVariant;
-  final String backgroundAsset;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -86,35 +71,26 @@ class OnboardingStepScaffold extends ConsumerWidget {
                   onPressed: auth.isSubmitting
                       ? null
                       : () => _confirmSignOut(context, ref),
-                  child: const Text('Sign out'),
+                  child: const NouraWrapText('Đăng xuất'),
                 )
               : null,
         ),
         mascotAsset: mascotAsset,
         mascotLabel: mascotLabel,
-        mascotPlacement: mascotPlacement,
-        mascotHeight: mascotHeight,
-        compactMascotHeight: compactMascotHeight,
-        mascotMaxWidth: mascotMaxWidth,
-        mascotAlignment: mascotAlignment,
-        sceneVariant: sceneVariant,
-        backgroundAsset: backgroundAsset,
-        cardOverlap: cardOverlap,
+        title: title,
+        subtitle: subtitle,
         cardKey: const Key('onboarding-content-card'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(title, style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: AppSpacing.xs),
-            Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
-            const SizedBox(height: AppSpacing.lg),
             ...children,
-            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.lg),
             NouraPrimaryButton(
               label: actionLabel,
               onPressed: onAction,
               isLoading: actionIsLoading,
             ),
+            ...afterAction,
           ],
         ),
       ),
@@ -145,16 +121,16 @@ class OnboardingStepScaffold extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Sign out?'),
-        content: const Text('Your unsaved onboarding details will be cleared.'),
+        title: const NouraWrapText('Đăng xuất?'),
+        content: const NouraWrapText('Thông tin thiết lập chưa lưu sẽ bị xóa.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Keep editing'),
+            child: const NouraWrapText('Tiếp tục chỉnh sửa'),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Sign out'),
+            child: const NouraWrapText('Đăng xuất'),
           ),
         ],
       ),
@@ -170,127 +146,92 @@ class OnboardingStepScaffold extends ConsumerWidget {
 class OnboardingSelectionCard extends StatelessWidget {
   const OnboardingSelectionCard({
     required this.title,
-    required this.description,
+    this.description,
     required this.selected,
     required this.onTap,
     this.icon,
-    this.iconColor,
-    this.iconBackgroundColor,
     super.key,
   });
 
   final String title;
-  final String description;
+  final String? description;
   final bool selected;
   final VoidCallback onTap;
   final IconData? icon;
-  final Color? iconColor;
-  final Color? iconBackgroundColor;
 
   @override
   Widget build(BuildContext context) {
-    final selectionDuration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : AppDurations.selection;
+    final type = Theme.of(context).textTheme;
+    final large = MediaQuery.textScalerOf(context).scale(16) > 21;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: BorderSide(
+        color: selected
+            ? AppColors.of(context).primary
+            : AppColors.of(context).divider,
+        width: selected ? 2 : 1,
+      ),
+    );
     return Semantics(
       button: true,
       selected: selected,
       inMutuallyExclusiveGroup: true,
-      label: title,
-      hint: description,
-      child: AnimatedScale(
-        scale: selected ? 1 : 0.995,
-        duration: selectionDuration,
-        curve: AppMotion.standardCurve,
-        child: AnimatedContainer(
-          duration: selectionDuration,
-          curve: AppMotion.standardCurve,
-          decoration: BoxDecoration(
-            color: selected
-                ? AppColors.surfaceSelected
-                : AppColors.surfacePrimary,
-            borderRadius: BorderRadius.circular(AppRadii.card),
-            border: Border.all(
-              color: selected ? AppColors.fitnessSuccess : AppColors.divider,
-              width: selected ? 2 : 1,
-            ),
-            boxShadow: selected ? AppShadows.surface : null,
-          ),
-          child: Material(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(AppRadii.card),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: onTap,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: AppSizes.touchTarget,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  child: Row(
-                    children: [
-                      if (icon != null) ...[
-                        AnimatedContainer(
-                          duration: selectionDuration,
-                          curve: AppMotion.standardCurve,
-                          width: AppSizes.touchTarget,
-                          height: AppSizes.touchTarget,
-                          decoration: BoxDecoration(
-                            color:
-                                iconBackgroundColor ??
-                                (selected
-                                    ? AppColors.paleMint
-                                    : AppColors.surfaceInteractive),
-                            borderRadius: BorderRadius.circular(
-                              AppRadii.control,
-                            ),
-                          ),
-                          child: Icon(
-                            icon,
-                            color:
-                                iconColor ??
-                                (selected
-                                    ? AppColors.fitnessSuccess
-                                    : AppColors.textSecondary),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
+      child: Material(
+        color: selected
+            ? AppColors.of(context).surfaceSelected
+            : AppColors.of(context).surfacePrimary,
+        shape: shape,
+        clipBehavior: Clip.antiAlias,
+        animationDuration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : AppDurations.selection,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppSizes.touchTarget),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  if (icon != null && !large) ...[
+                    CircleAvatar(
+                      radius: 18,
+                      backgroundColor: selected
+                          ? AppColors.of(context).mint
+                          : AppColors.of(context).surfaceInteractive,
+                      child: Icon(
+                        icon,
+                        color: selected
+                            ? AppColors.of(context).onAccent
+                            : AppColors.of(context).primary,
+                        size: 20,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        NouraWrapText(title, style: type.titleMedium),
+                        if (description != null) ...[
+                          const SizedBox(height: 2),
+                          NouraWrapText(description!, style: type.bodySmall),
+                        ],
                       ],
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              title,
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                            const SizedBox(height: AppSpacing.xxs),
-                            Text(
-                              description,
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      AnimatedSwitcher(
-                        duration: selectionDuration,
-                        switchInCurve: AppMotion.standardCurve,
-                        switchOutCurve: AppMotion.standardCurve,
-                        child: Icon(
-                          selected
-                              ? Icons.check_circle_rounded
-                              : Icons.radio_button_unchecked_rounded,
-                          key: ValueKey(selected),
-                          color: selected
-                              ? AppColors.fitnessSuccess
-                              : AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    selected
+                        ? Icons.check_circle_rounded
+                        : Icons.radio_button_unchecked_rounded,
+                    color: selected
+                        ? AppColors.of(context).primary
+                        : AppColors.of(context).borderStrong,
+                    size: 22,
+                  ),
+                ],
               ),
             ),
           ),

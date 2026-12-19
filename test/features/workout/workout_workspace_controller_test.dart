@@ -114,6 +114,7 @@ class Rig {
     WorkoutCommandStore? store,
     protocol.ConfirmedGateway? gateway,
     Reader? reader,
+    bool recentOnly = false,
   }) {
     this.store = store ?? Store();
     this.gateway =
@@ -129,6 +130,7 @@ class Rig {
     workspace = WorkoutWorkspaceController(
       editor: editor,
       history: WorkoutHistoryController(gateway: this.reader),
+      recentOnly: recentOnly,
     );
   }
   late final WorkoutCommandStore store;

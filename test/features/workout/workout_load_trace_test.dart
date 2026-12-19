@@ -5,6 +5,47 @@ import 'package:noura/features/workout/data/workout_load_trace.dart';
 
 void main() {
   test(
+    'Debug startup trace exposes only enum names and milliseconds, even on error',
+    () async {
+      final lines = <String>[];
+      const trace = WorkoutLoadTrace();
+      await runZoned(
+        () async {
+          await trace.run(
+            WorkoutLoadStep.timezoneRead,
+            () async => 'private response',
+          );
+          try {
+            await trace.run(
+              WorkoutLoadStep.totalContext,
+              () async => throw TimeoutException('private details'),
+            );
+          } on TimeoutException {
+            /* expected */
+          }
+        },
+        zoneSpecification: ZoneSpecification(
+          print: (self, parent, zone, line) => lines.add(line),
+        ),
+      );
+      if (const bool.fromEnvironment('NOURA_WORKOUT_DIAGNOSTICS')) {
+        expect(lines, hasLength(4));
+        expect(
+          lines,
+          everyElement(
+            matches(
+              RegExp(
+                r'^NOURA_WORKOUT_LOAD (timezoneRead|totalContext) (started|passed|timeout) [0-9]+$',
+              ),
+            ),
+          ),
+        );
+      } else {
+        expect(lines, isEmpty);
+      }
+    },
+  );
+  test(
     'trace records only typed states and preserves results and failures',
     () async {
       final events = <(WorkoutLoadStep, WorkoutLoadOutcome, int)>[];

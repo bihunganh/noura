@@ -107,18 +107,31 @@ final class ProgressPrivateMediaState {
     List<ProgressPhoto> choices = const [],
     List<ProgressMediaFrame> frames = const [],
     this.message,
+    this.single = false,
   }) : choices = List.unmodifiable(choices),
        frames = List.unmodifiable(frames);
   final ProgressPrivateMediaPhase phase;
   final List<ProgressPhoto> choices;
   final List<ProgressMediaFrame> frames;
   final String? message;
-  bool get canLoad => !{
-    ProgressPrivateMediaPhase.locked,
-    ProgressPrivateMediaPhase.unavailable,
-    ProgressPrivateMediaPhase.empty,
-    ProgressPrivateMediaPhase.loading,
-  }.contains(phase);
+  final bool single;
+  bool get hasPair =>
+      choices.length >= 2 && choices.first.date != choices.last.date;
+  bool get canViewSingle =>
+      choices.isNotEmpty &&
+      !{
+        ProgressPrivateMediaPhase.locked,
+        ProgressPrivateMediaPhase.unavailable,
+        ProgressPrivateMediaPhase.loading,
+      }.contains(phase);
+  bool get canLoad =>
+      hasPair &&
+      !{
+        ProgressPrivateMediaPhase.locked,
+        ProgressPrivateMediaPhase.unavailable,
+        ProgressPrivateMediaPhase.empty,
+        ProgressPrivateMediaPhase.loading,
+      }.contains(phase);
 }
 
 /// Caller owns this controller, its SDK scope, validated snapshot and gateway.
@@ -190,6 +203,7 @@ final class ProgressPrivateMediaController extends ChangeNotifier {
         phase: ProgressPrivateMediaPhase.failed,
         choices: _state.choices,
         message: 'Ảnh đã hết hạn. Hãy tải lại.',
+        single: _state.single,
       );
     }
     return _state;
@@ -247,6 +261,151 @@ final class ProgressPrivateMediaController extends ChangeNotifier {
     );
   }
 
+  /// Only return exact readings from the very snapshot supplying this frame.
+  ProgressDailyMetric? metricFor(ProgressMediaFrame frame) {
+    final current = state;
+    if (!_foreground ||
+        !_eligible ||
+        current.phase != ProgressPrivateMediaPhase.ready ||
+        !current.frames.contains(frame) ||
+        frame.imageBytes == null) {
+      return null;
+    }
+    final row = _snapshot?.metricOn(frame.photo.date);
+    if (row == null || row.deleted || row.ownerId != frame.photo.ownerId) {
+      return null;
+    }
+    return row;
+  }
+
+  // Two serial lanes bound thumbnail network and decode work. Skip queued
+  // tiles that have left the viewport. This never alters the active viewer.
+  final _lanes = [Future<void>.value(), Future<void>.value()];
+  int _nextLane = 0;
+  bool mayShowThumbnail(Object binding, ProgressPhoto photo) =>
+      identical(binding, _bindingIdentity) &&
+      _foreground &&
+      _eligible &&
+      gateway != null &&
+      photo.ownerId == _scope!.ownerId &&
+      _state.choices.contains(photo);
+
+  /// The caller owns only a downsampled image until the returned deadline.
+  /// Drop encoded bytes immediately after decode, including a late response.
+  Future<Duration?> decodeThumbnail({
+    required Object binding,
+    required ProgressPhoto photo,
+    required bool Function() visible,
+    required Future<void> Function(Uint8List) decode,
+  }) {
+    final lane = _nextLane++ % _lanes.length;
+    final result = Completer<Duration?>();
+    _lanes[lane] = _lanes[lane].then((_) async {
+      bool valid() => visible() && mayShowThumbnail(binding, photo);
+      ProgressMediaPayload? data;
+      Duration? remaining;
+      bool timedOut = false;
+      try {
+        if (!valid()) return;
+        final age = Stopwatch()..start();
+        data = await gateway!
+            .read(_scope!, photo)
+            .then((value) {
+              if (timedOut) value.dispose();
+              return value;
+            })
+            .timeout(
+              timeout,
+              onTimeout: () {
+                timedOut = true;
+                throw const ProgressMediaFailure();
+              },
+            );
+        if (!valid() ||
+            data.ownerId != photo.ownerId ||
+            data.photoId != photo.id ||
+            data.version != photo.version ||
+            age.elapsed >= data.validFor) {
+          return;
+        }
+        await decode(data._view);
+        if (valid() && age.elapsed < data.validFor) {
+          remaining = data.validFor - age.elapsed;
+        }
+      } catch (_) {
+        // A failed tile has its own fallback and never retries in a loop.
+      } finally {
+        data?.dispose();
+        result.complete(remaining);
+      }
+    });
+    return result.future;
+  }
+
+  /// Explicitly view one listed photo, even when there is only one day.
+  /// Uses the same gateway, revocation and short RAM lifetime as a pair.
+  Future<bool> selectSingle(String id, int version) async {
+    if (!_foreground || !state.canViewSingle || !_eligible || gateway == null) {
+      return false;
+    }
+    final found = _state.choices
+        .where(
+          (p) =>
+              p.id == id &&
+              p.version == version &&
+              p.state == ProgressPhotoState.ready &&
+              p.ownerId == _scope!.ownerId,
+        )
+        .toList();
+    if (found.length != 1) return false;
+    final epoch = ++_epoch;
+    _clearBuffers();
+    return _load(found, _state.choices, epoch);
+  }
+
+  void dismissSingle(Object identity) {
+    final current = state;
+    if (!current.single ||
+        current.frames.length != 1 ||
+        !identical(current.frames.single.cacheIdentity, identity)) {
+      return;
+    }
+    _epoch++;
+    _clearBuffers();
+    _emit(
+      ProgressPrivateMediaState(
+        phase: current.hasPair
+            ? ProgressPrivateMediaPhase.idle
+            : ProgressPrivateMediaPhase.empty,
+        choices: current.choices,
+      ),
+    );
+  }
+
+  /// Invalidate a stale pair on selection, without issuing an image read.
+  void rejectSameDay(String? first, String? second) {
+    if (!_foreground ||
+        !state.canLoad ||
+        !_eligible ||
+        first == null ||
+        second == null) {
+      return;
+    }
+    final choices = _state.choices;
+    final a = choices.where((p) => p.id == first).firstOrNull;
+    final b = choices.where((p) => p.id == second).firstOrNull;
+    if (a == null || b == null || a.date != b.date) return;
+    ++_epoch;
+    _clearBuffers();
+    _emit(
+      ProgressPrivateMediaState(
+        phase: ProgressPrivateMediaPhase.failed,
+        choices: choices,
+        message: 'Hãy chọn hai ảnh có ngày khác nhau.',
+      ),
+    );
+  }
+
   Future<bool> selectPair(String firstId, String secondId) async {
     if (!_foreground || !state.canLoad || !_eligible || gateway == null) {
       return false;
@@ -276,15 +435,25 @@ final class ProgressPrivateMediaController extends ChangeNotifier {
       );
       return false;
     }
+    return _load(pair, choices, epoch);
+  }
+
+  Future<bool> _load(
+    List<ProgressPhoto> requested,
+    List<ProgressPhoto> choices,
+    int epoch,
+  ) async {
+    final single = requested.length == 1;
     _emit(
       ProgressPrivateMediaState(
         phase: ProgressPrivateMediaPhase.loading,
+        single: single,
         choices: choices,
       ),
     );
     final frames = <ProgressMediaFrame>[];
     try {
-      for (final photo in pair) {
+      for (final photo in requested) {
         if (!_current(epoch)) throw const ProgressMediaFailure();
         final age = Stopwatch()..start();
         final payload = await gateway!
@@ -336,6 +505,7 @@ final class ProgressPrivateMediaController extends ChangeNotifier {
             phase: ProgressPrivateMediaPhase.failed,
             choices: choices,
             message: 'Ảnh đã hết hạn. Hãy tải lại.',
+            single: single,
           ),
         );
       });
@@ -344,6 +514,7 @@ final class ProgressPrivateMediaController extends ChangeNotifier {
           phase: ProgressPrivateMediaPhase.ready,
           choices: choices,
           frames: frames,
+          single: single,
         ),
       );
       return _current(epoch);
@@ -356,6 +527,7 @@ final class ProgressPrivateMediaController extends ChangeNotifier {
             phase: ProgressPrivateMediaPhase.failed,
             choices: choices,
             message: const ProgressMediaFailure().toString(),
+            single: single,
           ),
         );
       }

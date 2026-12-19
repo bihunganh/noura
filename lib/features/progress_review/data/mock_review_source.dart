@@ -110,7 +110,7 @@ final class MockReviewSource implements ReviewSource {
           WorkoutExercise(
             entryId: '${v['id']}-entry',
             exerciseId: key['exerciseId'] as String,
-            displayName: 'Mock exercise',
+            displayName: 'Đẩy ngực với thanh đòn',
             basisId: key['basisId'] as String,
             side: WorkoutSide.values.byName(key['side'] as String),
             mode: WorkoutLoadMode.values.byName(key['mode'] as String),

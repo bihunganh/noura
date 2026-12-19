@@ -46,6 +46,7 @@ class WorkoutTimezoneSettingsPanel extends StatefulWidget {
   );
   static const pickerSectionKey = Key('workout-timezone-settings-picker');
   static const emptyOptionsKey = Key('workout-timezone-settings-empty-options');
+  static const searchButtonKey = Key('workout-timezone-search');
   static const saveButtonKey = Key('workout-timezone-settings-save');
   static const reloadButtonKey = Key('workout-timezone-settings-reload');
 
@@ -61,6 +62,21 @@ class _WorkoutTimezoneSettingsPanelState
     extends State<WorkoutTimezoneSettingsPanel> {
   WorkoutTimezoneSettingsController get controller => widget.controller;
   Map<String, String> get timezoneOptions => widget.timezoneOptions;
+
+  static const vietnam = 'Asia/Ho_Chi_Minh';
+  bool get _longList => timezoneOptions.length > 4;
+
+  Future<void> _searchZones(
+    WorkoutTimezoneSettingsController observed,
+    WorkoutTimezoneSettingsState rendered,
+  ) async {
+    if (!_isRendered(observed, rendered) || !rendered.canSelect) return;
+    final zone = await showSearch<String?>(
+      context: context,
+      delegate: _ZoneSearch(timezoneOptions),
+    );
+    if (zone != null) _handleSelect(observed, rendered, zone);
+  }
 
   bool _isRendered(
     WorkoutTimezoneSettingsController observed,
@@ -92,7 +108,11 @@ class _WorkoutTimezoneSettingsPanelState
     WorkoutTimezoneSettingsController observed,
     WorkoutTimezoneSettingsState rendered,
   ) {
-    if (!_isRendered(observed, rendered) || !rendered.canSave) return;
+    if (!_isRendered(observed, rendered) ||
+        !rendered.canSave ||
+        !timezoneOptions.containsKey(rendered.selection)) {
+      return;
+    }
     unawaited(controller.saveSelection());
   }
 
@@ -106,6 +126,7 @@ class _WorkoutTimezoneSettingsPanelState
 
   String? _friendlyLabelFor(String zoneId) {
     final raw = timezoneOptions[zoneId]?.trim();
+    if (zoneId == vietnam && (raw == zoneId || raw == '')) return 'Việt Nam';
     if (raw == null || raw.isEmpty) return null;
     return raw;
   }
@@ -133,42 +154,42 @@ class _WorkoutTimezoneSettingsPanelState
       WorkoutTimezoneSettingsPhase.missing => (
         'Chưa thiết lập',
         Icons.schedule_outlined,
-        AppColors.warning,
+        AppColors.of(context).warning,
       ),
       WorkoutTimezoneSettingsPhase.ready => (
         'Đã lưu',
         Icons.check_circle_outline_rounded,
-        AppColors.fitnessSuccess,
+        AppColors.of(context).fitnessSuccess,
       ),
       WorkoutTimezoneSettingsPhase.saving => (
         'Đang lưu',
         Icons.sync_rounded,
-        AppColors.information,
+        AppColors.of(context).information,
       ),
       WorkoutTimezoneSettingsPhase.conflict => (
         'Cần đối chiếu',
         Icons.sync_problem_rounded,
-        AppColors.warning,
+        AppColors.of(context).warning,
       ),
       WorkoutTimezoneSettingsPhase.uncertain => (
         'Chưa xác nhận',
         Icons.help_outline_rounded,
-        AppColors.warning,
+        AppColors.of(context).warning,
       ),
       WorkoutTimezoneSettingsPhase.locked => (
         'Đang khóa',
         Icons.lock_outline_rounded,
-        AppColors.textSecondary,
+        AppColors.of(context).textSecondary,
       ),
       WorkoutTimezoneSettingsPhase.loading => (
         'Đang tải',
         Icons.schedule_rounded,
-        AppColors.information,
+        AppColors.of(context).information,
       ),
       WorkoutTimezoneSettingsPhase.failed => (
         'Chưa tải được',
         Icons.error_outline_rounded,
-        AppColors.error,
+        AppColors.of(context).error,
       ),
     };
   }
@@ -275,8 +296,7 @@ class _WorkoutTimezoneSettingsPanelState
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Thay đổi múi giờ mặc định chỉ áp dụng cho các buổi tập tạo mới. '
-              'Buổi đang sửa chưa lưu và lịch sử buổi tập cũ giữ nguyên.',
+              'Múi giờ chỉ áp dụng cho buổi mới. Bản nháp và lịch sử giữ nguyên.',
               key: WorkoutTimezoneSettingsPanel.scopeNoticeKey,
               style: textTheme.bodyMedium,
             ),
@@ -289,15 +309,20 @@ class _WorkoutTimezoneSettingsPanelState
               ),
             ],
             const SizedBox(height: AppSpacing.md),
-            _buildCurrentDefaultSection(context, state),
-            const SizedBox(height: AppSpacing.md),
+            if (!_longList ||
+                state.preference?.configured == true ||
+                isReconciliation) ...[
+              _buildCurrentDefaultSection(context, state),
+              const SizedBox(height: AppSpacing.md),
+            ],
             _buildPickerSection(context, state),
             const SizedBox(height: AppSpacing.lg),
             NouraPrimaryButton(
               key: WorkoutTimezoneSettingsPanel.saveButtonKey,
               label: 'Lưu mặc định',
               isLoading: isSaving,
-              onPressed: state.canSave
+              onPressed:
+                  state.canSave && timezoneOptions.containsKey(state.selection)
                   ? () => _handleSave(observed, state)
                   : null,
             ),
@@ -358,12 +383,12 @@ class _WorkoutTimezoneSettingsPanelState
         width: double.infinity,
         padding: const EdgeInsets.all(AppSpacing.sm),
         decoration: BoxDecoration(
-          color: AppColors.surfaceElevated,
+          color: AppColors.of(context).surfaceElevated,
           borderRadius: BorderRadius.circular(AppRadii.control),
           border: Border.all(
             color: isReconciliation
-                ? AppColors.warning.withValues(alpha: 0.45)
-                : AppColors.divider,
+                ? AppColors.of(context).warning.withValues(alpha: 0.45)
+                : AppColors.of(context).divider,
           ),
         ),
         child: Column(
@@ -393,7 +418,9 @@ class _WorkoutTimezoneSettingsPanelState
                           'này đã cũ; hãy nhấn "Tải lại để đối chiếu" rồi chọn '
                           'và lưu lại nếu cần.',
                 key: WorkoutTimezoneSettingsPanel.reconciliationNoticeKey,
-                style: textTheme.bodySmall?.copyWith(color: AppColors.warning),
+                style: textTheme.bodySmall?.copyWith(
+                  color: AppColors.of(context).warning,
+                ),
               ),
             ] else if (storedZone == null) ...[
               const SizedBox(height: AppSpacing.xs),
@@ -425,19 +452,23 @@ class _WorkoutTimezoneSettingsPanelState
     final observed = controller;
     final textTheme = Theme.of(context).textTheme;
     final selection = state.selection;
+    final visible = [
+      if (timezoneOptions.containsKey(vietnam)) vietnam,
+      for (final id in timezoneOptions.keys)
+        if (id != vietnam && (!_longList || id == selection)) id,
+    ];
     final helperText = switch (state.phase) {
       WorkoutTimezoneSettingsPhase.saving =>
         'Đang lưu lựa chọn. Danh sách chọn và các thao tác đang tạm khóa.',
       WorkoutTimezoneSettingsPhase.conflict ||
       WorkoutTimezoneSettingsPhase.uncertain =>
         'Danh sách chọn tạm khóa cho tới khi bạn tải lại để đối chiếu.',
+      _ when selection != null && !timezoneOptions.containsKey(selection) =>
+        'Hãy chọn một múi giờ có trong danh sách.',
       _ when selection != null && state.canSave =>
-        'Đang chọn: ${_displayNameFor(selection)}. Nhấn "Lưu mặc định" để '
-            'lưu cho các buổi tập mới.',
-      _ when selection != null =>
-        'Đang giữ nguyên múi giờ mặc định hiện tại. Chọn múi giờ khác để '
-            'thay đổi.',
-      _ => 'Chưa có lựa chọn nào. Hãy chọn một múi giờ từ danh sách bên dưới.',
+        'Nhấn “Lưu mặc định” để xác nhận lựa chọn.',
+      _ when selection != null => 'Bạn đang dùng múi giờ đã lưu.',
+      _ => 'Chọn nơi bạn tập rồi nhấn “Lưu mặc định”.',
     };
 
     return Column(
@@ -454,28 +485,87 @@ class _WorkoutTimezoneSettingsPanelState
             key: WorkoutTimezoneSettingsPanel.emptyOptionsKey,
             tone: NouraMessageTone.information,
             message: 'Chưa có danh sách múi giờ khả dụng để chọn.',
-          )
-        else
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final (index, entry) in timezoneOptions.entries.indexed) ...[
-                if (index > 0) const SizedBox(height: AppSpacing.xs),
-                _TimezoneOptionTile(
-                  key: WorkoutTimezoneSettingsPanel.optionKey(entry.key),
-                  zoneId: entry.key,
-                  friendlyLabel: _friendlyLabelFor(entry.key),
-                  selected: selection == entry.key,
-                  enabled: state.canSelect,
-                  onSelect: state.canSelect
-                      ? () => _handleSelect(observed, state, entry.key)
-                      : null,
-                ),
-              ],
-            ],
+          ),
+        for (final id in visible) ...[
+          _TimezoneOptionTile(
+            key: WorkoutTimezoneSettingsPanel.optionKey(id),
+            zoneId: id,
+            friendlyLabel: _friendlyLabelFor(id),
+            selected: selection == id,
+            enabled: state.canSelect,
+            onSelect: state.canSelect
+                ? () => _handleSelect(observed, state, id)
+                : null,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+        ],
+        if (_longList)
+          NouraOutlinedButton(
+            key: WorkoutTimezoneSettingsPanel.searchButtonKey,
+            leadingIcon: Icons.search_rounded,
+            label: visible.isEmpty ? 'Tìm múi giờ' : 'Tìm múi giờ khác',
+            onPressed: state.canSelect
+                ? () => _searchZones(observed, state)
+                : null,
           ),
       ],
+    );
+  }
+}
+
+/// Only public IANA options are shown here. Returning a result selects it in
+/// the current settings panel, where the user still has to press Save.
+class _ZoneSearch extends SearchDelegate<String?> {
+  _ZoneSearch(this.options)
+    : super(searchFieldLabel: 'Tìm thành phố hoặc múi giờ');
+  final Map<String, String> options;
+
+  @override
+  Widget buildLeading(BuildContext context) =>
+      BackButton(onPressed: () => close(context, null));
+
+  @override
+  List<Widget> buildActions(BuildContext context) => [
+    if (query.isNotEmpty)
+      IconButton(
+        tooltip: 'Xóa từ khóa',
+        icon: const Icon(Icons.clear),
+        onPressed: () => query = '',
+      ),
+  ];
+
+  @override
+  Widget buildSuggestions(BuildContext context) => buildResults(context);
+
+  @override
+  Widget buildResults(BuildContext context) {
+    String words(String raw) =>
+        raw.toLowerCase().replaceAll(RegExp(r'[/_ -]+'), ' ').trim();
+    final needle = words(query);
+    final matches = options.entries
+        .where(
+          (item) =>
+              words(item.key).contains(needle) ||
+              words(item.value).contains(needle),
+        )
+        .toList();
+    if (matches.isEmpty) {
+      return const Center(child: Text('Không tìm thấy múi giờ phù hợp.'));
+    }
+    return ListView.builder(
+      key: ValueKey(needle),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      itemCount: matches.length,
+      itemBuilder: (context, index) {
+        final item = matches[index];
+        return ListTile(
+          title: Text(item.key),
+          subtitle: item.value != item.key && item.value.trim().isNotEmpty
+              ? Text(item.value)
+              : null,
+          onTap: () => close(context, item.key),
+        );
+      },
     );
   }
 }
@@ -551,26 +641,26 @@ class _TimezoneOptionTile extends StatelessWidget {
     final semanticLabel = showZoneId ? '$title, $zoneId' : title;
 
     final backgroundColor = !enabled
-        ? AppColors.background
+        ? AppColors.of(context).background
         : selected
-        ? AppColors.surfaceSelected
-        : AppColors.surfacePrimary;
+        ? AppColors.of(context).surfaceSelected
+        : AppColors.of(context).surfacePrimary;
     final borderColor = !enabled
-        ? AppColors.divider
+        ? AppColors.of(context).divider
         : selected
-        ? AppColors.primary
-        : AppColors.borderStrong;
+        ? AppColors.of(context).primary
+        : AppColors.of(context).borderStrong;
     final titleColor = !enabled
-        ? AppColors.textDisabled
-        : AppColors.textPrimary;
+        ? AppColors.of(context).textDisabled
+        : AppColors.of(context).textPrimary;
     final subtitleColor = !enabled
-        ? AppColors.textDisabled
-        : AppColors.textSecondary;
+        ? AppColors.of(context).textDisabled
+        : AppColors.of(context).textSecondary;
     final iconColor = !enabled
-        ? AppColors.textDisabled
+        ? AppColors.of(context).textDisabled
         : selected
-        ? AppColors.primary
-        : AppColors.textSecondary;
+        ? AppColors.of(context).primary
+        : AppColors.of(context).textSecondary;
 
     return Semantics(
       container: true,
@@ -591,8 +681,8 @@ class _TimezoneOptionTile extends StatelessWidget {
         child: InkWell(
           onTap: enabled ? onSelect : null,
           canRequestFocus: enabled,
-          focusColor: AppColors.focus.withValues(alpha: 0.14),
-          hoverColor: AppColors.surfaceInteractive,
+          focusColor: AppColors.of(context).focus.withValues(alpha: 0.14),
+          hoverColor: AppColors.of(context).surfaceInteractive,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: AppSizes.touchTarget),
             child: Padding(

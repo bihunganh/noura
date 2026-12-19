@@ -4,11 +4,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:noura/app/router/app_router.dart';
 import 'package:noura/app/router/app_routes.dart';
 import 'package:noura/core/theme/noura_theme.dart';
-import 'package:noura/core/widgets/noura_intro_composition.dart';
 import 'package:noura/core/widgets/noura_mascot_stage.dart';
 import 'package:noura/core/widgets/noura_scene_background.dart';
 
+import '../../../helpers/m6_capture.dart';
+
 void main() {
+  String mascotAsset(WidgetTester tester, String page) {
+    final image = find
+        .descendant(
+          of: find.byKey(Key('intro-mascot-$page')),
+          matching: find.byType(Image),
+        )
+        .first;
+    final provider = tester.widget<Image>(image).image;
+    // The fixed 390 x 844 viewport uses the size-aware decode path.
+    expect(provider, isA<ResizeImage>());
+    final sized = provider as ResizeImage;
+    expect(sized.width, greaterThanOrEqualTo(tester.getSize(image).width));
+    expect(sized.height, isNull);
+    return (sized.imageProvider as AssetImage).assetName;
+  }
+
   Future<void> pumpIntro(
     WidgetTester tester, {
     Size size = const Size(390, 844),
@@ -24,6 +41,7 @@ void main() {
       ProviderScope(
         child: MaterialApp.router(
           theme: NouraTheme.light,
+          debugShowCheckedModeBanner: false,
           routerConfig: router,
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
@@ -42,59 +60,35 @@ void main() {
   ) async {
     await pumpIntro(tester);
 
-    expect(find.text('Welcome to NOURA'), findsOneWidget);
+    expect(find.text('Chào bạn đến với NOURA'), findsOneWidget);
     expect(
       find.byKey(
         const ValueKey('noura-scene-${NouraBackgroundAssets.introWelcome}'),
       ),
       findsOneWidget,
     );
-    expect(find.bySemanticsLabel('Page 1 of 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('Trang 1 trên 3'), findsOneWidget);
     expect(find.byKey(const Key('noura-wordmark')), findsWidgets);
+    expect(mascotAsset(tester, 'welcome'), NouraMascotAssets.mainHero);
     expect(
-      (tester
-                  .widget<Image>(
-                    find
-                        .descendant(
-                          of: find.byKey(const Key('intro-mascot-welcome')),
-                          matching: find.byType(Image),
-                        )
-                        .first,
-                  )
-                  .image
-              as AssetImage)
-          .assetName,
-      NouraMascotAssets.mainHero,
-    );
-    expect(
-      (tester
-                  .widget<Image>(
-                    find.byKey(const Key('intro-bubble-welcome')).first,
-                  )
-                  .image
-              as AssetImage)
-          .assetName,
-      NouraOverlayAssets.growStronger,
+      find.descendant(
+        of: find.byKey(const Key('intro-bubble-welcome')),
+        matching: find.text('Chào bạn!'),
+      ),
+      findsOneWidget,
     );
 
     await tester.tap(find.byKey(const Key('intro-continue')));
     await tester.pumpAndSettle();
-    expect(find.text('Eat smarter, every day'), findsOneWidget);
-    expect(find.bySemanticsLabel('Page 2 of 3'), findsOneWidget);
+    expect(find.text('Hiểu rõ bữa ăn'), findsOneWidget);
+    expect(find.text('Ăn ngon nhé!'), findsOneWidget);
+    for (final nutrient in ['Calo', 'Đạm', 'Tinh bột']) {
+      expect(find.text(nutrient), findsOneWidget);
+    }
+    expect(find.bySemanticsLabel('Trang 2 trên 3'), findsOneWidget);
     expect(find.byKey(const Key('intro-board-nutrition')), findsOneWidget);
     expect(
-      (tester
-                  .widget<Image>(
-                    find
-                        .descendant(
-                          of: find.byKey(const Key('intro-mascot-nutrition')),
-                          matching: find.byType(Image),
-                        )
-                        .first,
-                  )
-                  .image
-              as AssetImage)
-          .assetName,
+      mascotAsset(tester, 'nutrition'),
       NouraMascotAssets.presentingNutrition,
     );
     expect(
@@ -106,22 +100,13 @@ void main() {
 
     await tester.tap(find.byKey(const Key('intro-continue')));
     await tester.pumpAndSettle();
-    expect(find.text('Build habits that last'), findsOneWidget);
-    expect(find.bySemanticsLabel('Page 3 of 3'), findsOneWidget);
+    expect(find.text('Nhìn lại tiến trình'), findsOneWidget);
+    expect(find.text('Từng bước nhé!'), findsOneWidget);
+    expect(find.text('Tiến trình'), findsOneWidget);
+    expect(find.bySemanticsLabel('Trang 3 trên 3'), findsOneWidget);
     expect(find.byKey(const Key('intro-board-progress')), findsOneWidget);
     expect(
-      (tester
-                  .widget<Image>(
-                    find
-                        .descendant(
-                          of: find.byKey(const Key('intro-mascot-progress')),
-                          matching: find.byType(Image),
-                        )
-                        .first,
-                  )
-                  .image
-              as AssetImage)
-          .assetName,
+      mascotAsset(tester, 'progress'),
       NouraMascotAssets.celebratingProgress,
     );
     expect(
@@ -167,11 +152,14 @@ void main() {
 
     await tester.tap(find.byKey(const Key('intro-skip')));
     await tester.pumpAndSettle();
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to NOURA'), findsOneWidget);
+    expect(find.text('Chào bạn đến với NOURA'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('intro-continue')));
+    await tester.pumpAndSettle();
+    expect(find.text('Hiểu rõ bữa ăn'), findsOneWidget);
   });
 
   testWidgets('system Back moves to the previous carousel page', (
@@ -180,11 +168,11 @@ void main() {
     await pumpIntro(tester);
     await tester.tap(find.byKey(const Key('intro-continue')));
     await tester.pumpAndSettle();
-    expect(find.text('Eat smarter, every day'), findsOneWidget);
+    expect(find.text('Hiểu rõ bữa ăn'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to NOURA'), findsOneWidget);
+    expect(find.text('Chào bạn đến với NOURA'), findsOneWidget);
   });
 
   testWidgets('final intro action opens Get Started only once', (tester) async {
@@ -194,11 +182,12 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
     expect(find.byKey(const Key('welcome-content-card')), findsOneWidget);
   });
 
   for (final configuration in <({Size size, double scale})>[
+    (size: const Size(320, 568), scale: 2.0),
     (size: const Size(360, 640), scale: 1.6),
     (size: const Size(360, 800), scale: 1.5),
     (size: const Size(390, 844), scale: 1.6),
@@ -258,4 +247,21 @@ void main() {
       },
     );
   }
+
+  testWidgets('mobile introduction, scenes and welcome actions', (
+    tester,
+  ) async {
+    await loadM6Fonts();
+    await pumpIntro(tester, size: const Size(360, 780));
+    for (var page = 0; page < 3; page++) {
+      expect(find.byKey(Key('intro-title-$page')), findsOneWidget);
+      await captureM6(tester, 'intro-$page');
+      await tester.ensureVisible(find.byKey(const Key('intro-continue')));
+      await tester.tap(find.byKey(const Key('intro-continue')));
+      await tester.pumpAndSettle();
+    }
+    expect(find.byKey(const Key('get-started')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await captureM6(tester, 'welcome');
+  });
 }

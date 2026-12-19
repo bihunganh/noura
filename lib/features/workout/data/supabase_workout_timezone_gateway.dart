@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -9,6 +10,32 @@ import '../application/workout_calendar.dart';
 import 'supabase_workout_host_context_loader.dart';
 import 'supabase_workout_session_source.dart';
 import 'workout_load_trace.dart';
+
+// Bind only the two read-only RPCs in this startup call chain. No global
+// client or credentials, no sharing with a concurrent session or settings save.
+final _bindingKey = Object();
+typedef _BindingTransport = ({
+  WorkoutSessionLease lease,
+  String url,
+  http.Client client,
+});
+
+Future<WorkoutTimezoneBinding> withWorkoutBindingTransport(
+  WorkoutSessionLease lease,
+  String url,
+  http.Client client,
+  Future<WorkoutTimezoneBinding> Function() read,
+) => runZoned(
+  read,
+  zoneValues: {_bindingKey: (lease: lease, url: url, client: client)},
+);
+
+http.Client? _startupClient(WorkoutSessionLease lease, String url) {
+  final scoped = Zone.current[_bindingKey] as _BindingTransport?;
+  return scoped != null && identical(scoped.lease, lease) && scoped.url == url
+      ? scoped.client
+      : null;
+}
 
 final class WorkoutTimezonePreference {
   const WorkoutTimezonePreference({
@@ -60,18 +87,23 @@ final class SupabaseWorkoutTimezoneGateway
   SupabaseWorkoutTimezoneGateway({
     required SupabaseConfig config,
     this.requestTimeout = const Duration(seconds: 5),
-  }) : _url = _endpoint(config, false),
+    Duration? readTimeout,
+  }) : readTimeout = readTimeout ?? requestTimeout,
+       _url = _endpoint(config, false),
        _key = config.normalizedPublishableKey;
 
   @visibleForTesting
   SupabaseWorkoutTimezoneGateway.forTesting({
     required SupabaseConfig config,
     this.requestTimeout = const Duration(seconds: 5),
-  }) : _url = _endpoint(config, true),
+    Duration? readTimeout,
+  }) : readTimeout = readTimeout ?? requestTimeout,
+       _url = _endpoint(config, true),
        _key = config.normalizedPublishableKey;
 
   final String _url, _key;
   final Duration requestTimeout;
+  final Duration readTimeout;
 
   @override
   Future<WorkoutCalendarSample> readCalendar(
@@ -85,7 +117,7 @@ final class SupabaseWorkoutTimezoneGateway
       try {
         _require(lease);
         if (!_zoneShape(timezoneIana)) throw const WorkoutCalendarFailure();
-        client = _client(lease);
+        client = _client(lease, startupRead: true);
         final random = Random.secure();
         final bytes = List.generate(16, (_) => random.nextInt(256));
         bytes[6] = (bytes[6] & 15) | 64;
@@ -146,10 +178,15 @@ final class SupabaseWorkoutTimezoneGateway
     return uri.replace(path: '/rest/v1').toString();
   }
 
-  PostgrestClient _client(WorkoutSessionLease lease) => PostgrestClient(
+  PostgrestClient _client(
+    WorkoutSessionLease lease, {
+    Duration? limit,
+    bool startupRead = false,
+  }) => PostgrestClient(
     _url,
+    httpClient: startupRead ? _startupClient(lease, _url) : null,
     headers: {'apikey': _key, 'Authorization': 'Bearer ${lease.accessToken}'},
-    requestTimeout: requestTimeout,
+    requestTimeout: limit ?? requestTimeout,
     retryEnabled: false,
   );
 
@@ -158,8 +195,11 @@ final class SupabaseWorkoutTimezoneGateway
     PostgrestClient? client;
     try {
       _require(lease);
-      client = _client(lease);
-      final data = await client.rpc('read_workout_timezone');
+      client = _client(lease, limit: readTimeout, startupRead: true);
+      final data = await const WorkoutLoadTrace().run(
+        WorkoutLoadStep.timezoneRead,
+        () => client!.rpc('read_workout_timezone'),
+      );
       _require(lease);
       return _parse(data, lease);
     } on WorkoutTimezoneFailure {

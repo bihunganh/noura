@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/widgets/bounded_rows.dart';
 import '../../../../core/widgets/noura_buttons.dart';
 import '../../../../core/widgets/noura_empty_state.dart';
 import '../../../../core/widgets/noura_inline_message.dart';
-import '../../../../core/widgets/noura_section_header.dart';
 import '../../../../core/widgets/noura_surface.dart';
 import '../../application/workout_history_controller.dart';
 import '../../domain/workout.dart';
 import '../../domain/workout_summary.dart';
+import 'workout_exercise_title.dart';
+import 'workout_numbers.dart';
 
 /// Read-only presentation panel for completed workout history and scoped PRs.
 ///
@@ -53,7 +55,13 @@ class WorkoutHistoryPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ScopeBanner(key: scopeBannerKey, scope: state.scope),
+        _ScopeBanner(
+          key: scopeBannerKey,
+          scope: state.scope,
+          exerciseLabels: state.phase == WorkoutHistoryPhase.ready
+              ? exerciseLabels
+              : const {},
+        ),
         const SizedBox(height: AppSpacing.md),
         switch (state.phase) {
           WorkoutHistoryPhase.locked => NouraEmptyState(
@@ -76,10 +84,10 @@ class WorkoutHistoryPanel extends StatelessWidget {
             key: loadingKey,
             icon: Icons.hourglass_empty_rounded,
             isLoading: true,
-            title: 'Đang tải lịch sử buổi tập đã hoàn thành',
+            title: 'Đang tải lịch sử',
             message: state.receivedSessions > 0
-                ? 'Đã nhận ${state.receivedSessions} buổi tập. Đang hoàn tất '
-                      'tải toàn bộ dữ liệu trước khi hiển thị tổng hợp và PR.'
+                ? 'Đã nhận ${state.receivedSessions} buổi tập. '
+                      'Đang tổng hợp kết quả…'
                 : 'Đang tải dữ liệu theo phạm vi đã chọn.',
           ),
           WorkoutHistoryPhase.failed => Semantics(
@@ -113,8 +121,8 @@ class WorkoutHistoryPanel extends StatelessWidget {
         container: true,
         enabled: false,
         child: NouraSurface(
-          color: AppColors.background,
-          borderColor: AppColors.error.withValues(alpha: 0.45),
+          color: AppColors.of(context).background,
+          borderColor: AppColors.of(context).error.withValues(alpha: 0.45),
           padding: const EdgeInsets.all(AppSpacing.md),
           child: const Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -122,7 +130,7 @@ class WorkoutHistoryPanel extends StatelessWidget {
               NouraInlineMessage(
                 message:
                     'Thiếu dữ liệu tổng hợp cho phạm vi đã chọn. Tạm thời '
-                    'chưa thể hiển thị tổng hợp và PR. Hãy tải lại lịch sử.',
+                    'chưa thể hiển thị kết quả và kỷ lục. Hãy tải lại lịch sử.',
                 tone: NouraMessageTone.error,
               ),
             ],
@@ -135,344 +143,237 @@ class WorkoutHistoryPanel extends StatelessWidget {
       return const NouraEmptyState(
         key: emptyKey,
         icon: Icons.fitness_center_outlined,
-        title: 'Chưa có buổi tập đã hoàn thành trong phạm vi này',
-        message:
-            'Không có buổi tập hoàn thành nào khớp phạm vi đang chọn. Bản '
-            'nháp chưa hoàn thành không được tính vào lịch sử và PR.',
+        title: 'Chưa có buổi tập hoàn thành',
+        message: 'Hoàn thành buổi tập để xem các hiệp và kỷ lục của bạn ở đây.',
       );
     }
 
     final isAllTime = state.scope.from == null && state.scope.to == null;
     final volumeDisplay = summary.externalVolumeDecimal == null
-        ? 'N/A'
-        : '${summary.externalVolumeDecimal} kg·rep';
+        ? 'Không áp dụng'
+        : '${workoutDisplayDecimal(summary.externalVolumeDecimal!)} kg·lần';
 
+    final records = summary.perExercise.entries.toList();
+    Widget recordAt(int index) {
+      final item = records[index];
+      final supplied = exerciseLabels[item.key]?.trim();
+      final best = item.value.best;
+      final exercise = best.session.exercises
+          .where((e) => e.key == item.key && e.sets.contains(best.set))
+          .firstOrNull;
+      return _ExercisePrCard(
+        key: prCardKey(item.key),
+        exerciseKey: item.key,
+        exerciseSummary: item.value,
+        title: supplied != null && supplied.isNotEmpty
+            ? supplied
+            : exercise?.displayName ?? 'Bài tập',
+      );
+    }
+
+    final theme = Theme.of(context).textTheme;
+    final stack = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final metrics = [
+      (label: 'Buổi tập', value: '${summary.sessionCount}'),
+      (label: 'Hiệp chính', value: '${summary.workingSets}'),
+      (label: 'Bài tập', value: '${summary.exerciseCount}'),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
+        NouraSurface(
           key: summaryCardKey,
-          container: true,
+          padding: const EdgeInsets.fromLTRB(14, 16, 14, 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _HistoryMetricsGrid(
-                items: [
-                  _HistoryMetric(
-                    label: 'Buổi hoàn thành',
-                    value: '${summary.sessionCount}',
-                    color: AppColors.primary,
-                    icon: Icons.event_available_rounded,
+              if (stack)
+                for (final metric in metrics)
+                  Wrap(
+                    spacing: 10,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(metric.value, style: theme.titleLarge),
+                      Text(metric.label, style: theme.bodyMedium),
+                    ],
+                  )
+              else
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final metric in metrics)
+                      Expanded(
+                        child: Column(
+                          children: [
+                            Text(
+                              metric.value,
+                              style: theme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.of(context).fitnessSuccess,
+                              ),
+                            ),
+                            Text(
+                              metric.label,
+                              style: theme.bodySmall,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              const SizedBox(height: 12),
+              const Divider(height: 1),
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                shape: const Border(),
+                title: Wrap(
+                  spacing: 8,
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text('Khối lượng tạ', style: theme.bodyMedium),
+                    Text(volumeDisplay, style: theme.labelLarge),
+                  ],
+                ),
+                expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                childrenPadding: const EdgeInsets.only(bottom: 12),
+                children: [
+                  Text(
+                    '${summary.loadedWorkingSets} hiệp có tải ngoài • ${summary.repsOnlyWorkingSets} hiệp tự trọng',
+                    style: theme.labelMedium,
                   ),
-                  _HistoryMetric(
-                    label: 'Hiệp chính',
-                    value: '${summary.workingSets}',
-                    color: AppColors.fitnessSuccess,
-                    icon: Icons.repeat_rounded,
+                  const SizedBox(height: 6),
+                  Text(
+                    'Một tạ 10 kg × 10 lần = 100 kg·lần. Chỉ cộng các hiệp chính đã tập, bỏ qua hiệp khởi động và cân nặng cơ thể.',
+                    style: theme.bodySmall,
                   ),
-                  _HistoryMetric(
-                    label: 'Khối lượng ngoài',
-                    value: volumeDisplay,
-                    color: AppColors.secondary,
-                    icon: Icons.scale_outlined,
+                  const SizedBox(height: 6),
+                  Text(
+                    'Kỷ lục được tính riêng theo bài, thiết bị, bên tập và cách tính tải.',
+                    style: theme.bodySmall,
                   ),
                 ],
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              NouraInlineMessage(
-                message:
-                    'Độ phủ hiệp chính: ${summary.loadedWorkingSets} hiệp có '
-                    'tải ngoài • ${summary.repsOnlyWorkingSets} hiệp tự trọng '
-                    '(khối lượng tải ngoài: N/A). Số bài đã thực hiện: '
-                    '${summary.exerciseCount}. Đơn vị kg·rep chỉ tính hiệp '
-                    'chính đã thực hiện ở buổi hoàn thành (không tính khởi '
-                    'động, không suy cân nặng cơ thể).',
-                tone: NouraMessageTone.information,
               ),
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
-        NouraSectionHeader(
-          title: isAllTime
-              ? 'Kỷ lục cá nhân (PR) — Toàn bộ lịch sử'
-              : 'Kỷ lục cá nhân (PR) — Trong khoảng ngày đã chọn',
-          subtitle:
-              'Nhóm riêng theo mã bài, cơ sở thiết bị, bên thực hiện và chế '
-              'độ tải; không ước lượng e1RM.',
+        const SizedBox(height: 20),
+        Semantics(
+          header: true,
+          child: Text(
+            isAllTime ? 'Kỷ lục cá nhân' : 'Kỷ lục trong khoảng đã chọn',
+            style: theme.titleLarge,
+          ),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        if (summary.perExercise.isEmpty)
-          const NouraInlineMessage(
-            message:
-                'Chưa có hiệp chính hợp lệ để ghi nhận PR trong phạm vi này.',
-            tone: NouraMessageTone.information,
-          )
+        const SizedBox(height: 10),
+        if (records.isEmpty)
+          const Text('Chưa có hiệp chính để ghi nhận kỷ lục.')
         else
-          for (final entry in summary.perExercise.entries) ...[
-            _ExercisePrCard(
-              key: prCardKey(entry.key),
-              exerciseKey: entry.key,
-              exerciseSummary: entry.value,
-              suppliedLabel: exerciseLabels[entry.key],
-              isAllTime: isAllTime,
+          NouraSurface(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                recordAt(0),
+                if (records.length > 1) ...[
+                  const Divider(height: 1),
+                  recordAt(1),
+                ],
+                if (records.length > 2)
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    shape: const Border(),
+                    title: Text(
+                      'Thêm ${records.length - 2} kỷ lục',
+                      style: theme.labelLarge,
+                    ),
+                    children: [
+                      boundedRows(
+                        context,
+                        List<int>.generate(records.length - 2, (i) => i + 2),
+                        recordAt,
+                      ),
+                    ],
+                  ),
+              ],
             ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-        const SizedBox(height: AppSpacing.md),
-        NouraSectionHeader(
-          title: 'Buổi tập đã hoàn thành (${state.sessions.length})',
-          subtitle: 'Hiển thị theo đúng thứ tự nguồn trả về.',
+          ),
+        const SizedBox(height: 20),
+        Semantics(
+          header: true,
+          child: Text('Buổi tập đã hoàn thành', style: theme.titleLarge),
         ),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: 10),
         if (state.sessions.isEmpty)
-          const NouraInlineMessage(
-            message: 'Không có danh sách buổi tập để mở trong trạng thái này.',
-            tone: NouraMessageTone.information,
-          )
+          const Text('Chưa có buổi tập để mở.')
         else
-          for (var i = 0; i < state.sessions.length; i++) ...[
-            _HistorySessionTile(
-              key: sessionCardKey(state.sessions[i].id),
-              session: state.sessions[i],
-              enabled: enabled,
-              onOpen: () => onOpenSession(state.sessions[i].id),
+          boundedRows(
+            context,
+            state.sessions.toList(),
+            (session) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _HistorySessionTile(
+                key: sessionCardKey(session.id),
+                session: session,
+                enabled: enabled,
+                onOpen: () => onOpenSession(session.id),
+              ),
             ),
-            if (i < state.sessions.length - 1)
-              const SizedBox(height: AppSpacing.sm),
-          ],
+          ),
       ],
-    );
-  }
-}
-
-class _HistoryMetric {
-  const _HistoryMetric({
-    required this.label,
-    required this.value,
-    required this.color,
-    required this.icon,
-  });
-
-  final String label;
-  final String value;
-  final Color color;
-  final IconData icon;
-}
-
-class _HistoryMetricsGrid extends StatelessWidget {
-  const _HistoryMetricsGrid({required this.items});
-
-  final List<_HistoryMetric> items;
-
-  @override
-  Widget build(BuildContext context) {
-    final stack =
-        MediaQuery.sizeOf(context).width < 370 ||
-        MediaQuery.textScalerOf(context).scale(1) > 1.35;
-    if (stack) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < items.length; i++) ...[
-            _HistoryMetricBox(item: items[i], stacked: true),
-            if (i < items.length - 1) const SizedBox(height: AppSpacing.xs),
-          ],
-        ],
-      );
-    }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var i = 0; i < items.length; i++) ...[
-          Expanded(child: _HistoryMetricBox(item: items[i], stacked: false)),
-          if (i < items.length - 1) const SizedBox(width: AppSpacing.xs),
-        ],
-      ],
-    );
-  }
-}
-
-class _HistoryMetricBox extends StatelessWidget {
-  const _HistoryMetricBox({required this.item, required this.stacked});
-
-  final _HistoryMetric item;
-  final bool stacked;
-
-  @override
-  Widget build(BuildContext context) {
-    final iconBox = Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: item.color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(AppRadii.small),
-      ),
-      child: Icon(item.icon, color: item.color, size: AppSizes.iconMedium),
-    );
-
-    return Semantics(
-      container: true,
-      label: '${item.label}: ${item.value}',
-      excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: item.color.withValues(alpha: 0.11),
-          borderRadius: BorderRadius.circular(AppRadii.card),
-          border: Border.all(color: item.color.withValues(alpha: 0.28)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: stacked
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    iconBox,
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            item.label,
-                            style: Theme.of(context).textTheme.labelMedium,
-                          ),
-                          const SizedBox(height: AppSpacing.xxs),
-                          Text(
-                            item.value,
-                            style: Theme.of(context).textTheme.titleLarge,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                )
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    iconBox,
-                    const SizedBox(height: AppSpacing.xs),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          item.label,
-                          maxLines: 1,
-                          style: Theme.of(context).textTheme.labelSmall,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.xxs),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          item.value,
-                          maxLines: 1,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-        ),
-      ),
     );
   }
 }
 
 class _ScopeBanner extends StatelessWidget {
-  const _ScopeBanner({required this.scope, super.key});
-
+  const _ScopeBanner({
+    required this.scope,
+    required this.exerciseLabels,
+    super.key,
+  });
   final WorkoutHistoryScope scope;
-
+  final Map<WorkoutExerciseKey, String> exerciseLabels;
   @override
   Widget build(BuildContext context) {
-    final isAllTime = scope.from == null && scope.to == null;
-    final rangeLabel = isAllTime
+    final range = scope.from == null && scope.to == null
         ? 'Toàn bộ lịch sử'
-        : 'Từ ${_formatWorkoutDate(scope.from!)} đến '
-              '${_formatWorkoutDate(scope.to!)} (bao gồm hai ngày biên)';
-
-    return Semantics(
-      container: true,
-      child: NouraSurface(
-        color: AppColors.surfaceInteractive,
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        : 'Từ ${_formatWorkoutDate(scope.from!)} đến ${_formatWorkoutDate(scope.to!)} (bao gồm hai ngày biên)';
+    final label = exerciseLabels.entries
+        .where((entry) => entry.key.exerciseId == scope.exerciseId)
+        .firstOrNull
+        ?.value;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Wrap(
-              spacing: AppSpacing.xs,
-              runSpacing: AppSpacing.xs,
-              children: [
-                const _ScopePill(
-                  icon: Icons.verified_outlined,
-                  label: 'Chỉ buổi tập đã hoàn thành',
-                  color: AppColors.primary,
-                ),
-                _ScopePill(
-                  icon: isAllTime
-                      ? Icons.history_rounded
-                      : Icons.date_range_rounded,
-                  label: rangeLabel,
-                  color: AppColors.secondary,
-                ),
-                if (scope.exerciseId != null)
-                  _ScopePill(
-                    icon: Icons.filter_alt_outlined,
-                    label: 'Mã bài tập: ${scope.exerciseId}',
-                    color: AppColors.fitnessSuccess,
-                  ),
-              ],
+            Text(range, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              'Chỉ buổi tập đã hoàn thành',
+              style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ScopePill extends StatelessWidget {
-  const _ScopePill({
-    required this.icon,
-    required this.label,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xxs + 2,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.surfacePrimary,
-        borderRadius: BorderRadius.circular(AppRadii.small),
-        border: Border.all(color: color.withValues(alpha: 0.28)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: AppSizes.iconSmall, color: color),
-          const SizedBox(width: AppSpacing.xs),
-          Flexible(
-            child: Text(
-              label,
-              style: Theme.of(
-                context,
-              ).textTheme.labelMedium?.copyWith(color: color),
+        if (scope.exerciseId case final id?)
+          if (label == null)
+            const Text('Đang lọc theo bài tập')
+          else if (workoutEnglishName(id, label) != null) ...[
+            Text(
+              'Đang lọc theo bài tập',
+              style: Theme.of(context).textTheme.bodySmall,
             ),
-          ),
-        ],
-      ),
+            WorkoutExerciseTitle(
+              id,
+              label,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ] else
+            Text('Đang lọc • $label'),
+      ],
     );
   }
 }
@@ -481,121 +382,73 @@ class _ExercisePrCard extends StatelessWidget {
   const _ExercisePrCard({
     required this.exerciseKey,
     required this.exerciseSummary,
-    required this.suppliedLabel,
-    required this.isAllTime,
+    required this.title,
     super.key,
   });
-
   final WorkoutExerciseKey exerciseKey;
   final WorkoutExerciseSummary exerciseSummary;
-  final String? suppliedLabel;
-  final bool isAllTime;
-
+  final String title;
   @override
   Widget build(BuildContext context) {
-    final trimmed = suppliedLabel?.trim();
-    final title = (trimmed != null && trimmed.isNotEmpty)
-        ? trimmed
-        : exerciseKey.exerciseId;
-    final sideLabel = _sideLabel(exerciseKey.side);
-    final modeLabel = _modeLabel(exerciseKey.mode);
     final best = exerciseSummary.best;
-    final bestLoad = best.set.load;
-    final isRepsOnly =
-        exerciseKey.mode == WorkoutLoadMode.repsOnly || bestLoad == null;
-    final scopeTag = isAllTime ? 'toàn bộ lịch sử' : 'trong khoảng ngày';
-    final prText = isRepsOnly
-        ? 'PR tự trọng ($scopeTag): ${best.set.reps} lần'
-        : 'PR tải ngoài ($scopeTag): ${bestLoad.decimal} kg × '
-              '${best.set.reps} lần';
-    final volumeText =
-        isRepsOnly || exerciseSummary.externalVolumeHundredths == null
-        ? 'N/A'
-        : '${workoutDecimal(exerciseSummary.externalVolumeHundredths!)} kg·rep';
-
+    final load = best.set.load;
+    final volume = exerciseSummary.externalVolumeHundredths;
+    final value = load == null
+        ? '${best.set.reps} lần'
+        : '${workoutDisplayDecimal(load.decimal)} kg × ${best.set.reps} lần';
+    final theme = Theme.of(context).textTheme;
     return Semantics(
       container: true,
-      child: NouraSurface(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: ExpansionTile(
+        shape: const Border(),
+        tilePadding: EdgeInsets.zero,
+        leading: CircleAvatar(
+          radius: 18,
+          backgroundColor: AppColors.of(context).primary,
+          foregroundColor: AppColors.of(context).onPrimary,
+          child: Icon(Icons.emoji_events_outlined, size: 20),
+        ),
+        title: WorkoutExerciseTitle(
+          exerciseKey.exerciseId,
+          title,
+          style: theme.titleMedium,
+        ),
+        subtitle: Wrap(
+          spacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: AppSpacing.xs),
-            Wrap(
-              spacing: AppSpacing.xs,
-              runSpacing: AppSpacing.xxs,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _GroupingTag(label: 'ID: ${exerciseKey.exerciseId}'),
-                _GroupingTag(label: 'Cơ sở: ${exerciseKey.basisId}'),
-                _GroupingTag(label: sideLabel),
-                _GroupingTag(label: modeLabel),
+                Text(
+                  load == null ? 'Số lần' : 'Mức tạ × số lần',
+                  style: theme.labelLarge,
+                ),
+                Text(
+                  value,
+                  style: theme.labelMedium?.copyWith(
+                    color: AppColors.of(context).fitnessSuccess,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ],
             ),
-            const SizedBox(height: AppSpacing.sm),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.sm,
-                vertical: AppSpacing.xs,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceSelected,
-                borderRadius: BorderRadius.circular(AppRadii.control),
-                border: Border.all(
-                  color: AppColors.fitnessSuccess.withValues(alpha: 0.35),
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(
-                    Icons.emoji_events_outlined,
-                    size: AppSizes.iconMedium,
-                    color: AppColors.fitnessSuccess,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Expanded(
-                    child: Text(
-                      prText,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: AppColors.fitnessSuccess,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              '${exerciseSummary.workingSets} hiệp chính • Khối lượng ngoài: '
-              '$volumeText • Đạt ngày ${_formatWorkoutDate(best.session.date)}',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            Text(_sideLabel(exerciseKey.side), style: theme.bodySmall),
           ],
         ),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        childrenPadding: const EdgeInsets.only(bottom: 12),
+        children: [
+          Text(
+            'Đạt ngày ${_formatWorkoutDate(best.session.date)} • ${_modeLabel(exerciseKey.mode)}',
+            style: theme.bodySmall,
+          ),
+          Text(
+            '${exerciseSummary.workingSets} hiệp chính${volume == null ? '' : ' • ${workoutDisplayDecimal(workoutDecimal(volume))} kg·lần'}',
+            style: theme.bodySmall,
+          ),
+        ],
       ),
-    );
-  }
-}
-
-class _GroupingTag extends StatelessWidget {
-  const _GroupingTag({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.xs,
-        vertical: AppSpacing.xxs,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceInteractive,
-        borderRadius: BorderRadius.circular(AppRadii.small),
-        border: Border.all(color: AppColors.divider),
-      ),
-      child: Text(label, style: Theme.of(context).textTheme.labelSmall),
     );
   }
 }
@@ -615,9 +468,28 @@ class _HistorySessionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dateLabel = _formatWorkoutDate(session.date);
+    final exercises = session.exercises;
+    final titles = {
+      for (final exercise in exercises)
+        (
+          workoutEnglishName(exercise.exerciseId, exercise.displayName),
+          exercise.displayName,
+        ),
+    };
+    final names = [
+      for (final (english, original) in titles)
+        english == null ? original : '$english, $original',
+    ].join(' · ');
+    final primary = [
+      for (final (english, original) in titles) english ?? original,
+    ].join(' · ');
+    final vietnamese = [
+      for (final (english, original) in titles)
+        if (english != null) original,
+    ].join(' · ');
+    final theme = Theme.of(context).textTheme;
     final semanticLabel =
-        'Mở buổi tập đã hoàn thành ngày $dateLabel, mã buổi ${session.id}, '
-        '${session.exercises.length} mục bài tập';
+        'Mở buổi tập đã hoàn thành ngày $dateLabel, ${exercises.length} bài tập. $names';
 
     return Semantics(
       container: true,
@@ -627,16 +499,18 @@ class _HistorySessionTile extends StatelessWidget {
       excludeSemantics: true,
       onTap: enabled ? onOpen : null,
       child: Material(
-        color: enabled ? AppColors.surfacePrimary : AppColors.background,
+        color: enabled
+            ? AppColors.of(context).surfacePrimary
+            : AppColors.of(context).background,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.card),
-          side: const BorderSide(color: AppColors.divider),
+          side: BorderSide(color: AppColors.of(context).divider),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: enabled ? onOpen : null,
-          focusColor: AppColors.focus.withValues(alpha: 0.14),
-          hoverColor: AppColors.surfaceInteractive,
+          focusColor: AppColors.of(context).focus.withValues(alpha: 0.14),
+          hoverColor: AppColors.of(context).surfaceInteractive,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               minWidth: AppSizes.touchTarget,
@@ -647,30 +521,35 @@ class _HistorySessionTile extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  CircleAvatar(
+                    radius: 20,
+                    backgroundColor: AppColors.of(context).surfaceSelected,
+                    foregroundColor: AppColors.of(context).fitnessSuccess,
+                    child: Icon(Icons.check_rounded),
+                  ),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Buổi tập ngày $dateLabel',
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
-                                color: enabled
-                                    ? AppColors.textPrimary
-                                    : AppColors.textDisabled,
-                              ),
+                          '$dateLabel  ·  ${exercises.length} bài',
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
-                        const SizedBox(height: AppSpacing.xxs),
-                        Text(
-                          'Mã buổi: ${session.id} • '
-                          '${session.exercises.length} mục bài tập',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        const SizedBox(height: AppSpacing.xxs),
-                        Text(
-                          'Đã hoàn thành • ${session.timezoneIana}',
-                          style: Theme.of(context).textTheme.labelSmall,
-                        ),
+                        if (primary.isNotEmpty)
+                          Text(
+                            primary,
+                            style: theme.titleSmall,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        if (vietnamese.isNotEmpty)
+                          Text(
+                            vietnamese,
+                            style: theme.bodySmall,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                       ],
                     ),
                   ),
@@ -678,8 +557,8 @@ class _HistorySessionTile extends StatelessWidget {
                   Icon(
                     Icons.chevron_right_rounded,
                     color: enabled
-                        ? AppColors.textSecondary
-                        : AppColors.textDisabled,
+                        ? AppColors.of(context).textSecondary
+                        : AppColors.of(context).textDisabled,
                   ),
                 ],
               ),
@@ -703,6 +582,6 @@ String _sideLabel(WorkoutSide side) => switch (side) {
 };
 
 String _modeLabel(WorkoutLoadMode mode) => switch (mode) {
-  WorkoutLoadMode.externalTotal => 'Tổng tải ngoài',
+  WorkoutLoadMode.externalTotal => 'Mức tạ mỗi lần',
   WorkoutLoadMode.repsOnly => 'Tự trọng — chỉ đếm số lần',
 };

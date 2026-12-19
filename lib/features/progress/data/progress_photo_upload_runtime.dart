@@ -24,6 +24,7 @@ final class ProgressPhotoUploadRuntime {
     required SupabaseConfig config,
     required SupabaseClient client,
     required SupabaseProgressSessionSource source,
+    Future<bool> Function(ProgressSessionScope)? noPendingDelete,
   }) {
     final gateway = ProgressDirectPhotoGateway(
       policy: policy,
@@ -46,6 +47,7 @@ final class ProgressPhotoUploadRuntime {
         journal: journal,
         currentScope: () => source.scope,
         newPhotoId: newProgressUuid,
+        noPendingDelete: noPendingDelete,
       ),
     );
   }
@@ -136,6 +138,22 @@ final class ProgressPhotoUploadRuntime {
       original: original,
     ),
   );
+  Future<ProgressPhotoUploadResult> continueFirstUpload(
+    ProgressPhotoReservation proof, {
+    required Uint8List jpeg,
+    required bool userConfirmed,
+    required bool Function() isCurrent,
+    required Future<ProgressCalendar?> Function() readCalendar,
+  }) => _track(
+    () => _flow.continueFirstUpload(
+      proof,
+      jpeg: jpeg,
+      userConfirmed: userConfirmed,
+      isCurrent: isCurrent,
+      readCalendar: readCalendar,
+    ),
+  );
+
   Future<ProgressPhotoUploadResult?> reconcile(
     ProgressSessionScope scope, {
     required bool userConfirmed,

@@ -9,6 +9,7 @@ import 'package:noura/features/workout/application/workout_host_providers.dart';
 import 'package:noura/features/workout/application/workout_session_controller.dart';
 import 'package:noura/features/workout/data/sqlite_workout_command_store.dart';
 import 'package:noura/features/workout/data/supabase_workout_read_gateway.dart';
+import 'package:noura/features/workout/data/supabase_workout_host_context_loader.dart';
 import 'package:noura/features/workout/data/supabase_workout_timezone_gateway.dart';
 import 'package:noura/features/workout/presentation/widgets/workout_session_editor_panel.dart';
 import 'package:noura/features/workout/presentation/widgets/workout_workspace_view.dart';
@@ -179,6 +180,19 @@ void main() {
         isA<SqliteWorkoutCommandStore>(),
       );
       expect(container.read(workoutHostContextLoaderProvider), isNotNull);
+      final context =
+          container.read(workoutHostContextLoaderProvider)
+              as SupabaseWorkoutHostContextLoader;
+      final timezone =
+          container.read(workoutTimezoneGatewayProvider)
+              as SupabaseWorkoutTimezoneGateway;
+      expect(context.readTimeout, const Duration(seconds: 10));
+      expect(context.requestTimeout, const Duration(seconds: 5));
+      expect(timezone.readTimeout, const Duration(seconds: 10));
+      expect(timezone.requestTimeout, const Duration(seconds: 5));
+      expect(hostKeep.read()!.timeout, const Duration(seconds: 15));
+      expect(hostKeep.read()!.contextTimeout, const Duration(seconds: 25));
+      expect(hostKeep.read()!.restoreTimeout, const Duration(seconds: 20));
       expect(keep.read()!.state.editor.phase, WorkoutSessionPhase.locked);
       hostKeep.close();
       keep.close();
@@ -213,12 +227,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester
-            .widget<NouraPrimaryButton>(
+            .widget<NouraOutlinedButton>(
               find.byKey(WorkoutSessionEditorPanel.completeSessionButtonKey),
             )
             .onPressed,
         isNull,
       );
+      final more = find.byKey(WorkoutSessionEditorPanel.moreActionsKey);
+      await tester.ensureVisible(more);
+      await tester.tap(more);
+      await tester.pumpAndSettle();
       expect(
         tester
             .widget<NouraOutlinedButton>(

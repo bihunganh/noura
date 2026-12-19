@@ -83,7 +83,7 @@ void main() {
   ) async {
     const config = SupabaseConfig(url: '', publishableKey: '');
     await tester.pumpWidget(const ConfigurationRequiredPage(config: config));
-    expect(find.text('Supabase configuration required'), findsOneWidget);
+    expect(find.text('Chưa thể mở ứng dụng'), findsOneWidget);
     expect(find.byType(Scaffold), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

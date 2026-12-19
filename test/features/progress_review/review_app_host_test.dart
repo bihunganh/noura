@@ -178,9 +178,9 @@ class AppFixture {
   }
 }
 
-class _Seed extends ChangeNotifier
+class ReviewSeed extends ChangeNotifier
     implements ProgressHostSessionSource, ProgressReadGateway {
-  _Seed(this.fixture);
+  ReviewSeed(this.fixture);
   final AppFixture fixture;
   @override
   ProgressSessionScope get scope => fixture.scope;
@@ -296,18 +296,23 @@ void main() {
             ),
           ),
         );
-        await tester.scrollUntilVisible(find.text('Chỉ số và ảnh'), 300);
+        await tester.scrollUntilVisible(find.text('Số đo và ảnh'), 300);
         await tester.drag(find.byType(ListView), const Offset(0, -900));
         await tester.pumpAndSettle();
-        expect(find.text('2026-12-03 • Chưa có số đo'), findsOneWidget);
-        expect(
-          find.text('2026-12-01 • Chưa có số đo'),
-          i == 5 ? findsOneWidget : findsNothing,
+        Finder missingOn(String date) => find.byWidgetPredicate(
+          (widget) =>
+              widget is Column &&
+              widget.children.whereType<Text>().any((t) => t.data == date) &&
+              widget.children.whereType<Text>().any(
+                (t) => t.data == 'Chưa có số đo',
+              ),
         );
+        expect(missingOn('03/12/2026'), findsOneWidget);
+        expect(missingOn('01/12/2026'), i == 5 ? findsOneWidget : findsNothing);
         expect(
           find.text(
             i == 3
-                ? '1 ảnh sẵn sàng ngày 2026-12-01'
+                ? '1 ảnh sẵn sàng ngày 01/12/2026'
                 : 'Chưa có ảnh sẵn sàng trong khoảng này.',
           ),
           findsOneWidget,
@@ -356,6 +361,11 @@ void main() {
     ).read(reviewAppHostProvider)!;
     expect(host.gateway, isNull);
     Future<void> choose(DateTime end) async {
+      if (button.evaluate().isEmpty) {
+        await tester.tap(find.text('Đổi thời gian'));
+        await tester.pumpAndSettle();
+      }
+      await tester.ensureVisible(button);
       await tester.tap(button);
       await tester.pumpAndSettle();
       final dialog = tester.element(find.byType(DateRangePickerDialog));
@@ -370,23 +380,90 @@ void main() {
     expect(first.selection.phase, isNull);
     expect(first.selection.selectedDays, 1);
     expect(host.controller.progress.status, ReviewStatus.unavailable);
-    expect(
-      find.textContaining('2026-11-01 → 2026-11-01 • 1 ngày'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('Tổng kcal'), findsNothing);
-    await tester.tap(find.text('Tải lại tổng kết'));
+    expect(find.textContaining('01/11/2026 · 1 ngày'), findsOneWidget);
+    expect(find.textContaining('Tổng năng lượng'), findsNothing);
+    await tester.ensureVisible(find.byTooltip('Tải lại tổng kết'));
+    await tester.tap(find.byTooltip('Tải lại tổng kết'));
     await tester.pumpAndSettle();
     expect(host.controller.currentRequest, isNot(same(first)));
     await choose(DateTime(2026, 12, 2));
     expect(host.controller.selection!.selectedDays, 32);
     expect(host.controller.nutrition.status, ReviewStatus.unavailable);
-    expect(find.textContaining('tối đa 31 ngày'), findsOneWidget);
-    expect(find.textContaining('2026-11-01 → 2026-11-01'), findsNothing);
+    const limit = 'Để xem dinh dưỡng, hãy chọn tối đa 31 ngày.';
+    await tester.ensureVisible(find.text(limit, skipOffstage: false));
+    await tester.pumpAndSettle();
+    expect(find.text(limit).hitTestable(), findsOneWidget);
+    expect(find.textContaining('01/11/2026 · 1 ngày'), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets(
+    'Phase details open Review with the exact phase and no second selection',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final f = AppFixture(0), seed = ReviewSeed(f);
+      addTearDown(seed.dispose);
+      addTearDown(f.host.dispose);
+      final auth = FakeAuthenticationGateway(
+        session: AuthUserSession(userId: f.owner),
+        onboardingComplete: true,
+      );
+      addTearDown(auth.dispose);
+      final router = createAppRouter(
+        initialLocation: AppRoutes.progressPath,
+        readAuth: () => AuthViewState(
+          session: AuthSessionState(
+            status: AuthStatus.signedInComplete,
+            userId: f.owner,
+          ),
+        ),
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            authenticationGatewayProvider.overrideWithValue(auth),
+            onboardingPersistenceGatewayProvider.overrideWithValue(
+              FakeOnboardingPersistenceGateway(),
+            ),
+            progressHostSessionSourceProvider.overrideWithValue(seed),
+            progressReadGatewayProvider.overrideWithValue(seed),
+            reviewAppHostProvider.overrideWithValue(f.host),
+          ],
+          child: NouraApp(router: router),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      Future<void> tap(Finder finder) async {
+        await tester.ensureVisible(finder);
+        await tester.pumpAndSettle();
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      await tap(find.byKey(const Key('progress-tab-phases')));
+      await tap(find.text('Xem chi tiết'));
+      expect(
+        find.text('Bạn chưa có số đo trong giai đoạn này.'),
+        findsOneWidget,
+      );
+      await tap(find.byKey(const Key('progress-phase-review')));
+      final selected = f.host.controller.selection;
+      expect(selected?.phase?.id, f.source.selection.phase!.id);
+      expect(selected?.phase?.version, f.source.selection.phase!.version);
+      expect(selected?.range.key, f.source.selection.range.key);
+      expect(f.reads, 1);
+      expect(find.byTooltip('Tải lại tổng kết'), findsOneWidget);
+      expect(find.text('Hỏi về giai đoạn này'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
   testWidgets(
     'Progress → Review → C11 phase, independent domains and raw session lock',
     (tester) async {
@@ -394,7 +471,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      final f = AppFixture(0), seed = _Seed(f);
+      final f = AppFixture(0), seed = ReviewSeed(f);
       final auth = FakeAuthenticationGateway(
         session: AuthUserSession(userId: f.owner),
         onboardingComplete: true,
@@ -436,19 +513,29 @@ void main() {
       await tester.tap(find.text('Đợt tập tháng 12').last);
       await tester.pumpAndSettle();
       expect(f.reads, 1);
-      expect(find.text('Tải lại tổng kết'), findsOneWidget);
+      expect(find.byTooltip('Tải lại tổng kết'), findsOneWidget);
       expect(
         find.textContaining('Không tải được dữ liệu đầy đủ'),
         findsWidgets,
       );
-      await tester.drag(find.byType(ListView).last, const Offset(0, -450));
+      await tester.scrollUntilVisible(
+        find.textContaining('69,50 kg'),
+        180,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView).last,
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       await tester.pumpAndSettle();
-      expect(find.textContaining('69.50 kg'), findsOneWidget);
-      await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+      expect(find.textContaining('69,50 kg'), findsOneWidget);
+      await tester.ensureVisible(find.widgetWithText(FilterChip, '03/12/2026'));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilterChip, '2026-12-03'));
+      await tester.tap(find.widgetWithText(FilterChip, '03/12/2026'));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilterChip, '2026-12-01'));
+      await tester.ensureVisible(find.widgetWithText(FilterChip, '01/12/2026'));
+      await tester.tap(find.widgetWithText(FilterChip, '01/12/2026'));
       await tester.pumpAndSettle();
       final compare = find.text('So sánh hai mốc đã chọn');
       await tester.ensureVisible(compare);
@@ -456,15 +543,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(f.reads, 2);
       expect(
-        find.textContaining('Hai ảnh đã chọn • 2026-12-01 và 2026-12-03'),
+        find.textContaining('Hai ảnh đã chọn • 01/12/2026 và 03/12/2026'),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
       auth.emit(null);
       await tester.pumpAndSettle();
-      expect(find.textContaining('69.50 kg'), findsNothing);
+      expect(find.textContaining('69,50 kg'), findsNothing);
       expect(find.textContaining('Hai ảnh đã chọn'), findsNothing);
-      expect(find.text('Tải lại tổng kết'), findsNothing);
+      expect(find.byTooltip('Tải lại tổng kết'), findsNothing);
       await tester.pumpWidget(const SizedBox());
       seed.dispose();
     },

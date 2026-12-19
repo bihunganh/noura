@@ -646,7 +646,10 @@ void main() {
     await bridge.select(mock(0).selection);
     await tester.pump();
     expect(find.text('Ngày có log: 2/3 ngày'), findsOneWidget);
-    expect(find.text('Adherence: tạm chưa tính'), findsOneWidget);
+    expect(
+      find.text('Bám mục tiêu: chưa đọc được lịch sử mục tiêu.'),
+      findsOneWidget,
+    );
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

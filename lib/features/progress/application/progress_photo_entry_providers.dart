@@ -9,12 +9,13 @@ import '../data/progress_normalized_photo_picker.dart';
 import '../data/progress_photo_upload_runtime.dart';
 import 'progress_host_providers.dart';
 import 'progress_photo_entry_controller.dart';
+import 'progress_photo_deletion_providers.dart';
 import 'progress_submission_providers.dart';
 import 'progress_runtime_policy.dart';
 
 final progressPhotoUploadRuntimeProvider =
     Provider.autoDispose<ProgressPhotoUploadRuntime?>((ref) {
-      if (!ref.watch(progressRuntimePolicyProvider).writes ||
+      if (!ref.watch(progressPhotoPolicyProvider).writes ||
           kIsWeb ||
           defaultTargetPlatform != TargetPlatform.android) {
         return null;
@@ -22,14 +23,20 @@ final progressPhotoUploadRuntimeProvider =
       final config = ref.watch(progressRuntimeConfigProvider);
       if (config == null ||
           !ref
-              .watch(progressRuntimePolicyProvider)
+              .watch(progressPhotoPolicyProvider)
               .allowsWritesTo(config.normalizedUrl)) {
         return null;
       }
       final source = ref.watch(progressSdkSessionSourceProvider);
       if (source == null) return null;
+      final deletion = ref.watch(progressPhotoPolicyProvider).privatePhotosOnly
+          ? ref.watch(progressPhotoDeleteRuntimeProvider)
+          : null;
       final runtime = ProgressPhotoUploadRuntime.fromDirectSdk(
-        policy: ref.watch(progressRuntimePolicyProvider),
+        noPendingDelete: deletion == null
+            ? null
+            : (scope) async => await deletion.pendingIntent(scope) == null,
+        policy: ref.watch(progressPhotoPolicyProvider),
         config: config,
         client: ref.watch(supabaseClientProvider),
         source: source,
@@ -43,11 +50,11 @@ final progressPhotoEntryControllerProvider =
     Provider.autoDispose<ProgressPhotoEntryController>((ref) {
       final runtime = ref.watch(progressPhotoUploadRuntimeProvider);
       final normalizer = NativeProgressJpegNormalizer(
-        policy: ref.watch(progressRuntimePolicyProvider),
+        policy: ref.watch(progressPhotoPolicyProvider),
       );
       final picker = NormalizedProgressPhotoPicker(
         source: NativeProgressPhotoPicker(
-          policy: ref.watch(progressRuntimePolicyProvider),
+          policy: ref.watch(progressPhotoPolicyProvider),
         ),
         normalize: normalizer.normalize,
         cancelNormalize: normalizer.cancel,
@@ -57,7 +64,7 @@ final progressPhotoEntryControllerProvider =
           ? null
           : ref.watch(progressSdkSessionSourceProvider);
       final controller = ProgressPhotoEntryController(
-        policy: ref.watch(progressRuntimePolicyProvider),
+        policy: ref.watch(progressPhotoPolicyProvider),
         progress: ref.watch(progressControllerProvider),
         picker: picker,
         upload: runtime == null

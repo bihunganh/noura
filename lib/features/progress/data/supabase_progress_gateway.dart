@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/config/m6_dev_build.dart';
 import '../../../core/config/supabase_config.dart';
 import '../../workout/application/workout_session_controller.dart'
     show WorkoutIdentity;
@@ -161,7 +162,14 @@ final class SupabaseProgressGateway
   }) : backend = _endpoint(config, false),
        _key = config.normalizedPublishableKey,
        _clock = clock ?? _now,
-       _waitForIssue = policy.waitsForIssuedTime,
+       _waitForIssue =
+           policy.waitsForIssuedTime ||
+           (m6DevBuild &&
+               !kIsWeb &&
+               defaultTargetPlatform == TargetPlatform.android &&
+               config.normalizedUrl == progressMediaOrigin &&
+               const bool.fromEnvironment('NOURA_REVIEW_FULL_READ_V1') &&
+               const bool.fromEnvironment('NOURA_M5_WAIT_FOR_ISSUE')),
        _issueWait = _naturalWait,
        _testMutations = false;
 
@@ -194,6 +202,11 @@ final class SupabaseProgressGateway
   static DateTime _now() => DateTime.now().toUtc();
   static Future<void> _naturalWait(Duration duration) =>
       Future<void>.delayed(duration);
+  // The integrated DEV host can wait once on the same verified response.
+  // This never changes permissions, server timestamps or the expiry check.
+  @visibleForTesting
+  bool get naturalWaitEnabled => _waitForIssue;
+
   static const maxNaturalIssueWait = Duration(seconds: 2);
   @override
   final String backend;
@@ -238,7 +251,10 @@ final class SupabaseProgressGateway
     }
   }
 
-  void _writeGate(ProgressSessionScope scope) {
+  void _writeGate(ProgressSessionScope scope, ProgressCommand command) {
+    if (!policy.allowsCommand(command.operation, command.data)) {
+      throw const ProgressSdkFailure();
+    }
     if ((!policy.allowsWritesTo(backend) ||
             !policy.allowsMutationOwner(scope.ownerId)) &&
         !_testMutations) {
@@ -480,7 +496,7 @@ final class SupabaseProgressGateway
     ProgressCommand command,
   ) async {
     try {
-      _writeGate(scope);
+      _writeGate(scope, command);
       final lease = source._capture(scope), watch = Stopwatch()..start();
       final body = await _rpc(
         scope,
@@ -556,7 +572,7 @@ final class SupabaseProgressGateway
     ProgressCommand command,
     ProgressServerPreview preview,
   ) {
-    _writeGate(scope);
+    _writeGate(scope, command);
     final binding = _previews[preview], now = _clock().toUtc();
     if (binding == null ||
         binding.invalid ||
@@ -610,6 +626,7 @@ final class SupabaseProgressGateway
     ProgressCommand command,
   ) async {
     try {
+      if (policy.assistantWeightOnly) _writeGate(scope, command);
       final lease = source._capture(scope);
       return _result(
         await _rpc(scope, lease, 'lookup', _params(command), command: command),

@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'package:noura/features/workout/application/workout_personal.dart';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/foundation.dart';
+import 'package:noura/features/workout/data/supabase_workout_timezone_gateway.dart';
 import 'package:noura/features/workout/data/supabase_workout_host_controller.dart';
 import 'package:noura/core/config/supabase_config.dart';
 import 'package:noura/features/workout/application/workout_session_controller.dart';
@@ -108,11 +110,14 @@ void main() {
     publishableKey: publicKey,
   );
   SupabaseWorkoutHostContextLoader loader({
+    bool personal = false,
     WorkoutTimezoneBindingLoader? zone,
     WorkoutDate Function(String)? today,
     Duration timeout = const Duration(seconds: 5),
+    Duration? readTimeout,
   }) => SupabaseWorkoutHostContextLoader.forTesting(
     config: config(),
+    personalEnabled: personal,
     timezoneForLease:
         zone ??
         (lease) async => WorkoutTimezoneBinding(
@@ -126,6 +131,7 @@ void main() {
           return WorkoutDate.parse('2026-12-04');
         },
     requestTimeout: timeout,
+    readTimeout: readTimeout,
   );
   WorkoutSessionLease lease() => source.capture(source.identity!);
   final failure = throwsA(isA<WorkoutContextReadFailure>());
@@ -158,19 +164,170 @@ void main() {
   });
 
   test(
+    'only missing preferences require setup, not connection failures',
+    () async {
+      for (final reason in WorkoutTimezoneFailureReason.values) {
+        final reader = loader(
+          zone: (_) async => throw WorkoutTimezoneFailure(reason),
+        );
+        await expectLater(
+          reader.loadInitial(lease()),
+          reason == WorkoutTimezoneFailureReason.notConfigured
+              ? throwsA(isA<WorkoutTimezoneRequired>())
+              : failure,
+        );
+      }
+      expect(requests, isEmpty);
+    },
+  );
+
+  test(
+    'Only simultaneous startup loads share reads, never manual refresh',
+    () async {
+      final reader = loader();
+      final first = reader.loadInitial(lease());
+      final second = reader.loadInitial(lease());
+      final refresh = reader.load(lease());
+      final results = await Future.wait([first, second, refresh]);
+      expect(results[0], same(results[1]));
+      expect(results[0], isNot(same(results[2])));
+      expect(requests, hasLength(6));
+      await reader.loadInitial(lease());
+      expect(requests, hasLength(9));
+    },
+  );
+
+  test(
+    'Switching owners while starting discards both original reads',
+    () async {
+      final gate = Completer<void>();
+      final reader = loader(
+        zone: (active) async {
+          await gate.future;
+          return WorkoutTimezoneBinding(
+            identity: active.identity,
+            timezoneIana: 'Asia/Ho_Chi_Minh',
+          );
+        },
+      );
+      final old = [
+        for (var i = 0; i < 2; i++)
+          expectLater(reader.loadInitial(lease()), failure),
+      ];
+      await install(user: otherOwner, sid: sdk.sidB);
+      profileRow = profile(id: otherOwner);
+      final next = reader.loadInitial(lease());
+      gate.complete();
+      await Future.wait(old);
+      expect((await next).profileOwnerId, otherOwner);
+      expect(requests, hasLength(3));
+    },
+  );
+
+  const privateId = 'noura-personal-11111111-1111-4111-8111-111111111111';
+  final personal = WorkoutPersonalRequest(
+    name: '  Đẩy thử  ',
+    muscle: 'Ngực',
+    basis: 'barbell-total-kg-v1',
+  );
+  Map<String, Object?> privateRow(String user) => {
+    ...basis(exerciseId: privateId, id: personal.basis),
+    'basis_label': 'Tổng thanh đòn và bánh tạ (kg)',
+    'exercise': {
+      'id': privateId,
+      'display_name': personal.name,
+      'catalog_version': 'noura-personal-v1.Ngực',
+      'retired': false,
+      'personal_owner': user,
+    },
+  };
+
+  test(
+    'personal catalog requires enabled client and exact profile owner',
+    () async {
+      catalogRows = [privateRow(owner)];
+      await expectLater(loader().createPersonal(lease(), personal), failure);
+      expect(requests, isEmpty);
+      expect((await loader().load(lease())).catalog, isEmpty);
+      final enabled = loader(personal: true);
+      final loaded = await enabled.load(lease());
+      expect(personal.matches(loaded.catalog.single), isTrue);
+      expect(
+        requests[4].uri.queryParameters['select'],
+        contains('personal_owner'),
+      );
+      catalogRows = [privateRow(otherOwner)];
+      await expectLater(enabled.load(lease()), failure);
+      catalogRows = [
+        privateRow(owner)..['allowed_sides'] = ['left'],
+      ];
+      await expectLater(enabled.load(lease()), failure);
+    },
+  );
+
+  test(
+    'one scoped create RPC without owner parameter, drops late account A response',
+    () async {
+      final captured = lease();
+      final sent = Completer<String>();
+      final release = Completer<void>();
+      respond = (request) async {
+        sent.complete(await utf8.decoder.bind(request).join());
+        await release.future;
+        await reply(request, privateId);
+      };
+      final result = loader(personal: true).createPersonal(captured, personal);
+      final check = expectLater(result, failure);
+      final body = await sent.future;
+      await install(user: otherOwner, sid: sdk.sidB);
+      release.complete();
+      await check;
+      expect(requests.single.method, 'POST');
+      expect(
+        requests.single.uri.path,
+        '/rest/v1/rpc/m6_create_workout_exercise',
+      );
+      expect(jsonDecode(body), {
+        'p_name': 'Đẩy thử',
+        'p_group': 'Ngực',
+        'p_basis': personal.basis,
+      });
+    },
+  );
+
+  test(
     'binding budget covers sequential preference and calendar reads',
     () async {
-      final loaded = await loader(
-        timeout: const Duration(milliseconds: 200),
+      // Observe the actual binding deadline. A busy host can delay timers
+      // and local HTTP, so elapsed wall time cannot prove which budget ran.
+      const request = Duration(milliseconds: 200);
+      const read = Duration(seconds: 5);
+      final bindingTimers = <Duration>[];
+      var binding = false;
+      final adapter = loader(
+        timeout: request,
+        readTimeout: read,
         zone: (captured) async {
+          binding = true;
           await Future<void>.delayed(const Duration(milliseconds: 120));
           await Future<void>.delayed(const Duration(milliseconds: 120));
+          binding = false;
           return WorkoutTimezoneBinding(
             identity: captured.identity,
             timezoneIana: 'Asia/Ho_Chi_Minh',
           );
         },
-      ).load(lease());
+      );
+      final loaded = await runZoned(
+        () => adapter.load(lease()),
+        zoneSpecification: ZoneSpecification(
+          createTimer: (self, parent, zone, duration, callback) {
+            if (binding) bindingTimers.add(duration);
+            return parent.createTimer(zone, duration, callback);
+          },
+        ),
+      );
+      expect(bindingTimers, contains(read + request * 2));
       expect(loaded.profileOwnerId, owner);
     },
   );
@@ -511,6 +668,36 @@ void main() {
     release.complete();
     await finished.future;
   });
+
+  test(
+    'Slow cold profile fits the read budget, personal create keeps its shorter limit',
+    () async {
+      final adapter = loader(
+        personal: true,
+        timeout: const Duration(milliseconds: 200),
+        readTimeout: const Duration(seconds: 3),
+      );
+      respond = (r) async {
+        if (requests.length == 1 || r.method == 'POST') {
+          await Future<void>.delayed(const Duration(milliseconds: 400));
+        }
+        if (r.method == 'POST') {
+          try {
+            await reply(r, privateId);
+          } catch (_) {
+            /* timed out */
+          }
+        } else {
+          await normal(r);
+        }
+      };
+      final loaded = await adapter.load(lease());
+      expect(loaded.catalog.single.exerciseId, 'bench');
+      expect(profileCalls, 2);
+      await expectLater(adapter.createPersonal(lease(), personal), failure);
+      expect(requests.map((r) => r.method), ['GET', 'GET', 'GET', 'POST']);
+    },
+  );
 
   test(
     'real REST adapter can unlock host only after complete protected context read',

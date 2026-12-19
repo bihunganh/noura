@@ -130,7 +130,7 @@ void main() {
       );
       await press(tester, ProgressPendingRecoverySection.reviewKey);
       expect(find.text('Lưu chỉ số ngày'), findsOneWidget);
-      expect(find.textContaining('2026-12-06 · 70.00 kg'), findsOneWidget);
+      expect(find.textContaining('06/12/2026 · 70,00 kg'), findsOneWidget);
       expect(gateway.executes, 0);
       expect(store.row, isNotNull);
       await press(tester, ProgressPendingRecoverySection.cancelKey);

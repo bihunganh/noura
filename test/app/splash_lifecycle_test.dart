@@ -43,7 +43,7 @@ void main() {
       find.byKey(const ValueKey(NouraMascotAssets.mainHero)),
       findsOneWidget,
     );
-    expect(find.text('Welcome to NOURA'), findsNothing);
+    expect(find.text('Chào bạn đến với NOURA'), findsNothing);
   });
 
   testWidgets('early readiness cannot bypass the 800 ms minimum', (
@@ -54,14 +54,14 @@ void main() {
 
     await tester.pump(const Duration(milliseconds: 799));
     expect(find.byKey(const Key('splash-brand')), findsOneWidget);
-    expect(find.text('Welcome to NOURA'), findsNothing);
+    expect(find.text('Chào bạn đến với NOURA'), findsNothing);
 
     await tester.pump(const Duration(milliseconds: 1));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to NOURA'), findsOneWidget);
+    expect(find.text('Chào bạn đến với NOURA'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 2));
-    expect(find.text('Welcome to NOURA'), findsOneWidget);
+    expect(find.text('Chào bạn đến với NOURA'), findsOneWidget);
   });
 
   testWidgets(
@@ -100,14 +100,11 @@ void main() {
     await pumpApp(tester, gateway);
 
     await tester.pump(const Duration(milliseconds: 799));
-    expect(find.text('What should your nutrition plan support?'), findsNothing);
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsNothing);
 
     await tester.pump(const Duration(milliseconds: 1));
     await tester.pumpAndSettle();
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
   });
 
   testWidgets('disposing before the minimum cancels the splash timer', (

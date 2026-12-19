@@ -266,7 +266,6 @@ final class _PrivateSdkHttp extends http.BaseClient {
     }
     if (response.isRedirect ||
         response.headers.containsKey('location') ||
-        response.headers.containsKey('set-cookie') ||
         response.headers.containsKey('content-encoding') &&
             response.headers['content-encoding'] != 'identity') {
       await response.stream.listen((_) {}).cancel();
@@ -286,7 +285,10 @@ final class _PrivateSdkHttp extends http.BaseClient {
     return http.StreamedResponse(
       stream,
       response.statusCode,
-      headers: response.headers,
+      // Like the C11 transport, discard server cookies at the HTTP boundary.
+      // A successful reservation must not be mistaken for a lost response.
+      headers: Map<String, String>.of(response.headers)
+        ..removeWhere((name, _) => name.toLowerCase() == 'set-cookie'),
       reasonPhrase: response.reasonPhrase,
       request: outbound,
       contentLength: response.contentLength,

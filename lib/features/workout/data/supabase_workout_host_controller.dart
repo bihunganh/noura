@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../auth/domain/auth_models.dart';
+import '../application/workout_personal.dart';
 import '../application/workout_catalog_option.dart';
 import '../application/workout_session_controller.dart';
 import '../application/workout_workspace_controller.dart';
@@ -10,7 +11,12 @@ import '../domain/workout.dart';
 import 'supabase_workout_session_source.dart';
 import 'workout_load_trace.dart';
 
-enum WorkoutHostPhase { locked, loading, ready, unavailable }
+enum WorkoutHostPhase { locked, loading, ready, needsTimezone, unavailable }
+
+/// Only issued for a verified response with no account preference.
+final class WorkoutTimezoneRequired implements Exception {
+  const WorkoutTimezoneRequired();
+}
 
 /// Result of a fresh, authenticated profile/catalog read for this exact lease.
 /// The production loader must check the lease before dispatch/after response and
@@ -34,6 +40,18 @@ final class WorkoutHostContext {
   final Map<WorkoutExerciseKey, String> exerciseLabels;
 }
 
+abstract interface class WorkoutPersonalWriter {
+  Future<String> createPersonal(
+    WorkoutSessionLease lease,
+    WorkoutPersonalRequest request,
+  );
+}
+
+abstract interface class WorkoutStartupLoader
+    implements WorkoutHostContextLoader {
+  Future<WorkoutHostContext> loadInitial(WorkoutSessionLease lease);
+}
+
 abstract interface class WorkoutHostContextLoader {
   Future<WorkoutHostContext> load(WorkoutSessionLease lease);
 }
@@ -49,7 +67,12 @@ final class SupabaseWorkoutHostController extends ChangeNotifier {
     required this.loader,
     required WorkoutDate Function(String timezoneIana) todayForTimezone,
     this.timeout = const Duration(seconds: 15),
-  }) : _today = todayForTimezone {
+    Duration? contextTimeout,
+    Duration? restoreTimeout,
+    this.trace = const WorkoutLoadTrace(),
+  }) : contextTimeout = contextTimeout ?? timeout,
+       restoreTimeout = restoreTimeout ?? timeout,
+       _today = todayForTimezone {
     source.addListener(_reconcile);
     auth.addListener(_reconcile);
     _reconcile();
@@ -61,12 +84,20 @@ final class SupabaseWorkoutHostController extends ChangeNotifier {
   final WorkoutHostContextLoader? loader;
   final WorkoutDate Function(String) _today;
   final Duration timeout;
+  final Duration contextTimeout;
+  final Duration restoreTimeout;
+  final WorkoutLoadTrace trace;
   static const _lockedAuth = AuthSessionState(status: AuthStatus.signedOut);
   bool _disposed = false;
   int _epoch = 0;
   WorkoutIdentity? _requestedIdentity;
   WorkoutHostPhase _phase = WorkoutHostPhase.locked;
   WorkoutHostContext? _context;
+  // Session-local only. Closing the form must not unlock another create while
+  // the result of the first one is unknown.
+  final _pendingPersonal =
+      <String, ({WorkoutPersonalRequest request, String? id})>{};
+  Object? _personalOperation;
   WorkoutHostPhase get phase => _phase;
   WorkoutHostContext? get context => _context;
 
@@ -83,6 +114,10 @@ final class SupabaseWorkoutHostController extends ChangeNotifier {
 
   void _publish(WorkoutHostPhase phase, [WorkoutHostContext? context]) {
     if (_disposed) return;
+    if (phase != WorkoutHostPhase.ready) {
+      _pendingPersonal.clear();
+      _personalOperation = null;
+    }
     _phase = phase;
     _context = context;
     notifyListeners();
@@ -152,28 +187,43 @@ final class SupabaseWorkoutHostController extends ChangeNotifier {
         throw StateError('Workout context loader unavailable.');
       }
       final lease = source.capture(identity);
-      final loaded = await contextLoader.load(lease).timeout(timeout);
+      final loaded = await trace.run(
+        WorkoutLoadStep.totalContext,
+        () =>
+            (contextLoader is WorkoutStartupLoader
+                    ? contextLoader.loadInitial(lease)
+                    : contextLoader.load(lease))
+                .timeout(contextTimeout),
+      );
       if (!_current(epoch, identity)) return;
       if (!lease.isCurrent) throw StateError('Workout context lease expired.');
       _validate(loaded, identity);
       if (!_current(epoch, identity)) return;
-      await const WorkoutLoadTrace().run(
+      await trace.run(
         WorkoutLoadStep.workspaceRestore,
-        () => workspace.bindAuth(auth.value, identity).timeout(timeout),
+        () => workspace.bindAuth(auth.value, identity).timeout(restoreTimeout),
       );
       if (!_current(epoch, identity)) return;
       if (!lease.isCurrent) throw StateError('Workout context lease expired.');
       _publish(WorkoutHostPhase.ready, loaded);
-    } catch (_) {
+    } catch (error) {
       if (!_current(epoch, identity)) return;
       unawaited(workspace.bindAuth(_lockedAuth, null));
-      _publish(WorkoutHostPhase.unavailable);
+      _publish(
+        error is WorkoutTimezoneRequired
+            ? WorkoutHostPhase.needsTimezone
+            : WorkoutHostPhase.unavailable,
+      );
     }
   }
 
   /// Only a failed/absent load can retry; never discard a ready unsaved editor.
   void retry() {
-    if (_disposed || _phase != WorkoutHostPhase.unavailable) return;
+    if (_disposed ||
+        (_phase != WorkoutHostPhase.unavailable &&
+            _phase != WorkoutHostPhase.needsTimezone)) {
+      return;
+    }
     final identity = _eligible;
     if (identity != null) _start(identity);
   }
@@ -205,6 +255,92 @@ final class SupabaseWorkoutHostController extends ChangeNotifier {
     return (date: today, timezoneIana: zone);
   }
 
+  /// Reads the newly approved row back under the same lease. The RPC response
+  /// alone cannot make an entry selectable. Never rebind or clear an open draft.
+  Future<String> createPersonal(WorkoutPersonalRequest request) =>
+      _resolvePersonal(request, readOnly: false);
+
+  Future<String> checkPersonal(WorkoutPersonalRequest request) =>
+      _resolvePersonal(request, readOnly: true);
+
+  Future<String> _resolvePersonal(
+    WorkoutPersonalRequest request, {
+    required bool readOnly,
+  }) async {
+    final previous = _context;
+    final identity = _eligible;
+    final epoch = _epoch;
+    final currentLoader = loader;
+    final draftId = workspace.state.editor.draft?.id;
+    if (identity == null ||
+        previous == null ||
+        !identical(previous.identity, identity) ||
+        currentLoader == null ||
+        currentLoader is! WorkoutPersonalWriter) {
+      throw StateError('Workout context unavailable.');
+    }
+    bool active() =>
+        _current(epoch, identity) &&
+        identical(_context, previous) &&
+        _phase == WorkoutHostPhase.ready &&
+        workspace.state.canNavigate &&
+        workspace.state.tab == WorkoutWorkspaceTab.editor &&
+        draftId != null &&
+        workspace.state.editor.draft?.id == draftId;
+    if (!active() || _personalOperation != null) {
+      throw StateError('Workout session unavailable.');
+    }
+    final lease = source.capture(identity);
+    final key = request.name.toLowerCase();
+    final pending = _pendingPersonal[key];
+    if (pending != null &&
+        (pending.request.name != request.name ||
+            pending.request.muscle != request.muscle ||
+            pending.request.basis != request.basis)) {
+      throw StateError('Different pending exercise.');
+    }
+    final operation = Object();
+    _personalOperation = operation;
+    bool current() =>
+        active() && lease.isCurrent && identical(_personalOperation, operation);
+    try {
+      String? id = pending?.id;
+      // The loaded catalog also covers an app restart after the original save.
+      final alreadyKnown = previous.catalog.any(request.matches);
+      if (!readOnly && pending == null && !alreadyKnown) {
+        if (!current()) throw StateError('Workout account changed.');
+        _pendingPersonal[key] = (request: request, id: null);
+        try {
+          id = await (currentLoader as WorkoutPersonalWriter)
+              .createPersonal(lease, request)
+              .timeout(timeout);
+        } catch (_) {
+          // An unacknowledged RPC can already be committed. Only read below.
+        }
+        if (!current()) throw StateError('Workout account changed.');
+        _pendingPersonal[key] = (request: request, id: id);
+      }
+      if (!current()) throw StateError('Workout account changed.');
+      final loaded = await currentLoader.load(lease).timeout(contextTimeout);
+      if (!current()) throw StateError('Workout context changed.');
+      _validate(loaded, identity);
+      final created = loaded.catalog.singleWhere(request.matches);
+      if ((id != null && created.exerciseId != id) || !current()) {
+        throw StateError('Workout reference unavailable.');
+      }
+      _pendingPersonal.remove(key);
+      _publish(WorkoutHostPhase.ready, loaded);
+      if (!_current(epoch, identity) ||
+          !lease.isCurrent ||
+          !identical(_context, loaded)) {
+        throw StateError('Workout account changed.');
+      }
+      return created.exerciseId;
+    } finally {
+      if (identical(_personalOperation, operation)) _personalOperation = null;
+    }
+  }
+
   WorkoutDate currentDate() {
     final context = _context;
     final identity = _eligible;
@@ -230,6 +366,8 @@ final class SupabaseWorkoutHostController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _pendingPersonal.clear();
+    _personalOperation = null;
     _epoch++;
     _context = null;
     source.removeListener(_reconcile);

@@ -42,7 +42,7 @@ final progressAndroidPrivateMediaRuntimeProvider =
 /// Runtime ownership stays with the provider; the existing controller borrows it.
 Override progressAndroidPrivateMediaOverride() =>
     progressPrivateMediaGatewayProvider.overrideWith((ref) {
-      if (!ref.watch(progressRuntimePolicyProvider).writes ||
+      if (!ref.watch(progressPhotoPolicyProvider).writes ||
           kIsWeb ||
           defaultTargetPlatform != TargetPlatform.android ||
           !ref.watch(progressReadEnabledProvider)) {
@@ -51,17 +51,17 @@ Override progressAndroidPrivateMediaOverride() =>
       final config = ref.watch(progressRuntimeConfigProvider);
       if (config == null ||
           !ref
-              .watch(progressRuntimePolicyProvider)
+              .watch(progressPhotoPolicyProvider)
               .allowsWritesTo(config.normalizedUrl)) {
         return null;
       }
       final source = ref.watch(progressSdkSessionSourceProvider);
       if (source == null) return null;
       final gateway = ProgressDirectPhotoGateway(
-        policy: ref.watch(progressRuntimePolicyProvider),
+        policy: ref.watch(progressPhotoPolicyProvider),
         backend: config.normalizedUrl,
         io: SupabaseDirectPhotoIo(
-          policy: ref.watch(progressRuntimePolicyProvider),
+          policy: ref.watch(progressPhotoPolicyProvider),
           config: config,
           client: ref.watch(supabaseClientProvider),
           source: source,

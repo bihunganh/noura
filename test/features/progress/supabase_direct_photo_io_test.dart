@@ -18,6 +18,46 @@ void main() {
   final jpeg = Uint8List.fromList([255, 216, 255, 217]);
 
   test(
+    'M6 strips server cookies without dropping successful RPC responses',
+    () async {
+      var calls = 0;
+      final client = createProgressPhotoSdkTransportForTesting(
+        token: token,
+        key: key,
+        check: () {},
+        inner: MockClient((request) async {
+          calls++;
+          expect(request.headers.containsKey('cookie'), isFalse);
+          return http.Response(
+            '{"state":"reserved"}',
+            200,
+            headers: {
+              'Set-Cookie': 'synthetic=discard',
+              'content-type': 'application/json',
+            },
+          );
+        }),
+      );
+      addTearDown(client.close);
+      for (final name in ['sdk_photo_reserve', 'sdk_photo_inspect']) {
+        final reply = await client.post(
+          Uri.parse('$progressMediaOrigin/rest/v1/rpc/$name'),
+          headers: {
+            'Authorization': 'Bearer $token',
+            'apikey': key,
+            'Cookie': 'synthetic=discard',
+          },
+        );
+        expect(reply.statusCode, 200);
+        expect(reply.headers.containsKey('set-cookie'), isFalse);
+        expect(reply.headers['content-type'], 'application/json');
+        expect(jsonDecode(reply.body)['state'], 'reserved');
+      }
+      expect(calls, 2);
+    },
+  );
+
+  test(
     'real SDK serialization uses four allowed routes and frozen headers',
     () async {
       final requests = <http.Request>[];

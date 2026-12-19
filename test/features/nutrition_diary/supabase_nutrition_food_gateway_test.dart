@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noura/features/food_logging/data/private_food_gateway.dart';
 import 'package:noura/features/food_logging/domain/food_diary.dart';
 import 'package:noura/features/nutrition_diary/data/supabase_nutrition_food_gateway.dart';
 import 'package:noura/features/nutrition_diary/domain/nutrition_food.dart';
@@ -107,6 +108,49 @@ void main() {
   tearDown(() async {
     await client.dispose();
     await server.close(force: true);
+  });
+
+  Map<String, Object?> ownRow(int index) => {
+    'user_id': 'owner-a',
+    'id': '30000000-0000-4000-8000-${index.toString().padLeft(12, '0')}',
+    'display_name': index == 100 ? 'Bánh mì' : 'Trứng $index',
+    'brand': null,
+    'calories_per_100g': '125.5000',
+  };
+  test(
+    'owned foods uses ascending cursor across 101 foods before alphabetical display',
+    () async {
+      respond = (req) => reply(
+        req,
+        requests.length == 1 ? List.generate(100, ownRow) : [ownRow(100)],
+      );
+      final foods = await PrivateFoodGateway(client).listOwned('owner-a');
+      expect(foods, hasLength(101));
+      expect(foods.first.name, 'Bánh mì');
+      expect(foods.first.kcal.decimal, '125.5000');
+      expect(requests, hasLength(2));
+      for (final req in requests) {
+        expect(req.path, '/rest/v1/user_foods');
+        expect(req.query['order'], startsWith('id.asc'));
+        expect(req.query['limit'], '100');
+        expect(req.query['user_id'], 'eq.owner-a');
+        expect(req.query['archived_at'], 'is.null');
+      }
+      expect(requests.first.query['id'], isNull);
+      expect(requests.last.query['id'], 'gt.${ownRow(99)['id']}');
+    },
+  );
+  test('owned foods rejects other owners and repeated rows', () async {
+    for (final row in [
+      {...ownRow(1), 'user_id': 'owner-b'},
+      ownRow(0),
+    ]) {
+      respond = (req) => reply(req, [ownRow(0), row]);
+      await expectLater(
+        PrivateFoodGateway(client).listOwned('owner-a'),
+        throwsStateError,
+      );
+    }
   });
 
   test(

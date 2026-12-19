@@ -11,6 +11,7 @@ import '../../../../core/widgets/noura_surface.dart';
 import '../../application/progress_photo_deletion.dart';
 import '../../application/progress_photo_deletion_controller.dart';
 import '../../domain/progress.dart';
+import 'progress_display.dart';
 
 /// Standalone presentation section for local pending-delete inspection,
 /// metadata target selection, explicit inline deletion confirmation, and
@@ -59,7 +60,7 @@ class ProgressPhotoDeletionSection extends StatefulWidget {
   /// multiple same-date photos can be distinguished without exposing URLs,
   /// paths, tokens, commands, proofs, or hidden metadata.
   static String photoChoiceLabel(ProgressPhoto photo) =>
-      '${photo.date.value} · ${photo.id}';
+      '${photo.date.displayDay} · ${photo.id}';
 
   @override
   State<ProgressPhotoDeletionSection> createState() =>
@@ -228,11 +229,9 @@ class _ProgressPhotoDeletionSectionState
   String _busyMessageFor(ProgressPhotoDeletionPhase phase) => switch (phase) {
     ProgressPhotoDeletionPhase.needsCheck ||
     ProgressPhotoDeletionPhase.failed =>
-      'Đang kiểm tra yêu cầu xóa ảnh chờ trong bộ nhớ cục bộ...',
-    ProgressPhotoDeletionPhase.selected =>
-      'Đang gửi yêu cầu xóa ảnh và ẩn ảnh cục bộ...',
-    ProgressPhotoDeletionPhase.pending =>
-      'Đang đối soát trạng thái yêu cầu xóa ảnh với máy chủ...',
+      'Đang kiểm tra yêu cầu xóa trên thiết bị…',
+    ProgressPhotoDeletionPhase.selected => 'Đang ẩn ảnh và gửi yêu cầu xóa…',
+    ProgressPhotoDeletionPhase.pending => 'Đang kiểm tra kết quả xóa ảnh…',
     _ => 'Đang xử lý yêu cầu xóa ảnh...',
   };
 
@@ -255,30 +254,41 @@ class _ProgressPhotoDeletionSectionState
     final binding = observed.bindingIdentity;
     final textTheme = Theme.of(context).textTheme;
     final isLocked = state.phase == ProgressPhotoDeletionPhase.locked;
+    final openingAlbum =
+        observed.policy.privatePhotosOnly &&
+        (state.phase == ProgressPhotoDeletionPhase.needsCheck ||
+            state.phase == ProgressPhotoDeletionPhase.failed);
 
     return Semantics(
       container: true,
-      label: 'Xóa ảnh tiến trình và đối soát yêu cầu xóa chờ',
+      label: openingAlbum
+          ? 'Mở album riêng tư'
+          : 'Xóa ảnh hoặc kiểm tra yêu cầu xóa',
       child: KeyedSubtree(
         key: ProgressPhotoDeletionSection.rootKey,
-        child: NouraSurface(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Xóa ảnh tiến trình riêng tư', style: textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.sm),
-              if (isLocked)
-                NouraInlineMessage(
-                  key: ProgressPhotoDeletionSection.closedGateKey,
-                  tone: NouraMessageTone.warning,
-                  message: observed.writeGateLabel,
-                )
-              else
-                _buildActiveBody(context, observed, state, binding),
-            ],
-          ),
-        ),
+        child: isLocked
+            ? Text(
+                'Hiện chưa thể xóa ảnh riêng tư.',
+                key: ProgressPhotoDeletionSection.closedGateKey,
+                style: textTheme.bodySmall,
+                textAlign: TextAlign.center,
+              )
+            : NouraSurface(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      openingAlbum
+                          ? 'Album riêng tư'
+                          : 'Xóa ảnh tiến trình riêng tư',
+                      style: textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    _buildActiveBody(context, observed, state, binding),
+                  ],
+                ),
+              ),
       ),
     );
   }
@@ -340,19 +350,19 @@ class _ProgressPhotoDeletionSectionState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const NouraInlineMessage(
+        NouraInlineMessage(
           key: ProgressPhotoDeletionSection.needsCheckNoticeKey,
           tone: NouraMessageTone.information,
-          message:
-              'Ảnh riêng tư đang tạm ẩn cho tới khi hoàn tất kiểm tra cục bộ '
-              'các yêu cầu xóa chờ. Không có bản ghi cục bộ không đồng nghĩa '
-              'mục lưu trữ của ứng dụng đã vắng mặt hay đã thu hồi quyền truy '
-              'cập.',
+          message: observed.policy.privatePhotosOnly
+              ? 'Trước khi hiện ảnh, NOURA kiểm tra yêu cầu xóa đang chờ trên máy. Bước này không xóa ảnh hay gửi lại yêu cầu.'
+              : 'Ảnh tạm ẩn khi kiểm tra yêu cầu xóa. Không thấy yêu cầu trên máy không đồng nghĩa ảnh đã bị xóa hoặc quyền truy cập đã bị thu hồi.',
         ),
         const SizedBox(height: AppSpacing.md),
         NouraPrimaryButton(
           key: ProgressPhotoDeletionSection.checkPendingButtonKey,
-          label: 'Kiểm tra yêu cầu xóa chờ',
+          label: observed.policy.privatePhotosOnly
+              ? 'Kiểm tra và mở album'
+              : 'Kiểm tra yêu cầu xóa chờ',
           leadingIcon: Icons.fact_check_outlined,
           isLoading: state.isBusy,
           onPressed: canCheckNow
@@ -374,6 +384,12 @@ class _ProgressPhotoDeletionSectionState
     Object binding,
   ) {
     final choices = _uniqueChoices(state.choices);
+    final labels = observed.policy.privatePhotosOnly
+        ? deletionAlbumLabels(choices)
+        : {
+            for (final p in choices)
+              p: ProgressPhotoDeletionSection.photoChoiceLabel(p),
+          };
     final selected = state.selected;
     final selectedMatchesChoices =
         selected != null &&
@@ -421,6 +437,7 @@ class _ProgressPhotoDeletionSectionState
             fieldKey: ProgressPhotoDeletionSection.selectorFieldKey,
             value: selectedValue,
             choices: choices,
+            labels: labels,
             enabled: canSelectNow,
             onChanged: (value) => _handleSelectionChanged(
               observed: observed,
@@ -437,6 +454,7 @@ class _ProgressPhotoDeletionSectionState
             state: state,
             binding: binding,
             selected: selected,
+            label: labels[selected] ?? selected.date.displayDay,
             canConfirmNow: canConfirmNow,
             showCancelSelection: showCancelSelection,
           ),
@@ -465,19 +483,19 @@ class _ProgressPhotoDeletionSectionState
     required ProgressPhotoDeletionState state,
     required Object binding,
     required ProgressPhoto selected,
+    required String label,
     required bool canConfirmNow,
     required bool showCancelSelection,
   }) {
     final textTheme = Theme.of(context).textTheme;
-    final label = ProgressPhotoDeletionSection.photoChoiceLabel(selected);
 
     return Container(
       key: ProgressPhotoDeletionSection.selectedCardKey,
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: AppColors.of(context).background,
         borderRadius: BorderRadius.circular(AppRadii.card),
-        border: Border.all(color: AppColors.warning),
+        border: Border.all(color: AppColors.of(context).warning),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -485,8 +503,7 @@ class _ProgressPhotoDeletionSectionState
         children: [
           Semantics(
             container: true,
-            label:
-                'Ảnh đã chọn để xóa: ngày ${selected.date.value}, mã ${selected.id}',
+            label: 'Ảnh đã chọn để xóa: $label',
             child: Column(
               key: ProgressPhotoDeletionSection.selectedTargetKey,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -497,14 +514,14 @@ class _ProgressPhotoDeletionSectionState
                 Text(
                   label,
                   style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Ngày ảnh: ${selected.date.value}',
+                  'Ngày ảnh: ${selected.date.displayDay}',
                   style: textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: AppColors.of(context).textSecondary,
                   ),
                 ),
               ],
@@ -515,11 +532,8 @@ class _ProgressPhotoDeletionSectionState
             key: ProgressPhotoDeletionSection.localHideNoticeKey,
             tone: NouraMessageTone.warning,
             message:
-                'Sau khi xác nhận, ảnh sẽ bị ẩn ngay khỏi ứng dụng, trình xem '
-                'riêng tư và khung so sánh, đồng thời thu hồi quyền truy cập '
-                'trong khi chờ xác minh mục lưu trữ của ứng dụng đã vắng mặt. '
-                'Thao tác này không cam kết xóa mọi bản sao lưu, byte ở nhà '
-                'cung cấp, ảnh đã tải về hoặc ảnh chụp màn hình.',
+                'Sau khi xác nhận, NOURA ẩn ảnh ngay cả trong phần so sánh và thu hồi quyền truy cập trong lúc kiểm tra ảnh đã được gỡ khỏi kho lưu trữ của ứng dụng. '
+                'Thao tác này không đảm bảo xóa bản sao lưu, dữ liệu còn ở nhà cung cấp, ảnh đã tải về hoặc ảnh chụp màn hình.',
           ),
           const SizedBox(height: AppSpacing.md),
           NouraPrimaryButton(
@@ -569,26 +583,23 @@ class _ProgressPhotoDeletionSectionState
       key: ProgressPhotoDeletionSection.pendingCardKey,
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: AppColors.of(context).background,
         borderRadius: BorderRadius.circular(AppRadii.card),
-        border: Border.all(color: AppColors.warning),
+        border: Border.all(color: AppColors.of(context).warning),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Yêu cầu xóa đang chờ đối soát', style: textTheme.titleSmall),
+          Text('Đang chờ xác nhận kết quả xóa', style: textTheme.titleSmall),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Trạng thái đang chờ KHÔNG phải đã gỡ thành công và vẫn giữ suất '
-            'ảnh trong ngày cho tới khi xác minh mục lưu trữ của ứng dụng đã '
-            'vắng mặt và thu hồi quyền truy cập. Không tự thử lại, không tải '
-            'lên ảnh mới để thay thế, không gửi yêu cầu mới và không khôi phục '
-            'hiển thị ảnh; phạm vi xóa không cam kết bản sao lưu, byte ở nhà '
-            'cung cấp, ảnh đã tải về hoặc ảnh chụp màn hình.',
+            'Ảnh vẫn ẩn và giữ suất ảnh trong ngày cho tới khi xác nhận đã gỡ ảnh và thu hồi quyền truy cập. '
+            'Đừng gửi lại yêu cầu, không tải lên ảnh mới để thay thế. Ứng dụng không tự thử lại hoặc hiện lại ảnh. '
+            'Không đảm bảo xóa bản sao lưu, dữ liệu còn ở nhà cung cấp, ảnh đã tải về hoặc ảnh chụp màn hình.',
             key: ProgressPhotoDeletionSection.pendingNoticeKey,
             style: textTheme.bodySmall?.copyWith(
-              color: AppColors.textSecondary,
+              color: AppColors.of(context).textSecondary,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -617,6 +628,7 @@ class _DeletionPhotoSelector extends StatefulWidget {
     required this.fieldKey,
     required this.value,
     required this.choices,
+    required this.labels,
     required this.enabled,
     required this.onChanged,
     super.key,
@@ -625,6 +637,7 @@ class _DeletionPhotoSelector extends StatefulWidget {
   final Key fieldKey;
   final (String, int)? value;
   final List<ProgressPhoto> choices;
+  final Map<ProgressPhoto, String> labels;
   final bool enabled;
   final ValueChanged<(String, int)?> onChanged;
 
@@ -673,7 +686,7 @@ class _DeletionPhotoSelectorState extends State<_DeletionPhotoSelector> {
     final selected = _selectedPhoto();
     final displayText = selected == null
         ? 'Chưa chọn ảnh để xóa'
-        : ProgressPhotoDeletionSection.photoChoiceLabel(selected);
+        : widget.labels[selected]!;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -702,11 +715,11 @@ class _DeletionPhotoSelectorState extends State<_DeletionPhotoSelector> {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      ProgressPhotoDeletionSection.photoChoiceLabel(photo),
+                      widget.labels[photo]!,
                       overflow: TextOverflow.ellipsis,
                       maxLines: 2,
                       style: textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                       ),
                     ),
                   ),
@@ -726,6 +739,7 @@ class _DeletionPhotoSelectorState extends State<_DeletionPhotoSelector> {
                 isEmpty: selected == null,
                 decoration: InputDecoration(
                   labelText: 'Chọn ảnh tiến trình để xóa',
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
                   enabled: widget.enabled,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.sm,
@@ -745,8 +759,8 @@ class _DeletionPhotoSelectorState extends State<_DeletionPhotoSelector> {
                           maxLines: 2,
                           style: textTheme.bodyMedium?.copyWith(
                             color: selected == null
-                                ? AppColors.textDisabled
-                                : AppColors.textPrimary,
+                                ? AppColors.of(context).textDisabled
+                                : AppColors.of(context).textPrimary,
                           ),
                         ),
                       ),
@@ -756,8 +770,8 @@ class _DeletionPhotoSelectorState extends State<_DeletionPhotoSelector> {
                             ? Icons.arrow_drop_up_rounded
                             : Icons.arrow_drop_down_rounded,
                         color: widget.enabled
-                            ? AppColors.textSecondary
-                            : AppColors.textDisabled,
+                            ? AppColors.of(context).textSecondary
+                            : AppColors.of(context).textDisabled,
                       ),
                     ],
                   ),

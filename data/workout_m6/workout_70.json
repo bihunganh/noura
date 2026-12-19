@@ -1,0 +1,911 @@
+{
+  "version": "noura-m6-20261215-v1",
+  "tracking_only": true,
+  "bases": {
+    "bar": {
+      "equipment": "Thanh đòn",
+      "basis_id": "barbell-total-kg-v1",
+      "basis_label": "Tổng thanh đòn và bánh tạ (kg)",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "bilateral"
+      ],
+      "count_rule": "Một lần hoàn chỉnh tính một lần"
+    },
+    "side": {
+      "equipment": "Tạ đơn",
+      "basis_id": "dumbbell-one-side-kg-v1",
+      "basis_label": "Tạ đơn của bên đang ghi (kg)",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "left",
+        "right"
+      ],
+      "count_rule": "Đếm số lần bên đang ghi, tách trái và phải"
+    },
+    "body": {
+      "equipment": "Tự trọng",
+      "basis_id": "bodyweight-reps-v1",
+      "basis_label": "Chỉ số lần; không quy đổi cân nặng",
+      "load_mode": "repsOnly",
+      "allowed_sides": [
+        "bilateral"
+      ],
+      "count_rule": "Một lần hoàn chỉnh tính một lần"
+    },
+    "pair": {
+      "equipment": "Tạ đơn",
+      "basis_id": "dumbbell-pair-total-kg-v1",
+      "basis_label": "Tổng kg của hai tạ dùng cùng lúc trong một lần",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "bilateral"
+      ],
+      "count_rule": "Một lần hoàn chỉnh tính một lần"
+    },
+    "single": {
+      "equipment": "Tạ đơn",
+      "basis_id": "dumbbell-single-kg-v1",
+      "basis_label": "Số kg của một tạ dùng chung cho hai tay",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "bilateral"
+      ],
+      "count_rule": "Một lần hoàn chỉnh tính một lần"
+    },
+    "cable": {
+      "equipment": "Máy cáp",
+      "basis_id": "cable-stack-kg-v1",
+      "basis_label": "Mức kg chọn trên một chồng tạ cáp",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "bilateral"
+      ],
+      "count_rule": "Một lần hoàn chỉnh tính một lần"
+    },
+    "cableSide": {
+      "equipment": "Máy cáp",
+      "basis_id": "cable-stack-side-kg-v1",
+      "basis_label": "Mức kg trên máy cáp của bên đang ghi",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "left",
+        "right"
+      ],
+      "count_rule": "Đếm số lần bên đang ghi, tách trái và phải"
+    },
+    "machine": {
+      "equipment": "Máy tập",
+      "basis_id": "machine-stack-kg-v1",
+      "basis_label": "Mức kg trên máy có một chồng tạ",
+      "load_mode": "externalTotal",
+      "allowed_sides": [
+        "bilateral"
+      ],
+      "count_rule": "Một lần hoàn chỉnh tính một lần"
+    },
+    "bodySide": {
+      "equipment": "Tự trọng",
+      "basis_id": "bodyweight-side-reps-v1",
+      "basis_label": "Chỉ số lần của bên đang ghi, không nhập kg",
+      "load_mode": "repsOnly",
+      "allowed_sides": [
+        "left",
+        "right"
+      ],
+      "count_rule": "Đếm số lần bên đang ghi, tách trái và phải"
+    }
+  },
+  "items": [
+    {
+      "exercise_id": "noura-ex-bench-barbell-v1",
+      "display_name": "Đẩy ngực với thanh đòn",
+      "english": "Barbell Bench Press",
+      "aliases": [
+        "bench press",
+        "nằm đẩy ngực",
+        "đẩy ngực ngang"
+      ],
+      "muscle": "Ngực",
+      "basis": "bar",
+      "catalog_version": "noura-dev4-20261204-v1"
+    },
+    {
+      "exercise_id": "noura-ex-pushup-reps-v1",
+      "display_name": "Chống đẩy",
+      "english": "Push-Up",
+      "aliases": [
+        "hít đất",
+        "pushup"
+      ],
+      "muscle": "Ngực",
+      "basis": "body",
+      "catalog_version": "noura-dev4-20261204-v1"
+    },
+    {
+      "exercise_id": "noura-ex-incline-barbell-press-v1",
+      "display_name": "Đẩy ngực trên với thanh đòn",
+      "english": "Incline Barbell Bench Press",
+      "aliases": [
+        "đẩy ngực ghế dốc lên"
+      ],
+      "muscle": "Ngực",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-decline-barbell-press-v1",
+      "display_name": "Đẩy ngực dưới với thanh đòn",
+      "english": "Decline Barbell Bench Press",
+      "aliases": [
+        "đẩy ngực ghế dốc xuống"
+      ],
+      "muscle": "Ngực",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-flat-dumbbell-press-v1",
+      "display_name": "Đẩy ngực ngang với hai tạ đơn",
+      "english": "Dumbbell Bench Press",
+      "aliases": [
+        "nằm đẩy tạ tay",
+        "db press"
+      ],
+      "muscle": "Ngực",
+      "basis": "pair",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-incline-dumbbell-press-v1",
+      "display_name": "Đẩy ngực trên với hai tạ đơn",
+      "english": "Incline Dumbbell Press",
+      "aliases": [
+        "đẩy tạ tay ghế dốc"
+      ],
+      "muscle": "Ngực",
+      "basis": "pair",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-dumbbell-fly-v1",
+      "display_name": "Nằm dang tay ép ngực với hai tạ đơn",
+      "english": "Dumbbell Chest Fly",
+      "aliases": [
+        "banh ngực",
+        "dumbbell flye"
+      ],
+      "muscle": "Ngực",
+      "basis": "pair",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-machine-chest-press-v1",
+      "display_name": "Đẩy ngực bằng máy",
+      "english": "Machine Chest Press",
+      "aliases": [
+        "ngồi đẩy ngực"
+      ],
+      "muscle": "Ngực",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-pec-deck-v1",
+      "display_name": "Ép ngực bằng máy",
+      "english": "Pec Deck Fly",
+      "aliases": [
+        "máy ép ngực",
+        "butterfly"
+      ],
+      "muscle": "Ngực",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-incline-pushup-v1",
+      "display_name": "Chống đẩy kê cao tay",
+      "english": "Incline Push-Up",
+      "aliases": [
+        "hít đất kê tay"
+      ],
+      "muscle": "Ngực",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-row-dumbbell-v1",
+      "display_name": "Kéo tạ đơn một bên",
+      "english": "One-Arm Dumbbell Row",
+      "aliases": [
+        "kéo tạ 1 tay",
+        "kéo tạ đơn một tay",
+        "chèo tạ tay"
+      ],
+      "muscle": "Lưng",
+      "basis": "side",
+      "catalog_version": "noura-dev4-20261204-v1"
+    },
+    {
+      "exercise_id": "noura-ex-pullup-v1",
+      "display_name": "Kéo xà tay sấp",
+      "english": "Pull-Up",
+      "aliases": [
+        "hít xà đơn",
+        "lên xà",
+        "pullup"
+      ],
+      "muscle": "Lưng",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-chinup-v1",
+      "display_name": "Kéo xà tay ngửa",
+      "english": "Chin-Up",
+      "aliases": [
+        "hít xà tay ngửa",
+        "chinup"
+      ],
+      "muscle": "Lưng",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-barbell-row-v1",
+      "display_name": "Gập người kéo thanh đòn",
+      "english": "Bent-Over Barbell Row",
+      "aliases": [
+        "chèo tạ đòn",
+        "kéo lưng tạ đòn"
+      ],
+      "muscle": "Lưng",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-chest-supported-row-v1",
+      "display_name": "Kéo hai tạ đơn tựa ngực",
+      "english": "Chest Supported Dumbbell Row",
+      "aliases": [
+        "chèo tạ úp ghế"
+      ],
+      "muscle": "Lưng",
+      "basis": "pair",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-lat-pulldown-v1",
+      "display_name": "Kéo cáp xô tay rộng",
+      "english": "Wide Grip Lat Pulldown",
+      "aliases": [
+        "kéo xô rộng tay",
+        "lat pull down"
+      ],
+      "muscle": "Lưng",
+      "basis": "cable",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-close-pulldown-v1",
+      "display_name": "Kéo cáp xô tay hẹp",
+      "english": "Close Grip Lat Pulldown",
+      "aliases": [
+        "kéo xô hẹp tay",
+        "kéo xô tay chữ v"
+      ],
+      "muscle": "Lưng",
+      "basis": "cable",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-seated-cable-row-v1",
+      "display_name": "Ngồi kéo cáp ngang",
+      "english": "Seated Cable Row",
+      "aliases": [
+        "chèo cáp",
+        "kéo cáp thấp"
+      ],
+      "muscle": "Lưng",
+      "basis": "cable",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-single-arm-cable-row-v1",
+      "display_name": "Ngồi kéo cáp ngang một tay",
+      "english": "Single Arm Cable Row",
+      "aliases": [
+        "kéo lưng 1 tay với cáp"
+      ],
+      "muscle": "Lưng",
+      "basis": "cableSide",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-straight-arm-pulldown-v1",
+      "display_name": "Kéo cáp xuống thẳng tay",
+      "english": "Straight Arm Pulldown",
+      "aliases": [
+        "kéo xô thẳng tay",
+        "cable pullover"
+      ],
+      "muscle": "Lưng",
+      "basis": "cable",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-machine-row-v1",
+      "display_name": "Ngồi kéo lưng bằng máy",
+      "english": "Machine Row",
+      "aliases": [
+        "máy chèo lưng",
+        "kéo ngang máy"
+      ],
+      "muscle": "Lưng",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-inverted-row-v1",
+      "display_name": "Kéo người dưới thanh ngang",
+      "english": "Inverted Row",
+      "aliases": [
+        "hít xà ngang",
+        "australian pull up"
+      ],
+      "muscle": "Lưng",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-standing-barbell-press-v1",
+      "display_name": "Đứng đẩy vai với thanh đòn",
+      "english": "Standing Barbell Overhead Press",
+      "aliases": [
+        "đẩy vai tạ đòn",
+        "ohp",
+        "military press"
+      ],
+      "muscle": "Vai",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-seated-dumbbell-press-v1",
+      "display_name": "Ngồi đẩy vai với hai tạ đơn",
+      "english": "Seated Dumbbell Shoulder Press",
+      "aliases": [
+        "đẩy vai tạ tay"
+      ],
+      "muscle": "Vai",
+      "basis": "pair",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-machine-shoulder-press-v1",
+      "display_name": "Đẩy vai bằng máy",
+      "english": "Machine Shoulder Press",
+      "aliases": [
+        "máy đẩy vai"
+      ],
+      "muscle": "Vai",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-lateral-raise-v1",
+      "display_name": "Nâng hai tạ đơn sang ngang",
+      "english": "Dumbbell Lateral Raise",
+      "aliases": [
+        "dang vai",
+        "nâng vai ngang",
+        "bay vai"
+      ],
+      "muscle": "Vai",
+      "basis": "pair",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-cable-lateral-raise-v1",
+      "display_name": "Nâng cáp sang ngang một tay",
+      "english": "Single Arm Cable Lateral Raise",
+      "aliases": [
+        "bay vai cáp một bên"
+      ],
+      "muscle": "Vai",
+      "basis": "cableSide",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-front-raise-v1",
+      "display_name": "Nâng hai tạ đơn ra trước",
+      "english": "Dumbbell Front Raise",
+      "aliases": [
+        "nâng vai trước"
+      ],
+      "muscle": "Vai",
+      "basis": "pair",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-reverse-fly-v1",
+      "display_name": "Dang tay tập vai sau bằng máy",
+      "english": "Reverse Pec Deck",
+      "aliases": [
+        "ép vai sau",
+        "rear delt fly"
+      ],
+      "muscle": "Vai",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-face-pull-v1",
+      "display_name": "Kéo cáp về phía mặt",
+      "english": "Cable Face Pull",
+      "aliases": [
+        "kéo cáp vai sau"
+      ],
+      "muscle": "Vai",
+      "basis": "cable",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-barbell-curl-v1",
+      "display_name": "Cuốn tay trước với thanh đòn",
+      "english": "Barbell Curl",
+      "aliases": [
+        "cuốn tạ đòn",
+        "bicep curl"
+      ],
+      "muscle": "Tay trước",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-dumbbell-curl-v1",
+      "display_name": "Cuốn tay trước với tạ đơn từng bên",
+      "english": "Single Arm Dumbbell Curl",
+      "aliases": [
+        "bicep curl",
+        "biceps curl",
+        "cuốn tạ tay",
+        "gập tay trước"
+      ],
+      "muscle": "Tay trước",
+      "basis": "side",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-double-dumbbell-curl-v1",
+      "display_name": "Cuốn tay trước với hai tạ đơn cùng lúc",
+      "english": "Two Arm Dumbbell Curl",
+      "aliases": [
+        "cuốn hai tay đồng thời"
+      ],
+      "muscle": "Tay trước",
+      "basis": "pair",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-hammer-curl-v1",
+      "display_name": "Cuốn tạ kiểu búa từng bên",
+      "english": "Single Arm Hammer Curl",
+      "aliases": [
+        "cuốn búa",
+        "búa tay trước"
+      ],
+      "muscle": "Tay trước",
+      "basis": "side",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-cable-curl-v1",
+      "display_name": "Cuốn tay trước với thanh cáp",
+      "english": "Cable Biceps Curl",
+      "aliases": [
+        "cuốn cáp tay trước"
+      ],
+      "muscle": "Tay trước",
+      "basis": "cable",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-preacher-curl-v1",
+      "display_name": "Cuốn tay trước trên máy có đệm tay",
+      "english": "Machine Preacher Curl",
+      "aliases": [
+        "máy cuốn tay trước"
+      ],
+      "muscle": "Tay trước",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-triceps-pushdown-v1",
+      "display_name": "Duỗi tay sau kéo cáp xuống",
+      "english": "Triceps Pushdown",
+      "aliases": [
+        "đẩy cáp tay sau",
+        "tricep pushdown"
+      ],
+      "muscle": "Tay sau",
+      "basis": "cable",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-overhead-cable-extension-v1",
+      "display_name": "Duỗi tay sau qua đầu với cáp",
+      "english": "Overhead Cable Triceps Extension",
+      "aliases": [
+        "kéo cáp qua đầu"
+      ],
+      "muscle": "Tay sau",
+      "basis": "cable",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-kickback-v1",
+      "display_name": "Duỗi tay sau ra sau với tạ đơn từng bên",
+      "english": "Dumbbell Triceps Kickback",
+      "aliases": [
+        "đá tay sau",
+        "kick back"
+      ],
+      "muscle": "Tay sau",
+      "basis": "side",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-close-bench-v1",
+      "display_name": "Đẩy thanh đòn tay hẹp",
+      "english": "Close Grip Bench Press",
+      "aliases": [
+        "đẩy ngực hẹp tay"
+      ],
+      "muscle": "Tay sau",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-skull-crusher-v1",
+      "display_name": "Nằm duỗi tay sau với thanh đòn",
+      "english": "Lying Barbell Triceps Extension",
+      "aliases": [
+        "skull crusher",
+        "duỗi tay sau nằm"
+      ],
+      "muscle": "Tay sau",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-bench-dip-v1",
+      "display_name": "Nhún tay sau trên ghế",
+      "english": "Bench Dip",
+      "aliases": [
+        "chống đẩy ngược",
+        "dips ghế"
+      ],
+      "muscle": "Tay sau",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-squat-barbell-v1",
+      "display_name": "Squat với thanh đòn",
+      "english": "Barbell Back Squat",
+      "aliases": [
+        "gánh tạ",
+        "ngồi xổm với thanh đòn"
+      ],
+      "muscle": "Chân",
+      "basis": "bar",
+      "catalog_version": "noura-dev4-20261204-v1"
+    },
+    {
+      "exercise_id": "noura-ex-front-squat-v1",
+      "display_name": "Squat trước với thanh đòn",
+      "english": "Barbell Front Squat",
+      "aliases": [
+        "gánh tạ trước"
+      ],
+      "muscle": "Chân",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-goblet-squat-v1",
+      "display_name": "Squat ôm một tạ đơn trước ngực",
+      "english": "Dumbbell Goblet Squat",
+      "aliases": [
+        "ngồi xổm ôm tạ"
+      ],
+      "muscle": "Chân",
+      "basis": "single",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-bodyweight-squat-v1",
+      "display_name": "Squat không tạ",
+      "english": "Bodyweight Squat",
+      "aliases": [
+        "ngồi xổm",
+        "air squat"
+      ],
+      "muscle": "Chân",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-leg-press-v1",
+      "display_name": "Đạp đùi bằng máy chọn mức tạ",
+      "english": "Leg Press Machine",
+      "aliases": [
+        "đẩy chân",
+        "máy đạp chân"
+      ],
+      "muscle": "Chân",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-leg-extension-v1",
+      "display_name": "Duỗi đùi trước bằng máy",
+      "english": "Leg Extension",
+      "aliases": [
+        "đá đùi trước"
+      ],
+      "muscle": "Chân",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-seated-leg-curl-v1",
+      "display_name": "Ngồi gập đùi sau bằng máy",
+      "english": "Seated Leg Curl",
+      "aliases": [
+        "móc đùi sau ngồi"
+      ],
+      "muscle": "Chân",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-lying-leg-curl-v1",
+      "display_name": "Nằm gập đùi sau bằng máy",
+      "english": "Lying Leg Curl",
+      "aliases": [
+        "móc đùi sau nằm"
+      ],
+      "muscle": "Chân",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-romanian-deadlift-v1",
+      "display_name": "Nâng thanh đòn kiểu Romania",
+      "english": "Barbell Romanian Deadlift",
+      "aliases": [
+        "rdl",
+        "deadlift đùi sau"
+      ],
+      "muscle": "Chân",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-split-squat-v1",
+      "display_name": "Chùng chân tại chỗ từng bên",
+      "english": "Bodyweight Split Squat",
+      "aliases": [
+        "tấn chân trước sau",
+        "lunge tại chỗ"
+      ],
+      "muscle": "Chân",
+      "basis": "bodySide",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-standing-calf-raise-v1",
+      "display_name": "Đứng nhón gót bằng máy",
+      "english": "Standing Calf Raise Machine",
+      "aliases": [
+        "máy bắp chân đứng"
+      ],
+      "muscle": "Chân",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-calf-raise-v1",
+      "display_name": "Nhón gót hai chân không tạ",
+      "english": "Bodyweight Calf Raise",
+      "aliases": [
+        "nhón bắp chân"
+      ],
+      "muscle": "Chân",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-hip-thrust-v1",
+      "display_name": "Đẩy hông với thanh đòn",
+      "english": "Barbell Hip Thrust",
+      "aliases": [
+        "đẩy mông tạ đòn"
+      ],
+      "muscle": "Mông",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-glute-bridge-v1",
+      "display_name": "Nằm nâng hông",
+      "english": "Glute Bridge",
+      "aliases": [
+        "cầu mông"
+      ],
+      "muscle": "Mông",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-single-leg-bridge-v1",
+      "display_name": "Nằm nâng hông một chân",
+      "english": "Single Leg Glute Bridge",
+      "aliases": [
+        "cầu mông một bên"
+      ],
+      "muscle": "Mông",
+      "basis": "bodySide",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-cable-kickback-v1",
+      "display_name": "Đá chân ra sau với cáp từng bên",
+      "english": "Cable Glute Kickback",
+      "aliases": [
+        "đá mông cáp"
+      ],
+      "muscle": "Mông",
+      "basis": "cableSide",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-hip-abduction-v1",
+      "display_name": "Mở đùi bằng máy",
+      "english": "Hip Abduction Machine",
+      "aliases": [
+        "dạng hông",
+        "banh đùi"
+      ],
+      "muscle": "Mông",
+      "basis": "machine",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-step-up-v1",
+      "display_name": "Bước lên bục từng chân",
+      "english": "Bodyweight Step-Up",
+      "aliases": [
+        "bước ghế"
+      ],
+      "muscle": "Mông",
+      "basis": "bodySide",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-crunch-v1",
+      "display_name": "Gập bụng ngắn",
+      "english": "Crunch",
+      "aliases": [
+        "cuốn bụng"
+      ],
+      "muscle": "Bụng",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-reverse-crunch-v1",
+      "display_name": "Gập bụng ngược",
+      "english": "Reverse Crunch",
+      "aliases": [
+        "cuộn gối"
+      ],
+      "muscle": "Bụng",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-situp-v1",
+      "display_name": "Gập bụng toàn thân",
+      "english": "Sit-Up",
+      "aliases": [
+        "bật bụng",
+        "situp"
+      ],
+      "muscle": "Bụng",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-lying-leg-raise-v1",
+      "display_name": "Nằm nâng hai chân",
+      "english": "Lying Leg Raise",
+      "aliases": [
+        "nâng chân nằm"
+      ],
+      "muscle": "Bụng",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-hanging-knee-raise-v1",
+      "display_name": "Treo người nâng gối",
+      "english": "Hanging Knee Raise",
+      "aliases": [
+        "co gối xà đơn"
+      ],
+      "muscle": "Bụng",
+      "basis": "body",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-cable-crunch-v1",
+      "display_name": "Quỳ gập bụng với cáp",
+      "english": "Kneeling Cable Crunch",
+      "aliases": [
+        "gập bụng cáp"
+      ],
+      "muscle": "Bụng",
+      "basis": "cable",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-deadlift-v1",
+      "display_name": "Nâng thanh đòn từ sàn",
+      "english": "Conventional Barbell Deadlift",
+      "aliases": [
+        "deadlift truyền thống"
+      ],
+      "muscle": "Khác",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-barbell-shrug-v1",
+      "display_name": "Nhún vai với thanh đòn",
+      "english": "Barbell Shrug",
+      "aliases": [
+        "cầu vai thanh đòn"
+      ],
+      "muscle": "Khác",
+      "basis": "bar",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-dumbbell-shrug-v1",
+      "display_name": "Nhún vai với hai tạ đơn",
+      "english": "Dumbbell Shrug",
+      "aliases": [
+        "cầu vai tạ tay"
+      ],
+      "muscle": "Khác",
+      "basis": "pair",
+      "catalog_version": "noura-m6-20261215-v1"
+    },
+    {
+      "exercise_id": "noura-ex-wrist-curl-v1",
+      "display_name": "Gập cổ tay với tạ đơn từng bên",
+      "english": "Dumbbell Wrist Curl",
+      "aliases": [
+        "cuốn cổ tay",
+        "tập cẳng tay"
+      ],
+      "muscle": "Khác",
+      "basis": "side",
+      "catalog_version": "noura-m6-20261215-v1"
+    }
+  ]
+}

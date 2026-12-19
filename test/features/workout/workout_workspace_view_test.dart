@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noura/core/theme/noura_theme.dart';
 import 'package:noura/features/auth/domain/auth_models.dart';
@@ -44,17 +45,23 @@ Widget view(
   WorkoutNewSessionDefaults Function()? resolve,
   Future<WorkoutNewSessionDefaults> Function()? fresh,
   Object? scope,
-}) => MaterialApp(
-  theme: NouraTheme.light,
-  home: Scaffold(
-    body: WorkoutWorkspaceView(
-      controller: rig.workspace,
-      catalog: [option],
-      exerciseLabels: const {},
-      newSessionDefaults: resolve ?? defaults,
-      resolveNewSessionDefaults: fresh,
-      creationScope: scope,
-      chooseDate: (_) async => WorkoutDate.parse('2026-12-03'),
+  bool saveAvailable = true,
+  bool openExercises = false,
+}) => ProviderScope(
+  child: MaterialApp(
+    theme: NouraTheme.light,
+    home: Scaffold(
+      body: WorkoutWorkspaceView(
+        controller: rig.workspace,
+        openExercises: openExercises,
+        saveAvailable: saveAvailable,
+        catalog: [option],
+        exerciseLabels: const {},
+        newSessionDefaults: resolve ?? defaults,
+        resolveNewSessionDefaults: fresh,
+        creationScope: scope,
+        chooseDate: (_) async => WorkoutDate.parse('2026-12-03'),
+      ),
     ),
   ),
 );
@@ -68,6 +75,40 @@ Future<void> tap(WidgetTester tester, Key key) async {
 }
 
 void main() {
+  testWidgets(
+    '8027 browse exercises from Add without creating a draft until confirmed',
+    (tester) async {
+      final rig = harness.Rig();
+      addTearDown(rig.workspace.dispose);
+      await rig.workspace.bindAuth(harness.auth('A'), harness.a);
+      await tester.pumpWidget(view(rig, openExercises: true));
+      await tester.pumpAndSettle();
+      expect(find.byKey(WorkoutSessionEditorPanel.searchKey), findsOneWidget);
+      expect(rig.workspace.state.editor.draft, isNull);
+      await tap(tester, WorkoutSessionEditorPanel.catalogOptionKey(option));
+      expect(rig.workspace.state.editor.draft, isNull);
+      await tap(tester, WorkoutSessionEditorPanel.addExerciseButtonKey);
+      expect(rig.workspace.state.editor.draft?.exercises.length, 1);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'the visible save notice follows the same availability as the editor',
+    (tester) async {
+      final rig = harness.Rig();
+      addTearDown(rig.workspace.dispose);
+      await rig.workspace.bindAuth(harness.auth('A'), harness.a);
+      await tester.pumpWidget(view(rig, saveAvailable: false));
+      expect(find.textContaining('Chưa thể lưu buổi tập.'), findsOneWidget);
+      expect(find.textContaining('Bản thử nghiệm có hỗ trợ lưu'), findsNothing);
+      await tester.pumpWidget(view(rig));
+      expect(find.textContaining('Chưa thể lưu buổi tập.'), findsNothing);
+      expect(find.textContaining('Bản thử nghiệm có hỗ trợ lưu'), findsNothing);
+      expect(rig.workspace.state.editor.draft, isNull);
+    },
+  );
+
   testWidgets(
     'fresh async defaults override cached values; failed read never falls back',
     (tester) async {
@@ -383,6 +424,12 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        if (find
+            .byKey(WorkoutSessionEditorPanel.saveDraftButtonKey)
+            .evaluate()
+            .isEmpty) {
+          await tap(tester, WorkoutSessionEditorPanel.moreActionsKey);
+        }
         await tester.ensureVisible(
           find.byKey(WorkoutSessionEditorPanel.saveDraftButtonKey),
         );
@@ -402,6 +449,7 @@ void main() {
       await rig.workspace.bindAuth(harness.auth('A'), harness.a);
       await tester.pumpWidget(view(rig));
       await tap(tester, WorkoutWorkspaceFrame.newSessionButtonKey);
+      await tap(tester, WorkoutSessionEditorPanel.moreActionsKey);
       await tap(tester, WorkoutSessionEditorPanel.saveDraftButtonKey);
       expect(rig.gateway.previews, 1);
       expect(rig.gateway.writes, 0);

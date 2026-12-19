@@ -534,7 +534,7 @@ def board_data(repo):
             board[section] = [{key: text(item.get(key), 1000) for key in (*required, *optional) if key in required or key in item}
                               for item in map(mapping, sequence(record.get(section)))]
         for milestone in board['milestones']:
-            choice(milestone['status'], ('ACCEPTED', 'PARTIAL', 'PLANNED', 'BLOCKED', 'NEEDS_FIX'))
+            choice(milestone['status'], ('ACCEPTED', 'PARTIAL', 'PLANNED', 'BLOCKED', 'NEEDS_FIX', 'IN_PROGRESS', 'IMPLEMENTED', 'LOCALLY_VERIFIED', 'DEV_VERIFIED'))
     except READ_ERRORS as error:
         board = None
         warnings.append(warning('Mốc dự án', error))

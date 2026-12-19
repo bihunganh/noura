@@ -40,59 +40,60 @@ void main() {
     ),
   ];
 
-  testWidgets('renders all scopes, resource IDs, reasons and non-bypass note', (
-    tester,
-  ) async {
-    var editCount = 0;
-    var confirmCount = 0;
+  testWidgets(
+    'renders all scopes, reasons and non-bypass note without technical IDs',
+    (tester) async {
+      var editCount = 0;
+      var confirmCount = 0;
 
-    await tester.pumpWidget(
-      wrap(
-        WorkoutReviewWarningDialog(
-          warnings: sampleWarnings,
-          onEdit: () => editCount++,
-          onConfirm: () => confirmCount++,
+      await tester.pumpWidget(
+        wrap(
+          WorkoutReviewWarningDialog(
+            warnings: sampleWarnings,
+            onEdit: () => editCount++,
+            onConfirm: () => confirmCount++,
+          ),
         ),
-      ),
-    );
+      );
 
-    expect(find.text('Buổi tập'), findsOneWidget);
-    expect(find.text('Bài tập'), findsOneWidget);
-    expect(find.text('Hiệp'), findsOneWidget);
-    expect(find.textContaining('session-1'), findsOneWidget);
-    expect(find.textContaining('noura-ex-bench-barbell-v1'), findsOneWidget);
-    expect(find.textContaining('set-301'), findsOneWidget);
-    expect(
-      find.text('Tải ngoài vượt 50000 kg·rep mỗi buổi; hãy kiểm tra.'),
-      findsOneWidget,
-    );
-    expect(
-      find.text('Vượt 10 hiệp chính mỗi bài; hãy kiểm tra.'),
-      findsOneWidget,
-    );
-    expect(find.text('Tải ngoài vượt 300 kg; hãy kiểm tra.'), findsOneWidget);
-    expect(
-      find.textContaining('không bỏ qua lỗi nhập liệu bắt buộc'),
-      findsOneWidget,
-    );
+      expect(find.text('Buổi tập'), findsOneWidget);
+      expect(find.text('Bài tập'), findsOneWidget);
+      expect(find.text('Hiệp'), findsOneWidget);
+      expect(find.textContaining('session-1'), findsNothing);
+      expect(find.textContaining('noura-ex-bench-barbell-v1'), findsNothing);
+      expect(find.textContaining('set-301'), findsNothing);
+      expect(
+        find.text('Tải ngoài vượt 50000 kg·lần mỗi buổi; hãy kiểm tra.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Vượt 10 hiệp chính mỗi bài; hãy kiểm tra.'),
+        findsOneWidget,
+      );
+      expect(find.text('Tải ngoài vượt 300 kg; hãy kiểm tra.'), findsOneWidget);
+      expect(
+        find.textContaining('không bỏ qua lỗi nhập liệu bắt buộc'),
+        findsOneWidget,
+      );
 
-    // No callbacks on initial build.
-    expect(editCount, 0);
-    expect(confirmCount, 0);
+      // No callbacks on initial build.
+      expect(editCount, 0);
+      expect(confirmCount, 0);
 
-    await tester.ensureVisible(
-      find.byKey(WorkoutReviewWarningDialog.editButtonKey),
-    );
-    await tester.tap(find.byKey(WorkoutReviewWarningDialog.editButtonKey));
-    await tester.ensureVisible(
-      find.byKey(WorkoutReviewWarningDialog.confirmButtonKey),
-    );
-    await tester.tap(find.byKey(WorkoutReviewWarningDialog.confirmButtonKey));
-    await tester.pump();
+      await tester.ensureVisible(
+        find.byKey(WorkoutReviewWarningDialog.editButtonKey),
+      );
+      await tester.tap(find.byKey(WorkoutReviewWarningDialog.editButtonKey));
+      await tester.ensureVisible(
+        find.byKey(WorkoutReviewWarningDialog.confirmButtonKey),
+      );
+      await tester.tap(find.byKey(WorkoutReviewWarningDialog.confirmButtonKey));
+      await tester.pump();
 
-    expect(editCount, 1);
-    expect(confirmCount, 1);
-  });
+      expect(editCount, 1);
+      expect(confirmCount, 1);
+    },
+  );
 
   testWidgets('busy=true locks both actions and preserves button height', (
     tester,

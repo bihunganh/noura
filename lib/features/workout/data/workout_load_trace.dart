@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 enum WorkoutLoadStep {
+  totalContext,
   binding,
+  timezoneRead,
   calendarRead,
   calendarWitness,
   profileBefore,

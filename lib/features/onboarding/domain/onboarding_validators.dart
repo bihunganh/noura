@@ -3,7 +3,7 @@ import 'onboarding_profile.dart';
 abstract final class OnboardingValidators {
   static void validateAge(int age) {
     if (age < 18 || age > 100) {
-      throw ArgumentError.value(age, 'age', 'Must be between 18 and 100.');
+      throw ArgumentError.value(age, 'age', 'Tuổi phải từ 18 đến 100.');
     }
   }
 
@@ -24,22 +24,22 @@ abstract final class OnboardingValidators {
     if (targetWeightKg == null) {
       if (weightGoal == WeightGoal.loseWeight ||
           weightGoal == WeightGoal.gainWeight) {
-        return 'Target weight is required for this goal.';
+        return 'Hãy nhập cân nặng mục tiêu.';
       }
       return null;
     }
     if (!targetWeightKg.isFinite ||
         targetWeightKg < 30 ||
         targetWeightKg > 350) {
-      return 'Enter a number from 30 to 350.';
+      return 'Nhập số từ 30 đến 350.';
     }
     if (weightGoal == WeightGoal.loseWeight &&
         targetWeightKg >= currentWeightKg) {
-      return 'Target weight must be lower than current weight.';
+      return 'Cân nặng mục tiêu phải thấp hơn cân nặng hiện tại.';
     }
     if (weightGoal == WeightGoal.gainWeight &&
         targetWeightKg <= currentWeightKg) {
-      return 'Target weight must be higher than current weight.';
+      return 'Cân nặng mục tiêu phải cao hơn cân nặng hiện tại.';
     }
     return null;
   }
@@ -69,7 +69,7 @@ abstract final class OnboardingValidators {
       throw ArgumentError.value(
         value,
         name,
-        'Must be finite and between ${min.toInt()} and ${max.toInt()}.',
+        'Giá trị phải là số hữu hạn từ ${min.toInt()} đến ${max.toInt()}.',
       );
     }
   }

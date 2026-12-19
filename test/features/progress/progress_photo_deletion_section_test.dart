@@ -194,6 +194,13 @@ Future<void> _tapSelectorAndChoose(
   await tester.ensureVisible(
     find.byKey(ProgressPhotoDeletionSection.selectorFieldKey),
   );
+  final field = tester.widget<InputDecorator>(
+    find.descendant(
+      of: find.byKey(ProgressPhotoDeletionSection.selectorFieldKey),
+      matching: find.byType(InputDecorator),
+    ),
+  );
+  expect(field.decoration.floatingLabelBehavior, FloatingLabelBehavior.always);
   await tester.tap(find.byKey(ProgressPhotoDeletionSection.selectorFieldKey));
   await tester.pumpAndSettle();
   final option = find.text(optionLabel).last;
@@ -222,7 +229,8 @@ void main() {
             find.byKey(ProgressPhotoDeletionSection.closedGateKey),
             findsOneWidget,
           );
-          expect(find.text(controller.writeGateLabel), findsOneWidget);
+          expect(find.text('Hiện chưa thể xóa ảnh riêng tư.'), findsOneWidget);
+          expect(find.text(controller.writeGateLabel), findsNothing);
           expect(
             find.byKey(ProgressPhotoDeletionSection.checkPendingButtonKey),
             findsNothing,
@@ -451,8 +459,8 @@ void main() {
             );
             await tester.pumpAndSettle();
 
-            final firstSameDate = '2026-12-06 · ${photoTestId(4)}';
-            final secondSameDate = '2026-12-06 · ${photoTestId(6)}';
+            final firstSameDate = '06/12/2026 · ${photoTestId(4)}';
+            final secondSameDate = '06/12/2026 · ${photoTestId(6)}';
             expect(firstSameDate, isNot(secondSameDate));
 
             // Open selector and confirm both same-date items are distinguishable.
@@ -491,11 +499,13 @@ void main() {
               findsOneWidget,
             );
             expect(
-              find.textContaining('mục lưu trữ của ứng dụng đã vắng mặt'),
+              find.textContaining(
+                'ảnh đã được gỡ khỏi kho lưu trữ của ứng dụng',
+              ),
               findsOneWidget,
             );
             expect(
-              find.textContaining('bản sao lưu, byte ở nhà cung cấp'),
+              find.textContaining('bản sao lưu, dữ liệu còn ở nhà cung cấp'),
               findsOneWidget,
             );
 
@@ -558,7 +568,7 @@ void main() {
 
             await _tapSelectorAndChoose(
               tester,
-              '2026-12-01 · ${photoTestId(3)}',
+              '01/12/2026 · ${photoTestId(3)}',
             );
 
             final confirmButton = find.byKey(
@@ -680,7 +690,7 @@ void main() {
 
               await _tapSelectorAndChoose(
                 tester,
-                '2026-12-01 · ${photoTestId(3)}',
+                '01/12/2026 · ${photoTestId(3)}',
               );
 
               final oldConfirm = Completer<ProgressPhotoDeleteResult>();
@@ -763,7 +773,7 @@ void main() {
             final activeController =
                 ValueNotifier<ProgressPhotoDeletionController>(controller);
             const unrelatedDialogTitle = 'Hộp thoại không liên quan đang mở';
-            final uniqueOption = '2026-12-01 · ${photoTestId(3)}';
+            final uniqueOption = '01/12/2026 · ${photoTestId(3)}';
 
             try {
               await tester.pumpWidget(
@@ -893,7 +903,7 @@ void main() {
 
             await _tapSelectorAndChoose(
               tester,
-              '2026-12-01 · ${photoTestId(3)}',
+              '01/12/2026 · ${photoTestId(3)}',
             );
 
             final confirmDone = Completer<ProgressPhotoDeleteResult>();
@@ -1100,7 +1110,7 @@ void main() {
             findsOneWidget,
           );
           expect(
-            find.textContaining('bản sao lưu, byte ở nhà cung cấp'),
+            find.textContaining('bản sao lưu, dữ liệu còn ở nhà cung cấp'),
             findsOneWidget,
           );
           expect(
@@ -1153,7 +1163,7 @@ void main() {
           );
           await tester.pumpAndSettle();
 
-          await _tapSelectorAndChoose(tester, '2026-12-01 · ${photoTestId(3)}');
+          await _tapSelectorAndChoose(tester, '01/12/2026 · ${photoTestId(3)}');
 
           harness.port.submitWork = (s, i) async =>
               throw StateError('SYNTHETIC_UNKNOWN_NETWORK');
@@ -1183,7 +1193,7 @@ void main() {
             findsOneWidget,
           );
           expect(
-            find.textContaining('bản sao lưu, byte ở nhà cung cấp'),
+            find.textContaining('bản sao lưu, dữ liệu còn ở nhà cung cấp'),
             findsOneWidget,
           );
           final unknownBanner = tester.widget<NouraInlineMessage>(
@@ -1265,14 +1275,14 @@ void main() {
 
                 await _tapSelectorAndChoose(
                   tester,
-                  '2026-12-06 · ${photoTestId(4)}',
+                  '06/12/2026 · ${photoTestId(4)}',
                 );
                 expect(tester.takeException(), isNull);
 
                 final targetSemantics = tester.getSemantics(
                   find.byKey(ProgressPhotoDeletionSection.selectedTargetKey),
                 );
-                expect(targetSemantics.label, contains('2026-12-06'));
+                expect(targetSemantics.label, contains('06/12/2026'));
                 expect(targetSemantics.label, contains(photoTestId(4)));
 
                 final confirmFinder = find.byKey(

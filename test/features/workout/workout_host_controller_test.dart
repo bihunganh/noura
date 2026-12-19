@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:noura/features/workout/application/workout_personal.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -34,6 +35,23 @@ class _Loader implements WorkoutHostContextLoader {
     final request = _Request(lease);
     requests.add(request);
     return request.result.future;
+  }
+}
+
+class _PersonalLoader extends _Loader implements WorkoutPersonalWriter {
+  static const id = 'noura-personal-11111111-1111-4111-8111-111111111111';
+  WorkoutSessionLease? writerLease;
+  int writes = 0;
+  bool loseReply = false;
+  @override
+  Future<String> createPersonal(
+    WorkoutSessionLease lease,
+    WorkoutPersonalRequest request,
+  ) async {
+    writerLease = lease;
+    writes++;
+    if (loseReply) throw TimeoutException('synthetic');
+    return id;
   }
 }
 
@@ -134,6 +152,139 @@ void main() {
     rig.workspace.dispose();
     await client.dispose();
   });
+
+  for (final scenario in ['valid', 'mismatch', 'switch', 'wrongId']) {
+    test(
+      'personal create rereads before publication and preserves draft ($scenario)',
+      () async {
+        final writer = _PersonalLoader();
+        final h = attach(useLoader: writer);
+        await sdk.drain();
+        final first = writer.requests.single;
+        first.result.complete(_context(first));
+        await sdk.drain();
+        expect(await rig.workspace.begin(harness.draft()), isTrue);
+        final before = rig.workspace.state.editor.draft;
+        final request = WorkoutPersonalRequest(
+          name: 'Gánh riêng',
+          muscle: 'Chân',
+          basis: 'barbell-total-kg-v1',
+        );
+        final result = h.createPersonal(request);
+        final check = expectLater(
+          result,
+          scenario == 'valid'
+              ? completion(equals(_PersonalLoader.id))
+              : throwsStateError,
+        );
+        await sdk.drain();
+        expect(writer.requests.length, 2);
+        final second = writer.requests.last;
+        expect(second.lease, same(writer.writerLease));
+        expect(h.context!.catalog.single.exerciseId, 'bench');
+        if (scenario == 'switch') await install('B', sdk.sidB);
+        final added = WorkoutCatalogOption(
+          exerciseId: scenario == 'wrongId'
+              ? 'noura-personal-22222222-2222-4222-8222-222222222222'
+              : _PersonalLoader.id,
+          displayName: scenario == 'mismatch' ? 'Đổi tên' : request.name,
+          catalogVersion: 'noura-personal-v1.Chân',
+          basisId: request.basis,
+          basisLabel: 'Tổng thanh đòn và bánh tạ (kg)',
+          mode: WorkoutLoadMode.externalTotal,
+          allowedSides: {WorkoutSide.bilateral},
+        );
+        second.result.complete(_context(second, catalog: [option(), added]));
+        await check;
+        if (scenario == 'switch') {
+          expect(h.context, isNull);
+          expect(rig.workspace.state.editor.draft, isNull);
+        } else {
+          expect(rig.workspace.state.editor.draft, same(before));
+          expect(h.context!.catalog.length, scenario == 'valid' ? 2 : 1);
+        }
+      },
+    );
+  }
+
+  for (final scenario in [
+    'committed',
+    'late',
+    'otherOwner',
+    'wrongLabel',
+    'reopened',
+  ]) {
+    test(
+      'Lost personal reply reconciles only exact owned cable rule, never resends ($scenario)',
+      () async {
+        final writer = _PersonalLoader()..loseReply = true;
+        final h = attach(useLoader: writer);
+        await sdk.drain();
+        final first = writer.requests.single;
+        first.result.complete(_context(first));
+        await sdk.drain();
+        expect(await rig.workspace.begin(harness.draft()), isTrue);
+        final request = WorkoutPersonalRequest(
+          name: 'Keo cap M6A',
+          muscle: 'Lưng',
+          basis: 'cable-stack-kg-v1',
+        );
+        final cable = WorkoutCatalogOption(
+          exerciseId: _PersonalLoader.id,
+          displayName: request.name,
+          catalogVersion: 'noura-personal-v1.Lưng',
+          basisId: request.basis,
+          basisLabel: scenario == 'wrongLabel'
+              ? 'Sai quy tắc'
+              : 'Mức kg chọn trên một chồng tạ cáp',
+          mode: WorkoutLoadMode.externalTotal,
+          allowedSides: {WorkoutSide.bilateral},
+        );
+        final result = h.createPersonal(request);
+        final outcome = expectLater(
+          result,
+          scenario == 'committed'
+              ? completion(_PersonalLoader.id)
+              : throwsStateError,
+        );
+        await expectLater(h.createPersonal(request), throwsStateError);
+        await sdk.drain();
+        expect(writer.writes, 1);
+        expect(writer.requests, hasLength(2));
+        final read = writer.requests.last;
+        expect(read.lease, same(writer.writerLease));
+        expect(rig.workspace.setTitle('Đã chỉnh sửa'), isTrue);
+        final before = rig.workspace.state.editor.draft;
+        if (scenario == 'otherOwner') {
+          await install('B', sdk.sidB);
+          expect(rig.workspace.state.editor.draft, isNull);
+        }
+        final delayed = scenario == 'late' || scenario == 'reopened';
+        read.result.complete(
+          _context(read, catalog: delayed ? [option()] : [option(), cable]),
+        );
+        await outcome;
+        if (delayed) {
+          // Even if the editor is rebuilt, a second submit must only read.
+          final check = scenario == 'late'
+              ? h.checkPersonal(request)
+              : h.createPersonal(request);
+          await sdk.drain();
+          expect(writer.requests, hasLength(3));
+          final lookup = writer.requests.last;
+          lookup.result.complete(_context(lookup, catalog: [option(), cable]));
+          expect(await check, _PersonalLoader.id);
+        }
+        if (scenario == 'otherOwner') {
+          expect(h.context, isNull);
+        } else {
+          expect(rig.workspace.state.editor.draft, same(before));
+          expect(h.context!.catalog.length, scenario == 'wrongLabel' ? 1 : 2);
+        }
+        expect(writer.writes, 1);
+      },
+    );
+  }
 
   test(
     'withholds workspace and immutable catalog until fresh exact-session context settles',
@@ -423,6 +574,54 @@ void main() {
     },
   );
 
+  testWidgets('missing preference opens settings and reloads on return', (
+    tester,
+  ) async {
+    var opened = 0;
+    await tester.runAsync(() async {
+      attach();
+      await sdk.drain();
+      loader.requests.single.result.completeError(
+        const WorkoutTimezoneRequired(),
+      );
+      await sdk.drain();
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: NouraTheme.light,
+        home: Scaffold(
+          body: WorkoutHostPanel(
+            host: host!,
+            chooseDate: (_) async => null,
+            openTimezone: () => opened++,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Thử lại'), findsNothing);
+    expect(find.text('Chọn múi giờ để bắt đầu tập'), findsOneWidget);
+    await tester.tap(find.text('Chọn múi giờ tập luyện'));
+    await tester.pumpAndSettle();
+    expect(opened, 1);
+    expect(loader.requests, hasLength(1));
+    await tester.runAsync(() async {
+      host!.retry();
+      await sdk.drain();
+      expect(loader.requests, hasLength(2));
+      loader.requests.last.result.completeError(StateError('unavailable'));
+      await sdk.drain();
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Thử lại'), findsOneWidget);
+    expect(find.text('Chọn múi giờ tập luyện'), findsNothing);
+    expect(find.text('Chưa tải được dữ liệu tập luyện'), findsOneWidget);
+    expect(rig.workspace.state.editor.draft, isNull);
+    auth.value = harness.auth('A', status: AuthStatus.signedInIncomplete);
+    await tester.pumpAndSettle();
+    expect(find.text('Chọn múi giờ tập luyện'), findsNothing);
+  });
+
   testWidgets(
     'host panel withholds editor until ready and masks private data on profile invalidation',
     (tester) async {
@@ -435,7 +634,12 @@ void main() {
         MaterialApp(
           theme: NouraTheme.light,
           home: Scaffold(
-            body: WorkoutHostPanel(host: host!, chooseDate: (_) async => null),
+            body: ProviderScope(
+              child: WorkoutHostPanel(
+                host: host!,
+                chooseDate: (_) async => null,
+              ),
+            ),
           ),
         ),
       );

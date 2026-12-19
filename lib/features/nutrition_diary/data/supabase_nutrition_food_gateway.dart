@@ -117,6 +117,10 @@ final class SupabaseNutritionFoodGateway implements NutritionFoodGateway {
     required NutritionLogCommand command,
   }) async {
     final session = _session(ownerId);
+    // Never replay an AI pending command using the manual RPC.
+    if (command.assistant) {
+      throw StateError('Requires assistant reconciliation.');
+    }
     final dynamic rows;
     try {
       rows = await _client

@@ -12,6 +12,11 @@ import 'progress_photo_entry_controller_test.dart'
     show EntryTestPicker, EntryTestUpload;
 import 'progress_sdk_fixtures.dart';
 
+// Timer and injected UTC time are fake, but the controller also checks a
+// real Stopwatch. Avoid making submit depend on a 10 ms host scheduling slot.
+const previewLifetime = Duration(seconds: 30);
+final pastDeadline = previewLifetime + const Duration(milliseconds: 1);
+
 void main() {
   for (final outcome in ProgressPhotoUploadOutcome.values) {
     testWidgets(
@@ -30,9 +35,15 @@ void main() {
         try {
           await f.entry.pick();
           final sent = f.entry.confirm(userConfirmed: true);
-          await entered.future;
-          f.now = f.now.add(const Duration(milliseconds: 11));
-          await tester.pump(const Duration(milliseconds: 11));
+          // A rejected confirmation completes without calling submit.
+          await Future.any<void>([entered.future, sent]);
+          expect(
+            entered.isCompleted,
+            isTrue,
+            reason: 'confirm did not reach submit',
+          );
+          f.now = f.now.add(pastDeadline);
+          await tester.pump(pastDeadline);
           expect(f.entry.state.phase, ProgressPhotoEntryPhase.submitting);
           expect(f.entry.canPick, isFalse);
           reply.complete(f.upload.result(f.current));
@@ -79,7 +90,13 @@ void main() {
         try {
           await f.entry.pick();
           final sent = f.entry.confirm(userConfirmed: true);
-          await entered.future;
+          // A rejected confirmation completes without calling submit.
+          await Future.any<void>([entered.future, sent]);
+          expect(
+            entered.isCompleted,
+            isTrue,
+            reason: 'confirm did not reach submit',
+          );
           f.current = ProgressSessionScope(
             ownerId: sameOwner ? sdkOwner : sdkOther,
             isCurrent: () => true,
@@ -87,8 +104,8 @@ void main() {
           f.entry.refreshBinding();
           await f.progress.bind(f.current);
           final replacement = f.entry.state;
-          f.now = f.now.add(const Duration(milliseconds: 11));
-          await tester.pump(const Duration(milliseconds: 11));
+          f.now = f.now.add(pastDeadline);
+          await tester.pump(pastDeadline);
           reply.complete(f.upload.result(oldScope));
           await sent;
           expect(identical(f.entry.state, replacement), isTrue);
@@ -108,8 +125,8 @@ void main() {
     f.picker.next = () async => selected;
     try {
       await f.entry.pick();
-      f.now = f.now.add(const Duration(milliseconds: 11));
-      await tester.pump(const Duration(milliseconds: 11));
+      f.now = f.now.add(pastDeadline);
+      await tester.pump(pastDeadline);
       expect(f.entry.canConfirm, isFalse);
       await f.entry.confirm(userConfirmed: true);
       expect(f.upload.submits, 0);
@@ -155,7 +172,7 @@ class DeadlineFixture {
         timezone: 'UTC',
         preferenceVersion: 1,
         observedAtUtc: f.now,
-        expiresAtUtc: f.now.add(const Duration(milliseconds: 10)),
+        expiresAtUtc: f.now.add(previewLifetime),
       ),
     );
     return f;

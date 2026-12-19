@@ -328,6 +328,31 @@ final class ProgressSnapshot {
   final List<ProgressGoalPhase> phases;
   final List<ProgressDailyMetric> metrics;
   final List<ProgressPhoto> photos;
+
+  /// Only a photo refresh can replace a snapshot without an intervening
+  /// loading/locked state. Never transfer edits to a newer row version.
+  bool sameFormTargets(ProgressSnapshot previous) {
+    if (ownerId != previous.ownerId ||
+        range.key != previous.range.key ||
+        phases.length != previous.phases.length ||
+        metrics.length != previous.metrics.length) {
+      return false;
+    }
+    final phaseKeys = {
+      for (final p in previous.phases)
+        (p.id, p.version, p.deleted, p.range.key),
+    };
+    final metricKeys = {
+      for (final m in previous.metrics) (m.id, m.version, m.deleted, m.date),
+    };
+    return phases.every(
+          (p) => phaseKeys.contains((p.id, p.version, p.deleted, p.range.key)),
+        ) &&
+        metrics.every(
+          (m) => metricKeys.contains((m.id, m.version, m.deleted, m.date)),
+        );
+  }
+
   ProgressDailyMetric? metricOn(ProgressDate date) {
     for (final row in metrics) {
       if (row.date == date) return row;

@@ -22,8 +22,19 @@ abstract interface class ProgressPhotoEntryUpload {
   Future<ProgressPhotoUploadResult?> reconcile(ProgressSessionScope scope);
 }
 
+abstract interface class ProgressPhotoFirstUploadPort {
+  Future<ProgressPhotoUploadResult> continueFirstUpload(
+    ProgressPhotoReservation proof, {
+    required Uint8List jpeg,
+    required bool userConfirmed,
+    required bool Function() isCurrent,
+    required Future<ProgressCalendar?> Function() readCalendar,
+  });
+}
+
 /// Thin port over the already-tested durable runtime. Caller owns its lifecycle.
-final class SdkProgressPhotoEntryUpload implements ProgressPhotoEntryUpload {
+final class SdkProgressPhotoEntryUpload
+    implements ProgressPhotoEntryUpload, ProgressPhotoFirstUploadPort {
   SdkProgressPhotoEntryUpload({required this.runtime, required this.backend});
   final ProgressPhotoUploadRuntime runtime;
   @override
@@ -44,6 +55,20 @@ final class SdkProgressPhotoEntryUpload implements ProgressPhotoEntryUpload {
     timezone: timezone,
     preferenceVersion: preferenceVersion,
     original: original,
+  );
+  @override
+  Future<ProgressPhotoUploadResult> continueFirstUpload(
+    ProgressPhotoReservation proof, {
+    required Uint8List jpeg,
+    required bool userConfirmed,
+    required bool Function() isCurrent,
+    required Future<ProgressCalendar?> Function() readCalendar,
+  }) => runtime.continueFirstUpload(
+    proof,
+    jpeg: jpeg,
+    userConfirmed: userConfirmed,
+    isCurrent: isCurrent,
+    readCalendar: readCalendar,
   );
   @override
   Future<ProgressPhotoUploadResult?> reconcile(ProgressSessionScope scope) =>
@@ -71,8 +96,10 @@ final class ProgressPhotoEntryState {
     this.preview,
     this.timezone,
     this.message,
+    this.firstUpload = false,
   });
   final ProgressPhotoEntryPhase phase;
+  final bool firstUpload;
   final ProgressDate? date;
   final ProgressPickedPhoto? preview;
   final String? timezone, message;
@@ -140,6 +167,7 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
   ProgressCalendar? _calendar;
   ProgressPickedPhoto? _selection;
   ProgressDate? _date;
+  ProgressPhotoReservation? _reservation;
   final _calendarAge = Stopwatch();
   Timer? _calendarTimer;
   int _epoch = 0;
@@ -154,15 +182,24 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
     final scope = currentScope(), p = progress.state;
     return isEnabled &&
         scope != null &&
+        policy.allowsMutationOwner(scope.ownerId) &&
         scope.isCurrent() &&
         p.snapshot?.ownerId == scope.ownerId &&
         {ProgressViewPhase.ready, ProgressViewPhase.empty}.contains(p.phase);
   }
 
-  bool get canPick =>
-      _eligible &&
-      !_state.isBusy &&
-      _state.phase != ProgressPhotoEntryPhase.pending;
+  bool get canPick {
+    if (!_eligible ||
+        _state.isBusy ||
+        (_state.phase == ProgressPhotoEntryPhase.pending &&
+            _reservation == null)) {
+      return false;
+    }
+    final scope = currentScope();
+    return scope != null &&
+        (!policy.privatePhotosOnly || !progress.needsInitialTimezone(scope));
+  }
+
   bool get canConfirm =>
       _eligible &&
       _state.phase == ProgressPhotoEntryPhase.preview &&
@@ -177,6 +214,7 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
       phase: phase,
       date: _date,
       preview: _selection,
+      firstUpload: _reservation != null,
       timezone: _calendar?.timezone,
       message: message,
     );
@@ -185,6 +223,7 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
 
   void _clear() {
     ++_epoch;
+    _reservation = null;
     picker.cancelPending();
     _selection?.dispose();
     _selection = null;
@@ -219,8 +258,41 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
     }
   }
 
+  String? _dateProblem(
+    ProgressDate date,
+    ProgressCalendar calendar,
+    ProgressSnapshot snapshot,
+  ) {
+    return date.compareTo(calendar.today) > 0
+        ? 'Không thể ghi ảnh cho ngày tương lai.'
+        : !snapshot.range.contains(date)
+        ? 'Ngày chụp nằm ngoài khoảng đang xem. Hãy chọn lại khoảng ngày.'
+        : snapshot.photos
+                  .where((p) => p.date == date && progress.occupiesPhotoSlot(p))
+                  .length >=
+              3
+        ? 'Ngày này đã có đủ 3 ảnh hoặc yêu cầu ảnh. Hãy kiểm tra album và các yêu cầu chờ.'
+        : null;
+  }
+
   bool setDate(ProgressDate date) {
-    if (!_eligible) return false;
+    if (!_eligible ||
+        _reservation != null ||
+        (policy.privatePhotosOnly &&
+            (_state.isBusy ||
+                _state.phase == ProgressPhotoEntryPhase.pending))) {
+      return false;
+    }
+    if (policy.privatePhotosOnly && canConfirm) {
+      final problem = _dateProblem(date, _calendar!, progress.state.snapshot!);
+      if (problem != null) {
+        _emit(ProgressPhotoEntryPhase.preview, message: problem);
+        return false;
+      }
+      _date = date;
+      _emit(ProgressPhotoEntryPhase.preview);
+      return true;
+    }
     _clear();
     _date = date;
     _emit(ProgressPhotoEntryPhase.idle);
@@ -275,7 +347,9 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
 
   Future<void> pick() async {
     if (!canPick) return;
+    final proof = _reservation;
     _clear();
+    _reservation = proof;
     final token = _epoch,
         scope = currentScope()!,
         snapshot = progress.state.snapshot!;
@@ -284,25 +358,66 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
     try {
       final calendar = await calendarFor(scope);
       if (!_current(token, scope, snapshot)) return;
-      if (calendar == null) throw const ProgressPhotoSubmissionFailure();
+      if (calendar == null ||
+          (proof != null &&
+              (!identical(proof.scope, scope) ||
+                  !proof.matchesCalendar(calendar) ||
+                  proof.intent.date != _date))) {
+        throw const ProgressPhotoSubmissionFailure();
+      }
       _acceptCalendar(calendar);
       _date ??= calendar.today;
+      // Reject impossible new SDK intents before choosing any private file.
+      // A held reservation already owns its date and slot on the server.
+      if (policy.privatePhotosOnly && proof == null) {
+        final date = _date!;
+        final problem = _dateProblem(date, calendar, snapshot);
+        if (problem != null) {
+          _clear();
+          _emit(ProgressPhotoEntryPhase.failed, message: problem);
+          return;
+        }
+      }
       selected = await picker.pick(scope);
       if (!_current(token, scope, snapshot) || !_fresh(_calendar)) return;
       if (selected == null) {
-        _emit(ProgressPhotoEntryPhase.idle);
+        _clear();
+        _reservation = proof;
+        _emit(
+          proof == null
+              ? ProgressPhotoEntryPhase.idle
+              : ProgressPhotoEntryPhase.pending,
+        );
+        return;
+      }
+      if (proof != null && !proof.matches(selected.original)) {
+        _clear();
+        _reservation = proof;
+        _emit(
+          ProgressPhotoEntryPhase.pending,
+          message:
+              'Ảnh không khớp với lần giữ chỗ. Hãy chọn đúng ảnh gốc. Chưa tải ảnh lên.',
+        );
         return;
       }
       _selection = selected;
       selected = null;
-      _emit(ProgressPhotoEntryPhase.preview);
+      _emit(
+        ProgressPhotoEntryPhase.preview,
+        message: proof == null
+            ? null
+            : 'Ảnh khớp với lần giữ chỗ. Chỉ tải lên sau khi bạn xác nhận.',
+      );
     } catch (_) {
       if (_current(token, scope, snapshot)) {
         _clear();
         _emit(
-          ProgressPhotoEntryPhase.failed,
-          message:
-              'Không thể chọn ảnh. Hãy chọn JPEG hoặc PNG hợp lệ và thử lại.',
+          proof == null
+              ? ProgressPhotoEntryPhase.failed
+              : ProgressPhotoEntryPhase.pending,
+          message: proof != null
+              ? 'Chưa thể tiếp tục. Hãy kiểm tra lại kết quả lưu ảnh.'
+              : 'Không thể chọn ảnh. Hãy chọn JPEG hoặc PNG hợp lệ và thử lại.',
         );
       }
     } finally {
@@ -312,7 +427,16 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
 
   void cancelPreview() {
     if (_disposed) return;
+    final proof = _reservation;
     _clear();
+    if (proof != null && _eligible) {
+      _emit(
+        ProgressPhotoEntryPhase.pending,
+        message:
+            'Đã bỏ ảnh xem trước. Lần giữ chỗ vẫn còn. Hãy kiểm tra kết quả trước khi tiếp tục.',
+      );
+      return;
+    }
     _emit(
       _eligible ? ProgressPhotoEntryPhase.idle : ProgressPhotoEntryPhase.locked,
     );
@@ -325,30 +449,56 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
         snapshot = progress.state.snapshot!,
         calendar = _calendar!,
         photo = _selection!,
-        date = _date!;
+        date = _date!,
+        proof = _reservation;
     _emit(ProgressPhotoEntryPhase.submitting);
     var handedToSdk = false;
     try {
-      final fresh = await calendarFor(scope);
-      if (!_current(token, scope, snapshot)) return;
-      if (fresh == null ||
-          fresh.timezone != calendar.timezone ||
-          fresh.preferenceVersion != calendar.preferenceVersion) {
-        throw const ProgressPhotoSubmissionFailure();
+      Future<ProgressCalendar?> readCalendar() async {
+        final fresh = await calendarFor(scope);
+        if (!_current(token, scope, snapshot) ||
+            fresh == null ||
+            (policy.privatePhotosOnly && date.compareTo(fresh.today) > 0) ||
+            fresh.timezone != calendar.timezone ||
+            fresh.preferenceVersion != calendar.preferenceVersion ||
+            (proof != null &&
+                (!identical(proof.scope, scope) ||
+                    proof.intent.date != date ||
+                    !proof.matchesCalendar(fresh)))) {
+          throw const ProgressPhotoSubmissionFailure();
+        }
+        _acceptCalendar(fresh);
+        _calendarTimer?.cancel();
+        _calendarTimer = null;
+        return fresh;
       }
-      _acceptCalendar(fresh);
-      // Preview freshness has served its purpose. Once handed to the SDK,
-      // durable pending/result owns recovery; preview expiry cannot revoke it.
-      _calendarTimer?.cancel();
-      _calendarTimer = null;
-      handedToSdk = true;
-      final result = await upload!.submit(
-        scope,
-        date: date,
-        timezone: calendar.timezone,
-        preferenceVersion: calendar.preferenceVersion,
-        original: photo.original,
-      );
+
+      late final ProgressPhotoUploadResult result;
+      if (proof != null) {
+        handedToSdk = true;
+        result = await (upload! as ProgressPhotoFirstUploadPort)
+            .continueFirstUpload(
+              proof,
+              jpeg: photo.original,
+              userConfirmed: userConfirmed,
+              isCurrent: () =>
+                  _current(token, scope, snapshot) &&
+                  identical(_reservation, proof) &&
+                  _fresh(_calendar),
+              readCalendar: readCalendar,
+            );
+      } else {
+        await readCalendar();
+        if (!_current(token, scope, snapshot)) return;
+        handedToSdk = true;
+        result = await upload!.submit(
+          scope,
+          date: date,
+          timezone: calendar.timezone,
+          preferenceVersion: calendar.preferenceVersion,
+          original: photo.original,
+        );
+      }
       if (!_current(token, scope, snapshot)) return;
       if (result.ownerId != scope.ownerId ||
           result.backend != upload!.backend) {
@@ -396,6 +546,24 @@ final class ProgressPhotoEntryController extends ChangeNotifier {
           (result.ownerId != scope.ownerId ||
               result.backend != upload!.backend)) {
         throw const ProgressPhotoSubmissionFailure();
+      }
+      final proof = result?.reservation;
+      if (proof != null &&
+          (policy.privatePhotosOnly || _testOnly) &&
+          upload is ProgressPhotoFirstUploadPort &&
+          result!.outcome == ProgressPhotoUploadOutcome.unresolved &&
+          identical(proof.scope, scope) &&
+          proof.intent.ownerId == scope.ownerId &&
+          proof.intent.backend == upload!.backend &&
+          proof.intent.photoId == result.photoId) {
+        _date = proof.intent.date;
+        _reservation = proof;
+        _emit(
+          ProgressPhotoEntryPhase.pending,
+          message:
+              'Đã giữ chỗ cho ngày ${proof.intent.date.value} nhưng chưa gửi dữ liệu ảnh. Chọn lại đúng ảnh gốc để tải lần đầu.',
+        );
+        return;
       }
       if (result?.outcome == ProgressPhotoUploadOutcome.applied) {
         await _finishSaved(scope, 'Đã đối soát: ảnh đã được lưu.');

@@ -10,12 +10,16 @@ import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/auth/domain/auth_models.dart';
 
 import 'helpers/auth_fakes.dart';
+import 'package:noura/features/nutrition_diary/presentation/nutrition_add_screen.dart';
+import 'package:noura/features/workout/presentation/workout_page.dart';
+import 'package:noura/features/progress/presentation/progress_page.dart';
 
 void main() {
   Future<GoRouter> pumpNouraApp(
     WidgetTester tester, {
     Size viewport = const Size(390, 844),
     double bottomSafeInset = 0,
+    FakeProfileGateway? profile,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = viewport;
@@ -44,6 +48,8 @@ void main() {
       ProviderScope(
         overrides: [
           authenticationGatewayProvider.overrideWithValue(auth),
+          if (profile != null)
+            profileGatewayProvider.overrideWithValue(profile),
           onboardingPersistenceGatewayProvider.overrideWithValue(
             FakeOnboardingPersistenceGateway(),
           ),
@@ -60,7 +66,7 @@ void main() {
     required Size viewport,
     double bottomSafeInset = 0,
   }) {
-    const labels = ['Today', 'Diary', 'Add', 'Progress', 'Profile'];
+    const labels = ['Hôm nay', 'Nhật ký', 'Thêm', 'Tiến trình', 'Hồ sơ'];
     final navigationBar = find.byType(NavigationBar);
     final labelRects = <String, Rect>{};
 
@@ -78,12 +84,18 @@ void main() {
       expect(rect.bottom, lessThanOrEqualTo(viewport.height - bottomSafeInset));
     }
 
-    final addRect = labelRects['Add']!;
-    for (final peer in ['Today', 'Diary']) {
+    final addRect = labelRects['Thêm']!;
+    for (final peer in ['Hôm nay', 'Nhật ký', 'Hồ sơ', 'Tiến trình']) {
+      // Vietnamese labels can span two lines; align label centers in either case.
+      final other = labelRects[peer]!;
+      expect(other.height, lessThanOrEqualTo(addRect.height * 2 + 1));
+      if ((other.height - addRect.height).abs() < 1) {
+        expect((addRect.top - other.top).abs(), lessThanOrEqualTo(1));
+      }
       expect(
-        (addRect.top - labelRects[peer]!.top).abs(),
+        (addRect.center.dy - other.center.dy).abs(),
         lessThanOrEqualTo(1),
-        reason: 'Add must align with a single-line peer: $labelRects',
+        reason: 'Navigation labels must stay aligned: $labelRects',
       );
     }
   }
@@ -95,6 +107,8 @@ void main() {
 
     final context = tester.element(find.byType(Scaffold).first);
     expect(Theme.of(context).brightness, Brightness.light);
+    expect(Localizations.localeOf(context), const Locale('vi', 'VN'));
+    expect(MediaQuery.alwaysUse24HourFormatOf(context), isTrue);
     expect(Theme.of(context).scaffoldBackgroundColor, AppColors.background);
     expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
@@ -108,13 +122,13 @@ void main() {
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
       0,
     );
-    expect(find.text('Today'), findsWidgets);
-    expect(find.text('Diary'), findsOneWidget);
-    expect(find.text('Add'), findsOneWidget);
-    expect(find.text('Progress'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
+    expect(find.text('Hôm nay'), findsWidgets);
+    expect(find.text('Nhật ký'), findsOneWidget);
+    expect(find.text('Thêm'), findsOneWidget);
+    expect(find.text('Tiến trình'), findsOneWidget);
+    expect(find.text('Hồ sơ'), findsOneWidget);
 
-    await tester.tap(find.text('Progress'));
+    await tester.tap(find.text('Tiến trình'));
     await tester.pumpAndSettle();
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
@@ -127,23 +141,58 @@ void main() {
   ) async {
     await pumpNouraApp(tester);
 
-    await tester.tap(find.text('Diary'));
+    await tester.tap(find.text('Nhật ký'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('nutrition-diary-page')), findsOneWidget);
 
-    await tester.tap(find.text('Progress'));
+    await tester.tap(find.text('Tiến trình'));
     await tester.pumpAndSettle();
     expect(find.text('Chưa kết nối nguồn tiến trình.'), findsOneWidget);
 
-    await tester.tap(find.text('Profile'));
+    await tester.tap(find.text('Hồ sơ'));
     await tester.pumpAndSettle();
-    expect(find.text('Profile foundation ready'), findsOneWidget);
+    expect(find.text('Hồ sơ cá nhân'), findsOneWidget);
 
-    await tester.tap(find.text('Today').last);
+    await tester.tap(find.text('Hôm nay').last);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
 
+  testWidgets(
+    'Profile edit validates, cancels, and persists once after confirmation',
+    (tester) async {
+      final gateway = FakeProfileGateway();
+      await pumpNouraApp(
+        tester,
+        profile: gateway,
+        viewport: const Size(320, 680),
+      );
+      await tester.tap(find.text('Hồ sơ'));
+      await tester.pumpAndSettle();
+      Future<void> open() async {
+        await tester.tap(find.byKey(const Key('profile-edit')));
+        await tester.pumpAndSettle();
+      }
+
+      await open();
+      final field = find.byKey(const Key('profile-name'));
+      await tester.enterText(field, 'A');
+      await tester.tap(find.text('Lưu tên'));
+      await tester.pumpAndSettle();
+      expect(gateway.calls, 0);
+      await tester.tap(find.text('Hủy'));
+      await tester.pumpAndSettle();
+      expect(gateway.calls, 0);
+      await open();
+      await tester.enterText(field, '  Minh Anh  ');
+      await tester.tap(find.text('Lưu tên'));
+      await tester.pumpAndSettle();
+      expect(gateway.calls, 1);
+      expect(gateway.submittedNickname, 'Minh Anh');
+      expect(find.text('Minh Anh'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets('tab body and selected indicator use the shared motion system', (
     tester,
   ) async {
@@ -156,7 +205,7 @@ void main() {
     );
     expect(find.byKey(const Key('tab-body-transition')), findsOneWidget);
 
-    await tester.tap(find.text('Diary'));
+    await tester.tap(find.text('Nhật ký'));
     await tester.pump(const Duration(milliseconds: 40));
     final opacity = tester.widget<Opacity>(
       find.descendant(
@@ -175,18 +224,18 @@ void main() {
     (tester) async {
       final router = await pumpNouraApp(tester);
 
-      await tester.tap(find.text('Diary'));
+      await tester.tap(find.text('Nhật ký'));
       await tester.pump(const Duration(milliseconds: 24));
-      await tester.tap(find.text('Progress'));
+      await tester.tap(find.text('Tiến trình'));
       await tester.pump(const Duration(milliseconds: 24));
-      await tester.tap(find.text('Profile'));
+      await tester.tap(find.text('Hồ sơ'));
       await tester.pumpAndSettle();
 
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         4,
       );
-      expect(find.text('Profile foundation ready'), findsOneWidget);
+      expect(find.text('Hồ sơ cá nhân'), findsOneWidget);
       expect(router.routeInformationProvider.value.uri.path, '/profile');
       expect(find.byKey(const Key('tab-body-transition')), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -200,7 +249,7 @@ void main() {
 
     final todayText = find.byKey(const Key('nutrition-today-page'));
     final originalElement = tester.element(todayText);
-    await tester.tap(find.text('Diary'));
+    await tester.tap(find.text('Nhật ký'));
     await tester.pumpAndSettle();
     final offstageToday = find.byKey(
       const Key('nutrition-today-page'),
@@ -209,7 +258,7 @@ void main() {
     expect(offstageToday, findsOneWidget);
     expect(tester.element(offstageToday), same(originalElement));
 
-    await tester.tap(find.text('Today').last);
+    await tester.tap(find.text('Hôm nay').last);
     await tester.pumpAndSettle();
     expect(tester.element(todayText), same(originalElement));
     expect(tester.takeException(), isNull);
@@ -220,13 +269,16 @@ void main() {
   ) async {
     await pumpNouraApp(tester);
 
-    await tester.tap(find.text('Progress'));
+    await tester.tap(find.text('Tiến trình'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Add'));
+    await tester.tap(find.text('Thêm'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('quick-add-sheet')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('quick-add-search')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('nutrition-add-page')), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Back'));
+    await tester.tap(find.byTooltip('Quay lại'));
     await tester.pumpAndSettle();
     expect(find.text('Chưa kết nối nguồn tiến trình.'), findsOneWidget);
     expect(
@@ -241,16 +293,81 @@ void main() {
   ) async {
     await pumpNouraApp(tester);
 
-    await tester.tap(find.text('Add'));
+    await tester.tap(find.text('Thêm'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('quick-add-sheet')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('quick-add-search')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('nutrition-add-page')), findsOneWidget);
-    expect(find.text('Today'), findsNothing);
+    expect(find.text('Hôm nay'), findsNothing);
 
-    await tester.tap(find.byTooltip('Back'));
+    await tester.tap(find.byTooltip('Quay lại'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
-    expect(find.text('Today'), findsWidgets);
+    expect(find.text('Hôm nay'), findsWidgets);
   });
+
+  testWidgets(
+    '8027 quick sheet closes on same tab, opens all food destinations and exercises',
+    (tester) async {
+      await pumpNouraApp(tester, viewport: const Size(320, 740));
+      Future<void> choose(String action) async {
+        await tester.tap(find.byKey(const Key('add-navigation-destination')));
+        await tester.pumpAndSettle();
+        final button = find.byKey(Key('quick-add-$action'));
+        await tester.ensureVisible(button);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('quick-add-sheet')), findsNothing);
+        expect(tester.takeException(), isNull);
+      }
+
+      await tester.tap(find.text('Thêm'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Đóng'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
+      for (final entry in FoodEntry.values) {
+        await choose(entry.name);
+        expect(
+          tester
+              .widget<NutritionAddScreen>(find.byType(NutritionAddScreen))
+              .entry,
+          entry,
+        );
+        await tester.tap(find.byTooltip('Quay lại'));
+        await tester.pumpAndSettle();
+      }
+      for (final action in ['exercises', 'workout']) {
+        await choose(action);
+        expect(
+          tester.widget<WorkoutPage>(find.byType(WorkoutPage)).openExercises,
+          action == 'exercises',
+        );
+        await tester.tap(find.byTooltip('Quay lại'));
+        await tester.pumpAndSettle();
+      }
+      for (final action in [
+        'phases',
+        'photos',
+        'daily',
+        'comparison',
+        'daily',
+      ]) {
+        await choose(action);
+        expect(
+          tester
+              .widget<ProgressPage>(find.byType(ProgressPage))
+              .initialSection
+              .name,
+          action,
+        );
+      }
+      await choose('review');
+      expect(find.byKey(const Key('quick-add-sheet')), findsNothing);
+    },
+  );
 
   testWidgets('mobile viewport renders without overflow', (tester) async {
     const viewport = Size(360, 800);

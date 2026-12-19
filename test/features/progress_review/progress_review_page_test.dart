@@ -9,6 +9,45 @@ import 'package:noura/features/progress_review/presentation/progress_review_page
 import 'review_test_support.dart';
 
 void main() {
+  testWidgets(
+    'Vietnamese connected summary preserves covered days, units and deltas',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final source = mock(0), c = ReviewController(source);
+      addTearDown(c.dispose);
+      await c.select(source.selection);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ProgressReviewPage.connected(
+            controller: c,
+            controls: const SizedBox.shrink(),
+            onSelect: c.select,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Đã ghi nhật ký 2/3 ngày'), findsOneWidget);
+      expect(find.text('Trung bình trên 2 ngày đã ghi'), findsOneWidget);
+      expect(find.text('1.500,00 kcal'), findsOneWidget);
+      expect(find.text('Tổng năng lượng · 3.000,00 kcal'), findsOneWidget);
+      expect(find.textContaining('DỮ LIỆU MOCK'), findsNothing);
+      await tester.scrollUntilVisible(
+        find.textContaining('100,00 kg·lần'),
+        220,
+      );
+      expect(find.textContaining('10,00 kg × 10 lần'), findsOneWidget);
+      expect(find.text('Tổng khối lượng tập'), findsOneWidget);
+      expect(find.text('100,00 kg × 10 lần'), findsNothing);
+      await tester.scrollUntilVisible(find.text('Cân nặng · -0,50 kg'), 220);
+      expect(find.textContaining('69,50 kg'), findsOneWidget);
+      expect(find.text('Trước'), findsOneWidget);
+      expect(find.text('Sau'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
   Future<void> show(
     WidgetTester tester,
     ReviewController c,

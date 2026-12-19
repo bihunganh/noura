@@ -13,6 +13,7 @@ import 'package:noura/features/profile/application/nickname_draft_controller.dar
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../helpers/auth_fakes.dart';
+import '../../../helpers/m6_capture.dart';
 
 void main() {
   Future<(ProviderContainer, GoRouter)> pumpApp(
@@ -79,22 +80,20 @@ void main() {
     WidgetTester tester, {
     String nickname = 'Alex',
   }) async {
-    await tapVisible(tester, find.text('Get Started'));
+    await tapVisible(tester, find.text('Bắt đầu'));
     await enterNicknameAndContinue(tester, nickname: nickname);
   }
 
   Future<void> chooseWeightGoal(WidgetTester tester, String goalLabel) async {
     await startOnboardingDetails(tester);
-    await tapVisible(tester, find.text('Weight management'));
     await tapVisible(tester, find.text(goalLabel));
-    await tapVisible(tester, find.text('Continue'));
+    await tapVisible(tester, find.text('Tiếp tục'));
   }
 
   Future<void> chooseBodyGoal(WidgetTester tester, String goalLabel) async {
     await startOnboardingDetails(tester);
-    await tapVisible(tester, find.text('Muscle & body composition'));
     await tapVisible(tester, find.text(goalLabel));
-    await tapVisible(tester, find.text('Continue'));
+    await tapVisible(tester, find.text('Tiếp tục'));
   }
 
   Future<void> fillBody(
@@ -102,7 +101,7 @@ void main() {
     String currentWeight = '67.4',
     String? targetWeight,
   }) async {
-    await tapVisible(tester, find.text('Female equation'));
+    await tapVisible(tester, find.text('Cho nữ'));
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), '29');
     await tester.enterText(fields.at(1), '164.5');
@@ -110,7 +109,7 @@ void main() {
     if (targetWeight != null) {
       await tester.enterText(fields.at(3), targetWeight);
     }
-    await tapVisible(tester, find.text('Continue'));
+    await tapVisible(tester, find.text('Tiếp tục'));
   }
 
   void seedWeightPlan(OnboardingController controller) {
@@ -155,15 +154,15 @@ void main() {
     );
   }
 
-  testWidgets('Welcome uses a large layered hero and centered content', (
+  testWidgets('Welcome keeps the illustration centered within the page', (
     tester,
   ) async {
     await pumpApp(tester);
 
-    final headline = find.text('Fuel your progress.');
-    final subtitle = find.text('Smarter calorie tracking, built around you.');
-    final getStarted = find.widgetWithText(FilledButton, 'Get Started');
-    final signIn = find.widgetWithText(OutlinedButton, 'Sign In');
+    final headline = find.text('Cùng bắt đầu nhé!');
+    final subtitle = find.text('Lập kế hoạch ăn uống theo mục tiêu của bạn.');
+    final getStarted = find.widgetWithText(FilledButton, 'Bắt đầu');
+    final signIn = find.widgetWithText(OutlinedButton, 'Đăng nhập');
     final frameCenter = tester
         .getCenter(find.byKey(const ValueKey('noura-responsive-frame')))
         .dx;
@@ -173,7 +172,7 @@ void main() {
     expect(find.byKey(const Key('intro-mascot-getStarted')), findsOneWidget);
     expect(
       tester.getSize(find.byKey(const Key('intro-mascot-getStarted'))).width,
-      greaterThan(350),
+      inInclusiveRange(300, 350),
     );
     expect(
       tester.getCenter(find.byKey(const Key('intro-bubble-getStarted'))).dx,
@@ -190,7 +189,7 @@ void main() {
     }
     expect(find.byKey(const Key('get-started')), findsOneWidget);
     expect(find.byKey(const Key('welcome-sign-in')), findsOneWidget);
-    expect(find.bySemanticsLabel('Ready when you are!'), findsOneWidget);
+    expect(find.bySemanticsLabel('Mình sẵn sàng rồi!'), findsOneWidget);
   });
 
   testWidgets('Welcome remains scrollable with increased text scale', (
@@ -200,9 +199,9 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpApp(tester, viewport: const Size(360, 800));
 
-    await tester.ensureVisible(find.text('Sign In'));
+    await tester.ensureVisible(find.text('Đăng nhập'));
     await tester.pumpAndSettle();
-    expect(find.text('Get Started'), findsOneWidget);
+    expect(find.text('Bắt đầu'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -212,10 +211,10 @@ void main() {
     final profile = FakeProfileGateway();
     await pumpApp(tester, profile: profile);
 
-    await tapVisible(tester, find.text('Get Started'));
+    await tapVisible(tester, find.text('Bắt đầu'));
 
-    expect(find.text('What should we call you?'), findsOneWidget);
-    expect(find.text('What should your nutrition plan support?'), findsNothing);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsNothing);
     final backButton = find.byKey(const Key('nickname-back'));
     final backSurface = find
         .ancestor(of: backButton, matching: find.byType(DecoratedBox))
@@ -233,19 +232,16 @@ void main() {
   ) async {
     final profile = FakeProfileGateway();
     final (container, _) = await pumpApp(tester, profile: profile);
-    await tapVisible(tester, find.text('Get Started'));
+    await tapVisible(tester, find.text('Bắt đầu'));
     await enterNicknameAndContinue(tester, nickname: '  Nguyễn An  ');
 
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
     expect(container.read(nicknameDraftControllerProvider), 'Nguyễn An');
     expect(profile.calls, 0);
 
     await tapVisible(tester, find.byKey(const Key('onboarding-back')));
 
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     expect(
       tester
           .widget<TextFormField>(find.byKey(const Key('nickname-input')))
@@ -260,44 +256,59 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    await tapVisible(tester, find.text('Get Started'));
+    await tapVisible(tester, find.text('Bắt đầu'));
     await tester.enterText(find.byKey(const Key('nickname-input')), 'Alex');
     final continueButton = find.byKey(const Key('nickname-continue'));
     await tester.tap(continueButton);
     await tester.tap(continueButton);
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
   });
 
-  testWidgets('goal reveals only the selected focus subgoals', (tester) async {
-    await pumpApp(tester);
+  testWidgets('mobile UX02 direct goals match all existing plan types', (
+    tester,
+  ) async {
+    await loadM6Fonts();
+    final (container, _) = await pumpApp(
+      tester,
+      viewport: const Size(360, 780),
+    );
     await startOnboardingDetails(tester);
-
     expect(
       find.byKey(const ValueKey(NouraMascotAssets.pointingUp)),
       findsOneWidget,
     );
-
-    expect(find.text('Weight management'), findsOneWidget);
-    expect(find.text('Muscle & body composition'), findsOneWidget);
-    expect(find.text('Lose weight'), findsNothing);
-    await tapVisible(tester, find.text('Weight management'));
-    expect(find.text('Lose weight'), findsOneWidget);
-    expect(find.text('Lose fat'), findsNothing);
-
-    await tapVisible(tester, find.text('Muscle & body composition'));
-    expect(find.text('Lose fat'), findsOneWidget);
-    expect(find.text('Lose weight'), findsNothing);
+    expect(find.text('Giảm cân'), findsOneWidget);
+    expect(find.text('Giảm mỡ'), findsOneWidget);
+    await tapVisible(tester, find.text('Tôi chưa biết nên chọn mục tiêu nào'));
+    expect(find.textContaining('con số trên cân'), findsOneWidget);
+    expect(find.textContaining('vóc dáng hơn số cân'), findsOneWidget);
+    expect(container.read(onboardingControllerProvider).hasValidGoal, isFalse);
+    await tester.ensureVisible(find.byKey(const Key('onboarding-back')));
+    await tester.pumpAndSettle();
+    await captureM6(tester, 'onboarding-goal-guide');
+    await tapVisible(tester, find.text('Tôi chưa biết nên chọn mục tiêu nào'));
+    for (final goal in WeightGoal.values) {
+      await tapVisible(tester, find.text(goal.label));
+      final state = container.read(onboardingControllerProvider);
+      expect(state.nutritionFocus, NutritionFocus.weightManagement);
+      expect(state.weightGoal, goal);
+      expect(state.bodyCompositionGoal, isNull);
+    }
+    for (final goal in BodyCompositionGoal.values) {
+      await tapVisible(tester, find.text(goal.label));
+      final state = container.read(onboardingControllerProvider);
+      expect(state.nutritionFocus, NutritionFocus.muscleAndBodyComposition);
+      expect(state.bodyCompositionGoal, goal);
+      expect(state.weightGoal, isNull);
+    }
     expect(
       find.byKey(const ValueKey(NouraMascotAssets.holdingDumbbell)),
       findsOneWidget,
@@ -310,50 +321,146 @@ void main() {
     await pumpApp(tester);
     await startOnboardingDetails(tester);
     FilledButton button() =>
-        tester.widget(find.widgetWithText(FilledButton, 'Continue'));
+        tester.widget(find.widgetWithText(FilledButton, 'Tiếp tục'));
 
     expect(button().onPressed, isNull);
-    await tapVisible(tester, find.text('Weight management'));
-    expect(button().onPressed, isNull);
-    await tapVisible(tester, find.text('Maintain weight'));
+    await tapVisible(tester, find.text('Giữ cân'));
     expect(button().onPressed, isNotNull);
   });
 
   testWidgets('lose weight requires a lower target weight', (tester) async {
     await pumpApp(tester);
-    await chooseWeightGoal(tester, 'Lose weight');
+    await chooseWeightGoal(tester, 'Giảm cân');
     await fillBody(tester, currentWeight: '65');
 
-    expect(
-      find.text('Target weight is required for this goal.'),
-      findsOneWidget,
-    );
+    expect(find.text('Hãy nhập cân nặng mục tiêu.'), findsOneWidget);
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(3), '70');
-    await tapVisible(tester, find.text('Continue'));
+    await tapVisible(tester, find.text('Tiếp tục'));
     expect(
-      find.text('Target weight must be lower than current weight.'),
+      find.text('Cân nặng mục tiêu phải thấp hơn cân nặng hiện tại.'),
       findsOneWidget,
     );
-    expect(find.text('Tell us about you'), findsOneWidget);
+    expect(find.text('Chỉ số cơ thể của bạn'), findsOneWidget);
   });
+
+  testWidgets('body fields preserve decimal commas and compare both formats', (
+    tester,
+  ) async {
+    final (container, _) = await pumpApp(tester);
+    await chooseWeightGoal(tester, 'Giảm cân');
+    await tapVisible(tester, find.text('Cho nữ'));
+    final fields = find.byType(TextFormField);
+    expect(find.byIcon(Icons.cake_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.height_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.monitor_weight_outlined), findsNWidgets(2));
+    await tester.enterText(fields.at(0), '29');
+    await tester.enterText(fields.at(1), '164,5');
+    await tester.enterText(fields.at(2), '30,5');
+    await tester.enterText(fields.at(3), '30.6');
+    await tapVisible(tester, find.text('Tiếp tục'));
+    expect(
+      find.text('Cân nặng mục tiêu phải thấp hơn cân nặng hiện tại.'),
+      findsOneWidget,
+    );
+    expect(
+      container.read(onboardingControllerProvider).currentWeightKg,
+      isNull,
+    );
+
+    await tester.enterText(fields.at(3), '30,4');
+    await tapVisible(tester, find.text('Tiếp tục'));
+    expect(find.text('Bạn vận động ở mức nào?'), findsOneWidget);
+    final profile = container.read(onboardingControllerProvider);
+    expect(profile.heightCm, 164.5);
+    expect(profile.currentWeightKg, 30.5);
+    expect(profile.targetWeightKg, 30.4);
+  });
+
+  testWidgets('rejects weight pairs that would round to the same SQL value', (
+    tester,
+  ) async {
+    final (container, _) = await pumpApp(tester);
+    await chooseWeightGoal(tester, 'Giảm cân');
+    await fillBody(tester, currentWeight: '70,004', targetWeight: '70,003');
+    expect(
+      find.text('Nhập số có tối đa 2 chữ số thập phân.'),
+      findsNWidgets(2),
+    );
+    expect(
+      container.read(onboardingControllerProvider).currentWeightKg,
+      isNull,
+    );
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(2), '70,04');
+    await tester.enterText(fields.at(3), '70.03');
+    await tapVisible(tester, find.text('Tiếp tục'));
+    final profile = container.read(onboardingControllerProvider);
+    expect(profile.currentWeightKg, 70.04);
+    expect(profile.targetWeightKg, 70.03);
+  });
+
+  testWidgets(
+    'malformed input stays visible without saving or dropping digits',
+    (tester) async {
+      final (container, _) = await pumpApp(tester);
+      await chooseWeightGoal(tester, 'Giữ cân');
+      await tapVisible(tester, find.text('Cho nữ'));
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), '29');
+      await tester.enterText(fields.at(1), '164.5');
+      await tester.enterText(fields.at(2), '67.4');
+      for (final (index, input, corrected) in [
+        (0, '2,9', '29'),
+        (1, '1e2', '164.5'),
+        (1, '164.567', '164.5'),
+        (2, '30,,5', '67.4'),
+        (2, '67,4.5', '67.4'),
+        (2, '67,', '67.4'),
+        (2, '-67', '67.4'),
+        (3, '65kg', ''),
+      ]) {
+        await tester.enterText(fields.at(index), input);
+        await tapVisible(tester, find.text('Tiếp tục'));
+        expect(find.text('Chỉ số cơ thể của bạn'), findsOneWidget);
+        expect(
+          tester.widget<TextFormField>(fields.at(index)).controller!.text,
+          input,
+        );
+        expect(
+          container.read(onboardingControllerProvider).currentWeightKg,
+          isNull,
+        );
+        await tester.enterText(fields.at(index), corrected);
+      }
+      await tapVisible(tester, find.text('Tiếp tục'));
+      expect(
+        container.read(onboardingControllerProvider).currentWeightKg,
+        67.4,
+      );
+      expect(
+        container.read(onboardingControllerProvider).targetWeightKg,
+        isNull,
+      );
+    },
+  );
 
   testWidgets('maintenance permits an empty target without inventing one', (
     tester,
   ) async {
     final (container, _) = await pumpApp(tester);
-    await chooseWeightGoal(tester, 'Maintain weight');
+    await chooseWeightGoal(tester, 'Giữ cân');
     await fillBody(tester);
 
-    expect(find.text('How active are you?'), findsOneWidget);
+    expect(find.text('Bạn vận động ở mức nào?'), findsOneWidget);
     expect(container.read(onboardingControllerProvider).targetWeightKg, isNull);
   });
 
   testWidgets('body composition shows optional target context', (tester) async {
     await pumpApp(tester);
-    await chooseBodyGoal(tester, 'Body recomposition');
+    await chooseBodyGoal(tester, 'Tăng cơ và giảm mỡ');
 
-    expect(find.text('Target weight (optional)'), findsOneWidget);
+    expect(find.text('Cân nặng mục tiêu (tùy chọn)'), findsOneWidget);
     expect(find.byKey(const Key('target-weight-helper')), findsOneWidget);
     expect(
       find.byKey(const Key('body-composition-weight-note')),
@@ -361,45 +468,68 @@ void main() {
     );
   });
 
-  testWidgets('resistance frequency appears only for body composition', (
-    tester,
-  ) async {
-    await pumpApp(tester);
-    await chooseBodyGoal(tester, 'Build muscle');
-    await fillBody(tester);
+  testWidgets(
+    'mobile Persona B decides three days by intensity and confirms frequency',
+    (tester) async {
+      await loadM6Fonts();
+      final (container, _) = await pumpApp(
+        tester,
+        viewport: const Size(360, 780),
+      );
+      await chooseBodyGoal(tester, 'Tăng cơ');
+      await fillBody(tester);
 
-    expect(
-      find.byKey(const Key('resistance-frequency-heading')),
-      findsOneWidget,
-    );
-    final calculateButton = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'Calculate my plan'),
-    );
-    expect(calculateButton.onPressed, isNull);
+      expect(
+        find.byKey(const Key('resistance-frequency-heading')),
+        findsOneWidget,
+      );
+      final calculateButton = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Tính kế hoạch'),
+      );
+      expect(calculateButton.onPressed, isNull);
+      await tapVisible(
+        tester,
+        find.text('Tôi tập đúng 3 ngày thì chọn mức nào?'),
+      );
+      expect(find.textContaining('chọn Vận động nhẹ'), findsOneWidget);
+      expect(find.textContaining('chọn Vận động vừa'), findsOneWidget);
+      expect(find.textContaining('tập tạ, chống đẩy'), findsOneWidget);
+      expect(
+        container.read(onboardingControllerProvider).activityLevel,
+        isNull,
+      );
+      await captureM6(tester, 'onboarding-activity-guide');
 
-    await tapVisible(tester, find.text('Moderately active'));
-    expect(
-      tester
-          .widget<FilledButton>(
-            find.widgetWithText(FilledButton, 'Calculate my plan'),
-          )
-          .onPressed,
-      isNull,
-    );
-    await tapVisible(tester, find.text('3–4 days/week'));
-    expect(
-      tester
-          .widget<FilledButton>(
-            find.widgetWithText(FilledButton, 'Calculate my plan'),
-          )
-          .onPressed,
-      isNotNull,
-    );
-  });
+      await tapVisible(tester, find.text('Vận động vừa'));
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, 'Tính kế hoạch'),
+            )
+            .onPressed,
+        isNull,
+      );
+      await tapVisible(tester, find.text('3–4 ngày/tuần'));
+      final state = container.read(onboardingControllerProvider);
+      expect(state.activityLevel, ActivityLevel.moderate);
+      expect(
+        state.resistanceTrainingFrequency,
+        ResistanceTrainingFrequency.threeToFour,
+      );
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, 'Tính kế hoạch'),
+            )
+            .onPressed,
+        isNotNull,
+      );
+    },
+  );
 
   testWidgets('weight management hides resistance frequency', (tester) async {
     await pumpApp(tester);
-    await chooseWeightGoal(tester, 'Maintain weight');
+    await chooseWeightGoal(tester, 'Giữ cân');
     await fillBody(tester);
 
     expect(find.byKey(const Key('resistance-frequency-heading')), findsNothing);
@@ -409,16 +539,16 @@ void main() {
     tester,
   ) async {
     final (container, _) = await pumpApp(tester);
-    await chooseBodyGoal(tester, 'Lose fat');
+    await chooseBodyGoal(tester, 'Giảm mỡ');
     await fillBody(tester, targetWeight: '62');
-    await tapVisible(tester, find.text('Lightly active'));
-    await tapVisible(tester, find.text('1–2 days/week'));
+    await tapVisible(tester, find.text('Vận động nhẹ'));
+    await tapVisible(tester, find.text('1–2 ngày/tuần'));
 
     await tester.ensureVisible(find.byKey(const Key('onboarding-back')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('onboarding-back')));
     await tester.pumpAndSettle();
-    expect(find.text('Tell us about you'), findsOneWidget);
+    expect(find.text('Chỉ số cơ thể của bạn'), findsOneWidget);
     expect(
       tester
           .widgetList<TextFormField>(find.byType(TextFormField))
@@ -427,7 +557,7 @@ void main() {
           .text,
       '62',
     );
-    await tapVisible(tester, find.text('Continue'));
+    await tapVisible(tester, find.text('Tiếp tục'));
 
     final profile = container.read(onboardingControllerProvider);
     expect(profile.activityLevel, ActivityLevel.light);
@@ -435,6 +565,89 @@ void main() {
       profile.resistanceTrainingFrequency,
       ResistanceTrainingFrequency.oneToTwo,
     );
+  });
+
+  testWidgets('mobile UX01 UX03 Persona A fat loss without a scale', (
+    tester,
+  ) async {
+    await loadM6Fonts();
+    final (container, _) = await pumpApp(
+      tester,
+      viewport: const Size(360, 780),
+    );
+    await chooseBodyGoal(tester, 'Giảm mỡ');
+    expect(find.textContaining('Mifflin'), findsNothing);
+    await tapVisible(tester, find.text('Vì sao cần thông tin này?'));
+    expect(find.textContaining('Mifflin'), findsOneWidget);
+    await tapVisible(tester, find.text('Cho nam'));
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), '26');
+    await tester.enterText(fields.at(1), '170');
+    await tester.enterText(fields.at(2), '75');
+    await tapVisible(tester, find.text('Tiếp tục'));
+    await tapVisible(tester, find.text('Ít vận động'));
+    await tapVisible(tester, find.text('Hiện chưa tập'));
+    await tapVisible(tester, find.text('Tính kế hoạch'));
+    final plan = container.read(onboardingControllerProvider).dailyPlan!;
+    expect(plan.proteinGrams, 135);
+    expect(find.text('135 g'), findsOneWidget);
+    expect(find.textContaining('Ghi món ăn'), findsOneWidget);
+    expect(find.byKey(const Key('resistance-training-note')), findsOneWidget);
+    await captureM6(tester, 'onboarding-plan-beginner');
+    await tapVisible(tester, find.text('Những con số này có nghĩa gì?'));
+    expect(
+      find.textContaining('135 g chất đạm không đồng nghĩa với 135 g thịt'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining(
+        '${plan.carbohydrateGrams} g tinh bột và đường không đồng nghĩa với ${plan.carbohydrateGrams} g cơm',
+      ),
+      findsOneWidget,
+    );
+    await tapVisible(tester, find.text('Tôi không có cân thực phẩm thì sao?'));
+    expect(find.textContaining('trên nhãn'), findsOneWidget);
+    await tester.ensureVisible(find.text('Những con số này có nghĩa gì?'));
+    await tester.pumpAndSettle();
+    await captureM6(tester, 'onboarding-plan-guide');
+    await tester.ensureVisible(find.text('Tạo tài khoản và lưu kế hoạch'));
+    await tester.pumpAndSettle();
+    await captureM6(tester, 'onboarding-plan-next-step');
+    expect(container.read(onboardingControllerProvider).dailyPlan, same(plan));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
+    expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Vietnamese plan stays readable on a small phone at 150%', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpApp(
+      tester,
+      viewport: const Size(320, 640),
+      initialLocation: '/onboarding/plan',
+      seed: seedWeightPlan,
+    );
+    expect(
+      find.textContaining(RegExp(r'^[0-9]\.[0-9]{3} kcal$')),
+      findsOneWidget,
+    );
+    expect(find.text('Tinh bột và đường'), findsOneWidget);
+    for (final title in [
+      'Những con số này có nghĩa gì?',
+      'Tôi không có cân thực phẩm thì sao?',
+      'NOURA tính thế nào?',
+    ]) {
+      await tapVisible(tester, find.text(title));
+      expect(tester.takeException(), isNull);
+    }
+    expect(find.textContaining('Mifflin'), findsOneWidget);
+    await tester.ensureVisible(find.text('Tạo tài khoản và lưu kế hoạch'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('weight plan uses weight hierarchy and account gate', (
@@ -446,15 +659,20 @@ void main() {
       seed: seedWeightPlan,
     );
 
-    expect(find.text('Carbs'), findsOneWidget);
-    expect(find.text('Daily protein'), findsNothing);
-    expect(find.text('Weight direction'), findsOneWidget);
-    expect(find.text('Create account & save plan'), findsOneWidget);
-    expect(find.textContaining('Skip'), findsNothing);
-    expect(find.textContaining('guest'), findsNothing);
+    expect(find.text('Tinh bột và đường'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Tinh bột và đường')).dy,
+      lessThan(tester.getTopLeft(find.text('Chất đạm')).dy),
+    );
+    expect(find.text('Hướng thay đổi cân nặng'), findsNothing);
+    await tapVisible(tester, find.text('NOURA tính thế nào?'));
+    expect(find.text('Hướng thay đổi cân nặng'), findsOneWidget);
+    expect(find.text('Tạo tài khoản và lưu kế hoạch'), findsOneWidget);
+    expect(find.textContaining('Bỏ qua'), findsNothing);
+    expect(find.textContaining('khách'), findsNothing);
 
-    await tapVisible(tester, find.text('Create account & save plan'));
-    expect(find.text('Save your plan'), findsOneWidget);
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
     expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
     expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
     container.read(authControllerProvider.notifier).clearPendingSignup();
@@ -469,13 +687,19 @@ void main() {
         seed: seedBodyPlan,
       );
 
-      expect(find.text('Daily protein'), findsOneWidget);
-      expect(find.text('Resistance training'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Chất đạm')).dy,
+        lessThan(tester.getTopLeft(find.text('Tinh bột và đường')).dy),
+      );
+      expect(find.textContaining('Mifflin'), findsNothing);
+      await tapVisible(tester, find.text('NOURA tính thế nào?'));
+      expect(find.textContaining('Mifflin'), findsOneWidget);
+      expect(find.text('Tập sức mạnh'), findsOneWidget);
       expect(
         find.byKey(const Key('body-composition-plan-explanation')),
         findsOneWidget,
       );
-      expect(find.textContaining('Nutrition is only one part'), findsOneWidget);
+      expect(find.textContaining('hỗ trợ cơ bắp'), findsOneWidget);
     },
   );
 
@@ -519,11 +743,11 @@ void main() {
         .dailyPlan!
         .calorieTarget;
 
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your daily plan'), findsOneWidget);
+    expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
     expect(
       container.read(onboardingControllerProvider).dailyPlan!.calorieTarget,
       target,
@@ -533,8 +757,8 @@ void main() {
   testWidgets('Welcome Sign In opens email sign in', (tester) async {
     await pumpApp(tester);
 
-    await tapVisible(tester, find.text('Sign In'));
-    expect(find.text('Welcome back'), findsOneWidget);
+    await tapVisible(tester, find.text('Đăng nhập'));
+    expect(find.text('Chào mừng bạn trở lại'), findsOneWidget);
     expect(find.byKey(const Key('auth-email')), findsOneWidget);
     expect(find.byKey(const Key('auth-password')), findsOneWidget);
     expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
@@ -548,7 +772,7 @@ void main() {
       initialLocation: '/onboarding/plan',
       seed: seedWeightPlan,
     );
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
 
     await tester.enterText(find.byKey(const Key('auth-email')), 'invalid');
     await tester.enterText(find.byKey(const Key('auth-password')), 'short');
@@ -556,13 +780,10 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'different',
     );
-    await tapVisible(tester, find.text('Create account'));
-    expect(find.text('Enter a valid email address.'), findsOneWidget);
-    expect(
-      find.text('Password must be at least 8 characters.'),
-      findsOneWidget,
-    );
-    expect(find.text('Passwords must match.'), findsOneWidget);
+    await tapVisible(tester, find.text('Tạo tài khoản'));
+    expect(find.text('Hãy nhập địa chỉ email hợp lệ.'), findsOneWidget);
+    expect(find.text('Mật khẩu phải có ít nhất 8 ký tự.'), findsOneWidget);
+    expect(find.text('Mật khẩu nhập lại chưa khớp.'), findsOneWidget);
 
     await tester.enterText(
       find.byKey(const Key('auth-email')),
@@ -573,8 +794,8 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
-    expect(find.text('Check your email'), findsOneWidget);
+    await tapVisible(tester, find.text('Tạo tài khoản'));
+    expect(find.text('Kiểm tra email'), findsOneWidget);
     expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
     expect(container.read(onboardingControllerProvider).isCompleted, isFalse);
     container.read(authControllerProvider.notifier).clearPendingSignup();
@@ -590,14 +811,11 @@ void main() {
       'alex@example.com',
     );
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
-    await tapVisible(tester, find.text('Sign in'));
+    await tapVisible(tester, find.text('Đăng nhập'));
 
-    expect(find.textContaining('Nothing was sent or saved'), findsNothing);
-    expect(find.text('Welcome back'), findsNothing);
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Chưa gửi hoặc lưu dữ liệu'), findsNothing);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
     expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
   });
 
@@ -606,11 +824,8 @@ void main() {
   ) async {
     await pumpApp(tester, initialLocation: '/onboarding/plan');
 
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
-    expect(find.text('Your daily plan'), findsNothing);
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
+    expect(find.text('Kế hoạch hằng ngày'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -624,9 +839,9 @@ void main() {
       keyboardInset: 300,
     );
 
-    await tester.ensureVisible(find.text('Create account'));
+    await tester.ensureVisible(find.text('Tạo tài khoản'));
     await tester.pumpAndSettle();
-    expect(find.text('Create account'), findsWidgets);
+    expect(find.text('Tạo tài khoản'), findsWidgets);
     expect(
       find.byKey(const ValueKey(NouraMascotAssets.encouraging)),
       findsNothing,
@@ -646,8 +861,8 @@ void main() {
       router.go('/onboarding/plan');
       await tester.pumpAndSettle();
 
-      expect(find.text('Your daily plan'), findsOneWidget);
-      expect(find.text('Tell us about you'), findsNothing);
+      expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
+      expect(find.text('Chỉ số cơ thể của bạn'), findsNothing);
       expect(
         router.routeInformationProvider.value.uri.path,
         '/onboarding/plan',
@@ -677,7 +892,7 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
 
     expect(find.text(SafeErrorMapper.signUpServerMessage), findsOneWidget);
     expect(find.text(SafeErrorMapper.connectionMessage), findsNothing);
@@ -696,7 +911,7 @@ void main() {
       (tester) async {
         await pumpApp(tester, viewport: viewport);
         expect(tester.takeException(), isNull);
-        expect(find.text('Get Started'), findsOneWidget);
+        expect(find.text('Bắt đầu'), findsOneWidget);
       },
     );
   }
@@ -717,11 +932,31 @@ void main() {
           viewport: viewport,
           seed: seedBodyPlan,
         );
-        await tester.ensureVisible(find.text('Create account & save plan'));
+        await tester.ensureVisible(find.text('Tạo tài khoản và lưu kế hoạch'));
         await tester.pumpAndSettle();
-        expect(find.text('Your daily plan'), findsOneWidget);
+        expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );
   }
+
+  testWidgets('mobile nickname, goal, body information and activity', (
+    tester,
+  ) async {
+    await loadM6Fonts();
+    await pumpApp(tester, viewport: const Size(360, 780));
+    await tapVisible(tester, find.text('Bắt đầu'));
+    await captureM6(tester, 'onboarding-nickname');
+    await enterNicknameAndContinue(tester);
+    await tapVisible(tester, find.text('Giữ cân'));
+    await tester.ensureVisible(find.byKey(const Key('onboarding-back')));
+    await tester.pumpAndSettle();
+    await captureM6(tester, 'onboarding-goal');
+    await tapVisible(tester, find.text('Tiếp tục'));
+    await captureM6(tester, 'onboarding-body');
+    await fillBody(tester);
+    expect(find.text('Bạn vận động ở mức nào?'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await captureM6(tester, 'onboarding-activity');
+  });
 }

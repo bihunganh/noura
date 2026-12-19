@@ -1,0 +1,1324 @@
+{
+  "source": "Open Food Facts contributors",
+  "license": "ODbL 1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "snapshot": "https://huggingface.co/datasets/openfoodfacts/product-database/tree/4b07568c32db6dbf7e77277f56f3c4f16321cab9",
+  "changes": "Vietnamese display names, selection and rounding to four decimal places. Product records at https://world.openfoodfacts.org/product/{code}.",
+  "products": [
+    {
+      "code": "8936036023633",
+      "name": "Orion · Bánh Choco Pie",
+      "brand": "Orion",
+      "sourceName": "Choco Pie",
+      "vnTag": true,
+      "packGrams": 33,
+      "per100g": {
+        "kcal": "424",
+        "protein": "3",
+        "carb": "67",
+        "fat": "15"
+      }
+    },
+    {
+      "code": "8934803054590",
+      "name": "Oishi · Bánh nhân kem Pillows",
+      "brand": "Oishi",
+      "sourceName": "pillow",
+      "vnTag": false,
+      "packGrams": 80,
+      "per100g": {
+        "kcal": "500",
+        "protein": "6.67",
+        "carb": "60",
+        "fat": "26.7"
+      }
+    },
+    {
+      "code": "8936036021646",
+      "name": "O’Star · Snack khoai tây vị tảo biển",
+      "brand": "O’Star",
+      "sourceName": "ostar xanh biển",
+      "vnTag": false,
+      "packGrams": 55,
+      "per100g": {
+        "kcal": "540",
+        "protein": "7",
+        "carb": "56",
+        "fat": "31"
+      }
+    },
+    {
+      "code": "8936074609950",
+      "name": "Ichi · Bánh gạo Nhật",
+      "brand": "Ichi",
+      "sourceName": "BÁNH GẠO NHẬT ICHI 180GR",
+      "vnTag": false,
+      "packGrams": 180,
+      "per100g": {
+        "kcal": "537",
+        "protein": "3.67",
+        "carb": "62.3",
+        "fat": "30.3"
+      }
+    },
+    {
+      "code": "8938506170892",
+      "name": "Karo · Bánh trứng tươi chà bông",
+      "brand": "Karo",
+      "sourceName": "karo trứng tươi chà bông",
+      "vnTag": false,
+      "packGrams": 155,
+      "per100g": {
+        "kcal": "470",
+        "protein": "10",
+        "carb": "46",
+        "fat": "27"
+      }
+    },
+    {
+      "code": "8934637011523",
+      "name": "Cholimex · Tương ớt",
+      "brand": "Cholimex",
+      "sourceName": "Tương Ớt",
+      "vnTag": true,
+      "packGrams": 270,
+      "per100g": {
+        "kcal": "97.5",
+        "protein": "0.94",
+        "carb": "22.8",
+        "fat": "0.286"
+      }
+    },
+    {
+      "code": "8934803024814",
+      "name": "Oishi · Snack Indo Chip",
+      "brand": "Oishi",
+      "sourceName": "Indo chip",
+      "vnTag": false,
+      "packGrams": 68,
+      "per100g": {
+        "kcal": "500",
+        "protein": "3.3333",
+        "carb": "66.6667",
+        "fat": "26.6667"
+      }
+    },
+    {
+      "code": "8936006344485",
+      "name": "JOJO · Đậu Hà Lan vị bò nướng cay",
+      "brand": "JOJO",
+      "sourceName": "đậu hà lan vị bò nướng kay",
+      "vnTag": true,
+      "packGrams": 70,
+      "per100g": {
+        "kcal": "414",
+        "protein": "17",
+        "carb": "57.9",
+        "fat": "12.7"
+      }
+    },
+    {
+      "code": "8938516953072",
+      "name": "Kobee · Khô heo cháy tỏi",
+      "brand": "Kobee",
+      "sourceName": "Khô heo cháy tỏi",
+      "vnTag": false,
+      "packGrams": 50,
+      "per100g": {
+        "kcal": "357",
+        "protein": "26.4",
+        "carb": "50.3",
+        "fat": "5.6"
+      }
+    },
+    {
+      "code": "8938505214740",
+      "name": "Marou · Sô cô la đen Tiền Giang 80%",
+      "brand": "Marou",
+      "sourceName": "Tiền Giang 80%",
+      "vnTag": false,
+      "packGrams": 80,
+      "per100g": {
+        "kcal": "605",
+        "protein": "9",
+        "carb": "43",
+        "fat": "44"
+      }
+    },
+    {
+      "code": "8934563712150",
+      "name": "Hảo Hảo · Mì vị hành phi cay",
+      "brand": "Hảo Hảo",
+      "sourceName": "Hảo Hảo Chilli Crispy Onion flavour",
+      "vnTag": true,
+      "packGrams": 75,
+      "per100g": {
+        "kcal": "463",
+        "protein": "8.5",
+        "carb": "63",
+        "fat": "19"
+      }
+    },
+    {
+      "code": "8934637515465",
+      "name": "Cholimex · Gia vị thịt kho",
+      "brand": "Cholimex",
+      "sourceName": "Gia Vị Thịt Kho",
+      "vnTag": false,
+      "packGrams": 50,
+      "per100g": {
+        "kcal": "218",
+        "protein": "6.32",
+        "carb": "37.6",
+        "fat": "4.71"
+      }
+    },
+    {
+      "code": "8935297103887",
+      "name": "Bibigo · Bánh xếp tôm hẹ",
+      "brand": "Bibigo",
+      "sourceName": "Prawn and chives dumplins - Bibigo Mandu",
+      "vnTag": true,
+      "packGrams": 280,
+      "per100g": {
+        "kcal": "166",
+        "protein": "6.71",
+        "carb": "19.4",
+        "fat": "6.93"
+      }
+    },
+    {
+      "code": "8934760210688",
+      "name": "Momiji · Sandwich khoai tây gạo lứt",
+      "brand": "Momiji",
+      "sourceName": "SANDWICH KHOAI TÂY GẠO LỨT",
+      "vnTag": false,
+      "packGrams": 300,
+      "per100g": {
+        "kcal": "256",
+        "protein": "7.5",
+        "carb": "52",
+        "fat": "2"
+      }
+    },
+    {
+      "code": "8936036027082",
+      "name": "Orion · Snack khoai tây O’Star",
+      "brand": "Orion",
+      "sourceName": "Ostar",
+      "vnTag": false,
+      "packGrams": 55,
+      "per100g": {
+        "kcal": "535",
+        "protein": "7.9",
+        "carb": "55.2",
+        "fat": "31.1"
+      }
+    },
+    {
+      "code": "8934563167165",
+      "name": "Acecook · Mì không chiên Mikochi vị sườn heo",
+      "brand": "Acecook",
+      "sourceName": "Mikochi Mì Không Chiên Vị Sườn Heo",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "386.25",
+        "protein": "11.125",
+        "carb": "66.375",
+        "fat": "8.5"
+      }
+    },
+    {
+      "code": "8934563304157",
+      "name": "Phú Hương · Miến vị lẩu Thái tôm",
+      "brand": "Phú Hương",
+      "sourceName": "Miến Phú Hương Vị Lẩu Thái Tôm",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "335",
+        "protein": "2.6667",
+        "carb": "73.1667",
+        "fat": "3.5"
+      }
+    },
+    {
+      "code": "8934563550196",
+      "name": "Hảo Hảo · Mì trộn ăn liền",
+      "brand": "Hảo Hảo",
+      "sourceName": "Mì Hảo Hảo Trộn Ăn Liền",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "486.0215",
+        "protein": "9.3548",
+        "carb": "60",
+        "fat": "23.2258"
+      }
+    },
+    {
+      "code": "8934637514659",
+      "name": "Cholimex · Tương cà",
+      "brand": "Cholimex",
+      "sourceName": "Tomato Ketchup",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "101",
+        "protein": "1.19",
+        "carb": "23.9",
+        "fat": "0"
+      }
+    },
+    {
+      "code": "8934637517209",
+      "name": "Cholimex · Xốt gà chiên mắm",
+      "brand": "Cholimex",
+      "sourceName": "Xốt Gà Chiên Mắm",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "230",
+        "protein": "4.93",
+        "carb": "38",
+        "fat": "6.43"
+      }
+    },
+    {
+      "code": "8934680011488",
+      "name": "Slide · Khoai tây vị BBQ",
+      "brand": "Slide",
+      "sourceName": "Barbecue Potato Crisps",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "477",
+        "protein": "6.4",
+        "carb": "60.6",
+        "fat": "23.2"
+      }
+    },
+    {
+      "code": "8934680011686",
+      "name": "Slide · Khoai tây vị phô mai",
+      "brand": "Slide",
+      "sourceName": "Potato Crisps",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "502",
+        "protein": "5.5",
+        "carb": "58.5",
+        "fat": "27.3"
+      }
+    },
+    {
+      "code": "8934680028035",
+      "name": "Kinh Đô · Bánh quy giòn vị bò bít tết",
+      "brand": "Kinh Đô",
+      "sourceName": "Beefsteak Flavour Crunchy Crackers",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "509",
+        "protein": "6.52",
+        "carb": "64.2",
+        "fat": "25.2"
+      }
+    },
+    {
+      "code": "8934680047432",
+      "name": "Oreo · Bánh Chocolate Pie",
+      "brand": "Oreo",
+      "sourceName": "Oreo Chocolate Pie",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "418",
+        "protein": "5.8",
+        "carb": "58.3",
+        "fat": "18"
+      }
+    },
+    {
+      "code": "8934696005150",
+      "name": "Hạ Long · Pa tê Hải Phòng",
+      "brand": "Hạ Long",
+      "sourceName": "Pate Hai Phong",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "264",
+        "protein": "9",
+        "carb": "12",
+        "fat": "20"
+      }
+    },
+    {
+      "code": "8934717401343",
+      "name": "Bibigo · Bánh xếp Mandu hải sản",
+      "brand": "Bibigo",
+      "sourceName": "Mandu Hải Sản",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "205",
+        "protein": "8.1",
+        "carb": "22.2",
+        "fat": "9.2"
+      }
+    },
+    {
+      "code": "8934760210374",
+      "name": "Staff · Sandwich chà bông sốt tiêu",
+      "brand": "Staff",
+      "sourceName": "Bánh Sandwich Chà Bông Sốt Têu",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "292",
+        "protein": "9",
+        "carb": "55",
+        "fat": "4"
+      }
+    },
+    {
+      "code": "8934781022567",
+      "name": "Ông Chà Và · Sốt thịt kho tàu",
+      "brand": "Ông Chà Và",
+      "sourceName": "Sốt Thịt Kho Tàu",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "255",
+        "protein": "5.5",
+        "carb": "29.9",
+        "fat": "12.6"
+      }
+    },
+    {
+      "code": "8934781130217",
+      "name": "Okenki · Rong biển nướng",
+      "brand": "Okenki",
+      "sourceName": "Roasted Seaweed",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "584",
+        "protein": "11.1",
+        "carb": "16.6",
+        "fat": "52.6"
+      }
+    },
+    {
+      "code": "8934803043129",
+      "name": "Oishi · Snack phô mai",
+      "brand": "Oishi",
+      "sourceName": "Phomai snack",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "500",
+        "protein": "5.67",
+        "carb": "60",
+        "fat": "26.7"
+      }
+    },
+    {
+      "code": "8934803043259",
+      "name": "Oishi · Snack tôm",
+      "brand": "Oishi",
+      "sourceName": "Snack Tôm",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "423",
+        "protein": "8.67",
+        "carb": "76.7",
+        "fat": "10"
+      }
+    },
+    {
+      "code": "8934803043730",
+      "name": "Oishi · Snack nhân đậu phộng Pinattsu",
+      "brand": "Oishi",
+      "sourceName": "Pinattsu snack nhân đậu phộng",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "506.6667",
+        "protein": "16.6667",
+        "carb": "53.3333",
+        "fat": "26.6667"
+      }
+    },
+    {
+      "code": "8934803061420",
+      "name": "Oishi · Bánh gạo Haku",
+      "brand": "Oishi",
+      "sourceName": "Oishi Haku Rice Crackers",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "466.6667",
+        "protein": "3.3333",
+        "carb": "70",
+        "fat": "20"
+      }
+    },
+    {
+      "code": "8934831106605",
+      "name": "Nhabexims · Trái cây rau củ sấy",
+      "brand": "Nhabexims",
+      "sourceName": "trái cây rau củ sấy nhabexims",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "476.4",
+        "protein": "2.84",
+        "carb": "76.25",
+        "fat": "17.74"
+      }
+    },
+    {
+      "code": "8934952007348",
+      "name": "Kido’s Bakery · Bánh rán Dorayaki",
+      "brand": "Kido’s Bakery",
+      "sourceName": "Dora-yaki Cake",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "379",
+        "protein": "9.89",
+        "carb": "42.1",
+        "fat": "19"
+      }
+    },
+    {
+      "code": "8934966032190",
+      "name": "3 Miền · Chả giò tôm cua",
+      "brand": "3 Miền",
+      "sourceName": "Cha Gio Tom Cua",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "190",
+        "protein": "7",
+        "carb": "37",
+        "fat": "1"
+      }
+    },
+    {
+      "code": "8935001712527",
+      "name": "Alpenliebe · Kẹo mềm dâu nho",
+      "brand": "Alpenliebe",
+      "sourceName": "Kẹo mềm dâu nho",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "414.2",
+        "protein": "5.8",
+        "carb": "79.4",
+        "fat": "7.7"
+      }
+    },
+    {
+      "code": "8935001717706",
+      "name": "Chupa Chups · Kẹo Topmix",
+      "brand": "Chupa Chups",
+      "sourceName": "Topmix",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "333.3333",
+        "protein": "8.3333",
+        "carb": "79.1667",
+        "fat": "0"
+      }
+    },
+    {
+      "code": "8935006356320",
+      "name": "Otto · Bánh mì sandwich",
+      "brand": "Otto",
+      "sourceName": "Sandwich Bread",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "290",
+        "protein": "9",
+        "carb": "54",
+        "fat": "4"
+      }
+    },
+    {
+      "code": "8935006363588",
+      "name": "Otto · Bánh mì hạt",
+      "brand": "Otto",
+      "sourceName": "Otto Nut Bread",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "324",
+        "protein": "11.1",
+        "carb": "49.2",
+        "fat": "8.2"
+      }
+    },
+    {
+      "code": "8935011801433",
+      "name": "Việt Đài · Ngũ cốc dinh dưỡng",
+      "brand": "Việt Đài",
+      "sourceName": "Ngũ Cốc Dinh Dưỡng",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "435",
+        "protein": "4.8",
+        "carb": "80",
+        "fat": "10.5"
+      }
+    },
+    {
+      "code": "8935032201151",
+      "name": "Tuấn Đạt · Mít sấy",
+      "brand": "Tuấn Đạt",
+      "sourceName": "Mít Sấy Jackfruit Chips",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "425",
+        "protein": "5.3",
+        "carb": "71",
+        "fat": "13.3"
+      }
+    },
+    {
+      "code": "8935049020226",
+      "name": "Nutifood · Sữa chua không đường",
+      "brand": "Nutifood",
+      "sourceName": "Sữa Chua Không Đường",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "63.1",
+        "protein": "3.3",
+        "carb": "4.6",
+        "fat": "3.5"
+      }
+    },
+    {
+      "code": "8935105810099",
+      "name": "Sea Crown · Cá thu sốt cà",
+      "brand": "Sea Crown",
+      "sourceName": "Mackerel in Tomato Sauce",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "80",
+        "protein": "11.6",
+        "carb": "3.1",
+        "fat": "2.4"
+      }
+    },
+    {
+      "code": "8935105810242",
+      "name": "Sea Crown · Cá mòi sốt cà",
+      "brand": "Sea Crown",
+      "sourceName": "Sardines in Tomato Sauce",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "94.4",
+        "protein": "14.48",
+        "carb": "3.44",
+        "fat": "2"
+      }
+    },
+    {
+      "code": "8935217420476",
+      "name": "TH true · Phô mai que",
+      "brand": "TH true",
+      "sourceName": "Phomat Que String Cheese",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "280",
+        "protein": "24.5",
+        "carb": "0.5",
+        "fat": "20"
+      }
+    },
+    {
+      "code": "8935217451319",
+      "name": "TH true MILK · Sữa chua ngũ cốc ca cao",
+      "brand": "TH true MILK",
+      "sourceName": "Sữa Chua Ngũ Cốc Ca Cao",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "114.6",
+        "protein": "4",
+        "carb": "17",
+        "fat": "3.4"
+      }
+    },
+    {
+      "code": "8935299645989",
+      "name": "Cobi Bread · Bánh mì kem phô mai trắng",
+      "brand": "Cobi Bread",
+      "sourceName": "White Cheese Cream Ice Bread",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "448",
+        "protein": "9.71",
+        "carb": "52.7",
+        "fat": "22"
+      }
+    },
+    {
+      "code": "8935299646061",
+      "name": "Cobi Bread · Bánh mì kem bánh quy",
+      "brand": "Cobi Bread",
+      "sourceName": "Cookies Fresh Cream Bread",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "323",
+        "protein": "7.39",
+        "carb": "42.2",
+        "fat": "13.9"
+      }
+    },
+    {
+      "code": "8935299648614",
+      "name": "Cobi Bread · Bánh mì túi xúc xích phô mai",
+      "brand": "Cobi Bread",
+      "sourceName": "Cheese Sausage Pocket Toast",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "281",
+        "protein": "9.32",
+        "carb": "28.3",
+        "fat": "14.5"
+      }
+    },
+    {
+      "code": "8935299653854",
+      "name": "Cobi Bread · Bánh mì kem dưa lưới Soboro",
+      "brand": "Cobi Bread",
+      "sourceName": "Melon Cream Soboro Bread",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "330",
+        "protein": "6.82",
+        "carb": "47.6",
+        "fat": "12.5"
+      }
+    },
+    {
+      "code": "8935311100335",
+      "name": "Vifon · Mì Hoàng Gia thịt bằm",
+      "brand": "Vifon",
+      "sourceName": "Hoang Gia - Mi Thit Bam",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "306",
+        "protein": "9.3",
+        "carb": "39.1",
+        "fat": "12.4"
+      }
+    },
+    {
+      "code": "8935311103121",
+      "name": "Vifon · Mì chua cay",
+      "brand": "Vifon",
+      "sourceName": "Mỳ Chua Cay",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "350",
+        "protein": "7.6",
+        "carb": "52",
+        "fat": "11"
+      }
+    },
+    {
+      "code": "8935311110402",
+      "name": "Hoàng Gia · Hủ tiếu Nam Vang",
+      "brand": "Hoàng Gia",
+      "sourceName": "Hủ Tiếu Nam Vang",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "308",
+        "protein": "8.83",
+        "carb": "58",
+        "fat": "4.58"
+      }
+    },
+    {
+      "code": "8935311110587",
+      "name": "Vifon · Cháo gói",
+      "brand": "Vifon",
+      "sourceName": "Cháo gói vifon",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "402.8571",
+        "protein": "8.1429",
+        "carb": "72",
+        "fat": "9.1429"
+      }
+    },
+    {
+      "code": "8936003722064",
+      "name": "L’angfarm · Khô gà lá chanh",
+      "brand": "L’angfarm",
+      "sourceName": "Khô Gà Lá Chanh",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "360",
+        "protein": "40",
+        "carb": "42",
+        "fat": "3"
+      }
+    },
+    {
+      "code": "8936010681675",
+      "name": "Cung Đình · Hủ tiếu Nam Vang",
+      "brand": "Cung Đình",
+      "sourceName": "Hủ Tiếu Nam Vang",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "340",
+        "protein": "5.61",
+        "carb": "65.5",
+        "fat": "6.14"
+      }
+    },
+    {
+      "code": "8936014313084",
+      "name": "Tân Huê Viên · Bánh pía",
+      "brand": "Tân Huê Viên",
+      "sourceName": "Bánh pía",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "300",
+        "protein": "5",
+        "carb": "47.5",
+        "fat": "11.25"
+      }
+    },
+    {
+      "code": "8936014316610",
+      "name": "Tân Huê Viên · Bánh pía chay",
+      "brand": "Tân Huê Viên",
+      "sourceName": "Banh Pia Chay",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "350",
+        "protein": "6",
+        "carb": "55",
+        "fat": "12"
+      }
+    },
+    {
+      "code": "8936028044530",
+      "name": "Barona · Xốt nướng BBQ",
+      "brand": "Barona",
+      "sourceName": "Xốt Gia Vị Hoàn Chỉnh Nướng BBQ",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "282",
+        "protein": "6.5",
+        "carb": "33.3",
+        "fat": "13.7"
+      }
+    },
+    {
+      "code": "8936029425321",
+      "name": "O’Star × Swing · Snack 2MIX phô mai cay",
+      "brand": "O’Star × Swing",
+      "sourceName": "Bánh Snack O'Star X Swing 2MIX Vị Phô Mai Cay",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "512",
+        "protein": "6.1",
+        "carb": "52.1",
+        "fat": "29.1"
+      }
+    },
+    {
+      "code": "8936029427714",
+      "name": "O’Star · Snack vị xoài lắc muối ớt",
+      "brand": "O’Star",
+      "sourceName": "Bánh Snack O'Star Vị Xoài Lắc Muối Ớt",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "515",
+        "protein": "6.6",
+        "carb": "58.2",
+        "fat": "28.4"
+      }
+    },
+    {
+      "code": "8936034879034",
+      "name": "Ponnie · Xúc xích bắp",
+      "brand": "Ponnie",
+      "sourceName": "Xúc xích Bắp",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "178.6",
+        "protein": "10.4",
+        "carb": "12.8",
+        "fat": "9.5"
+      }
+    },
+    {
+      "code": "8936035440011",
+      "name": "Angst-Trường Vinh · Ba rọi xông khói",
+      "brand": "Angst-Trường Vinh",
+      "sourceName": "Ba Rọi Xông Khói",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "321.5",
+        "protein": "15.8",
+        "carb": "2.8",
+        "fat": "27.8"
+      }
+    },
+    {
+      "code": "8936036021172",
+      "name": "Orion · Snack Marine Boy vị rong biển",
+      "brand": "Orion",
+      "sourceName": "Marine Boy Snack Seaweed Favor",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "450",
+        "protein": "7",
+        "carb": "75",
+        "fat": "13"
+      }
+    },
+    {
+      "code": "8936036026191",
+      "name": "An · Bánh gạo vị tảo biển",
+      "brand": "An",
+      "sourceName": "an vị tảo biển",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "520",
+        "protein": "5",
+        "carb": "65",
+        "fat": "27"
+      }
+    },
+    {
+      "code": "8936036026962",
+      "name": "O’Star · Snack phô mai trứng muối",
+      "brand": "O’Star",
+      "sourceName": "Bánh Snack O'Star Vị Phô Mai Trứng Muối",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "560",
+        "protein": "6",
+        "carb": "55",
+        "fat": "34"
+      }
+    },
+    {
+      "code": "8936036027518",
+      "name": "Orion · Bánh quy Gouté",
+      "brand": "Orion",
+      "sourceName": "Goute",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "501",
+        "protein": "9.1",
+        "carb": "60.7",
+        "fat": "23.8"
+      }
+    },
+    {
+      "code": "8936036027891",
+      "name": "Swing · Snack Cheez",
+      "brand": "Swing",
+      "sourceName": "Swing Cheez",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "590",
+        "protein": "6",
+        "carb": "48",
+        "fat": "41"
+      }
+    },
+    {
+      "code": "8936036029475",
+      "name": "Swing · Khoai tây chiên vị bít tết",
+      "brand": "Swing",
+      "sourceName": "Fried Potato Steak Favor",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "550",
+        "protein": "7",
+        "carb": "56",
+        "fat": "33"
+      }
+    },
+    {
+      "code": "8936036029697",
+      "name": "Opera · Bánh vị sô cô la hạt phỉ",
+      "brand": "Opera",
+      "sourceName": "Opera Vị Sô Cô La Hạt Phỉ",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "489.2857",
+        "protein": "6.0714",
+        "carb": "49.2857",
+        "fat": "28.9286"
+      }
+    },
+    {
+      "code": "8936047447022",
+      "name": "Majestic · Bánh quy bơ",
+      "brand": "Majestic",
+      "sourceName": "Butter Cookie",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "510",
+        "protein": "6",
+        "carb": "67",
+        "fat": "25"
+      }
+    },
+    {
+      "code": "8936048470760",
+      "name": "Reeva · Mì lẩu nấm chua cay",
+      "brand": "Reeva",
+      "sourceName": "Mì Lẩu Nắm Chua Cay",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "397",
+        "protein": "8.5",
+        "carb": "58",
+        "fat": "13.7"
+      }
+    },
+    {
+      "code": "8936067661149",
+      "name": "Coffee Braka · Bánh quy cà phê",
+      "brand": "Coffee Braka",
+      "sourceName": "Coffee Biscuits",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "528",
+        "protein": "6.7",
+        "carb": "60.6",
+        "fat": "28.5"
+      }
+    },
+    {
+      "code": "8936074609646",
+      "name": "Ichi · Bánh gạo mini mật ong",
+      "brand": "Ichi",
+      "sourceName": "ichi mini mật ong",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "577",
+        "protein": "4.5",
+        "carb": "53",
+        "fat": "39"
+      }
+    },
+    {
+      "code": "8936078571932",
+      "name": "Bảo Ngọc · Sandwich sữa Hokkaido",
+      "brand": "Bảo Ngọc",
+      "sourceName": "Hokkaido Milk Sandwich",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "289",
+        "protein": "8.37",
+        "carb": "49",
+        "fat": "6.58"
+      }
+    },
+    {
+      "code": "8936079121716",
+      "name": "Poca · Snack bắp phô mai",
+      "brand": "Poca",
+      "sourceName": "Corn And Cheese Snack",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "567",
+        "protein": "6.67",
+        "carb": "53.3",
+        "fat": "36.7"
+      }
+    },
+    {
+      "code": "8936079121822",
+      "name": "Lay’s · Khoai tây vị rong biển gói gia đình",
+      "brand": "Lay’s",
+      "sourceName": "Lays seaweed family pack",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "533.3333",
+        "protein": "6.6667",
+        "carb": "60",
+        "fat": "30"
+      }
+    },
+    {
+      "code": "8936079122331",
+      "name": "Poca · Đậu phộng da cá",
+      "brand": "Poca",
+      "sourceName": "Đậu Phông Da Cá",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "527",
+        "protein": "14.9",
+        "carb": "46",
+        "fat": "31.3"
+      }
+    },
+    {
+      "code": "8936079123864",
+      "name": "Lay’s · Khoai tây MAX vị kem chua hành",
+      "brand": "Lay’s",
+      "sourceName": "MAX Sour Cream & Onion Flavor",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "540",
+        "protein": "5.8667",
+        "carb": "49.6667",
+        "fat": "35.6667"
+      }
+    },
+    {
+      "code": "8938506090053",
+      "name": "Alluvia · Sô cô la đen ít đường 85%",
+      "brand": "Alluvia",
+      "sourceName": "Dark Chocolate 85% Less Sugar",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "620",
+        "protein": "7",
+        "carb": "38",
+        "fat": "47"
+      }
+    },
+    {
+      "code": "8936079124977",
+      "name": "Lay’s · Khoai tây MAX vị tảo biển",
+      "brand": "Lay’s",
+      "sourceName": "Max Tảo Biển",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "520",
+        "protein": "7.57",
+        "carb": "52.3",
+        "fat": "31.3"
+      }
+    },
+    {
+      "code": "8936101345929",
+      "name": "Tân Tân · Đậu phộng tỏi ớt",
+      "brand": "Tân Tân",
+      "sourceName": "Chili Garlic Coated Peanuts",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "500",
+        "protein": "14",
+        "carb": "42",
+        "fat": "30"
+      }
+    },
+    {
+      "code": "8936125676542",
+      "name": "Hoàng Bách · Kẹo mè xửng",
+      "brand": "Hoàng Bách",
+      "sourceName": "Mè Xửng Hoàng Bách",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "327.5",
+        "protein": "6.5",
+        "carb": "65",
+        "fat": "4.6"
+      }
+    },
+    {
+      "code": "8936127150385",
+      "name": "Nuts Fami · Hạt điều rang không muối",
+      "brand": "Nuts Fami",
+      "sourceName": "Roasted Unsalted Cashew Nuts",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "594",
+        "protein": "22",
+        "carb": "32",
+        "fat": "42"
+      }
+    },
+    {
+      "code": "8936136164700",
+      "name": "Omachi · Mì ly xốt bò hầm",
+      "brand": "Omachi",
+      "sourceName": "Mi Ly Xot Bo Han",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "426",
+        "protein": "9.57",
+        "carb": "57.3",
+        "fat": "17.6"
+      }
+    },
+    {
+      "code": "8936177980185",
+      "name": "Fresh Garden · Bánh mì gối trắng",
+      "brand": "Fresh Garden",
+      "sourceName": "Bánh Mỳ Gối Trắng",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "264",
+        "protein": "7.8",
+        "carb": "48.5",
+        "fat": "4.3"
+      }
+    },
+    {
+      "code": "8936177981403",
+      "name": "Fresh Garden · Bánh mì gối nguyên cám",
+      "brand": "Fresh Garden",
+      "sourceName": "Bán mì Gối Nguyên Cám Freshgarden",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "281",
+        "protein": "10.4",
+        "carb": "51",
+        "fat": "4.6"
+      }
+    },
+    {
+      "code": "8936185690878",
+      "name": "LB · Chuối sấy dẻo",
+      "brand": "LB",
+      "sourceName": "Dried Banana Chuối Sấy Dẻo",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "289.1969",
+        "protein": "2.3",
+        "carb": "65.7",
+        "fat": "2"
+      }
+    },
+    {
+      "code": "8936221041817",
+      "name": "Omachi · Mì bắp bò hầm dưa chua",
+      "brand": "Omachi",
+      "sourceName": "Mì Bắp Bò Hầm Dưa Chua",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "365.44",
+        "protein": "7.92",
+        "carb": "49.6",
+        "fat": "15.04"
+      }
+    },
+    {
+      "code": "8936221043064",
+      "name": "Omachi · Mì Tom Yum",
+      "brand": "Omachi",
+      "sourceName": "Mì Tomyum",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "425",
+        "protein": "9.44",
+        "carb": "62.4",
+        "fat": "15.4"
+      }
+    },
+    {
+      "code": "8936221043880",
+      "name": "Omachi · Mì trộn tôm phô mai trứng muối",
+      "brand": "Omachi",
+      "sourceName": "Mì Trộn Tôm Phô Mai Trứng Muối",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "444.5652",
+        "protein": "8.2609",
+        "carb": "60.9783",
+        "fat": "18.587"
+      }
+    },
+    {
+      "code": "8936221340125",
+      "name": "Gufoods · Bánh gạo lứt cỏ ngọt",
+      "brand": "Gufoods",
+      "sourceName": "Bánh Gạo Lứt Brown-Rice Crackers With Stevia",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "394.7368",
+        "protein": "8.7895",
+        "carb": "85.2632",
+        "fat": "2.1053"
+      }
+    },
+    {
+      "code": "8936236472071",
+      "name": "CHIN-SU · Tương ớt Sriracha",
+      "brand": "CHIN-SU",
+      "sourceName": "Tương Ớt Sriracha",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "102.4",
+        "protein": "1.9",
+        "carb": "21.9",
+        "fat": "0.8"
+      }
+    },
+    {
+      "code": "8938502525344",
+      "name": "Thọ Phát · Bánh bao thịt heo hai trứng cút",
+      "brand": "Thọ Phát",
+      "sourceName": "Bánh Bao Thịt Heo 2 Trứng Cút",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "172.6667",
+        "protein": "8",
+        "carb": "23",
+        "fat": "5.4"
+      }
+    },
+    {
+      "code": "8938505214245",
+      "name": "Marou · Sô cô la đen Đồng Nai 72%",
+      "brand": "Marou",
+      "sourceName": "Ðõng Nai 72% Grand Cru de Chocolat Noir Vietnam",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "592",
+        "protein": "8.48",
+        "carb": "48.2",
+        "fat": "40.6"
+      }
+    },
+    {
+      "code": "8938506900109",
+      "name": "Alluvia · Sô cô la đen bạc hà",
+      "brand": "Alluvia",
+      "sourceName": "Sô Cô La Đen Bạc Hà / Dark Chocolate Mint",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "570",
+        "protein": "10",
+        "carb": "50",
+        "fat": "40"
+      }
+    },
+    {
+      "code": "8938506900581",
+      "name": "Alluvia · Sô cô la đen xoài",
+      "brand": "Alluvia",
+      "sourceName": "Sô Cô La Đen Xoài Dark Chocolate Mango",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "545",
+        "protein": "5",
+        "carb": "55",
+        "fat": "35"
+      }
+    },
+    {
+      "code": "8938518376497",
+      "name": "An An · Cơm sấy chà bông",
+      "brand": "An An",
+      "sourceName": "Cơm sấy Chà Bông Siêu chà bông",
+      "vnTag": false,
+      "per100g": {
+        "kcal": "459",
+        "protein": "9.12",
+        "carb": "61.2",
+        "fat": "19.7"
+      }
+    },
+    {
+      "code": "8938539928002",
+      "name": "Lecka · Thanh năng lượng xoài dừa",
+      "brand": "Lecka",
+      "sourceName": "Mango Coconut Energy Bar",
+      "vnTag": true,
+      "per100g": {
+        "kcal": "400",
+        "protein": "5",
+        "carb": "65",
+        "fat": "12.5"
+      }
+    }
+  ]
+}

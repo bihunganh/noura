@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoPicker;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +17,7 @@ import 'package:noura/features/profile/application/nickname_draft_controller.dar
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../helpers/auth_fakes.dart';
+import '../../../helpers/m6_capture.dart';
 
 void main() {
   late FakeAuthenticationGateway authentication;
@@ -96,8 +98,8 @@ void main() {
   }
 
   Future<void> openSignIn(WidgetTester tester) async {
-    await tapVisible(tester, find.text('Sign In'));
-    expect(find.text('Welcome back'), findsOneWidget);
+    await tapVisible(tester, find.text('Đăng nhập'));
+    expect(find.text('Chào mừng bạn trở lại'), findsOneWidget);
     expect(
       find.byKey(const ValueKey(NouraMascotAssets.encouraging)),
       findsOneWidget,
@@ -106,21 +108,17 @@ void main() {
 
   Future<void> openGoalFromSignIn(WidgetTester tester) async {
     await openSignIn(tester);
-    await tapVisible(tester, find.text('Create an account'));
-    expect(find.text('What should we call you?'), findsOneWidget);
+    await tapVisible(tester, find.text('Tạo tài khoản'));
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     await tester.enterText(find.byKey(const Key('nickname-input')), 'Alex');
     await tapVisible(tester, find.byKey(const Key('nickname-continue')));
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
   }
 
   Future<void> selectGoalAndContinue(WidgetTester tester) async {
-    await tapVisible(tester, find.text('Weight management'));
-    await tapVisible(tester, find.text('Maintain weight'));
-    await tapVisible(tester, find.text('Continue'));
-    expect(find.text('Tell us about you'), findsOneWidget);
+    await tapVisible(tester, find.text('Giữ cân'));
+    await tapVisible(tester, find.text('Tiếp tục'));
+    expect(find.text('Chỉ số cơ thể của bạn'), findsOneWidget);
   }
 
   Future<void> submitSignIn(
@@ -129,11 +127,64 @@ void main() {
   }) async {
     await tester.enterText(find.byKey(const Key('auth-email')), email);
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
-    await tapVisible(tester, find.text('Sign in'));
+    await tapVisible(tester, find.text('Đăng nhập'));
   }
 
   Finder editableFor(Key key) =>
       find.descendant(of: find.byKey(key), matching: find.byType(EditableText));
+
+  testWidgets(
+    'session loss clears mounted body inputs and account B starts blank',
+    (tester) async {
+      authentication.session = const AuthUserSession(userId: 'A');
+      await pumpApp(tester);
+      seedPlan();
+      goTo(tester, AppRoutes.bodyPath);
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widgetList<EditableText>(find.byType(EditableText))
+            .any((field) => field.controller.text == '29'),
+        isTrue,
+      );
+      await tapVisible(tester, find.byKey(const Key('age-field')));
+      expect(find.byType(CupertinoPicker), findsWidgets);
+      authentication.emit(null);
+      await tester.pumpAndSettle();
+      expect(find.byType(CupertinoPicker), findsNothing);
+      expect(tester.takeException(), isNull);
+      authentication.emit(const AuthUserSession(userId: 'B'));
+      await tester.pumpAndSettle();
+      container
+          .read(onboardingControllerProvider.notifier)
+          .selectWeightGoal(WeightGoal.maintainWeight);
+      goTo(tester, AppRoutes.bodyPath);
+      await tester.pumpAndSettle();
+      final inputs = tester.widgetList<EditableText>(find.byType(EditableText));
+      expect(inputs.length, greaterThanOrEqualTo(3));
+      expect(inputs.every((field) => field.controller.text.isEmpty), isTrue);
+      expect(persistence.calls, 0);
+    },
+  );
+
+  testWidgets('expired owner cannot leave unsaved nickname in mounted form', (
+    tester,
+  ) async {
+    authentication.nickname = null;
+    authentication.session = const AuthUserSession(userId: 'A');
+    await pumpApp(tester);
+    const input = Key('nickname-input');
+    await tester.enterText(find.byKey(input), 'Alpha');
+    authentication.emit(null);
+    await tester.pumpAndSettle();
+    authentication.emit(const AuthUserSession(userId: 'B'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<EditableText>(editableFor(input)).controller.text,
+      isEmpty,
+    );
+    expect(profile.calls, 0);
+  });
 
   testWidgets('signed-out plan CTA preserves draft and opens Sign Up', (
     tester,
@@ -143,9 +194,9 @@ void main() {
     goTo(tester, '/onboarding/plan');
     await tester.pumpAndSettle();
 
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
 
-    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
     final router = GoRouter.of(tester.element(find.byType(Scaffold)));
     expect(router.canPop(), isTrue);
     expect(
@@ -163,12 +214,12 @@ void main() {
     await pumpApp(tester);
     goTo(tester, '/onboarding/plan');
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
 
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your daily plan'), findsOneWidget);
+    expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
     expect(container.read(onboardingControllerProvider).dailyPlan, isNotNull);
   });
 
@@ -179,12 +230,12 @@ void main() {
     await pumpApp(tester);
     goTo(tester, '/onboarding/plan');
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
 
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Your daily plan'), findsOneWidget);
+    expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
     expect(container.read(onboardingControllerProvider).dailyPlan, isNotNull);
   });
 
@@ -195,16 +246,15 @@ void main() {
     await pumpApp(tester);
     goTo(tester, '/onboarding/plan');
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
-    await tapVisible(tester, find.text('Already have an account? Sign in'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
+    await tapVisible(tester, find.text('Đã có tài khoản? Đăng nhập'));
 
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
-    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('auth-back')));
-    await tester.pumpAndSettle();
-    expect(find.text('Your daily plan'), findsOneWidget);
+    await tapVisible(tester, find.byKey(const Key('auth-back')));
+    expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
     expect(container.read(onboardingControllerProvider).dailyPlan, isNotNull);
   });
 
@@ -215,13 +265,13 @@ void main() {
     await pumpApp(tester);
     goTo(tester, '/onboarding/plan');
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
-    await tapVisible(tester, find.text('Already have an account? Sign in'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
+    await tapVisible(tester, find.text('Đã có tài khoản? Đăng nhập'));
 
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
     expect(container.read(onboardingControllerProvider).dailyPlan, isNotNull);
   });
 
@@ -234,7 +284,7 @@ void main() {
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
   });
 
   testWidgets('Welcome Sign In browser Back returns to Welcome', (
@@ -246,7 +296,7 @@ void main() {
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
   });
 
   testWidgets('Backspace edits password without navigating back', (
@@ -259,7 +309,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
     await tester.pump();
 
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsOneWidget);
     expect(
       tester
           .widget<EditableText>(editableFor(const Key('auth-password')))
@@ -277,7 +327,7 @@ void main() {
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -288,8 +338,8 @@ void main() {
     goTo(tester, '/auth/sign-up');
     await tester.pumpAndSettle();
 
-    expect(find.text('Save your plan'), findsNothing);
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Lưu kế hoạch của bạn'), findsNothing);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -300,12 +350,12 @@ void main() {
     await pumpApp(tester);
     goTo(tester, '/auth/sign-up');
     await tester.pumpAndSettle();
-    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your daily plan'), findsOneWidget);
+    expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
     expect(container.read(onboardingControllerProvider).dailyPlan, isNotNull);
   });
 
@@ -319,9 +369,9 @@ void main() {
       goTo(tester, '/onboarding/plan');
       await tester.pumpAndSettle();
 
-      expect(find.text('Save plan'), findsOneWidget);
-      expect(find.text('Save your plan'), findsNothing);
-      await tapVisible(tester, find.text('Save plan'));
+      expect(find.text('Lưu kế hoạch'), findsOneWidget);
+      expect(find.text('Lưu kế hoạch của bạn'), findsNothing);
+      await tapVisible(tester, find.text('Lưu kế hoạch'));
 
       expect(persistence.calls, 1);
       expect(
@@ -344,7 +394,7 @@ void main() {
     goTo(tester, '/onboarding/plan');
     await tester.pumpAndSettle();
 
-    final button = find.text('Save plan');
+    final button = find.text('Lưu kế hoạch');
     await tester.ensureVisible(button);
     await tester.tap(button);
     await tester.tap(button);
@@ -369,9 +419,9 @@ void main() {
     goTo(tester, '/onboarding/plan');
     await tester.pumpAndSettle();
 
-    await tapVisible(tester, find.text('Save plan'));
+    await tapVisible(tester, find.text('Lưu kế hoạch'));
 
-    expect(find.text('Your daily plan'), findsOneWidget);
+    expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
     expect(
       find.byKey(const Key('onboarding-persistence-error')),
       findsOneWidget,
@@ -384,7 +434,7 @@ void main() {
     expect(container.read(authControllerProvider).isSubmitting, isFalse);
     expect(persistence.calls, 1);
 
-    await tapVisible(tester, find.text('Save plan'));
+    await tapVisible(tester, find.text('Lưu kế hoạch'));
     expect(persistence.calls, 2);
     expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
@@ -396,10 +446,10 @@ void main() {
       await pumpApp(tester);
       await openSignIn(tester);
 
-      await tapVisible(tester, find.text('Create an account'));
+      await tapVisible(tester, find.text('Tạo tài khoản'));
 
-      expect(find.text('What should we call you?'), findsOneWidget);
-      expect(find.text('Save your plan'), findsNothing);
+      expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
+      expect(find.text('Lưu kế hoạch của bạn'), findsNothing);
       expect(container.read(onboardingControllerProvider).dailyPlan, isNull);
       expect(container.read(nicknameDraftControllerProvider), isEmpty);
     },
@@ -418,10 +468,10 @@ void main() {
     expect(container.read(onboardingControllerProvider).dailyPlan, isNull);
     await tapVisible(tester, find.byKey(const Key('onboarding-back')));
 
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     await tapVisible(tester, find.byKey(const Key('nickname-back')));
 
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsOneWidget);
     expect(
       router.routeInformationProvider.value.uri.path,
       AppRoutes.signInPath,
@@ -441,11 +491,11 @@ void main() {
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsOneWidget);
     expect(
       GoRouter.of(
         tester.element(find.byType(Scaffold)),
@@ -458,11 +508,11 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    await tapVisible(tester, find.text('Get Started'));
+    await tapVisible(tester, find.text('Bắt đầu'));
 
     await tapVisible(tester, find.byKey(const Key('nickname-back')));
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
     expect(
       GoRouter.of(
         tester.element(find.byType(Scaffold)),
@@ -475,12 +525,12 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    await tapVisible(tester, find.text('Get Started'));
+    await tapVisible(tester, find.text('Bắt đầu'));
 
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -493,21 +543,18 @@ void main() {
     final selected = container.read(onboardingControllerProvider).goalSelection;
 
     await tapVisible(tester, find.byKey(const Key('onboarding-back')));
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
     expect(
       container.read(onboardingControllerProvider).goalSelection,
       selected,
     );
 
     await tapVisible(tester, find.byKey(const Key('onboarding-back')));
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     expect(container.read(nicknameDraftControllerProvider), 'Alex');
 
     await tapVisible(tester, find.byKey(const Key('nickname-back')));
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsOneWidget);
     expect(
       container.read(onboardingControllerProvider).goalSelection,
       selected,
@@ -518,31 +565,28 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    await tapVisible(tester, find.text('Get Started'));
+    await tapVisible(tester, find.text('Bắt đầu'));
     await tester.enterText(find.byKey(const Key('nickname-input')), 'Alex');
     await tapVisible(tester, find.byKey(const Key('nickname-continue')));
     await selectGoalAndContinue(tester);
     final selected = container.read(onboardingControllerProvider).goalSelection;
 
     await tapVisible(tester, find.byKey(const Key('onboarding-back')));
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
     expect(
       container.read(onboardingControllerProvider).goalSelection,
       selected,
     );
 
     await tapVisible(tester, find.byKey(const Key('onboarding-back')));
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     expect(
       container.read(onboardingControllerProvider).goalSelection,
       selected,
     );
 
     await tapVisible(tester, find.byKey(const Key('nickname-back')));
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
   });
 
   testWidgets('direct signed-out Goal Back falls back to nickname', (
@@ -561,7 +605,7 @@ void main() {
     await tester.tap(find.byKey(const Key('onboarding-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -585,15 +629,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
     expect(router.canPop(), isFalse);
     await tester.tap(find.byKey(const Key('onboarding-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('What should we call you?'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
     expect(
       router.routeInformationProvider.value.uri.path,
       AppRoutes.onboardingNicknamePath,
@@ -618,10 +659,7 @@ void main() {
       ).routeInformationProvider.value.uri.path,
       AppRoutes.goalPath,
     );
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
     expect(
       tester
           .widget<IconButton>(find.byKey(const Key('onboarding-back')))
@@ -631,12 +669,9 @@ void main() {
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome back'), findsNothing);
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
-    expect(find.text('Sign out'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
+    expect(find.text('Đăng xuất'), findsOneWidget);
     expect(
       GoRouter.of(
         tester.element(find.byType(Scaffold)),
@@ -656,10 +691,10 @@ void main() {
     await tester.tap(find.byKey(const Key('incomplete-onboarding-sign-out')));
     await tester.pumpAndSettle();
     expect(
-      find.text('Your unsaved onboarding details will be cleared.'),
+      find.text('Thông tin thiết lập chưa lưu sẽ bị xóa.'),
       findsOneWidget,
     );
-    await tester.tap(find.widgetWithText(FilledButton, 'Sign out'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Đăng xuất'));
     await tester.pumpAndSettle();
 
     expect(authentication.signOutCalls, 1);
@@ -669,7 +704,7 @@ void main() {
     );
     expect(container.read(authControllerProvider).session.pendingEmail, isNull);
     expect(container.read(onboardingControllerProvider).dailyPlan, isNull);
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
   });
 
   testWidgets('missing profile is bootstrap failure with retry and sign out', (
@@ -680,8 +715,8 @@ void main() {
     await pumpApp(tester);
 
     expect(find.text(AuthController.missingProfileMessage), findsOneWidget);
-    expect(find.text('Retry'), findsOneWidget);
-    expect(find.text('Sign out'), findsOneWidget);
+    expect(find.text('Thử lại'), findsOneWidget);
+    expect(find.text('Đăng xuất'), findsOneWidget);
     expect(
       container.read(authControllerProvider).session.status,
       AuthStatus.failure,
@@ -696,24 +731,43 @@ void main() {
 
     await pumpApp(tester);
 
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('fixing credentials clears inline errors without submitting', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await openSignIn(tester);
+    final email = find.byKey(const Key('auth-email'));
+    await tester.enterText(email, 'm');
+    await tester.pumpAndSettle();
+    expect(find.text('Hãy nhập địa chỉ email hợp lệ.'), findsNothing);
+    await tapVisible(tester, find.text('Đăng nhập'));
+    expect(find.text('Hãy nhập địa chỉ email hợp lệ.'), findsOneWidget);
+    await tester.enterText(email, 'minh@example.com');
+    await tester.pumpAndSettle();
+    expect(find.text('Hãy nhập địa chỉ email hợp lệ.'), findsNothing);
+    expect(find.text('Mật khẩu phải có ít nhất 8 ký tự.'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('auth-password')), 'synthetic');
+    await tester.pumpAndSettle();
+    expect(find.text('Mật khẩu phải có ít nhất 8 ký tự.'), findsNothing);
+    expect(find.text('Chào mừng bạn trở lại'), findsOneWidget);
+    expect(container.read(authControllerProvider).isSubmitting, isFalse);
   });
 
   testWidgets('invalid sign-in remains visible and loading ends', (
     tester,
   ) async {
     authentication.nextError = const AuthFailure(
-      'Email or password is incorrect.',
+      'Email hoặc mật khẩu không đúng.',
     );
     await pumpApp(tester);
     await openSignIn(tester);
     await submitSignIn(tester);
 
-    expect(find.text('Email or password is incorrect.'), findsOneWidget);
+    expect(find.text('Email hoặc mật khẩu không đúng.'), findsOneWidget);
     expect(container.read(authControllerProvider).isSubmitting, isFalse);
   });
 
@@ -729,17 +783,17 @@ void main() {
 
     for (var attempt = 0; attempt < 4; attempt++) {
       authentication.nextError = const AuthFailure(
-        'Email or password is incorrect.',
+        'Email hoặc mật khẩu không đúng.',
       );
       await tester.enterText(
         find.byKey(const Key('auth-password')),
         'wrong-password-$attempt',
       );
-      await tapVisible(tester, find.text('Sign in'));
+      await tapVisible(tester, find.text('Đăng nhập'));
 
       expect(authentication.signInCalls, attempt + 1);
       expect(container.read(authControllerProvider).isSubmitting, isFalse);
-      expect(find.text('Email or password is incorrect.'), findsOneWidget);
+      expect(find.text('Email hoặc mật khẩu không đúng.'), findsOneWidget);
       expect(
         tester
             .widget<EditableText>(editableFor(const Key('auth-email')))
@@ -765,7 +819,7 @@ void main() {
           .text,
       'correctable-password',
     );
-    await tester.tap(find.byTooltip('Show password'));
+    await tester.tap(find.byTooltip('Hiện mật khẩu'));
     await tester.pump();
     expect(
       tester
@@ -798,7 +852,7 @@ void main() {
         find.byKey(const Key('auth-password')),
         'wrong-password',
       );
-      await tapVisible(tester, find.text('Sign in'));
+      await tapVisible(tester, find.text('Đăng nhập'));
 
       expect(container.read(authControllerProvider).isSubmitting, isFalse);
       expect(find.textContaining('raw'), findsNothing);
@@ -845,7 +899,7 @@ void main() {
     await submitSignIn(tester);
 
     expect(
-      find.text('Too many attempts. Please wait and try again.'),
+      find.text('Bạn đã thử quá nhiều lần. Vui lòng đợi rồi thử lại.'),
       findsOneWidget,
     );
     expect(container.read(authControllerProvider).isSubmitting, isFalse);
@@ -872,7 +926,7 @@ void main() {
       find.byKey(const Key('auth-password')),
       'wrong-password',
     );
-    await tester.tap(find.text('Sign in'));
+    await tester.tap(find.text('Đăng nhập'));
     await tester.pump();
 
     expect(container.read(authControllerProvider).isSubmitting, isTrue);
@@ -890,13 +944,13 @@ void main() {
     );
 
     authentication.nextError = const AuthFailure(
-      'Email or password is incorrect.',
+      'Email hoặc mật khẩu không đúng.',
     );
     await tester.enterText(
       find.byKey(const Key('auth-password')),
       'another-password',
     );
-    await tapVisible(tester, find.text('Sign in'));
+    await tapVisible(tester, find.text('Đăng nhập'));
     expect(authentication.signInCalls, 2);
   });
 
@@ -912,7 +966,7 @@ void main() {
     );
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
 
-    final submit = find.text('Sign in');
+    final submit = find.text('Đăng nhập');
     await tester.tap(submit);
     await tester.tap(submit);
     await tester.pump();
@@ -956,7 +1010,7 @@ void main() {
       'synthetic@example.com',
     );
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
-    await tester.tap(find.text('Sign in'));
+    await tester.tap(find.text('Đăng nhập'));
     await tester.pump(const Duration(milliseconds: 101));
     await tester.pumpAndSettle();
     expect(find.text(SafeErrorMapper.signInTimeoutMessage), findsOneWidget);
@@ -973,19 +1027,165 @@ void main() {
     );
   });
 
+  Future<void> openRecovery(WidgetTester tester) async {
+    authentication.nextError = const AuthFailure(
+      'Chưa xác nhận.',
+      emailUnconfirmed: true,
+    );
+    await pumpApp(tester);
+    await openSignIn(tester);
+    await submitSignIn(tester);
+    await tapVisible(tester, find.text('Nhập mã xác nhận'));
+  }
+
+  for (final withDraft in [false, true]) {
+    testWidgets(
+      'recovery flow from sign-in resolves the real profile, draft=$withDraft',
+      (tester) async {
+        if (withDraft) seedPlan();
+        authentication.nickname = null;
+        authentication.onboardingComplete = withDraft;
+        if (withDraft) authentication.nickname = 'Existing';
+        await openRecovery(tester);
+        await tester.enterText(find.byKey(const Key('otp-code')), '123456');
+        await tapVisible(tester, find.text('Xác nhận'));
+        expect(authentication.verifyCalls, 1);
+        expect(persistence.calls, 0);
+        expect(profile.calls, 0);
+        expect(
+          find.byKey(
+            Key(withDraft ? 'nutrition-today-page' : 'nickname-input'),
+          ),
+          findsOneWidget,
+        );
+      },
+    );
+  }
+
+  testWidgets('recovery flow Back goes to the sign-in form', (tester) async {
+    await openRecovery(tester);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expectLocation(tester, AppRoutes.signInPath);
+    expect(container.read(authControllerProvider).session.pendingEmail, isNull);
+  });
+
+  testWidgets(
+    'recovery flow no resend while verifying and no verify during resend',
+    (tester) async {
+      await openRecovery(tester);
+      final controller = container.read(authControllerProvider.notifier);
+      final resend = authentication.delayNextResend();
+      final first = controller.resendOtp();
+      await tester.pump();
+      expect(await controller.verifyOtp('123456'), isFalse);
+      expect(authentication.verifyCalls, 0);
+      resend.complete();
+      await first;
+      await tester.pump(const Duration(seconds: 61));
+      final delayed = authentication.delayNextVerify();
+      final check = controller.verifyOtp('123456');
+      await tester.pump();
+      expect(await controller.resendOtp(), isFalse);
+      expect(authentication.resendCalls, 1);
+      delayed.completeError(const AuthFailure('Invalid'));
+      await check;
+      await tester.pumpAndSettle();
+      expect(container.read(authControllerProvider).isSubmitting, isFalse);
+      expect(container.read(authControllerProvider).isResending, isFalse);
+    },
+  );
+
+  testWidgets(
+    'recovery flow after confirmed signup retries save without asking for another code',
+    (tester) async {
+      seedPlan();
+      await pumpApp(tester);
+      final controller = container.read(authControllerProvider.notifier);
+      controller.prepareOtpForEmail('test@example.org');
+      goTo(tester, AppRoutes.otpPath);
+      await tester.pumpAndSettle();
+      persistence.nextError = Exception('offline');
+      await tester.enterText(find.byKey(const Key('otp-code')), '123456');
+      await tapVisible(tester, find.text('Xác nhận'));
+      expect(find.byKey(const Key('otp-code')), findsNothing);
+      expect(find.text('Gửi lại mã'), findsNothing);
+      expect(await controller.resendOtp(), isFalse);
+      expect(await controller.verifyOtp('123456'), isFalse);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expectLocation(tester, AppRoutes.planPath);
+      expect(container.read(authControllerProvider).session.isSignedIn, isTrue);
+      expect(
+        container.read(authControllerProvider).session.pendingEmail,
+        isNull,
+      );
+      await tapVisible(tester, find.text('Lưu kế hoạch'));
+      expect(authentication.verifyCalls, 1);
+      expect(profile.calls, 1);
+      expect(persistence.calls, 2);
+      expectLocation(tester, AppRoutes.todayPath);
+    },
+  );
+
+  testWidgets(
+    'recovery flow does not offer the old code after changing email',
+    (tester) async {
+      authentication.nextError = const AuthFailure(
+        'Chưa xác nhận.',
+        emailUnconfirmed: true,
+      );
+      await pumpApp(tester);
+      await openSignIn(tester);
+      await submitSignIn(tester);
+      expect(find.text('Nhập mã xác nhận'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('auth-email')),
+        'second@example.org',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Nhập mã xác nhận'), findsNothing);
+      expect(find.byKey(const Key('auth-error')), findsNothing);
+      expect(authentication.resendCalls, 0);
+    },
+  );
+
+  testWidgets(
+    'recovery flow keeps a verified session on retry after saving fails',
+    (tester) async {
+      seedPlan();
+      await pumpApp(tester);
+      final controller = container.read(authControllerProvider.notifier);
+      controller.prepareOtpForEmail('test@example.org');
+      goTo(tester, AppRoutes.otpPath);
+      await tester.pumpAndSettle();
+      persistence.nextError = Exception('offline');
+      await tester.enterText(find.byKey(const Key('otp-code')), '123456');
+      await tapVisible(tester, find.text('Xác nhận'));
+      await tapVisible(tester, find.text('Thử lưu lại kế hoạch'));
+      expect(authentication.verifyCalls, 1);
+      expect(profile.calls, 1);
+      expect(persistence.calls, 2);
+      expectLocation(tester, AppRoutes.todayPath);
+    },
+  );
+
   testWidgets('unconfirmed sign-in remains visible with OTP recovery', (
     tester,
   ) async {
     authentication.nextError = const AuthFailure(
-      'Confirm your email before signing in.',
+      'Hãy xác nhận email trước khi đăng nhập.',
       emailUnconfirmed: true,
     );
     await pumpApp(tester);
     await openSignIn(tester);
     await submitSignIn(tester);
 
-    expect(find.text('Confirm your email before signing in.'), findsOneWidget);
-    expect(find.text('Enter confirmation code'), findsOneWidget);
+    expect(
+      find.text('Hãy xác nhận email trước khi đăng nhập.'),
+      findsOneWidget,
+    );
+    expect(find.text('Nhập mã xác nhận'), findsOneWidget);
     expect(container.read(authControllerProvider).isSubmitting, isFalse);
   });
 
@@ -993,7 +1193,7 @@ void main() {
     tester,
   ) async {
     authentication.nextError = const AuthFailure(
-      'Email or password is incorrect.',
+      'Email hoặc mật khẩu không đúng.',
     );
     await pumpApp(tester);
     await openSignIn(tester);
@@ -1003,8 +1203,8 @@ void main() {
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.welcomePath);
     expect(routerFor(tester).canPop(), isFalse);
 
@@ -1024,7 +1224,7 @@ void main() {
     tester,
   ) async {
     authentication.nextError = const AuthFailure(
-      'Email or password is incorrect.',
+      'Email hoặc mật khẩu không đúng.',
     );
     await pumpApp(tester);
     await openSignIn(tester);
@@ -1034,8 +1234,8 @@ void main() {
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.welcomePath);
     expect(routerFor(tester).canPop(), isFalse);
 
@@ -1051,7 +1251,7 @@ void main() {
     await pumpApp(tester);
     final failures = <Object>[
       const AuthFailure(
-        'Confirm your email before signing in.',
+        'Hãy xác nhận email trước khi đăng nhập.',
         emailUnconfirmed: true,
       ),
       const AuthApiException('Request rejected', statusCode: '429'),
@@ -1067,8 +1267,8 @@ void main() {
       expect(await tester.binding.handlePopRoute(), isTrue);
       await tester.pumpAndSettle();
 
-      expect(find.text('Fuel your progress.'), findsOneWidget);
-      expect(find.text('Welcome back'), findsNothing);
+      expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+      expect(find.text('Chào mừng bạn trở lại'), findsNothing);
       expectLocation(tester, AppRoutes.welcomePath);
       expect(tester.takeException(), isNull);
     }
@@ -1085,7 +1285,7 @@ void main() {
       'synthetic@example.com',
     );
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
-    await tester.tap(find.text('Sign in'));
+    await tester.tap(find.text('Đăng nhập'));
     await tester.pump(const Duration(milliseconds: 101));
     await tester.pumpAndSettle();
     expect(find.text(SafeErrorMapper.signInTimeoutMessage), findsOneWidget);
@@ -1093,8 +1293,8 @@ void main() {
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.welcomePath);
     expect(tester.takeException(), isNull);
   });
@@ -1110,12 +1310,12 @@ void main() {
       'synthetic@example.com',
     );
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
-    await tester.tap(find.text('Sign in'));
+    await tester.tap(find.text('Đăng nhập'));
     await tester.pump();
 
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
     expectLocation(tester, AppRoutes.welcomePath);
 
     delayed.completeError(const AuthFailure('Late browser failure.'));
@@ -1138,8 +1338,8 @@ void main() {
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expect(find.textContaining('raw generic'), findsNothing);
     expectLocation(tester, AppRoutes.welcomePath);
     expect(routerFor(tester).canPop(), isFalse);
@@ -1152,7 +1352,7 @@ void main() {
     goTo(tester, AppRoutes.signInPath);
     await tester.pumpAndSettle();
     authentication.nextError = const AuthFailure(
-      'Email or password is incorrect.',
+      'Email hoặc mật khẩu không đúng.',
     );
     await submitSignIn(tester);
     expect(routerFor(tester).canPop(), isFalse);
@@ -1160,8 +1360,8 @@ void main() {
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.welcomePath);
     expect(find.byKey(const Key('auth-error')), findsNothing);
   });
@@ -1170,17 +1370,17 @@ void main() {
     tester,
   ) async {
     authentication.nextError = const AuthFailure(
-      'Email or password is incorrect.',
+      'Email hoặc mật khẩu không đúng.',
     );
     await pumpApp(tester);
     await openSignIn(tester);
     await submitSignIn(tester);
 
-    await tapVisible(tester, find.text('Create an account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
     expect(find.byKey(const Key('auth-error')), findsNothing);
     await tapVisible(tester, find.byKey(const Key('nickname-back')));
 
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsOneWidget);
     expect(find.byKey(const Key('auth-error')), findsNothing);
 
     authentication.nextError = const AuthFailure('Newest failed attempt.');
@@ -1193,24 +1393,27 @@ void main() {
   ) async {
     const email = 'pending@example.com';
     authentication.nextError = const AuthFailure(
-      'Confirm your email before signing in.',
+      'Hãy xác nhận email trước khi đăng nhập.',
       emailUnconfirmed: true,
     );
     await pumpApp(tester);
     await openSignIn(tester);
     await submitSignIn(tester, email: email);
-    expect(find.text('Confirm your email before signing in.'), findsOneWidget);
+    expect(
+      find.text('Hãy xác nhận email trước khi đăng nhập.'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.welcomePath);
     await openSignIn(tester);
 
-    expect(find.text('Confirm your email before signing in.'), findsNothing);
-    expect(find.text('Enter confirmation code'), findsOneWidget);
+    expect(find.text('Hãy xác nhận email trước khi đăng nhập.'), findsNothing);
+    expect(find.text('Nhập mã xác nhận'), findsOneWidget);
     expect(container.read(authControllerProvider).session.pendingEmail, email);
   });
 
@@ -1225,15 +1428,15 @@ void main() {
       'synthetic@example.com',
     );
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
-    await tester.tap(find.text('Sign in'));
+    await tester.tap(find.text('Đăng nhập'));
     await tester.pump(const Duration(milliseconds: 101));
     await tester.pumpAndSettle();
     expect(find.text(SafeErrorMapper.signInTimeoutMessage), findsOneWidget);
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.welcomePath);
     await openSignIn(tester);
     expect(find.text(SafeErrorMapper.signInTimeoutMessage), findsNothing);
@@ -1244,18 +1447,18 @@ void main() {
     );
     await submitSignIn(tester);
     expect(
-      find.text('Too many attempts. Please wait and try again.'),
+      find.text('Bạn đã thử quá nhiều lần. Vui lòng đợi rồi thử lại.'),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.welcomePath);
     await openSignIn(tester);
     expect(
-      find.text('Too many attempts. Please wait and try again.'),
+      find.text('Bạn đã thử quá nhiều lần. Vui lòng đợi rồi thử lại.'),
       findsNothing,
     );
   });
@@ -1267,7 +1470,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     authentication.nextError = const AuthFailure('Sign Up attempt failed.');
     await tester.enterText(
       find.byKey(const Key('auth-email')),
@@ -1278,14 +1481,14 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
     expect(find.text('Sign Up attempt failed.'), findsOneWidget);
 
-    await tapVisible(tester, find.text('Already have an account? Sign in'));
+    await tapVisible(tester, find.text('Đã có tài khoản? Đăng nhập'));
     expect(find.text('Sign Up attempt failed.'), findsNothing);
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
-    expect(find.text('Save your plan'), findsOneWidget);
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
     expect(find.text('Sign Up attempt failed.'), findsNothing);
   });
 
@@ -1297,25 +1500,25 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
-    await tapVisible(tester, find.text('Already have an account? Sign in'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
+    await tapVisible(tester, find.text('Đã có tài khoản? Đăng nhập'));
     authentication.nextError = const AuthFailure(
-      'Email or password is incorrect.',
+      'Email hoặc mật khẩu không đúng.',
     );
     await submitSignIn(tester);
 
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Save your plan'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.signUpPath);
     expect(
       container.read(onboardingControllerProvider).dailyPlan,
       originalPlan,
     );
 
-    await tapVisible(tester, find.text('Already have an account? Sign in'));
+    await tapVisible(tester, find.text('Đã có tài khoản? Đăng nhập'));
     expect(find.byKey(const Key('auth-error')), findsNothing);
   });
 
@@ -1327,18 +1530,18 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
-    await tapVisible(tester, find.text('Already have an account? Sign in'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
+    await tapVisible(tester, find.text('Đã có tài khoản? Đăng nhập'));
     authentication.nextError = const AuthFailure(
-      'Email or password is incorrect.',
+      'Email hoặc mật khẩu không đúng.',
     );
     await submitSignIn(tester);
 
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Save your plan'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.signUpPath);
     expect(
       container.read(onboardingControllerProvider).dailyPlan,
@@ -1354,7 +1557,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     authentication.nextError = const AuthFailure('Sign Up attempt failed.');
     await tester.enterText(
       find.byKey(const Key('auth-email')),
@@ -1365,11 +1568,10 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
-    await tester.tap(find.byKey(const Key('auth-back')));
-    await tester.pumpAndSettle();
-    expect(find.text('Your daily plan'), findsOneWidget);
-    expect(find.text('Save your plan'), findsNothing);
+    await tapVisible(tester, find.text('Tạo tài khoản'));
+    await tapVisible(tester, find.byKey(const Key('auth-back')));
+    expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
+    expect(find.text('Lưu kế hoạch của bạn'), findsNothing);
     expectLocation(tester, AppRoutes.planPath);
     goTo(tester, AppRoutes.signUpPath);
     await tester.pumpAndSettle();
@@ -1385,7 +1587,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     authentication.nextError = const AuthFailure('Sign Up attempt failed.');
     await tester.enterText(
       find.byKey(const Key('auth-email')),
@@ -1396,13 +1598,13 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
 
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pumpAndSettle();
 
-    expect(find.text('Your daily plan'), findsOneWidget);
-    expect(find.text('Save your plan'), findsNothing);
+    expect(find.text('Kế hoạch hằng ngày'), findsOneWidget);
+    expect(find.text('Lưu kế hoạch của bạn'), findsNothing);
     expectLocation(tester, AppRoutes.planPath);
     expect(tester.takeException(), isNull);
   });
@@ -1414,7 +1616,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     await tester.enterText(
       find.byKey(const Key('auth-email')),
       'synthetic@example.com',
@@ -1424,17 +1626,17 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
     authentication.nextError = const AuthFailure('Invalid confirmation code.');
     await tester.enterText(find.byKey(const Key('otp-code')), '123456');
-    await tapVisible(tester, find.text('Verify'));
+    await tapVisible(tester, find.text('Xác nhận'));
     expect(find.text('Invalid confirmation code.'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Back to Sign Up'));
+    await tester.tap(find.byTooltip('Quay lại đăng ký'));
     await tester.pumpAndSettle();
     expect(find.text('Invalid confirmation code.'), findsNothing);
-    expect(find.text('Save your plan'), findsOneWidget);
-    expect(find.text('Check your email'), findsNothing);
+    expect(find.text('Lưu kế hoạch của bạn'), findsOneWidget);
+    expect(find.text('Kiểm tra email'), findsNothing);
     expectLocation(tester, AppRoutes.signUpPath);
     await tester.enterText(
       find.byKey(const Key('auth-email')),
@@ -1445,7 +1647,7 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
     expect(find.text('Invalid confirmation code.'), findsNothing);
     expect(
       container.read(authControllerProvider).session.pendingEmail,
@@ -1462,7 +1664,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     await tester.enterText(
       find.byKey(const Key('auth-email')),
       'synthetic@example.com',
@@ -1472,22 +1674,22 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
     authentication.nextError = const AuthFailure('Invalid confirmation code.');
     await tester.enterText(find.byKey(const Key('otp-code')), '123456');
-    await tapVisible(tester, find.text('Verify'));
+    await tapVisible(tester, find.text('Xác nhận'));
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
     expectLocation(tester, AppRoutes.otpPath);
-    expect(find.text('Check your email'), findsOneWidget);
+    expect(find.text('Kiểm tra email'), findsOneWidget);
     expect(
       find.byKey(const ValueKey(NouraMascotAssets.curious)),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
-    await tester.tap(find.byTooltip('Back to Sign Up'));
+    await tester.tap(find.byTooltip('Quay lại đăng ký'));
     await tester.pumpAndSettle();
   });
 
@@ -1498,7 +1700,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     await tester.enterText(
       find.byKey(const Key('auth-email')),
       'synthetic@example.com',
@@ -1508,19 +1710,19 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
     await tester.pump(const Duration(seconds: 60));
     authentication.nextError = const AuthFailure('Resend failed safely.');
-    await tapVisible(tester, find.text('Resend code'));
+    await tapVisible(tester, find.text('Gửi lại mã'));
     expect(find.text('Resend failed safely.'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
     expectLocation(tester, AppRoutes.otpPath);
-    expect(find.text('Check your email'), findsOneWidget);
+    expect(find.text('Kiểm tra email'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    await tester.tap(find.byTooltip('Back to Sign Up'));
+    await tester.tap(find.byTooltip('Quay lại đăng ký'));
     await tester.pumpAndSettle();
   });
 
@@ -1531,7 +1733,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     await tester.enterText(
       find.byKey(const Key('auth-email')),
       'synthetic@example.com',
@@ -1541,10 +1743,10 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
     final delayed = authentication.delayNextVerify();
     await tester.enterText(find.byKey(const Key('otp-code')), '123456');
-    await tester.tap(find.text('Verify'));
+    await tester.tap(find.text('Xác nhận'));
     await tester.pump();
 
     goTo(tester, AppRoutes.planPath);
@@ -1572,7 +1774,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     await tester.enterText(
       find.byKey(const Key('auth-email')),
       'synthetic@example.com',
@@ -1582,16 +1784,16 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
+    await tapVisible(tester, find.text('Tạo tài khoản'));
     await tester.pump(const Duration(seconds: 60));
     authentication.nextError = const AuthFailure('Resend failed safely.');
-    await tapVisible(tester, find.text('Resend code'));
+    await tapVisible(tester, find.text('Gửi lại mã'));
     expect(find.text('Resend failed safely.'), findsOneWidget);
 
-    await tapVisible(tester, find.text('Resend code'));
+    await tapVisible(tester, find.text('Gửi lại mã'));
     expect(authentication.resendCalls, 2);
     expect(find.text('Resend failed safely.'), findsNothing);
-    expect(find.textContaining('new confirmation code'), findsOneWidget);
+    expect(find.textContaining('mã xác nhận mới'), findsOneWidget);
     container.read(authControllerProvider.notifier).clearPendingSignup();
     await tester.pump();
   });
@@ -1607,12 +1809,12 @@ void main() {
       'synthetic@example.com',
     );
     await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
-    await tester.tap(find.text('Sign in'));
+    await tester.tap(find.text('Đăng nhập'));
     await tester.pump();
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome back'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào mừng bạn trở lại'), findsNothing);
     expectLocation(tester, AppRoutes.welcomePath);
     delayed.completeError(const AuthFailure('Late Sign In failure.'));
     await tester.pumpAndSettle();
@@ -1631,7 +1833,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
     await tester.enterText(
       find.byKey(const Key('auth-email')),
       'synthetic@example.com',
@@ -1641,7 +1843,7 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tester.tap(find.text('Create account'));
+    await tester.tap(find.text('Tạo tài khoản'));
     await tester.pump();
     await tester.tap(find.byKey(const Key('auth-back')));
     await tester.pumpAndSettle();
@@ -1664,7 +1866,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Save plan'));
+    await tapVisible(tester, find.text('Lưu kế hoạch'));
     expect(
       find.byKey(const Key('onboarding-persistence-error')),
       findsOneWidget,
@@ -1689,7 +1891,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, AppRoutes.planPath);
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Save plan'));
+    await tapVisible(tester, find.text('Lưu kế hoạch'));
     expect(
       find.byKey(const Key('onboarding-persistence-error')),
       findsOneWidget,
@@ -1698,7 +1900,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
-    expect(find.text('How active are you?'), findsOneWidget);
+    expect(find.text('Bạn vận động ở mức nào?'), findsOneWidget);
     expect(find.byKey(const Key('onboarding-persistence-error')), findsNothing);
     expectLocation(tester, AppRoutes.activityPath);
     expect(tester.takeException(), isNull);
@@ -1724,7 +1926,7 @@ void main() {
     await pumpApp(tester);
     goTo(tester, '/onboarding/plan');
     await tester.pumpAndSettle();
-    await tapVisible(tester, find.text('Create account & save plan'));
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
 
     await tester.enterText(
       find.byKey(const Key('auth-email')),
@@ -1735,15 +1937,46 @@ void main() {
       find.byKey(const Key('auth-confirm-password')),
       'password1',
     );
-    await tapVisible(tester, find.text('Create account'));
-    expect(find.text('Check your email'), findsOneWidget);
+    await tapVisible(tester, find.text('Tạo tài khoản'));
+    expect(find.text('Kiểm tra email'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('otp-code')), '123456');
-    await tapVisible(tester, find.text('Verify'));
+    await tapVisible(tester, find.text('Xác nhận'));
 
     expect(persistence.calls, 1);
     expect(profile.calls, 1);
     expect(profile.submittedNickname, 'Alex');
     expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
+  });
+
+  testWidgets('mobile sign-in, account creation and masked code entry', (
+    tester,
+  ) async {
+    await loadM6Fonts();
+    await pumpApp(tester);
+    await openSignIn(tester);
+    await captureM6(tester, 'auth-sign-in');
+    seedPlan();
+    goTo(tester, AppRoutes.planPath);
+    await tester.pumpAndSettle();
+    await captureM6(tester, 'onboarding-plan');
+    await tapVisible(tester, find.text('Tạo tài khoản và lưu kế hoạch'));
+    await captureM6(tester, 'auth-sign-up');
+    await tester.enterText(
+      find.byKey(const Key('auth-email')),
+      'synthetic@example.com',
+    );
+    await tester.enterText(find.byKey(const Key('auth-password')), 'password1');
+    await tester.enterText(
+      find.byKey(const Key('auth-confirm-password')),
+      'password1',
+    );
+    await tapVisible(tester, find.text('Tạo tài khoản'));
+    expect(find.byKey(const Key('otp-code')), findsOneWidget);
+    expect(find.textContaining('synthetic@example.com'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await captureM6(tester, 'auth-otp');
+    container.read(authControllerProvider.notifier).clearPendingSignup();
+    await tester.pumpAndSettle();
   });
 }

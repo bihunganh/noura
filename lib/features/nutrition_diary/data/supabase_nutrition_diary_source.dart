@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/nutrition_diary_read.dart';
@@ -29,12 +31,222 @@ final class SupabaseNutritionDiarySource implements NutritionDiaryPageSource {
   late String _revision;
   late DateTime _observed;
 
-  /// Starts exactly one day read. Later logical pages reuse this same response.
+  /// One authenticated, exact-count response supplies the days of one Review
+  /// lease. Empty days are materialized only after the full response is checked.
+  Future<Map<String, SupabaseNutritionDiarySource>> captureReviewWindow({
+    required String owner,
+    required String first,
+    required String last,
+    required void Function() requireCurrent,
+    Duration attemptTimeout = const Duration(seconds: 6),
+  }) => _captureWindow(
+    owner: owner,
+    first: first,
+    last: last,
+    requireCurrent: requireCurrent,
+    attemptTimeout: attemptTimeout,
+  );
+
+  /// Only the missing days of the energy chart. The selected day is already
+  /// validated by the diary controller. Do not re-fetch it or cache across views.
+  Future<Map<String, SupabaseNutritionDiarySource>> captureWeek({
+    required String owner,
+    required String first,
+    required String last,
+    required String selected,
+    required void Function() requireCurrent,
+  }) => _captureWindow(
+    owner: owner,
+    first: first,
+    last: last,
+    requireCurrent: requireCurrent,
+    attemptTimeout: const Duration(seconds: 6),
+    skip: selected,
+  );
+
+  Future<Map<String, SupabaseNutritionDiarySource>> _captureWindow({
+    required String owner,
+    required String first,
+    required String last,
+    required void Function() requireCurrent,
+    required Duration attemptTimeout,
+    String? skip,
+  }) async {
+    validateNutritionDiaryReadDate(first);
+    validateNutritionDiaryReadDate(last);
+    final start = DateTime.parse('${first}T00:00:00Z');
+    final end = DateTime.parse('${last}T00:00:00Z');
+    final days = end.difference(start).inDays + 1;
+    if (days < 1 || days > 31 || _snapshot != null) {
+      throw StateError('Invalid review window.');
+    }
+    final login = _client.auth.currentSession;
+    void guard() {
+      requireCurrent();
+      if (login == null ||
+          login.user.id != owner ||
+          !identical(_client.auth.currentSession, login)) {
+        throw const NutritionDiaryReadFailure(
+          NutritionDiaryReadFailureReason.sessionChanged,
+        );
+      }
+    }
+
+    final byDate = {
+      for (var n = 0; n < days; n++)
+        start.add(Duration(days: n)).toIso8601String().split('T').first:
+            <Map<String, Object?>>[],
+    };
+    if (skip != null) {
+      validateNutritionDiaryReadDate(skip);
+      if (days > 7) throw StateError('Invalid diary week');
+      byDate.remove(skip);
+      if (byDate.isEmpty) return const {};
+    }
+    final dates = byDate.keys.toList();
+    final loaded = <String, DateTime>{};
+    var retryLeft = true;
+    Future<void> fetch(int from, int to) async {
+      guard();
+      final abort = Completer<void>();
+      final PostgrestResponse<PostgrestList> response;
+      try {
+        var query = _client
+            .from('food_log_entries')
+            .select(skip == null ? '$_projection,updated_at' : _projection)
+            .eq('user_id', owner)
+            .gte('diary_date', dates[from])
+            .lte('diary_date', dates[to]);
+        if (skip != null &&
+            skip.compareTo(dates[from]) > 0 &&
+            skip.compareTo(dates[to]) < 0) {
+          query = query.neq('diary_date', skip);
+        }
+        response = await query
+            .order('diary_date')
+            .order('id')
+            .range(0, maxRows - 1)
+            .count(CountOption.exact)
+            .retry(enabled: false)
+            .abortSignal(abort.future)
+            .timeout(
+              attemptTimeout,
+              onTimeout: () {
+                abort.complete();
+                throw TimeoutException('Review read timed out');
+              },
+            );
+      } catch (error) {
+        guard();
+        final transient =
+            error is TimeoutException ||
+            error is http.ClientException ||
+            (error is PostgrestException &&
+                const {'502', '503', '504'}.contains(error.code));
+        if (!transient || !retryLeft) rethrow;
+        retryLeft = false;
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        guard();
+        return fetch(from, to);
+      }
+      guard();
+      if (response.count > response.data.length &&
+          from < to &&
+          response.data.length >= 1000) {
+        // A server cap can be lower than the requested range. Discard the
+        // incomplete result entirely and read non-overlapping date partitions.
+        final mid = (from + to) ~/ 2;
+        await fetch(from, mid);
+        await fetch(mid + 1, to);
+        return;
+      }
+      _validateRows(response);
+      final observed = DateTime.now().toUtc();
+      for (var i = from; i <= to; i++) {
+        loaded[dates[i]] = observed;
+      }
+      for (final row in response.data) {
+        final day = row['diary_date'];
+        if (day is! String ||
+            !byDate.containsKey(day) ||
+            day.compareTo(dates[from]) < 0 ||
+            day.compareTo(dates[to]) > 0 ||
+            row['user_id'] != owner) {
+          throw const NutritionDiaryReadFailure(
+            NutritionDiaryReadFailureReason.invalidRow,
+          );
+        }
+        byDate[day]!.add(row);
+      }
+    }
+
+    await fetch(0, dates.length - 1);
+    guard();
+    final result = <String, SupabaseNutritionDiarySource>{};
+    for (final entry in byDate.entries) {
+      final rows = entry.value;
+      final snapshot = List<Map<String, Object?>>.unmodifiable([
+        for (final row in rows)
+          Map<String, Object?>.unmodifiable(
+            Map<String, Object?>.of(row)..remove('updated_at'),
+          ),
+      ]);
+      final source = SupabaseNutritionDiarySource(_client)
+        .._authSession = login
+        .._owner = owner
+        .._date = entry.key
+        .._snapshot = Future.value(snapshot);
+      if (skip == null) {
+        source
+          .._forReview = true
+          .._exactCount = rows.length
+          .._observed = loaded[entry.key]!
+          .._revision = nutritionDayRevision(
+            owner,
+            entry.key,
+            rows.length,
+            rows,
+          );
+      }
+      result[entry.key] = source;
+    }
+    return Map.unmodifiable(result);
+  }
+
+  static void _validateRows(PostgrestResponse<PostgrestList> response) {
+    if (response.count < 0 ||
+        response.count > maxRows ||
+        response.data.length != response.count) {
+      throw const NutritionDiaryReadFailure(
+        NutritionDiaryReadFailureReason.invalidPage,
+      );
+    }
+    for (final row in response.data) {
+      for (final field in const [
+        'quantity_grams',
+        'calories_snapshot',
+        'carbohydrate_snapshot',
+        'protein_snapshot',
+        'fat_snapshot',
+      ]) {
+        if (row[field] is! String) {
+          throw const NutritionDiaryReadFailure(
+            NutritionDiaryReadFailureReason.invalidRow,
+          );
+        }
+      }
+    }
+  }
+
+  /// Capture a fresh single day or one seeded by the checked Review window.
   Future<
     ({int count, String revision, DateTime observed, bool Function() current})
   >
   captureDay(String owner, String date) async {
-    if (_snapshot != null) throw StateError('Day source already used.');
+    if (_snapshot != null &&
+        (!_forReview || _owner != owner || _date != date)) {
+      throw StateError('Day source already used.');
+    }
     _forReview = true;
     await readPage(ownerId: owner, date: date, offset: 0, limit: 1);
     _requireSession(owner);
@@ -99,35 +311,19 @@ final class SupabaseNutritionDiarySource implements NutritionDiaryPageSource {
   ) async {
     final response = await _client
         .from('food_log_entries')
-        .select(_forReview ? '$_projection,updated_at' : _projection)
+        .select(
+          _forReview
+              ? '$_projection,updated_at'
+              : '$_projection,source_kind_snapshot,source_reference_snapshot,'
+                    'source_version_snapshot',
+        )
         .eq('user_id', ownerId)
         .eq('diary_date', date)
         .order('id', ascending: true)
         .range(0, maxRows - 1)
         .count(CountOption.exact);
     _requireSession(ownerId);
-    if (response.count < 0 ||
-        response.count > maxRows ||
-        response.data.length != response.count) {
-      throw const NutritionDiaryReadFailure(
-        NutritionDiaryReadFailureReason.invalidPage,
-      );
-    }
-    for (final row in response.data) {
-      for (final field in const [
-        'quantity_grams',
-        'calories_snapshot',
-        'carbohydrate_snapshot',
-        'protein_snapshot',
-        'fat_snapshot',
-      ]) {
-        if (row[field] is! String) {
-          throw const NutritionDiaryReadFailure(
-            NutritionDiaryReadFailureReason.invalidRow,
-          );
-        }
-      }
-    }
+    _validateRows(response);
     if (_forReview) {
       _exactCount = response.count;
       _revision = nutritionDayRevision(

@@ -108,13 +108,19 @@ void main() {
     // Header metadata, convention and stable row keys.
     expect(find.text('Đẩy ngực với thanh đòn'), findsOneWidget);
     expect(find.text('Thanh đòn (tổng tải)'), findsOneWidget);
-    expect(find.text('Tổng tải ngoài'), findsOneWidget);
+    expect(find.text('Mức tạ mỗi lần'), findsOneWidget);
     expect(find.text('Hai bên'), findsOneWidget);
-    expect(find.textContaining('thanh đòn gồm thanh và đĩa'), findsOneWidget);
+    await tester.tap(find.text('Mức tạ mỗi lần'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('tính cả thanh và bánh tạ'), findsOneWidget);
+    expect(find.textContaining('10 kg × 10 lần'), findsOneWidget);
     expect(find.byKey(const ValueKey('set-1')), findsOneWidget);
     expect(find.byKey(const ValueKey('set-2')), findsOneWidget);
     expect(find.text('Hiệp 1'), findsOneWidget);
     expect(find.text('Hiệp 2'), findsOneWidget);
+    expect(find.text('Set 1'), findsNothing);
+    expect(find.text('Set 2'), findsNothing);
+    expect(find.text('Reps'), findsNWidgets(2));
 
     await tester.enterText(
       find.byKey(WorkoutSetRow.loadFieldKey('set-1')),
@@ -306,7 +312,7 @@ void main() {
     expect(find.text('Hai bên'), findsOneWidget);
     expect(find.byKey(WorkoutSetRow.loadFieldKey('bw-set-1')), findsNothing);
     expect(find.byKey(WorkoutSetRow.repsFieldKey('bw-set-1')), findsOneWidget);
-    expect(find.textContaining('N/A'), findsWidgets);
+    expect(find.textContaining('Không áp dụng'), findsWidgets);
 
     // Unilateral left/right labels.
     for (final sideCase in [
@@ -349,7 +355,11 @@ void main() {
         ),
       );
       expect(find.text(sideCase.label), findsOneWidget);
+      await tester.tap(find.text('Mức tạ mỗi lần'));
+      await tester.pumpAndSettle();
       expect(find.textContaining(sideCase.text), findsOneWidget);
+      await tester.tap(find.text('Mức tạ mỗi lần'));
+      await tester.pumpAndSettle();
     }
   });
 
@@ -411,7 +421,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('set-missing-val')), findsNothing);
-    expect(find.textContaining('set-missing-val'), findsWidgets);
+    expect(find.textContaining('set-missing-val'), findsNothing);
     expect(find.text('Hiệp 2'), findsOneWidget);
     expect(find.textContaining('tạm khóa'), findsOneWidget);
 
@@ -667,11 +677,11 @@ void main() {
             find.byKey(WorkoutExerciseCard.setRowContainerKey('set-right-1')),
           );
           expect(leftRowGroup.label, contains('Trái'));
-          expect(leftRowGroup.label, contains('entry-left'));
-          expect(leftRowGroup.label, contains('set-left-1'));
+          expect(leftRowGroup.label, isNot(contains('entry-left')));
+          expect(leftRowGroup.label, isNot(contains('set-left-1')));
           expect(rightRowGroup.label, contains('Phải'));
-          expect(rightRowGroup.label, contains('entry-right'));
-          expect(rightRowGroup.label, contains('set-right-1'));
+          expect(rightRowGroup.label, isNot(contains('entry-right')));
+          expect(rightRowGroup.label, isNot(contains('set-right-1')));
           expect(leftRowGroup.label, isNot(equals(rightRowGroup.label)));
 
           // Verify real SemanticsAction.tap on card + child row controls.

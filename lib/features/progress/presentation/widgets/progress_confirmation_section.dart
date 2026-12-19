@@ -9,6 +9,7 @@ import '../../application/progress_controller.dart';
 import '../../application/progress_draft_submission.dart';
 import '../../application/progress_protocol.dart';
 import '../../domain/progress.dart';
+import 'progress_display.dart';
 
 enum _SubmissionBusyKind { preparing, confirming, cancelling, reconciling }
 
@@ -30,11 +31,15 @@ class ProgressConfirmationSection extends StatefulWidget {
   const ProgressConfirmationSection({
     required this.controller,
     required this.submission,
+    this.compact = false,
+    this.showRecovery = true,
     super.key,
   });
 
   final ProgressController controller;
   final ProgressDraftSubmission submission;
+  final bool compact;
+  final bool showRecovery;
 
   static const rootKey = Key('progress-confirmation-section');
   static const writeGateKey = Key('progress-confirmation-write-gate');
@@ -63,11 +68,11 @@ class ProgressConfirmationSection extends StatefulWidget {
       ValueKey<String>('progress-confirmation-warning:$warningCode');
 
   @override
-  State<ProgressConfirmationSection> createState() =>
-      _ProgressConfirmationSectionState();
+  ProgressConfirmationSectionState createState() =>
+      ProgressConfirmationSectionState();
 }
 
-class _ProgressConfirmationSectionState
+class ProgressConfirmationSectionState
     extends State<ProgressConfirmationSection> {
   ProgressSnapshot? _trackedSnapshot;
   ProgressLocalPreview? _trackedDraft;
@@ -327,6 +332,219 @@ class _ProgressConfirmationSectionState
     return true;
   }
 
+  /// A Save tap authorizes only the exact manual draft on screen. Prepare
+  /// verifies its canonical target, scope and expected version server-side.
+  /// A warning or destructive change still needs a separate user decision.
+  Future<void> saveManual(ProgressLocalPreview draft) async {
+    final controller = widget.controller;
+    final submission = widget.submission;
+    final epoch = _instanceEpoch;
+    final state = controller.state;
+    final snapshot = state.snapshot;
+    if (!widget.compact ||
+        !submission.isEnabled ||
+        !state.canPrepare ||
+        !identical(state.preview, draft) ||
+        snapshot == null ||
+        _isBusy ||
+        _ticket != null) {
+      return;
+    }
+    final metric = draft.metric;
+    final old = metric == null ? null : snapshot.metricOn(metric.date);
+    if (draft.operation == ProgressLocalOperation.metricDelete ||
+        draft.operation == ProgressLocalOperation.phaseDelete ||
+        (old?.weight != null && metric?.weight == null) ||
+        (old?.waist != null && metric?.waist == null)) {
+      return;
+    }
+
+    await _handlePrepare(controller, submission, epoch, snapshot, draft);
+    if (!_isCurrentTarget(controller, submission, epoch) ||
+        !identical(controller.state.snapshot, snapshot) ||
+        !identical(controller.state.preview, draft)) {
+      return;
+    }
+    final ticket = _ticket;
+    if (ticket == null) {
+      _releaseManualFailure(controller, draft);
+      return;
+    }
+    if (!identical(_ticketDraft, draft) || ticket.warningCodes.isNotEmpty) {
+      return;
+    }
+    await _handleConfirmTicket(controller, submission, epoch, ticket, const []);
+  }
+
+  void _releaseManualFailure(
+    ProgressController controller,
+    ProgressLocalPreview draft,
+  ) {
+    if (!_needsRecovery || !identical(controller.state.preview, draft)) return;
+    final banner = _statusBanner;
+    // Release only the local preview. Preserve text, the journal and the
+    // lookup action. No retry or preview renewal runs from this path.
+    controller.cancelPreview();
+    if (mounted && _needsRecovery) setState(() => _statusBanner = banner);
+  }
+
+  // The server preview is read-only. Keep its ticket tied to the exact row
+  // that the user tapped and never show a second save workflow for deletion.
+  Future<void> deleteMeasurement(ProgressDailyMetric row) async {
+    final controller = widget.controller;
+    final submission = widget.submission;
+    final epoch = _instanceEpoch;
+    final before = controller.state;
+    final snapshot = before.snapshot;
+    if (_isBusy ||
+        !submission.isEnabled ||
+        !before.canPrepare ||
+        before.preview != null ||
+        row.deleted ||
+        snapshot == null ||
+        !identical(snapshot.metricOn(row.date), row)) {
+      return;
+    }
+    if (!controller.prepareMetric(
+      date: row.date,
+      operation: ProgressMetricOperation.delete,
+      expectedVersion: row.version,
+    )) {
+      return;
+    }
+    final draft = controller.state.preview;
+    if (draft == null ||
+        draft.operation != ProgressLocalOperation.metricDelete ||
+        draft.metric?.id != row.id ||
+        draft.metric?.date != row.date) {
+      return;
+    }
+    bool current() =>
+        _isCurrentTarget(controller, submission, epoch) &&
+        identical(controller.state.snapshot, snapshot) &&
+        identical(controller.state.preview, draft) &&
+        controller.state.canPrepare;
+    final waiting = _handlePrepare(
+      controller,
+      submission,
+      epoch,
+      snapshot,
+      draft,
+    );
+    final values = [
+      if (row.weight case final weight?)
+        '${weight.decimal.replaceAll('.', ',')} kg',
+      if (row.waist case final waist?)
+        'Vòng eo ${waist.decimal.replaceAll('.', ',')} cm',
+    ].join(' · ');
+    final accepted = await showDialog<PreparedProgressSubmission>(
+      context: context,
+      builder: (dialog) => ListenableBuilder(
+        listenable: controller,
+        builder: (_, _) => FutureBuilder<void>(
+          future: waiting,
+          builder: (_, task) {
+            final valid = current();
+            final loading =
+                valid && task.connectionState != ConnectionState.done;
+            final ticket = valid && !loading && identical(_ticketDraft, draft)
+                ? _ticket
+                : null;
+            final ready = ticket != null && ticket.warningCodes.isEmpty;
+            return AlertDialog(
+              scrollable: true,
+              title: Text(
+                valid
+                    ? 'Xóa số đo ngày ${row.date.displayDay}?'
+                    : 'Dữ liệu đã thay đổi',
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (valid) ...[
+                    Text(values, style: Theme.of(dialog).textTheme.titleMedium),
+                    const SizedBox(height: 12),
+                  ],
+                  if (loading)
+                    const LinearProgressIndicator()
+                  else if (ready)
+                    const Text(
+                      'Bạn có thể nhập lại số đo cho ngày này. Các giá trị cũ sẽ bị xóa.',
+                    )
+                  else
+                    Text(
+                      valid
+                          ? 'Chưa thể xóa. Hãy kiểm tra kết nối và yêu cầu đang chờ.'
+                          : 'Hãy mở lại lịch sử để kiểm tra.',
+                    ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  key: const Key('metric-delete-cancel'),
+                  onPressed: () {
+                    if (ModalRoute.of(dialog)?.isCurrent == true) {
+                      Navigator.pop(dialog);
+                    }
+                  },
+                  child: Text(ready || loading ? 'Hủy' : 'Đóng'),
+                ),
+                if (ready || loading)
+                  FilledButton(
+                    key: const Key('metric-delete-confirm'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Theme.of(dialog).colorScheme.error,
+                      foregroundColor: Theme.of(dialog).colorScheme.onError,
+                    ),
+                    onPressed: !ready
+                        ? null
+                        : () {
+                            if (current() &&
+                                ModalRoute.of(dialog)?.isCurrent == true) {
+                              Navigator.pop(dialog, ticket);
+                            }
+                          },
+                    child: const Text('Xóa'),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+    if (!current()) return;
+    if (accepted == null || !identical(_ticket, accepted)) {
+      controller.cancelPreview();
+      return;
+    }
+    await _handleConfirmTicket(
+      controller,
+      submission,
+      epoch,
+      accepted,
+      const [],
+    );
+    if (!_isCurrentTarget(controller, submission, epoch)) return;
+    if (current()) {
+      // A failed/uncertain request still belongs to the durable recovery
+      // flow. Never turn it back into a generic save or silently retry it.
+      final status = _statusBanner;
+      controller.cancelPreview();
+      if (mounted && _needsRecovery) {
+        setState(() => _statusBanner = status);
+        _feedback('Chưa xác nhận được kết quả xóa. Hãy kiểm tra trạng thái.');
+      }
+    }
+  }
+
+  void _feedback(String text) {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
+
   Future<void> _handlePrepare(
     ProgressController observedController,
     ProgressDraftSubmission observedSubmission,
@@ -394,12 +612,17 @@ class _ProgressConfirmationSectionState
       setState(() {
         _clearTicket();
         _needsRecovery = true;
-        _statusBanner = const _StatusBanner(
-          message:
-              'Không thể tạo bản xem trước máy chủ. Nếu đang có lệnh chờ chưa '
-              'xác định kết quả, hãy dùng "Đối chiếu trạng thái".',
-          tone: NouraMessageTone.error,
-        );
+        _statusBanner = widget.compact
+            ? const _StatusBanner(
+                message:
+                    'Chưa thể lưu. Hãy kiểm tra kết nối hoặc kiểm tra trạng thái lần lưu trước.',
+                tone: NouraMessageTone.error,
+              )
+            : const _StatusBanner(
+                message:
+                    'Chưa thể xem trước. Nếu đã gửi yêu cầu lưu, hãy chọn “Kiểm tra trạng thái”.',
+                tone: NouraMessageTone.error,
+              );
       });
     } finally {
       if (_isSameOp(
@@ -453,7 +676,7 @@ class _ProgressConfirmationSectionState
       setState(() {
         _clearTicket();
         _statusBanner = const _StatusBanner(
-          message: 'Đã hủy xác nhận máy chủ. Thay đổi chưa được lưu.',
+          message: 'Đã hủy xác nhận. Thay đổi chưa được lưu.',
           tone: NouraMessageTone.information,
         );
       });
@@ -469,8 +692,7 @@ class _ProgressConfirmationSectionState
       setState(() {
         _clearTicket();
         _statusBanner = const _StatusBanner(
-          message:
-              'Phiên xem trước máy chủ không còn hiệu lực và đã được hủy bỏ.',
+          message: 'Bản xem trước đã hết hạn. Hãy xem lại trước khi lưu.',
           tone: NouraMessageTone.warning,
         );
       });
@@ -485,6 +707,7 @@ class _ProgressConfirmationSectionState
           _clearTicket();
           _busyKind = null;
         });
+        if (widget.compact) observedController.cancelPreview();
       }
     }
   }
@@ -506,6 +729,10 @@ class _ProgressConfirmationSectionState
       return;
     }
     if (acknowledgedWarnings.length != ticket.warningCodes.length) return;
+    final submittedDraft = _ticketDraft;
+    final deleting =
+        widget.compact &&
+        _ticketDraft?.operation == ProgressLocalOperation.metricDelete;
 
     final token = ++_opToken;
     final startUserActionEpoch = ++_userActionEpoch;
@@ -523,6 +750,7 @@ class _ProgressConfirmationSectionState
         ticket,
         userConfirmed: true,
         acknowledgedWarnings: acknowledgedWarnings,
+        focusSavedPhase: widget.compact,
       );
       if (!_isCurrentTarget(
         observedController,
@@ -550,6 +778,19 @@ class _ProgressConfirmationSectionState
           startReloadCycleCount: startReloadCycleCount,
           startSnapshot: startSnapshot,
         )) {
+          if (deleting) {
+            _feedback('Đã xóa số đo.');
+            return;
+          }
+          if (widget.compact) {
+            _feedback(switch (submittedDraft?.operation) {
+              ProgressLocalOperation.phaseCreate => 'Đã tạo giai đoạn.',
+              ProgressLocalOperation.phaseEdit => 'Đã cập nhật giai đoạn.',
+              ProgressLocalOperation.phaseDelete => 'Đã xóa giai đoạn.',
+              _ => 'Đã lưu số đo.',
+            });
+            return;
+          }
           setState(() {
             _needsRecovery = false;
             _statusBanner = const _StatusBanner(
@@ -584,9 +825,7 @@ class _ProgressConfirmationSectionState
         _needsRecovery = true;
         _statusBanner = const _StatusBanner(
           message:
-              'Chưa nhận được kết quả xác nhận từ máy chủ. Lệnh chờ được giữ '
-              'nguyên để đối chiếu; hãy dùng "Đối chiếu trạng thái" và không '
-              'gửi lại.',
+              'Chưa rõ kết quả lưu. Yêu cầu vẫn được giữ. Hãy chọn “Kiểm tra trạng thái” và đừng gửi lại.',
           tone: NouraMessageTone.warning,
         );
       });
@@ -601,6 +840,9 @@ class _ProgressConfirmationSectionState
           _clearTicket();
           _busyKind = null;
         });
+        if (widget.compact && !deleting && submittedDraft != null) {
+          _releaseManualFailure(observedController, submittedDraft);
+        }
       }
     }
   }
@@ -651,7 +893,7 @@ class _ProgressConfirmationSectionState
         setState(() {
           _needsRecovery = false;
           _statusBanner = const _StatusBanner(
-            message: 'Hiện không có yêu cầu chờ cần đối chiếu.',
+            message: 'Không có yêu cầu lưu đang chờ.',
             tone: NouraMessageTone.information,
           );
         });
@@ -671,8 +913,7 @@ class _ProgressConfirmationSectionState
           setState(() {
             _needsRecovery = false;
             _statusBanner = const _StatusBanner(
-              message:
-                  'Đã đối chiếu: thay đổi tiến trình đã được lưu trên máy chủ.',
+              message: 'Đã kiểm tra và xác nhận thay đổi đã được lưu.',
               tone: NouraMessageTone.success,
             );
           });
@@ -701,8 +942,7 @@ class _ProgressConfirmationSectionState
         _needsRecovery = true;
         _statusBanner = const _StatusBanner(
           message:
-              'Chưa thể đối chiếu trạng thái từ máy chủ. Lệnh chờ vẫn được giữ '
-              'nguyên; hãy thử "Đối chiếu trạng thái" lại sau.',
+              'Chưa thể kiểm tra. Yêu cầu lưu vẫn được giữ. Hãy thử lại sau.',
           tone: NouraMessageTone.error,
         );
       });
@@ -727,22 +967,18 @@ class _ProgressConfirmationSectionState
       _statusBanner = switch (outcome) {
         ProgressOutcome.unknown => const _StatusBanner(
           message:
-              'Kết quả từ máy chủ chưa rõ ràng. Hãy dùng "Đối chiếu trạng '
-              'thái" để kiểm tra biên nhận; không gửi lại lệnh mới.',
+              'Chưa rõ thay đổi đã được lưu chưa. Chọn “Kiểm tra trạng thái” trước khi tiếp tục. Đừng gửi lại.',
           tone: NouraMessageTone.warning,
         ),
         ProgressOutcome.notFound => const _StatusBanner(
           message:
-              'Chưa tìm thấy biên nhận trên máy chủ. Không suy diễn là an toàn '
-              'để gửi lại và không xóa lệnh chờ; hãy đối chiếu lại sau.',
+              'Chưa tìm thấy kết quả lưu. Hãy kiểm tra lại sau, đừng gửi lại hoặc xóa yêu cầu đang chờ.',
           tone: NouraMessageTone.warning,
         ),
         ProgressOutcome.rejected => _StatusBanner(
           message: fromRecovery
-              ? 'Kết quả đối chiếu bị từ chối. Không tự gửi lại hoặc tự xóa '
-                    'lệnh chờ.'
-              : 'Yêu cầu xác nhận bị máy chủ từ chối. Lệnh chờ được giữ để '
-                    'đối chiếu; không tự gửi lại.',
+              ? 'Yêu cầu bị từ chối. Ứng dụng không tự gửi lại hoặc xóa yêu cầu.'
+              : 'Yêu cầu lưu bị từ chối. Yêu cầu vẫn được giữ để kiểm tra và không tự gửi lại.',
           tone: NouraMessageTone.error,
         ),
         ProgressOutcome.applied => const _StatusBanner(
@@ -778,9 +1014,9 @@ class _ProgressConfirmationSectionState
   }
 
   String _warningLabelFor(String code) => switch (code) {
-    'weight_check' => 'Xác nhận đã kiểm tra cân nặng bất thường (weight_check)',
-    'waist_check' => 'Xác nhận đã kiểm tra vòng eo bất thường (waist_check)',
-    _ => 'Xác nhận cảnh báo máy chủ ($code)',
+    'weight_check' => 'Tôi đã kiểm tra lại cân nặng bất thường',
+    'waist_check' => 'Tôi đã kiểm tra lại vòng eo bất thường',
+    _ => 'Tôi đã kiểm tra cảnh báo $code',
   };
 
   @override
@@ -794,6 +1030,46 @@ class _ProgressConfirmationSectionState
     final isEnabled = observedSubmission.isEnabled;
     final textTheme = Theme.of(context).textTheme;
 
+    if (widget.compact &&
+        state.preview?.operation == ProgressLocalOperation.metricDelete) {
+      return _busyKind == _SubmissionBusyKind.confirming
+          ? const LinearProgressIndicator(semanticsLabel: 'Đang xóa số đo')
+          : const SizedBox.shrink();
+    }
+
+    if (widget.compact && _isBusy && state.preview != null) {
+      return const LinearProgressIndicator(
+        semanticsLabel: 'Đang kiểm tra và lưu',
+      );
+    }
+    if (widget.compact &&
+        state.preview == null &&
+        !_isBusy &&
+        !_needsRecovery &&
+        _statusBanner == null &&
+        state.draftPhase != ProgressDraftPhase.none) {
+      return const SizedBox.shrink();
+    }
+    if (widget.compact &&
+        state.preview == null &&
+        state.draftPhase == ProgressDraftPhase.none &&
+        !_needsRecovery &&
+        _statusBanner == null &&
+        !_isBusy &&
+        _ticket == null) {
+      if (!isEnabled || state.snapshot == null) return const SizedBox.shrink();
+      if (!widget.showRecovery) return const SizedBox.shrink();
+      return TextButton.icon(
+        key: ProgressConfirmationSection.reconcileButtonKey,
+        onPressed: () => _handleReconcile(
+          observedController,
+          observedSubmission,
+          startInstanceEpoch,
+        ),
+        icon: const Icon(Icons.manage_search_rounded),
+        label: const Text('Kiểm tra lần lưu trước'),
+      );
+    }
     return KeyedSubtree(
       key: ProgressConfirmationSection.rootKey,
       child: NouraSurface(
@@ -801,7 +1077,12 @@ class _ProgressConfirmationSectionState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Xác nhận lưu tiến trình', style: textTheme.titleMedium),
+            Text(
+              widget.compact && state.preview == null
+                  ? 'Trạng thái lưu'
+                  : 'Xác nhận lưu tiến trình',
+              style: textTheme.titleMedium,
+            ),
             const SizedBox(height: AppSpacing.sm),
             if (!isEnabled)
               _buildClosedGateBody(context, state)
@@ -837,8 +1118,7 @@ class _ProgressConfirmationSectionState
             key: ProgressConfirmationSection.localUnsavedNoticeKey,
             tone: NouraMessageTone.warning,
             message:
-                'Bản xem trước cục bộ (${state.preview!.title}) chưa được lưu. '
-                'Thao tác xem trước máy chủ, xác nhận và đối chiếu đang đóng.',
+                '${state.preview!.title} chưa được lưu. Chưa thể xác nhận hoặc kiểm tra trạng thái lưu.',
           ),
         ],
       ],
@@ -858,7 +1138,7 @@ class _ProgressConfirmationSectionState
       return const NouraInlineMessage(
         key: ProgressConfirmationSection.stateNoticeKey,
         tone: NouraMessageTone.information,
-        message: 'Phiên tiến trình đang khóa. Cần đăng nhập để xác nhận lưu.',
+        message: 'Đăng nhập để lưu tiến trình.',
       );
     }
     if (state.phase == ProgressViewPhase.unavailable) {
@@ -872,9 +1152,7 @@ class _ProgressConfirmationSectionState
       return const NouraInlineMessage(
         key: ProgressConfirmationSection.loadingKey,
         tone: NouraMessageTone.information,
-        message:
-            'Đang tải dữ liệu tiến trình. Các thao tác xác nhận tạm khóa cho '
-            'tới khi tải xong.',
+        message: 'Đang tải tiến trình. Vui lòng chờ trước khi xác nhận.',
       );
     }
     if (state.phase == ProgressViewPhase.failed) {
@@ -938,63 +1216,62 @@ class _ProgressConfirmationSectionState
             snapshot: snapshot,
             draft: draft,
           )
-        else
+        else if (!widget.compact)
           NouraInlineMessage(
             key: ProgressConfirmationSection.noDraftNoticeKey,
             tone: NouraMessageTone.information,
             message: !state.canPrepare
-                ? 'Cần tải lại lịch và múi giờ trước khi lấy bản xem trước máy '
-                      'chủ.'
-                : 'Chưa có bản xem trước cục bộ sẵn sàng để gửi xác nhận máy '
-                      'chủ.',
+                ? 'Tải lại ngày và múi giờ tài khoản để tiếp tục.'
+                : 'Chọn “Xem trước” dưới biểu mẫu để kiểm tra thay đổi.',
           ),
-        const SizedBox(height: AppSpacing.md),
-        Container(
-          key: ProgressConfirmationSection.recoverySectionKey,
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          decoration: BoxDecoration(
-            color: _needsRecovery
-                ? AppColors.warning.withValues(alpha: 0.06)
-                : AppColors.surfaceElevated,
-            borderRadius: BorderRadius.circular(AppRadii.control),
-            border: Border.all(
-              color: _needsRecovery ? AppColors.warning : AppColors.divider,
+        if (!widget.compact || _needsRecovery || !hasValidDraft)
+          Container(
+            margin: const EdgeInsets.only(top: AppSpacing.md),
+            key: ProgressConfirmationSection.recoverySectionKey,
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: _needsRecovery
+                  ? AppColors.of(context).warning.withValues(alpha: 0.06)
+                  : AppColors.of(context).surfaceElevated,
+              borderRadius: BorderRadius.circular(AppRadii.control),
+              border: Border.all(
+                color: _needsRecovery
+                    ? AppColors.of(context).warning
+                    : AppColors.of(context).divider,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  _needsRecovery
+                      ? 'Chưa rõ kết quả lưu'
+                      : 'Bạn đã gửi yêu cầu lưu?',
+                  style: textTheme.labelLarge,
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                Text(
+                  'Chỉ kiểm tra kết quả. Ứng dụng không gửi lại, tạo mới hay xóa yêu cầu đang chờ.',
+                  style: textTheme.bodySmall,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                NouraOutlinedButton(
+                  key: ProgressConfirmationSection.reconcileButtonKey,
+                  label: 'Kiểm tra trạng thái',
+                  leadingIcon: Icons.manage_search_rounded,
+                  isLoading: _busyKind == _SubmissionBusyKind.reconciling,
+                  onPressed: _isBusy
+                      ? null
+                      : () => _handleReconcile(
+                          observedController,
+                          observedSubmission,
+                          startInstanceEpoch,
+                        ),
+                ),
+              ],
             ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                _needsRecovery
-                    ? 'Khôi phục chỉ đọc bằng đối chiếu trạng thái'
-                    : 'Đối chiếu lệnh chờ (chỉ tra cứu)',
-                style: textTheme.labelLarge,
-              ),
-              const SizedBox(height: AppSpacing.xxs),
-              Text(
-                'Thao tác đối chiếu chỉ tra cứu biên nhận hiện có, không tự '
-                'gửi lại lệnh, không tạo khóa mới và không xóa lệnh chờ chưa '
-                'xác minh.',
-                style: textTheme.bodySmall,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              NouraOutlinedButton(
-                key: ProgressConfirmationSection.reconcileButtonKey,
-                label: 'Đối chiếu trạng thái',
-                leadingIcon: Icons.manage_search_rounded,
-                isLoading: _busyKind == _SubmissionBusyKind.reconciling,
-                onPressed: _isBusy
-                    ? null
-                    : () => _handleReconcile(
-                        observedController,
-                        observedSubmission,
-                        startInstanceEpoch,
-                      ),
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }
@@ -1012,9 +1289,9 @@ class _ProgressConfirmationSectionState
       key: ProgressConfirmationSection.prepareCardKey,
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.surfaceElevated,
+        color: AppColors.of(context).surfaceElevated,
         borderRadius: BorderRadius.circular(AppRadii.control),
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(color: AppColors.of(context).divider),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1022,19 +1299,21 @@ class _ProgressConfirmationSectionState
         children: [
           Text(draft.title, style: textTheme.titleSmall),
           const SizedBox(height: AppSpacing.xxs),
-          Text(draft.summary, style: textTheme.bodyMedium),
+          Text(
+            progressSummaryDisplay(draft.summary),
+            style: textTheme.bodyMedium,
+          ),
           const SizedBox(height: AppSpacing.xs),
           const NouraInlineMessage(
             key: ProgressConfirmationSection.localUnsavedNoticeKey,
             tone: NouraMessageTone.information,
             message:
-                'Bản xem trước cục bộ chưa được lưu. Hãy lấy bản xem trước từ '
-                'máy chủ rồi xác nhận thủ công.',
+                'Thay đổi chưa được lưu. Kiểm tra lại rồi nhấn “Xác nhận lưu”.',
           ),
           const SizedBox(height: AppSpacing.sm),
           NouraPrimaryButton(
             key: ProgressConfirmationSection.prepareButtonKey,
-            label: 'Lấy bản xem trước máy chủ',
+            label: 'Kiểm tra trước khi lưu',
             leadingIcon: Icons.fact_check_outlined,
             isLoading: _busyKind == _SubmissionBusyKind.preparing,
             onPressed: _isBusy
@@ -1071,9 +1350,9 @@ class _ProgressConfirmationSectionState
       key: ProgressConfirmationSection.confirmationCardKey,
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.surfaceElevated,
+        color: AppColors.of(context).surfaceElevated,
         borderRadius: BorderRadius.circular(AppRadii.control),
-        border: Border.all(color: AppColors.primary, width: 1.5),
+        border: Border.all(color: AppColors.of(context).primary, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1086,14 +1365,13 @@ class _ProgressConfirmationSectionState
           ),
           const SizedBox(height: AppSpacing.xxs),
           Text(
-            ticket.summary,
+            progressSummaryDisplay(ticket.summary),
             key: ProgressConfirmationSection.ticketSummaryKey,
             style: textTheme.bodyLarge,
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Bản xem trước máy chủ chưa được lưu cho tới khi bạn nhấn '
-            '"Xác nhận lưu". Mọi chỉnh sửa bản nháp sẽ hủy phiếu này.',
+            'Nhấn “Xác nhận lưu” để gửi thay đổi. Nếu chỉnh sửa, bạn cần xem trước lại.',
             style: textTheme.bodySmall,
           ),
           if (warningCodes.isNotEmpty) ...[
@@ -1104,9 +1382,9 @@ class _ProgressConfirmationSectionState
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Cần xác nhận đầy đủ các cảnh báo trước khi lưu:',
+                  'Kiểm tra từng cảnh báo trước khi lưu',
                   style: textTheme.labelLarge?.copyWith(
-                    color: AppColors.warning,
+                    color: AppColors.of(context).warning,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
@@ -1184,15 +1462,15 @@ class _WarningAckTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final borderColor = !enabled
-        ? AppColors.divider
+        ? AppColors.of(context).divider
         : checked
-        ? AppColors.primary
-        : AppColors.warning;
+        ? AppColors.of(context).primary
+        : AppColors.of(context).warning;
     final bgColor = !enabled
-        ? AppColors.background
+        ? AppColors.of(context).background
         : checked
-        ? AppColors.surfaceSelected
-        : AppColors.warning.withValues(alpha: 0.08);
+        ? AppColors.of(context).surfaceSelected
+        : AppColors.of(context).warning.withValues(alpha: 0.08);
 
     return Semantics(
       container: true,
@@ -1229,10 +1507,10 @@ class _WarningAckTile extends StatelessWidget {
                         ? Icons.check_box_rounded
                         : Icons.check_box_outline_blank_rounded,
                     color: !enabled
-                        ? AppColors.textDisabled
+                        ? AppColors.of(context).textDisabled
                         : checked
-                        ? AppColors.primary
-                        : AppColors.warning,
+                        ? AppColors.of(context).primary
+                        : AppColors.of(context).warning,
                     size: AppSizes.iconMedium,
                   ),
                   const SizedBox(width: AppSpacing.sm),
@@ -1241,8 +1519,8 @@ class _WarningAckTile extends StatelessWidget {
                       label,
                       style: textTheme.bodyMedium?.copyWith(
                         color: !enabled
-                            ? AppColors.textDisabled
-                            : AppColors.textPrimary,
+                            ? AppColors.of(context).textDisabled
+                            : AppColors.of(context).textPrimary,
                       ),
                     ),
                   ),

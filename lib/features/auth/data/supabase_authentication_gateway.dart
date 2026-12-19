@@ -59,7 +59,7 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
       final session = _mapSession(response.session);
       if (session == null) {
         throw const AuthFailure(
-          'Verification did not create a session. Please try again.',
+          'Chưa đăng nhập được sau khi xác nhận. Vui lòng thử lại.',
         );
       }
       return session;
@@ -89,7 +89,7 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
       );
       final session = _mapSession(response.session);
       if (session == null) {
-        throw const AuthFailure('Sign in did not create a session.');
+        throw const AuthFailure('Chưa thể đăng nhập. Vui lòng thử lại.');
       }
       return session;
     } catch (error) {

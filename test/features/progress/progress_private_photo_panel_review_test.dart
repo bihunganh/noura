@@ -60,7 +60,10 @@ Future<void> _openFirstMenu(WidgetTester tester) async {
   );
   await tester.tap(field);
   await tester.pumpAndSettle();
-  expect(find.text('2026-12-01 · private-old-photo-1'), findsOneWidget);
+  expect(
+    find.byKey(ProgressPrivatePhotoPanel.choiceKey('private-old-photo-1')),
+    findsOneWidget,
+  );
 }
 
 void main() {
@@ -83,8 +86,18 @@ void main() {
           expect(gateway.calls, 0);
           // Callback rejection alone is insufficient: the old private menu
           // contents must no longer remain visible above the replacement UI.
-          expect(find.text('2026-12-01 · private-old-photo-1'), findsNothing);
-          expect(find.text('2026-12-02 · private-old-photo-2'), findsNothing);
+          expect(
+            find.byKey(
+              ProgressPrivatePhotoPanel.choiceKey('private-old-photo-1'),
+            ),
+            findsNothing,
+          );
+          expect(
+            find.byKey(
+              ProgressPrivatePhotoPanel.choiceKey('private-old-photo-2'),
+            ),
+            findsNothing,
+          );
           final first = tester.widget<DropdownButton<String>>(
             find.descendant(
               of: find.byKey(ProgressPrivatePhotoPanel.firstPhotoDropdownKey),
@@ -99,7 +112,12 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          expect(find.text('2026-12-07 · replacement-photo-1'), findsOneWidget);
+          expect(
+            find.byKey(
+              ProgressPrivatePhotoPanel.choiceKey('replacement-photo-1'),
+            ),
+            findsOneWidget,
+          );
         } finally {
           await tester.pumpWidget(const SizedBox.shrink());
           controller.dispose();
@@ -122,8 +140,14 @@ void main() {
       await tester.pumpWidget(_app(replacement));
       await tester.pumpAndSettle();
       expect(gateway.calls, 0);
-      expect(find.text('2026-12-01 · private-old-photo-1'), findsNothing);
-      expect(find.text('2026-12-02 · private-old-photo-2'), findsNothing);
+      expect(
+        find.byKey(ProgressPrivatePhotoPanel.choiceKey('private-old-photo-1')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(ProgressPrivatePhotoPanel.choiceKey('private-old-photo-2')),
+        findsNothing,
+      );
     } finally {
       await tester.pumpWidget(const SizedBox.shrink());
       old.dispose();

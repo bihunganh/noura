@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:noura/features/workout/data/supabase_workout_timezone_gateway.dart';
+import 'package:noura/features/workout/data/supabase_workout_host_context_loader.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noura/features/workout/application/workout_calendar.dart';
@@ -43,6 +45,22 @@ class _Gateway implements WorkoutCalendarGateway {
     }
     return sample(lease, zone);
   }
+}
+
+class _Preferences implements WorkoutTimezoneGateway {
+  int reads = 0;
+  @override
+  Future<WorkoutTimezoneBinding> readBinding(WorkoutSessionLease lease) async {
+    reads++;
+    return WorkoutTimezoneBinding(
+      identity: lease.identity,
+      timezoneIana: 'UTC',
+    );
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('read-only');
 }
 
 void main() {
@@ -99,6 +117,90 @@ void main() {
     await client.dispose();
   });
   final failure = throwsA(isA<WorkoutCalendarFailure>());
+  test(
+    'startup siblings share one calendar, later load must read again',
+    () async {
+      final prefs = _Preferences();
+      gateway.delayed = true;
+      final a = resolver.initialBinding(lease(), prefs);
+      final b = resolver.initialBinding(lease(), prefs);
+      await sdk.drain();
+      expect(prefs.reads, 1);
+      expect(gateway.calls, 1);
+      gateway.requests.single.complete(gateway.sample(lease(), 'UTC'));
+      expect((await a).identity, same((await b).identity));
+      gateway.delayed = false;
+      await resolver.initialBinding(lease(), prefs);
+      expect(prefs.reads, 2);
+      expect(gateway.calls, 2);
+    },
+  );
+  test(
+    'no shared startup crosses account or revives invalidated witness',
+    () async {
+      final prefs = _Preferences();
+      gateway.delayed = true;
+      final old = lease();
+      final a = expectLater(resolver.initialBinding(old, prefs), failure);
+      final b = expectLater(resolver.initialBinding(lease(), prefs), failure);
+      await sdk.drain();
+      await install('B', sdk.sidB);
+      final fresh = resolver.initialBinding(lease(), prefs);
+      await sdk.drain();
+      expect(gateway.calls, 2);
+      gateway.requests.last.complete(gateway.sample(lease(), 'UTC'));
+      expect((await fresh).identity, same(lease().identity));
+      gateway.requests.first.complete(gateway.sample(old, 'UTC'));
+      await Future.wait([a, b]);
+      expect(resolver.todayForTimezone('UTC').value, gateway.day);
+    },
+  );
+
+  test(
+    'Expired relative date recovers, respects midnight, offline and late edits',
+    () async {
+      final saves = protocol.ConfirmedGateway(() => DateTime.utc(2026, 12, 3));
+      final workspace = WorkoutWorkspaceController(
+        editor: WorkoutSessionController(
+          gateway: saves,
+          store: harness.Store(),
+          newId: () => 'command',
+          todayForTimezone: resolver.todayForTimezone,
+          clock: () => DateTime.utc(2026, 12, 3),
+        ),
+        history: WorkoutHistoryController(gateway: harness.Reader()),
+        refreshCalendar: resolver.refreshForIdentity,
+      );
+      addTearDown(workspace.dispose);
+      await workspace.bindAuth(harness.auth('A'), source.identity);
+      await workspace.begin(harness.draft());
+      final original = workspace.state.editor.draft;
+      gateway.day = original!.date.value;
+      expect(await workspace.ensureDraftToday(), isTrue);
+      advance(const Duration(minutes: 6));
+      expect(workspace.draftIsToday, isFalse);
+      gateway.fail = true;
+      expect(await workspace.ensureDraftToday(), isFalse);
+      gateway.fail = false;
+      expect(await workspace.ensureDraftToday(), isTrue);
+      advance(const Duration(minutes: 6));
+      gateway.day = '2026-12-03';
+      expect(await workspace.ensureDraftToday(), isFalse);
+      expect(identical(original, workspace.state.editor.draft), isTrue);
+      advance(const Duration(minutes: 6));
+      gateway.delayed = true;
+      gateway.day = original.date.value;
+      final pending = workspace.ensureDraftToday();
+      workspace.setTitle('Newer');
+      gateway.requests.single.complete(
+        gateway.sample(lease(), 'Asia/Ho_Chi_Minh'),
+      );
+      expect(await pending, isFalse);
+      expect(workspace.state.editor.draft!.title, 'Newer');
+      expect(saves.writes, 0);
+      expect(saves.previews, 0);
+    },
+  );
 
   test(
     'calendar callback cannot resurrect an old draft after synchronous auth invalidation',

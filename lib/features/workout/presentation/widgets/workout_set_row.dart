@@ -1,3 +1,4 @@
+import '../../../../core/widgets/progress_value_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -16,6 +17,9 @@ class WorkoutSetRow extends StatefulWidget {
     required this.input,
     required this.validation,
     required this.label,
+    this.setNumber,
+    this.tools,
+    this.live = false,
     required this.onLoadChanged,
     required this.onRepsChanged,
     required this.onKindChanged,
@@ -30,6 +34,9 @@ class WorkoutSetRow extends StatefulWidget {
   final WorkoutSetValidation validation;
   final bool enabled;
   final String label;
+  final int? setNumber;
+  final Widget? tools;
+  final bool live;
   final ValueChanged<String> onLoadChanged;
   final ValueChanged<String> onRepsChanged;
   final ValueChanged<WorkoutSetKind> onKindChanged;
@@ -92,6 +99,7 @@ class _WorkoutSetRowState extends State<WorkoutSetRow> {
   @override
   Widget build(BuildContext context) {
     final input = widget.input;
+    final palette = AppColors.of(context);
     final validation = widget.validation;
     final isRepsOnly = input.mode == WorkoutLoadMode.repsOnly;
     final isWarmup = input.kind == WorkoutSetKind.warmup;
@@ -104,100 +112,117 @@ class _WorkoutSetRowState extends State<WorkoutSetRow> {
     ];
 
     final borderColor = validation.hasBlockingErrors
-        ? AppColors.error.withValues(alpha: 0.45)
+        ? AppColors.of(context).error.withValues(alpha: 0.45)
         : validation.warnings.isNotEmpty
-        ? AppColors.warning.withValues(alpha: 0.45)
-        : AppColors.divider;
+        ? AppColors.of(context).warning.withValues(alpha: 0.45)
+        : AppColors.of(context).divider;
 
     return Semantics(
       container: true,
       child: NouraSurface(
         borderColor: borderColor,
-        padding: const EdgeInsets.all(AppSpacing.md),
+        color: palette.surfacePrimary,
+        padding: const EdgeInsets.fromLTRB(10, 0, 10, 12),
         child: LayoutBuilder(
           builder: (context, constraints) {
             final stackInputs =
-                constraints.maxWidth < 300 ||
+                constraints.maxWidth < (widget.live ? 238 : 215) ||
                 MediaQuery.textScalerOf(context).scale(1) > 1.35;
 
+            final inlineDone =
+                !widget.live &&
+                !stackInputs &&
+                constraints.maxWidth >= 260 &&
+                MediaQuery.textScalerOf(context).scale(1) <= 1.15;
+            final kind = _SetStateToggle(
+              key: WorkoutSetRow.kindToggleKey(input.id),
+              enabled: widget.enabled,
+              toggled: isWarmup,
+              icon: isWarmup
+                  ? Icons.local_fire_department_outlined
+                  : Icons.fitness_center_rounded,
+              label: isWarmup ? 'Khởi động' : 'Chính',
+              semanticLabel:
+                  'Loại hiệp: ${isWarmup ? 'Khởi động' : 'Hiệp chính'}',
+              foregroundColor: isWarmup ? palette.warning : palette.textPrimary,
+              backgroundColor: isWarmup
+                  ? AppColors.of(context).warning.withValues(alpha: 0.12)
+                  : palette.surfaceSelected,
+              borderColor: isWarmup
+                  ? AppColors.of(context).warning.withValues(alpha: 0.36)
+                  : Colors.transparent,
+              onTap: () => widget.onKindChanged(
+                isWarmup ? WorkoutSetKind.working : WorkoutSetKind.warmup,
+              ),
+            );
+            final done = _SetStateToggle(
+              key: WorkoutSetRow.performedToggleKey(input.id),
+              compact: inlineDone,
+              enabled: widget.enabled,
+              toggled: input.performed,
+              icon: input.performed
+                  ? Icons.check_circle_rounded
+                  : widget.live
+                  ? Icons.check_rounded
+                  : Icons.radio_button_unchecked_rounded,
+              label: widget.live
+                  ? input.performed
+                        ? 'Đã xong hiệp ${widget.setNumber}'
+                        : 'Xong hiệp ${widget.setNumber}'
+                  : input.performed
+                  ? 'Đã tập'
+                  : 'Chưa tập',
+              semanticLabel:
+                  'Trạng thái thực hiện: ${input.performed ? 'Đã thực hiện' : 'Chưa thực hiện'}',
+              foregroundColor: input.performed
+                  ? palette.fitnessSuccess
+                  : widget.live
+                  ? palette.onPrimary
+                  : palette.textSecondary,
+              backgroundColor: input.performed
+                  ? palette.paleMint
+                  : widget.live
+                  ? palette.primary
+                  : palette.surfaceInteractive,
+              borderColor: input.performed
+                  ? palette.fitnessSuccess.withValues(alpha: 0.36)
+                  : widget.live
+                  ? palette.primary
+                  : palette.divider,
+              onTap: () => widget.onPerformedChanged(!input.performed),
+            );
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _buildHeader(context, stackHeader: stackInputs),
-                const SizedBox(height: AppSpacing.sm),
-                Wrap(
-                  spacing: AppSpacing.xs,
-                  runSpacing: AppSpacing.xs,
-                  children: [
-                    _SetStateToggle(
-                      key: WorkoutSetRow.kindToggleKey(input.id),
-                      enabled: widget.enabled,
-                      toggled: isWarmup,
-                      icon: isWarmup
-                          ? Icons.local_fire_department_outlined
-                          : Icons.fitness_center_rounded,
-                      label: isWarmup ? 'Khởi động' : 'Hiệp chính',
-                      semanticLabel:
-                          'Loại hiệp: ${isWarmup ? 'Khởi động' : 'Hiệp chính'}',
-                      foregroundColor: isWarmup
-                          ? AppColors.warning
-                          : AppColors.primary,
-                      backgroundColor: isWarmup
-                          ? AppColors.warning.withValues(alpha: 0.12)
-                          : AppColors.secondaryContainer,
-                      borderColor: isWarmup
-                          ? AppColors.warning.withValues(alpha: 0.36)
-                          : AppColors.primary.withValues(alpha: 0.24),
-                      onTap: () => widget.onKindChanged(
-                        isWarmup
-                            ? WorkoutSetKind.working
-                            : WorkoutSetKind.warmup,
-                      ),
-                    ),
-                    _SetStateToggle(
-                      key: WorkoutSetRow.performedToggleKey(input.id),
-                      enabled: widget.enabled,
-                      toggled: input.performed,
-                      icon: input.performed
-                          ? Icons.check_circle_rounded
-                          : Icons.radio_button_unchecked_rounded,
-                      label: input.performed
-                          ? 'Đã thực hiện'
-                          : 'Chưa thực hiện',
-                      semanticLabel:
-                          'Trạng thái thực hiện: '
-                          '${input.performed ? 'Đã thực hiện' : 'Chưa thực hiện'}',
-                      foregroundColor: input.performed
-                          ? AppColors.fitnessSuccess
-                          : AppColors.textSecondary,
-                      backgroundColor: input.performed
-                          ? AppColors.surfaceSelected
-                          : AppColors.surfaceInteractive,
-                      borderColor: input.performed
-                          ? AppColors.fitnessSuccess.withValues(alpha: 0.36)
-                          : AppColors.divider,
-                      onTap: () => widget.onPerformedChanged(!input.performed),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.sm),
+                _buildHeader(context, kind: kind),
+                const SizedBox(height: 8),
                 if (isRepsOnly) ...[
                   const _RepsOnlyNotice(),
-                  const SizedBox(height: AppSpacing.sm),
-                  _buildRepsField(repsError),
-                ] else if (stackInputs) ...[
-                  _buildLoadField(loadError),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: 8),
+                ],
+                if (stackInputs) ...[
+                  if (!isRepsOnly) ...[
+                    _buildLoadField(loadError),
+                    const SizedBox(height: 12),
+                  ],
                   _buildRepsField(repsError),
                 ] else
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(child: _buildLoadField(loadError)),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(child: _buildRepsField(repsError)),
+                      if (!isRepsOnly) ...[
+                        Expanded(
+                          flex: widget.live ? 4 : 6,
+                          child: _buildLoadField(loadError),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      Expanded(flex: 4, child: _buildRepsField(repsError)),
+                      if (inlineDone) ...[const SizedBox(width: 8), done],
                     ],
                   ),
+                ?widget.tools,
+                if (!inlineDone) ...[const SizedBox(height: 8), done],
                 for (final error in extraErrors) ...[
                   const SizedBox(height: AppSpacing.sm),
                   NouraInlineMessage(
@@ -220,10 +245,11 @@ class _WorkoutSetRowState extends State<WorkoutSetRow> {
     );
   }
 
-  Widget _buildHeader(BuildContext context, {required bool stackHeader}) {
+  Widget _buildHeader(BuildContext context, {required Widget kind}) {
+    final theme = Theme.of(context).textTheme;
     final title = Text(
       widget.label,
-      style: Theme.of(context).textTheme.titleMedium,
+      style: widget.live ? theme.titleSmall : theme.titleMedium,
     );
     final actions = Row(
       mainAxisSize: MainAxisSize.min,
@@ -252,46 +278,84 @@ class _WorkoutSetRowState extends State<WorkoutSetRow> {
           icon: Icon(
             Icons.delete_outline_rounded,
             semanticLabel: 'Xóa hiệp',
-            color: widget.enabled ? AppColors.error : AppColors.textDisabled,
+            color: widget.enabled
+                ? AppColors.of(context).error
+                : AppColors.of(context).textDisabled,
           ),
         ),
       ],
     );
 
-    if (stackHeader) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          title,
-          const SizedBox(height: AppSpacing.xxs),
-          Align(alignment: Alignment.centerRight, child: actions),
-        ],
-      );
-    }
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(child: title),
-        const SizedBox(width: AppSpacing.xs),
-        actions,
-      ],
+    return Wrap(
+      spacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      alignment: WrapAlignment.spaceBetween,
+      children: [title, kind, actions],
     );
+  }
+
+  Future<void> _choose(bool reps) async {
+    final original = widget.input;
+    final controller = reps ? _repsController : _loadController;
+    final prior = controller.text;
+    final result = await pickBodyValue(
+      context,
+      label: reps ? 'Số lần · Reps' : 'Kg mỗi lần',
+      unit: reps ? 'reps' : 'kg',
+      value: prior,
+      seedHundredths: 1000,
+      minHundredths: reps ? 100 : 1,
+      maxHundredths: 100000,
+      integer: reps,
+      choices: reps ? const [6, 8, 10, 12, 15] : const [5, 10, 15, 20, 25],
+    );
+    if (!mounted ||
+        result == null ||
+        !widget.enabled ||
+        original.id != widget.input.id ||
+        original.mode != widget.input.mode ||
+        prior != controller.text) {
+      return;
+    }
+    _syncController(controller, result);
+    (reps ? widget.onRepsChanged : widget.onLoadChanged)(result);
   }
 
   Widget _buildLoadField(String? errorText) {
     return TextField(
       key: WorkoutSetRow.loadFieldKey(widget.input.id),
       controller: _loadController,
+      style: widget.live
+          ? Theme.of(context).textTheme.headlineMedium?.copyWith(
+              color: widget.enabled
+                  ? AppColors.of(context).kg
+                  : AppColors.of(context).textDisabled,
+              fontWeight: FontWeight.w800,
+              fontSize: 32,
+            )
+          : null,
       enabled: widget.enabled,
-      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      keyboardType: TextInputType.none,
+      showCursor: false,
+      onTap: () => _choose(false),
       textInputAction: TextInputAction.next,
       onChanged: widget.onLoadChanged,
       decoration: InputDecoration(
-        labelText: 'Tổng tải ngoài (kg)',
-        hintText: 'kg',
+        labelText: 'Kg mỗi lần',
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: 15,
+        ),
+        hintText: 'Chọn',
+        hintStyle: widget.live ? Theme.of(context).textTheme.bodyMedium : null,
+        floatingLabelStyle: widget.live
+            ? Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)
+            : null,
         errorText: errorText,
-        errorMaxLines: 3,
+        errorMaxLines: 6,
       ),
     );
   }
@@ -300,15 +364,43 @@ class _WorkoutSetRowState extends State<WorkoutSetRow> {
     return TextField(
       key: WorkoutSetRow.repsFieldKey(widget.input.id),
       controller: _repsController,
+      style: widget.live
+          ? Theme.of(context).textTheme.headlineMedium?.copyWith(
+              color: widget.enabled
+                  ? AppColors.of(context).reps
+                  : AppColors.of(context).textDisabled,
+              fontWeight: FontWeight.w800,
+              fontSize: 32,
+            )
+          : null,
       enabled: widget.enabled,
-      keyboardType: TextInputType.number,
+      keyboardType: TextInputType.none,
+      showCursor: false,
+      onTap: () => _choose(true),
       textInputAction: TextInputAction.done,
       onChanged: widget.onRepsChanged,
       decoration: InputDecoration(
-        labelText: 'Số lần (reps)',
-        hintText: 'Số nguyên',
+        label: const FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [Text('Số lần'), Text(' · '), Text('Reps')],
+          ),
+        ),
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: 15,
+        ),
+        hintText: 'Chọn',
+        hintStyle: widget.live ? Theme.of(context).textTheme.bodyMedium : null,
+        floatingLabelStyle: widget.live
+            ? Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)
+            : null,
         errorText: errorText,
-        errorMaxLines: 3,
+        errorMaxLines: 6,
       ),
     );
   }
@@ -325,6 +417,7 @@ class _SetStateToggle extends StatelessWidget {
     required this.backgroundColor,
     required this.borderColor,
     required this.onTap,
+    this.compact = false,
     super.key,
   });
 
@@ -337,16 +430,19 @@ class _SetStateToggle extends StatelessWidget {
   final Color backgroundColor;
   final Color borderColor;
   final VoidCallback onTap;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final effectiveForeground = enabled
         ? foregroundColor
-        : AppColors.textDisabled;
+        : AppColors.of(context).textDisabled;
     final effectiveBackground = enabled
         ? backgroundColor
-        : AppColors.background;
-    final effectiveBorder = enabled ? borderColor : AppColors.divider;
+        : AppColors.of(context).background;
+    final effectiveBorder = enabled
+        ? borderColor
+        : AppColors.of(context).divider;
 
     return Semantics(
       button: true,
@@ -364,38 +460,60 @@ class _SetStateToggle extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: enabled ? onTap : null,
-          focusColor: AppColors.focus.withValues(alpha: 0.14),
-          hoverColor: AppColors.primary.withValues(alpha: 0.06),
+          focusColor: AppColors.of(context).focus.withValues(alpha: 0.14),
+          hoverColor: AppColors.of(context).primary.withValues(alpha: 0.06),
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               minWidth: AppSizes.touchTarget,
               minHeight: AppSizes.touchTarget,
             ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.sm,
-                vertical: AppSpacing.xs,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    icon,
-                    size: AppSizes.iconMedium,
-                    color: effectiveForeground,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Flexible(
-                    child: Text(
-                      label,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: effectiveForeground,
+            child: compact
+                ? SizedBox(
+                    width: 64,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(icon, size: 20, color: effectiveForeground),
+                          Text(
+                            label,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(
+                                  color: effectiveForeground,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        ],
                       ),
                     ),
+                  )
+                : Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: AppSpacing.xs,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          icon,
+                          size: AppSizes.iconMedium,
+                          color: effectiveForeground,
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        Flexible(
+                          child: Text(
+                            label,
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(color: effectiveForeground),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ),
           ),
         ),
       ),
@@ -405,41 +523,9 @@ class _SetStateToggle extends StatelessWidget {
 
 class _RepsOnlyNotice extends StatelessWidget {
   const _RepsOnlyNotice();
-
   @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      container: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.xs,
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceInteractive,
-          borderRadius: BorderRadius.circular(AppRadii.control),
-          border: Border.all(color: AppColors.divider),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Icon(
-              Icons.info_outline_rounded,
-              size: AppSizes.iconMedium,
-              color: AppColors.information,
-            ),
-            const SizedBox(width: AppSpacing.xs),
-            Expanded(
-              child: Text(
-                'Tự trọng (chỉ đếm số lần) • Khối lượng tải ngoài: N/A',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(color: AppColors.textPrimary),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Text(
+    'Kg mỗi lần • Không áp dụng',
+    style: Theme.of(context).textTheme.bodySmall,
+  );
 }

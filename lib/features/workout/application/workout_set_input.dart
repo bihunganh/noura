@@ -30,7 +30,7 @@ final class WorkoutSetInput {
         errors['load'] = 'Hiệp tự trọng không có tải ngoài.';
       }
     } else if (loadText.trim().isEmpty) {
-      if (requireComplete) errors['load'] = 'Nhập tổng tải ngoài (kg).';
+      if (requireComplete) errors['load'] = 'Nhập mức tạ mỗi lần (kg).';
     } else {
       try {
         load = WorkoutLoad.parse(loadText);

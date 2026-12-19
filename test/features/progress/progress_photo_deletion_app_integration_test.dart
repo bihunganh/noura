@@ -69,6 +69,12 @@ void main() {
       try {
         await tester.pumpWidget(_page(container));
         await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.byKey(const Key('progress-tab-photos')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('progress-tab-photos')));
+        await tester.pumpAndSettle();
         final c = container.read(progressPhotoDeletionControllerProvider);
         expect(
           tester
@@ -203,6 +209,12 @@ void main() {
             ),
           );
           await tester.pumpWidget(_page(container));
+          await tester.pumpAndSettle();
+          await tester.ensureVisible(
+            find.byKey(const Key('progress-tab-photos')),
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('progress-tab-photos')));
           await tester.pumpAndSettle();
           final progress = container.read(progressControllerProvider),
               c = container.read(progressPhotoDeletionControllerProvider);

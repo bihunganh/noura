@@ -23,6 +23,10 @@ final workoutRuntimeConfigProvider = Provider<SupabaseConfig?>((ref) => null);
 
 /// Remains false until independent review and separately approved deployment.
 final workoutWriteEnabledProvider = Provider<bool>((ref) => false);
+// M6 manual entry can use the existing authenticated RPC independently of ACT.
+final workoutManualWriteEnabledProvider = Provider<bool>(
+  (ref) => ref.watch(workoutWriteEnabledProvider),
+);
 final workoutWriteGatewayProvider =
     Provider.autoDispose<SupabaseWorkoutWriteGateway?>((ref) {
       final config = ref.watch(workoutRuntimeConfigProvider);
@@ -36,9 +40,17 @@ final workoutWriteGatewayProvider =
       ref.onDispose(gateway.dispose);
       return gateway;
     });
+// Allow slow initial network handshakes on Android. Calendar sample validity,
+// mutation deadlines and retry rules are independent of this read budget.
+const _contextReadTimeout = Duration(seconds: 10);
 final workoutTimezoneGatewayProvider = Provider<WorkoutTimezoneGateway?>((ref) {
   final config = ref.watch(workoutRuntimeConfigProvider);
-  return config == null ? null : SupabaseWorkoutTimezoneGateway(config: config);
+  return config == null
+      ? null
+      : SupabaseWorkoutTimezoneGateway(
+          config: config,
+          readTimeout: _contextReadTimeout,
+        );
 });
 final workoutReadGatewayProvider =
     Provider.autoDispose<SupabaseWorkoutReadGateway?>((ref) {
@@ -125,8 +137,9 @@ final workoutWorkspaceProvider =
       final calendar = ref.watch(workoutCalendarResolverProvider);
       if (gateway == null || calendar == null) return null;
       final workspace = WorkoutWorkspaceController(
+        recentOnly: ref.watch(workoutManualWriteEnabledProvider),
         editor: WorkoutSessionController(
-          gateway: ref.watch(workoutWriteEnabledProvider)
+          gateway: ref.watch(workoutManualWriteEnabledProvider)
               ? ref.watch(workoutWriteGatewayProvider)
               : gateway,
           store: ref.watch(workoutCommandStoreProvider),
@@ -149,8 +162,9 @@ final workoutHostContextLoaderProvider =
       }
       return SupabaseWorkoutHostContextLoader(
         config: config,
+        readTimeout: _contextReadTimeout,
         timezoneForLease: (lease) =>
-            calendar.accountBinding(lease, preferences),
+            calendar.initialBinding(lease, preferences),
         todayForTimezone: calendar.todayForTimezone,
       );
     });
@@ -187,6 +201,8 @@ final workoutHostControllerProvider =
       });
       final host = SupabaseWorkoutHostController(
         workspace: workspace,
+        contextTimeout: const Duration(seconds: 25),
+        restoreTimeout: const Duration(seconds: 20),
         source: source,
         auth: auth,
         loader: loader,

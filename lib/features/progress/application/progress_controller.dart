@@ -143,7 +143,7 @@ final class ProgressViewState {
 final class ProgressController extends ChangeNotifier {
   ProgressController({
     required this.gateway,
-    required ProgressRange initialRange,
+    required this.initialRange,
     required this.idFactory,
     this.allowDraftPreparation = true,
     DateTime Function()? clock,
@@ -159,11 +159,38 @@ final class ProgressController extends ChangeNotifier {
   }
   static DateTime _utcNow() => DateTime.now().toUtc();
   final ProgressReadGateway? gateway;
+  final ProgressRange initialRange;
   final String Function() idFactory;
   final bool allowDraftPreparation;
   final DateTime Function() _clock;
   final Duration timeout;
   ProgressSessionScope? _scope;
+  // A verified deletion can arrive while an older read is still in flight.
+  // Keep the signed read snapshot intact, including other in-progress drafts.
+  final _removedPhotoIds = <String>{};
+  final _hiddenPhotoIds = <String>{};
+
+  bool photoTemporarilyHidden(ProgressPhoto photo) =>
+      photo.state == ProgressPhotoState.deletePending ||
+      _hiddenPhotoIds.contains(photo.id);
+
+  // Hidden pending photos retain their slot until absence is verified.
+  void quarantinePhotos(ProgressSessionScope scope, Set<String> ids) {
+    if (ids.isEmpty || !_eligible || !identical(scope, _scope)) return;
+    final previous = _hiddenPhotoIds.length;
+    _hiddenPhotoIds.addAll(ids);
+    if (_hiddenPhotoIds.length != previous) notifyListeners();
+  }
+
+  bool occupiesPhotoSlot(ProgressPhoto photo) =>
+      photo.state != ProgressPhotoState.deleted &&
+      !_removedPhotoIds.contains(photo.id);
+
+  void noteVerifiedPhotoRemoval(ProgressSessionScope scope, String photoId) {
+    if (!_eligible || !identical(scope, _scope)) return;
+    if (_removedPhotoIds.add(photoId)) notifyListeners();
+  }
+
   ProgressCalendar? _calendar;
   final _calendarAge = Stopwatch();
   Duration _calendarBudget = Duration.zero;
@@ -178,6 +205,21 @@ final class ProgressController extends ChangeNotifier {
       return false;
     }
   }
+
+  /// Only a completed, current read without a calendar may bootstrap an
+  /// account. An expired calendar, a failed read or a Review scope cannot.
+  bool needsInitialTimezone(ProgressSessionScope scope) =>
+      allowDraftPreparation &&
+      _eligible &&
+      identical(scope, _scope) &&
+      _calendar == null &&
+      _state.snapshot?.ownerId == scope.ownerId &&
+      (_state.phase == ProgressViewPhase.empty ||
+          _state.phase == ProgressViewPhase.ready);
+
+  /// Exposes only an unexpired civil day for the active owner's local form.
+  ProgressDate? get measurementToday =>
+      _state.canPrepare && _calendarCurrent ? _calendar!.today : null;
 
   ProgressViewState get state {
     if (_disposed || (!_eligible && _scope != null)) {
@@ -223,11 +265,16 @@ final class ProgressController extends ChangeNotifier {
   Future<void> bind(ProgressSessionScope? scope, {ProgressGoalPhase? phase}) {
     if (_disposed) return Future.value();
     _epoch++;
+    if (!identical(scope, _scope)) {
+      _removedPhotoIds.clear();
+      _hiddenPhotoIds.clear();
+    }
     _scope = scope;
     _calendar = null;
     _calendarTimer?.cancel();
     _calendarAge.stop();
-    if (phase == null) return load(_state.range);
+    // A filter chosen by the previous session is private to that session.
+    if (phase == null) return load(initialRange);
     // Review uses its own read-only controller. Never reset a Progress draft.
     if (phase.deleted || phase.ownerId != scope?.ownerId) {
       _emit(
@@ -239,6 +286,48 @@ final class ProgressController extends ChangeNotifier {
   }
 
   Future<void> reload() => load(_state.range);
+
+  /// Re-read an applied command without carrying a stale phase version or
+  /// inventing a successful selection. _loadPhase checks the fresh snapshot.
+  Future<void> refreshApplied(ProgressLocalPreview applied) async {
+    if (!_eligible || !identical(_state.preview, applied)) return;
+    final phase = applied.goalPhase;
+    if (phase != null && !phase.deleted) {
+      await _loadPhase(phase);
+      return;
+    }
+    if (phase?.deleted == true && phase?.id == _state.selectedPhaseId) {
+      await load(initialRange);
+      return;
+    }
+    final selected = _state.snapshot?.phases
+        .where(
+          (p) =>
+              !p.deleted &&
+              p.id == _state.selectedPhaseId &&
+              p.version == _state.selectedPhaseVersion &&
+              p.range.key == _state.range.key,
+        )
+        .firstOrNull;
+    if (selected != null) {
+      await _loadPhase(selected);
+    } else {
+      await reload();
+    }
+  }
+
+  bool get hasRangeFilter => _state.range.key != initialRange.key;
+
+  Future<void> resetRange() async {
+    if (_disposed ||
+        !_eligible ||
+        (!hasRangeFilter && _state.selectedPhaseId == null) ||
+        _state.preview != null ||
+        _state.phase == ProgressViewPhase.loading) {
+      return;
+    }
+    await load(initialRange);
+  }
 
   /// Refresh a confirmed photo result without clearing a local metrics/phase
   /// draft, changing the range, or restoring a stale phase/session selection.
@@ -261,6 +350,15 @@ final class ProgressController extends ChangeNotifier {
         return false;
       }
       final snapshot = result.snapshot;
+      final fresh = result.calendar;
+      if ((fresh != null && !identical(fresh.scope, scope)) ||
+          (_calendarCurrent &&
+              (fresh == null ||
+                  fresh.timezone != _calendar!.timezone ||
+                  fresh.preferenceVersion != _calendar!.preferenceVersion ||
+                  fresh.today != _calendar!.today))) {
+        return false;
+      }
       if (before.selectedPhaseId != null &&
           !snapshot.phases.any(
             (p) =>

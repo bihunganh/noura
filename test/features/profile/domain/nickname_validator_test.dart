@@ -8,21 +8,18 @@ void main() {
   });
 
   test('rejects blank and whitespace-only nicknames', () {
-    expect(NicknameValidator.validate(''), 'Nickname is required.');
-    expect(NicknameValidator.validate('   \t'), 'Nickname is required.');
+    expect(NicknameValidator.validate(''), 'Hãy nhập tên hiển thị.');
+    expect(NicknameValidator.validate('   \t'), 'Hãy nhập tên hiển thị.');
   });
 
   test('rejects one-character nicknames', () {
-    expect(
-      NicknameValidator.validate('A'),
-      'Nickname must be at least 2 characters.',
-    );
+    expect(NicknameValidator.validate('A'), 'Tên cần ít nhất 2 ký tự.');
   });
 
   test('rejects nicknames longer than 24 Unicode characters', () {
     expect(
       NicknameValidator.validate(List.filled(25, 'a').join()),
-      'Nickname must be 24 characters or fewer.',
+      'Tên không được quá 24 ký tự.',
     );
   });
 

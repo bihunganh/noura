@@ -378,7 +378,13 @@ void main() {
       rig.reader.fail = false;
       await tester.tap(find.byKey(WorkoutHistoryPanel.retryButtonKey));
       await tester.pumpAndSettle();
-      expect(find.text('Đẩy ngực với thanh đòn'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(WorkoutHistoryPanel.prCardKey(exKey)),
+          matching: find.text('Đẩy ngực với thanh đòn'),
+        ),
+        findsOneWidget,
+      );
 
       // Opening a history row calls openSession(id) with stable ID.
       final sessionFinder = find.byKey(
@@ -579,6 +585,7 @@ void main() {
         find.byKey(WorkoutWorkspaceFrame.retryPendingButtonKey),
         findsOneWidget,
       );
+      expect(find.text('Gửi lại lần lưu trước'), findsOneWidget);
       // Never leak command keys/tokens/owner IDs in banner copy.
       expect(find.textContaining('cmd-'), findsNothing);
       expect(find.textContaining('auth-a'), findsNothing);
@@ -605,6 +612,7 @@ void main() {
       expect(await rig.workspace.confirm(p3), isFalse);
       await tester.pumpAndSettle();
       expect(rig.workspace.state.editor.phase, WorkoutSessionPhase.queueFailed);
+      expect(find.text('Thử lưu lại'), findsOneWidget);
       rig.store.failSave = false;
       await tester.tap(find.byKey(WorkoutWorkspaceFrame.retryPendingButtonKey));
       await tester.pumpAndSettle();
@@ -620,6 +628,7 @@ void main() {
         rig.workspace.state.editor.phase,
         WorkoutSessionPhase.cleanupFailed,
       );
+      expect(find.text('Hoàn tất trên máy'), findsOneWidget);
       final savesBeforeCleanupRetry = rig.gateway.saveConfirmedCalls;
       rig.store.failClear = false;
       await tester.tap(find.byKey(WorkoutWorkspaceFrame.retryPendingButtonKey));
@@ -892,21 +901,21 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        for (final key in [
-          WorkoutWorkspaceFrame.historyTabKey,
-          WorkoutWorkspaceFrame.editorTabKey,
-          WorkoutWorkspaceFrame.newSessionButtonKey,
-        ]) {
+        for (final key in [WorkoutWorkspaceFrame.newSessionButtonKey]) {
           final size = tester.getSize(find.byKey(key));
           expect(size.width, greaterThanOrEqualTo(48));
           expect(size.height, greaterThanOrEqualTo(48));
         }
 
+        expect(find.byKey(WorkoutWorkspaceFrame.historyTabKey), findsNothing);
         // Editor view with unsaved notice + discard dialog at narrow/scaled viewport.
         await rig.workspace.begin(harness.draft(id: 'resp-unsaved'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
-        await tester.tap(find.byKey(WorkoutWorkspaceFrame.historyTabKey));
+        final back = find.byKey(WorkoutWorkspaceFrame.historyTabKey);
+        expect(tester.getSize(back).height, greaterThanOrEqualTo(48));
+        expect(tester.getSize(back).width, greaterThanOrEqualTo(48));
+        await tester.tap(back);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         final cancelFinder = find.byKey(
@@ -937,19 +946,13 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // On clean history: historyTab is selected (no tap), newSession has tap.
-        final historyOnHistory = tester.getSemantics(
-          find.byKey(WorkoutWorkspaceFrame.historyTabKey),
-        );
+        // On clean history, the only navigation shortcut starts a workout.
+        expect(find.byKey(WorkoutWorkspaceFrame.historyTabKey), findsNothing);
         final newOnHistory = tester.getSemantics(
           find.descendant(
             of: find.byKey(WorkoutWorkspaceFrame.newSessionButtonKey),
             matching: find.byType(FilledButton),
           ),
-        );
-        expect(
-          historyOnHistory.getSemanticsData().hasAction(SemanticsAction.tap),
-          isFalse,
         );
         expect(
           newOnHistory.getSemanticsData().hasAction(SemanticsAction.tap),

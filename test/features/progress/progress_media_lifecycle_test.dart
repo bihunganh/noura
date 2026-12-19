@@ -217,9 +217,9 @@ void main() {
           ),
         ),
       );
-      for (final (key, id) in [
-        (ProgressPrivatePhotoPanel.firstPhotoDropdownKey, 'p1'),
-        (ProgressPrivatePhotoPanel.secondPhotoDropdownKey, 'p2'),
+      for (final (key, date) in [
+        (ProgressPrivatePhotoPanel.firstPhotoDropdownKey, '01/12/2026'),
+        (ProgressPrivatePhotoPanel.secondPhotoDropdownKey, '06/12/2026'),
       ]) {
         final dropdown = find.descendant(
           of: find.byKey(key),
@@ -228,7 +228,7 @@ void main() {
         await tester.ensureVisible(dropdown);
         await tester.tap(dropdown);
         await tester.pumpAndSettle();
-        await tester.tap(find.textContaining(id).last);
+        await tester.tap(find.text(date).last);
         await tester.pumpAndSettle();
       }
       await tester.ensureVisible(

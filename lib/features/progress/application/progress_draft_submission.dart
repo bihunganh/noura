@@ -28,6 +28,26 @@ final class PreparedProgressSubmission {
   String toString() => 'PreparedProgressSubmission(redacted)';
 }
 
+/// One-use proof for first-time setup only. The UI never sees the proof.
+final class PreparedProgressTimezone {
+  PreparedProgressTimezone._(
+    this._issuer,
+    this._scope,
+    this._state,
+    this._preview,
+  );
+  final ProgressDraftSubmission _issuer;
+  final ProgressSessionScope _scope;
+  final ProgressViewState _state;
+  final ProgressServerPreview _preview;
+  bool _used = false;
+  String get timezone => _preview.target['timezone'] as String;
+}
+
+final class ProgressSetupPending implements Exception {
+  const ProgressSetupPending();
+}
+
 /// Original durable command + fresh server proof. Widgets receive display data
 /// only; creating/closing this ticket neither executes nor clears the row.
 final class PreparedProgressRecovery {
@@ -49,6 +69,7 @@ final class PreparedProgressRecovery {
   String get title {
     final op = _check.renewal?.operation;
     return switch (op) {
+      'preference_set' => 'Thiết lập múi giờ',
       'metric_delete' => 'Xóa chỉ số ngày',
       'metric_create' ||
       'metric_patch' ||
@@ -180,6 +201,89 @@ final class ProgressDraftSubmission {
         now.isBefore(calendar.expiresAtUtc);
   }
 
+  bool get canSetupTimezone {
+    if (!isEnabled ||
+        (!_testOnly &&
+            (!const bool.fromEnvironment('NOURA_M6_MANUAL_LOG') ||
+                !policy.allowsCommand('preference_set', const {})))) {
+      return false;
+    }
+    final scope = currentScope();
+    return scope != null &&
+        (_testOnly || policy.allowsMutationOwner(scope.ownerId)) &&
+        controller.needsInitialTimezone(scope);
+  }
+
+  bool _setupCurrent(ProgressSessionScope scope, ProgressViewState state) =>
+      canSetupTimezone &&
+      identical(currentScope(), scope) &&
+      identical(controller.state, state);
+
+  Future<PreparedProgressTimezone> prepareTimezone(String timezone) async {
+    _gate();
+    final scope = currentScope(), state = controller.state;
+    if (scope == null || !_setupCurrent(scope, state)) {
+      throw const ProgressPendingFailure();
+    }
+    progressTimezoneShape(timezone);
+    final row = await pending!.store.load(gateway!.backend, scope.ownerId);
+    if (!_setupCurrent(scope, state)) throw const ProgressPendingFailure();
+    if (row != null) throw const ProgressSetupPending();
+    // Context returns null only for a validated null/0 server preference.
+    // Never change an existing timezone, including concurrent first setup.
+    final calendar = await calendarFor(scope);
+    if (calendar != null || !_setupCurrent(scope, state)) {
+      throw const ProgressPendingFailure();
+    }
+    final command = ProgressCommand(
+      key: commandKey(),
+      operation: 'preference_set',
+      expectedVersion: 0,
+      timezone: null,
+      preferenceVersion: 0,
+      data: {'timezone': timezone},
+    );
+    if (!_setupCurrent(scope, state)) throw const ProgressPendingFailure();
+    final reply = await gateway!.preview(scope, command);
+    if (!_setupCurrent(scope, state) ||
+        reply is! ProgressServerPreview ||
+        reply.ownerId != scope.ownerId ||
+        reply.command.key != command.key ||
+        reply.command.canonicalEnvelope != command.canonicalEnvelope ||
+        reply.target['timezone'] != timezone ||
+        reply.target['version'] != 1 ||
+        reply.warnings.isNotEmpty) {
+      throw const ProgressPendingFailure();
+    }
+    gateway!.validatePreview(scope, command, reply);
+    return PreparedProgressTimezone._(this, scope, state, reply);
+  }
+
+  Future<ProgressOutcome> confirmTimezone(
+    PreparedProgressTimezone ticket, {
+    required bool userConfirmed,
+  }) async {
+    _gate();
+    if (!identical(ticket._issuer, this) ||
+        ticket._used ||
+        !_setupCurrent(ticket._scope, ticket._state)) {
+      throw const ProgressPendingFailure();
+    }
+    ticket._used = true;
+    if (!userConfirmed) throw const ProgressPendingFailure();
+    final result = await pending!.submitConfirmed(
+      ticket._scope,
+      ticket._preview,
+      userConfirmed: true,
+      acknowledgedWarnings: const [],
+    );
+    if (!_setupCurrent(ticket._scope, ticket._state)) {
+      throw const ProgressPendingFailure();
+    }
+    if (result.outcome == ProgressOutcome.applied) await controller.reload();
+    return result.outcome;
+  }
+
   Future<PreparedProgressSubmission> prepare() async {
     _gate(); // Closed gate must precede context/key generation/store/RPC.
     final scope = currentScope(), state = controller.state;
@@ -245,6 +349,7 @@ final class ProgressDraftSubmission {
     PreparedProgressSubmission ticket, {
     required bool userConfirmed,
     required List<String> acknowledgedWarnings,
+    bool focusSavedPhase = false,
   }) async {
     _gate();
     if (ticket._used || !_current(ticket)) {
@@ -260,7 +365,13 @@ final class ProgressDraftSubmission {
     );
     // Never clear a replacement form or publish an old-owner completion.
     if (!_current(ticket)) return null;
-    if (result.outcome == ProgressOutcome.applied) await controller.reload();
+    if (result.outcome == ProgressOutcome.applied) {
+      if (focusSavedPhase) {
+        await controller.refreshApplied(ticket._draft);
+      } else {
+        await controller.reload();
+      }
+    }
     if (!_sameSession(ticket._scope)) return null;
     return result;
   }
