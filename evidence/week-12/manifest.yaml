@@ -1,0 +1,38 @@
+schema_version: '1.0'
+week: 12
+evidence:
+- id: E-W12-001
+  task_id: W12-S01
+  type: experiment_result
+  path: evidence/week-12/results/results.csv
+  description: Bảng số liệu theo thiết bị và bản dựng
+- id: E-W12-002
+  task_id: W12-S01
+  type: experiment_result
+  path: evidence/week-12/results/voice.csv
+  description: So sánh hai mô hình Whisper
+- id: E-W12-003
+  task_id: W12-S01
+  type: test_report
+  path: evidence/week-12/results/verification.json
+  description: Biên nhận bản 8074
+- id: E-W12-004
+  task_id: W12-S01
+  type: test_report
+  path: evidence/week-12/results/flutter.txt
+  description: Kiểm thử Flutter tập trung
+- id: E-W12-005
+  task_id: W12-S01
+  type: test_report
+  path: evidence/week-12/results/node.txt
+  description: Tổng hợp kiểm thử trợ lý
+- id: E-W12-006
+  task_id: W12-S01
+  type: research_note
+  path: evidence/week-12/results/compliance.md
+  description: Đối chiếu đề cương
+- id: E-W12-007
+  task_id: W12-S01
+  type: research_note
+  path: evidence/week-12/results/demo.md
+  description: Kịch bản demo G2

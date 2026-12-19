@@ -1,0 +1,7 @@
+2026-12-20 · Supabase assistant local tests
+node --test supabase/functions/noura-assistant/*.test.mjs
+tests 33
+pass 33
+fail 0
+skipped 0
+No live provider or device acceptance inferred.

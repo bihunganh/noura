@@ -1,0 +1,24 @@
+schema_version: '1.0'
+week: 12
+sessions:
+- id: AI-W12-001
+  date: '2026-12-20'
+  tool: Codex
+  purpose: Tổng hợp các thay đổi M5, M6 và lập báo cáo tuần 12
+  task_id: W12-S01
+  affected_files:
+  - lib/features/assistant/
+  - lib/features/nutrition_diary/
+  - test/features/
+  - reports/week-12/
+  - evidence/week-12/
+  assistance_type:
+  - code_generation
+  - testing
+  - documentation
+  contribution_summary: AI hỗ trợ phát triển và kiểm thử các luồng trong tuần. Ngày 20/12, Codex đối chiếu
+    biên nhận, chạy kiểm thử tập trung, tách mã công khai và viết báo cáo. Tỷ lệ 67% là ước tính theo
+    số hạng mục có tài liệu.
+  student_verification:
+  - Có thể đối chiếu các lệnh và số liệu trong evidence/week-12/results/README.md. Chưa ghi nhận xác nhận
+    thủ công riêng của sinh viên cho bản tổng hợp.

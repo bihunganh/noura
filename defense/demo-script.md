@@ -1,5 +1,7 @@
 # Kịch bản demo NOURA — bản chuẩn bị ngày 09/12/2026
 
+[Kịch bản tuần 12 · 20/12/2026](../evidence/week-12/results/demo.md)
+
 Em chuẩn bị kịch bản theo kết quả đã có; chưa quay video demo mới. Không ghép các ảnh tĩnh thành video rồi gọi là quay thao tác thật. Trạng thái chuẩn bị: **chưa đủ demo end-to-end toàn MVP**.
 
 ## Chuẩn bị

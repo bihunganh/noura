@@ -1,5 +1,7 @@
 # Bảng đối chiếu đề cương — DATN-K64-SV105
 
+[Đối chiếu tuần 12 · 20/12/2026](../evidence/week-12/results/compliance.md)
+
 Em lập bảng ngày 09/12/2026 dựa trên đề cương `NOURA_De_cuong_DATN_hoan_chinh.docx` được cung cấp và các receipt đã lưu. [Trích yêu cầu và hash đề cương](../evidence/mvp/data/proposal-requirements.txt) dùng để truy vết. Các trạng thái dưới đây là tự đánh giá theo bằng chứng, không phải xác nhận của GVHD. “Đạt có giới hạn” chỉ áp dụng đúng môi trường/phiên bản được ghi; chưa phải MVP tích hợp đã nghiệm thu.
 
 | Mục đề cương | Cam kết | Kết quả hiện có | Trạng thái / phần còn lại | Minh chứng |

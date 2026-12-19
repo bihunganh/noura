@@ -1,0 +1,65 @@
+00:00 +0: loading test/features/assistant/voice_transcription_test.dart
+00:00 +0: test/features/assistant/voice_transcription_test.dart: Voice accepts only short mono PCM WAV without extra metadata or silence
+00:00 +1: test/features/assistant/voice_transcription_test.dart: Only an editable transcript with an exact known response schema is accepted
+00:00 +2: test/features/assistant/voice_transcription_test.dart: Authenticated SDK mock • WAV only, one dispatch, no retry and no late-session delivery
+00:00 +3: test/features/assistant/voice_transcription_test.dart: One-tap voice with immutable channel reply • food
+00:01 +4: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +5: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +6: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +7: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +8: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +9: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +10: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +11: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +12: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +13: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:02 +14: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:04 +15: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:06 +16: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 favorite and recent open detail directly, preserve filter and require confirmation
+00:06 +17: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 identical names never substitute another food and retry stays local
+00:07 +18: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8026 late shelf lookup cannot replace another tab or catalog results
+00:08 +19: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8074 assistant opens both tools and preserves unsubmitted text
+00:09 +20: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8066 two boiled eggs, editable one-confirmation preview, voice=false
+00:10 +21: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8066 wrong preparation and duplicate matches require choice
+00:11 +22: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8066 correct sentence while lookup in flight, stale catalog ignored
+00:11 +23: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8066 two exact foods preserve counts and require separate saves
+00:12 +24: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8066 exact grams win, edit sentence, no write on cancellation
+00:12 +25: test/features/nutrition_diary/nutrition_add_screen_test.dart: a late interpretation cannot overwrite typed text or start search
+00:12 +26: test/features/nutrition_diary/nutrition_add_screen_test.dart: local draft shows defaults, saves only after choice and confirmation
+00:13 +27: test/features/nutrition_diary/nutrition_add_screen_test.dart: the draft never assumes grams or sends malformed text to search
+00:14 +28: test/features/nutrition_diary/nutrition_add_screen_test.dart: cancel keeps manual input, back preserves the unfinished sentence
+00:15 +29: test/features/nutrition_diary/nutrition_add_screen_test.dart: named meals resolve directly and a selected draft can still be canceled
+00:16 +30: test/features/nutrition_diary/nutrition_add_screen_test.dart: account changes clear an unsubmitted food sentence
+00:16 +31: test/features/nutrition_diary/nutrition_add_screen_test.dart: search/preview has no write; confirm saves once with exact grams
+00:16 +32: test/features/nutrition_diary/nutrition_add_screen_test.dart: Vietnamese grams resolve identically in preview and write
+00:17 +33: test/features/nutrition_diary/nutrition_add_screen_test.dart: UX21 single snack saved as snack, no default quantity
+00:18 +34: test/features/nutrition_diary/nutrition_add_screen_test.dart: unknown save blocks editing; retry is same operation
+00:18 +35: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8021 restored receipt preserves Bữa trưa across remount and clears on account change
+00:19 +36: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8021 restored receipt preserves Bữa đã ghi · nhóm 2 across remount and clears on account change
+00:19 +37: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8021 restored receipt preserves Bữa phụ across remount and clears on account change
+00:20 +38: test/features/nutrition_diary/nutrition_add_screen_test.dart: approved catalog shows provenance and requires entered grams
+00:20 +39: test/features/nutrition_diary/nutrition_add_screen_test.dart: date picker clamps captured date after local clock moves
+00:21 +40: test/features/nutrition_diary/nutrition_add_screen_test.dart: narrow enlarged UI stays usable and rejects invalid grams
+00:21 +41: test/features/nutrition_diary/nutrition_add_screen_test.dart: mobile manual search, portion preview and food change
+00:22 +42: test/features/nutrition_diary/nutrition_add_screen_test.dart: mobile assistant preview precedes any search or write
+00:22 +43: test/features/nutrition_diary/nutrition_add_screen_test.dart: mobile natural entry shows optional mic and a multi-food preview without recording
+00:23 +44: test/features/nutrition_diary/nutrition_add_screen_test.dart: manual rice search keeps exact names and falls back only on an empty page
+00:23 +45: test/features/nutrition_diary/nutrition_add_screen_test.dart: a canceled search cannot trigger a late alias fallback
+00:23 +46: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8067 recipe micronutrients and serving math follow exact rounded quantities
+00:23 +47: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8067 recipe partial recovery rejected
+00:24 +48: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8067 recipe partial recovery unknown
+00:24 +49: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8067 recipe partial recovery changed
+00:25 +50: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8067 recipe long library private and scrollable with enlarged text
+00:26 +51: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8067 recipe library saves a template, one confirmation logs the selected portion
+00:28 +52: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8007 recipe mismatched selection cannot be saved
+00:29 +53: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8006 speech transcript egg estimate is editable, explicit and only the chosen mass is sent
+00:30 +54: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8006 estimates never transfer to an unrelated food or a private copy
+00:30 +55: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8006 manual bowl estimate with no weighing and no portion id
+00:31 +56: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8006 phở preview only, switch recipe and adjust size without a write
+00:31 +57: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8006 large text and small screen keep oil portions editable
+00:32 +58: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8006 reviewing eggs first preserves the rice portion and separate consent
+00:33 +59: test/features/nutrition_diary/nutrition_add_screen_test.dart: unknown fruit portion retains breakfast and requires explicit mass
+00:33 +60: test/features/nutrition_diary/nutrition_add_screen_test.dart: two foods require two choices and two separate manual confirmations
+00:34 +61: test/features/nutrition_diary/nutrition_add_screen_test.dart: two draft foods go to the same single snack
+00:35 +62: test/features/nutrition_diary/nutrition_add_screen_test.dart: 8007 recipe saves and reopens a private ingredient
+00:36 +63: All tests passed!

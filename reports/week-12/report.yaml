@@ -1,0 +1,61 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 12
+period:
+  start: '2026-12-14'
+  end: '2026-12-20'
+  phase: NGHIỆM THU & VIẾT QUYỂN
+report:
+  summary: Tuần này em kiểm tra cách NOURA tổng hợp nhật ký ăn, buổi tập và số đo trong cùng giai đoạn.
+    Em mở rộng danh mục lên 250 thực phẩm USDA, 70 bài tập và 100 mã sản phẩm. Em cũng so sánh hai mô
+    hình nhận dạng tiếng Việt để đánh giá khả năng ghi nhật ký bằng giọng nói.
+tasks:
+- task_id: W12-S01
+  title: Hoàn thiện gói MVP 6 hạng mục
+  status: in_progress
+  self_reported_progress: 67
+  result:
+    description: Trên Pixel 7, bản 7017 ghi nhận 2 ngày có nhật ký ăn trong 11 ngày từ 04 đến 14/12, cùng
+      3 buổi tập, 14 hiệp chính và tổng khối lượng 5.615 kg·lần. Bản 8023 đạt 12/12 luồng trợ lý bằng
+      văn bản. Trên Galaxy Note8, bản 8074 giữ được bản nháp khi quay lại từ màn hình tra mã hoặc công
+      thức. Khi nhập tay mã Choco Pie, ứng dụng hiển thị 139,9 kcal cho 33 g. Ca này chưa kiểm tra camera
+      hoặc lưu món vào bữa. Em ước tính đã chuẩn bị 4/6 hạng mục (67%) gồm bảng số liệu, kiểm thử, đối
+      chiếu đề cương và bộ minh chứng. Hai mục còn mở là kiểm thử xuyên suốt trên bản chốt và demo. Tỷ
+      lệ này chỉ áp dụng cho gói G2.
+    metrics:
+      foods: 250
+      exercises: 70
+      barcodes: 100
+      text_journeys_passed: 12
+      flutter_targeted_passed: 63
+      node_passed: 33
+  evidence_ids:
+  - E-W12-001
+  - E-W12-002
+  - E-W12-003
+  - E-W12-004
+  - E-W12-005
+  - E-W12-006
+  - E-W12-007
+learning:
+- topic: Đánh giá giọng nói theo bản nháp
+  application: Với cùng 30 mẫu giọng tổng hợp có gợi ý, Whisper Large V3 tạo đúng 5/14 bản nháp đủ điều
+    kiện, còn Turbo đúng 3/14. Turbo có tỷ lệ lỗi từ thấp hơn (36,64% so với 38,14%) và độ trễ trung vị
+    thấp hơn (698 so với 776 ms). Em ưu tiên V3 để thử tiếp vì người dùng cần đúng món và lượng ăn khi
+    lưu.
+blockers:
+- description: Em chưa có đủ minh chứng chạy xuyên suốt và video demo trên cùng một APK. Chất lượng nhận
+    giọng người thật vẫn cần kiểm tra trên Samsung.
+  attempted_solution: Em tách kết quả theo bản dựng, chuẩn bị kịch bản 5 phút và kiểm tra lại các phần
+    giọng nói, thêm món, ảnh danh mục và trợ lý trên bản mã công khai.
+  support_required: false
+ai_usage:
+  log_path: ai-logs/week-12.yaml
+next_week:
+  proposed_tasks:
+  - Chạy toàn bộ kịch bản trên một APK, kiểm giọng thật và quét bao bì, lưu bảng kết quả và video demo.
+  - Đối chiếu số liệu, cập nhật chương thực nghiệm và xin GVHD xác nhận các mục còn mở trước khi chốt
+    MVP.
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true

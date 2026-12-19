@@ -1,0 +1,15 @@
+date,version,scope,metric,value,unit,source
+2026-12-14,7017,Pixel_7,review_period_days,11,days,docs/m5/M5_7017_20261214.md
+2026-12-14,7017,Pixel_7,nutrition_logged_days,2,days,docs/m5/M5_7017_20261214.md
+2026-12-14,7017,Pixel_7,completed_workouts,3,sessions,docs/m5/M5_7017_20261214.md
+2026-12-14,7017,Pixel_7,working_sets,14,sets,docs/m5/M5_7017_20261214.md
+2026-12-14,7017,Pixel_7,volume,5615,kg_rep,docs/m5/M5_7017_20261214.md
+2026-12-15,8007,DEV,exercises,70,items,docs/m6/M6_8007_DEV.json
+2026-12-16,8023,DEV,USDA_foods,250,items,docs/m6/DEV_8023_250.json
+2026-12-16,8023,Android_DEV,text_journeys,12,of_12,docs/m6/M6_8023_250.md
+2026-12-18,8059,Note8,photo_count_before_add_after_delete,9-10-9,images,docs/STATUS.md
+2026-12-19,8074,Note8,barcode_catalog,100,products,docs/m6/M6_8074/NOTE8.md
+2026-12-19,8074,local_full,flutter_passed,3379,cases,docs/m6/M6_8074/NOTE8.md
+2026-12-19,8074,local_full,flutter_skipped,8,cases,docs/m6/M6_8074/NOTE8.md
+2026-12-20,8074,publication_snapshot,flutter_targeted,63,cases,flutter.txt
+2026-12-20,8074,publication_snapshot,node_assistant,33,cases,node.txt
