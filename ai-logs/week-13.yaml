@@ -1,0 +1,26 @@
+schema_version: '1.0'
+week: 13
+sessions:
+- id: AI-W13-001
+  date: '2026-12-26'
+  tool: Codex
+  purpose: Hỗ trợ đánh giá NOURA và chuẩn bị báo cáo tuần 13
+  task_id: W13-S01
+  affected_files:
+  - reports/week-13/
+  - evidence/week-13/
+  - thesis/week-13.md
+  - experiments/results/week-13.csv
+  - src/week13_results.py
+  - tests/test_week13.py
+  - defense/demo-script.md
+  assistance_type:
+  - code_generation
+  - testing
+  - documentation
+  contribution_summary: Codex hỗ trợ kiểm thử, soạn bản thảo, chuẩn bị khảo sát, trích số liệu và viết
+    chương trình tính lại. Codex soạn báo cáo và cắt ghép ba đoạn quay màn hình trên máy thật. Ảnh AI
+    của tài khoản mô phỏng không dùng làm bằng chứng thực nghiệm.
+  student_verification:
+  - Chưa ghi nhận sinh viên tự kiểm lại báo cáo tuần này. Có thể kiểm tra bảng ở trang PDF 57–58 bản v48
+    và chạy lại các lệnh trong thesis/week-13.md.

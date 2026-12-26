@@ -1,0 +1,54 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 13
+period:
+  start: '2026-12-21'
+  end: '2026-12-27'
+  phase: NGHIỆM THU & VIẾT QUYỂN
+report:
+  summary: Đến ngày 26/12, em đã viết và đối chiếu chương kết quả với số đo trên Note 9, bổ sung phân
+    tích giới hạn, bảng tái lập, video thao tác và kế hoạch khảo sát từ xa.
+tasks:
+- task_id: W13-S01
+  title: Viết và đối chiếu chương kết quả, đánh giá và hạn chế
+  status: completed
+  self_reported_progress: 100
+  result:
+    description: Đã hoàn thành bản thảo chương và đối chiếu các số liệu chọn lọc. Bản 8084 khớp 7/7 câu
+      trên kỳ có 1/14 ngày ghi ăn. Trên 8086, năm buổi có tổng tải 2.000 kg·lần. Trung vị từ trước lệnh
+      chạm là 856 ms, từ sau lệnh là 502 ms. Phạm vi hoàn thành chỉ tính cho bản thảo và bảng đối chiếu
+      tuần này. Video gồm các đoạn quay riêng trên hai bản DEV.
+    metrics:
+      queries_matched_8084: 7
+      workouts_8086: 5
+      load_kg_reps: 2000
+      median_before_ms: 856
+      median_after_ms: 502
+  evidence_ids:
+  - E-W13-001
+  - E-W13-002
+  - E-W13-003
+  - E-W13-004
+  - E-W13-005
+  - E-W13-006
+  - E-W13-007
+  - E-W13-008
+learning:
+- topic: Chọn mốc đo phản hồi giao diện
+  application: Em ghi cả hai mốc quanh lệnh chạm và dùng chung khung hình đầu báo hoàn thành. Nhờ đó có
+    thể giải thích vì sao cùng một thao tác có hai giá trị thời gian.
+blockers:
+- description: Chưa có video xuyên suốt trên cùng bản cài và chưa tổng hợp UAT, SUS của người dùng độc
+    lập.
+  attempted_solution: Em đã trích video thao tác có nhãn bản dựng, chuẩn bị 11 nhiệm vụ và thang SUS 10
+    câu. Các trường hợp chưa vào được ứng dụng sẽ được ghi riêng.
+  support_required: false
+ai_usage:
+  log_path: ai-logs/week-13.yaml
+next_week:
+  proposed_tasks:
+  - Chốt bản trình diễn và quay video dự phòng xuyên suốt trên cùng APK.
+  - Đối chiếu kết quả khảo sát hợp lệ, sửa quyển theo góp ý, hoàn thiện slide và chuẩn bị nộp G3.
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true

@@ -28,3 +28,13 @@ Em chuẩn bị kịch bản theo kết quả đã có; chưa quay video demo m�
 Thư mục dự kiến `evidence/mvp/demo/`. Hiện **chưa có video demo thật được xác minh**, nên chưa đăng ký loại `demo_video` trong manifest. Ảnh UI ngày30/11 có ở `evidence/mvp/screenshots/`, chỉ là minh chứng tĩnh.
 
 Sau khi quay cần lưu video thật với phiên bản app/nguồn/ngày/môi trường, kiểm tra đoạn đầu/cuối và các luồng quan trọng, lọc thông tin cá nhân; cập nhật manifest bằng đường dẫn video đúng. Cần một bản Android tích hợp chạy được các miền bắt buộc trước khi nhận toàn hệ thống end-to-end. Không coi việc có kịch bản là đã có video hoặc đã qua G1.
+
+## Minh chứng tuần 13 · ngày 26/12/2026
+
+[Video quay màn hình Galaxy Note 9](../evidence/week-13/demo/noura-note9.mp4) gồm ba trích đoạn đã bỏ âm thanh và thanh trạng thái, có nhãn phiên bản. Mở tệp MP4 để xem dự phòng.
+
+- 0–4 giây · 8084 ngày 23/12. Ghi 150 g cơm vào bữa trưa, kiểm tra thông báo đã lưu.
+- 4–10 giây · 8084. Chọn Hôm nay trong Tổng kết, đối chiếu 195 kcal với phần cơm.
+- 10–15 giây · 8086 ngày 24/12. Xác nhận một hiệp đẩy ngực 45 kg × 8 và xem trạng thái hoàn tất.
+
+Các lần quay thuộc các phiên thử riêng. Video chưa bao phủ toàn bộ kịch bản trên một APK. Khi trình bày, cần nói rõ phạm vi này.

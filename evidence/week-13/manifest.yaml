@@ -1,0 +1,43 @@
+schema_version: '1.0'
+week: 13
+evidence:
+- id: E-W13-001
+  task_id: W13-S01
+  type: thesis_draft
+  path: thesis/week-13.md
+  description: Trích soạn chương kết quả và giới hạn từ bản thảo v48
+- id: E-W13-002
+  task_id: W13-S01
+  type: experiment_result
+  path: evidence/week-13/results/sets.csv
+  description: Năm phép đo xác nhận buổi tập trên Note 9 bản 8086
+- id: E-W13-003
+  task_id: W13-S01
+  type: experiment_result
+  path: evidence/week-13/results/read.csv
+  description: Bảy câu đối chiếu trên bản 8084 với kỳ thiếu 13 ngày
+- id: E-W13-004
+  task_id: W13-S01
+  type: experiment_result
+  path: experiments/results/week-13.csv
+  description: Bảng tổng tải, thời gian và số câu khớp theo bản dựng
+- id: E-W13-005
+  task_id: W13-S01
+  type: source_code
+  path: src/week13_results.py
+  description: Tính lại bảng từ hai tệp CSV đã ẩn thông tin cá nhân
+- id: E-W13-006
+  task_id: W13-S01
+  type: source_code
+  path: tests/test_week13.py
+  description: Kiểm tra số mẫu, đại lượng thời gian và số liệu chương 4
+- id: E-W13-007
+  task_id: W13-S01
+  type: demo_video
+  path: evidence/week-13/demo/noura-note9.mp4
+  description: Ba trích đoạn quay màn hình thật trên hai bản DEV 8084 và 8086
+- id: E-W13-008
+  task_id: W13-S01
+  type: research_note
+  path: defense/demo-script.md
+  description: Kịch bản và mốc xem lại từng thao tác trong video
