@@ -1,0 +1,42 @@
+NOURA M3 D1v04 LIVE RESULT — 08/12/2026
+STOP_PREFLIGHT_AND_OWNER_PERMIT_EXPIRED / D1_STOPPED_OR_UNRESOLVED.
+Run740a7399-bb61-4f8c-b933-1d105b7d6d1f consumed, sealed; no automatic retry or renewal.
+PackageSHA25661aaf757757490c0c7bf7159b327e033027d75008d07306832c01c29a85f910d unchanged. Owner explicitly approved same
+20request disabled-infrastructure scope, M2idle/twoexisting keys ready. Separate
+permit issued2026-12-08T11:02:41.457798+00:00, expired2026-12-08T11:32:41.457798+00:00.
+
+PRE3fresh reads accepted samehealthyDEV, exact34retained namespace/catalogprefix0.
+393inventory entries/source/owner/ACL/role/capability hashes match prior complete
+review; newreview receipt bound. Nativefalse/versionunknown still notDDLproof.
+Terminal opened immediately after review (audit8seconds old); worker eventually
+reported ready. This is key-prefix/format acceptance, not proof provider accepts
+key/scope. At the next return check PRE1828secondsold and permitexpired. No
+configuration PRE/READY or mutation dispatched. Did NOT extend/refresh/reuse.
+
+POSTFLIGHT — EXACTLY6UNUSED AUTHORIZED OBSERVATION SLOTS
+AUDIT_POST andNAMESPACE_POST andPROJECT_POST accepted: catalogprefix0, baseline
+inventory/invariant/capability stable, no bucket/media infrastructure, exact34rows
+unchanged, samehealthyproject. Gate remains closed. No application/Auth/device.
+REST_CONFIG_POST andSTORAGE_CONFIG_POST retained sealed FIXED_TLS diagnostics:
+phaseREQUEST,UNCLASSIFIED_FAILURE,statusnull,connection_establishedtrue,
+request_completed_locallyfalse,response_receivedfalse. Cannot infer server saw
+those requests, or decide encoding/key/permission/network from class-only code.
+BUCKET_POST returnedHTTP400,phaseSTATUS,HTTP_STATUS_UNEXPECTED. Body not read;
+reason unknown. These are POST observations, not retries or original RETRY1 facts.
+All3HTTP evaluations TRANSPORT_REJECTED; no fake code for missing baseline, no
+HTTPsuccess receipt and no deploymentPASS. No rawkey/header/body/URL/exception.
+
+9budgetslots dispatched=3PRE+6POST:6MCPreadonlyaccepted+3HTTPSobservation intents.
+SQLapply0/Storagecreate0/Auth0/fixture0/objects0/retry0. Assessmentfalse/M3PARTIAL.
+Worker31456 andownterminal5260 stopped after finalization; noRAM/key/history/
+clipboard readout or credential files. OldRET1claim/44files/pins intact.
+737prior sources+7v04inputs=744hashes unchanged; oldmanifest/report/receipt intact.
+No source/migration/app/dependency change, clock/TTL adjustment or permission
+expansion. ExistingM0/M1/M2bounded verdicts unchanged. Not native/media accepted.
+
+Next proposal is separate OFFLINE planning: safe input/request-header validation
+codes and revised input-before-executable-PRE staging to avoid repeating human
+wait expiry. Do not change this frozen manifest/order/timers. No extra live scope.
+Proposal:PROGRESS_M3_D1_V04_FOLLOWUP_OFFLINE_PROPOSAL_20261208.txt
+Evidence:C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1-v04-live
+Runtime:C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-d1-v04/740a7399-bb61-4f8c-b933-1d105b7d6d1f

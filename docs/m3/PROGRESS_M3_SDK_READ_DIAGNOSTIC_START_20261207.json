@@ -1,0 +1,22 @@
+{
+  "purpose": "OWNER_AUTHORIZATION_M3_SDK_READ_DIAGNOSTIC_ONE_SHOT",
+  "date": "2026-12-07",
+  "run_id": "14e530f5-6151-4982-979e-0ca895a08b65",
+  "scope_sha256": "cf30268bbc483407c0a523700b0a7784a60e88304b1f7840e5b69b658d63bfb7",
+  "contract_sha256": "159a64a43c21fd9d06f849b3edfedb21b2becb3c11f051d208d6573c82ff31c5",
+  "prepared_wrapper_sha256": "af76db02f63420575f6bc52d2d37ab1099ed868864835e99583de4f5954be02a",
+  "owner_statement": "Duyệt chạy runner chẩn đoán mới theo manifest. M2 đang idle; kiểm tra metadata mới và mở terminal để tôi nhập credentials kín đúng A/B M2. Giữ gate Flutter đóng, không ghi fixture hay tạo Storage.",
+  "auth_start_approved": true,
+  "M2_idle_confirmed": true,
+  "request_budget": {"Auth": 6, "read_lookup_RPC": 12, "extra_diagnostic_RPC": 0},
+  "accounts": "FROZEN_A_B_M2_UID_SCOPE_UNCHANGED",
+  "Flutter_write_gate": false,
+  "fixture_writes_allowed": false,
+  "Storage_allowed": false,
+  "device_operations_allowed": false,
+  "automatic_retry_allowed": false,
+  "prior_SR_evidence_must_remain_immutable": true,
+  "local_hidden_inputs_only": true,
+  "fresh_exact34_preflight_required": true,
+  "admin_postflight_required_even_on_failure": true
+}

@@ -1,0 +1,77 @@
+NOURA M3 — D1v04 HTTPS OUTCOME/RECORDER OFFLINE REVIEW — 08/12/2026
+VERDICT: OFFLINE_INTEGRATION_REVIEWED / OWNER_START_NOT_APPROVED / M3 PARTIAL.
+Codex bounded source/self-review, no independent agent review claimed.
+Implementation feat/m3-completion-20261207, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Package PROGRESS_M3_D1_V04_DIAGNOSTIC_PACKAGE_20261208.json
+Planned ID 740a7399-bb61-4f8c-b933-1d105b7d6d1f; SHA256 61aaf757757490c0c7bf7159b327e033027d75008d07306832c01c29a85f910d.
+No live permit/claim/root, prompt or DEV request created. Planned UUID is not start.
+
+CHANGES / WHY
+New diagnosticv02 typed observer, fixed-route d1_https_v04 adapter and separate
+D1v04 controller/recorder, tests/localPG harness +contract/package. Old immutable
+v01/component and RETRY1 runner/claim/receipt are not modified or monkey-patched.
+737protected source/doc hashes and exact44RETRY1 runtime files match, old27files
+and deeper D1/SR2/discovery/external/tool maps also guarded by predecessors.
+
+Worker now returns a sealed context +typed diagnostic +legacy typed summary.
+Every request has a128bit random nonce. HMAC binds kind,slot,run,package,claim,
+requestSHA,nonce,observed-at and result. Windows peer PID and request context
+checked before HTTP. Receiver validates size/type/HMAC/context/source/freshness
+before persistence/business acceptance; no input hash/error text if channel invalid.
+Production accepts FIXED_TLS source only. Test seam only fixed synthetic seal key
+outside production root, never selectable by create/open/CLI or external message.
+SIMULATED/NUMERIC_LOOPBACK remain labeled, not reclassified as live permission.
+
+Three distinct outcomes preserved: channel missing/invalid, transport/payload,
+and local evaluation (ACCEPTED/NO_PRE_BASELINE/PARITY_MISMATCH/etc). HTTP403 or
+shape failure has sealed safe diagnostics; missing IPC output has constant local
+channel marker, no invented HTTPcode. HTTP200 without PRE stays NO_PRE_BASELINE;
+config drift stays PARITY_MISMATCH even with valid payload. Both records retained.
+Raw HTTP-summary bypass disallowed. Accepted business replies must match the
+persisted sealed outcome; every HTTP receipt consumption rechecks its evaluation
+and outcome, including immediately before SQL admission. Missing/tampered
+sidecars block mutation instead of trusting a previously accepted summary alone.
+Finalization verifies sidecars and includes separate hash/evaluation maps. Early
+finalize is side-effect free, replay cannot rewrite records, crash gaps never PASS.
+
+PRIVACY / SCOPE
+Diagnostic fields are fixed enums/status/category/bounded count/progress only,
+no raw key/body/header/URL/exception/config hash/schema values. Frozen sanitized
+summary channel retains only the previously approved typed metadata/config hash;
+raw config/JWT secret is never returned/persisted. No error body or redirect read.
+Exception class only, no str/repr/args/errno. Close failure discards success summary.
+V02 adds strict status/code/phase consistency and observation provenance without
+changing v01 or inferring authority from diagnostic accepted=true.
+Same20future slots/17reads+2pinned SQL+1emptybucket proposal. No extra request,
+endpoint, Auth, fixture, privilege change, key rotation/scope expansion or retry.
+SQL/query/migration/body/catalog/business rules unchanged. Native ownerfalse and
+versionunknown preserved; fresh actual DDL proof still required after futurestart.
+Owner permit<=30min, source/Git/fullsource review,5min freshness, exact34namespace,
+config parity/stage guards, persistent send intents and DPAPI/HMAC remain required.
+No runtime/write/read/config/media gate enable, no clock/TTL change or device.
+
+VALIDATION
+83Python PASS:29controller protocol regressions +25outcome/recorder tests +29frozen
+v01diagnostic regressions. All current slice runs pass; added review-hardening
+checks for worker PID/context, status contradictions, receipt consumption and
+explicit latest RETRY1 predecessor references before final package publication.
+Actual numeric-loopback IPC->HTTP->sealed recorder roundtrips200and403, request
+nonce replay/cross-context rejection, wrong source, tamper, missing baseline,
+parity mismatch, crash/early-finalize behavior, no-permit socket/prompt denial,
+privacy canaries, fixed synthetic headers and no redirect/automatic retry.
+Synthetic20flow is not hosted execution/TLS/RLS proof. Actual provider TLS not run.
+8NEW disposable localPG17 combined-query/negative-recorder checks PASS, no hook;
+namespace/project synthetic, local cluster stopped. Proof C:\Users\naru miner\AppData\Local\NouraAI\validation\20261208-m3-https-runner-v04\pg-1260456d2bbf420d957ffa650ca6af24\result.json.
+Dart format290files/0changed; flutter analyze --no-pub0issues;
+full flutter test --no-pub1405PASS/25SKIP; flutter build web --no-pubPASS.
+Web retains CupertinoIcons/font warning, no visual/native assertion or dependency
+upgrade. Exact commands/results/logs in C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-https-runner-v04.
+
+REVIEW FINDING / REMAINING
+No unresolved P1/P2 found within this bounded offline review. These checks do not
+prove actual provider key/scope/network behavior or fix the original unknown cause.
+RETRY1 stays STOP_PRIVATE_HTTPS_CONFIG_UNRESOLVED, no amended classifier/result.
+Prepared package is source-checked and owner_start_approved=false. Any future live
+run needs explicit approval of that fresh manifest, metadata, existing keys and
+normal preflight; no older authorization reused. Scope of this task stops offline.
+DEV/Auth/SQLapply/Storage/fixture/native calls0; gate closed; M3 PARTIAL.

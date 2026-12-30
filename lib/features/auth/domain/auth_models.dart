@@ -14,6 +14,7 @@ class AuthSessionState {
     required this.status,
     this.userId,
     this.pendingEmail,
+    this.recoveringEmail = false,
     this.message,
     this.nickname,
   });
@@ -24,6 +25,7 @@ class AuthSessionState {
   final AuthStatus status;
   final String? userId;
   final String? pendingEmail;
+  final bool recoveringEmail;
   final String? message;
   final String? nickname;
 
@@ -44,6 +46,7 @@ class AuthSessionState {
     status: status ?? this.status,
     userId: userId ?? this.userId,
     pendingEmail: clearPendingEmail ? null : pendingEmail ?? this.pendingEmail,
+    recoveringEmail: !clearPendingEmail && recoveringEmail,
     message: message,
     nickname: nickname ?? this.nickname,
   );

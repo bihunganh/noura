@@ -1,0 +1,137 @@
+NOURA M2 — REVIEW BẢN SỬA TẢI NGỮ CẢNH — 06/12/2026
+Verdict: PASS_BOUNDED_CONTEXT_LOAD_FIX_REVIEW
+P1 mới: 0. P2 mới: 0. M2 vẫn PARTIAL_PENDING_FINAL_GATES; acceptance=false.
+
+1. Phạm vi và quan hệ reviewer
+Đã đọc toàn bộ yêu cầu WORKOUT_CONTEXT_LOAD_FIX_REVIEW_REQUEST_20261206.txt,
+báo cáo fix và receipt; đối chiếu 8 file code/test, source phụ trách phiên/lịch,
+log kiểm thử, APK, bằng chứng native và preservation. Đây là review trong cùng
+chat có lịch sử tham gia bridge/D2/D3 và các review M2 trước. Không được coi là
+review của bên thứ ba độc lập; gate reviewer độc lập thực sự vẫn còn mở.
+Không thay code, docs tiến độ, Git index/history, dữ liệu DB hay thiết bị. Chỉ
+tạo báo cáo/receipt mới và bằng chứng ngoài repo. Không login, đọc credentials,
+chạy installer/ADB/emulator, clear/restore/uninstall, replay/resend hay cleanup.
+
+2. Hash, source và phạm vi thay đổi
+311/311 lượt đối chiếu SHA256 khớp: 8 code + 5 output/progress docs + 4 input
+lịch sử + 286 evidence + 8 bản pin candidate-source. Đây là lượt kiểm tra, có
+file trùng giữa các nhóm; không diễn giải thành 311 artifact riêng biệt.
+603 file baseline của tác giả: đúng 9 file cũ thay đổi (6 code/test và 3 progress
+docs), đúng khai báo; 2 code/test mới được pin. Các baseline còn lại nguyên vẹn.
+398 file intake trong C:/dev/noura vẫn khớp. Phiên review giữ nguyên 608 file
+preexisting của workspace; HEAD/branch/index semantics và staged=0 của cả hai
+repo giữ nguyên. Lịch sử báo cáo cũ được bảo toàn.
+APK 4008 cũ/diagnostic/fixed khác nhau dù cùng versionCode:
+OLD: bb9dea82adc81372927a5480536213ee9a8a68ec8b2775e345ce185f5ebfc79f
+DIAG:6685fd854a370a83a34c3489fb9a2eff169e91a00c91d65adeb82531e423dcd6
+FIX: d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142
+Đã hash thực tế cả ba APK và bản installed-fixed2.apk; bản installed khớp FIX.
+Hash bảo đảm tính nhất quán artifact/log; không tự chứng minh mọi hành vi native.
+
+3. Cơ chế lỗi và tính phù hợp của fix
+repeated-loads-trace.json trên diagnostic ghi binding timeout 5016ms, calendarRead
+rejected 5014ms; load kế tiếp thành công. Chốt binding cũ 5 giây bọc chuỗi đọc
+preference rồi calendar trong khi mỗi HTTP attempt cũng có budget 5 giây.
+Vì vậy deadline tổng bằng một attempt có thể cắt chuỗi hợp lệ quá sớm. Trace
+không chứng minh nguyên nhân transport/host làm chậm; inner calendar exception
+đã redacted. Không thể kết luận mọi native rejection là TimeoutException.
+Fix cho binding requestTimeout*3 phù hợp với 1 preference + tối đa 2 calendar
+attempts. Per-attempt vẫn 5 giây. Host vẫn timeout riêng 15 giây cho load context;
+clearing và workspaceRestore có timeout riêng, không được quảng cáo toàn bộ
+startup <=15 giây. Nếu chuỗi context tổng vượt 15 giây vẫn fail an toàn; đây
+là giới hạn sẵn có, không phải bảo đảm tải thành công với mọi độ trễ.
+Calendar chỉ retry đúng một TimeoutException; retryEnabled của PostgREST=false.
+Không retry HTTP503, lỗi witness/nonce/owner/zone hay mutation. Settings save,
+preview/confirmation và writer không được thay đổi bởi fix.
+
+4. Các chốt an toàn, callback muộn và diagnostics
+Mỗi attempt tạo client riêng pin token lease đã capture; finally await dispose
+trước attempt tiếp theo, không đổi header của SDK dùng chung. SDK PostgREST2.9.1
+đang dùng biến timeout thành abort transport/TimeoutException, đóng HTTP client
+của attempt trong finally. Không coi Future.timeout ngoài loader là cơ chế hủy
+toàn bộ chuỗi: công việc đọc có thể hoàn tất muộn, nhưng không có đường ghi mới.
+_require kiểm tra lease trước dispatch/sau await; timeout retry kiểm tra lease,
+vòng sau kiểm tra lại, nên đổi account/session không chuyển token giữa chừng.
+Mỗi attempt sinh UUID nonce bằng Random.secure; decoder đối chiếu exact nonce,
+owner, zone, protocol/date và UTC lifetime hợp lệ. Resolver giữ epoch/request
+serial, identity, wall/monotonic lifetime guards; sample cũ/lỗi muộn không ghi đè
+witness mới. Dispose invalidate resolver; host giữ epoch/current identity/lease
+và không publish ready từ context muộn sau timeout, retry, switch hay dispose.
+Profile trước/sau catalog và catalog completeness/shape guards còn nguyên.
+Không có fallback timezone/date hay stale calendar acceptance mới.
+Trace chỉ nhận closed enums + elapsed int; không nhận error string, lease,
+identifier, body, proof hay token. Console mặc định tắt, chỉ bật khi kDebugMode
+và NOURA_WORKOUT_DIAGNOSTICS=true. Custom sink dùng cho kiểm thử có thể chạy
+ngoài console gate nhưng call-site production không gắn sink; không tuyên bố
+mọi custom sink bị compile-gate. Sink ném lỗi bị nuốt và không đổi kết quả action.
+
+5. Kiểm thử: phân biệt chạy mới và log tác giả
+Chạy mới trong review:
+- python -B -m unittest discover -s tools/workout_runtime -p test_*.py: 11 PASS.
+- flutter test --no-pub --reporter expanded với context loader, timezone gateway,
+  calendar resolver, load trace: 83 PASS.
+- flutter test --no-pub --reporter expanded workout_host_controller_test.dart:
+  13 PASS, gồm timeout/late completion, retry isolation, expiry và dispose.
+Tổng Flutter chạy mới 96 PASS; không dùng tài khoản/JWT thật trong các test này.
+Đối chiếu log tác giả đã pin: regression-before có đúng 3 test fail (composite
+budget, timeout recovery fresh nonce, bounded retry/account change). File
+regression-after.log có lỗi compile enum, được giữ như lần thất bại trung gian;
+regression-after2.log 83 PASS. Final format 216/0changed, analyze 0issue,
+full Flutter 898 PASS +2 opt-in runtime skips, Web và APK build exit0, Python11
+ngày06/12 đều khớp log. Không chạy lại full898/Web/APK/140PG/signedJWT55 trong
+review này. 17 SQL-wire fixture cases không phải 140 PostgreSQL cases mới.
+Recovery timeout đo bằng local HTTP regression; không gọi đây là native injected
+outage hay chứng minh đã chạy mọi fault branch trên APK fixed.
+
+6. Native: phân loại đúng số lần và kết quả runner
+Đã kiểm tra process commands, trace, trees, lastanr, metadata và 8 ảnh tĩnh.
+fixed1 là launch sau install trong cùng OS boot, chỉ bằng chứng bổ sung.
+fixed2/3/4 là ba OS cold boots khi FIX đã cài sẵn: host GPU, no snapshot load/save,
+headless/noaudio. Các artifact cho thấy restored SDK session, history loaded
+không business Retry, draft bench80kg/8reps, explicit discard rồi history; không
+save ở các smoke này. Lastanr tương ứng báo no ANR since boot.
+fixed3 runner assert quá sớm lúc history loading: lần runner đó không clean pass;
+fixed3-history-settled.xml và after-history-wait.png xác nhận kết quả sau chờ.
+Selector bench label, startup null-root và title không có trong history là hạn
+chế automation được ghi lại; stable exercise/session IDs dùng khi tiếp tục.
+Ảnh fixed2 input80/8 còn unperformed là đúng nhánh discard, không phải fixture
+save. fixed3 settled history=2completed/9working/4415.00; fixed4=3/10/5055.00
+vì fixture mới đã lưu trước đó, không phải có thêm lần save trong fixed4.
+Không diễn giải ba boot thành benchmark, stability dài hạn hay fix ANR phổ quát.
+
+7. Fixture native, phép tính và server postflight
+Preview429d5c30-f99f-4b67-bfd7-f97d262c1bb9 có expected_version0/completed,
+issued03:28:57.302UTC, expiry03:33:57.302UTC. Ảnh preview settled hiển thị 1
+performed working set,640.00kg.rep. Journal one-confirm03:29:41.774558UTC đứng
+trước receipt03:29:42.934436UTC; receipt command b769c8e9-0187-4de5-9e90-d00c89f7ee70.
+Chuỗi journal/UI/receipt hỗ trợ một explicit confirm theo flow đã bàn giao;
+không suy ra kiểm toán mọi network packet chỉ từ một row receipt.
+Reopen bằng visible session ID9a4e9f9c-56cf-4fc2-9963-b89eaf44cc12 được trees/ảnh
+hỗ trợ: title đúng, completed v1, ngày06/12, Asia/Ho_Chi_Minh,80.00kg/8reps,
+working/performed. Decimal80*8=640.00; history4415+640=5055.00.
+SELECT chỉ đọc mới lúc 2026-12-06 04:12:50.968409+00 trên exact noura-dev xác nhận sessionv1,
+1working/performed80x8, đúng một receipt metadata cho command. Counts vẫn
+6sessions/9entries/16sets/13previews/10receipts/2preferences. Toàn bộ 5/8/15
+fingerprints trước save còn nguyên; cả 6/9/16 fingerprints hiện tại khớp author
+final. MD5 fingerprint ở đây so sánh row content, không phải SHA256 artifact.
+Một SELECT ban đầu sai tên preview table trả42P01; sửa tên theo owning proposal
+và SELECT sau thành công. Không có DB mutation hay đọc confirmation/proof/JWT.
+Admin SELECT chỉ corroborate fixture, không thay cho SDK cross-owner RLS test.
+Đây là 1exercise regression; không phải fresh full2exercise AC-W1 suite.
+
+8. Preservation, giới hạn và quyết định bàn giao
+4003 metadata pre-install/final trùng version4003, firstInstall09/09,
+lastUpdate30/11, signer[3b1e4253]; chỉ bỏ runtime signature-object handle khi
+so sánh. Không có device operations mới trong review. Việc metadata giữ nguyên
+lần này không đóng incident D3 từng uninstall/recovery và không chứng minh
+private-data byte parity trước/sau incident lịch sử.
+Không có P1/P2 mới có reproduction hợp lệ trong phạm vi fix. Đủ cơ sở cho verdict
+bounded fix/source + evidence review ở đầu báo cáo. Giữ nguyên G2 owner incident
+disposition, coverage/scope gates, yêu cầu reviewer độc lập và nguyên nhân ANR
+software-renderer chưa rõ. G3 có thêm ba cold-boot bounded flows, không tự động
+đóng toàn bộ runtime gate. Normal/production gate không được bật bởi review;
+không miễn scope M2/M3/Progress/AI/Progress Review. Không grant owner acceptance.
+User chuyển gói này thủ công; không có dispatch chat/Antigravity.
+
+Bằng chứng mới: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261206-m2-context-fix-review
+Receipt kèm source/input/evidence hashes, check commands và preservation guards.

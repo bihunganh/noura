@@ -52,13 +52,21 @@ class NouraMascotStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final media = MediaQuery.of(context);
-    final keyboardIsOpen = media.viewInsets.bottom > 0;
-    if (collapseWhenKeyboardVisible && keyboardIsOpen) {
+    if (collapseWhenKeyboardVisible &&
+        MediaQuery.viewInsetsOf(context).bottom > 0) {
       return const SizedBox.shrink();
     }
-    final availableHeight = media.size.height < 700 ? compactHeight : height;
+    final availableHeight = MediaQuery.sizeOf(context).height < 700
+        ? compactHeight
+        : height;
+    // Constrain decode by the actual maximum width, including cropped poses.
+    // Round upward to reuse nearby cache entries without losing pixel density.
+    final width = _effectiveMaxWidth * MediaQuery.devicePixelRatioOf(context);
+    final decodeWidth = width > 0 && width <= 1024
+        ? (width / 64).ceil() * 64
+        : null;
     final image = Image.asset(
+      cacheWidth: decodeWidth,
       asset,
       key: ValueKey(asset),
       fit: BoxFit.contain,

@@ -1,0 +1,59 @@
+{
+  "status": "PROPOSED_AWAITING_OWNER_APPROVAL_NOT_RUN",
+  "date": "2026-12-07",
+  "M3": "PARTIAL",
+  "measurement_start_approved": false,
+  "measurement_run_id": null,
+  "clock_capture_helper_controller_built": false,
+  "new_live_measurements": 0,
+  "new_DEV_SQL_Auth_fixture_Storage_device_operations": 0,
+  "Flutter_write_gate": false,
+  "clock_JWT_TTL_policy_changes": false,
+  "proposal_source271": "MATCH",
+  "old246_consumed262": "MATCH",
+  "protected_baseline_files": 835,
+  "synthetic_contract_checks": 18,
+  "SQL_validation": "STATIC_REVIEW_ONLY_NOT_EXECUTED",
+  "proposal_budget": {
+    "clock_SELECT_max": 3,
+    "exact34_metadata_SELECT_max": 2,
+    "total_admin_SELECT_max": 5,
+    "project_metadata_calls_max": 2,
+    "per_clock_observation_deadline_seconds": 10,
+    "capture_deadline_seconds": 120,
+    "hard_server_cancellation_guaranteed": false
+  },
+  "old_SR_files_sha256": {
+    "claim.json": "1255c9876a423b79a36b98d977ce23d38726e50344c340c4effa698afc4332cb",
+    "launcher-status.json": "1c474213e0c33d261cc7b7d0f2c6ce54490bc5fa12a90b962df40d271b1aaa56",
+    "result.json": "0057bdb8fd2d311a73e9b365ecaf3db57c05bb8d8c68d1fc0b9405d7e27a2445",
+    "started.json": "8777346bc3fd0f5bda03c4226976d3b0472b51a930fa4cf6768e00859d4569aa"
+  },
+  "consumed_diagnostic_run_files_sha256": {
+    "claim.json": "9d9d49e1f1b3a0a4f3d0721a476a53e2291f4da66b866fbe05e058d41a7e9117",
+    "started.json": "9b122f0b9d6d8db98ed35a0d555d8345440e82ea9beba74e9ffb5a13ea26721e",
+    "result.json": "4a9c20a86af290b21f79b2d33f7f6ba6ce7518de2689d5a3f7afb050f2bb0725",
+    "launcher-status.json": "84b8f19fed024cb85e28b08f8bd401fe1a07e3dadc3310b39594e4cd4a5ebab3"
+  },
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_CLOCK_DIAGNOSTIC_FIXTURES_20261207.json": "80a664e5c78e83dcf583b14473b1146621dfe055733a85ed3b78f8ebf7808fe0",
+    "docs/m3/PROGRESS_M3_CLOCK_DIAGNOSTIC_MANIFEST_20261207.json": "1988729d39ba4080e8677f18437b7928b846bef994fafaa78b43a8053353c0d7",
+    "docs/m3/PROGRESS_M3_CLOCK_DIAGNOSTIC_PROPOSAL_20261207.txt": "ec267b74b39697ad15bdc251ec99cd0e5cf1320cdeaf4f31e57cf74d6c6bce21",
+    "tools/progress_runtime/clock_probe_CP01.READONLY.sql": "592b648bfcf9f636027cfd678f73ae45c7b3e04cb3c66db7fe02c8c805d7069f",
+    "tools/progress_runtime/clock_probe_CP02.READONLY.sql": "aa6996a2210faf5538963ac78b4becae4a19bd99eba0f2d1703db2fa8efcc39d",
+    "tools/progress_runtime/clock_probe_CP03.READONLY.sql": "c5e5186734a87be6cbcdf5dac2087caff009ea3f39d650f450291fc72d59c52e",
+    "docs/AI_PROJECT_BOARD.json": "8cff304524f298129b94ee5367ae06c6acc17956380b27bb18a99bc005dbe40e",
+    "docs/DECISIONS.md": "2edd4a6cecc00eb22bd519d4c5a170baa7caaf4c86c47646b4c4385fc23293a2",
+    "docs/PLAN.md": "52df5613be926f70949c4b2a54eb923038fdca39008fec2fe4e3c0afacf416b5",
+    "docs/STATUS.md": "32288b835c078ab8278ac6aa5bccfab4c004550fe9cd4e9377e7e778a5892bf7"
+  },
+  "offline_evidence_sha256": {
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-probe-proposal/baseline.json": "31cd11c002f84538d1b8870ce767360a90121f5392ab9fb067c2bc62c4834301",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-probe-proposal/offline-check.json": "f8fd731b9db23f22118193cf1efda0bd4019fbd3b6ea9be4f82805a801ca3754",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-probe-proposal/validate_packet.py": "8c521fbaaa795a96e2f49e379ffb68eacad167f782c8d28ca18e8e9d2f9a8835"
+  },
+  "receipt_self_excluded": true,
+  "review": "AUTHOR_PREPARATION_SELF_CHECK_NOT_LIVE_OR_INDEPENDENT_ACCEPTANCE",
+  "no_runtime_source_changes": true,
+  "Flutter_suite_not_repeated_for_document_SQL_text_proposal_only": true
+}

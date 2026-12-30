@@ -1,0 +1,66 @@
+{
+  "kind": "NOURA_BUCKET_READ_ONCE_SETTLED",
+  "status": "COMPLETED_READ_ONLY",
+  "run_id": "92ba5f78-d757-44da-82cb-6934973b885b",
+  "manifest_sha256": "34119d15cf4caaa3b6c81b138ed759361529c04bc5736351f453814cfb48deda",
+  "observed": {
+    "Auth_SQL_Storage_mutations": 0,
+    "automatic_retry": false,
+    "close": "CLOSED",
+    "deployment_allowed": false,
+    "http_status": 400,
+    "kind": "NOURA_BUCKET_READ_ONLY_OBSERVATION",
+    "projection": {
+      "absence_signal": true,
+      "body_bytes": 98,
+      "code_source": "CODE",
+      "elapsed_ms": 0,
+      "error_code": "NoSuchBucket",
+      "http_status": 400,
+      "kind": "NOURA_BUCKET_ERROR_PROJECTION_V01",
+      "live_allowed": false,
+      "mutation_allowed": false,
+      "parse_status": "PARSED_CODE",
+      "raw_retained": false,
+      "read_count": 2,
+      "retry_allowed": false,
+      "runtime_gate": false,
+      "semantic_status": 404,
+      "slot": "BUCKET_PRE"
+    },
+    "raw_body_retained": false,
+    "request_intent": true,
+    "response_received": true,
+    "run_id": "92ba5f78-d757-44da-82cb-6934973b885b",
+    "transport": "HTTP_OBSERVED"
+  },
+  "project_metadata": {
+    "ref": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "status": "ACTIVE_HEALTHY",
+    "connection": "supabase_noura_scoped"
+  },
+  "caller_slots": {
+    "metadata": 1,
+    "Storage_GET": 1,
+    "total": 2
+  },
+  "provider_internal_HTTP_count": "NOT_ASSERTED",
+  "app_Auth_SQL_Storage_mutations": 0,
+  "old_body_reconstructed": false,
+  "old_run_replayed": false,
+  "whole_M3_or_D1_accepted": false,
+  "new_execution_authority": false,
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-bucket-read-only\\92ba5f78-d757-44da-82cb-6934973b885b\\console-settled.json": "55c12a934bbe9345780727d8b81c18da35f407c2bd1e2da8f630ab09e3959ee8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-bucket-read-only\\92ba5f78-d757-44da-82cb-6934973b885b\\metadata.admission.json": "56902c0c8886bea82ff1400370233ae47a4bc7b4a52b6ce41619ca323da4cf42",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-bucket-read-only\\92ba5f78-d757-44da-82cb-6934973b885b\\metadata.intent.json": "11478d4089796759098d55a319bab2eb874109a69ca59158b8fa8e3f6f791426",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-bucket-read-only\\92ba5f78-d757-44da-82cb-6934973b885b\\private-console.json": "ebfe1cdbc1a172290bf7cc664ea1a4cf92e6de7966fc5dc6e2b64e4e7f941f2c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-bucket-read-only\\92ba5f78-d757-44da-82cb-6934973b885b\\read.claim.json": "e091e40cbd9b7bfc21c26450f8fec6857a41396e03c6c20964686b91e9ccd12b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-bucket-read-only\\92ba5f78-d757-44da-82cb-6934973b885b\\read.result.json": "527ae4675e7d35fbe03983f8fe58ed657f82a981a455598cd37b75081b577194"
+  },
+  "source_sha256": {
+    "tools/progress_runtime/progress_bucket_read_once.py": "757f34ae21c7753f88e973ddb91095b71fc046443fbc3a97f0ea1aee6f891727",
+    "tools/progress_runtime/d1_bucket_error_codec_offline_v01.py": "84d2941930766c76febeeaf437f4722b4a1579c54959cafb38a86bf70cad0963"
+  }
+}

@@ -1,0 +1,277 @@
+NOURA — TIẾP NHẬN M2 WORKOUT VÀ HỢP ĐỒNG Q5 DỰ THẢO
+Ngày: 02/12/2026 (Asia/Saigon)
+Trạng thái: INTAKE VERIFIED; Q5 PROPOSED / AWAITING OWNER DECISION.
+Không phải quyết định đã duyệt, snapshot phục hồi hoặc nghiệm thu M2.
+
+1. ĐÃ ĐỌC VÀ ĐÃ XÁC MINH
+
+Đã đọc toàn bộ NOURA_M2_HANDOFF_20261130.txt được chỉ định, truy cập trực tiếp
+C:\dev\noura; không suy ra trạng thái repo từ remote hoặc trí nhớ.
+Đã đọc AGENTS.md; phần hiện hành scope/product/plan/AC/status/current state;
+các quyết định cuối, report M0/M1, acceptance/final/review receipts; security,
+backend schema, Supabase README; design system/reference README, router/shell,
+board và workflow. Đã liệt kê migration và feature tree, đọc tokens và các
+component empty/inline feedback liên quan. Chưa review toàn bộ source/SQL để
+nghiệm thu implementation; hash kiểm tính toàn vẹn, không thay code review.
+Không đọc lại nội dung đề cương DOCX gốc trong lượt này.
+
+Kết quả tại thời điểm kiểm:
+- Branch feat/ai-workflow-v2; HEAD cd3d1d0a98e88d2257e62b73ef036f1a9605cb90.
+- 341 tracked files; 17 tracked sửa, 57 untracked files, staged 0.
+- Không có assume-unchanged/skip-worktree. Worktree báo cáo riêng sạch.
+- Origin https://github.com/bihunganh/noura.git; ls-remote trực tiếp cho default
+  master/HEAD 51bbb00b5e50e4344ddd93987800b6662bee1e3b; không trả nhánh
+  feat/ai-workflow-v2. Không fetch hoặc cập nhật remote-tracking refs.
+- Acceptance -> finalclosure-review và acceptance -> final receipt: đúng SHA256.
+- 111/111 lib/test khớp prebuild và review; không thêm/thiếu file trong tập này.
+- 14/14 source review, 24/24 stable evidence, 6/6 log và 11/11 screenshot khớp.
+- build/app/outputs/flutter-apk/app-x86_64-debug.apk có SHA256
+  c831bc407f0bff3e89203935a7445655c564a9f88998482ec5e1610d535b095b,
+  đúng APK4003 receipt. app-debug.apk khác hash; không coi hai artifact là một.
+- git fsck --no-reflogs exit 0, 95 dangling entries; không dọn hoặc sửa object.
+- Guard cuối: status, index semantics và bytes 398 file manifest không đổi.
+
+intake-verification.json giữ manifest SHA256 của 341 tracked +57 untracked,
+Git status/index fingerprint và kết quả hash. Đây CHỈ LÀ MANIFEST, không có
+bytes backup: chưa đủ phục hồi nếu mất repo. Không gọi nó là snapshot.
+
+2. TRẠNG THÁI ĐƯỢC KẾ THỪA VÀ GIỚI HẠN
+
+M0/M1 ACCEPTED_CORE_DEV_ANDROID; independent PASS_CORE_DEV_ANDROID trong
+scope Android/Pixel_7 API36 x86_64/APK4003, noura-dev/dev6 gram-only.
+Final candidate trước acceptance còn trạng thái chờ review là đúng chronology.
+Không sửa receipt cũ. SQL role/claims không được gọi là targeted JWT REST A/B.
+
+416 tests và các build/check PASS là bằng chứng ngày 30/11 còn đúng hash;
+KHÔNG chạy lại tests/analyze/build, Android/ADB hoặc Supabase trong lượt này.
+Chưa xác minh app hiện cài, thiết bị online hay schema Workout remote hiện thời.
+M2 chưa có module/migration local; runtime Workout chưa chứng thực.
+Giữ Web write limitation, Nutrition edit/delete/custom-food UI còn thiếu,
+native lost-response fault injection và gate toàn đồ án chưa hoàn thành.
+
+Mâu thuẫn đã ghi nhận, chưa sửa:
+- DESIGN_SYSTEM còn English; scope/product hiện hành quy định tiếng Việt.
+- Supabase README còn unapplied/empty catalog khác evidence mới về food/dev6;
+  không dùng tài liệu cũ để apply lại migration.
+- PLAN đoạn giả định lịch còn nói runtime đang đóng dù acceptance cuối đã đóng.
+- UI milestone cũ M2 là onboarding, M2 hiện hành là Workout.
+- Workflow runner IMPLEMENT yêu cầu clean tree. Clone phục hồi dirty baseline
+  vẫn dirty; không chạy runner IMPLEMENT, tự checkpoint hoặc bypass gate chỉ vì
+  đã tách thư mục. Cần giải quyết checkpoint/workflow trong bước riêng sau intake.
+
+3. PHƯƠNG ÁN SNAPSHOT / CLONE ĐỘC LẬP — CHƯA THỰC HIỆN
+
+Đích ví dụ: C:\dev\noura-snapshots\m0m1-20261202-<stamp> và
+C:\dev\noura-m2-workout-20261202-<stamp>, phải chưa tồn tại và ngoài hai repo gốc.
+Không mở repo nguồn bằng Antigravity. Không chạy launcher/dashboard/runner từ
+bản copy trước khi kiểm tra đường dẫn và config.
+
+S0. Chọn thời điểm không có agent/editor/build ghi. Kiểm tra lock/process theo
+đúng workflow; không xóa lock hoặc kill process tự động. Thu branch/full HEAD,
+status --untracked-files=all, ls-files --stage -v -z, refs/worktrees và config
+cần thiết đã che bí mật. Kiểm reparse points/symlinks trước copy; không đi theo
+junction ra ngoài nguồn. Manifest mới trước và sau copy phải bằng nhau.
+
+S1. Copy bytes TẤT CẢ tracked + untracked, gồm docs/evidence/binary, không chỉ
+diff hoặc lib/test. Lưu deleted/rename paths, modes/index semantics và raw index
+backup riêng để phục hồi điều tra; không dùng raw index nguồn làm index clone.
+Giữ Git history/refs cần thiết bằng bundle đầy đủ refs và bundle verify; lưu
+HEAD/ref map riêng. Không cam kết bundle bảo toàn dangling objects/reflogs;
+nếu cần khôi phục forensic metadata thì backup Git metadata riêng, chỉ để lưu,
+không dùng làm .git hoạt động của M2. Snapshot không phải Git worktree.
+
+S2. Inventory ignored files theo nhóm, không in secrets. Backup config private
+cần thiết ngoài Git với quyền truy cập phù hợp; không đưa credentials lên chat,
+OneDrive chung hoặc commit. Cache/build không thay nguồn. Giữ APK4003, logs,
+ảnh QA external có hash ở khu vực backup riêng nếu muốn phục hồi minh chứng đầy
+đủ. Không mang DB/AVD thành dữ liệu test tùy ý. Ghi rõ nhóm nào đã/không backup.
+
+S3. Tạo clone --no-hardlinks từ LOCAL repository vào đích mới, giữ nguyên nhánh
+baseline; không tự tạo/đổi nhánh M2. Kiểm HEAD clone đúng mốc trước overlay.
+Thay origin của clone bằng URL GitHub đã kiểm; đặt push URL vô hiệu ở clone
+để không push ngược local hoặc remote; không sửa config nguồn. Kiểm .git là
+directory độc lập, common-dir/index/objects không trỏ nguồn, không alternates,
+không hardlink object/file. Không copy .git worktree-link từ nguồn.
+
+S4. Overlay bytes snapshot và áp dụng trạng thái deleted/rename CHỈ trong clone.
+Đối chiếu path+kind+mode+size+SHA256 toàn bộ tracked/untracked, status/index
+semantics, untracked set, 111 baseline hashes và receipt bindings. Dirty state
+phải giữ đúng 17/57/staged0 nếu nguồn không đổi. Scan absolute path/config,
+launch/tasks, hooks, Git includes, env, IDE config, runner/dashboard state để
+không ghi về nguồn; không thực thi file tìm thấy. Chạy guard nguồn lần cuối.
+
+S5. Chỉ công bố WORKSPACE_VERIFIED khi tất cả gate trên PASS và report ghi
+đường dẫn snapshot/workspace, manifest digests, backup omissions và blockers.
+Lúc đó mới cho Antigravity mở workspace M2. Tách thư mục không cách ly quyền OS,
+Supabase, account, pending store hay emulator. Chưa có quyền apply DB từ bước này.
+
+4. Q5-WORKOUT v0.1 — ĐỀ XUẤT CẦN CHỦ DỰ ÁN CHỐT
+
+Các ngưỡng sau là giới hạn nhập liệu/UX đề xuất, không kết luận an toàn tập luyện.
+Chưa là schema, thuật toán được duyệt hoặc quy tắc đã chạy.
+
+Q5-W1: PR và danh tính bài
+- Mỗi bài có ID ổn định; đổi tên không đổi ID. Hai ID cùng tên không gộp.
+- Chỉ set đã thực hiện, working, hợp lệ, trong buổi completed và chưa bị xóa
+  tham gia PR/summary; draft/warm-up chưa tham gia. Hoàn tất cần >=1 set hợp lệ;
+  yêu cầu 2 bài là fixture nghiệm thu, không ép mọi buổi người dùng phải có 2 bài.
+- External-load PR: tải tổng cao nhất; bằng tải lấy reps cao nhất. Tie tuyệt đối
+  lấy workout_date sớm nhất, rồi created_at UTC, rồi stable set ID tăng dần.
+  Không tính e1RM. Best reps tại từng tải là chỉ số riêng.
+- Phân biệt PR toàn lịch sử và PR trong khoảng/phase, gắn nhãn rõ. PR trong
+  phase chỉ lọc ngày, không reset PR lịch sử. No data trả null/chưa có dữ liệu.
+
+Q5-W2: Đơn vị và rounding
+- kg, nhập tối đa 2 chữ số thập phân; bước nút +/- mặc định 0.25kg nhưng cho
+  nhập trực tiếp 0.01kg. Chấp nhận dấu phẩy thập phân tiếng Việt, không separator
+  hàng nghìn hoặc exponent. Quá 2 số lẻ báo lỗi, không tự làm tròn đầu vào.
+- Giá trị canonical là tổng tải ngoài của một lần lặp được ghi: barbell gồm
+  thanh và đĩa; hai dumbbell cùng lúc nhập tổng hai quả. UI giải thích rõ.
+- Unilateral: mỗi bên là một dòng/nhóm được gắn side riêng; reps là số thực hiện
+  bên đó, không tự nhân đôi. Summary cộng các dòng đúng một lần. PR theo ID+basis
+  và side, không trộn left/right hoặc bilateral. Không tự gộp máy khác cơ cấu.
+- Máy thường ghi tải hiển thị, gắn equipment/basis ổn định; so PR trong cùng
+  basis, không khẳng định tải hiển thị bằng lực thực. Máy hỗ trợ không dùng tải âm.
+- Dùng fixed decimal/integer hundredths, volume exact Σ(load_kg × reps);
+  không intermediate rounding. Hiển thị tới 2 số lẻ; đơn vị kg·rep
+  (volume load), giữ giải thích tương ứng chữ 'kg volume' trong AC hiện tại.
+
+Q5-W3: Bodyweight
+- Core đề xuất hỗ trợ reps-only với load=null, không lấy cân nặng hồ sơ.
+- Working-set count vẫn tính; volume tải ngoài cho reps-only là N/A, không gán 0
+  hoặc cộng cân nặng cơ thể. Tổng tải ngoài phải nêu số set có tải/không áp dụng,
+  không gọi đó là tổng volume hoàn chỉnh của mọi chế độ.
+- PR reps-only là reps cao nhất, nhãn riêng, không so với PR kg.
+- Weighted bodyweight và assisted: đề xuất chưa trong lát đầu, cần contract riêng
+  trước khi hỗ trợ; không âm thầm quy về kg thường hoặc loại khỏi lịch sử có sẵn.
+
+Q5-W4: Reject và cảnh báo
+- External load: 0 < kg <=1000, tối đa 2 số lẻ; bodyweight load phải null.
+- Reps: integer 1..1000. Mỗi row là 1 set có ID; thao tác lặp N set chỉ expand
+  thành N rows một lần, không vừa nhân N vừa lặp rows khi tính.
+- Tối đa 100 sets/bài/buổi, 500 sets/buổi, 50 exercise entries/buổi.
+- Thiếu trường bắt buộc, số âm/non-finite, sai mode/basis, reps lẻ, vượt hard cap
+  đều reject cả lệnh, không partial-save; xác nhận cảnh báo không bypass reject.
+- Warning khi bất kỳ: load>300kg, reps>30, working sets/bài>10,
+  working sets/buổi>40 hoặc external volume/buổi>50000kg·rep.
+- Giá trị bằng ngưỡng chưa warning; lớn hơn mới warning. Cho tiếp tục bằng xác
+  nhận chủ động, backend revalidate và bind acknowledgement vào đúng payload/
+  contract version. Sửa payload phải xác nhận lại. Không giao LLM quyết ngưỡng.
+
+Q5-W5: Ngày / trạng thái / phase
+- Đề xuất workout_date là ngày lịch người dùng xác nhận, timezone IANA lưu cùng
+  buổi; default từ device, backend xác thực zone và tính cửa sổ mới sau khi chốt.
+  UTC created_at/updated_at tách khỏi workout_date. Đổi timezone hồ sơ không tự
+  chuyển ngày lịch sử. Không suy ngày buổi từ logged_at.
+- Đề xuất tạo/move: local today tới today-365, không future. Đây là quyết định
+  Workout MỚI cần chốt, không tự thừa kế Q3 Nutrition. Bản cũ ngoài cửa sổ vẫn
+  đọc/sửa nội dung tại ngày cũ, không move ra ngoài cửa sổ hợp lệ.
+- Bộ lọc bao gồm cả hai ngày biên; phase ánh xạ range ngày, không gán lại lịch sử.
+  Chính sách overlap phase, vòng eo và tập ACT cuối vẫn Q5 ở mốc tương ứng;
+  draft này không đóng toàn bộ Q5 của đồ án hoặc mặc định GVHD đã duyệt.
+- Draft có thể lưu để tiếp tục, nhưng summary/PR chỉ dùng completed.
+  Edit/delete set ở completed phải cập nhật summary/PR ngay; nếu bỏ set cuối
+  thì yêu cầu chuyển draft hoặc xóa buổi có xác nhận, không để completed rỗng.
+
+Q5-W6: Dữ liệu/quyền/hợp đồng tích hợp dự kiến
+- Owner luôn từ auth.uid(), không cho client chọn owner; parent/child owner FK,
+  SELECT/RLS và narrow transactional mutation RPC, không client direct writes.
+- Command có idempotency key + expected version; cùng key/payload trả cùng
+  receipt, đổi payload conflict, stale từ chối; mutation và receipt atomic.
+- Delete có xác nhận, retry không nhân tác dụng; timeout chưa rõ phải reconcile
+  theo command cũ, không sinh key mới. Session A/B đổi thì cô lập pending/draft
+  và bỏ response cũ. Phải review durable pending strategy, không mặc định UI fake
+  là lưu thật hoặc tự thêm dependency.
+- Read summary versioned cho owner/date range: session count, working-set count,
+  loaded/bodyweight counts, external volume, PR theo exercise+basis+side,
+  coverage và missing dimensions. Backend authoritative; UI chỉ trình bày.
+- Dữ liệu này phục vụ Progress Review và công cụ AI tương lai, không triển khai
+  M3/M4/M5 trong M2 hoặc dùng dữ liệu Workout thay Nutrition/Progress còn thiếu.
+
+5. FIXTURE AC-W1–W3 — EXPECTED, CHƯA CHẠY TRÊN APP
+
+Owner A, completed, ngày 02/12/2026, Asia/Ho_Chi_Minh.
+Exercise ex-a / external-total / bilateral: warm-up20×10; working80×8,80×10,85×5.
+Exercise ex-b / external-total / bilateral: working20×10,20×10.
+Expected ex-a: 3 working sets, 1865kg·rep, PR85×5, best reps@80=10.
+Expected ex-b: 2 working sets, 400kg·rep, PR20×10.
+Expected buổi: 5 working sets, 2265kg·rep. Warm-up không cộng vào các tổng này.
+
+Các ca độc lập, mỗi ca reset về fixture tổng hợp trong test (không reset DB thật):
+- Update85×5 thành85×6 -> ex-a1950; buổi2350; PR85×6, 5 working sets.
+- Delete85×5 -> ex-a1440; buổi1840; 4 working sets; PR80×10.
+- Delete warm-up -> buổi2265, 5 working sets, PR không đổi.
+- Đổi80×10 thành warm-up -> ex-a1065; buổi1465; 4 working sets; PR85×5.
+- Rename ex-a -> expected không đổi. Thêm ID khác cùng tên -> PR tách riêng.
+- Bodyweight12 và10 -> 2 working sets, PR reps12, volume N/A;
+  nếu cùng buổi gốc: 7 working sets, loaded5/reps-only2, external volume2265
+  có nhãn coverage, không suy volume từ cân nặng.
+- Draft hoặc unperformed85×50 -> không thay completed summary/PR.
+- Owner B có ex-a100×10 -> không xuất hiện trong A; B tự xem1set/1000/PR100×10.
+- Filter02/12..03/12: thêm A ngày03 ex-a90×2 và ngày01 ex-a100×1 -> range
+  6 working sets/2445, PRex-a90×2; all-time7sets/2545, PRex-a100×1.
+- Load12.35×3 ->37.05 exact;12.345 bị reject; reps8.5 bị reject.
+- Warning biên300 vs300.01kg; reps30 vs31; count10 vs11/40 vs41;
+  volume50000 vs50000.01; reject1000.01kg/reps1001. Chưa confirm:0write.
+- Replay same command -> đúng1 mutation; payload mismatch/stale ->0write thêm.
+- Persist/reopen, A→B→A, stale responses, rename/tie, edit/delete, two day
+  boundaries, anon/cross-owner đều cần actual theo tầng; fake không thay native/RLS.
+
+workout-fixtures.proposed.json chứa dữ liệu/expected máy đọc được cho tập số
+học chính. Toàn bộ actual và runtime_status còn NOT_RUN; không gọi là test PASS.
+
+6. LÁT M2 ĐẦU TIÊN VÀ PHÂN CÔNG
+
+Sau workspace verified và Q5 được chốt, lát đầu đề xuất M2.1: tạo/tiếp tục buổi
+hai bài, nhập working/warm-up, preview cảnh báo, complete, lưu/mở lại và xem
+summary/PR của chính fixture. Sửa/xóa và history range là các gate tiếp theo
+bắt buộc trước khi đóng M2; không gọi M2.1 là hoàn thành AC-W1–W3 toàn bộ.
+
+Thứ tự trong lát: contract/domain fixtures -> domain validators/PR/volume tests
+-> review data/API/RLS + remote read-only preflight -> migration/apply plan riêng
+-> đường ghi chỉ sau scope apply được duyệt/kiểm quyền -> UI/wiring/native.
+Không cần đợi100món, không nâng dependency/toolchain, không đụng Nutrition/auth
+ngoài điểm tích hợp được review. Khi chưa apply backend, UI ghi rõ demo fixture,
+không hiện 'đã lưu' thành công giả.
+
+Antigravity là agent chuyên UI Flutter: khảo sát component/brand, đề xuất luồng
+tiếng Việt, triển khai presentation theo typed contract, widget tests và bằng
+chứng UI Android. Codex phụ trách nghiệp vụ, hợp đồng, dữ liệu/quyền, tích hợp,
+review và nghiệm thu. Antigravity không tự quyết Q5, schema/RLS/dependencies,
+controller/domain/data, auth/Nutrition hoặc route guards.
+
+Không có bridge được xác minh trong lượt này. Cách chuyển việc thực tế:
+1) Sau gate, Codex xuất task file chứa workspace chính xác, preimage hashes,
+   contract/fixture, allowed files và AC. Chủ dự án mở đúng workspace M2 bằng
+   Antigravity và dán task. Task này chưa phát hành, chưa gửi Antigravity.
+2) Antigravity trả danh sách file, diff, check commands/exit codes/logs,
+   screenshots và câu hỏi. Chủ dự án chuyển lại kết quả hoặc vị trí artifacts.
+3) Codex đọc diff/files trực tiếp trong workspace riêng, đối chiếu hash/test/
+   ảnh, review trước tích hợp. Một file chỉ có một bên ghi tại một thời điểm.
+4) Nếu cấu hình bridge tương lai, phải xác minh thực sự tool/quyền/target trước;
+   không tự nhận ChatGPT điều khiển hoặc đã gửi việc cho Antigravity.
+
+Task UI đầu tiên dự kiến chỉ được sửa các file cụ thể trong
+lib/features/workout/presentation/ và widget tests được Codex liệt kê sau khi
+domain contract tồn tại. Không cấp wildcard quyền sửa toàn lib hoặc core theme.
+Khảo sát UI có thể chỉ đọc sau gate; chưa mở Antigravity ngay trong intake.
+
+Gate mỗi thay đổi có ý nghĩa theo AGENTS.md: dart format --set-exit-if-changed .;
+flutter analyze; flutter test; flutter build web. Thêm domain/data/widget tests
+đúng slice. Gate M2 cuối: AC-W1–W3 Android APK gắn source hashes, persist/restart,
+edit/delete/rename/day boundaries, A/B/anon backend, ambiguity/idempotency/stale,
+Nutrition/auth regression, cleanup fixtures và independent review. Lập task
+review độc lập khi đến gate; chưa khởi chạy agent phụ trong intake.
+
+7. PHẦN CẦN CHỐT TIẾP
+
+Chủ dự án có thể trả lời theo Q5-W1..W5: đồng ý hoặc sửa từng mục, đặc biệt PR,
+tổng tạ/side, reps-only và ngưỡng/cửa sổ ngày. Q5-W6 cần review kỹ thuật tiếp
+theo trước schema/apply. Những lựa chọn ảnh hưởng mục tiêu học thuật còn cần
+GVHD xác nhận như scope; chấp thuận draft này không là nghiệm thu runtime.
+Phương án snapshot/clone ở mục3 hiện là đề xuất; chưa tạo, chưa bảo đảm phục hồi.
+Q1 deadline/capacity, Q2 khác biệt đề cương, Q5 phần Progress/ACT và Q6 đánh giá
+vẫn mở; Q3/Q4 đã chốt không yêu cầu duyệt lại.
+
+Trong intake: không thay đổi file repo; không stage/commit/push/PR/đổi nhánh/
+reset/stash/apply DB; không mở Antigravity. Chỉ tạo gói tiếp nhận này ở Musclub.

@@ -1,0 +1,17 @@
+{
+  "status": "OFFLINE_INTERNAL_SERVER_USE_CASE_NOT_DEPLOYED",
+  "source_sha256": {
+    "supabase/proposals/progress_photo_upload_core.mjs": "da045a1db4feadd18c1851eaa9da2019e9e11f16187d8bffc3ae7ec13ee54a0f",
+    "supabase/proposals/progress_photo_upload_server.mjs": "d714354e5248af0528c12c3e78f33d10c58b1c135e8d49551fc7e057f18b6573",
+    "supabase/proposals/progress_photo_normalizer_port.mjs": "c36d6d333b820b707832d512bc92e2de7a50beb1d06961020da8b6d6f98ea3cc",
+    "supabase/proposals/progress_photo_upload_lookup.sql": "fedd690f10e367715e12a5c62d84e9683565241c748b5d8377d5cc5e1013129a",
+    "tools/progress_runtime/test_progress_photo_upload_core.mjs": "5134c611daa5ca48f370760a4e7adafa4985b1831dc86791dff1e94e3935a424",
+    "tools/progress_runtime/test_photo_upload_lookup_postgres.py": "d5fe8feeab4b693d889a0034468ddf2ffb9e61a11e211507dc8e68aa3a97b744",
+    "tools/progress_runtime/test_photo_upload_core_postgres_flow.mjs": "4759aef6340fc7c4ed0ad05f5e69a204a20d602b7ebaf5ee8fc52ded2009b7de"
+  },
+  "historical_inputs_manifest": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-upload-core-offline\\before.json",
+  "historical_inputs_manifest_sha256": "4e13b36a4c7c05f87385af43112d42d31d2e875c32139fe091dbc0110ad2e510",
+  "public_HTTP_protocol_approved": false,
+  "new_live_authority": false,
+  "historical_pins_rewritten": false
+}

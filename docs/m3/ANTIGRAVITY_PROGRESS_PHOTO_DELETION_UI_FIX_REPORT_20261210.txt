@@ -1,0 +1,83 @@
+NOURA M3 — PHOTO DELETION UI FIX DUI-F1/P2 DELIVERY REPORT (2026-12-10)
+Status: HANDOFF_FOR_CODEX_REVIEW (standalone UI fix only; NOT mounted; gates CLOSED; M3 remains PARTIAL)
+Date: 2026-12-10 Asia/Saigon
+Role: MANUAL_USER_RELAY_ANTIGRAVITY_UI_ONLY
+
+1. WORKSPACE & SOURCE PIN IDENTITY
+- Target Worktree: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+- Branch: feat/m3-completion-20261207
+- HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7
+- Original C:/dev checkout accessed or mutated: NO
+- Subagents spawned: NO
+- Git stage / commit / push / reset / stash / clean / checkout performed: NO
+- Fix Task File: docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_TASK_20261210.txt
+  SHA-256: eedc413e1f46022c4b28b197cf5e41a0f6002e5453fae5636e16b0e59dbe0655 (MATCH)
+- Codex Review File: docs/m3/CODEX_PROGRESS_PHOTO_DELETION_UI_REVIEW_20261210.txt
+  SHA-256: 9ded77eb865e59429620b06921b1f4b89cae41ad35a1be658c848612c83650e4 (MATCH)
+- Contract File: docs/m3/PROGRESS_M3_DELETE_APP_BINDING_CONTRACT_20261210.txt
+  SHA-256: 395330ea09868289bfc19386134cc673b2cd67c78021459dad08065adbdce890 (MATCH)
+- Fix Source Pin Manifest: docs/m3/PROGRESS_M3_PHOTO_DELETION_UI_FIX_SOURCE_PINS_20261210.json
+  SHA-256: f27f4ecada232a4bca6796a9a636dd16da3fd63df4541e85b745a55d26d25220
+- Pre-Edit Pin Audit: 53/53 baseline source pins MATCH (0 mismatches); both new fix report/receipt outputs absent before edit.
+- Post-Edit Pin Audit: 51/51 read-only source pins MATCH (0 mismatches); ONLY the 2 allowlisted editable Dart files were edited and ONLY the 2 new fix report/receipt files were created. Original delivery report/receipt and all 5 read-only Codex regressions remain unmodified.
+
+2. ALLOWLISTED OUTPUTS (EXACTLY 4 FILES)
+1) EDIT lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart
+   SHA-256: 804ad0f0c1a1cbd07f8c29417cae2da609b979537173b9d0dd349e9b3467782c (27622 bytes)
+2) EDIT test/features/progress/progress_photo_deletion_section_test.dart
+   SHA-256: 6ce0e7e79a35d2a70eea2c14fb6a57f5a2a4c4e9bb6e98e518477807682b5fdd (61337 bytes)
+3) NEW docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_REPORT_20261210.txt (this report)
+4) NEW docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_REPORT_20261210.receipt.json (receipt; self-excluded from outputs_sha256)
+
+3. DUI-F1/P2 FIX SUMMARY
+- Added execution-time rendered-consent and lifecycle guards across ALL action callbacks in _ProgressPhotoDeletionSectionState (selection, primary/secondary inspectPending, confirm, cancelSelection, and reconcile):
+  - Shared _matchesCapturedContext checks: mounted, identical(widget.controller, observed), identical(observed.bindingIdentity, observedBinding), identical(observed.state, observedState), and !observed.state.isBusy.
+  - _handleInspectPending: additionally requires observed.canCheck.
+  - _handleSelectionChanged: additionally requires observed.canSelect and exact unique match in observed.state.choices.
+  - _handleConfirm: additionally requires observed.canConfirm, phase == selected, exact displayed selected photo match (ownerId, id, version via _samePhoto), and presence in observed.state.choices.
+  - _handleCancelSelection: additionally requires observed.canSelect, phase == selected, and exact displayed selected photo match (ownerId, id, version via _samePhoto).
+  - _handleReconcile: additionally requires observed.canReconcile, pending phase/intent present, and exact rendered pending intent match (backend, ownerId, photoId, expectedVersion, commandId via ProgressPhotoDeleteIntent.sameAs, or both null for unknown-submit pending) without exposing any intent/command fields in UI.
+- Any stale callback (unmount, controller replacement, session/account rebind, selection change including ABA, or newer metrics form/phase change) is rejected synchronously with zero journal/HTTP/request/status/cancel side effects; user must act on newly rendered controls.
+- Kept MenuAnchor owned-popup fix and all 17 original tests intact; added Group 6 (3 focused owner tests, bringing widget suite to 20 tests) covering stale inspect, stale confirm/cancel across controller replacement, ABA selection change, new metrics form, and unmount, stale reconcile across unmount, controller replacement, and new metrics form, and confirming fresh current callbacks still work with deterministic Completers.
+- No widget-owned async busy/success state added; no injected service disposed; no SDK/business rule/gate/clock/TTL/dependency changes.
+
+4. INTERMEDIATE FAILURES & CANCELED RUNS
+- None (0 intermediate failures, 0 canceled runs; all checks passed on the first run).
+
+5. FINAL VALIDATION RUNS (ALL PASS, EXIT 0)
+1) Format apply (2 editable Dart files only):
+   Command: dart --suppress-analytics format lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart test/features/progress/progress_photo_deletion_section_test.dart
+   Exit: 0 | Output: Formatted test/features/progress/progress_photo_deletion_section_test.dart; Formatted 2 files (1 changed) in 0.10 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_fix_format_apply_20261210.log
+   SHA-256: 6d5da74fd45e1c8a977071d9583d0d36a9ebfd71b4bb6a991465f9323c3a05a0
+2) Non-mutating format check (2 editable Dart files only):
+   Command: dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart test/features/progress/progress_photo_deletion_section_test.dart
+   Exit: 0 | Output: Formatted 2 files (0 changed) in 0.09 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_fix_format_check_20261210.log
+   SHA-256: bff5ffa7d4d95b01b859f12881412ac5c4428e7bf262b6f5855cac207d7d1428
+3) Static analysis:
+   Command: flutter --suppress-analytics --no-version-check analyze --no-pub
+   Exit: 0 | Output: No issues found! (ran in 9.3s)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_fix_analyze_20261210.log
+   SHA-256: 29e551f12bb2cd8a8b1968a6ecfd553028c87a87e8229d796c2bb818d54ec368
+4) Complete focused deletion suite (widget + unmodified Codex regressions + controller + app-binding):
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_photo_deletion_section_test.dart test/features/progress/progress_photo_deletion_section_review_test.dart test/features/progress/progress_photo_deletion_controller_test.dart test/features/progress/progress_delete_app_binding_test.dart
+   Exit: 0 | Result: 00:11 +46: All tests passed! (46 passed: 20 widget [17 original + 3 new DUI-F1 owner] + 5 unmodified Codex DUI-F1 regressions + 18 unchanged controller + 3 unchanged app-binding; 0 failed; 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_fix_combo_test_20261210.log
+   SHA-256: 39fa4840b5dd813605eb2073b727e174d5d4670fd0c4bab3886cc99e760be6fa
+5) Complete full test/features/progress suite (default parallel run):
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress
+   Exit: 0 | Result: 00:54 +659: All tests passed! (659 passed: 651 prior + 5 Codex DUI-F1 regressions + 3 new owner widget tests; 0 failed; 0 skipped; no lower-concurrency retry needed)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_fix_full_progress_default_20261210.log
+   SHA-256: b323c8a7fab35ca0e220243751881ee4e5c248a7c89968fe45764a16ea1e4160
+6) Git diff whitespace/conflict check:
+   Command: git -C "C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura" diff --check
+   Exit: 0 (0 errors; only pre-existing LF->CRLF warnings on untouched rolling docs)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_fix_git_diff_check_20261210.log
+   SHA-256: 775f12df2e7214e792d07f9f3c4074d22b78acdf4797a5b9a73e370af3ea050e
+
+6. LIMITATIONS & NON-CLAIMS
+- Standalone UI fix only; NOT mounted in ProgressPage, providers, routes, or app shell. Codex reviews and decides mounting after fix review.
+- Both production Dart/native gates remain FALSE; ProgressPhotoDeletionController.forTesting is used only in tests.
+- Local synthetic DeletionPort / DeletionMedia / tracked read gateway fixtures only; zero DEV, Auth, keys, SQL, Storage, fixture/object write, Android install/run/ADB, clock/TTL/permission/dependency/key-rotation changes, or global ImageCache operations.
+- No claim of independent/full/native/reference-visual/privacy/SLA acceptance or M3 / AC-P/S acceptance. M3 remains PARTIAL.

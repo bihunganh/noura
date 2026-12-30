@@ -1,0 +1,14 @@
+[
+  {
+    "path": "lib/features/progress/domain/progress.dart",
+    "sha256": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2"
+  },
+  {
+    "path": "lib/features/progress/application/progress_controller.dart",
+    "sha256": "cddf6bebd64f7a3ebfbbd733d0386d5281654a9f2fff9f5721d68eca78f637b5"
+  },
+  {
+    "path": "lib/features/progress/application/progress_review_projection.dart",
+    "sha256": "cac4d47bf3f33151bf4cc7b084a6125eade987b89552f741fa1ca9d6c96a299a"
+  }
+]

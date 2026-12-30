@@ -1,0 +1,175 @@
+{
+  "kind": "NOURA_M3_PRODUCT_PRIORITY_RESULT_20261209",
+  "status": "LOCAL_PRODUCT_PROGRESS_VERIFIED_NOT_ANDROID_ACCEPTED",
+  "observed_at_utc": "2026-12-09T10:55:21.443025+00:00",
+  "minutes_since_safe_checkpoint": 31.4,
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "m3_status": "PARTIAL",
+  "target_m3": "2026-12-10",
+  "core_app_deadline": "2026-12-15",
+  "target_risk": "HIGH_UNACCEPTED_CRITICAL_PATH",
+  "review_type": "AUTHOR_REVIEW_NOT_INDEPENDENT",
+  "write_gate": false,
+  "state_can_commit": false,
+  "live_checkpoint": "D1v07_RETRY1_CONSUMED_STOPPED_BUCKET_PRE_HTTP400",
+  "old_response_body_recoverable": false,
+  "remote_error_cause": "UNPROVEN",
+  "checks": {
+    "format": {
+      "command": "dart --suppress-analytics format --output=none --set-exit-if-changed .",
+      "exit": 0,
+      "files": 295,
+      "changed": 0,
+      "log": "format-final.log"
+    },
+    "analyze": {
+      "command": "flutter --suppress-analytics --no-version-check analyze --no-pub",
+      "exit": 0,
+      "issues": 0,
+      "log": "analyze-final.log"
+    },
+    "focused": {
+      "command": "flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_draft_submission_test.dart test/features/progress/progress_review_projection_test.dart",
+      "exit": 0,
+      "pass": 23,
+      "fail": 0,
+      "log": "focused-product-tests-reviewed.log"
+    },
+    "bucket_codec_adapter": {
+      "command": "python -B -m unittest -v test_d1_bucket_error_codec_offline_v01",
+      "exit": 0,
+      "tests": 12,
+      "network": "SOCKET_DNS_BLOCKED",
+      "log": "bucket-codec-adapter-tests.log"
+    },
+    "flutter_full": {
+      "command": "flutter --suppress-analytics --no-version-check test --no-pub --concurrency=1 --reporter expanded",
+      "exit": 0,
+      "pass": 1428,
+      "skip": 25,
+      "fail": 0,
+      "log": "flutter-full-serial.log",
+      "prior_failed_batch_relabelled": false,
+      "pinned_timeout_or_source_changed": false
+    },
+    "web_build": {
+      "command": "flutter --suppress-analytics --no-version-check build web --no-pub",
+      "exit": 0,
+      "log": "build-web.log",
+      "warning": "Existing CupertinoIcons font warning",
+      "android_acceptance": false
+    },
+    "git_diff_check": {
+      "working": 0,
+      "original": 0,
+      "untracked_new_text_trailing_whitespace": false
+    },
+    "android_native": "NOT_RUN",
+    "new_DEV_Auth_Storage_privacy": "NOT_RUN"
+  },
+  "safety_counters": {
+    "DEV_requests": 0,
+    "app_Auth": 0,
+    "SQL_apply": 0,
+    "Storage_create": 0,
+    "fixture_writes": 0,
+    "object_writes": 0,
+    "key_entry": 0,
+    "gate_open": 0,
+    "device_install_run": 0,
+    "account_device_change": 0,
+    "automatic_retry": 0,
+    "replayed_consumed_run": 0,
+    "stage_commit_push_reset_stash": 0
+  },
+  "product": {
+    "phase_metric_flow": "SYNTHETIC_GATEWAY_TESTED_NOT_APP_MOUNTED",
+    "pending": "EXISTING_FILE_SQLITE_STAGE_REOPEN_LOOKUP_TESTED_NOT_ANDROID",
+    "review_source": "SAVED_SNAPSHOT_LEASE_IMPLEMENTED_NOT_M4_AGGREGATION",
+    "photos": "EXISTING_UI_AND_ADAPTERS_RETAINED_MEDIA_DEPLOYMENT_NATIVE_EVIDENCE_MISSING",
+    "confirmation_ui": "TASK_READY_FOR_MANUAL_RELAY_NOT_DELIVERED"
+  },
+  "tooling": {
+    "three_drafts_preserved": true,
+    "codec": "TESTED_WITH_EXISTING_OBSERVER_ADAPTER",
+    "recorded_outcome_draft": "SUSPENDED_UNREVIEWED",
+    "MCP_metadata_draft": "SUSPENDED_UNREVIEWED",
+    "frozen_runner_auto_wiring": false,
+    "new_launcher_controller_framework": false,
+    "live_packet_ready_or_started": false
+  },
+  "preservation": {
+    "source_sha256": {
+      "checked": 941,
+      "mismatches": []
+    },
+    "external_sha256": {
+      "checked": 522,
+      "mismatches": []
+    },
+    "reference_sha256": {
+      "checked": 214,
+      "mismatches": []
+    },
+    "original_runtime_sha256": {
+      "checked": 341,
+      "mismatches": []
+    },
+    "new_ui_pins": {
+      "checked": 16,
+      "mismatches": []
+    },
+    "preexisting_modified_only_four_rolling_docs": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md"
+    ],
+    "three_original_drafts_unchanged": true,
+    "git": {
+      "working": {
+        "index_empty": true,
+        "diff_check_exit": 0,
+        "status_lines": 708
+      },
+      "original": {
+        "index_empty": true,
+        "diff_check_exit": 0,
+        "status_lines": 370
+      }
+    },
+    "DEV_Auth_SQL_Storage_fixture_object": 0
+  },
+  "new_source_and_document_files": [
+    "lib/features/progress/application/progress_draft_submission.dart",
+    "lib/features/progress/application/progress_submission_providers.dart",
+    "lib/features/progress/application/progress_review_projection.dart",
+    "test/features/progress/progress_draft_submission_test.dart",
+    "test/features/progress/progress_review_projection_test.dart",
+    "tools/progress_runtime/d1_bucket_error_observer_adapter.py",
+    "tools/progress_runtime/test_d1_bucket_error_codec_offline_v01.py",
+    "docs/m3/PROGRESS_M3_PRODUCT_DATA_HANDOFF_20261209.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_TASK_20261209.txt",
+    "docs/m3/PROGRESS_M3_CONFIRMATION_UI_SOURCE_PINS_20261209.json",
+    "docs/m3/CODEX_PROGRESS_M3_PRODUCT_PRIORITY_REVIEW_20261209.txt",
+    "docs/m3/PROGRESS_M3_PRODUCT_PRIORITY_REPORT_20261209.txt"
+  ],
+  "mutable_rolling_docs": [
+    "docs/STATUS.md",
+    "docs/PLAN.md",
+    "docs/DECISIONS.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "smallest_remote_observation_proposal": "ONE_FIXED_BUCKET_GET_BOUNDED_ERROR_PROJECTION_NEEDS_SEPARATE_REVIEWED_AUTHORITY_NO_KEYS_NOW",
+  "remaining": [
+    "mount reviewed confirmation UI",
+    "approved app runtime composition",
+    "D1 media deployment",
+    "private gateway upload/view/delete integration",
+    "exact Android APK save/reopen/compare",
+    "A allowed B/anon denied",
+    "TTL/no-store/delete contract evidence"
+  ]
+}

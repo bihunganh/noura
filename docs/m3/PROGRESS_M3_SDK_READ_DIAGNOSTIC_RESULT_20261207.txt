@@ -1,0 +1,70 @@
+NOURA M3 — Live SDK read diagnostic result — 2026-12-07
+Verdict: STOPPED_SRQ05_TEMPORAL_CANDIDATE / POSTFLIGHT_EXACT34_UNCHANGED / M3 PARTIAL.
+Not PASS, not a backend-defect verdict, not native/writer or M3 acceptance.
+
+Authorization and identity
+Owner approved new diagnostic manifest, confirmed M2 idle and entered credentials only
+in the visible local hidden-input terminal. Same frozen A/B M2 UIDs and18-request scope.
+Run 14e530f5-6151-4982-979e-0ca895a08b65 is now consumed. Preserve its claim/marker/result/launcher/wrapper.
+Workspace feat/ai-workflow-v2; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7; index empty.
+No code/dependency/SQL/Android change, commit or push. No automatic retry.
+
+Preflight and actual requests
+Fresh preflight observed14:40:39local: noura-dev ACTIVE_HEALTHY, exact34 approved namespace,
+expected schema/migration/ACL/account flags and Storage0. Old246/new262 source pins MATCH.
+Before activation, prepared261 capsule saved byte-for-byte outside Git with SHA256
+af76db02f63420575f6bc52d2d37ab1099ed868864835e99583de4f5954be02a.
+Only explicit start record added as pin262; existing261 pin values unchanged.
+Terminal opened14:42:08local; child started14:42:48.678368, finished14:42:54.295186.
+A login200/getUser200 and B login200/getUser200 verified expected UIDs (SRQ01–04).
+SRQ05 A contextHTTP200 did not finish SDK/runner validation; trace binding remains NONE.
+Runner stopped before SRQ06–16:11RPC never sent. Own verified-current-run local logout
+SRQ17/18 HTTP204 accepted for A/B; this is not token/session revocation proof.
+Actual7requests=6Auth+1contextRPC; child/launcher exit1. Raw child stdout/stderr discarded.
+
+New live diagnostic observation
+request_id=SRQ05, actor=A, evidence_kind=LIVE_SDK_READ_CONTEXT_OBSERVATION_V1, HTTP200.
+candidate=issuedAfterObserverClock; sdk_outcome=rejected; runner_policy=notReached.
+scope_before=true; scope_after=true; dispose_failed=false.
+The complete JSON observer reached the future-issued check after envelope/binding/
+calendar/timestamp shape and positive/max-TTL checks. The later today/date check was
+not reached by the observer. SDK rejected independently; no exception/body retained.
+This narrows investigation to a time-validation candidate for THIS run. It does not
+expose the private SDK rejection branch, quantify a clock offset, or establish which
+clock/server operation is responsible. Observer/SDK timing boundaries differ.
+Do not retroactively apply this observation to old SR30725eab: its cause remains unknown.
+No clock, Auth/JWT/TTL, strict validation, SDK source or backend setting was changed.
+
+Admin postflight and evidence review
+Independent read-only admin postflight observed14:43:20.354911local after child end.
+Postflight oracle PASS: exact34 namespace matches preflight; approved accounts/schema/
+ACL/history/flags match; Storage buckets0/photos0. No fixture or Storage writes performed.
+Namespace comparison covers the approved scope, not global private-data byte parity.
+Parent exact-schema/enum/actor/HTTP/trace/wrapper validation PASS for the stopped result.
+Claim binds active wrapper/scope/contract/preflight; PID/run/launcher identities agree.
+Strict success verifier rejects the stopped/incomplete result; no finalized.json created.
+Raw case flags SR01PASS +7NOT_RUN preserved. Separate assessment SR01PASS, SR02FAIL
+(incomplete context verification), SR03–08NOT_RUN:1PASS/1FAIL/6NOT_RUN.
+Historical W1/R0 ledger25PASS/3NOT_RUN, old W16FAIL/ambiguous key and prior SR assessment
+unchanged. Old246/source/root files and new262 runtime source pins MATCH.
+No pending writes, old-key retirement, Storage, native/device operation or gate opening.
+Flutter/ordinary SDK progressWritesEnabled remains false. M2 was used only as owner-approved
+idle A/B scope; no M2 device/app action. Future login to M2 may be needed as already accepted.
+
+Scope boundary / next proposal only
+Keep this one-shot consumed and immutable. Do NOT rerun. No retry/start/clock adjustment
+is authorized by this result. A bounded client/server time diagnosis can be prepared
+separately; preserve strict UTC/version/TTL/current-scope checks and old evidence.
+No raw context timestamp, token, secret, credential, response prefix/hash/length or
+exception is added to the diagnostic output; normal run timestamps above are operational metadata.
+
+Hashes
+active wrapper 683606fe72eb30e822d7484b9cb00384bae6837f6d393cbc50e9358125460425
+scope cf30268bbc483407c0a523700b0a7784a60e88304b1f7840e5b69b658d63bfb7
+contract 159a64a43c21fd9d06f849b3edfedb21b2becb3c11f051d208d6573c82ff31c5
+raw result 4a9c20a86af290b21f79b2d33f7f6ba6ce7518de2689d5a3f7afb050f2bb0725
+preflight bef13ae20bddb76ca36aa445a239e68eb05cd8ffc4f8833e94b4e7b1064be71b
+postflight 6343bd9db07e519a4399295a1b5e21cb97160bc0cb604be03f5405b0a3dcb7bc
+new run root C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-sdk-read-diagnostic-live/14e530f5-6151-4982-979e-0ca895a08b65
+start/postflight evidence C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126
+This report/ledger/receipt are separate assessments; consumed raw artifacts are not rewritten.

@@ -1,0 +1,49 @@
+NOURA M3 — D1 OFFLINE CONTROLLER CONTRACT — 2026-12-07
+OWNER_POLICY_DESIGN_APPROVED / OFFLINE_ONLY / NOT_A_DEV_LAUNCHER
+
+Owner disposition: PROGRESS_M3_PHOTO_D1_OWNER_APPROVAL_20261207.txt.
+Frozen original D1 manifest/hash and all PH policy bytes remain unchanged.
+New revision adds Python controller, loopback HTTP admin/Storage adapters,
+exclusive durable journal, readonly catalog oracle and synthetic tests.
+
+12 logical adapter slots: PRE_PROJECT, PRE_CATALOG, PRE_BUCKET, APPLY_DENY,
+VERIFY_DENY, APPLY_RPC, VERIFY_RPC, CREATE_BUCKET, VERIFY_BUCKET,
+POST_CATALOG, POST_BUCKET, POST_PROJECT. At most2SQL +1bucket mutation intent.
+Each reserve+dispatch flush/fsync precedes adapter call; observed and semantic
+verified are separate. Failure never retries/resumes/reopens a claim. Late commit
+without receipt is STOP even if postflight observes the mutation. No rollback.
+Postflight runs three reserved readonly slots after failure; journal I/O failure
+blocks all further requests and requires external admin postflight.
+PASS requires all12 verified slots, exact catalog/config/ACL/policy digests,
+closed config and no new artifact/build/grant rows. Project and frozen namespace
+must match; other schema/storage/migrations/config must retain baseline digests.
+Preflight freshness <=30seconds monotonic before every mutation; does not claim
+to prevent concurrent external admins. Catalog drift stops the next operation.
+
+Actual HTTP sockets use numeric127.0.0.1/::1 only, HTTP, explicit port, no proxy,
+redirect/retry/cookies. Check on construction AND each socket. Route/method/body
+allowlists; bounded64KiB responses; strict JSON rejects duplicates/NaN. Storage
+uses a constant obviously SYNTHETIC apikey, never real user/server credentials.
+No caller-provided DEV URL/key or CLI live/credential entry exists.
+CLI --check/--describe only; unknown flags rejected with no echo/input.
+
+Synthetic admin bridge can apply exact pinned SQL inside a NEW temporary local
+PG17 database. It is NOT a hosted metadata authority. HTTP12slot count is only
+the loopback schedule; future hosted admin collection may fan out and requires
+its own pinned exact request budget/query capsule, modern-secret handling,
+transport review, fresh SR2 pass/baseline and explicit owner start.
+Catalog query checks definitions/ACL/RLS/owner role graph; it does not establish
+all possible SECURITY DEFINER/privileged endpoint bypass absence. Future hosted
+privileged-callable audit must be explicit before any D1 mutation.
+
+Local tests use synthetic roles/tables/rows and HTTP bucket responses only;
+no Supabase Auth login or real Storage/file/fixture. No old cluster is reused.
+fsync does not prove Android/Windows directory/power-loss durability.
+No actual SDK SR2 completion, deployed versioning support or server codec proof
+is produced here. App gates and M3 PARTIAL remain unchanged.
+
+Public docs checked07/12 without DEV access:
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/storage/security/access-control.md
+https://supabase.com/docs/guides/storage/schema/design.md
+https://www.postgresql.org/docs/17/sql-createpolicy.html

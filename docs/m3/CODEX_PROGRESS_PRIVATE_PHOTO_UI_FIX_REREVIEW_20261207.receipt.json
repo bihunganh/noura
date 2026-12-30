@@ -1,0 +1,152 @@
+{
+  "kind": "NOURA_M3_PRIVATE_PHOTO_UI_FIX_REREVIEW_V1",
+  "verdict": "PASS_BOUNDED_OFFLINE_UI_FIX",
+  "finding": "F1/P2",
+  "finding_status": "CLOSED",
+  "M3": "PARTIAL",
+  "integrated": false,
+  "Flutter_write_gate": false,
+  "Auth_DEV_fixture_Storage_device_calls": 0,
+  "non_author_review": true,
+  "source_modified_by_Codex": false,
+  "readonly_pins_preserved": 61,
+  "runtime_source_pins_preserved": 341,
+  "runtime_external_preserved": 126,
+  "runtime_tools_preserved": 4,
+  "integration_snapshot_files_preserved": 584,
+  "original11tests_byte_preserved": true,
+  "UI13line_insertion_inverse_matches_old_hash": true,
+  "input_receipt_sha256": "aba129b9fa2fe0e1020ee366479823abc3fbe9cc916b883cc39ac860fb67049d",
+  "input_fix_manifest_sha256": "5b3f35ee937f86a297e8a20aefd8a4ec1bc7405ac9acd6393c3959ed1c144596",
+  "outputs_reviewed_sha256": {
+    "lib/features/progress/presentation/widgets/progress_private_photo_panel.dart": "2f71219c90c86a649cd78754eebf511c7155f231256eb4716fe68a26041dc087",
+    "test/features/progress/progress_private_photo_panel_test.dart": "813886f03d5b3e21ae1190208e203ccc9e9be670d497ffe4a92d914df687a0ad",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_FIX_REPORT_20261207.txt": "787b314894581fdad9fb8a6d7ffcf3b0f34800c3d549a2e72cb4408857bf6f51"
+  },
+  "before_snapshot_sha256": "dfcc00fd87f3edbbce8bf6b36a27e8a7f8eb68fe1af8de63f54485c7cae8974b",
+  "before_snapshot_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-private-photo-ui-fix-rereview-v1\\before.json",
+  "report_sha256": "ffa109279d9635c9217b19c2bd3492902c2975989eb6cef2cf2e135a032a942b",
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 2.118,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "check": "analyze",
+      "exit_code": 0,
+      "seconds": 5.244,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ]
+    },
+    {
+      "check": "codex-regressions",
+      "exit_code": 0,
+      "seconds": 5.466,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency",
+        "1",
+        "test/features/progress/progress_private_photo_panel_review_test.dart"
+      ]
+    },
+    {
+      "check": "progress",
+      "exit_code": 0,
+      "seconds": 38.572,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency",
+        "1",
+        "test/features/progress"
+      ]
+    },
+    {
+      "check": "flutter-all",
+      "exit_code": 0,
+      "seconds": 184.481,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency",
+        "1"
+      ]
+    },
+    {
+      "check": "web",
+      "exit_code": 0,
+      "seconds": 49.063,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ]
+    }
+  ],
+  "test_totals": {
+    "codex_regressions": {
+      "passed": 4,
+      "skipped": 0,
+      "failed": 0
+    },
+    "progress": {
+      "passed": 326,
+      "skipped": 0,
+      "failed": 0
+    },
+    "full_flutter": {
+      "passed": 1323,
+      "skipped": 24,
+      "failed": 0
+    }
+  },
+  "log_sha256": {
+    "analyze.log": "0a5433becefc3ae6b2ab1b41f0b3109382b3493d65243dccf3257b7d8dd9f6c2",
+    "codex-regressions.log": "156748a762c988b553dc827f9b9f9d0f6999f2ad11dbb0c395feb5b0457c6d9f",
+    "flutter-all.log": "e19dde739c7c33caf458daf74bd6283f6cb2b87af7a337427b834a8699adeebc",
+    "format.log": "d2ccf772fdb19485e3d39d96a7719a010c24f70f9e7058b013a507621d635127",
+    "progress.log": "e090cd96a6d2eab90145564ebc35750c14a089d519308ec13fb979bd3df76065",
+    "web.log": "c1f9d4a35202612db310bc17f77da449e6e09b806022946abd22785dd0fe35b9"
+  },
+  "visual_native_backend_acceptance": false,
+  "historical_reviews_pins_rewritten": false
+}

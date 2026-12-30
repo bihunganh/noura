@@ -1,0 +1,63 @@
+NOURA M3 — PRIVATE MEDIA HOST — OFFLINE CHECKPOINT10/12/2026
+Status: OFFLINE INTEGRATION PASS; NOT DEPLOYED; M3 PARTIAL.
+
+Two NEW source/test files only
+supabase/proposals/progress_media_host.mjs
+ tools/progress_runtime/test_progress_media_host.mjs
+Small factory composes six existing SDK routes. Fixes missing shared admission
+on read/grant, reuses existing Auth/SQL/core protocols and fenced write factory.
+No listener/env/key collector/launcher, new framework/SQL/dependency or old edit.
+Default host gate false; unknown/worker routes and invalid request routes denied
+before any ports. No new runtime/Flutter/native activation or live permission.
+
+Read/grant now require trusted admission before body, service SQL or object GET.
+Same shared admission dependency covers four existing write/status routes too.
+Read/grant reuse the request's initial verified actor once, keep final realAuth
+and two SQL checks, so ordinary Auth request count remains2 rather than3.
+Successful read/grant capacity is held through response EOF/cancel/error, not
+released when headers are ready. Zero-prefetch avoids pulling buffered image
+before consumer demand. Whole15s request budget covers outgoing body lifetime.
+Read's remaining capability budget adds an earlier conservative monotonic limit;
+no TTL renewal while waiting, clock reversal/closed gate suppresses unread bytes.
+Exactly-once release and late admission cleanup remain redacted. Real cancelable
+transport and distributed admission/ingress policy still REQUIRED, not supplied
+or proved by fake permits. Releasing a logical permit is not writer settlement.
+
+Verification
+Initial22host cases PASS; review added3short-budget/clock cases. Final25host
+cases +271existing media/photo cases =296PASS/0FAIL/0SKIP, node exit0. Tests use
+RAM/mock HTTP, blocked network, existing bounded pinned local codec in old suites.
+No realJWT signature/provider/DB/Storage/normalizer-target-OS proof claimed.
+Mandatory checks on SAME579source/config inputs, including concurrent UI version:
+- dart format --output=none --set-exit-if-changed .:exit0,339files/0changed.
+- flutter analyze --no-pub:exit0,0issues.
+- flutter test --no-pub --reporter expanded --concurrency=2:exit0,
+  1656PASS/25SKIP/0FAIL. No repeated full suite or merged prior focused PASS.
+- flutter build web --no-pub:exit0; font/Wasm diagnostics kept in log.
+No SQL authored/applied, localPostgres/APK/device run this slice. PriorPG53 is
+historical only. No Android/native/reference-visual or deployed acceptance.
+
+Concurrent UI / preservation
+Owner relayed DUI-F1 repair to Antigravity. Its2editable files differ from old
+53pin baseline at start, as authorized;51readonly pins match. Those UI files
+stayed fixed throughout this validation.5Codex regressions ran in the passing
+full suite, but the local UI fix receipt has NOT been re-reviewed/mounted in this
+BACKEND slice. Do not promote whole-suite PASS to independent UI/M3 acceptance.
+Historical5FAIL/old concurrent failures and receipts remain unchanged, not repinned.
+1335other old inputs unchanged.4rolling docs updated with rawbefore copies.
+Original checkout/runtime, dependencies and Git index/branch/HEAD preserved.
+No stage/commit/push/reset/stash. No old source/claim/pin/receipt rewrites.
+
+Remaining product work
+Real cross-instance shared owner/global admission + pre-Auth ingress limits,
+reviewed cancelable/bounded host transport, pinned target OS decoder, platform
+JWT/secret/origin entrypoint; mandatory real provider/writer authority and private
+erasure worker/scheduling, reviewed deployment package. No fabricated attestation,
+24hSLA/purge/all-copy erasure claim. Read/grant buffered capabilities still use
+existing SDK elapsed-time accounting; emitted/downloaded bytes cannot be recalled.
+UI fix bounded re-review/mount; exact Android save/reopen/compare, A-read/B-anon
+reject, TTL/delete/verified absence. Old consumedD1 runs remain consumed.
+0DEV/Auth/key/hostedSQL/Storage/fixture/object/device/ADB; all gates remain closed.
+Business rules/PH01–PH08 unchanged. M3/AC-P/S PARTIAL/unaccepted;10/12 HIGH RISK,
+15/12 core-app deadline unchanged. See CONTRACT/author REVIEW/RESULTS/SNAPSHOT
+and receipt for command/source/log hashes. No new live execution approval implied.

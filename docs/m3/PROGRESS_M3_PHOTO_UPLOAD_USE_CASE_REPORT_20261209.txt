@@ -1,0 +1,64 @@
+NOURA M3 — OFFLINE PHOTO SAVE / RECOVERY CHECKPOINT — 09/12/2026
+M3 PARTIAL. Backend product use case implemented/tested locally; not deployed.
+
+DELIVERED
+Confirmed photo-save core composes existing trusted verifier, reservation/CAS,
+durable claim, immutable upload, full readback and intent-bound publication.
+Added bounded bridge to the existing isolated pinned Python decoder; original
+bytes only in memory/pipes, no provider credentials in child environment.
+Added service-only lookup SQL/transport for explicit recovery of a committed
+intent. Recovery never reserves/claims/reuploads; publication may commit ready
+metadata idempotently. Unknown replies keep UNRESOLVED and the same job/slot.
+No recovery inference from HTTP400/missing body; no erasure/quota release claim.
+No old SDK/controller/domain/UI/SQL/dependency/runtime gate source was edited.
+
+NEW SOURCE FILES
+supabase/proposals/progress_photo_upload_core.mjs
+supabase/proposals/progress_photo_upload_server.mjs
+supabase/proposals/progress_photo_normalizer_port.mjs
+supabase/proposals/progress_photo_upload_lookup.sql
+tools/progress_runtime/test_progress_photo_upload_core.mjs
+tools/progress_runtime/test_photo_upload_lookup_postgres.py
+tools/progress_runtime/test_photo_upload_core_postgres_flow.mjs
+Companion CONTRACT, author REVIEW, SOURCE_SNAPSHOT, RESULTS and receipt bind the
+exact source/log identities. Only4 rolling M3 operational docs updated after raw
+backups; unrelated manager docs and non-M3 board entries remain unchanged.
+
+CHECKS ACTUALLY RUN
+Node:160PASS/0FAIL including27new cases, real pinned decoder bridge and composed
+existing server ports; no sockets/DNS/real fetch allowed by test harness.
+Disposable local PG17:21checksPASS including JS core + actual SQL + actual codec
+and simulated Auth/Storage. Lost upload acknowledgement -> processing/unresolved;
+lost publish acknowledgement after SQL commit -> unresolved; replacement core
+lookup/readback reconciles ready/version3 with1 artifact and exactly1 upload.
+B/foreign/expired session/JWT/incomplete profile/disabled build/tombstone denied.
+All disposable clusters stopped. Actual PostgREST/JWT provider validation and
+real Storage operations are NOT proved by the mocked network boundary.
+First SQL run failed42601 at CASE syntax; new SQL parenthesized and complete
+subsequent runs passed. Failed log/cluster retained; no historical evidence repair.
+
+Required Flutter checks on recorded source: format302files/0changed, analyze0,
+complete full1468PASS/25SKIP/0FAIL, WebPASS (existing CupertinoIcons warning).
+The full run includes Antigravity's NEW UI revision already present before the
+source snapshot. The old review's11PASS/3FAIL belongs to OLD source, stays intact.
+New UI source/report/receipt need their own bounded Codex re-review before mount;
+these test results do not constitute that review or visual/native acceptance.
+No Antigravity widget/test/report/receipt was edited by Codex in this slice.
+See RESULTS for exact commands/exits/source stability. No focused/full stitching.
+
+AUTHORITY / PRESERVATION
+0 DEV/Auth/key input/SQL apply/Storage/fixture/object/device operations. All new
+SQL execution was inside new disposable loopback PG clusters with synthetic rows.
+New lookup SQL is OUTSIDE D1; cannot append it to frozen manifests or replay
+consumed runs. No live gateway, Auth token, secret, upload or gate activation.
+Source pins/claim/receipts retained; no reset/stash/stage/commit/push. Original
+checkout untouched; current/original HEAD unchanged and indexes empty.
+
+WHAT STILL BLOCKS REAL ANDROID PROGRESS
+D1 deployment and actual media hosting are not done. No public HTTP upload
+handler/admission, hosted codec capsule, SDK photo transport/durable journal,
+native picker, unclaimed-job safe-resume, physical delete/absence/retention path
+or exact APK save/reopen/privacy/TTL/delete evidence. The new internal use case
+is ready for that integration work; metrics pending is not a photo journal.
+Current app read/write/media configuration remains false/null/closed. M3 remains
+PARTIAL and10/12 remains high risk; no business/security shortcut proposed.

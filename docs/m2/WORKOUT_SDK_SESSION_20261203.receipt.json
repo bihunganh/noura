@@ -1,0 +1,104 @@
+{
+  "status": "PASS_SDK_SOURCE_LOOPBACK_ONLY",
+  "recorded_at": "2026-12-03T10:09:52.048676+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 2.25,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 5.3,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 45.12,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 70.84,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "test_count": 623,
+  "new_sdk_tests": 23,
+  "source_sha256": {
+    "lib/features/workout/data/supabase_workout_session_source.dart": "62645c6547ba8a49f39d6260a8ff64cc2ece48ee92d4d84de704d2f596fa210e",
+    "test/features/workout/supabase_workout_session_source_test.dart": "0dad37a9a74c40acdb12308dcf6cc38652436b50c7911ee707ba8a7ebd483b6f",
+    "docs/m2/WORKOUT_SDK_SESSION_20261203.txt": "5ecc2d64ed6829f04cc2567a806e2dd2b47489967bc7a928eb583f7a22b512ae",
+    "docs/STATUS.md": "92a9b1bc72db9b3eb91ab5a3902e445bbc98a778d10d7472eb670cd7ebdbbfcf",
+    "docs/DECISIONS.md": "5aa0e025fc9192a80641bae85f37955224660c4125fa5734ecdc92e5db15aea2",
+    "docs/AI_PROJECT_BOARD.json": "15ea31bf5adeded6d0c58f0155bf38e532ab158e0e2bcc7aff6cab7562a35857",
+    "pubspec.yaml": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+    "pubspec.lock": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f"
+  },
+  "sdk_versions": {
+    "supabase_flutter": "2.17.2",
+    "supabase": "2.16.1",
+    "gotrue": "2.27.2"
+  },
+  "sdk_exercised": "INSTALLED_REAL_SDK_PUBLIC_APIS_WITH_SYNTHETIC_LOOPBACK_HTTP",
+  "jwt_evidence": "UNSIGNED_SYNTHETIC_LIFECYCLE_HINTS_ONLY",
+  "guards": {
+    "original398_unchanged": true,
+    "original_status_index_head_branch_match": true,
+    "clone_index_unchanged": true,
+    "staged_paths": [],
+    "clone_baseline_changed": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "previous_workout_source_files_unchanged": 26,
+    "foundation_sql_unchanged": true,
+    "diff_check_exit_code": 0
+  },
+  "workspace_frame_files": {
+    "lib/features/workout/presentation/widgets/workout_workspace_frame.dart": false,
+    "test/features/workout/workout_workspace_frame_test.dart": false
+  },
+  "logs_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-sdk-session",
+  "log_sha256": {
+    "analyze.log": "37b1d4df48c9509dcf356c45ec0aa8d83ed413cf5adf577fc5a3c878affe1eca",
+    "focused.log": "ebf4f1444a34e9391deb7c94280f21025694771d7fe424395961e14c1526b1d8",
+    "format.log": "2e345f99e0b462b58827761becc21e4448220ee6b281acdc3acc316f557a200a",
+    "tests.log": "d0f5dedc7a969f43a86983116a045f1220d96a6ee43ac9cd7c39b672b2f2fc1e",
+    "web-build.log": "16d0bcf3c7f0a8feb7e6a9cf65a972aab7f6951c692d0978ea3ac075bf4363a9"
+  },
+  "live_dashboard": "URLError",
+  "production_profile_binding": false,
+  "production_provider_route": false,
+  "production_gateway": false,
+  "live_project_requests": false,
+  "backend_applied": false,
+  "native_verified": false,
+  "m2_runtime_acceptance": false,
+  "independent_backend_review": "NOT_RUN",
+  "antigravity_dispatched": false,
+  "next_gate": "Workspace UI frame and lifecycle-fresh profile/SDK composition, protected real gateway/RPC review and native acceptance"
+}

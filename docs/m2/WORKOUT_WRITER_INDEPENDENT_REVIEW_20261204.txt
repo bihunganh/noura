@@ -1,0 +1,328 @@
+NOURA M2 — BÁO CÁO REVIEW WRITER ĐỘC LẬP
+Ngày 04/12/2026, Asia/Saigon
+VERDICT: BLOCKED
+
+1. Kết luận và phạm vi
+
+Không cấp PASS_WRITER_LOCAL_ONLY cho source hiện tại. Có hai finding P2 cần
+tác giả tích hợp, sau đó review lại source/hashes và tests. Đây là review ở một
+phiên Codex khác do chủ dự án chuyển request bằng tay; không dùng subagent,
+không gửi task hoặc kết quả sang Antigravity/chat khác.
+
+Writer có nhiều kiểm soát đúng và bộ test hiện hành đều xanh, nhưng có hai
+phản ví dụ ngoài bộ test hiện hành: ghi sau deadline của session khi chờ lock;
+và receipt lịch sử có định dạng lạ được SQL rewrap thành giao thức hiện tại,
+được SDK/controller chấp nhận và xóa pending. P2 nghĩa là cần sửa trước khi
+chấp nhận writer local; không khẳng định đã có khai thác trên hệ thống thật.
+
+Workspace duy nhất: C:\dev\noura-m2-workout-20261202-151651-verified
+Branch feat/ai-workflow-v2; HEAD cd3d1d0a98e88d2257e62b73ef036f1a9605cb90.
+Không sửa source, không sửa receipt cũ hoặc STATUS/DECISIONS để đóng milestone.
+Chỉ bổ sung báo cáo này và receipt review đi kèm. Scripts/logs/probes được đặt
+ngoài repo trong thư mục validation ghi ở mục 6.
+
+Không stage/commit/push/PR, checkout/reset/stash; không thao tác repo gốc;
+không remote query/apply/seed, không login tài khoản thật, không cài APK/ADB.
+Local SQL được thực thi CHỈ trong các cluster fixture dùng một lần của harness
+đã kiểm tra, loopback 127.0.0.1, SCRAM, auth/claims/catalog giả. Đây không phải
+apply vào database dự án. Cả năm proposal vẫn chưa được triển khai bởi lượt này.
+
+M2 vẫn PARTIAL; production_write_enabled=false. Không cấp PASS_M2, permission,
+runtime, Android acceptance hoặc quyền apply database từ kết quả review này.
+Nutrition, Workout, Progress, AI và Progress Review giữ nguyên phạm vi.
+
+2. Tài liệu và nguồn đã đọc
+
+- AGENTS.md; phần scope/M2 trong docs/PLAN.md và docs/PRODUCT_SPEC.md.
+- Q5_OWNER_DECISION_20261202.txt, Q5-W1..W6 và fixtures trong handoff gốc.
+- WORKOUT_BACKEND_CONTRACT_V01.txt và V02.txt.
+- WORKOUT_TIMEZONE_OWNER_DECISION_20261204.txt và context-read contract v0.1;
+  quyết định timezone theo tài khoản mới hơn được ưu tiên cho default mới.
+- WORKOUT_WRITER_20261204.txt, receipt mới và request review hiện tại.
+- Toàn bộ 5 SQL proposal; writer gateway, shared read decoder, session source,
+  controller reconciliation/save/cleanup, pending codec/store, providers/UI gate,
+  main startup và các test writer/legacy/PostgreSQL liên quan.
+
+Đã đối chiếu bytes SHA256 của cả 5 SQL TRƯỚC khi đọc SQL, tất cả khớp receipt
+writer mới; 14 entry source của receipt cũng khớp. Bảng hash ở cuối báo cáo
+gộp writer SQL trùng giữa hai nhóm. Manifest before.json giữ hash 375 file
+lib/test/supabase/docs; guard xác nhận không file nguồn nào thay đổi khi review.
+Không sử dụng receipt SQL cũ làm bằng chứng cho bytes mới.
+
+3. Findings bắt buộc xử lý
+
+F1 — P2: Session deadline chỉ được kiểm trước khi chờ lock, có thể ghi sau hạn
+
+File: supabase/proposals/20261204000400_workout_writer.sql
+Dòng gốc: 70–71, 203–208; nhánh ghi 250–282.
+
+owner() kiểm not_after>clock_timestamp(), giữ SHARE lock rồi dispatch mới chờ
+advisory owner lock. Sau khi lấy được advisory lock, validate còn có thể chờ
+session/catalog locks. Nhánh execute chỉ kiểm lại TTL của challenge, không
+kiểm lại deadline của auth session trước business DML. SHARE lock chặn update/
+delete row nhưng không ngăn đồng hồ vượt qua not_after.
+
+Tái hiện local trên source nguyên bytes:
+1) Tạo command/proof hợp lệ, chưa có receipt; challenge còn đủ TTL 5 phút.
+2) Đặt synthetic auth session.not_after=clock_timestamp()+2 seconds.
+3) Connection A giữ đúng owner advisory transaction lock trong 4 giây.
+4) Sau khi xác nhận A đã giữ lock qua pg_locks, connection B gọi execute.
+5) B vượt owner() khi phiên còn hạn, chờ A, rồi vẫn ghi session và receipt.
+
+Actual: outcome=applied; saved_after_deadline=true; receipt_count=1.
+created_at được đối chiếu trực tiếp với auth.sessions.not_after trong SQL.
+Đây không phải tình huống JWT giả được Data API chấp nhận: chỉ chứng minh lỗi
+thứ tự kiểm deadline bên trong writer local. Test phiên đã hết hạn trước request
+trong 99 checks vẫn PASS và không bao phủ ca này.
+
+Tác động: nếu not_after được dùng làm hạn tuyệt đối của thao tác ghi như writer
+đang quảng bá, owner serialization hoặc catalog/session contention có thể đưa
+mutation vượt hạn đó. Không có bằng chứng cross-owner hoặc bypass JWT signature.
+Giới hạn kết luận: policy kiểm tại lúc nhận request sẽ là policy yếu hơn; không
+được tự coi nó tương đương kiểm deadline tại thời điểm thực thi ghi.
+
+Đề xuất cho tác giả: kiểm lại live session/deadline sau owner advisory lock và
+ngay trước business DML sau các validation locks; giữ semantics auth failure
+ambiguous, không biến lỗi auth thành known_not_applied nếu receipt có thể tồn tại.
+Không chuyển lookup receipt lên trước auth. Giữ SHARE locks đến cuối transaction.
+Thêm regression 2 connections, deadline hết trong lúc chờ owner/catalog lock,
+control phiên còn hạn, expired-before-call và exact applied-receipt auth guards.
+Không hứa bảo đảm commit trước deadline chỉ bằng một lần kiểm trước DML.
+
+F2 — P2: Lookup làm mất định dạng receipt chưa biết, rồi có thể clear legacy pending
+
+File chính: supabase/proposals/20261204000400_workout_writer.sql:210–225.
+Đường nhận: lib/features/workout/data/supabase_workout_write_gateway.dart:251–305.
+Đường clear: lib/features/workout/application/workout_session_controller.dart:
+730–770 và 912–955.
+
+Nhánh có receipt chỉ kiểm operation và canonical envelope; execute thêm digest
+proof. Với lookup, SQL lấy original_response->saved rồi tự gắn outcome=applied,
+replayed=true và protocol_version hiện tại. Không có allowlist shape/version của
+original_response, không đối chiếu receipt.contract_version với envelope trước
+khi diễn giải snapshot lịch sử. Các field báo format lạ bị bỏ khỏi wire response.
+SDK có kiểm exact owner/key/envelope/nonce và snapshot, nhưng không còn thấy
+format gốc để chặn. Controller vì thế có thể clear đúng key theo kết quả bị rewrap.
+
+Tái hiện local:
+1) Seed CHỈ trong disposable fixture một receipt owner/key/envelope v1 đúng,
+   saved snapshot v1 hợp lệ không có catalog_version.
+2) original_response có saved cùng receipt_format='unknown-future-v99'. Schema
+   foundation chấp nhận object này; không giả định client có quyền seed receipt.
+3) Gọi lookup_workout_receipt bằng exact owner/key/envelope.
+4) SQL trả outcome=applied và không còn receipt_format.
+5) Đưa đúng JSON do SQL sinh qua loopback PostgrestClient của SDK và gọi
+   reconcileLegacyPending() trên controller thật với durable-codec test store.
+
+Actual: SDK chấp nhận; reconcileLegacyPending()==true; row pending bị clear;
+chỉ có một lookup HTTP, không preview/execute hoặc tạo key mới.
+Probe Flutter bổ sung chạy 1/1 và in rõ đây là hành vi lỗi được quan sát.
+Test xanh ở probe này KHÔNG phải acceptance: assertion xác nhận phản ví dụ.
+
+Đây là lỗi fail-closed compatibility ở yêu cầu số 8; không phải bằng chứng user
+có thể sửa private receipt, không phải SQL injection và không chứng minh database
+thật đang có receipt định dạng đó. Marker unknown-future-v99 là fixture kiểm
+format chưa biết, không được xem là một format đã được dự án hỗ trợ.
+
+Đề xuất: định nghĩa và kiểm allowlist chính xác từng stored receipt version/shape
+trước khi unwrap; đối chiếu operation, contract_version và envelope version.
+V1 chỉ được diễn giải bằng decoder của format đã xác định. Format/field/version
+chưa biết hoặc inconsistent phải trả lỗi ambiguous, giữ pending nguyên bytes.
+Không tự migrate/rewrite receipt hoặc phát sinh confirmation v2 cho v1.
+Thêm regression full SQL -> SDK -> controller cho unknown format, mismatch
+contract, known v1/v2 exact, malformed/foreign/absent và account-switch/double tap.
+
+4. Kết quả theo 9 điểm trong request
+
+1) ACL/capability: PASS cho writer local. Kiểm trực tiếp catalog pg_proc/ACL của
+   8 private functions và 3 public wrappers: tất cả PUBLIC/anon EXECUTE=false;
+   authenticated chỉ gọi dispatch và 3 wrappers; chỉ dispatch là DEFINER trong
+   schema writer. Helpers khác INVOKER; search_path rỗng; không dynamic SQL,
+   owner argument hoặc table DML/private SELECT mới. Các definer preference/
+   calendar của proposal trước là capability riêng, không phải writer bypass;
+   không được diễn giải câu “chỉ dispatch DEFINER” thành toàn bộ 5 SQL chỉ có 1.
+2) Auth/session/profile: derive auth.uid/session_id; kiểm user_id/profile và
+   SHARE locks có trong source. Revoked/foreign/expired-before-call bị chặn local.
+   BLOCKED bởi F1 cho hạn tuyệt đối khi request chờ lock. Auth schema/ACL thật,
+   JWT signature/exp, revocation/timebox/inactivity/single-session chưa kiểm thật.
+3) Serialization/replay/TOCTOU: cùng key chỉ 1 apply; 2 keys cùng version chỉ 1
+   thắng; current catalog SHARE/session locks; receipt trước dynamic validation.
+   Không resnapshot title/name/revision/owner/audit đã xác nhận. Không thấy lỗi
+   mới trong các ca này; supplement replay sau xóa session VÀ preview giữ exact
+   saved snapshot/replayed=true.
+4) Validation/Q5: exact object keys/types, UUID lower canonical, date/zone,
+   current catalog revision/name/basis/mode/side, duplicate IDs và caps được rà.
+   Local tests cover 50/51 entries, 100/101 per exercise/repeated entries,
+   500/501 total, load/reps/type bounds; partial null draft, completed/performed,
+   warmup-only, reps-only không suy bodyweight; date today/-365/-366/future,
+   retained historical date, timezone saved không đổi. Các loại invalid JSON/date
+   có thể thành generic SQL error: SDK giữ pending, không suy safe rejection.
+5) Preview/proof: chỉ private metadata; token UUID, exact text và sorted tuple
+   signature, TTL<=5 phút, same-key không gia hạn. Recheck proof/TTL/rules khi
+   new execute; messages localized chỉ hiển thị. Local signature fixture và
+   Dart parser thật đều chạy. Không xem token challenge là JWT authorization.
+6) Receipt/atomicity: receipt SHA256 JSONB proof, không lưu raw confirmation ở
+   receipt; result snapshot riêng không FK đến session/preview. Replay exact
+   sau edit/catalog retire/expiry/deletion local. Child collision SQLSTATE23505
+   rollback parent/children/receipt; generic failure không bị coi not-applied.
+7) SDK reject/ambiguity: exact bound known_not_applied mới WorkoutSaveRejected;
+   auth/SQL/timeout/malformed/lease-change giữ unknown. Same key/body khác bị
+   bound stale cho body mới, không sửa receipt cũ; wrong proof after applied
+   trả auth error. retryEnabled=false; không swap bearer hoặc auto-retry mutation.
+8) Legacy: absent/network/mismatch/foreign/account-switch/double-click giữ bytes
+   theo tests; known exact clears đúng owner/key, không resend/migrate. BLOCKED
+   bởi F2: unknown stored receipt format chưa fail closed. Không thêm nút tự đối
+   soát; gate production vẫn false và main không override gate.
+9) Artifacts: 99 PostgreSQL checks và 32 focused/857 full Flutter tests chạy lại,
+   gồm SQL-generated JSON qua SDK và summary2265/5working/PR85x5. Không chứng minh
+   JWT/PostgREST thật, actual schema ACL, exact catalog provisioning, Android
+   restart/AC-W1–W3 hay independent postflight remote.
+
+5. Lưu ý về độ phủ, không nâng thành finding source mới
+
+C1: Fixture SQL AC-W1 giữ đúng tổng2265/5working và PR bài đầu85x5, nhưng bài
+thứ hai dùng40x5 hai lần thay vì approved20x10 hai lần và không có warmup20x10.
+Tổng bằng nhau không chứng minh full fixture identity: PR bài thứ hai sẽ khác.
+Warmup exclusion có test riêng ở các tầng khác; ca warmup-only trong harness
+writer hiện chỉ preview. Khi nghiệm thu phải dùng đúng fixture Q5 và kiểm
+snapshot/PR từng bài, warmup persist/read/exclusion, edit/delete/rename/range.
+
+C2: No remote work trong review này. Metadata PG17.11 và not_after trong receipt
+tác giả là bằng chứng lịch sử đã báo cáo, không phải xác minh fresh của reviewer.
+Các 5 SQL được parse/thực thi local17.12 trong fixtures không chứng minh apply
+được trên target17.11/auth ACL thật. Fixture roles thiếu nhiều đối tượng/hành vi
+Supabase Auth; không suy semantics inactive/single-session chỉ từ not_after.
+
+C3: Không chạy lại Web/Android build vì review không sửa implementation. Hash
+các log author và APK đã kiểm khớp receipt; chúng chỉ là evidence tác giả trước
+đó, không gắn nhãn reviewer re-run. APK4005 compile không là install/runtime/AC.
+
+6. Lệnh đã chạy và kết quả
+
+Validation root:
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-writer-independent-review
+
+- python test/supabase/run_workout_writer_postgres.py --pg-bin <portable17.12/bin>
+  --run-dir <validation root>: 99/99 PASS, own cluster stopped.
+- python <validation root>/adversarial_review.py: source harness được compile
+  trong RAM với __file__ gốc để lấy đúng 5 SQL, thêm probes ngoài repo. Final r3
+  giữ 99 baseline checks PASS và ghi independent-probes.json/unknown-legacy-wire.
+  R2 cũng tái hiện F1/F2; final R3 bổ sung full v1 fixture cho probe SDK.
+- dart format --output=none --set-exit-if-changed .: exit0, không ghi formatter.
+- flutter analyze --no-pub: exit0.
+- flutter test --no-pub test/features/workout/supabase_workout_write_gateway_test.dart
+  test/features/workout/workout_legacy_receipt_test.dart --reporter expanded:
+  32/32 PASS; fixture env NOURA_WORKOUT_SQL_FIXTURE trỏ kết quả SQL vừa sinh.
+- flutter test --no-pub --reporter expanded: 857/857 PASS, gồm 2 SQL-wire cases;
+  không bỏ qua hai cases tùy chọn vì env fixture đã được set.
+- python <validation root>/run_sdk_probe.py: external Flutter test 1/1 PASS
+  xác nhận hành vi lỗi F2 (unknown receipt -> accepted -> pending cleared).
+
+Tooling errors được giữ minh bạch: probe SQL bổ sung lần đầu có thừa dấu ngoặc
+trong query audit ACL (SQLSTATE42601); sửa CHỈ script ngoài repo rồi chạy R2/R3.
+Lần tạo external SDK test đầu regex import bắt nhầm package:flutter_test;
+sửa regex ngoài repo rồi chạy lại PASS. Tiến trình compiler lần lỗi bị treo
+đã được dừng theo đúng process tree của riêng probe. Đây là lỗi test tooling
+reviewer, không ghi thành lỗi source. Một cluster probe đầu có status FAIL vì
+lỗi query audit, vẫn stopped; không giấu nó bằng kết quả chạy lại.
+
+Tổng4 cluster local do review tạo (baseline + 3 adversarial runs), tất cả
+server_stopped=true; không xóa forensic data/logs, không động các cluster cũ.
+Counts không cộng dồn thành “396 test độc lập”: cùng baseline99 được chạy lặp.
+Chi tiết exit code/thời gian/log hashes ở receipt review và checks.json.
+
+7. Điều kiện review lại và kế hoạch apply tiếp theo
+
+Trả cho Codex tích hợp F1/F2 cùng regression tests, không tự sửa source trong
+lượt review này. Sau sửa: chốt hash mới của cả 5 SQL + affected Dart/tests,
+chạy lại baseline, probes theo expected từ chối/giữ pending, actual wire qua SDK,
+full test và các gate AGENTS.md phù hợp; reviewer kiểm nguồn mới trước verdict.
+Không tái sử dụng PASS/test receipt cũ cho source thay đổi.
+
+Sau PASS_WRITER_LOCAL_ONLY mới lập gói apply cụ thể để chủ dự án duyệt:
+- Xác minh fresh target noura-dev/wuhxwgbhioooibquvbrt, migration history,
+  collision mọi table/schema/function/overload/grant/policy; không replace để né.
+- Khảo sát actual auth.sessions cột/type/ACL/owner và roles, auth.uid/jwt,
+  profiles completeness, exposed schema/Data API và default privileges.
+- Gắn exact 5 SQL hashes cuối; thứ tự foundation -> preference -> calendar ->
+  reads -> writer. Proposal hiện dùng BEGIN/COMMIT từng file, cần xác định rõ
+  migration runner/transaction boundary và partial deployment recovery.
+- Pre/postflight constraints/FKs/RLS/ACL/helper grants, no DML/private reads,
+  preserve Nutrition; checklist rollback/restore/forward repair cụ thể theo
+  mức đã apply và dữ liệu tồn tại, không dùng DROP CASCADE mù.
+- Catalog cần danh sách exact members/bases/modes/sides/revisions và hash seed
+  được duyệt RIÊNG; dữ liệu synthetic trong harness không là import approval.
+- Chọn tài khoản A/B/anon thật, test/cleanup scope, signed JWT/PostgREST direct
+  bypass/owner isolation/proof/replay/races/rollback và independent postflight.
+- Sau đó Android source-bound APK: AC-W1–W3 literal fixture, native queue restart,
+  lost-response reconcile, A→B→A, history/edit/delete; giữ app data đã nghiệm thu.
+
+Chưa thực hiện các bước trên và không xin/apply database trong báo cáo này.
+
+8. Tài liệu chính thức đối chiếu (đã mở trong lượt review)
+
+https://supabase.com/changelog.md
+Đã xem index thay đổi liên quan; không nâng SDK/CLI theo các mục changelog.
+https://supabase.com/docs/guides/auth/sessions.md
+Đối chiếu session_id/auth.sessions và giới hạn timebox/inactivity/single-session;
+việc có row không thay xác minh JWT hay đồng nghĩa mọi policy còn hợp lệ.
+https://supabase.com/docs/guides/database/functions.md
+Đối chiếu INVOKER/DEFINER, search_path và quyền EXECUTE mặc định.
+https://www.postgresql.org/docs/17/explicit-locking.html
+Đối chiếu row/transaction advisory locks; lock không dừng clock_timestamp.
+
+9. Hash nguồn đã đối chiếu và bằng chứng máy đọc
+
+lib/features/workout/application/workout_host_providers.dart
+  SHA256 db7672558ff2bfcc715379d5b01fe672f7e040ae36ed4ed2275cd55341847fb3 — MATCH writer receipt
+lib/features/workout/application/workout_session_controller.dart
+  SHA256 174cb04d5c3d84c6ae1992e776609666fe898743f6ed8a62ae10d0adf5bfaef8 — MATCH writer receipt
+lib/features/workout/data/supabase_workout_read_gateway.dart
+  SHA256 0d7d5e2c359b8b4f75bdc934202d02ade45c46a77698c186a74ce8d2e7f0e88c — MATCH writer receipt
+lib/features/workout/data/supabase_workout_write_gateway.dart
+  SHA256 a3f06e8554faa851150e7244197be9b688f123a9c9549cb6ba0dd8a495ae894e — MATCH writer receipt
+lib/features/workout/presentation/widgets/workout_host_panel.dart
+  SHA256 290eda876b229ed17843cb351c76be2a5b5f8ef51df39e95a87f5653212b6e6e — MATCH writer receipt
+test/features/workout/supabase_workout_write_gateway_test.dart
+  SHA256 244bdad0c0a396495aecff9dc10fb7be26a8884b83e99590dd4b8c62fa6e387d — MATCH writer receipt
+test/features/workout/workout_legacy_receipt_test.dart
+  SHA256 b59e272686a35fcf418f0118576a2364edd567c9fe5c9020332c21db644e2533 — MATCH writer receipt
+test/supabase/run_workout_writer_postgres.py
+  SHA256 bd7ae77ec37d376bb5fe440b36ad26a0f328bd0dbf8a170e4a0428e232e6c430 — MATCH writer receipt
+supabase/proposals/20261204000400_workout_writer.sql
+  SHA256 0ba8f8a644986236bfa79b1aae969166fc35e2175dabd5f08944277ac62478bc — MATCH writer receipt
+docs/m2/WORKOUT_WRITER_20261204.txt
+  SHA256 7634c964a4d8d36368917f6ff6803e36fe6a1aa0c4de62e01d4c11290a864421 — MATCH writer receipt
+docs/m2/WORKOUT_WRITER_REVIEW_REQUEST_20261204.txt
+  SHA256 b42c858346711baf3f8ca2c40f3412aa9e2948b6d95ccca8c3ffbd7a13340fee — MATCH writer receipt
+docs/STATUS.md
+  SHA256 23328a2e841e2706e346f296454254cbb8d4149e1344555212ecd20fed08f0ee — MATCH writer receipt
+docs/DECISIONS.md
+  SHA256 88a06fd5fec5bcf126a51366a0befd2bd425a13ac0496d328d99370d667ea81d — MATCH writer receipt
+docs/AI_PROJECT_BOARD.json
+  SHA256 3176bb96fddcdce0f99cd2892f0a9bf8e31ece1811e1aeebb062c3c2ee78b817 — MATCH writer receipt
+supabase/proposals/20261202000100_workout_foundation.sql
+  SHA256 2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783 — MATCH writer receipt
+supabase/proposals/20261204000100_workout_timezone_preference.sql
+  SHA256 4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24 — MATCH writer receipt
+supabase/proposals/20261204000200_workout_calendar.sql
+  SHA256 400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9 — MATCH writer receipt
+supabase/proposals/20261204000300_workout_reads.sql
+  SHA256 901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4 — MATCH writer receipt
+
+Hash receipt tác giả đã đọc: b2a7422341cbe7e1f16c9b1b5754c3555620fff7a555a9fb252c8dedc0661dfc
+
+Guard cuối trước khi tạo báo cáo: {"checked_files": 375, "changed_source_files": [], "head_unchanged": true, "index_unchanged": true, "status_unchanged_before_reports": true}
+
+Các result.json của review (mọi server đều đã stop):
+{"path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-independent-review\\cluster-ea2f1ad7256e4a0f9f4c999b89526556\\result.json", "sha256": "3ae06b7ad9eee11587fe4a0fb075767a204c2bb0712730307feddc6ab7822f88", "status": "PASS", "checks": 99, "server_stopped": true, "postgres_version": "postgres (PostgreSQL) 17.12"}
+{"path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-independent-review\\adversarial\\cluster-0b7655af648b430a8034d052f36ec958\\result.json", "sha256": "510da6b0a3741daf0665769768c3524cabd52b47ce0df5a0c4924efa5df3dd47", "status": "FAIL", "checks": 99, "server_stopped": true, "postgres_version": "postgres (PostgreSQL) 17.12"}
+{"path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-independent-review\\adversarial\\cluster-29371bc614ae4ccbb8fc8d6a82532e0a\\result.json", "sha256": "08394eb8b3e3c68213abf4ba842a2e0c830bed1805ac50749ebb3920c85ecfd8", "status": "PASS", "checks": 99, "server_stopped": true, "postgres_version": "postgres (PostgreSQL) 17.12"}
+{"path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-writer-independent-review\\adversarial\\cluster-f2049922af6244a0a8d68c27bc0b7e47\\result.json", "sha256": "ac7d2677feb0c923dc5111a11d6eb0cd00172832dfc5f67a86292f418a2dd712", "status": "PASS", "checks": 99, "server_stopped": true, "postgres_version": "postgres (PostgreSQL) 17.12"}
+
+External final probes: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-writer-independent-review\adversarial\cluster-29371bc614ae4ccbb8fc8d6a82532e0a\independent-probes.json
+SDK final log: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-writer-independent-review\sdk-probe.log
+Full source hash manifest: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-writer-independent-review\before.json
+Receipt máy đọc: C:\dev\noura-m2-workout-20261202-151651-verified\docs\m2\WORKOUT_WRITER_INDEPENDENT_REVIEW_20261204.receipt.json
+
+KẾT THÚC: BLOCKED; giữ production gate OFF; cần sửa và review lại F1/F2.

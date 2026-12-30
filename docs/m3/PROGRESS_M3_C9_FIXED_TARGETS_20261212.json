@@ -1,0 +1,96 @@
+{
+  "project": "noura-dev",
+  "owner": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+  "timezone": "UTC",
+  "preference": 1,
+  "metadata_source": "lib/core/config/progress_candidate_qa_targets.dart",
+  "metadata_source_sha256": "affffce36260d45435d9c5bdb9d50974169a516adf44ed33bf85feb304e9efd1",
+  "compiled_uuids": [
+    "9da4e77a-1835-4447-87a5-349de7b9de23",
+    "80603184-4690-4782-8c67-a313b93c1e8f",
+    "231a65be-8811-4e69-aa9f-0204717413fc",
+    "5dab73e6-9456-4ca1-86d5-363de8ef0d4f",
+    "e23cf163-5a5d-4dc6-b725-d7a774779d71",
+    "5eabf7fd-a648-4ae1-9ac2-cefbd2ade154",
+    "4a33d8ea-9f01-4a59-8891-a70a86d5e9ad",
+    "9a1dccac-64b8-4ae9-b6f7-dc53bf1e5118",
+    "22538e2a-161d-4b3d-b1c6-3099ab7726c9",
+    "712eca06-ee4b-48f1-bea5-60ef05519571",
+    "2fea3f43-cfd3-4ec7-a71c-2a5c53797eae",
+    "c829c1c3-1b17-4181-a669-9cb7d490fd3e",
+    "6aeb3cf2-0037-4a11-9cb7-7f2429cfa0b0",
+    "cc758043-ecc2-4fbb-b167-6f59cdd815ce"
+  ],
+  "negative_day": "2026-12-04",
+  "quota_day": "2026-12-01",
+  "race_day": "2026-12-03",
+  "jpeg": {
+    "bytes": 633,
+    "width": 8,
+    "height": 8,
+    "sha256": "34a676f8b7480c15f811c7774be29cce806a3191a5d6b76326468cc51f8b0674",
+    "source": "Existing first JPEG in test/fixtures/progress_private_media_ui_v01.json",
+    "packaged_source_sha256": "6683247eb4c582b83e59eb0de594f261cad150b336345ff4b0ad137aca0d2cf1"
+  },
+  "preflight": {
+    "sdk": false,
+    "bucket": {
+      "private": true,
+      "versioning": "DISABLED"
+    },
+    "legacy": false,
+    "new_ids": [
+      {
+        "id": "80603184-4690-4782-8c67-a313b93c1e8f",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "231a65be-8811-4e69-aa9f-0204717413fc",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "5dab73e6-9456-4ca1-86d5-363de8ef0d4f",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "e23cf163-5a5d-4dc6-b725-d7a774779d71",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "5eabf7fd-a648-4ae1-9ac2-cefbd2ade154",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "4a33d8ea-9f01-4a59-8891-a70a86d5e9ad",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "9a1dccac-64b8-4ae9-b6f7-dc53bf1e5118",
+        "objects": 0,
+        "photo_rows": 0
+      },
+      {
+        "id": "6aeb3cf2-0037-4a11-9cb7-7f2429cfa0b0",
+        "objects": 0,
+        "photo_rows": 0
+      }
+    ],
+    "protected": {
+      "id": "9da4e77a-1835-4447-87a5-349de7b9de23",
+      "sha": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+      "bytes": 5106,
+      "state": "ready",
+      "version": 3
+    },
+    "observed_utc": "2026-12-11T18:22:07.712004+00:00",
+    "new_days_rows": 0,
+    "protected_objects": 1
+  },
+  "scope": "NEW DISPOSABLE IDs ONLY; protected29Nov and07Dec read-only; no runtime yet"
+}

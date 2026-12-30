@@ -1,0 +1,214 @@
+{
+  "status": "OWNER_APPROVED_RETRY1_START",
+  "owner_requested_preparation": true,
+  "owner_selected_existing_m2_pair": true,
+  "owner_r0_auth_execution_approved": true,
+  "owner_accepted_possible_m2_session_impact": true,
+  "m2_idle_confirmation_required_before_run": true,
+  "scope_version": "noura-progress-r0-accounts-v1",
+  "run_id": "29461d9c-30af-4d41-bebc-f66b2147c2d3",
+  "date": "2026-12-06",
+  "target": {
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "url": "https://wuhxwgbhioooibquvbrt.supabase.co",
+    "postgres": "17.11"
+  },
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "accounts": [
+    {
+      "role": "A",
+      "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+      "user_exists": true,
+      "profile_exists": true,
+      "email_confirmed": true,
+      "progress_counts": {
+        "photos": 0,
+        "previews": 0,
+        "goal_phases": 0,
+        "daily_metrics": 0,
+        "mutation_receipts": 0,
+        "account_preferences": 0
+      },
+      "user_flags_eligible": true,
+      "profile_guard_eligible": true,
+      "selection_source": "Historical M2 binding + D3 report + unchanged activation allowlist",
+      "credential_available_or_verified_today": false,
+      "live_get_user_verified": false
+    },
+    {
+      "role": "B",
+      "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+      "user_exists": true,
+      "profile_exists": true,
+      "email_confirmed": true,
+      "progress_counts": {
+        "photos": 0,
+        "previews": 0,
+        "goal_phases": 0,
+        "daily_metrics": 0,
+        "mutation_receipts": 0,
+        "account_preferences": 0
+      },
+      "user_flags_eligible": true,
+      "profile_guard_eligible": true,
+      "selection_source": "Historical M2 binding + D3 report + unchanged activation allowlist",
+      "credential_available_or_verified_today": false,
+      "live_get_user_verified": false
+    }
+  ],
+  "auth_policy_state": "UNVERIFIED; cannot promise preservation of existing M2 sessions",
+  "auth_budget": {
+    "sign_in_with_password_per_account": 1,
+    "get_user_per_account": 1,
+    "signout_per_account": 1,
+    "signout_scope": "local ONLY exact newly created run-owned session",
+    "auth_requests_max": 6,
+    "explicit_refresh_requests": 0,
+    "auto_refresh_enabled": false,
+    "automatic_retry": false,
+    "global_or_others_signout": false,
+    "admin_revoke": false,
+    "if_A_failure": "STOP before B; no credential retry/reset/fallback"
+  },
+  "postgrest_budget": {
+    "positive_read_rpc": 6,
+    "negative_read_rpc": 9,
+    "private_table_limit0_get": 18,
+    "total_max": 33,
+    "rpc_allowlist": [
+      "read_progress_context",
+      "read_progress_snapshot",
+      "lookup_progress_receipt"
+    ],
+    "table_probe_schema": "noura_progress_private",
+    "table_probe_names": [
+      "account_preferences",
+      "goal_phases",
+      "daily_metrics",
+      "photos",
+      "previews",
+      "mutation_receipts"
+    ],
+    "timebox_minutes": 20,
+    "request_timeout_seconds": 15,
+    "automatic_retry": false
+  },
+  "read_range": {
+    "from": "2026-12-06",
+    "to": "2026-12-06"
+  },
+  "lookup_only_commands": {
+    "A": {
+      "key": "5000d0ad-d08d-4733-a7a0-794078265658",
+      "canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}",
+      "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+      "purpose": "LOOKUP ONLY; UTC is hypothetical payload, not a configured default; never preview/execute/reuse for W1"
+    },
+    "B": {
+      "key": "6b0f2030-40db-413f-8535-690c05a25da3",
+      "canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}",
+      "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+      "purpose": "LOOKUP ONLY; UTC is hypothetical payload, not a configured default; never preview/execute/reuse for W1"
+    }
+  },
+  "proposed_cases": [
+    {
+      "id": "R01",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R02",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R03",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R04",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R05",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R06",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "R10",
+      "status": "NOT_RUN"
+    }
+  ],
+  "deferred_by_proposal": [
+    {
+      "id": "R07",
+      "status": "NOT_RUN",
+      "reason": "Additional session replacement/refresh/expiry/revoke behavior needs separate bounded session scope"
+    },
+    {
+      "id": "R08",
+      "status": "NOT_RUN",
+      "reason": "Additional session replacement/refresh/expiry/revoke behavior needs separate bounded session scope"
+    },
+    {
+      "id": "R09",
+      "status": "NOT_RUN",
+      "reason": "Additional session replacement/refresh/expiry/revoke behavior needs separate bounded session scope"
+    }
+  ],
+  "live_runtime_executed": false,
+  "runtime_harness_created": false,
+  "preflight_refresh_required": true,
+  "preflight_expected": {
+    "source_sha256": {
+      "lib/features/progress/application/progress_pending.dart": "d98ca7e01b846dd51cc7d232ff83235bf696422d262c08e71722ad2c0cdae6df",
+      "lib/features/progress/application/progress_protocol.dart": "ddad7a26c43d694e4331d3cabf729a1371030dc6efa03b48eb2353b60c5a3184",
+      "lib/features/progress/data/sqlite_progress_pending_store.dart": "0c947b4cfe1f4af32825573acc95ee39006aa6149ab22674f7dd61ba113b449e",
+      "lib/features/progress/data/supabase_progress_gateway.dart": "a933ac9e4f63188740703f1e657cb95c4e50b3600185a9f2c24cb6bb678eff7c",
+      "lib/features/progress/application/progress_controller.dart": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+      "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "lib/features/workout/data/supabase_workout_session_source.dart": "62645c6547ba8a49f39d6260a8ff64cc2ece48ee92d4d84de704d2f596fa210e",
+      "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+      "pubspec.yaml": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+      "pubspec.lock": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+      "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+      "supabase/proposals/progress_api_postflight_v01.sql": "2229d0f643862242e3c359583765932e1fd5eecdf1fdfd0a2976e22e95ca932f",
+      "docs/m3/fixtures/progress_api_schema_v01.json": "7c8cfcf98e9e108f238530c02f7098f34d7d89af69f5ee6b4e319280edd0ea4a",
+      "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.receipt.json": "d0999f76a53178ea08e8e38451addbaea1e96614fc7a0fb1f6f7645df5abb440",
+      "docs/m2/WORKOUT_D3_NATIVE_20261205.txt": "a0629e8f6949bbb7639b5e93b2d7af89a67716a40ff874514375a8af2c599d9e",
+      "docs/m3/PROGRESS_M3_JWT_POSTGREST_PLAN_20261206.txt": "f6754f7efc655f48ab81c69f5011dd32a68f79296be1dfebe8b0f8c53e12345a",
+      "docs/m3/PROGRESS_M3_JWT_POSTGREST_CASES_20261206.json": "355b7a12b55bbdfce7c9bb1497fcf157004631891101b988a4ca6ad5407f7705"
+    },
+    "account_metadata_file": "docs/m3/PROGRESS_M3_R0_ACCOUNT_METADATA_20261206.json",
+    "account_metadata_sha256": "bd0606e81eda88023c6a59362265c23dd0dde10043ed0d73fd35bd01eacac84d",
+    "user_profile_flags_eligible": true,
+    "progress_counts_per_account_all_zero": true,
+    "m3_migrations": [
+      "20261206110138",
+      "20261206110230",
+      "20261206110313"
+    ]
+  },
+  "prohibited": [
+    "Progress preview/execute or any fixture writes",
+    "Preference/profile/Nutrition/Workout mutation",
+    "Storage/media provisioning",
+    "New account/password/email/identity or Auth setting changes",
+    "Read old tokens/password hashes/refresh tokens/auth.sessions inventory/app-private files",
+    "Open/clear durable pending queues",
+    "Global/others signout or revoke M2 sessions",
+    "Device/ADB/install/checkpoint/backup operations",
+    "Flutter/SDK write gate activation or loopback proxy bypass",
+    "Reuse M2 bindings/run IDs/mutation keys",
+    "Dependency upgrades/Git commit/push"
+  ],
+  "credential_handling": "Future local hidden interactive input, memory-only per-run clients; never chat/CLI args/files/Git/logs. No stored credential extraction.",
+  "scope_document": "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.txt",
+  "replaces_failed_run": "ae13db9f-c564-40df-b325-4a4b504e13fb",
+  "retry_auth_start_approved": true,
+  "owner_start_statement": "Duyệt mở RETRY1 để tôi nhập credentials kín lại. M2 vẫn idle; giữ scope R0 cơ bản 7 case, gate đóng, không ghi fixture hay tạo Storage."
+}

@@ -1,0 +1,58 @@
+NOURA M3 — PHOTO DELETION UI FIX DUI-F1/P2 — MANUAL OWNER RELAY
+Status READY_FOR_OWNER_RELAY, not delivered or implemented. No live authority.
+Workspace C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207;HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Read CODEX_PROGRESS_PHOTO_DELETION_UI_REVIEW_20261210.txt, original task/contract,
+all entries in PROGRESS_M3_PHOTO_DELETION_UI_FIX_SOURCE_PINS_20261210.json and
+read-only progress_photo_deletion_section_review_test.dart before editing.
+Verify every pin before work; stop/report mismatch rather than reset/repin.
+
+ALLOWLIST: exactly4files
+EDIT lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart
+EDIT test/features/progress/progress_photo_deletion_section_test.dart
+NEW docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_REPORT_20261210.txt
+NEW docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_FIX_REPORT_20261210.receipt.json
+No other edits; original AGreport/receipt,53baseline inputs except2editable files,
+Codex review/regressions,Page/providers/controller/SDK/domain/backend/SQL/theme/
+native/deps/rolling managerdocs/pins/claims remain read-only. No Git mutation.
+
+Problem / minimal required change
+Old confirmation for rendered photoA calls controller.confirm(true), which reads
+CURRENT selectionB; stale cancel clearsB; stale reconcile runs for new session.
+Old callbacks still dispatch after section unmount/controller replacement.
+Selector already guards mounted/controller/binding; action buttons need an
+analogous guard against their captured rendered consent, not widget-owned busy.
+Guard ALL inspect/confirm/cancel/reconcile callbacks at execution:
+- mounted and identical(widget.controller, observedController);
+- unchanged captured controller.bindingIdentity;
+- identical current immutable state to the captured rendered state, or equally
+  strict state/intent identity checks preventing ABA/replacement/rebind/form race;
+- relevant current canCheck/canConfirm/canReconcile and !isBusy;
+- confirm/cancel match exact displayed selected photo owner/id/version;
+- reconcile matches exact rendered pending intent/owner/photo/version/command;
+  do not expose those command fields in UI.
+No silent fallback to new selection/account. Reject stale action with NO journal/
+HTTP/request/status/cancel effect. User must act on newly rendered controls.
+Do not dispose injected controller/services, introduce async busy/success state,
+change SDK API/business rules, clear/reset pending or auto inspect/reconcile.
+Keep MenuAnchor owned-popup fix and original17tests.
+
+Regression / verification
+Run all5read-only Codex regressions unmodified; make all pass. Add owner tests
+for stale inspect, cancel/reconcile after unmount/replacement, new selection/
+new form boundaries as appropriate, and fresh current callbacks still work.
+Use deterministic Completers/no sleeps/polls. No actual Auth/Storage/device.
+Format only2editable Dart files, then non-mutating format check; analyze--no-pub;
+complete focused widget +Codexregression +controller +app-binding suites; full
+Progresssuite. Preserve every failed/canceled/intermediate and final result/log
+with SHA256. Use bounded lower-concurrency full run if existing200msdiagnostic
+fixture fails, keep both results and never alter that test/timeout/pins.
+Record 53prepins and51postreadonly pins; no claim of independent/full/native
+acceptance. Receipt excludes itself, includes all other outputs and log hashes.
+Return4hashes/report/receipt via owner; Codex reviews/mounts afterfix only.
+
+Limits remain
+GatesDart/native FALSE; noDEV/Auth/keys/SQL/Storage/fixtures/objects/Android install/
+run/ADB, clock/TTL, permissions/dependency/keyrotation. No source outside allowlist
+or original C:/dev checkout. No historic claim/run replay,stage/commit/push/reset/
+stash/clean. M3/AC-P/S PARTIAL, no referencevisual/native/privacy/SLA acceptance.

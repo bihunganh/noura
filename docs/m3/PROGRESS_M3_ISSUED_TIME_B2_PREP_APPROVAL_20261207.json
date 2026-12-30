@@ -1,0 +1,11 @@
+{
+  "kind": "OWNER_B2_PACKET_PREPARATION_ONLY",
+  "date": "2026-12-07",
+  "preparation_approved": true,
+  "B2_live_approved": false,
+  "Auth_allowed": false,
+  "DEV_measurement_allowed": false,
+  "Flutter_write_gate": false,
+  "manifest_sha256": "8d38abf16267e691bec5021bc2fd356a3a4590365b71ecbdd8f64fe8b0c86a1f",
+  "owner_statement": "Ok tiếp tục chuẩn bị gói chạy thật B2 A-only và manifest để tôi duyệt. Giữ nguyên bằng chứng, gate Flutter đóng; chưa Auth hay đo DEV lại, không chỉnh clock/TTL, ghi fixture hoặc tạo Storage."
+}

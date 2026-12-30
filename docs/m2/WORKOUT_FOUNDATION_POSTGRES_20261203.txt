@@ -1,0 +1,83 @@
+NOURA M2 — PostgreSQL foundation runtime validation — 03/12/2026
+Verdict: PASS_FOUNDATION_LOCAL_SIMULATED_AUTH. Remote apply NOT performed.
+
+Result
+209 checks passed against actual portable PostgreSQL 17.12, bound exclusively
+to IPv4 loopback, in a freshly initialized disposable cluster outside the repo.
+Exact unchanged foundation SHA256:
+2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783
+No production/dev connection string, real profile/account, JWT or secret was used.
+The current foundation is still outside migrations and is NOT approved to apply.
+
+Evidence and reproducibility
+- test/supabase/run_workout_foundation_postgres.py is a stdlib-only executable
+  harness. --help documents arguments; it always creates a new cluster and
+  explicitly connects to its own 127.0.0.1 port/database. No remote-target flag.
+- Portable archive is linked by the PostgreSQL Windows download page to EDB;
+  vendor SHA256 was matched before execution. No installer, service, PATH change,
+  Flutter dependency upgrade or Android tooling installation.
+- Archive hash, runtime result, individual checks, Flutter check logs and source
+  guards are bound by WORKOUT_FOUNDATION_POSTGRES_20261203.receipt.json.
+- External validation directory:
+  C:\Users\naru miner\AppData\Local\NouraAI\validation\20261203-m2-postgres-runtime
+- Final run: cluster-b0109f8796464060850afda504d5bee3/result.json. Server stopped
+  successfully; postmaster.pid absent in both attempted clusters. Stopped data
+  and logs remain for inspection; no automatic recursive cleanup is performed.
+
+Runtime coverage
+- Missing prerequisite/non-admin/table/function/schema collision aborts before
+  foundation creation. Injected late division-by-zero rolls back the entire
+  schema. Reapplying exact SQL rejects; existing fixture data remains intact.
+- Seven initially empty tables with RLS and five authenticated SELECT policies.
+  112 individual table privilege checks include SELECT/DML/TRUNCATE/REFERENCES/
+  TRIGGER/MAINTAIN for anon/authenticated. Fixture defaults deliberately grant
+  ALL to PUBLIC and both roles first, testing explicit revocation of broad defaults.
+- Anonymous reads and authenticated direct INSERT/UPDATE/DELETE fail with 42501.
+  Private schema USAGE denied. A -> B -> A and absent-owner SELECTs return only
+  expected rows. Active catalog and parent retirement filtering work.
+- Cross-owner/session/mode child FKs reject; snapshot survives catalog revision;
+  referenced catalog deletion rejects. Nullable draft shape is retained.
+- Load/reps/position/allowed-side constraints, TTL bounds, malformed/scalar JSON,
+  preview/receipt unique owner+key, session/account cascade, and receipt survival
+  across preview/session deletion were exercised with synthetic records.
+- numeric(6,2) rounds 1.234 to 1.23 as anticipated. This is an explicit coverage
+  observation, not approved acceptance of >2 decimals. Raw precision validation
+  MUST remain in the future RPC before casting. Foundation alone does not enforce
+  completed validity, all cross-row caps, side/basis catalog binding or timezone.
+- A synthetic Nutrition sentinel row and its RLS flag remain unchanged. This
+  proves scope within the disposable fixture only, not remote Nutrition behavior.
+
+Validation and limitations
+dart format --set-exit-if-changed ., flutter analyze, flutter test (538 tests),
+flutter build web and git diff --check pass. Existing Workout Dart source/tests
+are unchanged. Web build emits a CupertinoIcons font warning; no visual claim.
+The Python harness was verified by the final 209-check database run after fixing
+its Windows process handling. Flutter checks cover unchanged Dart source, not
+the harness. Download connection resets were resumed with range requests and
+the complete archive was hash-verified.
+
+The first harness run timed out awaiting inherited Windows pipe handles after
+pg_ctl had started. Its own cluster was explicitly stopped. The runner now uses
+file logs for subprocesses and cleans up uncertain starts using its own PID file.
+This was a runner fault; foundation SQL was unchanged. Failed attempt retained.
+
+This is PostgreSQL 17.12, not the surveyed remote 17.11 or a full Supabase stack.
+auth.uid(), profiles and claim context are minimal synthetic fixtures. Actual
+Supabase Auth/JWT verification, PostgREST exposure, server preview/save/replay,
+concurrency, migration history reconciliation and remote A/B/anon tests remain
+unverified. No M2 runtime/native/production acceptance follows from this result.
+
+Review and next gate
+Self-review against Supabase skill guidance and official RLS documentation found
+no blocking foundation issue within the declared empty-table scope. This is NOT
+an independent review; use WORKOUT_FOUNDATION_REVIEW_REQUEST_20261203.txt to relay
+the source and receipts to a separate backend reviewer. Do not substitute an
+Antigravity UI review for that backend review or assume automatic dispatch.
+After review, reconcile migration history/target state and prepare exact-hash
+dev apply/postflight scope for owner approval. No apply approval is inferred.
+
+References consulted
+https://supabase.com/changelog.md (no SDK/CLI upgrade performed)
+https://supabase.com/docs/guides/database/postgres/row-level-security.md
+https://www.postgresql.org/download/windows/
+https://www.enterprisedb.com/download-postgresql-binaries

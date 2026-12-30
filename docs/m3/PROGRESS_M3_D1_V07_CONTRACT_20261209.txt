@@ -1,0 +1,75 @@
+NOURA D1v07 — GÓI VẬN HÀNH ĐỀ XUẤT, CHƯA DUYỆT START — 09/12/2026
+
+ĐÃ DUYỆT TRONG LƯỢT CHUẨN BỊ NÀY
+Chuẩn bị package/manifest/operator/launcher mới để owner duyệt. Không realkey,
+DEV/Auth/elevation/applySQL/Storage/fixture/object. Giữ892source/311external/
+341originalruntime và toàn bộ pins/claim/receipt D1v06. M3PARTIAL, gateđóng.
+Planned input/run IDs và namespacesv07 mới không phải actualgrant/claim/start.
+
+PHẠM VI START MỚI ĐƯỢC ĐỀ XUẤT
+Tối đa20request =17read +2guarded SQL apply +1create empty private bucket.
+MCP12 =2get_project +8execute_sql +2apply_migration qua supabase_noura_scoped.
+PrivateHTTPS8 =2RESTconfig +2Storageconfig +bucketPRE/create/verify/POST.
+Không Auth/account test/fixture/object/upload/delete/export hoặc mở runtime.
+Giữ A/B M2 và namespace34, keys/dữ liệu hiện tại; bucketprogress-private JPEG,
+5242880bytes,STANDARD,private,versioningDISABLED,khônglifecycle. Nếu target tồn tại
+hoặc bất kỳ precondition thiếu, dừng normal; không sửa để ép qua.
+
+THAY ĐỔI SO VỚI D1v06
+Namespace/audit dùng 2SELECT readonly đãreview, không helperEXECUTE. Giữ actual
+current_user/session_user=supabase_read_only_user,transactionREADONLY/visibility.
+Catalog executor tách biệt; không override policy_owner_ok=false.
+SQLapply dùng2payload guard mới đãbuild ở worker/migrationV01, bodyDDL cũ nguyên;
+DO guard ở đầu transaction kiểm role/readonly/RLS/client-rolegraph. NewargsSHA
+khác D1v06, phải được duyệt lại. Không gọiexecute_sql thaymigration/nâng scope.
+Điều kiện ĐỀ XUẤT: owner chấp nhận guarded runtime attempt khi quyền executor
+chưa pre-proven; DB tự enforce quyền trên DDL. catalog/declaration không thành
+proof. Actualgrant phải có guarded_runtime_permission_attempt_approved=true.
+Guard chưa DBtest, API migration-history/rollback behavior chưa kiểm thực tế;
+đây là rủi ro cần owner biết trước duyệt, không được giấu bằng readyflag.
+Backend deployment PASS chỉ sau đủ20receipt +stage/invariant/config/namespace
+postflight, không từ HTTP200, descriptor, declaration hay fake-test result.
+
+QUY TRÌNH VÀ KEY POLICY ĐỀ XUẤT
+M2idle từ start tới hết postflight. Kiểm toàn bộ pins/toolbinding local trước
+console; không pre-read DEV ngoài20slots. Ownergrant external mới bound package,
+manifest, IDs,target,timing,credentialpolicy và guarded attempt; templatefalse/
+null không chạy. Inputprepare exclusive -> signed launch/spawn metadata ->
+privateconsole ->2hiddenprompts -> READY -> persistent key-free controller/BIND
+->PROJECT_PRE/NAMESPACE_PRE/AUDIT_PRE mới ->manual privileged source review
+->remaining guarded steps. Không auto-backend request khi vừa nhập key.
+Hai key existing nhập ở console: ManagementPAT projectnoura-dev chỉ2configREAD,
+Storage key sb_secret_ đúngDEV cho fixedbucketroutes. MCP dùng connection scoped
+đãcó, không broadOAuth, re-auth/elevate/tokencreation hoặc scope expansion.
+Key chỉ RAM privateworker,khôngargv/env/file/IPC/hash/log/transcript; không echo
+fallback. Controller không nhận key. Input3600/execution1800/metadata300/READY30,
+RPC30/HTTPS15 không đổi. Hếtlifetime/parentdeath clear refs,không renew.
+
+LAUNCHER / SOURCE / DURABLE RECORDING
+V07 gọi environment helper SystemDrive/ProgramData đãreview,PSModulePath hệ thống.
+Console metadata có exact start ticks, kiểm cùng PID instance trướcreader;
+không parse timestamp mất phần giây. Chỉhelper launchmetadata đượccapture,không
+privatechildoutput. Console visible chỉ khi futureowner duyệt nhập kín.
+Full flat pin/hash/inventory/Git pass trước/sau transport, staticsemantic proof
+trongprocess nhưngkhôngcacheauthority/hash. Manifest/package/grant freshbound.
+MCP lớn nhậnqua RAM chunks<=32KiB,total<=2MiB,exactseq/hash/requestbinding,
+strictJSON/UTF8; begin/end fullsourcecheck,middle kiểmpermit khôngnestedscan.
+Không rawauditfile hoặc thực thi instruction trongtooltext.
+Sanitized HTTPoutcome seal+durable exclusivewrite trướcACK. Localreadback không
+dispatchlại/clearrejection. POST200 thiếuPRE lưuNO_PRE_BASELINE observation;
+HTTP400 giữTRANSPORT_REJECTED,khôngsuybucketabsent hoặcnetworkfail.
+
+DỪNG / POSTFLIGHT ĐỀ XUẤT
+Mỗi slot mộtreserve/dispatch,không retrytựđộng. Lỗi/unknown normal ->POST15–20,
+không quaylại slot hoặc lấy thêmkey. HTTPPOST chỉ khi worker/boundpermit còn hạn;
+hết hạn thì cònMCPPOST,phầnHTTPS thiếu phải báopartial. POSTlỗi không tạoquyền
+probe bổsung. Finalize lưu assessment riêng vàownedworkerexit record; không
+coi closeACK làexitproof. Console chỉ đóng sauworkerexit,đối chiếuexactticks.
+Khôngdrop/rollback bằngrequestbổsung; giữmọibằngchứng/dữliệu choownerxửlý.
+TransientCLI chỉ input/status/POSTrecovery; normalflow dùngpersistentcontroller.
+
+KIỂM CHỨNG CỦA LƯỢT CHUẨN BỊ
+Chỉ unit/fakeMCP/fakeTLS/injectedreader/loopbackIPC vàPSAST/processmetadata tests.
+Không mở realprivateconsole,nhậpkey,DEV/SQL/Storage hoặc cấp actualgrant.
+Review tác giả khôngindependent/native/provider. GuardDB vàrealinputvisual cần
+giới hạn công khai. Nếu chưa duyệt,start bịchặn bởiactualgrant thiếu/false.

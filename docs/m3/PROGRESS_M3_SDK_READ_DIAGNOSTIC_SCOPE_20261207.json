@@ -1,0 +1,704 @@
+{
+  "version": "m3-sdk-read-diagnostic-v1",
+  "run_id": "14e530f5-6151-4982-979e-0ca895a08b65",
+  "target": "https://wuhxwgbhioooibquvbrt.supabase.co",
+  "owners": {
+    "A": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+    "B": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+  },
+  "case_ids": [
+    "SR01",
+    "SR02",
+    "SR03",
+    "SR04",
+    "SR05",
+    "SR06",
+    "SR07",
+    "SR08"
+  ],
+  "schedule": [
+    {
+      "id": "SRQ01",
+      "actor": "A",
+      "channel": "auth",
+      "action": "password_login",
+      "expected_http": 200
+    },
+    {
+      "id": "SRQ02",
+      "actor": "A",
+      "channel": "auth",
+      "action": "getUser",
+      "expected_http": 200,
+      "expected_owner": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e"
+    },
+    {
+      "id": "SRQ03",
+      "actor": "B",
+      "channel": "auth",
+      "action": "password_login",
+      "expected_http": 200
+    },
+    {
+      "id": "SRQ04",
+      "actor": "B",
+      "channel": "auth",
+      "action": "getUser",
+      "expected_http": 200,
+      "expected_owner": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+    },
+    {
+      "id": "SRQ05",
+      "actor": "A",
+      "channel": "postgrest",
+      "action": "context",
+      "expected_http": 200
+    },
+    {
+      "id": "SRQ06",
+      "actor": "A",
+      "channel": "postgrest",
+      "action": "read",
+      "date_range": [
+        "2026-12-06",
+        "2026-12-19"
+      ],
+      "expected_http": 200
+    },
+    {
+      "id": "SRQ07",
+      "actor": "B",
+      "channel": "postgrest",
+      "action": "context",
+      "expected_http": 200
+    },
+    {
+      "id": "SRQ08",
+      "actor": "B",
+      "channel": "postgrest",
+      "action": "read",
+      "date_range": [
+        "2026-12-06",
+        "2026-12-19"
+      ],
+      "expected_http": 200
+    },
+    {
+      "id": "SRQ09",
+      "actor": "A",
+      "channel": "postgrest",
+      "action": "lookup",
+      "command_reference": {
+        "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+        "alias": "A_FINAL_DELETE",
+        "key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+        "envelope_sha256": "460d3300f04d6153e5c65e6801fc44bb2dfada6461bf0811c94e6a81574df08a",
+        "lookup_only": true
+      },
+      "expected_outcome": "applied",
+      "expected_http": 200,
+      "replayed": true
+    },
+    {
+      "id": "SRQ10",
+      "actor": "B",
+      "channel": "postgrest",
+      "action": "lookup",
+      "command_reference": {
+        "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+        "alias": "B_FINAL_DELETE",
+        "key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+        "envelope_sha256": "4f81373a6d7377c2d33f9c0546c7fb010362bf2e568911317958b6be1d92fccb",
+        "lookup_only": true
+      },
+      "expected_outcome": "applied",
+      "expected_http": 200,
+      "replayed": true
+    },
+    {
+      "id": "SRQ11",
+      "actor": "A",
+      "channel": "postgrest",
+      "action": "lookup",
+      "command_reference": {
+        "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+        "alias": "A_METRIC_CREATE",
+        "key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f",
+        "lookup_only": true
+      },
+      "expected_outcome": "applied",
+      "expected_http": 200,
+      "replayed": true
+    },
+    {
+      "id": "SRQ12",
+      "actor": "B",
+      "channel": "postgrest",
+      "action": "lookup",
+      "command_reference": {
+        "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+        "alias": "A_METRIC_CREATE",
+        "key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f",
+        "lookup_only": true
+      },
+      "expected_outcome": "not_found",
+      "expected_http": 200,
+      "known_not_applied": false
+    },
+    {
+      "id": "SRQ13",
+      "actor": "A",
+      "channel": "postgrest",
+      "action": "lookup",
+      "command_reference": {
+        "file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+        "alias": "A_EXPIRED",
+        "key": "97a04647-5e61-4201-ad18-0761264f63bb",
+        "envelope_sha256": "31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb",
+        "lookup_only": true
+      },
+      "expected_outcome": "not_found",
+      "expected_http": 200,
+      "known_not_applied": false
+    },
+    {
+      "id": "SRQ14",
+      "actor": "A",
+      "channel": "postgrest",
+      "action": "read",
+      "date_range": [
+        "2026-12-05",
+        "2026-12-05"
+      ],
+      "expected_http": 200
+    },
+    {
+      "id": "SRQ15",
+      "actor": "A",
+      "channel": "postgrest",
+      "action": "read",
+      "date_range": [
+        "2026-12-06",
+        "2026-12-06"
+      ],
+      "expected_http": 200
+    },
+    {
+      "id": "SRQ16",
+      "actor": "B",
+      "channel": "postgrest",
+      "action": "read",
+      "date_range": [
+        "2026-12-06",
+        "2026-12-06"
+      ],
+      "expected_http": 200
+    },
+    {
+      "id": "SRQ17",
+      "actor": "A",
+      "channel": "auth",
+      "action": "logout_local_verified_owned_session_only",
+      "expected_http": 204
+    },
+    {
+      "id": "SRQ18",
+      "actor": "B",
+      "channel": "auth",
+      "action": "logout_local_verified_owned_session_only",
+      "expected_http": 204
+    }
+  ],
+  "commands": {
+    "A_FINAL_DELETE": {
+      "key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\"},\"expected_version\":4,\"operation\":\"metric_delete\"}",
+      "envelope_sha256": "460d3300f04d6153e5c65e6801fc44bb2dfada6461bf0811c94e6a81574df08a"
+    },
+    "B_FINAL_DELETE": {
+      "key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"684131bd-df81-48ab-8cc5-bb0f6d0fbdb2\"},\"expected_version\":1,\"operation\":\"metric_delete\"}",
+      "envelope_sha256": "4f81373a6d7377c2d33f9c0546c7fb010362bf2e568911317958b6be1d92fccb"
+    },
+    "A_METRIC_CREATE": {
+      "key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":\"80.00\",\"weight_kg\":\"70.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}",
+      "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f"
+    },
+    "A_EXPIRED": {
+      "key": "97a04647-5e61-4201-ad18-0761264f63bb",
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"weight_kg\":\"73.00\"},\"expected_version\":4,\"operation\":\"metric_patch\"}",
+      "envelope_sha256": "31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb"
+    }
+  },
+  "saved": {
+    "A_FINAL_DELETE": {
+      "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+      "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+      "date": "2026-12-06",
+      "timezone_snapshot": "UTC",
+      "version": 5,
+      "deleted": true,
+      "weight_kg": null,
+      "waist_cm": null
+    },
+    "B_FINAL_DELETE": {
+      "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+      "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+      "date": "2026-12-06",
+      "timezone_snapshot": "UTC",
+      "version": 2,
+      "deleted": true,
+      "weight_kg": null,
+      "waist_cm": null
+    },
+    "A_METRIC_CREATE": {
+      "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+      "date": "2026-12-06",
+      "deleted": false,
+      "version": 1,
+      "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+      "waist_cm": "80.00",
+      "weight_kg": "70.00",
+      "timezone_snapshot": "UTC"
+    }
+  },
+  "namespace": {
+    "phases": [
+      {
+        "row": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-13",
+          "end_date": "2026-12-19",
+          "name": "W1 80347497 P2",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        },
+        "actor": "A"
+      },
+      {
+        "row": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-06",
+          "end_date": "2026-12-12",
+          "name": "W1 80347497 P1",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        },
+        "actor": "A"
+      }
+    ],
+    "metrics": [
+      {
+        "row": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 5,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        },
+        "actor": "A"
+      },
+      {
+        "row": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 2,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        },
+        "actor": "B"
+      }
+    ],
+    "previews": [
+      {
+        "key": "1bf4d6ef-cf03-4872-813f-3ceafc49eea4",
+        "actor": "A",
+        "expired": true,
+        "warnings": [],
+        "operation": "preference_set",
+        "ttl_seconds": 300,
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+        "expected_version": 0
+      },
+      {
+        "key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "actor": "A",
+        "expired": true,
+        "warnings": [],
+        "operation": "metric_create",
+        "ttl_seconds": 300,
+        "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f",
+        "expected_version": 0
+      },
+      {
+        "key": "44027067-4f61-4e80-afab-0aa7090a21a5",
+        "actor": "A",
+        "expired": true,
+        "warnings": [],
+        "operation": "metric_restore",
+        "ttl_seconds": 300,
+        "envelope_sha256": "9084d115e9376940dac55e7426c0664bb3a1ff54b2642c1b2434cc0b2da0a331",
+        "expected_version": 3
+      },
+      {
+        "key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "actor": "A",
+        "expired": true,
+        "warnings": [],
+        "operation": "metric_patch",
+        "ttl_seconds": 300,
+        "envelope_sha256": "8b241dc8f80a960c4669021089875a9d6e0dc7be438f9219c7d9ad17f3b95d1a",
+        "expected_version": 1
+      },
+      {
+        "key": "97a04647-5e61-4201-ad18-0761264f63bb",
+        "actor": "A",
+        "expired": true,
+        "warnings": [],
+        "operation": "metric_patch",
+        "ttl_seconds": 300,
+        "envelope_sha256": "31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb",
+        "expected_version": 4
+      },
+      {
+        "key": "a439edc8-2f58-4164-a673-178bc5e41f15",
+        "actor": "A",
+        "expired": true,
+        "warnings": [],
+        "operation": "metric_delete",
+        "ttl_seconds": 300,
+        "envelope_sha256": "7e90236dd69eb1637947444bc9da32374eb2cf64f56ada341a646f149390fdcd",
+        "expected_version": 2
+      },
+      {
+        "key": "d79de78d-0790-4c16-a41a-1fb23b6a1e2c",
+        "actor": "A",
+        "expired": true,
+        "warnings": [],
+        "operation": "phase_create",
+        "ttl_seconds": 300,
+        "envelope_sha256": "5c805d5477bc70bc67224ce580fd9521e8f6778acc134075bacb3994d8e9d35b",
+        "expected_version": 0
+      },
+      {
+        "key": "f40768f2-baad-4b48-9908-27e2a4d8cf56",
+        "actor": "A",
+        "expired": true,
+        "warnings": [],
+        "operation": "phase_create",
+        "ttl_seconds": 300,
+        "envelope_sha256": "4f438ff3899bec36fb63ba69434d4ed0d4579ca42656eb9aa1686d5fbccabde9",
+        "expected_version": 0
+      },
+      {
+        "key": "0db17f76-cfb6-4e74-b871-093e97c9fa3d",
+        "actor": "B",
+        "expired": true,
+        "warnings": [],
+        "operation": "metric_create",
+        "ttl_seconds": 300,
+        "envelope_sha256": "e99a880ad233550c76052093ee1a6cb84197076754579b5e7dd17cda028ab37c",
+        "expected_version": 0
+      },
+      {
+        "key": "dc3b44e4-efc8-4a9c-ad46-55f4d070f95e",
+        "actor": "B",
+        "expired": true,
+        "warnings": [],
+        "operation": "preference_set",
+        "ttl_seconds": 300,
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+        "expected_version": 0
+      },
+      {
+        "actor": "A",
+        "key": "97a04647-5e61-4201-ad18-0761264f63bb",
+        "envelope_sha256": "31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb",
+        "operation": "metric_patch",
+        "expected_version": 4,
+        "warnings": [],
+        "ttl_seconds": 300,
+        "expired": true
+      },
+      {
+        "actor": "A",
+        "key": "b6c01e41-1122-42f4-995e-db21360aa263",
+        "envelope_sha256": "c672f787197bbe6124694f451cd22d17af3e82f3940867e51928b74d94e72978",
+        "operation": "phase_delete",
+        "expected_version": 1,
+        "warnings": [],
+        "ttl_seconds": 300,
+        "expired": "BOOLEAN_AT_OBSERVATION"
+      },
+      {
+        "actor": "A",
+        "key": "b12c33b3-1fab-44a6-b97a-c9fbc8fccf51",
+        "envelope_sha256": "adf2fbb11b78abce43cd9c501c9c696c2b1f7018c82d5a2548ba73263333f753",
+        "operation": "phase_delete",
+        "expected_version": 1,
+        "warnings": [],
+        "ttl_seconds": 300,
+        "expired": "BOOLEAN_AT_OBSERVATION"
+      },
+      {
+        "actor": "A",
+        "key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+        "envelope_sha256": "460d3300f04d6153e5c65e6801fc44bb2dfada6461bf0811c94e6a81574df08a",
+        "operation": "metric_delete",
+        "expected_version": 4,
+        "warnings": [],
+        "ttl_seconds": 300,
+        "expired": "BOOLEAN_AT_OBSERVATION"
+      },
+      {
+        "actor": "B",
+        "key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+        "envelope_sha256": "4f81373a6d7377c2d33f9c0546c7fb010362bf2e568911317958b6be1d92fccb",
+        "operation": "metric_delete",
+        "expected_version": 1,
+        "warnings": [],
+        "ttl_seconds": 300,
+        "expired": "BOOLEAN_AT_OBSERVATION"
+      }
+    ],
+    "receipts": [
+      {
+        "key": "1bf4d6ef-cf03-4872-813f-3ceafc49eea4",
+        "actor": "A",
+        "saved": {
+          "version": 1,
+          "timezone": "UTC"
+        },
+        "operation": "preference_set",
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae"
+      },
+      {
+        "key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "actor": "A",
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "deleted": false,
+          "version": 1,
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "waist_cm": "80.00",
+          "weight_kg": "70.00",
+          "timezone_snapshot": "UTC"
+        },
+        "operation": "metric_create",
+        "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f"
+      },
+      {
+        "key": "44027067-4f61-4e80-afab-0aa7090a21a5",
+        "actor": "A",
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "deleted": false,
+          "version": 4,
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "waist_cm": "82.00",
+          "weight_kg": "72.00",
+          "timezone_snapshot": "UTC"
+        },
+        "operation": "metric_restore",
+        "envelope_sha256": "9084d115e9376940dac55e7426c0664bb3a1ff54b2642c1b2434cc0b2da0a331"
+      },
+      {
+        "key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "actor": "A",
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "deleted": false,
+          "version": 2,
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "waist_cm": null,
+          "weight_kg": "71.00",
+          "timezone_snapshot": "UTC"
+        },
+        "operation": "metric_patch",
+        "envelope_sha256": "8b241dc8f80a960c4669021089875a9d6e0dc7be438f9219c7d9ad17f3b95d1a"
+      },
+      {
+        "key": "a439edc8-2f58-4164-a673-178bc5e41f15",
+        "actor": "A",
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "deleted": true,
+          "version": 3,
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "waist_cm": null,
+          "weight_kg": null,
+          "timezone_snapshot": "UTC"
+        },
+        "operation": "metric_delete",
+        "envelope_sha256": "7e90236dd69eb1637947444bc9da32374eb2cf64f56ada341a646f149390fdcd"
+      },
+      {
+        "key": "d79de78d-0790-4c16-a41a-1fb23b6a1e2c",
+        "actor": "A",
+        "saved": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "name": "W1 80347497 P2",
+          "note": "W1 80347497",
+          "deleted": false,
+          "version": 1,
+          "end_date": "2026-12-19",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "objective": "Synthetic W1 fixture only",
+          "start_date": "2026-12-13"
+        },
+        "operation": "phase_create",
+        "envelope_sha256": "5c805d5477bc70bc67224ce580fd9521e8f6778acc134075bacb3994d8e9d35b"
+      },
+      {
+        "key": "f40768f2-baad-4b48-9908-27e2a4d8cf56",
+        "actor": "A",
+        "saved": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "name": "W1 80347497 P1",
+          "note": "W1 80347497",
+          "deleted": false,
+          "version": 1,
+          "end_date": "2026-12-12",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "objective": "Synthetic W1 fixture only",
+          "start_date": "2026-12-06"
+        },
+        "operation": "phase_create",
+        "envelope_sha256": "4f438ff3899bec36fb63ba69434d4ed0d4579ca42656eb9aa1686d5fbccabde9"
+      },
+      {
+        "key": "0db17f76-cfb6-4e74-b871-093e97c9fa3d",
+        "actor": "B",
+        "saved": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "date": "2026-12-06",
+          "deleted": false,
+          "version": 1,
+          "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "waist_cm": "100.00",
+          "weight_kg": "90.00",
+          "timezone_snapshot": "UTC"
+        },
+        "operation": "metric_create",
+        "envelope_sha256": "e99a880ad233550c76052093ee1a6cb84197076754579b5e7dd17cda028ab37c"
+      },
+      {
+        "key": "dc3b44e4-efc8-4a9c-ad46-55f4d070f95e",
+        "actor": "B",
+        "saved": {
+          "version": 1,
+          "timezone": "UTC"
+        },
+        "operation": "preference_set",
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae"
+      },
+      {
+        "actor": "A",
+        "key": "b6c01e41-1122-42f4-995e-db21360aa263",
+        "envelope_sha256": "c672f787197bbe6124694f451cd22d17af3e82f3940867e51928b74d94e72978",
+        "operation": "phase_delete",
+        "saved": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-06",
+          "end_date": "2026-12-12",
+          "name": "W1 80347497 P1",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        }
+      },
+      {
+        "actor": "A",
+        "key": "b12c33b3-1fab-44a6-b97a-c9fbc8fccf51",
+        "envelope_sha256": "adf2fbb11b78abce43cd9c501c9c696c2b1f7018c82d5a2548ba73263333f753",
+        "operation": "phase_delete",
+        "saved": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-13",
+          "end_date": "2026-12-19",
+          "name": "W1 80347497 P2",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        }
+      },
+      {
+        "actor": "A",
+        "key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+        "envelope_sha256": "460d3300f04d6153e5c65e6801fc44bb2dfada6461bf0811c94e6a81574df08a",
+        "operation": "metric_delete",
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 5,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      },
+      {
+        "actor": "B",
+        "key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+        "envelope_sha256": "4f81373a6d7377c2d33f9c0546c7fb010362bf2e568911317958b6be1d92fccb",
+        "operation": "metric_delete",
+        "saved": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 2,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      }
+    ],
+    "preferences": [
+      {
+        "actor": "A",
+        "version": 1,
+        "timezone": "UTC"
+      },
+      {
+        "actor": "B",
+        "version": 1,
+        "timezone": "UTC"
+      }
+    ],
+    "global_entity_hits": {
+      "photos": 0,
+      "goal_phases": 2,
+      "daily_metrics": 2
+    }
+  },
+  "flutter_write_gate": false,
+  "live_permitted": false,
+  "auth_start_approved": false,
+  "native_install_run": false,
+  "storage_allowed": false
+}

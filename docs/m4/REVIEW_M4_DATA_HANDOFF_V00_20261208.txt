@@ -1,0 +1,67 @@
+NOURA — REVIEW DATA HANDOFF v00 — 08/12/2026
+STATUS: DRAFT_FOR_PARALLEL_MOCK; no M4 implementation or acceptance.
+Owner-approved direction: DELIVERY_PLAN_20261215.md + M3_REPLAN_NOTICE.
+Target M3 10/12, Review 11/12; high risk, no new runtime authority.
+
+APPROVED / EXISTING INVARIANTS (not new proposals)
+- Same owner + selected phase/range across three domains. Phase dates do not
+  overlap inclusively; one editable metrics record per account/date (M3 rules).
+- Preserve saved Nutrition nutrient snapshots, exact decimal arithmetic and
+  retained diary_date. Do not recompute logs from today's food catalog.
+- WorkoutSummary: completed sessions only; eligibleWorking = performed working
+  sets; group PR by exerciseId/basisId/side/loadMode. External volume is kg*reps,
+  never multiply by2 for a side; reps-only has no inferred weight/volume. PR is
+  range-scoped, not lifetime. Exact ties follow existing source comparator.
+- ProgressComparison: exact two distinct selected dates, end minus start,
+  weight kg/waist cm with hundredths; deleted/null/missing => missing delta.
+  Never silently choose nearest record. Photos are metadata, ready only,
+  explicit IDs on selected dates; missing pair => no pair, no photo inference.
+- Private photo access stays authenticated gateway/per-request checks, <=60s,
+  no-store, no raw Storage URL/token/object key in Review model/cache/receipt.
+- Missing log is not proof of no eating/training. No causal/body composition
+  inference. A/B session changes invalidate previous data and late callbacks.
+- M0/M1/M2 acceptance remains bounded Android DEV. M3 PARTIAL. Runtime gates
+  stay closed; fixtures below are synthetic local documents, not DEV writes.
+
+PROPOSED v00 READ CONTRACT / NEEDS REVIEW BEFORE M4 CODE/RUNTIME
+The envelope is read-only: contract, owner from verified session (never input
+trust), selection {phase_id?, phase_version?, from, to}, domain results and
+source revisions/loaded-at/status. Mock labels A/B are not Auth identifiers.
+Dates use each saved logical local-date field, with inclusive range reused
+from M3. Cross-domain range semantics are a proposal until M4 contract review;
+no converting old dates to current device timezone/UTC or moving old entries.
+Reject inverted dates, a phase owned by another account or stale phase version.
+A phase determines its exact range; a custom range has phase_id=null.
+
+Each domain has status ready|empty|unavailable, independent evidence revisions,
+and complete=true only after exact paging/count/dedup. Duplicates/inconsistent
+versions/partial pages => unavailable, not partial totals. All-domain atomic
+snapshot does not exist today: record per-domain freshness/revisions; reject
+mixed owner or selection epochs. Do not describe three reads as one DB txn.
+Nutrition: saved row totals kcal/protein/carb/fat to four decimal places; count
+unique logged days / inclusive selected days. Display total and average over
+logged days, explicitly naming denominator; zero logged days => average=null.
+An empty complete day may contribute0 to total but never0 inferred consumption.
+Adherence is null without per-date saved goals and corresponding usable logs;
+formula/goal coverage not yet specified in v00 (do not use current target for
+historical days). Existing day reader is not a range adapter; that is M4 work.
+Workout: use existing summary, expose sessionCount/workingSets/loaded/reps-only,
+externalVolumeHundredths (null if no loaded working set), grouped PR and dates.
+Nutrition decimals are not workout/metric hundredths. UI rounding is display
+only. Retain group keys, source dates/units and missing-data warnings.
+Metrics/photos: selected endpoint records and explicit photo IDs/revisions;
+missing data never filled from outside selected range. All phases may be read
+for M3 overlap checks but out-of-range phases do not contribute Review metrics.
+Loading/failure stays visible per domain; unavailable is distinct from empty.
+
+HANDOFF TO ANTIGRAVITY (owner relay, isolated checkout)
+Use REVIEW_M4_MOCK_FIXTURES_V00_20261208.json only for static presentation/mock.
+Do not alter M3 active files, create controller/writer, wire app providers/routes,
+read DEV, Auth, SQL/Storage, permissions or gates. UI task/allowlist/source pins
+must be issued separately before work; this handoff alone is not an edit task.
+Do not connect fixture aliases A/B to real M2 emails or credentials.
+Six cases correspond to AC-R3. Show explicit denominator/missing labels; dates
+and expected arithmetic are provided, not proof of live integration/RLS.
+Next Codex slice must test adapters against actual M1/M2/M3 sources, deterministic
+formulas, stale owner/selection, partial pagination and source revisions before
+claiming M4 complete. Provider/audio policy for voice remains separate/open.

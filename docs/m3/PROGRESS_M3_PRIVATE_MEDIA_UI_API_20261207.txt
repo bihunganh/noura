@@ -1,0 +1,64 @@
+NOURA M3 — STANDALONE PRIVATE PHOTO UI API — 2026-12-07
+Scope:offline read/compare widget, no production media transport or deployment.
+Source of truth:lib/features/progress/application/progress_private_media_controller.dart
+and test/features/progress/progress_private_media_controller_test.dart.
+
+Public widget to build
+ProgressPrivatePhotoPanel({required ProgressPrivateMediaController controller,
+Key? key}). Caller owns controller. Widget owns its subscription, local dropdown
+selection and its own MemoryImage/ImageProvider references/decoded cache entries.
+
+Controller contract
+- addListener/removeListener. Read state once per notification/build.
+- state.phase:locked,unavailable,empty,idle,loading,ready,failed.
+- state.choices:ready-only immutable metadata sorted date/id; no URL/object key.
+- state.frames:exactly two only when ready; chronological selected dates.
+- state.message:generic safe Vietnamese text; never show raw transport errors.
+- state.canLoad:transport/profile/data/busy suitability. UI may additionally
+  require two selected IDs, but controller remains authority for pair validation.
+- bindingIdentity:opaque object replaced at EVERY bind, including same-owner,
+  identical scope/snapshot/metadata. Reset local selection and old image providers
+  on token change. Never infer identity from ownerId alone or equal choice IDs.
+- selectPair(firstId,secondId):Future<bool>; explicit metadata IDs only. Checks
+  distinct ready photos/dates in bound snapshot, sorts old→new. No nearest-photo
+  selection, metric inference or fake zero. A failed/old request returns false;
+  only controller state/identity can authorize showing the resulting pair.
+- bind(scope,snapshot),dispose:CALLER operations. Widget never binds a fabricated
+  session, changes server metadata or disposes its borrowed controller.
+
+Frame contract
+- photo:metadata date/id/version/state; no credentials, URLs or object paths.
+- cacheIdentity:unique object for THIS buffer lifetime, not reusable by photo ID.
+- imageBytes:nullable read-only view of controller-owned encoded JPEG buffer.
+  Getter independently checks current scope/generation and monotonic lifetime.
+  Buffer is revoked/zeroed on invalidation; old references must not be rendered.
+- Widget must evict its own previously created MemoryImage providers even after
+  imageBytes becomes null. Keep those provider references until eviction, then
+  release them. Do not clear the GLOBAL image cache or evict other app images.
+- Use separate keys/streams for each cacheIdentity, gaplessPlayback=false, and
+  remove old Image widgets immediately on rebind/locked/loading/expiry/error.
+  Encoded-byte revocation alone cannot erase decoded image streams/screenshots.
+
+Gateway contract for TESTS ONLY
+Implement ProgressPrivateMediaGateway.read(scope,photo) in test file, return
+ProgressMediaPayload(ownerId,photoId,version,jpegBytes,validFor).
+Use two tiny generated color JPEG fixtures, never network/user photos/credentials.
+Payload takes an owned copy, validates technical5MiB cap/JPEG boundary markers and
+0<validFor<=60seconds. Marker checks do NOT decode/normalize/strip EXIF or prove
+server authority. Payload.toString/frame.toString are redacted. validFor is the
+grant budget at request START; any earlier grant age must already be subtracted.
+Controller subtracts full read duration with Stopwatch, expires both frames at
+earliest deadline and never reloads automatically. No device clock/TTL changes.
+Production source remains absent; fake gateway must never be installed by widget.
+
+Required visible behavior
+Vietnamese labels, explicit old/new dated pair, safe empty/unavailable/locked/
+loading/error/expired states and explicit reload by selecting/loading again.
+When local selected IDs change, hide/evict the old displayed pair until the
+loaded frame IDs match that explicit selection. Label images from frame.photo
+dates, never from newly edited dropdown values while old frames still exist.
+Read-only notice:upload/delete are not enabled. No Save/Confirm/Upload/Delete
+transport or active write action. No muscle/fat/body inference. Decode errors
+show a safe unavailable image state; do not print bytes/errors/URLs.
+Local selection must clear on binding replacement and controller replacement;
+late Future/finally must not clear or affect a new session's loading/selection.

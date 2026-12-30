@@ -1,0 +1,81 @@
+{
+  "status": "STOPPED_SRQ05_TEMPORAL_CANDIDATE_EXACT34_UNCHANGED",
+  "date": "2026-12-07",
+  "run_id": "14e530f5-6151-4982-979e-0ca895a08b65",
+  "M3": "PARTIAL",
+  "case_counts": {
+    "PASS": 1,
+    "FAIL": 1,
+    "NOT_RUN": 6
+  },
+  "raw_flags_preserved": true,
+  "diagnostic": {
+    "version": "noura-sr-context-observation-v1",
+    "evidence_kind": "LIVE_SDK_READ_CONTEXT_OBSERVATION_V1",
+    "request_id": "SRQ05",
+    "actor": "A",
+    "candidate": "issuedAfterObserverClock",
+    "sdk_outcome": "rejected",
+    "runner_policy": "notReached",
+    "scope_before": true,
+    "scope_after": true,
+    "dispose_failed": false,
+    "http_status": 200
+  },
+  "request_counts": {
+    "actual": 7,
+    "Auth": 6,
+    "RPC": 1,
+    "unsent_RPC": 11
+  },
+  "postflight_exact34_unchanged": true,
+  "storage_buckets": 0,
+  "gate_closed": true,
+  "source262": "MATCH",
+  "old_source246": "MATCH",
+  "old_SR_run_files_sha256": {
+    "claim.json": "1255c9876a423b79a36b98d977ce23d38726e50344c340c4effa698afc4332cb",
+    "launcher-status.json": "1c474213e0c33d261cc7b7d0f2c6ce54490bc5fa12a90b962df40d271b1aaa56",
+    "result.json": "0057bdb8fd2d311a73e9b365ecaf3db57c05bb8d8c68d1fc0b9405d7e27a2445",
+    "started.json": "8777346bc3fd0f5bda03c4226976d3b0472b51a930fa4cf6768e00859d4569aa"
+  },
+  "new_run_files_sha256": {
+    "claim.json": "9d9d49e1f1b3a0a4f3d0721a476a53e2291f4da66b866fbe05e058d41a7e9117",
+    "started.json": "9b122f0b9d6d8db98ed35a0d555d8345440e82ea9beba74e9ffb5a13ea26721e",
+    "result.json": "4a9c20a86af290b21f79b2d33f7f6ba6ce7518de2689d5a3f7afb050f2bb0725",
+    "launcher-status.json": "84b8f19fed024cb85e28b08f8bd401fe1a07e3dadc3310b39594e4cd4a5ebab3"
+  },
+  "strict_success_rejects": true,
+  "automatic_retry": false,
+  "old_SR_cause": "NOT_ESTABLISHED",
+  "clock_offset": "NOT_MEASURED",
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_SDK_READ_DIAGNOSTIC_RESULT_20261207.txt": "1dfa6094ee3ec5e9667fa47788b83708b98783c4f9745fe3212ce258b2ef6feb",
+    "docs/m3/PROGRESS_M3_SDK_READ_DIAGNOSTIC_RESULTS_20261207.json": "654930211927f9c4c2ab3213c0f354e31cce963a85e40d2526fb0faf2be7e6b9",
+    "docs/m3/PROGRESS_M3_SDK_READ_DIAGNOSTIC_RUNNER_20261207.json": "683606fe72eb30e822d7484b9cb00384bae6837f6d393cbc50e9358125460425",
+    "docs/m3/PROGRESS_M3_SDK_READ_DIAGNOSTIC_START_20261207.json": "796e1ca9d7de9a55a9ce1c4b054e93f72901df0c1f598df0bc70c203fbae87d3",
+    "docs/STATUS.md": "13050ded3fb2ebda045c475fee1fdc23fc50ddfadd28f39c200f7697fad9548d",
+    "docs/PLAN.md": "6d064d837d80623a71b3c1e10934debf755df2e40a9102195ece569b30f5a286",
+    "docs/DECISIONS.md": "a655770da65e2fc95c4949e37391a4c2c5fdc0d4da6e9a78265cb405a7c06437",
+    "docs/AI_PROJECT_BOARD.json": "d2ad9d697c216a8960dc3bf2aff28515c57a75a2f8ea3bd5deebd36da3c4e64d"
+  },
+  "evidence_sha256": {
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/project-result.json": "924f5ab51eeb5a154a942e9fcb60130bf17e0de81dd2592a1ba2d76132ecbeda",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/sql-result.json": "62794416285dae865317ea7f17defc2644afc55d332ec7f1f3da4ac91cd82fc0",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/preflight.json": "bef13ae20bddb76ca36aa445a239e68eb05cd8ffc4f8833e94b4e7b1064be71b",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/wrapper-before-start.json": "af76db02f63420575f6bc52d2d37ab1099ed868864835e99583de4f5954be02a",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/activation.json": "a2e4827c5e53da92c76a698eff9014f3ecf979d8a9017fe6b2f34060ebea844b",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/terminal-launch.json": "5df92f8c3f1d8098a96e9e21707ff62b4c68f64f60d9ef91a7ba1d5c632f4a3a",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/start-sdk-diagnostic.ps1": "848f2581a282a15a4f05fc68d12614c97f5fb53a3ba4673791361fdcbf90e9b3",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/start.receipt.json": "6009e5a90af7e4f7cfecad4313381261661f4d9435b80d6ee191bf67d745cdd8",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/postflight-assessment.json": "4b19ed265f850330544cc4ec68ddf1990f56c149f54f8c7b510af349edafc87f",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/postflight/project-result.json": "924f5ab51eeb5a154a942e9fcb60130bf17e0de81dd2592a1ba2d76132ecbeda",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/postflight/sql-result.json": "9e0a9cc363b3597dfcba6db343bfd667525d988a89fb7ae9e8b978c070d00664",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-diagnostic-start-1796629227126/postflight/postflight.json": "6343bd9db07e519a4399295a1b5e21cb97160bc0cb604be03f5405b0a3dcb7bc",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-sdk-read-diagnostic-live/14e530f5-6151-4982-979e-0ca895a08b65/claim.json": "9d9d49e1f1b3a0a4f3d0721a476a53e2291f4da66b866fbe05e058d41a7e9117",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-sdk-read-diagnostic-live/14e530f5-6151-4982-979e-0ca895a08b65/started.json": "9b122f0b9d6d8db98ed35a0d555d8345440e82ea9beba74e9ffb5a13ea26721e",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-sdk-read-diagnostic-live/14e530f5-6151-4982-979e-0ca895a08b65/result.json": "4a9c20a86af290b21f79b2d33f7f6ba6ce7518de2689d5a3f7afb050f2bb0725",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-sdk-read-diagnostic-live/14e530f5-6151-4982-979e-0ca895a08b65/launcher-status.json": "84b8f19fed024cb85e28b08f8bd401fe1a07e3dadc3310b39594e4cd4a5ebab3"
+  },
+  "receipt_self_excluded": true
+}

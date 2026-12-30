@@ -1,0 +1,52 @@
+NOURA M3 — CONFIRMATION UI CUI-F1/P2 REREVIEW — 10/12/2026
+Verdict: BOUNDED FIX PASS; mounted in Page with write gate CLOSED.
+Not M3/AC-P/S/native/hosted acceptance. No new live execution authority.
+
+Reviewer scope
+Codex did not author/change the delivered widget or its tests. Codex authored
+the underlying submission/controller and this integration; non-author UI review
+only, not independent review of the entire feature. No subagent/delegation.
+Original CHANGES_REQUIRED review, failed/canceled logs and pins remain unchanged.
+
+Identity verified BEFORE action
+progress_confirmation_section.dart:
+43eb07f6fd899626585468a7ffe8647633da395d1550d112ef579817f02dbb47
+progress_confirmation_section_test.dart:
+f7013150bef7c735187633d2c61e39954eb705ac6f980a143bbdd6d43425673b
+All3 fix outputs and10 referenced preflight/intermediate/final logs MATCH.
+Readonly26 fix pins had one expected historical Page transition already sealed
+by the photo-entry integration receipt. All other25 matched before this work;
+the2 editable entries were correctly replaced by the fix output hashes.
+No historical manifest was repinned, restored or bypassed. Fresh app baseline
+records Page and controller integration transitions separately with raw backups.
+
+Checks actually rerun
+17 confirmation tests PASS:14 Antigravity cases plus3 original read-only Codex
+regressions (confirmDuringReload, recoveryDuringReload, confirmThenNewForm).
+Exact new test/widget hashes verified. Subsequent combined focused checks include
+these17 and integration/SDK cases; full outcomes are in the matching app report.
+Author's older471 Progress PASS log was hash-verified, not claimed as a fresh run.
+
+Reviewed fix
+Form/draft changes clear obsolete ticket, warnings and status; user/form/session
+epochs distinguish a new unsaved form from the prior confirmed operation.
+Legitimate completion may perform its one own reload, but applied success needs
+current target/controller/submission, untouched action/form/session epochs,
+no busy operation/ticket/local preview or draft and current ready/empty owner
+snapshot. Reload/signout/rebind invalidates old busy ownership; stale finally
+cannot clear a newer ticket, warning acknowledgment or operation. Build suppresses
+success over an active draft as defense in depth. No proof parsing/business or
+SDK/persistence behavior moved into the UI. No issue requiring UI revision found
+in this bounded rereview; original fix outputs remain byte-identical.
+
+Mount
+ProgressPage now watches existing progressDraftSubmissionProvider and passes
+the same ProgressController/submission into ProgressConfirmationSection.
+Default production write gate denies before gateway/pending-store/SDK/context
+initialization. Mounted Page test proves zero SDK/native/pending-store reads
+through signout/A→B. This is closed-gate app wiring, not a real save operation.
+
+Limits
+No DEV/Auth/SQL/Storage/key/device/ADB call, no token/clock/TTL change, no gate
+opening or visual-fidelity claim. Tests use synthetic ports/fixtures only.
+M3 remains PARTIAL; real backend/Android persistence/privacy acceptance pending.

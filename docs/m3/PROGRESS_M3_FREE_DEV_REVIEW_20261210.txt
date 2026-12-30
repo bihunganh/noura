@@ -1,0 +1,110 @@
+NOURA M3 FREE CORE â€” RLS/RPC REVIEW + DISABLED DEV PACKAGE â€” 10/12/2026
+Status: READY_FOR_OWNER_REVIEW, NOT_AUTHORIZED_TO_EXECUTE.
+Author/operator self-review; not an independent security review.
+Current branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+15 tracked dirty/998 untracked observed before package docs; index empty. Preserve
+all existing work; no reset/stash/stage/commit/push. No D2 replay or old receipt edits.
+
+A. REVIEW CONCLUSIONS
+1. P2 CONFIRMED/FIXED â€” baseline admitted missing old gate singleton.
+Old guard only rejected EXISTS(enabled=true), so missing runtime row passed.
+New regression failed before patch (expected deny) in baseline-fail-before.log.
+Fix requires exactly one singleton=true/enabled=false row at admission and
+postguard for legacy runtime, plus exactly one closed new runtime at postguard.
+Regression proves rollback leaves original closed singleton and no new schema.
+No changes to old D2 runtime data, original SQL or receipt.
+2. Defense in depth ADDED â€” private schema USAGE cannot expose old hidden API.
+New predicate needs schema USAGE. Admission rejects pre-existing client-executable
+private routines or client table privileges, even if missing schema USAGE formerly
+hid them. A default-PUBLIC synthetic private function now blocks install atomically.
+This is a drift guard, not a claim that such exposure exists on DEV (not read).
+3. Trigger-support concern RESOLVED BY SPECIFIC OFFICIAL DOCS.
+General Storage-schema design warns against custom structural/data writes. The
+specific schema restrictions expressly PERMIT policies/triggers on storage.objects;
+Upload FAQ recommends triggers for completion and write prevention. Functions live
+in our private schema; no custom tables/functions inside storage, and no SQL file
+mutation. Do not remove publish fence based only on the general warning: RLS probe
+savepoint rollback before privileged catalog publish does not hold our lock.
+Actual hosted API context/role/trigger execution is still UNVERIFIED. Disabled
+migration installs no photo data and enables no runtime; activation/QA separate.
+4. Policy review: RESTRICTIVE AND guard is altered, not merely ALLOW OR added.
+New INSERT only trusted upload context + owned dispatched unsettled reservation;
+ready SELECT only authenticated get; pending SELECT only delete_many for remove;
+DELETE pending same owner; no UPDATE, upsert/sign/list/copy/move/S3 grants. Helper
+missing/unknown op false; revoked/anonymous sessions fail. No owner param trusted.
+5. Recovery: owner lock + real publish trigger + permanent tombstone fence; pending
+unknown writer never released by timeout or empty filtered list. Object absence
+lookup errors if RLS-masked. Scope is catalog/access withdrawal, NOT provider-byte
+wipe. SDK SHA/download verification and cancellation journal path unchanged here.
+6. ACL/source review: 4 metadata APIs authenticated-only; private predicate only
+client EXECUTE; no new table/client grants, no service_role privilege escalation.
+Other Storage policies/bucket administration and original API hashes unchanged
+under local pre/post comparisons. All previous app/P2/UI source unchanged this turn.
+
+B. EXACT NEW DEPLOY DELTA (ONLY AFTER OWNER APPROVAL)
+Body: supabase/proposals/progress_photo_sdk_free_delta.sql, one atomic BEGIN/COMMIT.
+New: private sdk_photo_runtime (false), sdk_photo_intents; 4 private routines;
+4 API RPCs; 2 object triggers; 3 narrow policies; alter 1 old restrictive object
+policy. Add private-schema USAGE + predicate EXECUTE only; API EXECUTE exactly4.
+Built-in migration tool may record only this new named migration in its own
+history. Never write storage.migrations, repair old history, reapply D2, alter
+bucket config, create bucket/object, enable runtime/gate or touch Auth rows.
+CLI absent: no invented timestamped migration file or CLI installation. Use
+scoped apply_migration tool for DDL, never execute_sql DDL fallback.
+Post-D2 actual baseline must be checked fresh; old stage0 is not admission proof.
+
+C. PROPOSED OPERATION BUDGET / FAILURE POLICY
+Connection exclusively supabase_noura_scoped; project wuhxwgbhioooibquvbrt/noura-dev.
+Normal5 calls, hard cap6: get_project, read-only SQL preflight, one apply_migration,
+read-only SQL postflight, get_project. At most one additional read-only catalog
+inspection on ambiguous apply/postflight. No Auth or Storage HTTP, no credentials
+prompt, no key reads, no fixture/object, no Android/device, no activation.
+Fresh project metadata <=5min; preflight-to-apply <=30s; M2 idle through postflight.
+Pin/hash drift/permissions/role/health/baseline mismatch stops before DDL. No
+permission escalation or old OAuth fallback. Tool availability is not a verified
+live connection nor proof of migration authority; role must pass fresh preflight.
+No automatic retry of apply. Claim consumed at dispatch intention, even if no ACK.
+Ambiguous -> at most one catalog recovery read, bounded postflight when schema
+present, then stop. Absence while a request may still execute is UNKNOWN, never
+proof of rollback. Catalog success + tool/history error is CONTROL_UNCONFIRMED,
+not a complete deploy. Do not repair/replay/cleanup automatically. Gate stays shut.
+Use existing journal/event pattern, new run folder/UUID only after approval. No new
+runner framework. Filesystem claim is operator audit, not an external MCP enforcer.
+
+D. LOCAL VALIDATION / LIMITS
+Final python tools/progress_runtime/test_photo_sdk_free_postgres.py:25PASS,
+0FAIL, log package-role-binding-final.log. Exact final source/query hashes in new manifest.
+PG17 disposable loopback synthetic auth/helper/catalog; no actual Storage API.
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-supabase-free-core/sql-1d89c4905e434b53a79362987dc9bda0
+preflight.json/postflight.json/results.json. Projections execute READ ONLY with
+row_security=off; fail rather than silently mask catalog. No secret bodies/paths
+or auth rows returned. Exact 8 routine body hashes/args/ACL and2trigger types are
+bound as local expected values; MD5 catalog fingerprints are comparison aids,
+not security signatures; artifact files are SHA256-bound.
+Compared unchanged bucket/admin/non-target policies/non-delta functions/counts;
+new tables2/intent0/runtime false/ACL4/client predicate only. Existing22 behavioral
+checks retained including concurrent final slot and publish-vs-tombstone;3 additions
+cover missing gate, hidden routine, read-only pre/post projection and ACL invariant.
+Earlier failures and old logs retained. Current changes are SQL/test/docs only;
+no repeat full Flutter/Web just to increase counts. Prior1697PASS/25SKIP/analyze/
+Web/Java evidence applies to unchanged app source and is not new hosted proof.
+No DEV/credentials/Auth/Storage/device calls. D2/H1 sources/pins/receipts unchanged.
+
+E. POSTFLIGHT SUCCESS AND REMAINING WORK
+Only structured successful apply + exact source/ACL/policy/trigger/count postflight
++ both runtimes false + healthy same project can become
+FREE_CORE_DISABLED_SCHEMA_VERIFIED. This is not Storage/Android acceptance.
+Exact API helper operation context, hosted trigger/SDK behavior, normalize codec,
+A/B/anon, late upload/delete/provider cleanup need separately approved activation/
+Auth/fixture/object/exact APK QA. UI copy task is with Antigravity; untouched here.
+No new host/cost, Linux/runtime installation or secrets architecture needed.
+Owner decision needed now: approve this bounded disabled migration scope and
+confirm M2 idle through postflight; or approve only the first2read steps. Neither
+approval implies activation, photo writes, Auth, device or new infrastructure.
+
+OFFICIAL EVIDENCE (public docs only, not live project observations):
+https://supabase.com/docs/guides/storage/uploads/faq
+https://supabase.com/changelog/34270-restricting-access-on-auth-storage-and-realtime-schemas-on-april-21-2025
+https://supabase.com/docs/guides/storage/schema/helper-functions
+https://supabase.com/docs/guides/storage/security/permissions
+https://supabase.com/docs/guides/storage/schema/design

@@ -11,6 +11,7 @@ import '../../../core/widgets/noura_inline_message.dart';
 import '../../../core/widgets/noura_mascot_stage.dart';
 import '../../../core/widgets/noura_scene_background.dart';
 import '../application/auth_controller.dart';
+import '../../../core/widgets/noura_wrap_text.dart';
 
 class OtpVerificationPage extends ConsumerStatefulWidget {
   const OtpVerificationPage({super.key});
@@ -49,8 +50,17 @@ class _OtpVerificationPageState extends ConsumerState<OtpVerificationPage> {
     final auth = ref.watch(authControllerProvider);
     final pageError = auth.errorFor(AuthTransientScope.otp, _operationOwner);
     final email = auth.session.pendingEmail ?? '';
+    final verified = auth.session.isSignedIn;
+    final busy = auth.isSubmitting || auth.isResending;
     return PopScope<void>(
+      // Keep the original root signup route after an invalid code or
+      // resend failure. Recovery and confirmed sessions have a different
+      // destination even when no previous route is on the stack.
+      canPop:
+          !busy &&
+          (context.canPop() || (!verified && !auth.session.recoveringEmail)),
       onPopInvokedWithResult: (didPop, result) {
+        if (busy) return;
         if (didPop) {
           _scheduleOtpDepartureCleanup();
         } else {
@@ -61,58 +71,52 @@ class _OtpVerificationPageState extends ConsumerState<OtpVerificationPage> {
         header: Align(
           alignment: Alignment.centerLeft,
           child: IconButton(
-            tooltip: 'Back to Sign Up',
-            onPressed: auth.isSubmitting ? null : _backToSignUp,
+            tooltip: verified
+                ? 'Quay lại kế hoạch'
+                : auth.session.recoveringEmail
+                ? 'Quay lại đăng nhập'
+                : 'Quay lại đăng ký',
+            onPressed: busy ? null : _goBack,
             icon: const Icon(Icons.arrow_back_rounded),
           ),
         ),
         mascotAsset: NouraMascotAssets.curious,
-        mascotLabel: 'NOURA helps you verify your email',
-        mascotHeight: 240,
-        compactMascotHeight: 140,
-        mascotMaxWidth: 320,
-        mascotPlacement: NouraMascotPlacement.fullBodyLeading,
-        mascotAlignment: const Alignment(-1, 0.35),
+        mascotLabel: 'NOURA giúp bạn xác nhận email',
         sceneVariant: NouraSceneVariant.auth,
-        backgroundAsset: NouraBackgroundAssets.otp,
-        cardOverlap: 52,
-        collapseMascotForKeyboard: true,
+        title: verified ? 'Đã xác nhận email' : 'Kiểm tra email',
+        subtitle: verified
+            ? 'Lưu kế hoạch để tiếp tục.'
+            : 'Nhập mã 6 số gửi đến ${_maskEmail(email)}.',
         cardKey: const Key('otp-content-card'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              'Check your email',
-              style: Theme.of(context).textTheme.displaySmall,
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text('Enter the six-digit code sent to ${_maskEmail(email)}.'),
-            const SizedBox(height: AppSpacing.md),
-            const _SecurityNote(),
-            const SizedBox(height: AppSpacing.lg),
-            TextField(
-              key: const Key('otp-code'),
-              controller: _otpController,
-              autofocus: true,
-              enabled: !auth.isSubmitting,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.done,
-              autofillHints: const [AutofillHints.oneTimeCode],
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(6),
-              ],
-              maxLength: 6,
-              textAlign: TextAlign.center,
-              style: Theme.of(
-                context,
-              ).textTheme.headlineMedium?.copyWith(letterSpacing: 12),
-              decoration: const InputDecoration(
-                labelText: 'Six-digit confirmation code',
-                counterText: '',
+            if (!verified)
+              TextField(
+                key: const Key('otp-code'),
+                controller: _otpController,
+                autofocus: true,
+                enabled: !busy,
+                keyboardType: TextInputType.number,
+                textInputAction: TextInputAction.done,
+                autofillHints: const [AutofillHints.oneTimeCode],
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(6),
+                ],
+                maxLength: 6,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  letterSpacing: MediaQuery.textScalerOf(context).scale(14) > 19
+                      ? 1
+                      : 5,
+                ),
+                decoration: const InputDecoration(
+                  labelText: 'Mã xác nhận',
+                  counterText: '',
+                ),
+                onSubmitted: (_) => _verify(),
               ),
-              onSubmitted: (_) => _verify(),
-            ),
             if (_localError != null || pageError != null) ...[
               const SizedBox(height: AppSpacing.sm),
               NouraInlineMessage(
@@ -123,27 +127,30 @@ class _OtpVerificationPageState extends ConsumerState<OtpVerificationPage> {
             ],
             const SizedBox(height: AppSpacing.lg),
             NouraPrimaryButton(
-              label: auth.persistenceFailed ? 'Retry saving plan' : 'Verify',
-              onPressed: auth.isSubmitting
+              label: verified ? 'Thử lưu lại kế hoạch' : 'Xác nhận',
+              onPressed: busy
                   ? null
-                  : auth.persistenceFailed
+                  : verified
                   ? _retryPersistence
                   : _verify,
               isLoading: auth.isSubmitting,
             ),
             const SizedBox(height: AppSpacing.sm),
-            TextButton(
-              onPressed: auth.isResending || auth.resendSecondsRemaining > 0
-                  ? null
-                  : _resend,
-              child: Text(
-                auth.resendSecondsRemaining > 0
-                    ? 'Resend code in ${auth.resendSecondsRemaining}s'
-                    : auth.isResending
-                    ? 'Sending…'
-                    : 'Resend code',
+            if (!verified)
+              TextButton(
+                onPressed: busy || auth.resendSecondsRemaining > 0
+                    ? null
+                    : _resend,
+                child: NouraWrapText(
+                  auth.resendSecondsRemaining > 0
+                      ? 'Gửi lại mã sau ${auth.resendSecondsRemaining} giây'
+                      : auth.isResending
+                      ? 'Đang gửi…'
+                      : 'Gửi lại mã',
+                ),
               ),
-            ),
+            const SizedBox(height: AppSpacing.lg),
+            if (!verified) const _SecurityNote(),
           ],
         ),
       ),
@@ -151,8 +158,12 @@ class _OtpVerificationPageState extends ConsumerState<OtpVerificationPage> {
   }
 
   Future<void> _verify() async {
+    final auth = ref.read(authControllerProvider);
+    if (auth.isSubmitting || auth.isResending || auth.session.isSignedIn) {
+      return;
+    }
     if (_otpController.text.length != 6) {
-      setState(() => _localError = 'Enter all six digits.');
+      setState(() => _localError = 'Hãy nhập đủ 6 chữ số.');
       return;
     }
     setState(() => _localError = null);
@@ -160,11 +171,10 @@ class _OtpVerificationPageState extends ConsumerState<OtpVerificationPage> {
         .read(authControllerProvider.notifier)
         .verifyOtp(_otpController.text, operationOwner: _operationOwner);
     if (!mounted) return;
-    if (success) {
-      _otpController.clear();
+    _otpController.clear();
+    if (success &&
+        ref.read(authControllerProvider).session.onboardingComplete) {
       context.goNamed(AppRoutes.todayName);
-    } else if (!ref.read(authControllerProvider).persistenceFailed) {
-      _otpController.clear();
     }
   }
 
@@ -181,14 +191,21 @@ class _OtpVerificationPageState extends ConsumerState<OtpVerificationPage> {
         .resendOtp(operationOwner: _operationOwner);
     if (mounted && sent) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('A new confirmation code was requested.')),
+        const SnackBar(content: NouraWrapText('Đã yêu cầu mã xác nhận mới.')),
       );
     }
   }
 
-  void _backToSignUp() {
-    context.goNamed(AppRoutes.signUpName);
+  void _goBack() {
+    final auth = ref.read(authControllerProvider);
+    if (auth.isSubmitting || auth.isResending) return;
+    final target = auth.session.isSignedIn
+        ? AppRoutes.planName
+        : auth.session.recoveringEmail
+        ? AppRoutes.signInName
+        : AppRoutes.signUpName;
     _leaveOtpFlow();
+    context.goNamed(target);
   }
 
   void _leaveOtpFlow() {
@@ -202,13 +219,13 @@ class _OtpVerificationPageState extends ConsumerState<OtpVerificationPage> {
 
   void _scheduleFallbackBack() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _backToSignUp();
+      if (mounted) _goBack();
     });
   }
 
   String _maskEmail(String email) {
     final parts = email.split('@');
-    if (parts.length != 2 || parts.first.isEmpty) return 'your email address';
+    if (parts.length != 2 || parts.first.isEmpty) return 'email của bạn';
     final local = parts.first;
     final visible = local.length == 1 ? local : local.substring(0, 1);
     return '$visible***@${parts.last}';
@@ -221,7 +238,7 @@ class _SecurityNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.secondaryContainer,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: BorderRadius.circular(AppRadii.control),
     ),
     child: Padding(
@@ -234,8 +251,8 @@ class _SecurityNote extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: Text(
-              'This code confirms that the email address belongs to you.',
+            child: NouraWrapText(
+              'Mã này giúp xác nhận bạn là chủ địa chỉ email.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),

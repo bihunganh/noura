@@ -1,0 +1,158 @@
+NOURA M2 — FINAL TECHNICAL REVIEW — 05/12/2026 Asia/Saigon
+VERDICT: PASS_BOUNDED_DOSSIER_REVIEW_ACCEPTANCE_PENDING.
+New P1/P2 findings: NONE in the reviewed source-bound completion dossier.
+M2: PARTIAL_PENDING_FINAL_GATES. Owner acceptance: NOT GRANTED.
+
+1. Phạm vi, tài liệu và giới hạn độc lập
+Đã đọc completion report/receipt/matrix đủ11criteria, final request, bridge
+re-review/fix và các report D2/D3/review bất biến có liên quan. Đây là review
+read-only về source binding, mức bằng chứng, runtime diagnostics và acceptance.
+Cùng thread này đã tham gia original bridge/D2/D3 và bridge re-review; không
+được gọi review hiện tại là blind hoặc third-party-independent. Nếu quy trình
+đòi reviewer hoàn toàn tách biệt, điều kiện đó vẫn chưa được đáp ứng bởi nhãn
+'final review' này. Không dispatch agent/chat/Antigravity hoặc giả quyền điều khiển.
+
+2. Hash gate — hoàn tất trước verdict
+Completion:8outputs +30candidate/reference +79external evidence entries =117,
+tất cả MATCH actual files. Matrix reference map khớp receipt.
+Bridge re-review nested18pins gồm2source/5inputs/10evidence/1report đều MATCH.
+3APK core4007/edge4007/product4008 khớp install receipt hashes đã giữ. Không build
+lại hoặc cài chúng để review. Hai4007 là harness;4008 là normal DEV entry khác.
+Không gọi current bridge đã rerun native: D3 pin bridge cũ, F1 pin source mới.
+Hash completion input receipt: d2c4ecd2c768875f15c385735ec34a3c19caa0339489e336ff689a1d1aac5dc9
+Các file/log/screenshot lịch sử giữ nguyên bytes trong lượt này.
+
+3. F1 và gate activation
+F1 CLOSED ở exact2hashes:
+native_bridge.py d271167e2881594ee797e49400463ff440af0f810ce340deecf8cdcfb9906315
+test_native_bridge.py 52298bf8165d74061fb37456f3e3f74da97dae1197743c286f920fa9fe0e5259
+Recursive case-insensitive field guard trước start/journal/result persistence;
+key-based guard không phải DLP cho arbitrary value/độ sâu vô hạn.
+3240probe và12positive writes thuộc lượt re-review trước, không phải lượt native
+mới ở final review. Python11 đã được chạy MỚI ở đây bằng synthetic env.
+Normal main() không truyền policy; default workoutWriteEnabledProvider=false.
+DEV entry mở UI gate cho Android debug/exact DEV URL/2UID/profile complete.
+Không suy UI allowlist là ACL backend A/B-only hoặc suy server DEV RPC bị tắt.
+Không có source change hay thao tác bật normal/production gate trong completion.
+
+4. Đánh giá11criteria — supported không đồng nghĩa owner acceptance
+1. AC-W1.core — SUPPORTED_HISTORICAL_NATIVE_4007
+   Native seed/cold results19/5;2bài,working/warmup,confirm/reopen. Product4008 smoke is local input/discard only.
+2. AC-W1.validation — SUPPORTED_MULTILAYER_WITH_DECLARED_GAPS
+   Local/domain/SQL plus D2 fractional reps/hard load cap and native blank-complete/partial-draft cases; not every native input combination.
+3. AC-W1.warnings — SUPPORTED_SELECTED_RUNTIME_AND_LOCAL_BOUNDARIES
+   D2 server tuples and native300.01kg/31reps/cancel; aggregate threshold native matrix remains incomplete.
+4. AC-W2.history — SUPPORTED_BOUNDED_HISTORY
+   D2/D3 full snapshot with bench filter; A/B scope. Final host-GPU image is loading, not final loaded-history proof.
+5. AC-W2.pr — SUPPORTED_MULTILAYER_WITH_ID_FIXTURE_GAP
+   Historical85x5/bodyweight20/left-right PR; fresh exact approved A bench85x6. Equal-label/different-ID runtime not measured.
+6. AC-W3.math — SUPPORTED_HISTORICAL_NATIVE_AND_FRESH_DATA
+   2265→2350→2150, immutable v1..v4; delete is one set. Fresh live core4working/2150 and A total9/4415.
+7. Q5.bounds — SUPPORTED_LOCAL_SQL_NATIVE_MATRIX_INCOMPLETE
+   365/retained-date/caps/warnings have local/SQL support; no claim all remote/native combinations were measured.
+8. AC-S1.workout — SUPPORTED_HISTORICAL_BOUNDED_RUNTIME
+   D2 signedJWT55 and separate anon13; native B writes. Fresh admin SELECT is not a new JWT/RLS acceptance test.
+9. AC-S2.pending — SUPPORTED_HISTORICAL_BOUNDED_NATIVE
+   Android SQLite,A-B-A,cold,replay-after-expiry. Response discarded by test decorator; unapplied-expiry/legacy/radio-outage matrix open.
+10. AC-S2.bridge — SUPPORTED_EXACT_SOURCE_F1_CLOSED
+   Exact2Python hashes match source-bound re-review; fresh11Python PASS; no new native claim and not arbitrary-value DLP.
+11. AC-E1.preservation — UNRESOLVED_INCIDENT_ACCEPTANCE_LIMITATION
+   Actual4003 uninstall remains recorded; checkpoint/APK recovery supported, private-byte parity not proven.
+
+Chi tiết mapping/status và phần chưa đo có ở criteria-assessment.json. Không có
+row nào được đổi sang full PASS để xóa native/Auth/legacy/visual coverage gaps.
+Q5 bounds và preservation vẫn được ghi ở đúng cấp local/SQL hoặc unresolved.
+
+5. Product4008 diagnosis và host-GPU smoke
+Đã đối chiếu screenshot đã lưu, không vận hành emulator trong lượt review.
+Software log nhận Google SwiftShader, app4008 ANR 'waited5015ms for KeyEvent';
+system/process ANR và stack có CPU/memory/IO pressure. Đó là failure đã xảy ra,
+không đủ để gán duy nhất cho product code hay renderer.
+Host-GPU log nhận Intel Iris Xe. hostgpu-discard-action.png xác nhận đúng80kg/8reps
+trước discard; hostgpu-discard-dialog.png là dialog bỏ local edits; ảnh after-discard
+là empty editor. last-anr-final ghi no ANR since boot. Set ở ảnh còn 'Chưa thực hiện'.
+Không biến smoke local này thành completed set, preview,save,replay hay PR test.
+Ảnh fields-filled/clean-input/valid-fields trước đó có8058/880/0/blank; đó không
+phải witness cuối. Đã giữ correction/IME records và không quy sai vị trí click
+thành lỗi sản phẩm. Tên screenshot không thay việc nhìn actual field values.
+Ảnh hostgpu-final-history đang loading, nên không xác nhận history đã load xong
+từ frame cuối. Giá trị data tổngA được xác minh riêng bằng SELECT ở mục7.
+
+RAM/renderer không được cô lập: host-GPU snapshot3266468KiB free (~3.1GiB);
+con số host0.9GB trước đó là observation của author, không được tái dựng trực
+tiếp từ pinned host-before sample trong gói. guest-memory.txt là memory guest,
+không dùng nó làm host metric; host snapshot sau software shutdown ở thời điểm
+khác cũng không thay phép đo host-before. Điều này không làm screenshot smoke
+thành sai, nhưng củng cố giới hạn: không root-cause proof, không universal fix.
+G3 vẫn mở; không có xác nhận save/replay mới trên product4008 hoặc benchmark ANR.
+
+6. Incident4003 — không đóng bằng hash/check PASS
+Historical Flutter listener sinh main-packagev1; downgrade fail rồi uninstall
+fallback đã gỡ4003. Dossier/review/native reports vẫn nói rõ vi phạm bảo toàn
+ở thời điểm đó; không có tuyên bố4003 được giữ xuyên D3.
+Checkpoint/binary recovery có evidence; private-byte equality trước/sau chưa
+được chứng minh. Backup sau incident không tạo được pre-state đã thiếu.
+Metadata before/after UI trong completion khớp4003/4008, nhưng không thay proof
+private bytes và không làm incident biến mất. Không mount/read backup, không
+đọc app-private data hoặc chạy lại restore/clear/uninstall để review.
+G2 giữ UNRESOLVED_ACCEPTANCE_LIMITATION, owner cần disposition riêng.
+
+7. Fresh read-only remote verification
+Project duy nhất noura-dev/wuhxwgbhioooibquvbrt.2SELECTs, không mutation/Auth.
+Time 2026-12-05T14:14:18.658069+00:00:
+5sessions/8entries/15sets/12previews/9receipts/2preferences/catalog4exercises+4bases;
+corev4, D2v2 — khớp completion SELECT14:05:21UTC.
+Chỉ2approved completed A fixtures:9working/4415.00,bench PR85x6.
+Exact live core4working/2150.00. Tự tính lại receipt v1..v4 bằng Decimal:
+5/2265.00 →5/2350.00 →4/2150.00 →4/2150.00.4snapshots khớp historical saved
+JSON; không đọc token/proof digest/auth.sessions/private account data.
+Đây là aggregates và exact approved fixture readback, không phải fresh signedJWT,
+RLS/session/native queue hoặc all-user-row-preservation acceptance.
+
+8. Final checks và preservation
+MỚI bởi reviewer: Python11PASS; focused activation/composition6PASS;
+117completion pins/18re-review pins/3APK hashes;398original-intake entries MATCH;
+517completion-baseline files được kiểm lại: chỉ đúng5planning/progress docs đã
+kê khai thay đổi, không product/source/historical evidence drift.
+523preexisting files được snapshot trước lượt review và kiểm lại unchanged.
+Hai repo HEAD/branch/semantic index (-v flags)/staged0 khớp pin của receipt.
+Author's fresh final checks: format214files/0change,analyze0issues,
+Flutter893PASS/2runtime opt-in SKIP,Web/Python11exit0 — logs đã hash/read.
+17SQL-wire fixture cases là local fixtures; không gọi là140PG hoặc JWT runtime.
+Lượt này không rerun full Flutter/Web/PG/APK/native; không nhận author checks
+là reviewer rerun. Update-available/Web font warning không thành toolchain upgrade.
+Không sửa STATUS/DECISIONS/PLAN/AC/board/code/SQL/SDK, không Git mutation hoặc
+real credential extraction/remote writes/cleanup. Chỉ tạo report/receipt mới
+và external reviewer evidence. Không ADB inventory/boot/launch/install/clear.
+
+9. Findings và các quyết định còn cần owner
+Không có P1/P2 source/dossier finding mới với reproduction yêu cầu sửa trước
+kết luận bounded này. ANR failure, incident P1 lịch sử và unmeasured cases không
+bị đổi thành PASS. Giới hạn host0.9GB measurement provenance ở mục5 giữ rõ.
+
+Owner decisions (không được cấp thay trong review):
+G2 — ghi nhận disposition/risk của checkpoint recovery và việc thiếu private-byte
+proof. Chấp nhận một boundary DEV có giới hạn không biến equality thành proven.
+G3 — chốt supported runtime configuration và kế hoạch/tiêu chí ổn định đủ cho
+scope muốn nhận; nếu cần causal fix phải kiểm soát RAM/renderer và lặp đo riêng.
+Không dùng một smoke pass để tự đóng unresolved ANR root cause.
+Coverage — quyết định rõ ca nào phải đo tiếp trước nghiệm thu, ca nào thuộc
+boundary được công bố; không im lặng waiver mandatory criteria hay gắn nhãn
+PASS cho Auth timebox/inactivity/single-session,all native boundaries,unapplied
+expiry,legacy-v1,full outage/malformed,equal-label runtime và reference visual.
+Scope — proposed Android DEV/noura-dev/dev4/Pixel_7/.workoutdev4008/approvedA/B
+vẫn là đề xuất cần owner xác nhận. Không production/Web write/normal4003 gate.
+Independent review — nếu vẫn yêu cầu separate/third-party reviewer thì chuyển
+gói thủ công sang phiên không có authorship; same-thread report không tự đáp ứng.
+Giữ đủ Nutrition,Workout,Progress,AI,Progress Review và các milestone sau.
+Không cấp acceptance M2, quyền cleanup/data reset, resend UUID/key hoặc rollout.
+
+10. Kết luận
+Hồ sơ nhất quán ở mức evidence được công bố; F1 closure và phân tầng4007/4008,
+ANR/no-ANR smoke,incident/coverage boundaries được giữ. PASS bounded về technical
+dossier; M2 vẫn PARTIAL_PENDING_FINAL_GATES, chưa có owner acceptance.
+Không cần sửa source chỉ để làm finding mới biến mất vì không có finding mới;
+các quyết định G2/G3/coverage/scope phải được xử lý trên hồ sơ cụ thể này.
+
+Evidence: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261205-m2-final-review
+Receipt: WORKOUT_M2_FINAL_REVIEW_20261205.receipt.json

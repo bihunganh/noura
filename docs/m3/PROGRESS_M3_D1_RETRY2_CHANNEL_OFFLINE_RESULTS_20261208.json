@@ -1,0 +1,263 @@
+{
+  "Auth": 0,
+  "DEV_calls": 0,
+  "Flutter_checks": [
+    {
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "name": "test"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "web"
+    }
+  ],
+  "Flutter_checks_status": "PASS",
+  "Flutter_passed": 1405,
+  "Flutter_skipped": 25,
+  "M3": "PARTIAL",
+  "SQL_apply": 0,
+  "Storage_calls": 0,
+  "actual_close_unconfirmed_historical_result_unchanged": true,
+  "assessment": {
+    "DEV_calls": 0,
+    "RPC_timeout_modified": false,
+    "checks_before_TLS": 3,
+    "controller_RPC_seconds": 30.089753799984464,
+    "historical_live_cause_exclusivity_proven": false,
+    "live_key_validity_proven": false,
+    "provider_connection_attempted": false,
+    "real_source_validation_seconds": 53.33870529997512,
+    "runtime_gate": false,
+    "sleep_or_clock_injection_used": false,
+    "verdict": "REPRODUCED_NESTED_SOURCE_VALIDATION_EXCEEDS_RPC_WAIT"
+  },
+  "clock_TTL_modified": false,
+  "date": "2026-12-08",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261208-m3-d1v05-retry2-channel-offline-v01",
+  "external_evidence_files": 100,
+  "fast_baseline": {
+    "Auth": 0,
+    "DEV_calls": 0,
+    "HTTP_status_from_fake_connection": 200,
+    "SQL_apply": 0,
+    "Storage_calls": 0,
+    "case": "fast",
+    "cases": [
+      "fast",
+      "real-source",
+      "validator-refusal"
+    ],
+    "close_ack": true,
+    "controller_RPC_wall_seconds": 0.40857870000763796,
+    "controller_result": "ACCEPTED",
+    "fake_TLS_constructors": 1,
+    "frozen_RPC_receive_timeout_seconds": 30,
+    "frozen_timeouts_modified": false,
+    "historical_files_writable": false,
+    "http_evaluation": "ACCEPTED",
+    "https_send_intent": true,
+    "kind": "D1_RETRY2_CHANNEL_DIAGNOSTIC_OFFLINE_V01",
+    "mode": "SYNTHETIC_OFFLINE_ONLY",
+    "mutations_reserved": false,
+    "production_files_changed": false,
+    "real_keys": false,
+    "rejection_preserved": false,
+    "runtime_gate": false,
+    "source_checks_in_worker": [
+      {
+        "call": 1,
+        "caller": "require_binding",
+        "event": "SOURCE_START"
+      },
+      {
+        "call": 1,
+        "event": "SOURCE_END",
+        "seconds": 2.900022082030773e-06
+      },
+      {
+        "call": 2,
+        "caller": "dispatch",
+        "event": "SOURCE_START"
+      },
+      {
+        "call": 2,
+        "event": "SOURCE_END",
+        "seconds": 1.700012944638729e-06
+      },
+      {
+        "call": 3,
+        "caller": "require_binding",
+        "event": "SOURCE_START"
+      },
+      {
+        "call": 3,
+        "event": "SOURCE_END",
+        "seconds": 1.300009898841381e-06
+      },
+      {
+        "event": "FAKE_TLS_FACTORY"
+      },
+      {
+        "call": 4,
+        "caller": "require_binding",
+        "event": "SOURCE_START"
+      },
+      {
+        "call": 4,
+        "event": "SOURCE_END",
+        "seconds": 1.0999792721122503e-06
+      },
+      {
+        "event": "WORKER_RETURNED"
+      }
+    ],
+    "synthetic_child_exit_observed": true,
+    "synthetic_child_terminated": false,
+    "synthetic_key_canary_absent_from_JSON": true,
+    "valid_HTTP_outcome": true
+  },
+  "fixture_objects_written_to_DEV": 0,
+  "format_changed": 0,
+  "format_files": 290,
+  "frozen_RPC_timeout_modified": false,
+  "frozen_input_id": "707bf420-0fa0-4aed-bbfd-eb5fb4d91804",
+  "frozen_private_input_tests_passed": 31,
+  "frozen_run_id": "f5454d47-bdcf-4cb6-80d7-42f7f119deb4",
+  "historical_cause_exclusivity_proven": false,
+  "historical_pins": 811,
+  "kind": "NOURA_D1_RETRY2_CHANNEL_OFFLINE_DIAGNOSTIC_V01_RESULT",
+  "new_live_authorization": false,
+  "new_unit_tests_passed": 6,
+  "operational_runner_modified": false,
+  "preservation_review": {
+    "DEV_calls": 0,
+    "check_wall_seconds": 12.330480000004172,
+    "external_evidence_match": 100,
+    "frozen_check_package": "PASS",
+    "only_existing_files_modified": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md"
+    ],
+    "real_keys": false,
+    "runtime_gate": false,
+    "source_pins_match": 811
+  },
+  "real_key_entry": false,
+  "real_source_case": {
+    "Auth": 0,
+    "DEV_calls": 0,
+    "SQL_apply": 0,
+    "Storage_calls": 0,
+    "case": "real-source",
+    "cases": [
+      "fast",
+      "real-source",
+      "validator-refusal"
+    ],
+    "close_ack": true,
+    "controller_RPC_wall_seconds": 30.089753799984464,
+    "controller_result": "CHANNEL_REJECTED",
+    "fake_TLS_constructors": 0,
+    "frozen_RPC_receive_timeout_seconds": 30,
+    "frozen_timeouts_modified": false,
+    "historical_files_writable": false,
+    "http_evaluation": "CHANNEL_MISSING_OR_INVALID",
+    "https_send_intent": false,
+    "kind": "D1_RETRY2_CHANNEL_DIAGNOSTIC_OFFLINE_V01",
+    "mode": "SYNTHETIC_OFFLINE_ONLY",
+    "mutations_reserved": false,
+    "production_files_changed": false,
+    "real_keys": false,
+    "rejection_preserved": true,
+    "runtime_gate": false,
+    "source_checks_in_worker": [
+      {
+        "call": 1,
+        "caller": "require_binding",
+        "event": "SOURCE_START"
+      },
+      {
+        "call": 1,
+        "event": "SOURCE_END",
+        "seconds": 23.33970969999791
+      },
+      {
+        "call": 2,
+        "caller": "dispatch",
+        "event": "SOURCE_START"
+      },
+      {
+        "call": 2,
+        "event": "SOURCE_END",
+        "seconds": 16.751711699995212
+      },
+      {
+        "call": 3,
+        "caller": "require_binding",
+        "event": "SOURCE_START"
+      },
+      {
+        "call": 3,
+        "event": "SOURCE_END",
+        "seconds": 13.247283899981994
+      },
+      {
+        "event": "WORKER_RETURNED"
+      }
+    ],
+    "synthetic_child_exit_observed": true,
+    "synthetic_child_terminated": false,
+    "synthetic_key_canary_absent_from_JSON": true,
+    "valid_HTTP_outcome": false
+  },
+  "repair_implemented": false,
+  "repair_status": "PROPOSAL_ONLY",
+  "runtime_gate": false,
+  "source_check_profile": {
+    "resolve_calls": 29338,
+    "wall_seconds": 14.216221800015774
+  },
+  "status": "REPRODUCED_SOURCE_VALIDATION_RPC_TIMEOUT_OFFLINE"
+}

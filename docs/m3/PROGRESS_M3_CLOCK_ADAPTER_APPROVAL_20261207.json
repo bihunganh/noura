@@ -1,0 +1,13 @@
+{
+  "purpose": "OWNER_OFFLINE_CLOCK_SCOPE_ADAPTER_FIX_REVIEW",
+  "date": "2026-12-07",
+  "owner_statement": "Ok tiếp tục sửa adapter CRLF/LF và kiểm tra, review offline. Giữ nguyên bằng chứng và claim đã tiêu thụ, gate Flutter đóng; chưa đo DEV hay chạy Auth lại, không chỉnh clock/TTL, ghi fixture hoặc tạo Storage.",
+  "offline_fix_review_approved": true,
+  "measurement_start_approved": false,
+  "App_Auth_allowed": false,
+  "DEV_measurement_allowed": false,
+  "clock_JWT_TTL_changes_allowed": false,
+  "fixture_Storage_device_operations_allowed": false,
+  "Flutter_write_gate": false,
+  "consumed_clock_capsule_sha256": "9594fa455b97b600cb13d2bf15840dcff5673698f547f6a95ad25c5f21d04c88"
+}

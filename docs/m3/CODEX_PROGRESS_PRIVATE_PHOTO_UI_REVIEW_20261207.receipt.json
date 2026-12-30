@@ -1,0 +1,88 @@
+{
+  "kind": "CODEX_M3_PRIVATE_PHOTO_UI_REVIEW_RECEIPT",
+  "verdict": "NEEDS_FIX_F1_P2",
+  "M3": "PARTIAL",
+  "integrated": false,
+  "Flutter_write_gate": false,
+  "original_readonly_pins_matched": 55,
+  "returned_files_hashes_match": true,
+  "returned_logs_hashes_match": true,
+  "Codex_modified_Antigravity_files": false,
+  "input_file_sha256": {
+    "lib/features/progress/presentation/widgets/progress_private_photo_panel.dart": "2cb9efcb48a2730ad582d1cf6a45b59a3bdef9b203b3cc50352ec3db58b7ab66",
+    "test/features/progress/progress_private_photo_panel_test.dart": "ff8020c929be8808875f6f4dce21906b670858a18012dbec9ac0b8e6fa8af3ea",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_REPORT_20261207.txt": "64afa71fb5823405a44afe049572d82d8ac0c2313006659862cd66c633d82bf2",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_REPORT_20261207.receipt.json": "066df8590f6afb40d0b45f270eada1583c0af03d8e5f4c9e11d16520cb3ebae5"
+  },
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 4.72,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "analyze",
+      "exit_code": 0,
+      "seconds": 14.843,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "review-regressions",
+      "exit_code": 1,
+      "seconds": 10.889,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "antigravity-tests",
+      "exit_code": 0,
+      "seconds": 19.566,
+      "Auth_DEV_optins": false
+    }
+  ],
+  "progress_group": {
+    "check": "full-progress-group",
+    "exit_code": 1,
+    "seconds": 100.597,
+    "Auth_DEV_optins": false,
+    "passed": 318,
+    "failed": 3,
+    "skipped": 0
+  },
+  "full_app": {
+    "check": "flutter-all",
+    "exit_code": 1,
+    "seconds": 419.675,
+    "Auth_DEV_optins": false,
+    "passed": 1315,
+    "failed": 3,
+    "skipped": 24
+  },
+  "web": {
+    "check": "web",
+    "exit_code": 0,
+    "seconds": 73.305,
+    "Auth_DEV_optins": false
+  },
+  "live_Auth_DEV_Progress_fixture_Storage_device_operations": 0,
+  "outputs_sha256": {
+    "test/features/progress/progress_private_photo_panel_review_test.dart": "decc7a8c0f0c8c294b1c61eda2cbb21419626f27ab4db2401ea5eed6bdb212e5",
+    "docs/m3/CODEX_PROGRESS_PRIVATE_PHOTO_UI_REVIEW_20261207.txt": "2cf45411d99ba069232bf84a6f8da5cbf6ee79fbe1861028820141a4a88c4a95",
+    "docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_FIX_TASK_20261207.txt": "4ce3e8f36201ca68a4e13d48ea1b7bc403043148d665d860357a26ec7bfabd5a",
+    "docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_FIX_SOURCE_PINS_20261207.json": "5b3f35ee937f86a297e8a20aefd8a4ec1bc7405ac9acd6393c3959ed1c144596"
+  },
+  "log_sha256": {
+    "analyze.log": "8b5fc11d0d1df3aebbf0fb3ac079dd94fd77253d2a8eae0bb4ecfe9e7ae3f2cf",
+    "antigravity-tests.log": "6c54349e3ffa23e819c9c8d9b37cfd0e0e462456a3af2dee372822a98ce0dc35",
+    "flutter-all.log": "6f6c53075353249e2e0886879228b54fa75b93dbfe4f11078438d0f7e0852279",
+    "format.log": "50807430b4f22368a99c0fadcec1904eecfc56e71fa1a56f1a88afe6bddf9d3d",
+    "progress-group.log": "6acbe7f5cad7e800c8c5204de29dff20c884746b8b4c83ba2a5ebe2a125f6de5",
+    "review-regressions.log": "34f836b7b9efc9b2f25a43d73c8cd3a4215379d7e2215efb86bd3be2ce131909",
+    "web.log": "12169ffdf1b38c8723651cc264af5c27ce1f217a4d4e7288715c31e8fe184303"
+  },
+  "limits": [
+    "synthetic offline UI only",
+    "metadata overlay demonstrated, not image-byte or backend authorization bypass",
+    "M3 not accepted"
+  ]
+}

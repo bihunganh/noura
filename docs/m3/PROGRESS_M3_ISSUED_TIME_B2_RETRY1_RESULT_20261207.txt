@@ -1,0 +1,55 @@
+NOURA M3 B2 RETRY1 — SANITIZED RESULT AND ADMIN POSTFLIGHT — 2026-12-07
+Verdict: REVIEWED_CONTEXT_ONLY_EXACT34_POSTFLIGHT / M3 PARTIAL.
+Run005a1fb0-74ef-4fe5-825f-0e04db0732d4 consumed. DO NOT RERUN/REOPEN.
+
+Owner approved this new manifest, M2 idle, eight new calls/nine aggregate and
+A-session impact. Verified original repo feat/ai-workflow-v2, HEAD baa327...
+empty index;341source/126prior external/4tool hashes match before/after.
+Original B2 root/packet/start and every inherited consumed source/evidence kept.
+Prepared RETRY1 packet snapshot and activation are preserved outside Git;
+preparation receipt binds that snapshot, not the later active packet.
+
+Actual bounded schedule:8 NEW calls, no automatic retry
+PROJECT_PRE healthy noura-dev; exact34_PRE, A alias/UID true; A login200;
+A getUser200; ordinary SupabaseProgressGateway context200 accepted;
+verified own-A local logout204; exact34_POST; PROJECT_POST healthy DEV.
+All4 App responses complete and binding VERIFIED; unresolved_call=false.
+Launcher child_exit0, stage COMPLETE, reason NONE. Local logout204 confirms
+request acceptance, not proof of JWT revocation. B had0App/Auth requests.
+Four admin connector calls used exact reserved query/actions and were written
+exclusively, flushed/read back/hashed and independently checked before accept.
+No Node reset or local-write failure during actual reply handling.
+Previous original B2 project read1 plus this attempt8 = aggregate9.
+
+Timing assessment from this one genuine SDK context
+Quality available, own scope current before/after, hook bound, SDK clock calls1.
+issued-minus-observer=-50016us; issued-minus-SDK=-77672us;
+SDK-minus-observer=27656us; TTL299112297us, remaining-at-SDK299034625us.
+Classification NONFUTURE_ON_CAPTURED_SDK_VALUE, SDK_outcome=accepted.
+No change to device/server clock, JWT/TTL, freshness windows or SDK predicates.
+This capture does not establish the historical cause, eliminate future skew,
+or make the previous failed SR/diagnostics successful. No absolute SDK clock
+timestamps, raw context/nonce/body/hash, credentials or tokens were persisted.
+
+Admin postflight
+Fresh server observation after preflight; exact retained34 Progress rows,
+original previews/receipts/versions/preferences and namespace stable fields
+unchanged; A alias binding true before/after; schema/ACL/history/account oracle
+passes. Photos0/buckets0. No Progress fixture, preview/execute/pending-store,
+clock/preference/settings, Storage or device action in this attempt.
+Protected finalizer validates claim/run/packet/PID, real result kind, exact trace,
+launcher status and ordered fresh pre/post; assessment persisted successfully.
+
+Evidence root
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-issued-time-b2-retry1-live/005a1fb0-74ef-4fe5-825f-0e04db0732d4
+Activation/host probe root
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-b2-retry1-start-v1
+Assessment hash, result/pre/post/launcher hashes and all root-file hashes are in
+the adjacent result receipt. Keep consumed roots and keys immutable.
+
+Limits and next step
+Context A-only is now measured successfully. This is not SR18 snapshot/lookup
+A/B coverage, integrated product saves/private photos, native durability or M3
+acceptance. Gate Flutter remains false. Prepare a separate reviewed SR read-only
+continuation/new identity with retained34 oracle; do not rerun the old SR claim.
+Any next Auth/DEV execution still needs its concrete new scope approval.

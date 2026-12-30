@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "status": "ACCEPTED",
+  "task_id": "NOURA-ENV-PREFLIGHT-20261128",
+  "task_hash": "0aa157b282785af7c9ea373929e712dbb7b0e482e8f5b0bd849eccf671b9d364",
+  "baseline": {
+    "branch": "feat/ai-workflow-v2",
+    "head": "57056483fe5eef11717da321f5d16ac503cafda1",
+    "status": "",
+    "index_digest": "caf8b0a205f36a61b2c102792343a5f888829703a079d9d3896a23636492316d",
+    "index_tracking_safe": true
+  },
+  "mode": "Implement",
+  "validation_profile": "trusted_local",
+  "round_timeout_seconds": 1800,
+  "run_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\runs\\20261128-115056-e15e940313",
+  "rounds": [
+    {
+      "round": 1,
+      "developer": {
+        "thread_id": "01a221fe-85b4-7362-b72b-da353c46f47c",
+        "report": {
+          "task_id": "NOURA-ENV-PREFLIGHT-20261128",
+          "role": "developer",
+          "status": "READY_FOR_CHECKS",
+          "summary": "Đề xuất tạo một tài liệu tiếng Việt về tiền kiểm Android và backend theo chế độ chỉ đọc. Host chưa áp dụng đề xuất hoặc chạy `git diff --check HEAD` trên kết quả.",
+          "findings": [
+            "Hai tài liệu backend ghi trạng thái triển khai trái nhau. SQL 4B2b và SQLite cũng dùng cơ sở dinh dưỡng khác nhau khi sửa gram.",
+            "Ngoài phạm vi tài liệu, nghiệm thu Android hiện tại, đối chiếu schema đang chạy và mức sẵn sàng phát hành catalog vẫn còn mở.",
+            "Đề xuất chọn lát cắt đọc Today/Diary để kiểm chứng tích hợp trước khi đưa thao tác ghi vào app chính."
+          ],
+          "edits": [
+            {
+              "path": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md",
+              "before_sha256": "MISSING",
+              "content": "# Tiền kiểm Android và backend ngày 28/11/2026\n\n## Căn cứ và giới hạn\n\n- **Mã nguồn ở `57056483fe5eef11717da321f5d16ac503cafda1`.** App chính khởi tạo Supabase và gateway onboarding. Router bảo vệ các tuyến Today, Diary, Add, Progress và Profile bằng trạng thái phiên, nhưng các màn tương ứng vẫn là placeholder. [Entrypoint](../lib/main.dart) · [Router](../lib/app/router/app_router.dart)\n- **Pilot debug offline.** Entrypoint riêng chặn chế độ ngoài debug và chọn app thử nghiệm riêng trên Android. Báo cáo hiện trạng ghi nhận catalog debug 40 món và một hồ sơ SQLite offline. Nhánh ngoài Android dùng sáu fixture trong bộ nhớ. Danh tính SQLite do host cấp cho pilot. [Entrypoint debug](../lib/main_food_dev.dart) · [Repository SQLite](../lib/features/food_logging/data/sqlite_diary_repository.dart) · [Hiện trạng](ai/CURRENT_STATE.md#product-facts)\n- **Bằng chứng lịch sử.** Pilot B ban đầu có bằng chứng khởi động lại. Hash APK và ảnh cũ gắn với `e59e30f` và chỉ có giá trị cho bản đó. Bản sửa picker có kiểm thử widget, nhưng báo cáo ghi Android native và khởi động lại thủ công chưa chạy. Pilot mới nhất còn chờ nghiệm thu thiết bị. [Báo cáo sửa ngày](FOOD_LOGGING_ANDROID_B_DATE_CORRECTION.md#evidence-limits-and-next-gates) · [Hiện trạng](ai/CURRENT_STATE.md#product-facts)\n- **Kiểm kê chỉ đọc của quản lý ngày 28/11.** SDK cấu hình tại `C:/Android/Sdk`. Hai AVD đăng ký là `Pixel_7` và `Noura_B_Smoke_20261030`. Thiết bị online 0, emulator online 0. Kiểm kê không khởi động AVD và không đổi dữ liệu. Repo ghi nhận một lần kiểm kê riêng ngày 25/11. [Ghi nhận 25/11](ai/CURRENT_STATE.md#resume-evidence--2026-11-28)\n- **Thông tin từ chủ dự án.** Chủ dự án cho biết Supabase đang chạy và dùng emulator để kiểm thử Android. Project thực tế của bản chạy, schema hiện hành, dữ liệu catalog nhìn thấy qua quyền client và khả năng dùng AVD an toàn đều chưa xác minh. Kết quả nghiệm thu workflow v2 có phạm vi riêng. [Phạm vi đã duyệt](THESIS_SCOPE_V2.md) · [Kết quả workflow](ai/CURRENT_STATE.md#settled-workflow-result--2026-11-28)\n\n## Hai điểm hợp đồng cần đối chiếu\n\n1. README Supabase ghi 4B1 `20260822000200` và 4B2a `20260823000100` chưa áp dụng, chưa kiểm chứng runtime, catalog còn trống. BACKEND_SCHEMA ghi hai mốc đã áp dụng và kiểm chứng, đồng thời ghi bản sửa `PT409` `20260830000100` và 4B2b `20260901000100` đã được xác minh. Cần bằng chứng gắn đúng project để xác định trạng thái hiện tại. [README Supabase](../supabase/README.md) · [Thứ tự migration](BACKEND_SCHEMA.md#migration-order)\n2. `update_food_log_entry` trong SQL 4B2b đọc lại món/phần ăn đủ điều kiện từ nguồn hiện tại, kể cả khi giữ ID và chỉ sửa gram. Hàm có thể cập nhật snapshot nguồn và giá trị trên 100 g, tính lại kcal và macro đến bốn chữ số thập phân, hoặc trả `P0002` nếu nguồn không còn khả dụng. SQLite buộc giữ nguyên snapshot món và `createdAt` khi cập nhật. Báo cáo sửa ngày ghi chỉnh gram theo cơ sở đã lưu. Cửa sổ ghi cũng khác nhau, với SQL dùng UTC −366/+1 và pilot dùng hôm nay đến 365 ngày trước theo ngày địa phương. Cả hai hợp đồng cho phép giữ ngày cũ khi sửa theo điều kiện tương ứng. Ghi nhận sai khác để xét riêng trước khi tích hợp ghi. [SQL 4B2b](../supabase/migrations/20260901000100_create_food_log_mutation_rpcs.sql) · [SQLite](../lib/features/food_logging/data/sqlite_diary_repository.dart) · [Hành vi pilot](FOOD_LOGGING_ANDROID_B_DATE_CORRECTION.md#resulting-ui-behavior)\n\n## Tiền kiểm theo thứ tự\n\nChỉ thu metadata và bằng chứng đã che định danh khi có quyền đọc. Ghi thời điểm, người cung cấp, đích và phiên bản cho từng mục. Giữ nguyên AVD, app, SQLite, dữ liệu backend và catalog. Tiền kiểm không bao gồm boot AVD, cài/cài lại hoặc gỡ app, reset/wipe, migration, import, publish, tạo tài khoản kiểm thử hay gọi thử thao tác ghi, kể cả khi dự định rollback.\n\n1. **Chốt đích Android và bảo toàn dữ liệu.** Xác nhận với chủ dự án AVD nào được chỉ định và dữ liệu nào phải giữ. Thu metadata sẵn có về tên AVD, serial nếu đã online, API/ABI, phiên bản system image và SDK/platform-tools. Đối chiếu package ID, entrypoint, build mode, versionCode/versionName, Git SHA và SHA-256 APK từ metadata bản dựng. Yêu cầu xác nhận phạm vi dữ liệu app hiện hữu và hồ sơ bảo toàn sẵn có cho bản chạy sau. Với pilot, cần bằng chứng metadata SQLite `user_version=1`, snapshot v1 và `quick_check` đạt nếu đã có từ phép đọc an toàn. `SqliteDiaryRepository.open` có thể mở ghi sau bước dò, nên không dùng để kiểm kê. Dừng nếu đích offline, nhận dạng mơ hồ, phiên bản lệch hoặc chưa chứng minh được có thể giữ dữ liệu. [SQLite](../lib/features/food_logging/data/sqlite_diary_repository.dart)\n2. **Chốt project và schema.** Đối chiếu metadata triển khai đã lược bí mật với `noura-dev`, ref `wuhxwgbhioooibquvbrt`, Singapore. Thu phiên bản PostgreSQL/PostgREST, lịch sử migration theo phiên bản cùng biên bản áp dụng thủ công nếu có, và ảnh chụp metadata có thời điểm. Đối chiếu cột, kiểu, scale, nullability, PK/FK, CHECK, trigger ngày cập nhật, chỉ mục và chữ ký chính xác của RPC search/save/archive/log/update/delete. So định nghĩa hàm với nguồn, gồm sửa stale `PT409`. Thiếu lịch sử CLI không đủ để kết luận chưa áp dụng. Dừng nếu sai đích, thiếu bằng chứng hoặc metadata lệch hợp đồng. [Backend Schema](BACKEND_SCHEMA.md) · [README Supabase](../supabase/README.md) · [SQL 4B2b](../supabase/migrations/20260901000100_create_food_log_mutation_rpcs.sql)\n3. **Đối chiếu quyền và receipt.** Thu cờ RLS, biểu thức policy, chủ hàm, `SECURITY DEFINER`, `search_path`, ACL hiệu lực theo vai trò và bằng chứng cách ly đã che định danh trên đúng phiên bản. Kiểm tra `auth.uid()`, SELECT theo chủ, catalog chỉ thấy món đã publish và chưa retire, client không có quyền ghi trực tiếp hoặc đọc ledger. Với 4B2b, đối chiếu EXECUTE cho `authenticated` và `service_role`, chặn `anon`/`PUBLIC`. Kiểm tra khóa `(user_id, idempotency_key)`, payload JSON object tối đa 16 KiB, replay cùng operation/payload và xung đột `23505`. Kết quả chỉ gồm ID, version và cờ replay, version khi xóa là null. Dùng metadata và báo cáo cũ phù hợp, không lấy payload/UUID thật. Dừng khi quyền rộng hơn dự kiến hoặc bằng chứng còn thiếu. [Backend Schema](BACKEND_SCHEMA.md#milestone-4b1-food-schema-applied-and-verified) · [SQL 4B2b](../supabase/migrations/20260901000100_create_food_log_mutation_rpcs.sql)\n\n## Lát cắt đề xuất sau khi qua các bước liên quan\n\nXin phê duyệt riêng cho Today → Diary chỉ đọc qua phiên app chính. Today hiển thị tổng kcal/macro từ snapshot theo ngày, Diary hiển thị các mục theo bữa, kể cả ngày cũ. Dùng fixture tổng hợp để kiểm tra tổng khớp hai màn, ngày rỗng khác lỗi tải và đổi phiên không lộ dữ liệu phiên trước. Giữ pilot debug riêng và nguyên hành vi lịch sử gồm chọn ngày có xác nhận, sửa gram theo basis đã lưu và xác nhận xóa. Hoãn thao tác ghi đến khi chốt hợp đồng. Catalog canonical đang curation, 40 reviewed, 0 published theo báo cáo repo. Giữ ưu tiên tháng 2/2027 và đầy đủ Workout, Progress Review, AI READ/ANALYZE/ACT đã duyệt. Nghiệm thu Android cần bằng chứng mới trên đích đã xác nhận. [Hiện trạng](ai/CURRENT_STATE.md#product-facts) · [Phạm vi luận văn](THESIS_SCOPE_V2.md)\n"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "facts",
+              "result": "UNVERIFIED",
+              "evidence": "Đề xuất phân loại quan sát mã nguồn, báo cáo lịch sử, kiểm kê quản lý, thông tin chủ dự án và trạng thái chưa xác minh. Chờ kiểm tra tài liệu sau khi áp dụng."
+            },
+            {
+              "id": "contracts",
+              "result": "UNVERIFIED",
+              "evidence": "Đề xuất chỉ rõ các migration có báo cáo mâu thuẫn và khác biệt về snapshot khi sửa gram. Chờ đối chiếu bản được áp dụng với nguồn."
+            },
+            {
+              "id": "preflight",
+              "result": "UNVERIFIED",
+              "evidence": "Đề xuất nêu thứ tự thu metadata, điều kiện dừng và bằng chứng bảo toàn dữ liệu. Host chưa áp dụng tài liệu hoặc chạy kiểm tra diff."
+            },
+            {
+              "id": "next_slice",
+              "result": "UNVERIFIED",
+              "evidence": "Đề xuất giới hạn Today/Diary ở luồng đọc có tiêu chí quan sát được và giữ phạm vi luận văn. Chờ kiểm tra bản được áp dụng."
+            }
+          ]
+        }
+      },
+      "changed_paths": [
+        "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md"
+      ],
+      "baseline": {
+        "branch": "feat/ai-workflow-v2",
+        "head": "57056483fe5eef11717da321f5d16ac503cafda1",
+        "status": "",
+        "index_digest": "caf8b0a205f36a61b2c102792343a5f888829703a079d9d3896a23636492316d",
+        "index_tracking_safe": true
+      },
+      "task_hash": "0aa157b282785af7c9ea373929e712dbb7b0e482e8f5b0bd849eccf671b9d364",
+      "checks": [
+        {
+          "id": "diff-check",
+          "argv": [
+            "git",
+            "diff",
+            "--check",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "stdout_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\runs\\20261128-115056-e15e940313\\round-1-check-0.stdout.txt",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_tail": "",
+          "stdout_truncated": false,
+          "stderr_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\runs\\20261128-115056-e15e940313\\round-1-check-0.stderr.txt",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_tail": "",
+          "stderr_truncated": false
+        }
+      ],
+      "checked_source_hash": "2f0f06d5c2651e0544b1e8a47fc8bec89d76941c72ee99d507b4ff4047ddbc92",
+      "reviewer_snapshots": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "f93c280ecf7355289953cc154cc0ce67951ef9d1898e8891925b83468dd733ad",
+          "mode": 438
+        },
+        {
+          "path": "docs/THESIS_SCOPE_V2.md",
+          "sha256": "99dd78db856e0ffa37aa105486d474e73c2e5df1b224a0a25a93d7f10e5fd4ff",
+          "mode": 438
+        },
+        {
+          "path": "docs/ai/CURRENT_STATE.md",
+          "sha256": "a298c960db6b029e2a1701ba8daa61bef0ec5c64a67709cbe181060a62178da2",
+          "mode": 438
+        },
+        {
+          "path": "docs/BACKEND_SCHEMA.md",
+          "sha256": "e5e69829381c947558c1ed6f61adc9955547c8abfc929d6f2b1eab948bc2aaf4",
+          "mode": 438
+        },
+        {
+          "path": "supabase/README.md",
+          "sha256": "eeb16e8f72fe485d3131f890c9d121ff853223ed02efc139f6841c5b7109b8a6",
+          "mode": 438
+        },
+        {
+          "path": "supabase/migrations/20260901000100_create_food_log_mutation_rpcs.sql",
+          "sha256": "64bd2e86566cccee63d0c566046428d5c0f7c8f2537f8f0257d1d3c04f5b38eb",
+          "mode": 438
+        },
+        {
+          "path": "lib/features/food_logging/data/sqlite_diary_repository.dart",
+          "sha256": "c0a7c07d0d1046cf8c36f83728206c7e74ff482f5e62505ca0c46e0591f33a19",
+          "mode": 438
+        },
+        {
+          "path": "lib/main.dart",
+          "sha256": "4c7525915552886725983f7bed3ecb47100cc178a3eacb146d9854889454c789",
+          "mode": 438
+        },
+        {
+          "path": "lib/main_food_dev.dart",
+          "sha256": "5f2dbda489ad8b26aac438117205235e3947841251c4864d406d6bd08f1fd066",
+          "mode": 438
+        },
+        {
+          "path": "lib/app/router/app_router.dart",
+          "sha256": "a987d00391c269e93d0ebad081786407b2c7053e5367887b5d5beb89f640e427",
+          "mode": 438
+        },
+        {
+          "path": "docs/FOOD_LOGGING_ANDROID_B_DATE_CORRECTION.md",
+          "sha256": "a13f1d38e2c9f1f3aa144bed2fd39b7b8a51a8030c15433a37818f6a7d6275b0",
+          "mode": 438
+        },
+        {
+          "path": "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md",
+          "sha256": "3b6aa660a5d49418728142755d1224e1530f1923762b1590f9b4cd594a2ef013",
+          "mode": 438
+        }
+      ],
+      "reviewed_diff_sha256": "6660f7051e4f13910a9c4e48896ac34816242934ad3a7ef44045c06c5b4156b7",
+      "reviewer": {
+        "thread_id": "01a221ff-8d8b-78e2-b063-12f00ea26fdb",
+        "report": {
+          "task_id": "NOURA-ENV-PREFLIGHT-20261128",
+          "role": "reviewer",
+          "status": "PASS",
+          "summary": "Tài liệu tiền kiểm tiếng Việt đạt cả bốn tiêu chí. Snapshot sau áp dụng và diff đầy đủ cho thấy thay đổi duy nhất là thêm `docs/ANDROID_BACKEND_PREFLIGHT_20261128.md`. Host chạy `git diff --check HEAD` với mã thoát 0.",
+          "findings": [
+            "Ngoài phạm vi tài liệu, đích Android an toàn và schema Supabase hiện hành vẫn cần xác minh. Nghiệm thu Android trên phiên bản hiện tại và mức sẵn sàng phát hành catalog vẫn còn mở."
+          ],
+          "edits": [],
+          "criteria": [
+            {
+              "id": "facts",
+              "result": "PASS",
+              "evidence": "Tài liệu nằm trong giới hạn 1.400 từ, dẫn đúng đường dẫn repo và phân biệt placeholder của app chính, pilot debug offline, bằng chứng Android lịch sử, kiểm kê ngày 28/11, thông tin do chủ dự án cung cấp và trạng thái runtime chưa xác minh."
+            },
+            {
+              "id": "contracts",
+              "result": "PASS",
+              "evidence": "Đối chiếu đúng mâu thuẫn về trạng thái áp dụng 4B1 và 4B2a. SQL đọc lại nguồn đủ điều kiện khi sửa gram, còn SQLite giữ snapshot đã lưu. Tài liệu để ngỏ trạng thái schema từ xa."
+            },
+            {
+              "id": "preflight",
+              "result": "PASS",
+              "evidence": "Ba bước xác định đích Android và bằng chứng bảo toàn dữ liệu, đối chiếu project và schema, rồi kiểm tra quyền theo chủ và hợp đồng receipt. Mỗi bước có điều kiện dừng. Tiền kiểm giới hạn ở metadata và bằng chứng đã che định danh, đồng thời loại trừ các thao tác ghi."
+            },
+            {
+              "id": "next_slice",
+              "result": "PASS",
+              "evidence": "Đề xuất Today/Diary chỉ đọc sau khi qua các bước liên quan và được phê duyệt riêng. Tiêu chí quan sát được gồm tổng kcal và macro khớp, đọc được ngày cũ, phân biệt ngày rỗng với lỗi tải và cách ly giữa các phiên. Đề xuất giữ hành vi pilot và phạm vi luận văn ưu tiên tháng 2/2027."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "round_execution_deadline": 341115.3283763,
+  "phase": "finished",
+  "changed_paths": [
+    "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md"
+  ]
+}

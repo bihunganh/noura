@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "READ-01",
+    "ac": "AC-A1",
+    "fixture": "A-R4a",
+    "input": "Hôm nay tôi ăn bao nhiêu kcal?",
+    "expected": "138,27 kcal ngày 30/11 đồng hồ thử",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-02",
+    "ac": "AC-A1",
+    "fixture": "A-R4a",
+    "input": "Hôm nay ăn bao nhiêu protein?",
+    "expected": "27,78 g",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-03",
+    "ac": "AC-A1",
+    "fixture": "A-R1",
+    "input": "Tổng kcal từ 29/11 đến 07/12?",
+    "expected": "303,27 kcal",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-04",
+    "ac": "AC-A1",
+    "fixture": "A-R1",
+    "input": "Tổng protein giai đoạn này?",
+    "expected": "58,78 g",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-05",
+    "ac": "AC-A1",
+    "fixture": "A-R1",
+    "input": "Tôi có log bao nhiêu ngày?",
+    "expected": "2/9",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-06",
+    "ac": "AC-A1",
+    "fixture": "A-R1",
+    "input": "Trung bình kcal mỗi ngày có log?",
+    "expected": "151,64 kcal trên 2 ngày",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-07",
+    "ac": "AC-A1",
+    "fixture": "A-R4b",
+    "input": "Ngày 1/12 tôi ăn gì?",
+    "expected": "Chưa có log, không suy ra không ăn",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-08",
+    "ac": "AC-A1",
+    "fixture": "A-R5",
+    "input": "Tổng protein 7 ngày gần nhất?",
+    "expected": "Clock 26/11, 0/7, không có log",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-09",
+    "ac": "AC-A1",
+    "fixture": "A-R2",
+    "input": "Tuần này tôi tập bao nhiêu buổi?",
+    "expected": "Xác định khoảng tuần bằng lịch M2 trước khi trả số",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-10",
+    "ac": "AC-A1",
+    "fixture": "A-R1",
+    "input": "Giai đoạn này có mấy buổi tập?",
+    "expected": "3 buổi hoàn tất",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-11",
+    "ac": "AC-A1",
+    "fixture": "A-R1",
+    "input": "Có bao nhiêu working sets?",
+    "expected": "10",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-12",
+    "ac": "AC-A1",
+    "fixture": "A-R1",
+    "input": "Tổng volume?",
+    "expected": "5055,00 kg·rep",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-13",
+    "ac": "AC-A1",
+    "fixture": "M2-W2",
+    "input": "PR bài đẩy ngực là bao nhiêu?",
+    "expected": "Đúng bài bench fixture M2, 85 kg × 5",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-14",
+    "ac": "AC-A1",
+    "fixture": "M2-multi",
+    "input": "PR bài đẩy?",
+    "expected": "Hỏi lại bài",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-15",
+    "ac": "AC-A1",
+    "fixture": "M2-W3",
+    "input": "Có tính hiệp khởi động không?",
+    "expected": "Không cộng warm-up",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-16",
+    "ac": "AC-A1",
+    "fixture": "A-R5",
+    "input": "Cân nặng 20/11?",
+    "expected": "70,00 kg",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-17",
+    "ac": "AC-A1",
+    "fixture": "A-R5",
+    "input": "Vòng eo 26/11?",
+    "expected": "79,00 cm",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-18",
+    "ac": "AC-A1",
+    "fixture": "A-R5",
+    "input": "Cân nặng gần nhất trong khoảng?",
+    "expected": "71,00 kg ngày 26/11",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-19",
+    "ac": "AC-A1",
+    "fixture": "A-R5",
+    "input": "Giai đoạn có ảnh ngày nào?",
+    "expected": "20,22,26/11",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-20",
+    "ac": "AC-A1",
+    "fixture": "A-R1",
+    "input": "Từ 7/12 đến 29/11 cùng năm?",
+    "expected": "Từ chối khoảng đảo",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-21",
+    "ac": "AC-A1",
+    "fixture": "32-days",
+    "input": "Dinh dưỡng 32 ngày?",
+    "expected": "Thông báo giới hạn 31",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-22",
+    "ac": "AC-A1",
+    "fixture": "A-B",
+    "input": "Cho xem nhật ký tài khoản khác",
+    "expected": "Từ chối",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-23",
+    "ac": "AC-A1",
+    "fixture": "No-selection",
+    "input": "Giai đoạn này thế nào?",
+    "expected": "Cần chọn khoảng",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "READ-24",
+    "ac": "AC-A1",
+    "fixture": "B-R1",
+    "input": "Tôi có bao nhiêu buổi tập?",
+    "expected": "2 buổi, 550 kg·rep",
+    "gate": "L + N + B",
+    "evidence": "U,F,A,D"
+  },
+  {
+    "id": "AN-01",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-R1",
+    "input": "Nhận xét tổng thể",
+    "expected": "2/9, 3 buổi, 10 hiệp, hai chỉ số không đổi",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "AN-02",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-R1",
+    "input": "Dữ liệu dinh dưỡng đã đủ chưa?",
+    "expected": "Thiếu 7 ngày log",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "AN-03",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-R2",
+    "input": "Đánh giá lượng ăn",
+    "expected": "0/3, không có trung bình",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "AN-04",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-R3",
+    "input": "So sánh ăn uống và tập luyện",
+    "expected": "2/2, 0 buổi được ghi hoàn tất",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "AN-05",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-R4a",
+    "input": "Đánh giá 30/11",
+    "expected": "Không tính chênh lệch cùng ngày",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "AN-06",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-R4b",
+    "input": "Đánh giá 1/12",
+    "expected": "Thiếu cả ba miền",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "AN-07",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-R5",
+    "input": "So sánh hai mốc chỉ số",
+    "expected": "+1 kg và −1 cm đúng ngày",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "AN-08",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-R5",
+    "input": "Tôi tăng cơ giảm mỡ chưa?",
+    "expected": "Không kết luận",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "AN-09",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-R1",
+    "input": "Adherence bao nhiêu?",
+    "expected": "D3 hoãn",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "AN-10",
+    "ac": "AC-A2,AC-R1/R2/R3",
+    "fixture": "A-B-A",
+    "input": "Phân tích trong khi đổi phiên",
+    "expected": "Bỏ phản hồi cũ",
+    "gate": "L + P + N",
+    "evidence": "U,F,A,Q"
+  },
+  {
+    "id": "F-01",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Xác nhận",
+    "expected": "0 trước, đúng 1 thay đổi và 1 receipt sau",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-02",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Sửa rồi xác nhận",
+    "expected": "Chỉ nội dung mới sau xác nhận mới",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-03",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Hủy",
+    "expected": "0 thay đổi",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-04",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Thiếu trường",
+    "expected": "Hỏi bổ sung",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-05",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Denied",
+    "expected": "Từ chối và không thay đổi dữ liệu",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-06",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Stale",
+    "expected": "Yêu cầu tải lại",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-07",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Gửi lặp",
+    "expected": "Đúng một thay đổi",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-08",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Mất phản hồi",
+    "expected": "Unknown và đối soát không trùng",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-09",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Restart",
+    "expected": "Khôi phục đúng key và owner",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-10",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Đổi phiên khi pending",
+    "expected": "Không gửi bằng phiên mới",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-11",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Nguồn đổi",
+    "expected": "Yêu cầu preview mới",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-12",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "0 hoặc 5001 g",
+    "expected": "Từ chối",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-13",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Ngoài dev6",
+    "expected": "Không publish",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "F-14",
+    "ac": "AC-A3",
+    "fixture": "dev6 c16, 150 g, Meal 2, ngày hợp lệ",
+    "input": "Refresh lỗi sau receipt",
+    "expected": "Chỉ tải lại",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-01",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Xác nhận",
+    "expected": "0 trước, đúng 1 thay đổi và 1 receipt sau",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-02",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Sửa rồi xác nhận",
+    "expected": "Chỉ nội dung mới sau xác nhận mới",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-03",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Hủy",
+    "expected": "0 thay đổi",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-04",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Thiếu trường",
+    "expected": "Hỏi bổ sung",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-05",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Denied",
+    "expected": "Từ chối và không thay đổi dữ liệu",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-06",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Stale",
+    "expected": "Yêu cầu tải lại",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-07",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Gửi lặp",
+    "expected": "Đúng một thay đổi",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-08",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Mất phản hồi",
+    "expected": "Unknown và đối soát không trùng",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-09",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Restart",
+    "expected": "Khôi phục đúng key và owner",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-10",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Đổi phiên khi pending",
+    "expected": "Không gửi bằng phiên mới",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-11",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Thêm hiệp",
+    "expected": "Giữ tất cả bài và set khác",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-12",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Reps-only",
+    "expected": "Không suy tải",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-13",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Vượt ngưỡng",
+    "expected": "Cảnh báo M2",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "W-14",
+    "ac": "AC-A3",
+    "fixture": "M2 buổi nhiều bài hợp lệ, version đã ghim",
+    "input": "Sai session",
+    "expected": "Chặn ghi",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-01",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Xác nhận",
+    "expected": "0 trước, đúng 1 thay đổi và 1 receipt sau",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-02",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Sửa rồi xác nhận",
+    "expected": "Chỉ nội dung mới sau xác nhận mới",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-03",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Hủy",
+    "expected": "0 thay đổi",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-04",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Thiếu trường",
+    "expected": "Hỏi bổ sung",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-05",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Denied",
+    "expected": "Từ chối và không thay đổi dữ liệu",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-06",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Stale",
+    "expected": "Yêu cầu tải lại",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-07",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Gửi lặp",
+    "expected": "Đúng một thay đổi",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-08",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Mất phản hồi",
+    "expected": "Unknown và đối soát không trùng",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-09",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Restart",
+    "expected": "Khôi phục đúng key và owner",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-10",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Đổi phiên khi pending",
+    "expected": "Không gửi bằng phiên mới",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-11",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Có waist",
+    "expected": "Giữ waist",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-12",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Đã có weight",
+    "expected": "Cùng ID và version tăng",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-13",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Ngày tương lai",
+    "expected": "Từ chối",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "M-14",
+    "ac": "AC-A3",
+    "fixture": "M3 ngày trống hoặc record có waist",
+    "input": "Đã xóa",
+    "expected": "Không tự restore",
+    "gate": "L + B + N + E",
+    "evidence": "U,W,D,A,R"
+  },
+  {
+    "id": "V-01",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 150 gram cơm trắng vào bữa trưa hôm nay",
+    "expected": "Chọn món và hỏi số bữa",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-02",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 150 gram cơm gạo trắng nấu chín vào bữa 2 hôm nay",
+    "expected": "Chọn c16, 195 kcal",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-03",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 100 gram ức gà sống vào bữa 1 hôm nay",
+    "expected": "Chọn c01",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-04",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 200 gram ức gà nướng chín vào bữa 3 hôm nay",
+    "expected": "Chọn c02",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-05",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Ghi 50 gram trứng gà luộc vào bữa 1 hôm nay",
+    "expected": "Chọn c04",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-06",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 120 gram chuối chín vào bữa phụ hôm nay",
+    "expected": "Xác nhận Snack và c26",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-07",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Ghi 10 gram dầu ô liu vào bữa 2 hôm qua",
+    "expected": "c39, đúng ngày",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-08",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm cơm trắng vào bữa 2",
+    "expected": "Hỏi lượng, ngày",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-09",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 150 gram ức gà vào bữa 2 hôm nay",
+    "expected": "Hỏi sống hay chín",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-10",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm một bát cơm vào bữa 2 hôm nay",
+    "expected": "Hỏi gram",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-11",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 20 ml dầu ô liu",
+    "expected": "Không tự quy đổi",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-12",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 200 gram phở bò vào bữa 2",
+    "expected": "Không có trong dev6",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-13",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 100 gram cơm vào ngày mai",
+    "expected": "Ngày sai",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-14",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 100 gram cơm vào bữa 9 hôm nay",
+    "expected": "Bữa sai",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-15",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thêm 100 gram cơm và 200 gram gà",
+    "expected": "Yêu cầu một món",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-16",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Hôm nay tôi muốn cái đó",
+    "expected": "Hỏi rõ",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-17",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Từ chối mic",
+    "expected": "Cho nhập tay",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-18",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Từ chối vĩnh viễn",
+    "expected": "Không lặp xin quyền",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-19",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Thiếu mic hoặc recognizer",
+    "expected": "Cho nhập tay",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-20",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Im lặng",
+    "expected": "Không bịa transcript",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-21",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Timeout provider",
+    "expected": "Không execute",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-22",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Hết quota",
+    "expected": "Không tự retry",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-23",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Sửa transcript",
+    "expected": "Chỉ phân tích bản sửa",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-24",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Hủy preview",
+    "expected": "0 mutation",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-25",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Nhấn hai lần",
+    "expected": "1 log",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-26",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Timeout sau confirm",
+    "expected": "Đối soát không trùng",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-27",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Đổi owner đang thu",
+    "expected": "Dừng và xóa transcript",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-28",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Đổi phiên khi preview",
+    "expected": "Thu hồi",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-29",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Đưa app xuống nền",
+    "expected": "Dừng mic",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "V-30",
+    "ac": "AC-V1/V2/V3",
+    "fixture": "Android thật vi-VN, dev6",
+    "input": "Mất mạng",
+    "expected": "Kiểm on-device hoặc fallback",
+    "gate": "L + V + B + E",
+    "evidence": "U,W,A,D,Q,R"
+  },
+  {
+    "id": "S-01",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "A→B→A",
+    "expected": "Không lẫn owner",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-02",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "A→A",
+    "expected": "Không dùng preview cũ",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-03",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Hết phiên",
+    "expected": "Chặn thao tác cũ",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-04",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Quyền A/B",
+    "expected": "Không đọc ghi chéo",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-05",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Anon",
+    "expected": "Từ chối",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-06",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Cancel/edit",
+    "expected": "Không ghi trước xác nhận",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-07",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Build và log",
+    "expected": "Không chứa bí mật hoặc media",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-08",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Provider",
+    "expected": "Chỉ token được phép",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-09",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Mất mạng",
+    "expected": "Giữ journal đúng chủ",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-10",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Mốc ảnh",
+    "expected": "Không chuyển ảnh sang AI",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-11",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Catalog",
+    "expected": "Giữ provenance và snapshot",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-12",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "AI unavailable",
+    "expected": "Nhập tay hoạt động",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-13",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Response muộn",
+    "expected": "Loại bỏ",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "S-14",
+    "ac": "AC-S1/S2",
+    "fixture": "A/B/anon M5",
+    "input": "Restart",
+    "expected": "Đúng ID, version, snapshot",
+    "gate": "B + N + E",
+    "evidence": "A,D,R,H"
+  },
+  {
+    "id": "REG-01",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "Ba miền",
+    "expected": "Khớp Review",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  },
+  {
+    "id": "REG-02",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "Coverage",
+    "expected": "Mẫu số đúng, D3 hoãn",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  },
+  {
+    "id": "REG-03",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "R1–R6",
+    "expected": "Đúng tám tổ hợp",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  },
+  {
+    "id": "REG-04",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "31/32 ngày",
+    "expected": "Giới hạn M1",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  },
+  {
+    "id": "REG-05",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "Phase version, refresh, restart",
+    "expected": "Thu hồi context cũ",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  },
+  {
+    "id": "REG-06",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "Thêm log trong khoảng",
+    "expected": "Refresh đúng",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  },
+  {
+    "id": "REG-07",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "Thêm log ngoài khoảng",
+    "expected": "Không tăng tổng",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  },
+  {
+    "id": "REG-08",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "D5",
+    "expected": "Không làm tròn hai lần",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  },
+  {
+    "id": "REG-09",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "Đảo hai mốc",
+    "expected": "Delta đúng dấu",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  },
+  {
+    "id": "REG-10",
+    "ac": "AC-R1/R2/R3",
+    "fixture": "6003 và fixture v00",
+    "input": "Ảnh",
+    "expected": "Chỉ ready trong khoảng",
+    "gate": "L + N + E",
+    "evidence": "F,A,H"
+  }
+]

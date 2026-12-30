@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "status": "PREPARED_FOR_OWNER_REVIEW_NOT_IMPLEMENTED",
+  "repo_path": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "repo_url": "https://github.com/bihunganh/noura.git",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "tree": "8089aa6f8de741552be3b62a4473d5d855cfce86",
+  "origin_branch_verified_before_edits": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "working_tree_and_index_clean_at_intake": true,
+  "manifest_paths_checked": 626,
+  "manifest_head_blob_mode_mismatches": [],
+  "manifest_self_excluded_path": "docs/handoff/NOURA_M3_REPOSITORY_PINS_20261206.json",
+  "approved_rules": [
+    "Q5-M3-A",
+    "Q5-M3-B"
+  ],
+  "new_proposals_approved": false,
+  "m2_status": "ACCEPTED_BOUNDED_ANDROID_DEV",
+  "local_artifact_checks": [
+    {
+      "role": "accepted_apk",
+      "bytes": 210007428,
+      "sha256": "d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142",
+      "matched": true
+    },
+    {
+      "role": "retained_sql_fixture",
+      "bytes": 5463,
+      "sha256": "e09f1b612e317b2a96d06e5ea20aff5d45bbd64b19362345fc1e37767c9163df",
+      "matched": true
+    }
+  ],
+  "five_external_evidence_directories_exist": true,
+  "historical_native_tests_freshly_rerun": false,
+  "remote_readonly": {
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "project_name": "noura-dev",
+    "project_status": "ACTIVE_HEALTHY",
+    "postgres": "17.11",
+    "metadata_file": "docs/m3/PROGRESS_M3_REMOTE_METADATA_20261206.json",
+    "observed_at_utc": "2026-12-06T08:11:11.668585+00:00",
+    "public_or_workout_private_progress_tables_observed": false,
+    "storage_buckets": [],
+    "storage_policies": [],
+    "user_rows_or_credentials_read": false,
+    "private_metadata_followup_utc": "2026-12-06T08:11:55.303996+00:00",
+    "private_schemas": [
+      "noura_workout_preferences",
+      "noura_workout_private",
+      "noura_workout_writer"
+    ],
+    "workout_owner_guard_body_read": true,
+    "scope_limit": "Inventory of public/storage/noura_workout_* only; metadata/admin reads do not prove real-JWT rights or behavior."
+  },
+  "modified_existing_paths": [
+    "docs/STATUS.md",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/PRODUCT_SPEC.md",
+    "docs/ACCEPTANCE_CRITERIA.md",
+    "docs/THESIS_SCOPE_V2.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "new_paths": [
+    "docs/m3/PROGRESS_M3_AC_FIXTURE_MATRIX_20261206.md",
+    "docs/m3/PROGRESS_M3_BACKEND_STORAGE_PROPOSAL_20261206.md",
+    "docs/m3/PROGRESS_M3_CONTRACT_DRAFT_20261206.md",
+    "docs/m3/PROGRESS_M3_INTAKE_20261206.json",
+    "docs/m3/PROGRESS_M3_REMOTE_METADATA_20261206.json",
+    "docs/m3/fixtures/progress_m3_v01.json",
+    "tools/progress_contract/validate_m3_fixture.py"
+  ],
+  "index_staged_paths": [],
+  "commit_or_push_performed": false,
+  "product_dart_sql_dependency_device_or_gate_changes": false,
+  "cloud_mutation": false,
+  "antigravity_task_dispatched": false,
+  "subagents_spawned": false,
+  "original_C_dev_noura_accessed_or_mutated": false,
+  "fixture_validation": {
+    "offline_cases": 61,
+    "runtime_not_run": 20,
+    "negative_coherence_probes_rejected": 7,
+    "level": "FIXTURE_COHERENCE_ONLY"
+  },
+  "checks_status": "PASS_AT_RECORDED_LAYERS",
+  "checks_log_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-intake",
+  "intermediate_failures": [
+    {
+      "step": "read helper",
+      "error": "initial SDK-session filename did not exist",
+      "resolution": "Read owning supabase_workout_session_source.dart found by rg."
+    },
+    {
+      "step": "read docs through Python stdout",
+      "error": "Windows cp1252 UnicodeEncodeError",
+      "resolution": "Used PowerShell Get-Content for UTF-8 Vietnamese source."
+    },
+    {
+      "step": "fixture generation attempt1",
+      "error": "status keyword collided with generator parameter; no fixture created",
+      "resolution": "Renamed helper parameter; regenerated fixture;61oracle cases pass."
+    },
+    {
+      "step": "documentation patch attempt1",
+      "error": "context mismatch; atomic patch did not apply",
+      "resolution": "Checked Git delta; reapplied corrected contexts."
+    },
+    {
+      "step": "local link validation before receipt creation",
+      "error": "expected intake receipt not created yet",
+      "resolution": "Create receipt, then rerun link check."
+    }
+  ],
+  "known_limits": [
+    "All P-* rules remain proposals; no implementation authority inferred.",
+    "No Progress runtime/Storage/native evidence yet;20scenarios NOT_RUN.",
+    "No UI task until reviewed typed controller/API source pins exist.",
+    "Auth-policy matrix and historical4003 private-byte exception retained.",
+    "Full cross-module AC-S3/M4/M5/M6 remain pending."
+  ],
+  "fresh_checks": [
+    {
+      "name": "fixture",
+      "command": [
+        "python",
+        "-B",
+        "tools/progress_contract/validate_m3_fixture.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-intake\\fixture.log",
+      "sha256": "5c9364cc7ded9e0a7fb4394e1d0d15d22a94fb2fbc20e7fd9f6c0ecad6d51043"
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.85,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-intake\\format.log",
+      "sha256": "444d28627301c7a6e5a8404cebc02e35458b83640bfbe2a2b24305f76966cc91"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 6.29,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-intake\\analyze.log",
+      "sha256": "1dd310c8095b48461a66743e85aa9376b97bd6fa6f71a2bb589d3a42523154f9"
+    },
+    {
+      "name": "flutter_tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 60.71,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-intake\\flutter_tests.log",
+      "sha256": "50ab517a16904c32324e870137cbe38a17e6963d0fc65ccf9df52ef234b18431"
+    },
+    {
+      "name": "web",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 45.33,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-intake\\web.log",
+      "sha256": "d464cd7abd695f6c87dc199d9e688480ec12e943cec5ef00b9dcfbe7ae428597"
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.08,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-intake\\diff_check.log",
+      "sha256": "e2ce7ee4f2a3d0dede67f51d95e9d9aa3130c0b8997cf8320d64851dc4527344"
+    }
+  ],
+  "test_fixture_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json",
+  "flutter_test_summary": "00:54 +898 ~2: All tests passed!",
+  "negative_coherence_probes": {
+    "negative_coherence_probes_rejected": 7,
+    "cases": [
+      "wrong_delta",
+      "missing_as_zero",
+      "inclusive_endpoint_lost",
+      "new_daily_id_on_edit",
+      "fake_runtime_pass",
+      "duplicate_daily_row",
+      "proposal_as_approved"
+    ]
+  },
+  "json_local_links_historical_sections": "PASS",
+  "outputs_sha256": {
+    "docs/ACCEPTANCE_CRITERIA.md": "e510aff8b1bc342cac2caba0ea277cb0c318b04e1771a45586261d77a92600b2",
+    "docs/AI_PROJECT_BOARD.json": "8f1fe97ed5a2a30d2f14e551bd9acf4fdef7f705e4de21bead63dd5fe576b74a",
+    "docs/DECISIONS.md": "4116dfc73616ea58d325056378ebbbfa96e31124da3cad2012842c3e5b37bd09",
+    "docs/PLAN.md": "0b27bc454fbdb1dbe0e978d5e2c56fab7eff792ba1804061f0faefdb1a18b456",
+    "docs/PRODUCT_SPEC.md": "86c80b1b9dca87bd6ec59092cb97e2d02191fd89e9fd50f13a4b720ea689c410",
+    "docs/STATUS.md": "39e37e11748cab38f37cc7d225667e2609335773810b5667821d713513d68d40",
+    "docs/THESIS_SCOPE_V2.md": "ee746e742c980141d421d689543c439052903ca83927a440446298e221a45c8f",
+    "docs/m3/PROGRESS_M3_AC_FIXTURE_MATRIX_20261206.md": "ad0188c521f550038316d21397ce9c43715b8be81b3d7ba7e58d9bfaaddacb0f",
+    "docs/m3/PROGRESS_M3_BACKEND_STORAGE_PROPOSAL_20261206.md": "7c9a4ddb032acf59f409494bc11d2ebda79696871cdf392a194dc21a25d0f696",
+    "docs/m3/PROGRESS_M3_CONTRACT_DRAFT_20261206.md": "69fa0a274e3956a863ce013da8f24bbdd1efd412f5369bfdc94d265d245d943a",
+    "docs/m3/PROGRESS_M3_REMOTE_METADATA_20261206.json": "5001d4f5a02eb155d6b1e2922550c519d23d5c6655e844e2b88a7d52b2a651cf",
+    "docs/m3/fixtures/progress_m3_v01.json": "5115243e0f5be12ab9c138882d6cb356f02fb18b7ce267d876e8c61e269ab019",
+    "tools/progress_contract/validate_m3_fixture.py": "403463db00d6aac06339475f52d456076ea541602b834600bc59a225787e6d49"
+  },
+  "self_excluded_from_output_hashes": "docs/m3/PROGRESS_M3_INTAKE_20261206.json",
+  "validation_limits": "No M3 real backend/storage/native tests; no fresh M2 native/PG suite. Flutter tests use retained synthetic SQL-wire JSON for17cases, not fresh PostgreSQL execution.",
+  "fresh_flutter_results": {
+    "passed": 898,
+    "skipped_runtime_opt_in": 2,
+    "retained_sql_wire_cases_enabled": 17,
+    "fresh_postgres_execution": false
+  },
+  "nonblocking_warnings": [
+    "Web build reports missing CupertinoIcons font family; build exit0; no visual fidelity claim.",
+    "Wasm dry run informational message; no --wasm deployment or tooling upgrade.",
+    "Git CRLF checkout warnings for two edited Markdown documents; comparison used portable Git blobs and unchanged historical text, not raw-byte equality."
+  ]
+}

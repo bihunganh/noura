@@ -1,0 +1,64 @@
+NOURA M3 LOCAL SLICE — 06/12/2026
+STATUS: PARTIAL_LOCAL_SLICE / READY_FOR_OWNER_MANUAL_UI_RELAY
+
+Owner: “ok tiếp tục triển khai”. Codex continued with published recommended
+implementation defaults; did not falsely relabel each P-* as separately owner
+approved. Explicit Q5-M3-A/B retained. Original draft/fixture/intake preserved.
+Git HEAD/branch unchanged: baa327057527ba9c3648e0a270e02e3f05b132f7,
+feat/ai-workflow-v2. Prior13output hashes matched before edits; staged0.
+
+Implemented local domain/application
+- Canonical Gregorian dates/ranges, inclusive phase overlap, future phase dates;
+  daily stable ID and owner/date identity, patch omitted/clear distinctions,
+  expected-version conflict, delete/restore tombstones and immutable date/zone.
+- Positive fixed-hundredths kg/cm, exact caps/precision and warning thresholds;
+  two-date end-start comparisons, missing distinct from real zero, no interpolation.
+- Immutable validated owner snapshots, explicit two-ready-photo metadata pairing.
+- Read gateway interface, opaque scope/epoch/late-result guards, timeouts,
+  calendar remaining-TTL freshness wall+monotonic, stale phase selection detection, local previews
+  and Vietnamese labels. Widgets can send raw date text to application methods.
+- progressWritesEnabled=false; canCommit=false. Preview does not persist/delete
+  or change snapshot. No new product route/provider/theme/dependency or SDK work.
+
+Prepared data boundary, NOT applied
+supabase/proposals/progress_foundation_v01.sql:6private RLS tables, no client
+grants/policies/public API; inclusive daterange exclusion; UNIQUE(owner,date)
+including tombstones; explicit numeric scale checks; basic private-photo metadata.
+Remote preflight08:40:14UTC06/12 observed no Progress collision/buckets and NO
+btree_gist extension. Proposal requires separately reviewed extension dependency;
+no extension/apply/storage provisioning performed. It is not a deployable complete
+backend: session/calendar/IANA/rights/writer/receipt/quota/media behavior remains.
+
+Validation actually rerun
+- Progress Flutter88PASS, including61fixture cases and27additional domain/lifecycle
+  checks. Full Flutter986PASS,2runtime opt-inSKIP; retained17SQL-wire fixture cases
+  enabled, not fresh M2 PostgreSQL/JWT execution.
+- Format220files/0changed; analyze0issues; Web build exit0; fixture checker61PASS;
+  git diff --check exit0. Existing CupertinoIcons font warning remains, no fidelity claim.
+- Isolated local PostgreSQL17 suite154PASS; two-connection overlap/daily-key races;
+  cluster stopped. Roles/claims synthetic, never real Supabase Auth/Storage proof.
+- First local PG run stopped after124checks because test expected22000 on reversed
+  range while CHECK correctly returned23514. Updated expected23514, fresh cluster
+  full154PASS; failed cluster/result retained. Initial9Dart lint infos fixed with
+  scoped curly-braces fixes, then fresh analyze clean. No tests removed. Final self-review tightened remaining-TTL capture and spent-state
+  invalidation so delayed calendars/clock rollback cannot renew local readiness;
+  controlled-clock regression added and final checks rerun.
+
+UI handoff
+docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_TASK_20261206.txt is READY, NOT DISPATCHED.
+Owner manually relays it. It permits only a standalone Flutter panel/test and
+report/receipt; no routes, business parsing, network, auth, DB, media or save.
+docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json pins15inputs with recoverable
+copies. Returned source/diff/hash/logs require Codex review/rerun before integration.
+
+Still required for M3 acceptance
+Real server calendar/read adapter, auth/session binding, narrow write RPC,
+preview/confirm/receipt/replay and durable pending; reviewed/applicable SQL package;
+private upload/normalization/media access/TTL/delete/retry/export; integrated UI,
+real A/B/anon Storage/backend proof and exact native comparison/restart evidence.
+No M3 acceptance, live write, APK install, original-repo access, agent spawning,
+Antigravity dispatch, commit/push or production/normal4003 gate activation.
+M2 accepted scope and historical4003 recovery exception stay unchanged.
+
+Detailed source/check/evidence SHA256 and file list: sibling .receipt.json.
+Check logs: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-local-slice

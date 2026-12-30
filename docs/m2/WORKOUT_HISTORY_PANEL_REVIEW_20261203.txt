@@ -1,0 +1,55 @@
+NOURA M2 — Codex review of Antigravity completed-history panel — 03/12/2026
+Verdict: PASS_COMPONENT_AFTER_FIX. Not integrated/native/backend acceptance.
+
+Incoming handoff
+Read the complete user-supplied Antigravity report and task. Verified exact
+incoming SHA256 values for the two delivered UI files:
+panel: 545f2871b56846770cae7ecfb487eaf5d45c77e9c322fa12d9c24ed2c6ac4119
+tests: 9d6f7c0206631837ddf6b401bdf5737b6a5603c0e6e3ff5c7c1b2e4deef9cc60
+Previous history receipt source hashes and 19 other earlier Workout Dart files
+matched before this review. Incoming hashes are not the final reviewed hashes.
+
+Resolved finding P2 — ambiguous PR card widget identity
+The incoming prCardKey concatenated exerciseId/basisId/side/mode with hyphens.
+Valid distinct pairs (exercise a-b, basis c) and (exercise a, basis b-c) produced
+the same key. Rendering both cards caused Flutter's duplicate-child-key error.
+A new widget regression reproduced the failure before the fix (exit1, retained
+key-collision-before.log). Use ValueKey<WorkoutExerciseKey> of the actual record
+instead. Both groups now render separately with their own 40x5 and60x5 PR.
+This changes widget identity only, not domain grouping or PR calculation.
+
+Additional small correction
+Replace implementation language about a missing "contract" in the placeholder
+with user-facing missing-summary/reload text. Behavior stays disabled and never
+fabricates totals. No shared widgets, controller/domain or dependencies edited.
+
+Source/component review
+- All phases suppress stale totals/rows appropriately; complete empty state is
+  distinct from missing summary/loading/failure. State drives scope labels.
+- PR/volume/coverage are taken from the provided summary; formatting does not
+  recalculate business results. Exercise/basis/side/mode remain distinct.
+- Reps-only PR is reps, volume N/A; date-range PR is not labelled all-time.
+- Session order is preserved; callbacks carry stable IDs. Disabled controls and
+  actual semantics tap actions are exercised by the tests, not labels alone.
+- Tests exercise 320/390 widths with text scales1/1.8 and >=48px action targets.
+  No reference-image or Android visual accuracy claim follows from widget tests.
+
+Validation
+11 panel tests passed after Codex fix (10 incoming +1 regression). Final full
+suite582 tests, format, analyze and Web build all passed with exit0. Source/log
+hashes and command results are recorded in
+WORKOUT_HISTORY_PANEL_REVIEW_20261203.receipt.json. Antigravity's own report of
+581 tests remains incoming evidence; Codex's final run is separate evidence.
+The Antigravity-reported earlier overflow was already corrected in its handoff;
+the key collision above is the newly reproduced Codex finding.
+
+Limits and next work
+Panel still consumes caller-supplied state; no route/provider/auth binding,
+production history gateway, real pagination, JWT/RLS, persistence or Android
+acceptance was added. The accepted controller's completeness guarantees still
+depend on a real authorized snapshot source and full nested records.
+Backend independent review remains open. No schema apply, seed, Git publication
+or Antigravity task dispatch occurs here. User already relayed and returned UI.
+Next: bounded integration host for editor/history and auth/pending transitions,
+plus reviewed protected RPC/adapter work before any dev apply/real acceptance.
+M2 remains PARTIAL; Nutrition/Progress/AI/Progress Review remain in scope.

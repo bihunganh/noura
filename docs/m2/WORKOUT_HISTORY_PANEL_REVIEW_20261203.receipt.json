@@ -1,0 +1,106 @@
+{
+  "status": "PASS_COMPONENT_AFTER_FIX",
+  "recorded_at": "2026-12-02T18:53:25.236848+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "incoming_sha256": {
+    "lib/features/workout/presentation/widgets/workout_history_panel.dart": "545f2871b56846770cae7ecfb487eaf5d45c77e9c322fa12d9c24ed2c6ac4119",
+    "test/features/workout/workout_history_panel_test.dart": "9d6f7c0206631837ddf6b401bdf5737b6a5603c0e6e3ff5c7c1b2e4deef9cc60"
+  },
+  "incoming_report_sha256": "446fc1333a54f14d61f623a6631f70719b967ba3cf747e932faf47a369505184",
+  "source_sha256": {
+    "lib/features/workout/presentation/widgets/workout_history_panel.dart": "9be23c16e5f761ff6e92540f638e8d1904257d946f1e200152ac911533d7608e",
+    "test/features/workout/workout_history_panel_test.dart": "34121fb1e395d8c09284afad0378122b3bb9a433b000c85e1f40dd8af70d8c08",
+    "docs/m2/WORKOUT_HISTORY_PANEL_REVIEW_20261203.txt": "34200fee1d13548b026778d01cbf134529125eb6ef7753386876caf3cb590669",
+    "docs/STATUS.md": "b46f312a4be82ccfb3bc60d0457bcf122bc8b08a6478826e9741d239a07e2aa2",
+    "docs/DECISIONS.md": "a7527216a0a46b316e00b3196244dc79dda73494b0af5a1f627878a8daa91c99",
+    "docs/AI_PROJECT_BOARD.json": "586fa4c7feecb474a0e3f0da51c602db108250b9a59c3651104e6a13deace22c"
+  },
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 2.76,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 11.05,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 79.69,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 88.18,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "test_count": 582,
+  "panel_tests": 11,
+  "resolved_findings": [
+    {
+      "priority": "P2",
+      "issue": "Hyphen-concatenated grouping IDs collide as Flutter child keys",
+      "reproduced_before": true,
+      "before_exit_code": 1,
+      "fixed": "ValueKey of typed WorkoutExerciseKey record",
+      "after_panel_exit_code": 0
+    }
+  ],
+  "guards": {
+    "original_files_checked": 398,
+    "original_files_unchanged": true,
+    "original_status_index_head_branch_match": true,
+    "clone_baseline_changed": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "clone_index_unchanged": true,
+    "staged_paths": [],
+    "previous_application_domain_sql_and_harness_receipts_match": true,
+    "prior_19_workout_files_unchanged": true,
+    "diff_check_exit_code": 0
+  },
+  "logs_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-history-panel-review",
+  "log_sha256": {
+    "analyze.log": "336fb33b3ed42a8981012ff4a9999b2c6017d062fc0f84e75cf6a4e05dbaafd3",
+    "format.log": "6e78c8026608cdc276ff9fbae6a4d9a47d6e25a385399b790c195089f27fa5b5",
+    "key-collision-before.log": "be0ceebed6645ddeeed0fb747f7c1637630cfea38fc1f19415b036857fafed20",
+    "panel-after.log": "53ef18ec315bd723df024e11e41ecfc53ce077f3c944c13173df6b1ef4c77512",
+    "tests.log": "577d2fbec0facf0ad53d74f854f9dd249e4bac7b141b2318c965811defca1a6e",
+    "web-build.log": "2f88dd2da9c99dcee14ebb16d62ab4e1dc35d05a2cb6abd69ce6cad9e6070fb0"
+  },
+  "component_review": true,
+  "reference_visual_comparison": false,
+  "app_wired": false,
+  "real_history_gateway": false,
+  "backend_applied": false,
+  "native_verified": false,
+  "m2_runtime_acceptance": false,
+  "independent_backend_review": "NOT_RUN",
+  "next_gate": "Editor/history/auth/pending integration plus separate protected-backend review/implementation; no remote apply inferred"
+}

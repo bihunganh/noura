@@ -1,0 +1,58 @@
+NOURA M2 — protected context SELECT adapter — 04/12/2026
+Scope: concrete SDK/PostgREST client implementation, synthetic HTTP validation.
+M2 remains PARTIAL. No live API/RLS/Android acceptance or database apply.
+
+New source/test
+lib/features/workout/data/supabase_workout_host_context_loader.dart
+test/features/workout/supabase_workout_host_context_loader_test.dart
+Contract: WORKOUT_CONTEXT_READ_CONTRACT_V01_20261204.txt.
+
+Verified owning source
+Profiles schema has id,onboarding_completed_at,updated_at; nickname migration and
+existing auth gateway/validator define completeness. No timezone column exists in
+local migrations. Catalog columns/FK/RLS follow existing foundation SQL proposal;
+proposal unchanged, not imported/applied or promoted to migrations.
+No live remote metadata/data query in this slice; previous preflight is historical.
+
+Implementation
+Isolated request-scoped PostgrestClient uses pinned lease token and public key;
+only GETs, per-request timeout, no implicit retry or shared SDK mutation.
+Fresh owner-filtered profile -> complete joined active catalog with exact count
+-> profile fingerprint recheck. Strong type/ID/enum/side/count validation, reject
+truncation, duplicates, owner mismatch and stale/expired leases. No partial result.
+Current catalog names are not used as historical snapshot labels.
+Timezone source remains explicit/injected pending owner business choice; no
+persisted preference or per-session source automatically selected or installed.
+
+Tests
+35 tests use installed SDK/PostgREST and numeric-loopback HTTP server with synthetic
+JWT/session/rows; verifies outgoing owner filters, GET/headers/count/join/order,
+empty/complete1000/oversized/truncated/malformed catalog, profile completeness and
+normalization, duplicate identities, observable profile races, timezone binding,
+A->B/same-owner rotation/expiry, refresh-pinned token, shared client unchanged,
+HTTP error redaction/no retry, timeout, unsafe endpoint/key rejection and actual
+host lifecycle unlock using this REST adapter. Server does not verify signatures
+or enforce RLS: this is NOT a Supabase JWT/PostgREST authorization test.
+Initial contract test found installed SDK default order descending; adapter now
+requests ascending explicitly. Style/null-check issues were fixed before gates.
+Final gates: focused35/35, format0, analyze0, full716/716, Web build0.
+Source/log hashes and guards are in matching receipt.
+Existing CupertinoIcons/Wasm dry-run notices remain nonblocking. Web build is
+the current main app; new loader is not yet invoked by its route. Network tests
+run in the Dart VM against numeric loopback, not browser CORS or live Supabase.
+
+Remaining
+Timezone source choice, authoritative resolver, catalog provisioning and foundation
+independent review; protected write preview/execute/history adapters, route/startup
+wiring and real JWT/API/Android acceptance. Profile recheck is not cross-table
+atomicity or continuous permission proof; preview/save must reauthorize.
+No existing Workout sources/dependencies/SQL changed; no Git stage/commit/push/PR,
+original repository edits, DB apply or seed. Nutrition, Workout, Progress, AI and
+Progress Review scope retained. No automatic Antigravity dispatch.
+
+Docs and installed API checks
+https://supabase.com/changelog.md
+https://supabase.com/docs/reference/dart/select
+Inspected installed postgrest2.9.1 client/request timeout/dispose/count APIs and
+supabase2.16.1 export; existing supabase_flutter2.17.2 lock/dependencies unchanged.
+Flutter v3 migration notice reviewed; no upgrade performed.

@@ -1,0 +1,86 @@
+{
+  "status": "OFFLINE_SDK_JOURNAL_IMPLEMENTED_AND_AUTHOR_REVIEWED_M3_PARTIAL",
+  "at_utc": "2026-12-09T15:32:29.477638+00:00",
+  "new_dart_tests": {
+    "pass": 51,
+    "journal": 17,
+    "gateway": 31,
+    "interop": 1,
+    "runtime": 2,
+    "exit": 0,
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-sdk-journal-offline\\sdk-focused-reviewed.log"
+  },
+  "node": {
+    "pass": 180,
+    "new_adapter_cases": 20,
+    "fail": 0,
+    "exit": 0,
+    "command": "node --test tools/progress_runtime/test_progress_media_server_adapters_v01.mjs tools/progress_runtime/test_progress_media_read_core_v01.mjs tools/progress_runtime/test_progress_media_grant_core_v01.mjs tools/progress_runtime/test_progress_media_artifact_ports.mjs tools/progress_runtime/test_progress_photo_upload_core.mjs tools/progress_runtime/test_progress_photo_upload_http.mjs",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-sdk-journal-offline\\node-reviewed.log"
+  },
+  "full_flutter": {
+    "pass": 1519,
+    "skip": 25,
+    "fail": 0,
+    "exit": 0,
+    "command": "flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded --concurrency=1",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-sdk-journal-offline\\flutter-full.log"
+  },
+  "format": {
+    "files": 313,
+    "changed": 0,
+    "exit": 0,
+    "command": "dart --suppress-analytics format --output=none --set-exit-if-changed ."
+  },
+  "analyze": {
+    "issues": 0,
+    "exit": 0,
+    "command": "flutter --suppress-analytics --no-version-check analyze --no-pub"
+  },
+  "web": {
+    "exit": 0,
+    "command": "flutter --suppress-analytics --no-version-check build web --no-pub",
+    "warning": "Existing CupertinoIcons font warning"
+  },
+  "interop": {
+    "actual_native_Dart_HTTP_to_Node_Request": true,
+    "actual_file_SQLite_reopen": true,
+    "backing_verifier_admission_usecase": "SYNTHETIC",
+    "actual_JWT_PostgREST_Storage": false
+  },
+  "first_Node_adapter_run": {
+    "pass": 17,
+    "fail": 1,
+    "status": "FAILED_RETAINED",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-sdk-journal-offline\\http-node-first.log"
+  },
+  "first_Dart_format_analyze": "FAILED_NEW_SOURCE_SYNTAX_AND_STYLE_LOGS_RETAINED",
+  "preservation": {
+    "historical_inputs_checked": 1196,
+    "historical_mismatches": [],
+    "frozen_code_files": 541,
+    "code_source_drift": false,
+    "UI_readonly_pins_checked": 26,
+    "old_external_files": 522,
+    "old_reference_files": 214,
+    "original_runtime_files": 341,
+    "old_pins_claims_receipts_changed": false
+  },
+  "rolling_before_sha256": {
+    "docs/STATUS.md": "216afd33977d29b61326eeea6a9319205fddb15ac6c3a99a51385c19c85795ec",
+    "docs/PLAN.md": "819bcffa47d7350b43a4cc228b76f973e8d06d3949d11ee16a2ae8c9bca3a190",
+    "docs/DECISIONS.md": "57c73862be8b0cb39a6e16b05e610e8f35c89d74870d098cf051dc473b5e17d0",
+    "docs/AI_PROJECT_BOARD.json": "e05f8305a9df01dd5a77aec4e88e72c445067593f702f12b41028b8fd44b77d5"
+  },
+  "rolling_after_sha256": {
+    "docs/STATUS.md": "b45c2f5e3fd1f0d605c8aa30a21505dce527caba293b0b217edbd7f77f019d94",
+    "docs/PLAN.md": "1850045e49cf7d7df9f2894bdffb6c186bf0cb2b55fb4038af1eae92602ec6ef",
+    "docs/DECISIONS.md": "8ab04ea68c8e0db4ac9ef6c45d48b9f6fb3e8982f75ae09cef81b9c6a0e3735e",
+    "docs/AI_PROJECT_BOARD.json": "ef117282c0a7651acdac6ff3d8de64708099a391601eb46e7e5cf4181ba4a1e9"
+  },
+  "new_DEV_Auth_SQL_Storage_device_operations": 0,
+  "default_gate_opened": false,
+  "public_protocol_hosting_approved": false,
+  "Android_accepted": false,
+  "independent_reviewer": false
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "B2_RETRY1_OFFLINE_REVIEW_RECEIPT",
+  "status": "READY_FOR_OWNER_START_REVIEW_ONLY",
+  "manifest_sha256": "337826315681893fffb98eb6bb5cd86a3bd14b76d4a367827d72da2e3a71a23c",
+  "packet_sha256": "8e500daae37312772d9f2bd1e5eb6f2d039e16211f399155aed6a3800271ab3e",
+  "review_sha256": "4e76e1650a5dc253fbc56e1a03cae1e4596dc94e7893ab80326e1d76d3ade792",
+  "source_pins": 340,
+  "preserved_external_pins": 126,
+  "tool_pins": 4,
+  "python_tests_passed": 26,
+  "node_tests_passed": 3,
+  "offline_dart_child": "PASS_SYNTHETIC_ONLY",
+  "bootstrap": "ACTUAL_OPT_IN_ABSENT_SKIP",
+  "Auth_DEV_calls": 0,
+  "live_root_exists": false,
+  "live_flags": false,
+  "Flutter_write_gate": false,
+  "M3": "PARTIAL"
+}

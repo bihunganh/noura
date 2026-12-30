@@ -1,0 +1,14 @@
+{
+  "purpose": "M3_W1_OWNER_ONE_SHOT_START",
+  "recorded_at": "2026-12-06T18:24:30.862079+00:00",
+  "run_id": "80347497-532d-49e0-990d-f627a16c1424",
+  "scope_file": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+  "scope_sha256": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+  "owner_statement": "Duyệt bắt đầu W1 theo manifest đã chốt. M2 vẫn idle; kiểm tra metadata mới và mở terminal để tôi nhập credentials kín đúng A/B M2. Giữ gate Flutter đóng, không tạo Storage.",
+  "auth_start_approved": true,
+  "m2_idle_confirmed": true,
+  "fixture_scope_and_retention": "UNCHANGED_APPROVED_MANIFEST",
+  "flutter_write_gate": false,
+  "storage_allowed": false,
+  "automatic_retry_allowed": false
+}

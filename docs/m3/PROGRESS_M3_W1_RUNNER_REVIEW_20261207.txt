@@ -1,0 +1,157 @@
+NOURA M3 — W1 RUNNER BUILD / OFFLINE AUTHOR REVIEW — 07/12/2026
+STATUS: OFFLINE_RUNNER_READY_SELF_REVIEW_PASS / REAL_W1_NOT_RUN.
+Scope/retention OWNER APPROVED; live/Auth/fixture dispatch explicitly WITHHELD.
+Author built and reviewed this runner in the same chat. No subagent/non-author
+review was requested or performed; no independent security acceptance claim.
+
+1. Approved immutable scope / verified repository
+Owner: "Duyệt manifest W1 và phần dữ liệu giữ lại như đề xuất. Tiếp tục xây, kiểm
+tra và review runner với đúng A/B M2; giữ gate Flutter đóng, chưa chạy Auth, ghi
+fixture hay tạo Storage."
+Repo C:/dev/noura-m2-workout-20261202-151651-verified,
+branch feat/ai-workflow-v2, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Manifest PROGRESS_M3_W1_MANIFEST_20261207.json remains byte-exact SHA256:
+d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af
+Run80347497-532d-49e0-990d-f627a16c1424, A/B frozen M2 UIDs unchanged.
+38approved source pins matched before work. Preserve727source-file hash baseline;
+all old claimed runs/reports/results, R0 BASIC PASS and original case ledger.
+No need to approve scope/retention again. OWNER_APPROVAL JSON records approval
+separately; original proposal flags are historical input, never rewritten.
+
+2. Implementation files (all new, no app/R0/M2 runtime edits)
+tools/progress_runtime/w1_protocol.py:
+- Fixed raw HTTP engine with declared73attempt schedule, literal route/method/
+  nonce/command/envelope, owner/bearer/session/proof/target/warning binding.
+- Stdlib direct TLS fixed project host; no proxy/redirect/retry/cert override.
+  Synthetic transport factory only literal127.0.0.1; synthetic result kind fixed.
+- Bounded worker includes DNS/connect/read in15second wall timeout. Cancellation
+  fences unsent work after connect. Already reserved/sent work can arrive/commit
+  late, so timeout/not_found never means no-write. No resend/new command key.
+- Normal sequence/caps checked before IO. Only unused preallocated same-command
+  lookup allowed after failure, then STOP; no recovery resume or disposition.
+- A/B login/getUser must bind expected UID; JWT sub/session_id/expiry checked
+  locally for scope/time budget, not claimed as signature verification.
+  Minimum21minute token lifetime before initial writes,20minute total/60s cleanup.
+- Preview exact target/warnings before confirmation; proof RAM-only with actor/
+  same session, original command and expiry. One exact reuse and historical
+  execute replay are explicit scheduled cases, not automatic retry.
+- W08 persists exact synthetic command/key/hash journal before execute, discards
+  response bytes before parse/acceptance; exact applied lookup alone resolves/
+  renames journal. not_found/unknown/rejected/IO fault retain it and stop.
+- W16 monotonic TTL+2second wait segmented<=30s, no polling/server-clock edit.
+  Time/token guard before wait; no re-preview. Live natural expiry still untested.
+- D01/D02 only after all preceding W cases PASS; D02 also requires D01 PASS.
+- Local cleanup only fresh exact run session after getUser verification. Wrong/
+  unbound login is NOT_CONFIRMED, never generic/global/other-session logout.
+  HTTP200/204 accepted is not revocation proof; overall manifest PASS expects204.
+- Sanitized progress/result only fixed IDs/status/enums; credentials/tokens/
+  proofs/raw bodies/stacks/unknown UID/email never exported. Not RAM zeroization.
+
+tools/progress_runtime/w1_runner.py:
+- Default offline check; separate source-pinned wrapper, no live opt-in by default.
+  CLI --live/--child and direct live factory reject current locked wrapper before
+  input/claim/client/Auth. Future source-pinned START record required.
+- Claim exclusive binds scope/wrapper/preflight hashes; child started marker
+  exclusive precedes live client and binds current PID. Revalidate metadata
+  hash/freshness after package checks; every Auth dispatch checks<=5minute age.
+- Git helpers limited10s each, system/Git-config env only; empty Windows config
+  values preserved without forwarding W1 credentials/admin/proxy/runtime opt-ins.
+- Hidden credentials future local-only RAM/child env. No CLI secret arguments.
+  Child stdout/stderr discarded, timeout/interrupt targets only spawned PID/tree.
+- Strict finalizer: live kind/entry/claim/launcher,73exact trace verdicts,18cases,
+ 302second wait, resolved journal,13verified receipts, cleanup and independent
+  fresh metadata order/footprint. New finalized.json only; raw result unchanged.
+
+tools/progress_runtime/w1_metadata.py + preflight/postflight READONLY SQL:
+- Explicit owner/namespace filters. Before run all6owner counts0, generated
+  global entity IDs unused, no fixture keys. Pre returns no saved/health values.
+- Post compares33rows, exact IDs/date/versions/deleted/values,14preview keys/TTL/
+  expired challenge and13historical receipt targets/envelope hashes. No
+  confirmation_secret, auth.sessions inventory or unrelated row bodies.
+- Dedicated nonempty W1 validator, not fake zero counts to satisfy R0 validator.
+- On aborted/partial runs strict normal postflight can reject; keep raw sanitized
+  tool receipts/counts for operator review, never weaken validation or retry.
+
+New test_w1_protocol.py/test_w1_runner.py, README_W1.md, and
+validate_w1_postgres_local.py provide offline tests/operator workflow.
+Wrapper source pins52. No production Dart/domain/UI/SDK/SQL migration/dependency
+source changed. Ordinary Flutter/SDK write gates remain false.
+
+3. Review findings and corrections before release
+R-A: Request-origin/order and scope guard tightening. Added independent literal
+host/route checks in transport, normal-order guard, one recovery-slot boundary,
+direct live-factory authorization/PID/root recheck and predecessor disposition.
+Regression tests block edited route/nonce/bearer, reordering and factory bypass.
+R-B: Credential/metadata lifecycle. Scrubbed Git helper environment, bounded Git,
+claim-pinned preflight bytes and revalidated freshness before client/Auth. Tests
+reject changed/stale preflight after claim and prove no client construction.
+R-C: Ambiguity/cleanup truthfulness. Wrong/unbound A may have issued a session;
+report NOT_CONFIRMED, no logout of unknown session. Preserve core failure stage
+through cleanup;200accepted does not become exact204PASS. Tests retain journal,
+never retry/rekey, do at most allocated lookup, stop after even applied recovery.
+R-D: Postflight exactness/export. Strict JSON/types/key/owner/hash/history and
+saved-target matching; synthetic/extra-secret/malformed result cannot finalize.
+Author observed no remaining P1/P2 within checked scope; this is bounded
+self-review, not independent assurance or proof of unrun live branches.
+
+4. Actual fresh validation / scope labels
+70Python PASS =24existing R0 +46new W1 tests.
+Includes full73request model and real loopback HTTP, wrong-account/credentials/
+short token, nonce/owner/target/proof mismatch, reused challenge, timeout before/
+after commit and bound recovery without resume, journal IO/absent lookup retention,
+late unsent connect cancellation, stale context/timebox, cleanup503/200, tampered
+metadata namespace/values/receipts/TTL, source pins/claim/entry/secret environment,
+synthetic rejection and unit-only positive finalizer contract with mocked root/
+authorization. Unit finalizer fixtures stay temporary, not real live receipts.
+
+Isolated PostgreSQL17.12:8checks PASS on final protocol/metadata sources,
+actual73HTTP->public SQL RPC requests and18W/D cases with exact33row postflight.
+Auth is synthetic local claims/session rows. Expiry timestamps shifted ONLY in
+that disposable cluster while fake monotonic clock advances: not natural5minute
+or live JWT/PostgREST-policy evidence. Legacy synthetic sentinel unchanged.
+Final cluster stopped; no existing data directory re-used. PG counts are8 for
+the final suite, not accumulated across preliminary runs.
+Cluster result:
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261207-m3-w1-runner-1796578680279\release-pg\cluster-8353620bd8d24d3d89a1965741aca0e5\result.json
+
+Full Flutter1095PASS+3live opt-inSKIP with retained local M2wire fixture.
+Format234files/0changed, analyze0issues, Web build exit0, oracle61coherent cases,
+git diff --check0. Existing missing CupertinoIcons font warning remains.
+After final Python-only Git/preflight review changes, Python70and CLI checks
+rerun; PG8rerun on final protocol. No Dart change after Flutter checks, so no
+unjustified repeat of Flutter suite/build.
+Runtime opt-ins scrubbed during validation. Real W1/Auth/DEV fixture cases NOT_RUN.
+
+5. Intermediate failures retained (no real credentials)
+- First protocol fixture timed out its own recovery lookup as well as mutation;
+  fixed fixture to target only preview/execute for the intended not_found case.
+- First operator tests mocked Popen used by Git checks; scoped mock to package
+  boundary. SQL no-DML regex mistook quoted privilege names for statements;
+  strip SQL literals before checking. No DML introduced by metadata query.
+- Windows patch.dict restored an empty Git config value into Python mapping but
+  not inherited native env, causing Git128. Reproduced missingGIT_CONFIG_VALUE_0;
+  explicit filtered env fixes production and tests without disabling Git checks.
+- One new test block initially misplaced its bootstrap assertion; corrected.
+- Unit finalizer temp8.3path required resolve() to match canonical protected path;
+  fixed fixture, not production path guard. All errors/logs preserved externally.
+
+6. Authorization/current state
+Approval scope/retention persists. Wrapper:
+PROGRESS_M3_W1_RUNNER_20261207.json, status ready/self-reviewed,
+live_permitted=false / auth_start_approved=false. No START record, real claim,
+real credential prompt or terminal launched. No DEV Auth/API/admin query/fixture/
+Storage/app/device/pending queue operation in this task; only public docs plus
+local synthetic HTTP/PG. No stage/commit/push or dependency upgrades.
+Current ledger stays7PASS/21NOT_RUN; real W1 NOT_RUN, M3 PARTIAL. R07-R09,
+real expiry/revoke, production SDK/SQLite/native writer, media/Storage and M3/
+AC-P/S acceptance not asserted. Older unverified sessions remain unresolved.
+
+Future explicit start: confirm M2idle, fresh get_project+exact pinned pre SQL,
+pack within5minutes, record source-pinned START authorization and activate only
+wrapper flags; hidden local input. No scope reapproval, no old claim reset or
+date/key/budget/account changes. Post actual run, exact postflight before PASS.
+
+Evidence root:
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261207-m3-w1-runner-1796578680279
+Contains baseline, every failed/successful test log, synthetic cluster results,
+current source hashes and final audit/receipt. Sibling receipt binds final sources.

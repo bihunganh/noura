@@ -1,0 +1,53 @@
+NOURA M3 — CONFIRMATION UI FIX CUI-F1/P2 — OWNER MANUAL RELAY
+Status: READY_FOR_MANUAL_RELAY; not yet fixed or accepted.
+Workspace: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+
+READ FIRST / PREFLIGHT
+Read CODEX_PROGRESS_CONFIRMATION_UI_REVIEW_20261209.txt and run the3 read-only
+Codex regression tests to observe the current failure. Check ALL entries in
+PROGRESS_M3_CONFIRMATION_UI_FIX_SOURCE_PINS_20261209.json before edits. A mismatch
+means stop and report; do not overwrite/repin other work. Keep old integrated
+pins, source evidence and original delivery report/receipt immutable.
+
+ALLOWLIST — ONLY THESE4 FILES
+EDIT lib/features/progress/presentation/widgets/progress_confirmation_section.dart
+EDIT test/features/progress/progress_confirmation_section_test.dart
+NEW docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_REPORT_20261209.txt
+NEW docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_REPORT_20261209.receipt.json
+The new report/receipt must not already exist. No other file changes, including
+Codex regression tests, Page, binding, domain/controller/submission/SDK/pending,
+providers, SQL, dependencies, gates or rolling project documentation.
+
+FIX THE OBSERVED PRESENTATION BUG
+An old applied confirm/reconcile completion can announce saved71 over the newer
+unsaved72 form. A normal new form after a completed save also retains old success.
+Make the smallest UI-only correction. Permit legitimate own-reload success;
+prevent stale completion or banner from describing/replacing a newer form/ticket.
+Keep newer busy state/warning acknowledgement and original rebind protections.
+Do not inspect private submission proof fields or reimplement persistence logic.
+Do not auto-confirm, retry execute, retire pending on notFound or issue a new key.
+Do not bypass progressWritesEnabled=false/state.canCommit=false/isEnabled=false.
+
+REGRESSIONS / ACCEPTANCE FOR THIS FIX ONLY
+Read-only test/features/progress/progress_confirmation_section_review_test.dart
+contains confirmDuringReload, recoveryDuringReload and confirmThenNewForm.
+All3 must PASS unchanged, together with all11 original tests. Keep the save71 /
+draft72 / exactly1execute checks. Do not remove, skip or weaken tests/banners to
+avoid the finding. Add focused coverage that a newer server ticket/acknowledgement
+and busy operation survive a stale old completion, and legitimate confirm and
+reconcile still show correct success when no newer form exists. Use deterministic
+Completers/synthetic scheduling, no sleeps or real service calls.
+
+CHECKS / DELIVERY
+Format only the2 editable Dart files. Run analyze --no-pub, original + read-only
+review tests together, and the whole test/features/progress suite. Retain every
+intermediate failure and distinguish canceled/full/focused results. Report exact
+commands, exits, counts, hashes of outputs and logs. Hash every read-only pin
+again after edits; the2 editable pins may change and must be listed explicitly.
+Receipt must include the exact FIX_SOURCE_PINS file hash and outputs_sha256
+(exclude the receipt itself). Keep original report/receipt, all old claims and
+logs intact. No stage/commit/push/reset/stash. No Auth/DEV/key/device/SQL/Storage,
+fixture/object write or app mounting. Codex reviews and owns mounting afterward.
+No Android/visual/live acceptance or M3 accepted claim from these offline tests.
+Owner manually returns the new fix report/receipt to Codex.

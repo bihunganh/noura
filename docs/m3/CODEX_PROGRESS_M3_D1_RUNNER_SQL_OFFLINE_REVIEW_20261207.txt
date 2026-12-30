@@ -1,0 +1,108 @@
+NOURA M3 — D1 RUNNER / SQL OFFLINE REVIEW — 2026-12-07
+PASS_BOUNDED_OFFLINE / POLICY_AND_DESIGN_APPROVED / NO_DEV_START
+
+Owner scope and immutable history
+Owner approved PH01–PH08 and exact D1 design, then authorized offline runner/SQL
+construction, checks and review. New disposition records approval without
+changing historical pending documents, manifest, source pins or consumed runs.
+No Auth/DEV apply/fixture/Storage/device authority. Flutter write gate closed.
+Implementation: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+feat/m3-completion-20261207, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Original: C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2,
+same HEAD. Both indexes empty, caller-owned dirty work preserved; no stage/push.
+
+New source / prepared package
+- tools/progress_runtime/d1_offline_v01.py: actual12slot controller, loopback
+  HTTP adapters, exclusive claim and flush/fsync-before-request journal.
+- tools/progress_runtime/test_d1_offline_v01.py:26tests including ambiguity,
+  exact preconditions/route bounds, drift, pin/claim/result collision and disk I/O.
+- tools/progress_runtime/test_d1_postgres_v01.py:43checks with actual pinned
+  deny/RPC SQL and controller/HTTP end-to-end on new local PostgreSQL17 databases.
+- supabase/proposals/progress_media_d1_catalog_v01.sql: readonly canonical
+  function/schema/relation/constraint/index/ACL/RLS/policy and owner-role oracle.
+- docs/m3/PROGRESS_M3_PHOTO_D1_OWNER_APPROVAL_20261207.txt
+- docs/m3/PROGRESS_M3_D1_OFFLINE_RUNNER_CONTRACT_20261207.txt
+- docs/m3/PROGRESS_M3_D1_OFFLINE_PACKAGE_20261207.json
+Plus this review, new source capsule and receipt:10new files total.
+Only4mutable operational docs updated: STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD.
+Six new docs and4operational docs mirrored to original for handoff; no Python,
+SQL or Flutter source copied/edited in original runtime. Resolve source paths
+against implementation_workspace, not the original documentation mirror.
+
+Review findings / corrections
+1. Unknown SQL/bucket commit never retries or reports PASS. Three bounded
+   readonly postflight slots reconcile only an allowed partial D1 prefix.
+   Any missing/invalid postflight requires external admin review.
+2. Journal event write/flush failure blocks further adapter calls, including
+   postflight; root/claim and result collisions preserve old bytes. Close/result
+   failure cannot leave returned PASS. Not a Windows directory/power-loss proof.
+3. Original manifest +13inputs +5pin files and new8input package checked before
+   preflight and each mutation. Missing inputs, source drift or age>30seconds
+   stops before next operation. No old pin is rewritten to absorb drift.
+4. Local sockets numeric127.0.0.1/::1 only, constructor+dispatch guard. No remote
+   URL, proxy, redirect, retry, user key or credential input. Method/body/path
+   allowlists exclude Auth/object/delete/other bucket routes; strict bounded JSON.
+   Storage apikey in these tests is explicitly SYNTHETIC, never a real key.
+5. Exact actual PostgreSQL catalog digests match a separate synthetic oracle DB
+   built from the same pinned SQL, including grants/default-disabled state and
+   9functions. This is a drift check, not an independent behavioral oracle.
+   Existing deny SQL bytes remain exactly the owner-reviewed manifest hash.
+6. Restrictive policies deny target CRUD even with broad PUBLIC permissive
+   policies; other-object select/insert/delete remain allowed. Role/BYPASS,
+   RLS-off, target collision, repeat and non-owner apply fail closed; concurrent apply has
+   one winner and one stopped transaction, no half-applied policy pair.
+7. Candidate SQL alone does not detect every inherited Storage-owner bypass.
+   Readonly catalog oracle detects that graph and controller requires a safe
+   preflight proof. Callable SECURITY DEFINER/privileged endpoint audit remains
+   an additional hosted prerequisite; table RLS is not proof against those paths.
+8. Admin/Storage HTTP bridge is SYNTHETIC ONLY. It is not a real project metadata
+   authority or API capability attestation. SQL tests cover local DB role/RLS,
+   not actual signed-URL issuance/public URL/CDN/JWT/PostgREST behavior.
+
+Actual validation, final revision
+Evidence directory:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-d1-runner-offline-v1
+- before.json freezes634prior source/doc bytes before edits.
+- python -m unittest discover -s tools/progress_runtime -p test_d1_offline_v01.py -v
+  exit0:26PASS; d1-unit-final.log.
+- python tools/progress_runtime/test_d1_postgres_v01.py
+  exit0:43PASS; d1-pg-final.log and latest pg-*/result.json.
+  Actual candidate SQL only ran inside NEW disposable LOCAL synthetic DBs.
+  No old cluster reused; all4new clusters stopped and postmaster.pid absent.
+- python tools/progress_runtime/d1_offline_v01.py --check
+  OFFLINE_SOURCE_CHECK_PASS, livefalse/credentialfalse,12logical slots.
+- dart --suppress-analytics format --output=none --set-exit-if-changed .
+  exit0:285files,0changed; format.log.
+- flutter --suppress-analytics --no-version-check analyze --no-pub
+  exit0:0issues; analyze.log.
+- flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded
+  exit0:1392PASS/24SKIP/0FAIL; test.log. Live opt-in env variables removed from
+  test subprocess environment; no real Auth fixture or credential supplied.
+- flutter --suppress-analytics --no-version-check build web --no-pub
+  exit0; web.log. Existing missing Cupertino font and wasm advisories remain;
+  no dependency/tool upgrade or warning suppression change.
+- validate_final.py + validation.json:634old sources/doc bytes,5old pin manifests,
+  341original runtime sources/126external files/4tools unchanged; Git branch/HEAD/
+  empty index and diff --check verified. New files UTF8/whitespace checked.
+
+Intermediate test failures preserved
+Two local PG harness attempts tried changing bootstrap postgres superuser status
+and stopped with0A000. Both clusters were stopped; harness now bootstraps a
+separate synthetic_admin, allowing honest non-superuser postgres permission tests.
+An expanded pin-check mock intercepted both package and historical manifest,
+causing one unit-test KeyError. Scoped the mock to package only; final26PASS.
+These corrections affected NEW test files only; no pinned SQL/app source edited.
+
+Remaining live gates
+This is Codex bounded source/test review, not separate non-author acceptance.
+12logical loopback slots are NOT an approved hosted HTTP request budget; real
+admin collection may fan out. Hosted transport/secret entry, fresh trusted admin
+receipts, exact migration/query/request capsule and deployed Storage versioning/
+policy ownership/privileged bypass audit still require preparation/review.
+Actual SDK SR2 must pass against frozen34/old schema before any media DDL;
+alternative baseline needs separate approval. No schema exposure, endpoint,
+worker/secret/config enable, normalizer registration, upload, fixture, cleanup,
+destructive rollback or device run was performed.
+No hosted DEV metadata or Auth requests, no SQL apply or Storage actions on DEV.
+App writefalse/readfalse/confignull/media gatewaynull; media runtime remains
+unactivated. M3 PARTIAL, no AC-P/S/native/production acceptance.

@@ -1,0 +1,245 @@
+{
+  "status": "R0_BASIC_7_PASS_21_NOT_RUN_W1_NOT_AUTHORIZED",
+  "date": "2026-12-07",
+  "target": "wuhxwgbhioooibquvbrt",
+  "run_id": "7ca88dd5-349a-4cd3-b9c3-95c5b3c29487",
+  "evidence_scope": "LIVE_JWT_POSTGREST_R0_BASIC",
+  "source_template_sha256": "355b7a12b55bbdfce7c9bb1497fcf157004631891101b988a4ca6ad5407f7705",
+  "approved_account_ids": {
+    "A": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+    "B": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+  },
+  "fixed_read_range": {
+    "from": "2026-12-06",
+    "to": "2026-12-06"
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "stage": "read_only",
+      "purpose": "URL/RPC/binding/timeout",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R02",
+      "stage": "read_only",
+      "purpose": "No bearer/tampered/malformed JWT denied",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R03",
+      "stage": "read_only",
+      "purpose": "A context/snapshot",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R04",
+      "stage": "read_only",
+      "purpose": "B scope; empty not sufficient isolation proof",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R05",
+      "stage": "read_only",
+      "purpose": "Private table denied/unexposed",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R06",
+      "stage": "read_only",
+      "purpose": "Lookup absent remains ambiguous",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R07",
+      "stage": "read_only",
+      "purpose": "Account/same-owner session replacement",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "R08",
+      "stage": "read_only",
+      "purpose": "Refresh captured token/new-session lookup",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "R09",
+      "stage": "read_only",
+      "purpose": "Natural expiry/session-only revoke; NOT_RUN if unavailable",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "R10",
+      "stage": "read_only",
+      "purpose": "No Progress row-count changes",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "W01",
+      "stage": "write_fixture",
+      "purpose": "A preference UTC",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W02",
+      "stage": "write_fixture",
+      "purpose": "B preference UTC",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W03",
+      "stage": "write_fixture",
+      "purpose": "A phase one",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W04",
+      "stage": "write_fixture",
+      "purpose": "A overlap preview denied",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W05",
+      "stage": "write_fixture",
+      "purpose": "A adjacent phase",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W06",
+      "stage": "write_fixture",
+      "purpose": "A daily create",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W07",
+      "stage": "write_fixture",
+      "purpose": "Same-day duplicate rejected",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W08",
+      "stage": "write_fixture",
+      "purpose": "A patch with lost response and receipt lookup",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W09",
+      "stage": "write_fixture",
+      "purpose": "Stale CAS rejected",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W10",
+      "stage": "write_fixture",
+      "purpose": "A delete",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W11",
+      "stage": "write_fixture",
+      "purpose": "Historical replay no resurrection",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W12",
+      "stage": "write_fixture",
+      "purpose": "A restore same ID/day",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W13",
+      "stage": "write_fixture",
+      "purpose": "B same-day distinct owner metric",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W14",
+      "stage": "write_fixture",
+      "purpose": "B lookup A key absent; no A receipt disclosure",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W15",
+      "stage": "write_fixture",
+      "purpose": "B/anon isolation with real distinct records",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "W16",
+      "stage": "write_fixture",
+      "purpose": "A expired preview denied, no additional receipt",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "D01",
+      "stage": "disposition",
+      "purpose": "A phase deletes x2",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "D02",
+      "stage": "disposition",
+      "purpose": "A/B metric delete; no hard cleanup",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    }
+  ],
+  "summary": {
+    "PASS": 7,
+    "NOT_RUN": 21
+  },
+  "limits": [
+    "R07-R09/W1 NOT_RUN",
+    "Empty A/B snapshots do not prove isolation with nonempty data",
+    "Cleanup accepted is not session-revocation proof",
+    "No native/M3 acceptance",
+    "R01 confirms bounded normal operation, not injected outage/timeout branches",
+    "R05 private schema probes returned406/unexposed, not direct client SELECT success or row-level proof",
+    "Older unconfirmed sessions are not cleaned by RETRY4 local logout"
+  ],
+  "evidence_sha256": {
+    "docs\\m3\\PROGRESS_M3_R0_RUNNER_RETRY4_20261207.json": "3471b5af231cae301ad4d1ea1a8419a4f3ee81b1dd7ae0f6fe0e884fa5ca69e2",
+    "docs\\m3\\PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY4.json": "3e13d03435cdb3ad8e82e5501b2d6e1d936f55565e494308aa5eb30a12c24cf0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-start-1796577062009\\activation.json": "f5620900470a1ac84e886a8353e587a54b101b42bcd46b3540f86e6b6c279dc6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-start-1796577062009\\preflight.json": "0789bac24612d211de9d6dadc24b2d7bf639139a760f191054e9e08c88fb4306",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-postflight-1796577208005\\project-result.json": "6ab14d9c150d6bfdb78a369d48947ed26339711d8e62c1de2205f8187c809e19",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-postflight-1796577208005\\sql-result.json": "60b403d4eada1866fef18d9cb106edd99ba7b7d17fbc313ed420b0cc0e859b81",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-r0-retry4-postflight-1796577208005\\postflight.json": "369b764eb50df915d2a75a0edb96a6478f5bc8c8324efc39b9deb49a720196bb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\claim.json": "b42a4c65f5ff714ae890f5ed5975619c9b6d7f4ce11e53da6586326e7873f199",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\started.json": "15f24f344d18afae9e4a701897d511840c3a3f7263e35fec2880d5230b00662f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\result.json": "e18a8f490cad4cd3eb420b1dd86c7a71c046b74655abf04ba194ff4f1e65b989",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\launcher-status.json": "211e3a24a27f61e8eae6fa7f463401703909a30fce0329c3013fe70be3e6396b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-r0-live\\7ca88dd5-349a-4cd3-b9c3-95c5b3c29487\\finalized.json": "bcdf6c062203f10faf910d8249e492a83510683f454d6dd435ca33dd6f08dc6d"
+  },
+  "flutter_write_gate": false,
+  "fixture_writes": 0,
+  "storage_operations": 0,
+  "W1_write_authorized": false
+}

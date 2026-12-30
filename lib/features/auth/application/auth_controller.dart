@@ -10,6 +10,7 @@ import '../../profile/application/nickname_draft_controller.dart';
 import '../../profile/data/supabase_profile_gateway.dart';
 import '../../profile/domain/nickname_validator.dart';
 import '../../profile/domain/profile_gateway.dart';
+import '../data/social_auth.dart';
 import '../data/supabase_authentication_gateway.dart';
 import '../domain/auth_models.dart';
 import '../domain/authentication_gateway.dart';
@@ -36,6 +37,9 @@ final profileGatewayProvider = Provider<ProfileGateway>(
 final authSignInTimeoutProvider = Provider<Duration>(
   (ref) => const Duration(seconds: 15),
 );
+
+// Invalidate mounted form controllers too, even for A -> null -> A in one frame.
+final onboardingDraftIdentityProvider = Provider<Object>((ref) => Object());
 
 enum AuthTransientScope { signIn, signUp, otp, onboarding, nickname }
 
@@ -92,14 +96,39 @@ final authControllerProvider = NotifierProvider<AuthController, AuthViewState>(
 
 class AuthController extends Notifier<AuthViewState> {
   static const missingProfileMessage =
-      'Your account profile is unavailable. Retry or sign out.';
+      'Không tải được hồ sơ. Hãy thử lại hoặc đăng xuất.';
 
   StreamSubscription<AuthUserSession?>? _subscription;
   Timer? _cooldownTimer;
   bool _verificationInProgress = false;
   bool _disposed = false;
   int _sessionResolutionGeneration = 0;
+  int? _pendingProfileLookup;
+  int? _pendingSignOut;
+  int? _nicknameEditGeneration;
   String? _latestSessionUserId;
+  // Keep the owner through bootstrap and error states that omit session.userId.
+  // A guest draft can be claimed by the first authenticated user.
+  String? _draftOwner;
+
+  void _discardOwnedDraft() {
+    _draftOwner = null;
+    _pendingSignOut = null;
+    _transientRequests.clear();
+    _submittingOwner = null;
+    _resendingOwner = null;
+    ref.read(onboardingControllerProvider.notifier).reset();
+    ref.read(nicknameDraftControllerProvider.notifier).reset();
+    ref.invalidate(onboardingDraftIdentityProvider);
+  }
+
+  bool _ownsDraft(String? userId) =>
+      !_disposed &&
+      userId != null &&
+      userId == _draftOwner &&
+      state.session.userId == userId &&
+      _auth.currentSession?.userId == userId;
+
   int _nextTransientOwner = 0;
   int _nextTransientRequest = 0;
   final Map<int, int> _transientRequests = <int, int>{};
@@ -164,7 +193,15 @@ class AuthController extends Notifier<AuthViewState> {
     if (_disposed) return;
     _subscription = _auth.sessionChanges.listen(
       (session) {
-        if (_disposed || _verificationInProgress) return;
+        if (_disposed) return;
+        // OTP owns its initial sign-in event, never a later logout/switch
+        // while nickname or onboarding writes are in flight.
+        if (_verificationInProgress &&
+            session != null &&
+            (_draftOwner == null || _draftOwner == session.userId)) {
+          return;
+        }
+        _verificationInProgress = false;
         if (session == null) {
           _setSignedOut();
         } else {
@@ -204,6 +241,12 @@ class AuthController extends Notifier<AuthViewState> {
   Future<void> _resolveSession(AuthUserSession session) async {
     _stopCooldown();
     final generation = _invalidateSessionResolutions(session.userId);
+    _pendingProfileLookup = generation;
+    if (_draftOwner != null && _draftOwner != session.userId) {
+      _discardOwnedDraft();
+      state = const AuthViewState();
+    }
+    _draftOwner = session.userId;
     try {
       final profile = await _auth.getProfileAccessState();
       if (!_isCurrentResolution(generation, session.userId)) return;
@@ -241,6 +284,8 @@ class AuthController extends Notifier<AuthViewState> {
           message: SafeErrorMapper.auth(error).message,
         ),
       );
+    } finally {
+      if (_pendingProfileLookup == generation) _pendingProfileLookup = null;
     }
   }
 
@@ -255,6 +300,12 @@ class AuthController extends Notifier<AuthViewState> {
     state = state.copyWith(isSubmitting: true, clearError: true);
     try {
       final outcome = await _auth.signUp(email: email, password: password);
+      // A response may arrive after SDK logout or a different sign-in.
+      // Never start a profile lookup (or switch back to OTP) for that result.
+      if (_disposed ||
+          _auth.currentSession?.userId != outcome.session?.userId) {
+        return false;
+      }
       if (!_isTransientRequestCurrent(owner, request)) {
         if (outcome.session != null) await _resolveSession(outcome.session!);
         return outcome.session != null;
@@ -271,11 +322,12 @@ class AuthController extends Notifier<AuthViewState> {
         return true;
       }
       if (outcome.session == null) {
-        throw const AuthFailure('A session was not created.');
+        throw const AuthFailure('Chưa tạo được phiên đăng nhập.');
       }
       await _resolveSession(outcome.session!);
       return true;
     } catch (error) {
+      if (_disposed || _auth.currentSession != null) return false;
       _setTransientError(
         message: SafeErrorMapper.auth(
           error,
@@ -287,7 +339,53 @@ class AuthController extends Notifier<AuthViewState> {
       );
       return false;
     } finally {
-      if (_submittingOwner == owner &&
+      if (!_disposed &&
+          _submittingOwner == owner &&
+          _isTransientRequestCurrent(owner, request)) {
+        _submittingOwner = null;
+        state = state.copyWith(isSubmitting: false);
+      }
+    }
+  }
+
+  /// Browser launch is not proof of authentication. Only the SDK session
+  /// stream can resolve the profile and unlock the existing routes.
+  Future<void> openSocialAccount(
+    SocialAccount account, {
+    required int operationOwner,
+  }) async {
+    final scope = _transientScopes[operationOwner];
+    final service = ref.read(socialAuthProvider);
+    if (scope != AuthTransientScope.signIn &&
+            scope != AuthTransientScope.signUp ||
+        service == null ||
+        state.session.status != AuthStatus.signedOut ||
+        state.isSubmitting ||
+        state.isResending ||
+        _auth.currentSession != null ||
+        ref.read(socialAccountsProvider).asData?.value.contains(account) !=
+            true) {
+      return;
+    }
+    final (owner, request) = _startTransientRequest(operationOwner);
+    _submittingOwner = owner;
+    state = state.copyWith(isSubmitting: true, clearError: true);
+    try {
+      final launched = await service
+          .open(account)
+          .timeout(ref.read(authSignInTimeoutProvider));
+      if (!launched) throw StateError('Browser unavailable');
+    } catch (_) {
+      if (_disposed || state.session.status != AuthStatus.signedOut) return;
+      _setTransientError(
+        message: 'Chưa mở được ${account.label}. Hãy thử lại hoặc dùng email.',
+        scope: scope!,
+        owner: owner,
+        request: request,
+      );
+    } finally {
+      if (!_disposed &&
+          _submittingOwner == owner &&
           _isTransientRequestCurrent(owner, request)) {
         _submittingOwner = null;
         state = state.copyWith(isSubmitting: false);
@@ -308,10 +406,15 @@ class AuthController extends Notifier<AuthViewState> {
       final session = await _auth
           .signIn(email: email, password: password)
           .timeout(ref.read(authSignInTimeoutProvider));
+      if (_disposed || _auth.currentSession?.userId != session.userId) {
+        return false;
+      }
       await _resolveSession(session);
-      return true;
+      return !_disposed && _auth.currentSession?.userId == session.userId;
     } catch (error) {
+      if (_disposed) return false;
       if (state.session.isSignedIn) return true;
+      if (_auth.currentSession != null) return false;
       final failure = SafeErrorMapper.auth(error);
       if (_isTransientRequestCurrent(owner, request)) {
         state = state.copyWith(
@@ -319,6 +422,7 @@ class AuthController extends Notifier<AuthViewState> {
               ? AuthSessionState(
                   status: AuthStatus.signedOut,
                   pendingEmail: email,
+                  recoveringEmail: true,
                 )
               : state.session,
         );
@@ -341,7 +445,13 @@ class AuthController extends Notifier<AuthViewState> {
   }
 
   Future<bool> verifyOtp(String token, {int? operationOwner}) async {
-    if (state.isSubmitting || token.length != 6) return false;
+    if (state.isSubmitting ||
+        state.isResending ||
+        state.session.status != AuthStatus.signedOut ||
+        !RegExp(r'^[0-9]{6}$').hasMatch(token)) {
+      return false;
+    }
+    final recovering = state.session.recoveringEmail;
     final email = state.session.pendingEmail;
     if (email == null) return false;
     final (owner, request) = _startTransientRequest(operationOwner);
@@ -354,11 +464,28 @@ class AuthController extends Notifier<AuthViewState> {
     );
     try {
       final session = await _auth.verifySignupOtp(email: email, token: token);
+      if (_disposed) return false;
+      if (_auth.currentSession?.userId != session.userId) {
+        final current = _auth.currentSession;
+        if (current == null) {
+          _setSignedOut();
+        } else {
+          await _resolveSession(current);
+        }
+        return false;
+      }
       if (!_isTransientRequestCurrent(owner, request)) {
         await _resolveSession(session);
         return true;
       }
+      // Confirming an existing login must not submit a different draft.
+      if (recovering ||
+          ref.read(onboardingControllerProvider).dailyPlan == null) {
+        await _resolveSession(session);
+        return state.session.isSignedIn;
+      }
       _stopCooldown();
+      _draftOwner = session.userId;
       _invalidateSessionResolutions(session.userId);
       state = state.copyWith(
         session: AuthSessionState(
@@ -373,6 +500,17 @@ class AuthController extends Notifier<AuthViewState> {
         scope: AuthTransientScope.otp,
       );
     } catch (error) {
+      if (_disposed) return false;
+      // The SDK stream may have delivered a valid sign-in while verification
+      // owned its events. Recover that session without submitting the draft.
+      final current = _auth.currentSession;
+      if (current != null) {
+        if (state.session.status == AuthStatus.signedOut) {
+          _verificationInProgress = false;
+          await _resolveSession(current);
+        }
+        return false;
+      }
       _setTransientError(
         message: SafeErrorMapper.auth(error).message,
         scope: AuthTransientScope.otp,
@@ -382,7 +520,8 @@ class AuthController extends Notifier<AuthViewState> {
       return false;
     } finally {
       _verificationInProgress = false;
-      if (_submittingOwner == owner &&
+      if (!_disposed &&
+          _submittingOwner == owner &&
           _isTransientRequestCurrent(owner, request)) {
         _submittingOwner = null;
         state = state.copyWith(isSubmitting: false);
@@ -408,7 +547,55 @@ class AuthController extends Notifier<AuthViewState> {
     );
   }
 
+  Future<String> _saveNickname(String input) async {
+    final expected = NicknameValidator.normalize(input);
+    final saved = await ref
+        .read(profileGatewayProvider)
+        .updateNickname(expected);
+    if (saved != expected) throw const FormatException('Nickname mismatch');
+    return saved;
+  }
+
+  /// Edits an existing profile without entering the onboarding submission flow.
+  /// A delayed response cannot update a later session, even for the same user.
+  Future<bool> editProfileNickname(
+    String input,
+    AuthSessionState expectedSession,
+  ) async {
+    final userId = expectedSession.userId;
+    final generation = _sessionResolutionGeneration;
+    if (!expectedSession.onboardingComplete ||
+        userId == null ||
+        _nicknameEditGeneration == generation ||
+        !NicknameValidator.isValid(input)) {
+      return false;
+    }
+    bool current() =>
+        _isCurrentResolution(generation, userId) &&
+        _pendingProfileLookup != generation &&
+        !state.isSubmitting &&
+        identical(state.session, expectedSession) &&
+        _auth.currentSession?.userId == userId;
+
+    if (!current()) return false;
+    _nicknameEditGeneration = generation;
+    try {
+      final saved = await _saveNickname(input);
+      if (!current()) return false;
+      state = state.copyWith(
+        session: expectedSession.copyWith(nickname: saved),
+      );
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      if (_nicknameEditGeneration == generation) _nicknameEditGeneration = null;
+    }
+  }
+
   Future<bool> submitNickname(String nickname, {int? operationOwner}) async {
+    final draftOwner = state.session.userId;
+    if (!_ownsDraft(draftOwner)) return false;
     if (state.session.status != AuthStatus.signedInNeedsNickname ||
         state.session.userId == null ||
         state.isSubmitting) {
@@ -432,10 +619,14 @@ class AuthController extends Notifier<AuthViewState> {
       clearError: true,
     );
     try {
-      final savedNickname = await ref
-          .read(profileGatewayProvider)
-          .updateNickname(NicknameValidator.normalize(nickname));
-      if (!_isTransientRequestCurrent(owner, request)) return false;
+      final savedNickname = await _saveNickname(nickname);
+      if (!_isTransientRequestCurrent(owner, request) ||
+          !_ownsDraft(draftOwner)) {
+        return false;
+      }
+      // A same-account refresh started before this write can still return
+      // the old profile or an error. The acknowledged write supersedes it.
+      _invalidateSessionResolutions(draftOwner);
       ref.read(nicknameDraftControllerProvider.notifier).reset();
       state = state.copyWith(
         persistenceFailed: false,
@@ -448,6 +639,7 @@ class AuthController extends Notifier<AuthViewState> {
       );
       return true;
     } catch (error) {
+      if (!_ownsDraft(draftOwner)) return false;
       if (_isTransientRequestCurrent(owner, request)) {
         state = state.copyWith(persistenceFailed: true);
       }
@@ -459,7 +651,8 @@ class AuthController extends Notifier<AuthViewState> {
       );
       return false;
     } finally {
-      if (_submittingOwner == owner &&
+      if (!_disposed &&
+          _submittingOwner == owner &&
           _isTransientRequestCurrent(owner, request)) {
         _submittingOwner = null;
         state = state.copyWith(isSubmitting: false);
@@ -486,7 +679,8 @@ class AuthController extends Notifier<AuthViewState> {
         scope: scope,
       );
     } finally {
-      if (_submittingOwner == owner &&
+      if (!_disposed &&
+          _submittingOwner == owner &&
           _isTransientRequestCurrent(owner, request)) {
         _submittingOwner = null;
         state = state.copyWith(isSubmitting: false);
@@ -499,6 +693,8 @@ class AuthController extends Notifier<AuthViewState> {
     required int request,
     required AuthTransientScope scope,
   }) async {
+    final draftOwner = state.session.userId;
+    if (!_ownsDraft(draftOwner)) return false;
     if (!_isTransientRequestCurrent(owner, request) ||
         state.session.status != AuthStatus.signedInIncomplete ||
         state.session.userId == null) {
@@ -508,8 +704,7 @@ class AuthController extends Notifier<AuthViewState> {
     if (profile.dailyPlan == null) {
       state = state.copyWith(persistenceFailed: true);
       _setTransientError(
-        message:
-            'Your onboarding draft is no longer available. Please start again.',
+        message: 'Bản nháp thiết lập không còn. Hãy bắt đầu lại.',
         scope: scope,
         owner: owner,
         request: request,
@@ -521,7 +716,7 @@ class AuthController extends Notifier<AuthViewState> {
         !NicknameValidator.isValid(nicknameDraft)) {
       state = state.copyWith(persistenceFailed: true);
       _setTransientError(
-        message: 'Choose a nickname before saving your plan.',
+        message: 'Hãy chọn tên hiển thị trước khi lưu kế hoạch.',
         scope: scope,
         owner: owner,
         request: request,
@@ -531,10 +726,11 @@ class AuthController extends Notifier<AuthViewState> {
     try {
       var nickname = state.session.nickname;
       if (!NicknameValidator.isValid(nickname)) {
-        nickname = await ref
-            .read(profileGatewayProvider)
-            .updateNickname(NicknameValidator.normalize(nicknameDraft));
-        if (!_isTransientRequestCurrent(owner, request)) return false;
+        nickname = await _saveNickname(nicknameDraft);
+        if (!_isTransientRequestCurrent(owner, request) ||
+            !_ownsDraft(draftOwner)) {
+          return false;
+        }
         state = state.copyWith(
           session: state.session.copyWith(nickname: nickname),
         );
@@ -542,7 +738,13 @@ class AuthController extends Notifier<AuthViewState> {
       await ref
           .read(onboardingPersistenceGatewayProvider)
           .completeOnboarding(profile);
-      if (!_isTransientRequestCurrent(owner, request)) return false;
+      if (!_isTransientRequestCurrent(owner, request) ||
+          !_ownsDraft(draftOwner)) {
+        return false;
+      }
+      // A same-account refresh started before this write can still return
+      // the old profile or an error. The acknowledged write supersedes it.
+      _invalidateSessionResolutions(draftOwner);
       ref.read(onboardingControllerProvider.notifier).markCompleted();
       ref.read(nicknameDraftControllerProvider.notifier).reset();
       state = state.copyWith(
@@ -557,6 +759,7 @@ class AuthController extends Notifier<AuthViewState> {
       _stopCooldown();
       return true;
     } catch (error) {
+      if (!_ownsDraft(draftOwner)) return false;
       if (_isTransientRequestCurrent(owner, request)) {
         state = state.copyWith(persistenceFailed: true);
       }
@@ -571,7 +774,12 @@ class AuthController extends Notifier<AuthViewState> {
   }
 
   Future<bool> resendOtp({int? operationOwner}) async {
-    if (state.isResending || state.resendSecondsRemaining > 0) return false;
+    if (state.isResending ||
+        state.isSubmitting ||
+        state.session.status != AuthStatus.signedOut ||
+        state.resendSecondsRemaining > 0) {
+      return false;
+    }
     final email = state.session.pendingEmail;
     if (email == null) return false;
     final (owner, request) = _startTransientRequest(operationOwner);
@@ -579,9 +787,19 @@ class AuthController extends Notifier<AuthViewState> {
     state = state.copyWith(isResending: true, clearError: true);
     try {
       await _auth.resendSignupOtp(email: email);
+      if (_disposed ||
+          _auth.currentSession != null ||
+          state.session.pendingEmail != email) {
+        return false;
+      }
       if (_isTransientRequestCurrent(owner, request)) _startCooldown();
       return true;
     } catch (error) {
+      if (_disposed ||
+          _auth.currentSession != null ||
+          state.session.pendingEmail != email) {
+        return false;
+      }
       _setTransientError(
         message: SafeErrorMapper.auth(error).message,
         scope: AuthTransientScope.otp,
@@ -590,7 +808,8 @@ class AuthController extends Notifier<AuthViewState> {
       );
       return false;
     } finally {
-      if (_resendingOwner == owner &&
+      if (!_disposed &&
+          _resendingOwner == owner &&
           _isTransientRequestCurrent(owner, request)) {
         _resendingOwner = null;
         state = state.copyWith(isResending: false);
@@ -613,6 +832,24 @@ class AuthController extends Notifier<AuthViewState> {
 
   void clearPendingSignup() {
     if (_disposed) return;
+    if (state.session.isSignedIn) {
+      if (state.session.pendingEmail != null) {
+        state = state.copyWith(
+          session: state.session.copyWith(clearPendingEmail: true),
+          persistenceFailed: false,
+          clearError: true,
+        );
+      }
+      return;
+    }
+    // A deferred OTP route cleanup can follow an SDK sign-in. Clear the
+    // previous email without invalidating that account's ongoing profile read.
+    if (_pendingProfileLookup == _sessionResolutionGeneration &&
+        _latestSessionUserId != null &&
+        _auth.currentSession?.userId == _latestSessionUserId) {
+      state = state.copyWith(session: const AuthSessionState.bootstrapping());
+      return;
+    }
     _invalidateSessionResolutions();
     _stopCooldown();
     state = state.copyWith(
@@ -627,24 +864,47 @@ class AuthController extends Notifier<AuthViewState> {
 
   Future<bool> signOut() async {
     if (state.isSubmitting) return false;
-    _invalidateSessionResolutions();
+    final session = state.session;
+    final generation = _invalidateSessionResolutions();
+    _pendingSignOut = generation;
     state = state.copyWith(isSubmitting: true, clearError: true);
     try {
       await _auth.signOut();
+      // An acknowledgement for A must not reset B (or a new login of A).
+      if (_disposed) return false;
+      if (_auth.currentSession != null) return false;
+      // The event stream already cleared the old owner. Preserve any new
+      // guest draft created before this acknowledgement arrived.
+      if (_pendingSignOut != generation) return true;
       _invalidateSessionResolutions();
       _stopCooldown();
-      ref.read(onboardingControllerProvider.notifier).reset();
-      ref.read(nicknameDraftControllerProvider.notifier).reset();
+      _discardOwnedDraft();
       state = const AuthViewState(
         session: AuthSessionState(status: AuthStatus.signedOut),
       );
       return true;
     } catch (error) {
+      if (_disposed ||
+          generation != _sessionResolutionGeneration ||
+          !identical(state.session, session)) {
+        return false;
+      }
+      if (session.userId != null &&
+          _auth.currentSession?.userId == session.userId) {
+        _latestSessionUserId = session.userId;
+      }
       state = state.copyWith(
         isSubmitting: false,
         errorMessage: SafeErrorMapper.auth(error).message,
       );
       return false;
+    } finally {
+      // A refresh may replace the session object without ending the operation.
+      // A change of owner clears the ticket, so a late reply cannot unlock B.
+      if (!_disposed && _pendingSignOut == generation) {
+        _pendingSignOut = null;
+        if (state.isSubmitting) state = state.copyWith(isSubmitting: false);
+      }
     }
   }
 
@@ -673,9 +933,19 @@ class AuthController extends Notifier<AuthViewState> {
   bool _isCurrentResolution(int generation, String userId) =>
       !_disposed &&
       generation == _sessionResolutionGeneration &&
-      userId == _latestSessionUserId;
+      userId == _latestSessionUserId &&
+      _auth.currentSession?.userId == userId;
 
   void _setSignedOut() {
+    if (_draftOwner != null) {
+      _discardOwnedDraft();
+      _invalidateSessionResolutions();
+      _stopCooldown();
+      state = const AuthViewState(
+        session: AuthSessionState(status: AuthStatus.signedOut),
+      );
+      return;
+    }
     _invalidateSessionResolutions();
     _stopCooldown();
     state = state.copyWith(

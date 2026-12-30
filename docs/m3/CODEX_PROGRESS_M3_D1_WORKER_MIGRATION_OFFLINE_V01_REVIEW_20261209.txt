@@ -1,0 +1,80 @@
+NOURA M3 WORKER / MIGRATION OFFLINE V01 — REVIEW TÁC GIẢ — 09/12/2026
+
+VERDICT: PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS
+Codex review code do chính mình viết; không independent/non-author review,
+DEV deployment/native app/real-input acceptance. Gate đóng, M3PARTIAL.
+
+1. READER PORT VÀ RAM LIFECYCLE
+KeyWorker nhận callback tường minh; không default getpass/key lookup. NoTTY từ
+chối trước callback, GetPassWarning là lỗi, không echo fallback hoặc trim input.
+Header validation chỉ chứng minh khả năng serialize, không Auth/token validity.
+State WAITING/COLLECTING/READY/BOUND/terminal được lock; late reader sau close
+không làm READY/keys sống lại. Keys không repr/log/hash/output; clear references
+khi reject/close/expiry/parent death/monotonic failure. Không tuyên bố zeroize
+immutable Python string/heap. Unit tests dùng fake readers, không prompt thật.
+
+2. ACTUAL CHILD PROCESS / SESSION
+Hidden Python child -I dùng env/SystemDrive đã review, kernel parent handle,
+strict framed pipes <=2MiB. Run bắt buộc SYNTHETIC; real input/grant/claim IDs và
+mode real/live không được chấp nhận. Child chỉ tạo fixed synthetic values trong
+RAM của nó; không nhận key từ parent argv/env/IPC/file. IPC chỉ control/sanitized
+observation, bound PID/run/sequence/nonce/requesthash; HMAC là synthetic integrity,
+không runtime authority. EOF/close/rejected command thoát child và clear RAM refs.
+New source passes phẳng trước/sau synthetic handoff, không thay RPC30s/HTTP15s.
+BIND kiểm READY status/hash/challenge/PID/package/scope và metadataSHA/time;
+input3600/execution1800/metadata300/READY30 giữ nguyên. POST chỉ đến bound expiry,
+không renew; HTTPnormal từ chối metadata stale. Không gọi real provider/SDK.
+
+3. DURABLE BEFORE ACK
+Slot được reserve exclusive trước handoff. Result SIMULATED được sanitize, seal,
+exclusive write vàfsync trước ACK; không raw config/key/audit file. 2ACK mất trong
+process test đều recover local đúng binding mà không HTTP lần nữa. Corruption,
+wrong run/hash, persistence hoặc recovery failure không được coi PASS/ghi đè/
+reset reservation. Partial file sau crash sẽ là unknown nếu không validate được;
+không chứng minh hardware power-loss semantics. Sealed file không cấp resume/
+live authority. Linked Session giữ orderedPOST và3mutation hard-block như trước.
+
+4. MIGRATION PERMISSION / PROPOSAL
+Không nhầm readonly observer với executor. Catalog declaration/owner scope
+declaration/client routing không chứng minh DEV executor. Global client readOnly
+mode là blocker riêng; false/unknown cũng không cấp phép. Không dùng execute_sql
+fallback, nâng quyền, GRANT hay role/ownership/RLS change để vượt lỗi.
+2proposed payload giữ nguyên bodyDDL đãpin, chỉ chèn DO guard ngay sau outerBEGIN:
+current_user postgres, transaction không readonly, StorageRLS/client-role graph.
+Guard không tự chứng minh native ownership/supautils quyền thực thi; DB vẫn phải
+enforce privileges ở DDL gốc. Guard chưa chạy/testDB. Không khẳng định API migration
+history/rollback behavior. New argument hashes không phải hash D1v06 đãduyệt;
+scope mới ghi không start/key/live/mutation. Không gửi SQL hoặc tạo migrationfile.
+MCP0.21.0 client source đã đọc offline, bind7tool/reference hashes vào capsule;
+database/query và database/migrations khác endpoint. Client readOnly chặn
+apply_migration trong source; không suy ra active grant/DEV permissions từ đó.
+
+5. KIỂM CHỨNG
+- 26/26 new tests PASS:8migration +9reader/RAM/time +9link/protocol/process.
+  Sáu test process tạo8hidden synthetic workers trong lượt cuối; không GUI/input.
+  Full linked flow14observations/6HTTP simulations,2ACK loss+local recovery,
+  no replay/mutation; childcloseexit0. Rejected real-input/migration command,
+  EOF, envcanary, persistence/recovery failure và tamper cases PASS.
+- 54frozen integration/readonly/env tests +51D1v06 regressions PASS (105total).
+  Không chạy lại frozen native env probe vì nó ghi vào evidence cũ;8env tests
+  còn lại vẫn chạy. Không chạy PG fixture hoặc SQL/localDB/Storage trong lượt.
+- Actual hidden CLI --check PASS; default/unsupported live modes kiểm closed.
+- Format290/0change;analyze0issues;Flutter1405PASS/25SKIP;WebPASS.
+  Known CupertinoIcons font warning còn nguyên; không dependency/toolchain upgrade.
+- 879historicalsource/288external/341originalruntime nguyênhash, exactD1v06
+  run/input/authority69 và admission/cache30files giữ. Git2repo HEAD/branch/index
+  nguyên;diff--checkPASS. Chỉ gói mới +4rollingdocs, không repin/restore/stage.
+
+LỖI TRUNG GIAN ĐƯỢC GIỮ
+new-tests-first26tests:25PASS/1ERROR ở test spy của subprocess.Popen. Spy cũng bắt
+Git source checks rồi đòi kwargs.env không tồn tại; chưa spawn worker trong ca
+đó. Sửa spy chỉ kiểm worker spawn và xác nhận đúng1worker; không đổi production
+guard hoặc bypass Git. new-tests-final26/26PASS; draft capsule/log/smoke cũ giữ.
+
+GIỚI HẠN / BƯỚC SAU ĐỀ XUẤT
+0realkey/DEV/Auth/elevation/applySQL/Storage/fixture/object. Không start/retry
+D1v06. Adapter reader được unit-test bằng fake callback; chưa có real-input
+entrypoint được owner-grant/fresh runtime authority bảo vệ hoặc visual private
+console test. Durable protocol là synthetic, chưa live capability. Migration
+executor/guard DB behavior vẫn chưa chứng minh. Cần operational version/review
+và exact new manifest/start nếu owner chọn tiếp; packet offline không cấp quyền.

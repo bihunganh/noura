@@ -12,13 +12,13 @@ import 'package:noura/features/profile/application/nickname_draft_controller.dar
 import '../../../helpers/auth_fakes.dart';
 
 void main() {
-  late FakeAuthenticationGateway auth;
+  late _AuthWithDelayedSignOut auth;
   late FakeOnboardingPersistenceGateway persistence;
   late FakeProfileGateway profile;
   late ProviderContainer container;
 
   setUp(() {
-    auth = FakeAuthenticationGateway();
+    auth = _AuthWithDelayedSignOut();
     persistence = FakeOnboardingPersistenceGateway();
     profile = FakeProfileGateway();
     container = ProviderContainer(
@@ -48,6 +48,313 @@ void main() {
     );
     onboarding.selectActivity(ActivityLevel.moderate);
   }
+
+  group('onboarding ownership', () {
+    const a = AuthUserSession(userId: 'A');
+    const b = AuthUserSession(userId: 'B');
+    Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+    for (final flow in ['signIn', 'signUp', 'confirmation', 'signUpError']) {
+      test(
+        'late auth result $flow cannot replace B or discard B draft',
+        () async {
+          final controller = container.read(authControllerProvider.notifier);
+          await settle();
+          final login = auth.delayNextSignIn();
+          final signup = auth.delayNextSignUp();
+          final pending = flow == 'signIn'
+              ? controller.signIn(
+                  email: 'a@example.invalid',
+                  password: 'fixture',
+                )
+              : controller.signUp(
+                  email: 'a@example.invalid',
+                  password: 'fixture',
+                );
+          auth.emit(b);
+          await settle();
+          seedPlan();
+          switch (flow) {
+            case 'signIn':
+              login.complete(a);
+            case 'signUp':
+              signup.complete(
+                const SignUpOutcome(requiresConfirmation: false, session: a),
+              );
+            case 'confirmation':
+              signup.complete(const SignUpOutcome(requiresConfirmation: true));
+            case 'signUpError':
+              signup.completeError(Exception('late failure'));
+          }
+          await pending;
+          final state = container.read(authControllerProvider);
+          expect(state.session.userId, 'B');
+          expect(state.session.pendingEmail, isNull);
+          expect(state.errorMessage, isNull);
+          expect(state.isSubmitting, isFalse);
+          expect(container.read(nicknameDraftControllerProvider), 'Alex');
+          expect(container.read(onboardingControllerProvider).age, 29);
+          expect(persistence.calls, 0);
+        },
+      );
+    }
+
+    for (final nicknameOnly in [false, true]) {
+      test(
+        'stale profile read cannot undo a successful save, nicknameOnly=$nicknameOnly',
+        () async {
+          auth.session = a;
+          if (nicknameOnly) {
+            auth.profileStatus = OnboardingProfileStatus.nicknameRequired;
+          }
+          final controller = container.read(authControllerProvider.notifier);
+          await settle();
+          seedPlan();
+          final nickname = nicknameOnly ? profile.delayNextCompletion() : null;
+          final plan = nicknameOnly ? null : persistence.delayNextCompletion();
+          final save = nicknameOnly
+              ? controller.submitNickname('Alex')
+              : controller.completeSignedInOnboarding();
+          final read = auth.delayNextOnboardingLookup();
+          auth.emit(a);
+          await settle();
+          expect(container.read(authControllerProvider).isSubmitting, isTrue);
+          nickname?.complete('Alex');
+          plan?.complete();
+          expect(await save, isTrue);
+          final committed = container.read(authControllerProvider).session;
+          expect(committed.status, AuthStatus.signedInComplete);
+          if (nicknameOnly) {
+            read.completeError(Exception('late profile read failed'));
+          } else {
+            read.complete(false);
+          }
+          await settle();
+          final after = container.read(authControllerProvider).session;
+          expect(after.status, AuthStatus.signedInComplete);
+          expect(after, same(committed));
+          expect(container.read(authControllerProvider).isSubmitting, isFalse);
+          expect(persistence.calls, nicknameOnly ? 0 : 1);
+          expect(await controller.editProfileNickname('An', committed), isTrue);
+          auth.emit(b);
+          await settle();
+          expect(container.read(authControllerProvider).session.userId, 'B');
+        },
+      );
+    }
+
+    test('OTP cleanup does not cancel a newer SDK sign-in lookup', () async {
+      final controller = container.read(authControllerProvider.notifier);
+      await settle();
+      controller.prepareOtpForEmail('alex@example.invalid');
+      final lookup = auth.delayNextOnboardingLookup();
+      auth.emit(a);
+      await settle();
+      // The previous OTP route schedules its cleanup after the pop frame.
+      controller.clearPendingSignup();
+      final waiting = container.read(authControllerProvider).session;
+      expect(waiting.pendingEmail, isNull);
+      expect(waiting.status, AuthStatus.bootstrapping);
+      lookup.complete(true);
+      await settle();
+      final result = container.read(authControllerProvider);
+      expect(result.session.status, AuthStatus.signedInComplete);
+      expect(result.session.userId, 'A');
+      expect(result.isSubmitting, isFalse);
+      expect(result.resendSecondsRemaining, 0);
+      expect(persistence.calls, 0);
+    });
+
+    for (final nicknameOnly in [false, true]) {
+      test(
+        'a mismatched nickname receipt blocks completion, nicknameOnly=$nicknameOnly',
+        () async {
+          auth.session = a;
+          auth.nickname = null;
+          if (nicknameOnly) {
+            auth.profileStatus = OnboardingProfileStatus.nicknameRequired;
+          }
+          final controller = container.read(authControllerProvider.notifier);
+          await settle();
+          seedPlan();
+          Future<bool> save() => nicknameOnly
+              ? controller.submitNickname(' Alex ')
+              : controller.completeSignedInOnboarding();
+          final response = profile.delayNextCompletion();
+          final pending = save();
+          response.complete('Another name');
+          expect(await pending, isFalse);
+          final failed = container.read(authControllerProvider);
+          expect(failed.session.onboardingComplete, isFalse);
+          expect(failed.session.nickname, isNull);
+          expect(failed.isSubmitting, isFalse);
+          expect(failed.persistenceFailed, isTrue);
+          expect(persistence.calls, 0);
+          expect(container.read(nicknameDraftControllerProvider), 'Alex');
+          expect(await save(), isTrue);
+          expect(
+            container.read(authControllerProvider).session.nickname,
+            'Alex',
+          );
+          expect(persistence.calls, nicknameOnly ? 0 : 1);
+        },
+      );
+    }
+
+    test('late auth result after session loss stays signed out', () async {
+      final controller = container.read(authControllerProvider.notifier);
+      await settle();
+      final login = auth.delayNextSignIn();
+      final pending = controller.signIn(
+        email: 'a@example.invalid',
+        password: 'fixture',
+      );
+      auth.emit(a);
+      await settle();
+      auth.emit(null);
+      await settle();
+      login.complete(a);
+      await pending;
+      expect(
+        container.read(authControllerProvider).session.status,
+        AuthStatus.signedOut,
+      );
+      expect(container.read(authControllerProvider).isSubmitting, isFalse);
+    });
+    for (final fail in [true, false]) {
+      test(
+        'refresh during sign-out releases only its own lock, fail=$fail',
+        () async {
+          auth.session = b;
+          final controller = container.read(authControllerProvider.notifier);
+          await settle();
+          seedPlan();
+          final reply = auth.signOutReply = Completer<void>();
+          final action = controller.signOut();
+          auth.emit(b);
+          await settle();
+          expect(container.read(authControllerProvider).isSubmitting, isTrue);
+          if (fail) {
+            reply.completeError(const AuthFailure('synthetic'));
+          } else {
+            reply.complete();
+          }
+          expect(await action, isFalse);
+          final result = container.read(authControllerProvider);
+          expect(result.isSubmitting, isFalse);
+          expect(result.session.userId, 'B');
+          expect(container.read(nicknameDraftControllerProvider), 'Alex');
+        },
+      );
+    }
+    for (final transition in ['direct', 'expired', 'stream error']) {
+      test(
+        'draft and nickname cannot cross accounts via $transition',
+        () async {
+          auth.session = a;
+          final controller = container.read(authControllerProvider.notifier);
+          await settle();
+          seedPlan();
+          if (transition == 'expired') {
+            auth.emit(null);
+            await settle();
+            expect(container.read(nicknameDraftControllerProvider), isEmpty);
+            expect(container.read(onboardingControllerProvider).age, isNull);
+          } else if (transition == 'stream error') {
+            auth.emitError(Exception('synthetic offline'));
+            await settle();
+          }
+          auth.emit(b);
+          await settle();
+          expect(container.read(authControllerProvider).session.userId, 'B');
+          expect(container.read(nicknameDraftControllerProvider), isEmpty);
+          expect(
+            container.read(onboardingControllerProvider).dailyPlan,
+            isNull,
+          );
+          expect(await controller.completeSignedInOnboarding(), isFalse);
+          expect(persistence.calls, 0);
+          expect(profile.calls, 0);
+        },
+      );
+    }
+
+    test(
+      'guest draft survives anonymous replay and same-owner refresh',
+      () async {
+        seedPlan();
+        container.read(authControllerProvider);
+        await settle();
+        auth.emit(null);
+        await settle();
+        auth.emit(a);
+        await settle();
+        auth.emit(a);
+        await settle();
+        expect(container.read(nicknameDraftControllerProvider), 'Alex');
+        expect(
+          container.read(onboardingControllerProvider).dailyPlan,
+          isNotNull,
+        );
+        expect(persistence.calls, 0);
+      },
+    );
+
+    test('SDK owner changes before the event reaches the controller', () async {
+      auth.session = a;
+      final controller = container.read(authControllerProvider.notifier);
+      await settle();
+      seedPlan();
+      auth.session = b;
+      expect(await controller.completeSignedInOnboarding(), isFalse);
+      expect(persistence.calls, 0);
+    });
+
+    test(
+      'OTP replay for the same owner keeps the pending confirmation route',
+      () async {
+        seedPlan();
+        final controller = container.read(authControllerProvider.notifier);
+        await settle();
+        controller.prepareOtpForEmail('qa@example.test');
+        final delayed = profile.delayNextCompletion();
+        final check = controller.verifyOtp('123456');
+        await settle();
+        auth.emit(auth.session);
+        await settle();
+        expect(
+          container.read(authControllerProvider).session.pendingEmail,
+          isNotNull,
+        );
+        delayed.complete('Alex');
+        expect(await check, isTrue);
+        expect(persistence.calls, 1);
+      },
+    );
+
+    test(
+      'expired OTP session during nickname write never advances to plan',
+      () async {
+        seedPlan();
+        final controller = container.read(authControllerProvider.notifier);
+        await settle();
+        controller.prepareOtpForEmail('qa@example.test');
+        final delayed = profile.delayNextCompletion();
+        final check = controller.verifyOtp('123456');
+        await settle();
+        expect(profile.calls, 1);
+        auth.emit(null);
+        await settle();
+        auth.emit(b);
+        await settle();
+        delayed.complete('Alex');
+        expect(await check, isFalse);
+        expect(container.read(authControllerProvider).session.userId, 'B');
+        expect(container.read(onboardingControllerProvider).age, isNull);
+        expect(persistence.calls, 0);
+      },
+    );
+  });
 
   test('bootstrap restores a completed session', () async {
     auth.session = const AuthUserSession(userId: 'restored');
@@ -88,6 +395,160 @@ void main() {
       expect(uncaught, isEmpty);
     },
   );
+
+  group('editProfileNickname', () {
+    Future<AuthSessionState> restore({bool complete = true}) async {
+      auth.session = const AuthUserSession(userId: 'a');
+      auth.onboardingComplete = complete;
+      container.read(authControllerProvider);
+      await Future<void>.delayed(Duration.zero);
+      return container.read(authControllerProvider).session;
+    }
+
+    test(
+      'normalizes once and keeps the completed profile and draft separate',
+      () async {
+        final session = await restore();
+        final controller = container.read(authControllerProvider.notifier);
+        seedPlan();
+        expect(await controller.editProfileNickname('  An  ', session), isTrue);
+        expect(profile.calls, 1);
+        expect(profile.submittedNickname, 'An');
+        final updated = container.read(authControllerProvider).session;
+        expect(updated.nickname, 'An');
+        expect(updated.userId, session.userId);
+        expect(updated.status, AuthStatus.signedInComplete);
+        expect(container.read(nicknameDraftControllerProvider), 'Alex');
+        expect(persistence.calls, 0);
+        expect(await controller.editProfileNickname('Other', session), isFalse);
+        expect(profile.calls, 1);
+      },
+    );
+
+    test('rejects incomplete accounts without invoking the gateway', () async {
+      final session = await restore(complete: false);
+      final controller = container.read(authControllerProvider.notifier);
+      expect(await controller.editProfileNickname('An', session), isFalse);
+      expect(profile.calls, 0);
+    });
+
+    test(
+      'rejects malformed input, session copies, and a changed SDK user',
+      () async {
+        final session = await restore();
+        final controller = container.read(authControllerProvider.notifier);
+        for (final input in ['  ', ' A ', 'x' * 25]) {
+          expect(await controller.editProfileNickname(input, session), isFalse);
+        }
+        expect(
+          await controller.editProfileNickname('An', session.copyWith()),
+          isFalse,
+        );
+        auth.session = const AuthUserSession(userId: 'b');
+        expect(await controller.editProfileNickname('An', session), isFalse);
+        expect(profile.calls, 0);
+      },
+    );
+
+    test(
+      'failed sign-out preserves editing only for the same SDK owner',
+      () async {
+        final session = await restore();
+        final controller = container.read(authControllerProvider.notifier);
+        auth.nextError = Exception('sign-out failed');
+        expect(await controller.signOut(), isFalse);
+        expect(container.read(authControllerProvider).session, same(session));
+        expect(await controller.editProfileNickname('An', session), isTrue);
+        expect(profile.calls, 1);
+      },
+    );
+
+    test(
+      'an account switch hides the old profile while the next lookup waits',
+      () async {
+        final session = await restore();
+        final controller = container.read(authControllerProvider.notifier);
+        seedPlan();
+        final pending = profile.delayNextCompletion();
+        final edit = controller.editProfileNickname('An', session);
+        final lookup = auth.delayNextOnboardingLookup();
+        auth.nickname = 'New user';
+        auth.emit(const AuthUserSession(userId: 'b'));
+        await Future<void>.delayed(Duration.zero);
+
+        final masked = container.read(authControllerProvider).session;
+        expect(masked.status, AuthStatus.bootstrapping);
+        expect(masked.nickname, isNull);
+        expect(masked.userId, isNull);
+        expect(container.read(nicknameDraftControllerProvider), isEmpty);
+        expect(container.read(onboardingControllerProvider).dailyPlan, isNull);
+        expect(await controller.editProfileNickname('Other', session), isFalse);
+        lookup.complete(true);
+        await Future<void>.delayed(Duration.zero);
+        pending.complete('An');
+        expect(await edit, isFalse);
+        final current = container.read(authControllerProvider).session;
+        expect(current.userId, 'b');
+        expect(current.nickname, 'New user');
+        expect(profile.calls, 1);
+      },
+    );
+
+    test('a failed save keeps the old name and allows a retry', () async {
+      final session = await restore();
+      final controller = container.read(authControllerProvider.notifier);
+      profile.nextError = Exception('raw internal detail');
+      expect(await controller.editProfileNickname('An', session), isFalse);
+      expect(container.read(authControllerProvider).session, same(session));
+      expect(container.read(authControllerProvider).errorMessage, isNull);
+      expect(await controller.editProfileNickname('An', session), isTrue);
+    });
+
+    test(
+      'rejects duplicate edits and stale completions after sign-out and return',
+      () async {
+        final session = await restore();
+        final controller = container.read(authControllerProvider.notifier);
+        final pending = profile.delayNextCompletion();
+        final first = controller.editProfileNickname('An', session);
+        expect(await controller.editProfileNickname('Other', session), isFalse);
+        expect(profile.calls, 1);
+        expect(await controller.signOut(), isTrue);
+        auth.emit(const AuthUserSession(userId: 'a'));
+        await Future<void>.delayed(Duration.zero);
+        final fresh = container.read(authControllerProvider).session;
+        expect(fresh.onboardingComplete, isTrue);
+        expect(await controller.editProfileNickname('New', fresh), isTrue);
+        pending.complete('An');
+        expect(await first, isFalse);
+        expect(container.read(authControllerProvider).session.nickname, 'New');
+      },
+    );
+
+    test(
+      'a pending same-user lookup invalidates old edits before state changes',
+      () async {
+        final session = await restore();
+        final controller = container.read(authControllerProvider.notifier);
+        final pending = profile.delayNextCompletion();
+        final first = controller.editProfileNickname('An', session);
+        final resolving = auth.delayNextOnboardingLookup();
+        auth.emit(const AuthUserSession(userId: 'a'));
+        await Future<void>.delayed(Duration.zero);
+        expect(container.read(authControllerProvider).session, same(session));
+        expect(await controller.editProfileNickname('Other', session), isFalse);
+        pending.complete('An');
+        expect(await first, isFalse);
+        expect(profile.calls, 1);
+        resolving.complete(true);
+        await Future<void>.delayed(Duration.zero);
+        expect(
+          container.read(authControllerProvider).session.nickname,
+          session.nickname,
+        );
+      },
+    );
+  });
 
   test('signed out invalidates delayed session resolution', () async {
     final delayedA = auth.delayNextOnboardingLookup();
@@ -327,7 +788,7 @@ void main() {
 
   test('unconfirmed sign in preserves email for OTP recovery', () async {
     auth.nextError = const AuthFailure(
-      'Confirm your email before signing in.',
+      'Hãy xác nhận email trước khi đăng nhập.',
       emailUnconfirmed: true,
     );
     await container
@@ -512,4 +973,10 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     expect(container.read(authControllerProvider).resendSecondsRemaining, 0);
   });
+}
+
+class _AuthWithDelayedSignOut extends FakeAuthenticationGateway {
+  Completer<void>? signOutReply;
+  @override
+  Future<void> signOut() => signOutReply?.future ?? super.signOut();
 }

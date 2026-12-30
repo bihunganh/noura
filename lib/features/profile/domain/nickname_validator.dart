@@ -7,12 +7,12 @@ abstract final class NicknameValidator {
   static String? validate(String? value) {
     final nickname = normalize(value ?? '');
     final length = nickname.runes.length;
-    if (nickname.isEmpty) return 'Nickname is required.';
+    if (nickname.isEmpty) return 'Hãy nhập tên hiển thị.';
     if (length < minimumLength) {
-      return 'Nickname must be at least $minimumLength characters.';
+      return 'Tên cần ít nhất $minimumLength ký tự.';
     }
     if (length > maximumLength) {
-      return 'Nickname must be $maximumLength characters or fewer.';
+      return 'Tên không được quá $maximumLength ký tự.';
     }
     return null;
   }

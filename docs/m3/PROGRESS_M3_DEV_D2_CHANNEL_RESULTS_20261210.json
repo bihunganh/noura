@@ -1,0 +1,134 @@
+{
+  "kind": "M3_DEV_D2_CHANNEL_OFFLINE_RESULTS",
+  "date": "2026-12-10",
+  "status": "BOUNDED_OFFLINE_BINDING_PASS_NO_START_AUTHORITY",
+  "offline_channel_binding_verified": true,
+  "full_live_console_admission_verified": false,
+  "execution_authorized": false,
+  "input_collection_authorized": false,
+  "Python_final": {
+    "command": "python -B -m unittest discover -s tools/progress_runtime -p test_media_dev_d2*.py -v",
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 203.064,
+    "counts": {
+      "channel": 36,
+      "https": 9,
+      "package": 16
+    },
+    "Windows_named_pipe_child_tests_passed": 2,
+    "provider_responses": "SYNTHETIC_ONLY"
+  },
+  "Flutter": {
+    "commands_and_exits": [
+      {
+        "name": "format",
+        "command": [
+          "C:/flutter/bin/dart.bat",
+          "--suppress-analytics",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T03:26:34.718032+00:00"
+      },
+      {
+        "name": "analyze",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T03:26:50.286986+00:00"
+      },
+      {
+        "name": "full",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded",
+          "--concurrency=2"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T03:31:13.660854+00:00"
+      },
+      {
+        "name": "web",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-10T03:33:34.414054+00:00"
+      }
+    ],
+    "format_files": 340,
+    "format_changed": 0,
+    "analyze_issues": 0,
+    "tests_passed": 1659,
+    "tests_skipped": 25,
+    "tests_failed": 0,
+    "web": "PASS_WITH_EXISTING_WARNINGS",
+    "fixed_unchanged_input_count": 588
+  },
+  "final_fixed_union_inputs": 595,
+  "new_packet_source_count": 77,
+  "base_D2_pins_unchanged": 51,
+  "preservation": {
+    "old_inputs": 1367,
+    "fixed_union": 595,
+    "prior_outputs_sha256": 13,
+    "prior_evidence_sha256": 84,
+    "external_sha256": 522,
+    "reference_sha256": 214,
+    "original_runtime_sha256": 341,
+    "at_utc": "2026-12-10T03:39:42.732362+00:00",
+    "initial_Flutter_validation_inputs": 588,
+    "D2_final_tests": 61,
+    "gate_Flutter_closed": true,
+    "gate_native_closed": true,
+    "gate_host_default_closed": true
+  },
+  "intermediate_failure_logs_preserved": [
+    "channel-first.log",
+    "channel-second.log",
+    "channel-third.log",
+    "channel-fourth.log"
+  ],
+  "intermediate_32_test_PASS_log": "channel-fifth.log",
+  "final_log": "all-d2-final.log",
+  "gates_opened": false,
+  "DEV_Auth_SQL_Storage_fixture_object_device_ADB_calls": 0,
+  "real_key_input": false,
+  "real_D2_claim_created": false,
+  "historical_claim_replay": false,
+  "new_SQL": false,
+  "SQL_DB_tested": false,
+  "executor_permission_preproven": false,
+  "exact_postflight_oracle": "MANUAL_REVIEW_REQUIRED_UNVERIFIED_BY_RECORDER",
+  "independent_review": false,
+  "M3": "PARTIAL",
+  "Android_accepted": false,
+  "deadline_20261210": "HIGH_RISK",
+  "remaining": [
+    "Reviewed operational console bootstrap for exact new packet/owner grant before real input",
+    "Fresh authorized project/preflight and guarded DB permission attempt only after separate start approval",
+    "Manual exact catalog/ACL/history/namespace postflight under same 14-slot budget",
+    "Real host/admission/provider/worker/target-OS codec and exact Android QA"
+  ],
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-d2-channel-offline"
+}

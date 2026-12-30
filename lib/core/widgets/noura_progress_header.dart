@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_tokens.dart';
+import 'noura_wrap_text.dart';
 
 class NouraProgressHeader extends StatelessWidget {
   const NouraProgressHeader({
@@ -25,8 +26,8 @@ class NouraProgressHeader extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       DecoratedBox(
-        decoration: const BoxDecoration(
-          color: Color(0xD9FFFFFF),
+        decoration: BoxDecoration(
+          color: AppColors.of(context).surfacePrimary.withAlpha(217),
           shape: BoxShape.circle,
         ),
         child: SizedBox.square(
@@ -34,7 +35,7 @@ class NouraProgressHeader extends StatelessWidget {
           child: IconButton(
             key: const Key('onboarding-back'),
             onPressed: backEnabled ? onBack : null,
-            tooltip: 'Back',
+            tooltip: 'Quay lại',
             icon: const Icon(Icons.arrow_back_rounded),
           ),
         ),
@@ -42,13 +43,13 @@ class NouraProgressHeader extends StatelessWidget {
       const SizedBox(width: AppSpacing.sm),
       Expanded(
         child: Semantics(
-          label: '$label, step $step of $totalSteps',
-          value: '$step of $totalSteps',
+          label: '$label, bước $step trên $totalSteps',
+          value: '$step trên $totalSteps',
           child: ExcludeSemantics(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                NouraWrapText(
                   '$label  $step/$totalSteps',
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
@@ -89,7 +90,7 @@ class _AnimatedStepProgress extends StatelessWidget {
           key: const Key('onboarding-progress-indicator'),
           minHeight: 6,
           value: value,
-          color: AppColors.fitnessSuccess,
+          color: AppColors.of(context).fitnessSuccess,
         ),
       ),
     );

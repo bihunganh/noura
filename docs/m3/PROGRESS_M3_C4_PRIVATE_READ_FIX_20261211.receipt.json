@@ -1,0 +1,105 @@
+{
+  "status": "M3_PARTIAL_C4_BUILT_RUNTIME_APPROVAL_REQUESTED",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c4-private-read-build\\noura-progress-C4-5002-x86_64.apk",
+    "apk_sha256": "9992cd3fb7cb771cb06017764decbb824a16cc788d996b00c25d22045a2dcd5b",
+    "size_bytes": 132187651,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c4-private-read-build\\source.json",
+  "source_receipt_sha256": "197002f5b02ebc8f7b1c5e1d34c0ed4ef3cfaf474cf07a05900fe7189080248b",
+  "source_delta": {
+    "changed": {
+      "docs/AI_PROJECT_BOARD.json": {
+        "c1": "d1bb4fe51ff033e7fb8c6eb97c3a1aa44418563e41c06939fa3e0d072e3ed12c",
+        "c4": "6c6ab34dc47995a25ad11c6dafc4394ea1edc3910c34916e6eb325ea1ff5e160"
+      },
+      "docs/DECISIONS.md": {
+        "c1": "607ed9c36a8c6d6d0d755eec6101a285c7bd39ce89fde0732e7a655fd493571f",
+        "c4": "8d751aa78a9d81d260c57e3982d4b9b5f9ffa5fa910382112bc8df6f24c6af0d"
+      },
+      "docs/STATUS.md": {
+        "c1": "2fccaec80a8e771b8e8adac5838ec4e13eaa34882a442022a4baaa77e63d9477",
+        "c4": "897e3ec923483147bdf46f613a141302c852518baac655260feeccfe33f5b50c"
+      },
+      "lib/features/progress/data/progress_candidate_http.dart": {
+        "c1": "562f6b935cbe17184e85783210688af6c04f2b73c4922fa0a92c9a038c7f888e",
+        "c4": "ab230a3a4076dab9b7b053e3a5d18798e2d3b0dbea0a05f5257e7304229af4e9"
+      },
+      "lib/features/progress/data/progress_native_photo_picker.dart": {
+        "c1": "e2523527a91086f319b5fa1955025bbbb91abcac844d803eb855521ecc5b6c22",
+        "c4": "e54c2e9266cd69c68eafbe0d716a43cbb655fd688946d8dfcbc03a27d8d70d62"
+      },
+      "lib/features/progress/data/progress_normalized_photo_picker.dart": {
+        "c1": "484272680ec9271f4e9925a187e89c2e2e0514a19baa3834fc09b247ba22d461",
+        "c4": "0f69aa77ada11062f79417745a3cc0091d62535b55cd2a6d6fb7fb37799f205a"
+      },
+      "lib/features/progress/data/supabase_direct_photo_io.dart": {
+        "c1": "040c18c67dbc3a2769e449602c4890c589ffb41142599179f73d8994847bea85",
+        "c4": "616accc08affc32b116b9972d0f2a1653d87e28d2d38d4960bd24cbd086129ef"
+      },
+      "test/features/progress/progress_candidate_http_test.dart": {
+        "c1": "4682b857d2459918dfa7680c56df944124d895ae603458dfabf984cef2bd4aa5",
+        "c4": "03f7643ac864524142bc15b7a9d36ccb59ebab86053280acc05b5703746426c4"
+      }
+    },
+    "additional_test_pins": {
+      "test/features/progress/progress_normalized_photo_picker_test.dart": "4d64170e68684a37b77faa2bf0a7875bec8eb05e4ce52193c3d476ba450d0f2d",
+      "test/features/progress/supabase_direct_photo_io_test.dart": "234ae802ee8cc4864ffe4c4a3e034939142dc85fc9e87d21c3315ec648bf7b94"
+    }
+  },
+  "C3_live_receipt": "docs/m3/PROGRESS_M3_C3_API_RUNTIME_20261211.receipt.json",
+  "fix": "Map locked SDK GET object route to same-origin authenticated object endpoint; allow only GET on authenticated UUID object path in shared budget; preserve frozen bearer/key, request count, response bounds and redirect/session checks",
+  "validation": {
+    "regression_before": "FAIL_EXPECTED_AUTHENTICATED_ENDPOINT",
+    "focused_pass": 14,
+    "full_flutter_pass": 1746,
+    "skipped": 25,
+    "failed": 0,
+    "analyze": "PASS",
+    "web": "PASS_EXISTING_FONT_ADVISORY",
+    "source_format": "358_FILES_0_CHANGED",
+    "root_format": "GENERATED_WINDOWS_PATH_ERROR"
+  },
+  "logs": {
+    "analyze.log": "b2f74ca5c74a36a55dad7e0e30948088935d2692b8680b3a2927c3bdfb30a0b2",
+    "focused.log": "e3f20bad656dead19dbcd621fbfc1963d61b6c43ab0a9f6d8d39b0b4b8930068",
+    "format-root.log": "087d5e357e5b5092fd0fcd4c08b0b0e9a6bd1840c7c87ae6973a4d9d1fbe8bbe",
+    "format-source.log": "b63322f2097707282506e030913623f6c1b5bc29f684d855858aec7316c0a266",
+    "regression-before.log": "4d3741310c7cc6e1d31cb66d45383f042b9eaa5282eb162d2bb64cb1c0714d49",
+    "tests.log": "942b9b4bd53e5cb3f527274feb518cba37e597d40359593b4926a77460b79563",
+    "web.log": "fc8f9383f2828b4ec958c5bfc2a88db1cfc581820f24a61a04e65714d376b02f"
+  },
+  "Android_C4": "NOT_INSTALLED_NOT_RUN",
+  "runtime_approval": "REQUESTED_EXACT_SHA",
+  "retained_ready_photo": "9da4e77a-1835-4447-87a5-349de7b9de23",
+  "pending_preserved": true,
+  "final_sdk_gate": false,
+  "final_legacy_gate": false,
+  "cost_increment_vnd": 0,
+  "full_M3_acceptance": false
+}

@@ -1,0 +1,113 @@
+{
+  "status": "PASS_EDITOR_ACTIONS_LOCAL",
+  "recorded_at": "2026-12-03T14:23:20.102724+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "focused_tests": 18,
+  "full_tests": 651,
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 2.25,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 5.26,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 44.71,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 74.04,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "guards": {
+    "original_manifest_count": 398,
+    "original_changed_paths": [],
+    "original_status_matches_intake": true,
+    "original_index_matches_intake": true,
+    "clone_index_matches_before": true,
+    "original_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "clone_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "original_branch": "feat/ai-workflow-v2",
+    "clone_branch": "feat/ai-workflow-v2",
+    "clone_changed_intake_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "prior_workout_files_checked": 30,
+    "prior_workout_changed": [
+      "lib/features/workout/application/workout_workspace_controller.dart"
+    ],
+    "clone_staged_paths": [],
+    "foundation_sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783"
+  },
+  "source_sha256": {
+    "lib/features/workout/application/workout_draft_editor.dart": "866d793ba2e9ad09ea2c35c20a4723924a7b3890135df59675591cde2d678bcb",
+    "lib/features/workout/application/workout_workspace_controller.dart": "420fc1150ac8e352741e2a75eb8d6f2f3a9fbf2812ca2a8a4417a65c3a30d233",
+    "test/features/workout/workout_draft_editor_test.dart": "af092c31542cab7e48c212c48922d4f89a1336d977a12ece9b90ec0bf2983568",
+    "docs/m2/WORKOUT_EDITOR_ACTIONS_20261203.txt": "86942cac23ce4429470341764822197850a4056b5a1b75af5e3a56d8b956a51f",
+    "docs/m2/ANTIGRAVITY_WORKOUT_SESSION_EDITOR_TASK_20261203.txt": "f0e9b8fe8404529d8ada63afaa1dc4d7657ef35c064a730b1a5984177cf41acf",
+    "docs/STATUS.md": "f3c623ec2baa85bb7df057292b4ef6fe1d973a99ae8b402c462394a09f288512",
+    "docs/DECISIONS.md": "bb0ec474d6fd27be8285e6d783bf8fa02ca2f1c875d3227b279bbf7acf4ed1c9",
+    "docs/AI_PROJECT_BOARD.json": "231b83d0263d0cbd778405ab5501449c2ac5fbb79b910027f446d64e93480393"
+  },
+  "logs": {
+    "analyze.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-actions\\analyze.log",
+      "sha256": "febd54c4ea55dc8aeded85462e1d5bd1441b715a84a4dfc0a22a2533fbd62f90"
+    },
+    "focused.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-actions\\focused.log",
+      "sha256": "e22dcafa248b41914528df31d90178bf6694e1888583ccf1517bf06e388319ad"
+    },
+    "format.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-actions\\format.log",
+      "sha256": "34c9b9cb9b5a1a79d8a11ae01cad7c38ba963c68efd7b0e912748853dbb4f1b8"
+    },
+    "tests.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-actions\\tests.log",
+      "sha256": "874d4f4aa882f525df6e43f78ae03a2b12b90411a8002b449cee89874da1fe50"
+    },
+    "web-build.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-actions\\web-build.log",
+      "sha256": "bb73d73cddf1091ed03b2f70631e9318f440a5c4fd1a9b97326115e00f7b439b"
+    }
+  },
+  "limits": [
+    "synthetic gateway/auth fixtures only",
+    "No full editor body or production provider/route/profile bridge",
+    "No real protected RPC, database apply or catalog import",
+    "No native acceptance or M2 acceptance; M2 PARTIAL",
+    "No automatic Antigravity dispatch; user relay",
+    "Independent backend review remains open",
+    "No Git stage/commit/push/PR or original source edits"
+  ]
+}

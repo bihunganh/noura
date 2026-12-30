@@ -1,0 +1,33 @@
+NOURA D1v04 FOLLOWUP — OFFLINE PROPOSAL ONLY — 08/12/2026
+No implementation/live approval or new run from this document.
+Preserve current run740a7399-bb61-4f8c-b933-1d105b7d6d1f and all predecessors.
+
+OBSERVED, NOT GUESSED
+Current run stopped because both5min PRE freshness and30min owner permit elapsed
+before config PRE. At return, local check reported PRE1828seconds old, expiredpermit.
+Authorized POST had2Management observations UNCLASSIFIED_FAILURE atREQUEST,
+connection_establishedtrue but request_completed_locallyfalse and noHTTPstatus;
+StoragebucketGET returnedHTTP400. No rawexception/errorbody retained. These
+observations do not prove wrong key/permissions or lost connectivity and do not
+retroactively identify RETRY1's exact cause. Worker/terminal closed;0mutation.
+
+PROPOSED NEXT OFFLINE SLICE
+1.Separate safe local input/header diagnostics: identify ASCII/header encoding,
+known client request validation classes and literal documentation placeholders
+with fixed codes only; no key values/length/hash/exception text. Do not invent
+provider token grammar or reject valid token formats based on guesses. Strict
+source/test version separate from frozenv04; no current RAM/console/history/
+clipboard inspection. Test invalid Unicode/control characters and secret canaries.
+2.Review a two-phase private-input workflow so human input does not consume the
+5min backend preflight window. For example, an inert bounded input stage before
+fresh executable permit+PRE, with separate manifest/claim/PID/HMAC/source binding,
+RAM-only lifetime and zero networking/mutations before admission. This is only a
+proposal; current manifest's PRE-before-prompt order must NOT be changed in place.
+3.Keep5min/30min bounds, clock/TTL, scope20requests, closed Flutter gate, same
+DB/Storage isolation. Review binding/expiry/abort/crash/replay/provenance with
+synthetic/loopback tests. No new real key prompts or DEV/Auth reads until a new
+package/manifest is concrete, reviewed and explicitly approved.
+
+No auto retry/reopening/renewing current permit; no token creation/rotation or
+scope expansion. Report M3 PARTIAL/deadline risk, do not substitute new tests
+or source capsules for native/media acceptance.

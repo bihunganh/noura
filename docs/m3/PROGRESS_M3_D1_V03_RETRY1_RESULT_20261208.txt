@@ -1,0 +1,47 @@
+NOURA M3 D1v03 RETRY1 RESULT — 08/12/2026
+STOP_PRIVATE_HTTPS_CONFIG_UNRESOLVED / D1_STOPPED_OR_UNRESOLVED.
+Run21603107-62ab-4459-9e20-cc7f8b44e33f consumed and assessment sealed. Do NOT rerun.
+Package SHA256a7be1bc1e581dee2f5dc200a0bd71cb84b930c201df05be2484d6e76cfe3fcba.
+Owner authorized new same-scope run after keys prepared/M2idle. New package,
+permit/claim/controller/transport bindings; old27file run/pins/receipt untouched.
+Offline checks29Python/8localPG/fullFlutter1405PASS25SKIP,format290/0/analyze0/
+WebPASS. Mechanical diff reviewed, no changed SQL/business/Dart/runtime gates.
+
+Actual fresh3PRE accepted healthy noura-dev, exact34namespace and catalogprefix0.
+393inventory entries/definition/owner/ACL/role/capability hashes match complete
+prior bound source review; new audit-review receipt separately bound. Native
+ownerfalse/versionunknown retained; no executed policy/DDLexecution proof.
+Terminal opened promptly (audit6seconds old at source review). Both key formats
+accepted and private worker endpoint ready. This does NOT prove provider accepts
+keys/scopes. No key/env/argv/rawconfig/rawerror was persisted or printed.
+
+STOP: first REST_CONFIG_PRE private HTTPS operation did not produce an accepted
+sanitized summary. Persistent send intent exists, worker remained alive. Failpoint
+is after local authorization/IPC/source gate and before a usable config receipt;
+runner deliberately redacts HTTP status/exception/body. Cannot distinguish key,
+permission, TLS/network or response-shape validation from retained evidence.
+This is not an Auth A/B/password/email test and not a metadata-wait expiry result.
+Do not guess cause, retry with replaced keys, expand token scope or alter gates.
+
+Exactly10budget slots dispatched:3PRE,REST_CONFIG_PRE and6POST.6MCP reads accepted;
+4private HTTPS send intents:REST_CONFIG_PRE,REST_CONFIG_POST,STORAGE_CONFIG_POST,
+BUCKET_POST. These are distinct authorized observation slots, no automatic retry.
+Intent is before socket: actual upstream arrival/status not independently proven.
+The3HTTPPOST observations also rejected/unavailable; missing PRE baselines cannot
+be repaired into parity/PASS. Raw secret/config/error bodies deliberately absent.
+
+Admin POST audit accepted: exact prefix0, inventory/invariant/capability unchanged,
+no private bucket, no media schemas/policies applied. Namespace exact34unchanged;
+project same healthy DEV. Assessment deployment_passfalse,mutation0,Auth0,
+fixture0,objects0,SQLapply0,Storagecreate0. Not D1/M3/native acceptance.
+Worker25352 +own terminal36368 stopped after finalization; secret-holding process
+terminated. No attempt to read its RAM/console/history/clipboard or retrieve keys.
+
+Next offline diagnosis: add separate versioned safe-stage observations for HTTP
+connect/TLS/status/content-type/JSON/required-field failure and whitelist codes;
+no raw body/headers/key, no guessed values. Review/test offline first; any new
+live read/run needs its own explicit authority/package, not this consumed ID.
+No credential creation/rotation/scope expansion, Auth, clock/TTL, device, backend
+change or new live diagnostic under this result. Flutter all gates stay closed.
+Evidence root:C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-d1-v03-retry1
+Runtime root:C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-d1-v03/21603107-62ab-4459-9e20-cc7f8b44e33f

@@ -1,0 +1,247 @@
+{
+  "status": "LOCAL_API_TESTED_REMOTE_NOT_APPLIED_M3_PARTIAL",
+  "date": "2026-12-06",
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "remote_mutation_performed": false,
+  "owner_apply_approved": false,
+  "scope": "Local protocol/SQL/harness/evidence only; Codex self-review, no non-author review. No agents, Storage, device, app activation, upgrades or Git commit/push.",
+  "approved_business_rules": [
+    "Q5-M3-A inclusive phase non-overlap per owner",
+    "Q5-M3-B one metrics row per account/day; edit updates same row"
+  ],
+  "other_technical_choices": "Implementation defaults under continued implementation authorization; not individually owner-approved business decisions.",
+  "final_pg": {
+    "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\cluster-9c3d53af236f4777977e6e9dedb4cbee\\result.json",
+    "result_sha256": "7ff588b73cd4390c346565b18e92af3242662cedbe90d0ae25fa8f1f7e4696c4",
+    "status": "PASS",
+    "passed": 130,
+    "postgres": "postgres (PostgreSQL) 17.12",
+    "cluster_stopped": true,
+    "source_sha256": {
+      "supabase/proposals/progress_foundation_v01.sql": "c3ca21d620e25c077ee8270f78aa92fbac51fdaa1de5192d77457fd95c19407e",
+      "supabase/proposals/progress_extension_v01.sql": "484c69329bc7cdd77f354ac2734bc37e118956767c8ebcb9cd576c9092ff2c57",
+      "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+      "supabase/proposals/progress_api_postflight_v01.sql": "2229d0f643862242e3c359583765932e1fd5eecdf1fdfd0a2976e22e95ca932f",
+      "supabase/proposals/progress_api_disable_v01.sql": "e4dd13a5255c9f2b2b2683a30cfe627ade15b5ff22dc49e2cd63043c9deaf14f",
+      "test/supabase/progress_api_postgres_harness.py": "19d015f85836e9e0e44c17efd4955716abcac9272a111f6aa6e83309ab59382a",
+      "test/supabase/run_progress_api_postgres.py": "f332b1f68cb633361c7e941da69520b96a9f75bc9c120ffa7c776c627824edf5"
+    },
+    "postflight_metadata": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\cluster-9c3d53af236f4777977e6e9dedb4cbee\\api-postflight.json",
+    "postflight_metadata_sha256": "416cd093a50127d03121323f12534d5ab3498703e3775b12dd271cd48c90f352",
+    "evidence_scope": "Isolated PG17 synthetic Auth claims/session rows; no live Supabase JWT/PostgREST evidence."
+  },
+  "local_run_history": [
+    {
+      "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\cluster-1d30fbb4b8664fae86ddca667e6a9d41\\result.json",
+      "sha256": "dcae76cdb66e706111443d6cfc776d7a44c989779b9bd3d280ed0dc8ebc00a82",
+      "status": "PASS",
+      "passed": 130,
+      "cluster_stopped": true
+    },
+    {
+      "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\cluster-8c8d7117e2b84a7790ef3b6141fec1bc\\result.json",
+      "sha256": "d1019705e95f87a6e13b652a334728d2f82eddccbaac4ee981f689fc881772ef",
+      "status": "PASS",
+      "passed": 118,
+      "cluster_stopped": true
+    },
+    {
+      "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\cluster-953c081a7e5c43ee9cf473a45a4ddbc0\\result.json",
+      "sha256": "18dd00854d85afa3ae7b52427fc80b7587ef9502a87d32ce3f749627cd050ceb",
+      "status": "FAIL",
+      "passed": 66,
+      "cluster_stopped": true
+    },
+    {
+      "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\cluster-9c3d53af236f4777977e6e9dedb4cbee\\result.json",
+      "sha256": "7ff588b73cd4390c346565b18e92af3242662cedbe90d0ae25fa8f1f7e4696c4",
+      "status": "PASS",
+      "passed": 130,
+      "cluster_stopped": true
+    },
+    {
+      "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\cluster-e7002994594f44bfa80f94a999bab59a\\result.json",
+      "sha256": "4f4af515c48000e5405957312fdb0755e9c64e8aec070b1c0a309ff90cecd6bf",
+      "status": "PASS",
+      "passed": 127,
+      "cluster_stopped": true
+    },
+    {
+      "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\cluster-ebbb7528ed5e46dfa1eee81e76598485\\result.json",
+      "sha256": "56973b340bde9ec493ac9d8294a595d38ab680fb6a17f27aa02eba580d8ce8e1",
+      "status": "PASS",
+      "passed": 112,
+      "cluster_stopped": true
+    },
+    {
+      "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\cluster-ec9c842f8ad24a79a9f82465d5f32914\\result.json",
+      "sha256": "3979118e13a6ff15de37e0e9b272e83d6e009188eb77127914ecc2dd9ae1e523",
+      "status": "PASS",
+      "passed": 130,
+      "cluster_stopped": true
+    }
+  ],
+  "initial_failure": "Harness expiry injection exceeded existing five-minute preview constraint; corrected fixture issued_at from six to four minutes ago. Product constraint unchanged; failed evidence preserved.",
+  "fresh_repo_regression": {
+    "checks": [
+      {
+        "name": "format",
+        "command": [
+          "C:\\flutter\\bin\\dart.bat",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit_code": 0,
+        "seconds": 3.09,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\format.log",
+        "log_sha256": "063152481ba3db57213b90883d0b3e7be9ba70cbb6be8682648ecd6f4f4d1614"
+      },
+      {
+        "name": "analyze",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "seconds": 6.58,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\analyze.log",
+        "log_sha256": "18a6f7335f3d2a4f851210a45503754e5d0b8a3d521765ce8cdb8cf995dc9802"
+      },
+      {
+        "name": "full_flutter",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded"
+        ],
+        "exit_code": 0,
+        "seconds": 63.82,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\full_flutter.log",
+        "log_sha256": "208e5e7eccfd0e73b15b15a957eb4aa8e511cad1e418d2efbdcea5521b48d804"
+      },
+      {
+        "name": "web",
+        "command": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "seconds": 59.39,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\web.log",
+        "log_sha256": "c58f01254afe535f9dac218fc84f756fe989c3f5087c6727560807efb64f81ac"
+      },
+      {
+        "name": "fixture_oracle",
+        "command": [
+          "python",
+          "-B",
+          "tools/progress_contract/validate_m3_fixture.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.1,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\fixture_oracle.log",
+        "log_sha256": "5c9364cc7ded9e0a7fb4394e1d0d15d22a94fb2fbc20e7fd9f6c0ecad6d51043"
+      },
+      {
+        "name": "diff_check",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "seconds": 0.09,
+        "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\diff_check.log",
+        "log_sha256": "e2ce7ee4f2a3d0dede67f51d95e9d9aa3130c0b8997cf8320d64851dc4527344"
+      }
+    ],
+    "flutter_passed": 1005,
+    "runtime_opt_in_skipped": 2,
+    "format_files": 223,
+    "format_changed": 0,
+    "analyzer_issues": 0,
+    "offline_fixtures": 61,
+    "retained_m2_sql_wire_cases_enabled": 17,
+    "retained_m2_fixture_is_not_fresh_sql_evidence": true
+  },
+  "source_preservation": {
+    "baseline": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-api\\before-source-sha256.json",
+    "baseline_sha256": "d27326c8bb6a45634bcdd4cec5aa9671c7d00bc2aaf42bf243185e9e1828ad54",
+    "baseline_file_count": 658,
+    "unchanged_count": 654,
+    "modified_existing": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md"
+    ],
+    "new_files": [
+      "docs/m3/PROGRESS_M3_API_CONTRACT_V01_20261206.md",
+      "docs/m3/PROGRESS_M3_API_LOCAL_20261206.receipt.json",
+      "docs/m3/PROGRESS_M3_API_LOCAL_20261206.txt",
+      "docs/m3/PROGRESS_M3_DEV_APPLY_MANIFEST_20261206.json",
+      "docs/m3/PROGRESS_M3_DEV_APPLY_PROPOSAL_20261206.txt",
+      "docs/m3/fixtures/progress_api_schema_v01.json",
+      "supabase/proposals/progress_api_disable_v01.sql",
+      "supabase/proposals/progress_api_postflight_v01.sql",
+      "supabase/proposals/progress_api_v01.sql",
+      "supabase/proposals/progress_extension_v01.sql",
+      "test/supabase/progress_api_postgres_harness.py",
+      "test/supabase/run_progress_api_postgres.py"
+    ],
+    "git_index_empty": true,
+    "original_workspace_not_accessed": true,
+    "prior_reviewed_ui_domain_controller_m2_sources_unchanged": true
+  },
+  "remote_read_only_observations": {
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "project": "noura-dev",
+    "postgres": "17.11",
+    "observed_at_utc": [
+      "2026-12-06T10:18:21.107354Z",
+      "2026-12-06T10:36:05.356661Z"
+    ],
+    "facts": [
+      "No Progress schemas/RPC/migration entries observed",
+      "Storage bucket count zero observed at first observation",
+      "btree_gist available version1.7 and not installed",
+      "extensions schema owner postgres"
+    ],
+    "actual_user_rows_or_credentials_read": false,
+    "refresh_before_apply_required": true
+  },
+  "remaining": [
+    "Scoped DEV apply approval and preflight",
+    "SDK transport/lease/decoder and durable pending",
+    "User confirmation and reviewed app composition",
+    "Real JWT A/B/anon and runtime/native evidence",
+    "Private media bytes/rights/TTL/deletion/export"
+  ],
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "296f39da679c16237006a30f35efb0f205c81387c99f06989b90ea739c827fe9",
+    "docs/DECISIONS.md": "05f3d42068268dcab8f34525727275f36a4b2f1a927eb7a77577672861d0f9d1",
+    "docs/PLAN.md": "ec92d601545906678df42e2f50c0ac9f249d8dcabe934d32ef00a5955fba54bb",
+    "docs/STATUS.md": "d06e86cc07826565494e481735b6b9b8101fbacc96c4b34eab520b668d51289a",
+    "docs/m3/PROGRESS_M3_API_CONTRACT_V01_20261206.md": "05c157b72013d530a04a73162a66d5e43ec056d1281ca1655381112d558f5f91",
+    "docs/m3/PROGRESS_M3_API_LOCAL_20261206.txt": "f34dd7779e9dd774c77764484e685939c8b88be4936d82a4226f193ca4697dcd",
+    "docs/m3/PROGRESS_M3_DEV_APPLY_MANIFEST_20261206.json": "94a4f0dd5ed7bb0289b1160a8fd49668caebad89811bc7bc8ce254fe6df2328a",
+    "docs/m3/PROGRESS_M3_DEV_APPLY_PROPOSAL_20261206.txt": "746ace7fe328918b44f91776024a922494e3ba95ec4ba9bd554cfcd479a651f6",
+    "docs/m3/fixtures/progress_api_schema_v01.json": "7c8cfcf98e9e108f238530c02f7098f34d7d89af69f5ee6b4e319280edd0ea4a",
+    "supabase/proposals/progress_api_disable_v01.sql": "e4dd13a5255c9f2b2b2683a30cfe627ade15b5ff22dc49e2cd63043c9deaf14f",
+    "supabase/proposals/progress_api_postflight_v01.sql": "2229d0f643862242e3c359583765932e1fd5eecdf1fdfd0a2976e22e95ca932f",
+    "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+    "supabase/proposals/progress_extension_v01.sql": "484c69329bc7cdd77f354ac2734bc37e118956767c8ebcb9cd576c9092ff2c57",
+    "test/supabase/progress_api_postgres_harness.py": "19d015f85836e9e0e44c17efd4955716abcac9272a111f6aa6e83309ab59382a",
+    "test/supabase/run_progress_api_postgres.py": "f332b1f68cb633361c7e941da69520b96a9f75bc9c120ffa7c776c627824edf5"
+  },
+  "self_excluded_from_outputs": "docs/m3/PROGRESS_M3_API_LOCAL_20261206.receipt.json"
+}

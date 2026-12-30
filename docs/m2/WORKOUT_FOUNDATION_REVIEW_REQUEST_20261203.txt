@@ -1,0 +1,37 @@
+NOURA M2 — packet for a separate backend reviewer — 03/12/2026
+
+This file is a review request, not proof that independent review occurred.
+The user can relay it and the listed files/results into another Codex session.
+No task was automatically sent to Antigravity or another chat. Antigravity's
+assigned specialization remains Flutter UI; this request concerns backend SQL.
+
+Read-only review scope
+1. Read AGENTS.md, Q5_OWNER_DECISION_20261202.txt, backend contracts v0.1/v0.2,
+   WORKOUT_BACKEND_FOUNDATION_20261203.txt and the newer runtime report/receipt.
+2. Inspect supabase/proposals/20261202000100_workout_foundation.sql; verify exact
+   source hash against the runtime receipt, not a similarly named migration.
+3. Inspect test/supabase/run_workout_foundation_postgres.py and its external
+   result.json; distinguish actual PostgreSQL checks from text lint, and
+   simulated claims/fixtures from Supabase JWT/PostgREST or Nutrition runtime.
+4. Review guards and atomicity, RLS/ACL including default PUBLIC grants, owner
+   composite foreign keys, draft nullability, numeric rounding, catalog history,
+   receipt retention/cascades, TTL, and the future executor's required invariants.
+5. Verify no public/internal write path bypasses confirmation. Foundation has no
+   RPC, so this is not a claim that write protocol enforcement already exists.
+
+Return a file with: inspected hashes; findings with severity/file/line; explicit
+scope and missing evidence; verdict PASS_FOUNDATION_ONLY or BLOCKED. A passing
+foundation review must not imply M2 runtime acceptance or remote apply approval.
+Do not silently waive the PostgreSQL patch difference or synthetic auth context.
+
+Constraints
+- Work only in the verified M2 clone, never C:\dev\noura.
+- No stage/commit/push/PR, reset/stash/checkout, remote DDL/DML or catalog import.
+- Do not apply the proposal to noura-dev. Do not change business decisions or
+  modify code to conceal a finding. Return proposed changes for Codex to review.
+- Do not access/export credentials, real account IDs or user rows.
+
+Pending after this review
+Reconcile migration history/target state, finish protected RPC and adapter design,
+then present exact SQL hashes and a dev apply/postflight plan to the owner.
+No existing user statement is treated as approval of unreviewed SQL execution.

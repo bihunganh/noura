@@ -1,0 +1,95 @@
+{
+  "kind": "NOURA_M3_FREE_CORE_DEV_R1_DISABLED_RECEIPT",
+  "at_utc": "2026-12-10T13:50:45.006399+00:00",
+  "date_client": "2026-12-10",
+  "status": "FREE_CORE_DISABLED_SCHEMA_VERIFIED",
+  "run_id": "0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed",
+  "manifest": {
+    "path": "docs/m3/PROGRESS_M3_FREE_DEV_DISABLED_DEPLOY_R1_MANIFEST_20261210.json",
+    "sha256": "6decb9688ebc312aebcacf4f42157723fcdbbbd258164ff6a2a03bc8a32a78fe"
+  },
+  "project": {
+    "id": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "status": "ACTIVE_HEALTHY",
+    "region": "ap-southeast-1",
+    "database_version": "17.11.0.003"
+  },
+  "counts": {
+    "requests": 6,
+    "metadata_reads": 5,
+    "migration_intents": 1,
+    "Auth": 0,
+    "Storage_HTTP": 0,
+    "fixture_object_writes": 0,
+    "device": 0
+  },
+  "postflight_checks": {
+    "pass": 19,
+    "total": 19
+  },
+  "gates": {
+    "backend_SDK": false,
+    "backend_legacy": false,
+    "Flutter_source_write": false,
+    "Flutter_source_canCommit": false,
+    "Android_native_source_gate": false
+  },
+  "acceptance": "DISABLED_SCHEMA_ONLY_NOT_STORAGE_API_OR_ANDROID",
+  "approval": "Explicit owner R1 start and M2 idle until postflight",
+  "index_empty": true,
+  "review_independence": "AUTHOR_OPERATOR_REVIEW",
+  "input_source_sha256": {
+    "supabase/proposals/progress_photo_sdk_free_delta.sql": "6d99725804c2e37ba8cb11599074315c70358d71b37ce244ecab326a9b2caf3d",
+    "supabase/proposals/progress_photo_sdk_free_preflight.sql": "ab172005010c3b56ccccd6b59b728bcc97583c4866d4d4b5f62932bb70c3f9d1",
+    "supabase/proposals/progress_photo_sdk_free_postflight.sql": "370c28c7f69c84a61c174f50700112281d933f508db09f11f3b18eeb803dc2d3",
+    "tools/progress_runtime/test_photo_sdk_free_postgres.py": "c79b17d46123e649b987282dd9877484bb7e5fb12a9378a7041832ae4dad86dc",
+    "supabase/proposals/progress_foundation_v01.sql": "c3ca21d620e25c077ee8270f78aa92fbac51fdaa1de5192d77457fd95c19407e",
+    "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+    "supabase/proposals/progress_media_storage_deny_v01.sql": "564fb71f79514acccf60f336141e57a7ec5a793eb3ff81b95aafe9e87a970397",
+    "docs/m3/PROGRESS_M3_DEV_D2_LIVE_20261210.receipt.json": "941be02a55ca04f5b9dad0df201bad0a471f8593f69de7bee1730421a84a9b6d",
+    "docs/m3/PROGRESS_M3_DEV_D2_LIVE_RESULTS_20261210.json": "9192526cb6b0eede8ef5f98879cd182388253ef5b0b6ddda98e8a7431ee0ead6",
+    "docs/m3/PROGRESS_M3_HOST_H1_20261210.receipt.json": "669c5e8e947b64cc2b49fccb8542af807f6c455102772cfae75395fad0b59fa2",
+    "lib/features/progress/application/progress_controller.dart": "cddf6bebd64f7a3ebfbbd733d0386d5281654a9f2fff9f5721d68eca78f637b5",
+    "lib/features/progress/application/progress_android_photo_providers.dart": "222989d31fc5e0e2d09d978c95ffc2a036b1db75b1068573f240116fac55fe65",
+    "lib/features/progress/data/progress_native_photo_picker.dart": "e43dea721c19923eaa834850db4e0310edcf911f0c749db249d4d10adc57f70b",
+    "android/app/src/main/java/com/example/noura/ProgressPhotoJpegEncoder.java": "e0d867af55b15d2bec7e34cf2eb64df96e077a673a745668e64b82b91ffe3625",
+    "docs/m3/PROGRESS_M3_FREE_DEV_REVIEW_20261210.txt": "8b1c0521ec6e38f269a9ad1e57dd7f6059328ca096e772a3af2879efe042aa23",
+    "supabase/proposals/progress_photo_sdk_free_executor_inspection.sql": "231a004a76e9724e5d6e631eabd8b0029234cec8c90a4d646db8014967953b82",
+    "tools/progress_runtime/test_free_executor_inspection.py": "96ddfbe939268ce5fd0bca86e095d83994aa7fc11492de84318e1f664783db6a",
+    "docs/m3/PROGRESS_M3_FREE_DEV_DISABLED_DEPLOY_MANIFEST_20261210.json": "386829b0b191df55fe23ae7d4e4debc427fb6c976b08b39d762ff4122c0e008d",
+    "docs/m3/CODEX_PROGRESS_FREE_UI_AND_ADMISSION_REVIEW_20261210.txt": "b532c47f9e36c7b0e86a1ff3a01a5a51b7b6eee998a850dd3b81666e7f0c3a63",
+    "docs/m3/PROGRESS_M3_FREE_DEV_PREFLIGHT_STOP_20261210.json": "818ebc7266fe7582788fe6d757cf1cf8229e81c4efffb37b5de97c5bfd3b9b2b",
+    "lib/features/progress/application/progress_photo_deletion_controller.dart": "b3b8af820783852d72a6695a5b3b4f6573fee0dc5a0eaf34e1e5ee67da1d232c"
+  },
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_FREE_DEV_R1_LIVE_RESULTS_20261210.json": "8e84a6334cc3da4bdc7f907067f602dc2f7d4bd766c01a6c29ca1cc51d7e0150",
+    "docs/m3/PROGRESS_M3_FREE_DEV_R1_LIVE_REPORT_20261210.txt": "2380b405e4b91f6ffac0dc287577d6101cc8d58a275259bf5bc070eeb2e9769e"
+  },
+  "event_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\admission.json": "2101e4bd0414c0803ba8187341e8bba7a5130d130fbff5176101ded4ba2b89da",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\claim.json": "f11357411eaa3f55b83e571043d388b9f799f9cd8559062b1c307b6b882da74d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\intent-001.json": "0144edd7bf04197399f5b199c73182916c51ae0a307bf697cf171309c3e4f859",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\intent-002.json": "0d74944f9820e4cbface00a9d82217f247cab847020d7885f10ec4adffedda39",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\intent-003.json": "58ff29f9e1d8a3e6e1171c69d3985163cab02d4f9cd7538e74320788dc04bd9b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\intent-004.json": "7bb1ea47e711fa6d3e18e91d1913d17abace96ac0d0dd6c91b006f82e990ae3a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\intent-005.json": "a49066b22118986f74789a80c4da41aefcc9022eb92f480f76aca358d1682350",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\intent-006.json": "df08865856c777e18abdd15817c6be54b8bb4ddba4a71103d5668c59b527f297",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\postflight-comparison.json": "9422c20446f9c23042ee24f5945683364ba0f9d9c49e25aafa07ad14ca66d413",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\result-001.json": "e930ad9f43dea9ab926dd1381716be6bf9421c60c5a2eab9a8f1728a43c5def3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\result-002.json": "e0fb2f0a0f3794b33de98aa4d37dd4bae106f3c7b3d7ba1020fbf760980103b2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\result-003.json": "2e8d5e18f0cbbfe13a5d7a8ffcde9c04304a4cf0b98684f7b036a814da009c93",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\result-004.json": "df1f5f97bee1e82651f424c0f2801aa4e336ae3e38c6c89bd11f702abb8176dc",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\result-005.json": "0789d2c3cfee9698c816f72d823036d165999fe07c20d34981a93f1e637ffec0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\result-006.json": "f5334dad075c9a3c8b57fc2672ae8baee4d9c6b8cc7fbe728aaffe652ecfbc34",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed\\terminal.json": "fcac4150a14f39c8116b50d79ce788be6af437eb488fd47be5fe047b91b764b6"
+  },
+  "rolling_docs_sha256": {
+    "docs/STATUS.md": "d3d397ab5dfeff6929c74c4d17ca511286dc91936420b432e1fa1a171be9e90c",
+    "docs/PLAN.md": "29c43bf1fb2ee316e6d56e8bc29927ecea62742808547f1395e07725f929adf2",
+    "docs/DECISIONS.md": "297dbfe545206785e3bbdc5c817f981b261ac7bfc34642b3f18974034a61b822",
+    "docs/AI_PROJECT_BOARD.json": "95d26145ac0046d96fdca836636b3552f30bd6505dd3b4847b1ff13945bfa4b2"
+  },
+  "old_history": "D2/H1/original manifests/claims/receipts untouched",
+  "next_scope": "Candidate wiring and real JWT/Storage/exact APK QA, not authorized by this receipt"
+}

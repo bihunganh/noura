@@ -1,0 +1,39 @@
+{
+  "kind": "NOURA_CONFIRMATION_UI_INTEGRATED_BASELINE_20261209",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "status": "MANUAL_UI_HANDOFF_ONLY_NOT_LIVE_AUTHORITY",
+  "allowlist_new_files": [
+    "lib/features/progress/presentation/widgets/progress_confirmation_section.dart",
+    "test/features/progress/progress_confirmation_section_test.dart",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.receipt.json"
+  ],
+  "source_sha256": {
+    "lib/features/progress/application/progress_draft_submission.dart": "08dea84dec65f5bcd01d9c05098b411c78740f67dd4d5534a33a0a2b3dc478a9",
+    "lib/features/progress/application/progress_submission_providers.dart": "b756bab8bad7d485c3a5ef9d96cfd09700e293f329abfb8bed95da144054f782",
+    "lib/features/progress/application/progress_controller.dart": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+    "lib/features/progress/application/progress_host_providers.dart": "54f4a86dd560b938abac12e13d80c264661d3fa614f6fb43f874fb0a506aff0b",
+    "lib/features/progress/application/progress_pending.dart": "d98ca7e01b846dd51cc7d232ff83235bf696422d262c08e71722ad2c0cdae6df",
+    "lib/features/progress/application/progress_protocol.dart": "ddad7a26c43d694e4331d3cabf729a1371030dc6efa03b48eb2353b60c5a3184",
+    "lib/features/progress/data/supabase_progress_gateway.dart": "a933ac9e4f63188740703f1e657cb95c4e50b3600185a9f2c24cb6bb678eff7c",
+    "lib/features/progress/data/sqlite_progress_pending_store.dart": "0c947b4cfe1f4af32825573acc95ee39006aa6149ab22674f7dd61ba113b449e",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "lib/features/progress/presentation/progress_page.dart": "e36bf4a861bd07d444e5e93a321152dfa8089d0d20b3cd2cc8d98b843cea450b",
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "00c6708df45e27509678f27d56373d39fb807e5c238ed979c64ba63d2050af1e",
+    "lib/features/progress/presentation/widgets/progress_private_photo_panel.dart": "2f71219c90c86a649cd78754eebf511c7155f231256eb4716fe68a26041dc087",
+    "docs/m3/PROGRESS_M3_PRODUCT_DATA_HANDOFF_20261209.txt": "daac3f6dfd3fb105c2e44fa10fb6b77a131ff0cd97b479464a1ff6e09a6767b9",
+    "pubspec.yaml": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+    "pubspec.lock": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_CURRENT_TASK_20261209.txt": "c78daea504f7298262296009e96301580bd8c8c88e74a66061a5d3ff8489ce49",
+    "lib/features/progress/application/progress_comparison_media_binding.dart": "a49a83270a00024cbc0c4d4a49503d09d7dd364a9dfbdd194c54a81fe265fcdc",
+    "lib/features/progress/data/progress_private_media_runtime.dart": "0c459907bbe8c4f50a6966979e283721a386e30138bcb88de962830fb163e621"
+  },
+  "historical_pin_rewrite": false,
+  "intentional_page_transition": {
+    "before": "e9beb373f559e5b39e0f0b84b34a4f1e43276a568a4475abc68da2d70fe7316e",
+    "after": "e36bf4a861bd07d444e5e93a321152dfa8089d0d20b3cd2cc8d98b843cea450b",
+    "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-media-product-offline\\progress_page-before-integration.dart"
+  }
+}

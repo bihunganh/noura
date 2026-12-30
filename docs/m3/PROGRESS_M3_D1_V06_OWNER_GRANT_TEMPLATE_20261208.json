@@ -1,0 +1,45 @@
+{
+  "collection_approved": false,
+  "credential_policy": {
+    "management": {
+      "permissions": [
+        "data_api_config_read",
+        "storage_config_read"
+      ],
+      "project_id": "wuhxwgbhioooibquvbrt",
+      "secret_read": false,
+      "write": false
+    },
+    "storage": {
+      "existing_key_only": true,
+      "fixed_bucket_routes_only": true,
+      "key_kind": "sb_secret_",
+      "project_id": "wuhxwgbhioooibquvbrt"
+    }
+  },
+  "credential_scope_approved": false,
+  "execution_approved": false,
+  "expires_at": null,
+  "input_id": "c21a3a00-dc39-48ef-91c4-c5dbe6d52633",
+  "issued_at": null,
+  "kind": "NOURA_D1V06_EXPLICIT_TWO_PHASE_OWNER_START",
+  "m2_idle": false,
+  "operations_manifest_sha256": "e3c96fd8f7b09a0ecaf41b639e741a982566d9fc72ad102822f226bdb96457a5",
+  "owner_statement": "",
+  "package_sha256": null,
+  "run_id": "6307c157-7329-48c7-9102-4b720d6dcac0",
+  "scope": "HIDDEN_INPUT_THEN_DISABLED_INFRASTRUCTURE_ONLY",
+  "target": {
+    "id": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "region": "ap-southeast-1",
+    "status": "ACTIVE_HEALTHY"
+  },
+  "timing_policy": {
+    "execution_max_seconds": 1800,
+    "input_max_seconds": 3600,
+    "preflight_max_seconds": 300,
+    "ready_max_seconds": 30
+  },
+  "timing_policy_approved": false
+}

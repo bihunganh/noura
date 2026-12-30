@@ -1,0 +1,79 @@
+NOURA M3 — CHẨN ĐOÁN KÊNH ĐIỀU KHIỂN RETRY2 OFFLINE — 08/12/2026
+Kết quả: TÁI HIỆN được timeout do kiểm tra nguồn lặp trong luồng RPC.
+Không sửa runner thật, không dùng key thật, không gọi DEV/Auth/SQL/Storage.
+
+Kết luận có bằng chứng
+Worker/RPC Windows thật trong thư mục tạm mới, key và HTTPS đều giả. Khi chạy
+validator nguồn frozen đầy đủ, ba lần kiểm trước TLS mất lần lượt23,3397s,
+16,7517s và13,2473s — tổng53,3387s. Controller hết chờ sau30,0898s với timeout30s
+nguyên bản. Nó lưu rejection trước khi worker đến được bước gửi HTTPS. Kết quả
+là CHANNEL_MISSING_OR_INVALID, không valid HTTP outcome, không https-sent và
+không gọi cả constructor HTTPS giả. Đây là cùng chữ ký lỗi đã thấy ở RETRY2.
+Không chèn sleep gây chậm, giảm timeout hay thay clock/TTL để tạo kết quả này.
+Thời lượng phụ thuộc tải máy; không coi53,34s là hằng số hay log đo của lượt cũ.
+
+Đối chứng
+Cùng worker/RPC với callback nguồn trả nhanh hoàn thành0,4086s, HTTP giả200,
+outcome hợp lệ và CLOSE ACK. Có4lần kiểm nguồn trong đường thành công:3lần trước
+TLS,1lần sau HTTP. Nếu validator từ chối thì luồng dừng trước TLS, không bỏ guard.
+Ca real-source đóng worker bằng CLOSE ACK sau khi xử lý xong; mọi child đã thoát,
+không cần terminate. CLOSE_UNCONFIRMED của lượt thật vẫn giữ nguyên và chưa được
+chứng minh riêng bằng ca POST backlog/CLOSE. Không đổi nhãn hồ sơ lịch sử.
+
+Vị trí và nguyên nhân kỹ thuật đã quan sát
+- d1_private_input_v02_retry2.py: rpc đặt conn.settimeout(30). Session.handle HTTP
+  gọi require_input_binding, trong đó require_binding gọi full check_package.
+- d1_https_v05_retry2.py: Wire.dispatch lại gọi check_package và
+  require_input_binding trước khi ghi .https-sent. Đó là3full checks nối tiếp
+  trước transport; sau HTTP thành công Session.handle còn kiểm nguồn lần4.
+- Profile một full check nguồn mất14,216s, có29.338lần Path.resolve và16.429lần
+  digest qua nhiều lớp validator/capsule lồng nhau. Resolve tích lũy7,745s.
+  Full check cuối vẫnPASS, mất12,330s. Độ trễ không chỉ nằm ở TLS/provider.
+- Fixture test_d1_private_input_v02.py thay check_package bằng callback trả nhanh
+  cả parent lẫn child.31test frozen vẫn chứng minh guards/protocol, nhưng không
+  bao phủ ngân sách thời gian của validator thật. Không sửa/xóa các test cũ.
+
+Giới hạn kết luận
+Đã tái hiện một đường lỗi cụ thể, phù hợp RETRY2, không chứng minh đây là nguyên
+nhân duy nhất của lượt cũ vì lượt đó không có trace từng pha. Chưa xác minh PAT,
+quyền token, Internet hay provider. Không dùng kết quả offline để đổi RETRY2 thành
+PASS. Postflight cũ vẫnPARTIAL; M3 vẫnPARTIAL. Không có quyền live mới.
+
+Kiểm chứng
+- python -m unittest discover -s tools/progress_runtime
+  -p test_d1_retry2_channel_diagnostic_offline_v01.py -v:6PASS.
+- python -m unittest discover -s tools/progress_runtime
+  -p test_d1_private_input_v02_retry2.py -v:31PASS nguyên bản.
+- Hai ca --synthetic-only --case real-source/fast đã chạy và lưu metadata.
+- dart --suppress-analytics format --output=none --set-exit-if-changed .:
+ 290file,0changed,exit0.
+- flutter --suppress-analytics --no-version-check analyze --no-pub:0issues.
+- flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded:
+ 1405PASS,25SKIP,0FAIL.
+- flutter --suppress-analytics --no-version-check build web --no-pub:PASS.
+- git diff --check:PASS. Không upgrade/install dependency hay Android tooling.
+
+Bảo toàn và thay đổi
+811pins nguồn/tài liệu/receipt lịch sử và100file bằng chứng ngoài repo nguyên hash,
+gồm48file run RETRY2,6file input,owner grant và execution permit. Cả hai repo vẫn
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, đúng nhánh và index rỗng.
+Chỉ thêm helper/test chẩn đoán, contract/capsule/results/report/review/receipt;
+chỉ cập nhật4tài liệu rolling STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD. Không sửa file
+runner/SQL/Flutter/gate/pins/claim/receipt cũ, không commit/stage/push.
+Helper mặc định chỉ xuất plan; ca chạy cần --synthetic-only. Mọi root ghi đều là
+fixture tạm đã kiểm đường dẫn. Chặn DNS/non-loopback/datagram; không đọc clipboard,
+console nhập kín hay provider key. Chỉ lưu phase/call/elapsed metadata, không
+arguments/locals/raw exceptions. Những trường chính sách trong output không phải
+cam kết ACL Windows; snapshot và hash cuối là bằng chứng bảo toàn thực tế.
+
+Hướng sửa — ĐỀ XUẤT, chưa triển khai
+Giảm quét/resolve/hash trùng trong cùng pass nhưng vẫn kiểm đầy đủ lineage/pins,
+đường dẫn, Git, grant/claim/HMAC và expiry. Chưa chọn cache hay bỏ kiểm tra nào.
+Đo cả admission/transport/outcome; không chỉ tăng timeout hoặc sửa3lần trước TLS
+rồi bỏ qua lần4sau HTTP. Thêm diagnostics allowlist và thiết kế giữ sealed outcome
+khi mất ACK. Kiểm actual IPC+validator thật, cold/warm, POST backlog/CLOSE, source/
+grant tamper, expiry và mất ACK. Chi tiết ở CODEX_PROGRESS_M3_D1_RETRY2_CHANNEL_
+OFFLINE_REVIEW_20261208.txt. Review là của tác giả trong chat, không độc lập.
+Bước sửa phải là phiên bản/gói mới; không sửa hay tái sử dụng claim RETRY2.
+Chưa nhập key, start live, gọi Auth, apply SQL, tạo bucket hay ghi fixture/object.
+Flutter Progress read/write/config/media gates vẫn đóng.

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-29",
+  "status": "REVIEWED",
+  "scope": "Main-app Today/Diary read UI and auth/date/load lifecycle; no live data adapter",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "baseline_had_nine_dirty_planning_docs": true,
+  "native_independent_review": {
+    "reviewer_identifier": "codex-native-independent-reviewer:/root/nutrition_ui_reviewer",
+    "reviewed_at_utc": "2026-11-29T03:33:24.4840694Z",
+    "repository": "C:\\dev\\noura",
+    "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "verdict": "PASS",
+    "scope": "Bounded main-app Today/Diary read UI and provider integration; 10 new or changed Dart files; production source remains null pending backend contract/RLS verification.",
+    "findings": [],
+    "source_sha256": {
+      "lib/features/nutrition_diary/application/nutrition_diary_controller.dart": "137b1ee54043b2f2b067729d47f97bfc17dc06867734273ccb6fe3e2716e16ef",
+      "lib/features/nutrition_diary/presentation/nutrition_diary_screen.dart": "1e4c346a3bf81efe4445aedeb8272b54da04eab5757a3d3e867b152b03ec7ddb",
+      "lib/app/router/app_router.dart": "dca88a92d02433839ece2834030eb5614a29c66fd21547cc3d879e3a21e7ad32",
+      "test/features/nutrition_diary/nutrition_diary_controller_test.dart": "acd4a62a64a0a35e546f4410a1461ef15600c3276820da6118da49e647073305",
+      "test/features/nutrition_diary/nutrition_diary_screen_test.dart": "5d83608e0c991e9c542d9e77fce51da5a79eeaf8c49096d034586db28e1fc4cd",
+      "test/widget_test.dart": "05baa990439ba8e5f1630375fa578565d6270c499315d600694b7f92999c3825",
+      "test/features/auth/presentation/auth_onboarding_routing_loop_test.dart": "a5b158f3edd85261380b4e1382e3a422693e252d66f7c4d81732fd2843fec54e",
+      "test/app/router/auth_routing_test.dart": "1b20261c0edf3c910d69f170af7ac4623bc2a9d9c23d7ed313fc480de054c34a",
+      "test/app/splash_lifecycle_test.dart": "4b772e8dbc01d164f4ce41c07044e2be19feafe7cdb7ac8950d631d728eaf8f7",
+      "test/features/onboarding/presentation/onboarding_flow_test.dart": "6f40e034514996ea092f684d4ed846648917475efe169f39d7c4cbfa892458cc"
+    },
+    "checks_verified": {
+      "method": "Independent source and test-diff inspection followed by read-only verification of final developer-run logs and exact current source hashes. Reviewer did not rerun commands that mutate the repository.",
+      "source_binding": "Hashes captured after final checks completed; implementer confirmed no Dart edits after those checks. All 10 files match the source and test diffs inspected.",
+      "dart_format": "PASS: 129 files, 0 changed",
+      "flutter_analyze": "PASS: No issues found",
+      "flutter_test": "PASS: 361 tests; final tests.log says All tests passed",
+      "flutter_build_web": "PASS: normal lib/main.dart Web build, 44.0 seconds; Wasm dry run succeeded",
+      "git_diff_check": "PASS per ALL_CHECKS_PASSED marker; log contains only line-ending conversion warnings",
+      "final_marker": "ALL_CHECKS_PASSED",
+      "log_sha256": {
+        "format.log": "3570f8f779b5b01d0d987c47e424b1a3fbeb996052a4fd36d62e5232a9dd77eb",
+        "analyze.log": "3ed9f1e6dd8914fb57798aca90843d267958e14607310abdf660d941ed4496ec",
+        "tests.log": "98df1b00441a9a763ad9e79710fef886f5c170483dd955a58cc32869af626879",
+        "web-build.log": "f745cff23fd3429c397dbb3856c5831016f5f40bfe64fdc3329ca862d98ce5ac",
+        "diff-check.log": "c8786ce08ee5d3a4866ea0ba5f7b2ff9bba905d7d8100a90423e20d9202f2745",
+        "checks-result.txt": "bcd35b215794329e87d500a609459270f23cbc0611bee6109f230594c9f88319"
+      },
+      "first_failed_run": "Retained tests-first-failed.log: 354 passed / 7 failed stale placeholder assertions. Reviewed assertion migrations in router/splash/onboarding tests; no assertions deleted or bypassed. Final full suite passed.",
+      "reviewed_behaviors": [
+        "Complete public auth state plus gateway owner agreement before reading",
+        "Raw auth transitions clear visible rows before delayed profile resolution",
+        "Fresh session identity plus request epochs reject A-B-A, refresh, date-change and timeout late responses",
+        "Source-null unavailable state differs from true empty day and failed read",
+        "Shared date and deterministic totals across Today/Diary; historical read dates supported",
+        "Errors do not expose backend/auth exception text; disposal guards late results",
+        "Route destinations changed without modifying redirect logic; existing bootstrap/auth/element retention checks preserved",
+        "Layout wraps metrics and supports narrow viewport/enlarged text through widget evidence"
+      ]
+    },
+    "limitations": [
+      "PASS is the independent native in-chat code-review result only, not a CLI workflow ACCEPTED event; the dirty planning-doc gate must remain intact.",
+      "No production network adapter or live schema/RLS/owner-isolation verification; default source is intentionally null and shows unavailable.",
+      "No database writes, migrations, catalog import/publication, app source configuration or pilot-owner hookup.",
+      "No Android/native execution or end-to-end persist/restart acceptance; M0/M1 remain partial.",
+      "Reviewer did not perform visual-reference comparison or visual/audio review; Web/widget evidence does not establish visual accuracy.",
+      "Existing CupertinoIcons missing-font warning remains in successful Web build.",
+      "Nine pre-existing uncommitted planning documents were left untouched by this reviewer; no repository files were written, staged, reset, stashed or committed."
+    ]
+  },
+  "source_sha256": {
+    "lib/features/nutrition_diary/application/nutrition_diary_controller.dart": "137b1ee54043b2f2b067729d47f97bfc17dc06867734273ccb6fe3e2716e16ef",
+    "lib/features/nutrition_diary/presentation/nutrition_diary_screen.dart": "1e4c346a3bf81efe4445aedeb8272b54da04eab5757a3d3e867b152b03ec7ddb",
+    "lib/app/router/app_router.dart": "dca88a92d02433839ece2834030eb5614a29c66fd21547cc3d879e3a21e7ad32",
+    "test/features/nutrition_diary/nutrition_diary_controller_test.dart": "acd4a62a64a0a35e546f4410a1461ef15600c3276820da6118da49e647073305",
+    "test/features/nutrition_diary/nutrition_diary_screen_test.dart": "5d83608e0c991e9c542d9e77fce51da5a79eeaf8c49096d034586db28e1fc4cd",
+    "test/widget_test.dart": "05baa990439ba8e5f1630375fa578565d6270c499315d600694b7f92999c3825",
+    "test/features/auth/presentation/auth_onboarding_routing_loop_test.dart": "a5b158f3edd85261380b4e1382e3a422693e252d66f7c4d81732fd2843fec54e",
+    "test/app/router/auth_routing_test.dart": "1b20261c0edf3c910d69f170af7ac4623bc2a9d9c23d7ed313fc480de054c34a",
+    "test/app/splash_lifecycle_test.dart": "4b772e8dbc01d164f4ce41c07044e2be19feafe7cdb7ac8950d631d728eaf8f7",
+    "test/features/onboarding/presentation/onboarding_flow_test.dart": "6f40e034514996ea092f684d4ed846648917475efe169f39d7c4cbfa892458cc"
+  },
+  "checks": {
+    "format": "129 files, 0 changed",
+    "analyze": "No issues found",
+    "flutter_tests": 361,
+    "new_controller_tests": 12,
+    "new_widget_tests": 7,
+    "normal_web_build": "PASS, 44.0s, lib/main.dart",
+    "diff_check": "PASS"
+  },
+  "check_log_sha256": {
+    "format.log": "3570f8f779b5b01d0d987c47e424b1a3fbeb996052a4fd36d62e5232a9dd77eb",
+    "analyze.log": "3ed9f1e6dd8914fb57798aca90843d267958e14607310abdf660d941ed4496ec",
+    "tests.log": "98df1b00441a9a763ad9e79710fef886f5c170483dd955a58cc32869af626879",
+    "web-build.log": "f745cff23fd3429c397dbb3856c5831016f5f40bfe64fdc3329ca862d98ce5ac",
+    "diff-check.log": "c8786ce08ee5d3a4866ea0ba5f7b2ff9bba905d7d8100a90423e20d9202f2745",
+    "tests-first-failed.log": "0a9214eb537b0a8cdd541d7123896e1daf4d806b462d742edc2a3e51c25e1fb1"
+  },
+  "first_full_run": {
+    "passed": 354,
+    "failed": 7,
+    "cause": "Remaining tests looked for obsolete Today/Diary placeholder text; preserved failed log. Actual route/splash/negative checks now use destination keys."
+  },
+  "browser_qa": {
+    "environment": "Local external-only synthetic preview, not the normal entrypoint",
+    "url": "http://127.0.0.1:8770/",
+    "label": "KIỂM THỬ",
+    "viewports": [
+      "390x844",
+      "320x740"
+    ],
+    "observed": [
+      "Today/Diary share 320.6 kcal,40.2g protein,50.0g carbohydrate,9.0g fat from two synthetic snapshots",
+      "Diary meal and snack rows reachable by scrolling at320px",
+      "Empty mode shows explicit no-records and zero totals",
+      "Error mode shows retry without totals",
+      "Source-null mode shows unavailable without fake zero totals"
+    ],
+    "widget_only_extra": "Diary standalone at320x740 and text scale1.8 passes; no claim for full-app enlarged-text native acceptance",
+    "reference_fidelity": "No comparison against repository reference images; no visual-fidelity claim"
+  },
+  "acceptance_status": {
+    "M0": "PARTIAL",
+    "M1": "PARTIAL",
+    "AC-N1": "PENDING search/data adapter",
+    "AC-N2": "PENDING backend write contracts and permitted data",
+    "AC-N3": "PARTIAL: shared UI/state verified with fixtures only",
+    "AC-S1": "UNVERIFIED live RLS",
+    "AC-E1": "UNVERIFIED current native app"
+  },
+  "limits": [
+    "Default source remains null; no production fixture/network adapter.",
+    "Supabase admin tab still sign-in when checked; live metadata not verified.",
+    "ADB inventory had no online device; no AVD boot, app install/uninstall/replacement or private app data access in this slice.",
+    "No DB/migration/catalog/dependency/runtime config/controller changes, staging or commit.",
+    "Existing CupertinoIcons Web font warning remains; bottom nav/date-picker localization is not completed.",
+    "Native independent review is not a CLI controller ACCEPTED event; dirty checkout gate was not bypassed."
+  ]
+}

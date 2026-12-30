@@ -1,0 +1,61 @@
+NOURA M3 H1 — CODEX AUTHOR/OPERATOR REVIEW — 10/12/2026
+Not an independent review. Offline integration only; no live/Android acceptance.
+
+Reviewed paths
+- db_tls_connector -> private_rpc -> same exclusive client BEGIN/role/typed API/
+  COMMIT. Pool verifies CA+hostname, rejects ambient PG* and SSL/URI/admin
+  overrides. Unknown COMMIT destroys/no retry; real local TLS and injected
+  lost ACK after actual COMMIT tested (not actual network packet-loss proof).
+- SQL addon -> exact10gateway/3worker existing APIs, six INVOKER helpers only
+  for gateway, no tables/admin/worker completion; NOLOGIN/runtimefalse retained.
+  Worker denies all ten gateway APIs; gateway denies all three worker APIs.
+  Gateway bridge also denies Storage DELETE, worker denies Storage POST/Auth.
+- authority -> existing job source -> finite batch -> existing service worker/
+  erasure core. Owner/command checked against actual DB metadata, microsecond
+  cursor preserved. Both roles share owner/global/decoder/rate admission. Job
+  two now waits bounded asynchronous capacity cleanup before acquiring the
+  single worker connection. Fail-before and pass-after logs retained.
+- Node loopback -> existing gateway handler, Edge relay -> fixed six routes.
+  Unknown worker route/foreign origin/header injection/duplicate authority are
+  rejected; chunked oversize/cancellation never become clean EOF or ACK.
+  No active listener from construction, worker scheduler or credential loader.
+- Linux artifact -> exact public archives/file inventory/executable ZIP modes;
+  frozen decoder/policy source unchanged, only verified OS inventory port new.
+  First Windows materialization failed static inventory due terminfo case
+  collisions. It is rejected, retained, not a usable candidate. Final builder
+  excludes that unused terminal database and rejects every other case collision.
+  No Linux executable was run. Parent port denies execution on Windows and
+  defaults closed; -I/-S/-B, bounded frames and output/kill exist but Linux
+  decoder/OS isolation and kill behavior still require actual Linux proof.
+
+Existing P2 findings
+Both were fixed before H1. Preview controller remains byte-identical to the
+post-fix baseline; full Flutter includes late applied/pending/session/expiry
+regressions. Private RPC retains SQL NULL -> JSON null for nullable APIs;
+bridge/handler null/pending/deleted/error/shape regressions passed again within
+361 Node tests. Role-specific changes do not infer absence or replay deletes.
+
+Checks on final runtime source
+361 Node PASS/0fail, including previous334 +new27; real local PostgreSQL17 TLS/
+role/job-source26 PASS; real local service/Windows pinned decoder24 PASS with
+synthetic Auth/RAM Storage; Linux artifact9 static assertions PASS,1939files.
+Format343/0changed; analyze0issues; Flutter1674PASS/25SKIP/0fail; Web build PASS
+with font and Wasm diagnostics retained. Node TS syntax PASS is not Deno proof.
+Exact commands/timestamps/exits and logs in H1 results/external evidence.
+
+Disposition and limits
+No remaining reproduced blocker in the exercised LOCAL paths. This is not a
+claim that target Linux/Edge/VM/provider/DEV/full catalog/Android paths work.
+In particular, six private helper privileges are a documented design delta,
+not an unnoticed broad grant; review before future DEV apply. The local DB
+fixture does not contain all M2 schemas. Real provider absence authority remains
+mandatory, no synthetic production default. No host binding/keys/DEV scope or
+new APK exists. All gate flags unchanged/closed; D2/history preserved.
+
+Owner decisions actually needed next
+Linux execution remains held as requested. To pass the runtime blocker later,
+choose/authorize a Linux validation environment, then host/vendor/region/budget
+and exact endpoint/CA binding. A separate bounded disabled-deploy package must
+review addon/helper delta and metadata before any live authority is used.
+Activation/Auth/object/device/exact-APK QA remain separate scope. No need to
+input keys while those prerequisites are unresolved; do not replay D2.

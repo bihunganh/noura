@@ -14,8 +14,8 @@ abstract final class AppSpacing {
 
 abstract final class AppRadii {
   static const small = 8.0;
-  static const control = 13.0;
-  static const card = 16.0;
+  static const control = 16.0;
+  static const card = 22.0;
   static const dialog = 20.0;
   static const sheet = 24.0;
   static const pill = 999.0;

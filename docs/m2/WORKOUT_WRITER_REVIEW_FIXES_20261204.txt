@@ -1,0 +1,102 @@
+NOURA M2.1y — tích hợp sửa review F1/F2, 04/12/2026 Asia/Saigon
+TRẠNG THÁI: FIX CANDIDATE, CHỜ REVIEW LẠI SOURCE MỚI; M2 PARTIAL
+
+Workspace C:\dev\noura-m2-workout-20261202-151651-verified
+feat/ai-workflow-v2 / cd3d1d0a98e88d2257e62b73ef036f1a9605cb90.
+
+Tiếp nhận
+Đã đọc toàn bộ WORKOUT_WRITER_REVALIDATION_REVIEW_20261204.txt và receipt.
+Đối chiếu report SHA256,19 source-hash entries và37 evidence hashes với file hiện
+có: khớp. Verdict độc lập là BLOCKED, gồm hai P2 hợp lệ. Lượt revalidation có
+công bố việc đọc review trước, không được gọi là review mù. Cả hai cặp báo cáo/
+receipt INDEPENDENT_REVIEW và REVALIDATION_REVIEW được giữ nguyên bytes.
+Không coi857 tests/99 SQL cũ là bằng chứng đã đóng hai finding này.
+
+F1 — session hết hạn khi chờ lock
+Đã thêm regression trước sửa: kết nối chờ owner lock thực sự được quan sát qua
+pg_stat_activity, phiên còn hạn khi bắt đầu, hết hạn trong lúc đợi; source cũ
+vẫn thành công thay vì42501. Lượt before-f1 FAIL đúng kỳ vọng và server đã dừng.
+Evidence của reviewer cũng ghi outcome=applied/created_at sau not_after.
+
+Sửa dispatch: giữ auth check đầu vào; kiểm lại owner/session/profile ngay sau
+owner advisory lock; kiểm lại sau validate (có thể đợi session/catalog row locks);
+kiểm lần cuối sát trước business INSERT/UPDATE. Giữ SHARE locks. owner() chuyển
+claim-shape lỗi thành42501, không lọt vào nhánh custom known_not_applied.
+Không đặt receipt lookup trước auth. Auth failure vẫn là lỗi chưa xác định đối
+với client và giữ pending, kể cả khi có receipt cũ.
+
+Regression mới có owner/catalog/session contention. Mỗi ca xác nhận đã thực sự
+đợi Lock khi request còn được nhận, sau đó42501; không thêm receipt, không tạo
+session mới hoặc tăng version/đổi title session đã có. Các ca expired-before-call,
+revoked/foreign session và replay nguyên snapshot trước đây vẫn giữ và chạy lại.
+Phạm vi bảo đảm là kiểm quyền lại sau các lock đã biết và trước khi bắt đầu DML;
+không tuyên bố COMMIT phải hoàn tất trước deadline hoặc mọi instruction chạy
+trước deadline. Không hạ chính sách thành chỉ kiểm lúc nhận request.
+
+F2 — unknown stored receipt bị bọc lại rồi clear pending
+Regression trước sửa ở SDK/controller cho response applied chưa có format rõ
+ràng thất bại: reconcileLegacyPending trả true, trong khi kỳ vọng false. File
+before-f2.log giữ kết quả này. Không sửa báo cáo reviewer để thay kết luận.
+
+Sửa SQL: helper private INVOKER receipt_format kiểm allowlist trước unwrap:
+- stored v1: exact original_response{saved}; contract row và canonical envelope
+  đều noura-workout-v1; entry snapshot không có catalog_version.
+- stored v2: exact original_response{saved,confirmation_sha256}; digest string
+ 64hex lowercase; row/envelope cùng noura-workout-v2; entry có catalog_version.
+- saved/draft/entry/set đều kiểm key sets/nested shape. Unknown root hoặc nested
+  field, format marker lạ, contract mismatch, malformed shape/digest đều fail
+  closed. Không rewrite/migrate receipt. Đây là allowlist kỹ thuật đề xuất cho
+  định dạng đã hiểu, không xác nhận mọi receipt lịch sử thực có cùng định dạng.
+
+Các applied responses execute/lookup nay truyền receipt_format và
+receipt_contract_version tường minh. SDK kiểm cả hai theo command, rồi shared
+saved decoder kiểm exact keys và giá trị/domain/owner/version/status/full payload
+trước khi cho controller clear. Applied wire cũ thiếu format không được ngầm coi
+là format hiện hành. Negative receipt không đổi thành known_not_applied.
+v1 chỉ có lookup; execute/rebinding v1 bị từ chối. Không tạo proof v2 cho legacy.
+Absent/malformed/foreign/unknown giữ nguyên pending bytes, không gửi lại/tạo key.
+Wire thay đổi nằm trong proposal chưa deploy; không tuyên bố tương thích server
+đã triển khai hoặc tự bật app để dùng wire mới.
+
+Kiểm chứng sau sửa
+SQL133 checks PASS trong cluster PostgreSQL17.12 mới, loopback/SCRAM, auth/profile/
+catalog tổng hợp; server stopped. Bao gồm99 ca cũ,6 kiểm no-mutation/receipt cho
+3 kiểu contention và28 kiểm format/outcome/không đổi receipt ở13 trường hợp.
+Không cộng các lần chạy cũ thành số loại test mới. Không query/apply DB dự án.
+
+Fixture receipt-format-fixtures.json là kết quả SQL vừa sinh, được đưa qua
+PostgrestClient của SDK, writer adapter, controller thật và test CodecStore:
+known-v1/v2 positive; unknown-v1/v2/root/saved/draft/entry/set fields; version
+mismatch; bad digest/malformed; foreign/absent. Kiểm pending bytes giữ nguyên ở
+negative. Thêm late response sau đổi account và double-click chỉ1 lookup/cleanup.
+HTTP loopback mô phỏng boundary SQL-error/nonce; không phải PostgREST thật hoặc
+xác minh signed JWT. CodecStore không chứng minh SQLite/native Android lifecycle.
+
+Shared decoder được siết exact key sets trên read/receipt; không bỏ bớt field lạ
+để biến object chưa hiểu thành snapshot hợp lệ. Các regression writer trước đây
+được cập nhật explicit receipt metadata, không xóa test. Fixture cross-language
+được truyền bằng NOURA_WORKOUT_SQL_FIXTURE; các ca có fixture chạy không skip trong
+lượt được ghi receipt. Chạy Flutter-only không cung cấp fixture sẽ skip nhóm đó.
+Kết quả cuối format/analyze/focused/full/Web, command/log/source/fixture hashes
+và guards nằm trong receipt cùng tên. Không build/cài Android lại; APK4005 là
+bằng chứng source cũ, không được trình bày như artifact của bản sửa này.
+
+Giới hạn nghiệm thu và bước tiếp
+F1/F2 mới là candidate đã sửa và tự kiểm tại máy, CHƯA có verdict độc lập cho bytes
+mới. Báo cáo BLOCKED cũ vẫn nguyên trạng và đúng đối với hashes cũ. Cần chuyển
+WORKOUT_WRITER_RE_REVIEW_REQUEST_20261204.txt + receipt mới cho reviewer kiểm lại.
+Không tự cấp PASS_WRITER_LOCAL_ONLY/PASS_M2 hoặc quyền apply.
+workoutWriteEnabledProvider vẫn false;5 SQL đề xuất vẫn chưa apply/seed. Không
+stage/commit/push/PR/đổi nhánh/reset/stash, không sửa repo gốc; không gửi task sang
+Antigravity/agent/chat khác. Chủ dự án chuyển task/kết quả bằng tay. Antigravity
+chuyên UI Flutter; Codex phụ trách nghiệp vụ/hợp đồng/dữ liệu/quyền/tích hợp/review.
+Giữ Nutrition, Workout, Progress, AI và Progress Review. Real JWT/PostgREST A/B/
+anon, native pending restart/AC-W1–W3 và apply plan được duyệt riêng còn chờ.
+
+Tài liệu tham chiếu:
+https://www.postgresql.org/docs/17/explicit-locking.html
+https://www.postgresql.org/docs/17/plpgsql-control-structures.html
+
+Final gates: format0/analyze0/focused53/53/full878/878/Webbuild0;21new Flutter
+tests. SQL133/133/server stopped; before-fix F1/F2 failed as expected. Source
+fixes are candidates only; independent re-review PENDING, production gate OFF.

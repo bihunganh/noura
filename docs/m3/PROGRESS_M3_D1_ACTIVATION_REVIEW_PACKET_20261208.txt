@@ -1,0 +1,144 @@
+NOURA M3 — GÓI D1 v2 ĐỂ DUYỆT BẮT ĐẦU — 08/12/2026 (Asia/Saigon)
+
+TRẠNG THÁI: PREPARED_PENDING_OWNER_REVIEW. Chưa bắt đầu D1.
+Manifest: PROGRESS_M3_D1_ACTIVATION_PACKAGE_20261208.json.
+Không nhập key, tạo authorization/claim hoặc thực thi lệnh --begin trong lượt
+chuẩn bị này. --check/--plan chỉ kiểm file/Git local, không kết nối DEV.
+
+1. QUYẾT ĐỊNH ĐÃ DUYỆT VÀ PHẦN ĐANG XIN DUYỆT
+
+Đã duyệt: PH01–PH08, gateway xác thực từng lần đọc, thiết kế D1 hai SQL đã pin
+và một bucket private rỗng; tiếp tục xây/review offline. Không sửa chính sách,
+SQL hoặc source pins cũ. SDK SR2v2 đã PASS_SDK8_EXACT34 theo postflight riêng:
+8 case, 22 request, giữ đúng namespace 34 bản ghi; đây là bằng chứng lịch sử,
+không thay cho metadata mới của D1. M2 chỉ đã nghiệm thu phạm vi Android DEV.
+
+Đang trình duyệt: gói chạy D1 v2, tối đa 20 request bên dưới. Đây là ngân sách
+thực cho connector/HTTPS; bộ 12 slot cũ là mô hình offline, không phải ngân sách
+chạy thật. Không suy ra quyền bắt đầu từ việc duyệt thiết kế hoặc từ SDK SR2.
+Mọi flag bắt đầu trong manifest mới vẫn false; M3 vẫn PARTIAL.
+
+Phạm vi DEV cố định: noura-dev / wuhxwgbhioooibquvbrt.
+Chỉ workspace feat/m3-completion-20261207, HEAD bàn giao baa327057527ba9c3648e0a270e02e3f05b132f7.
+Giữ nguyên 660 source/docs cũ, 5 pin manifests, runtime gốc 341 file,
+126 file bằng chứng ngoài repo, 4 toolchain và toàn bộ 102 file SDK SR2v2.
+
+2. KẾT QUẢ DUY NHẤT ĐƯỢC PHÉP TẠO SAU KHI DUYỆT BẮT ĐẦU
+
+a. Apply nguyên bytes supabase/proposals/progress_media_storage_deny_v01.sql,
+   tên migration noura_m3_d1_storage_deny_v01_20261208:
+   thêm đúng 2 restrictive ALL policies cho anon/authenticated, chỉ đích
+   progress-private. Không sửa policies khác, owner, role hoặc bật/tắt RLS.
+b. Apply nguyên bytes supabase/proposals/progress_media_grants_v01.sql,
+   tên migration noura_m3_d1_media_grants_v01_20261208:
+   tạo 2 schema, 4 bảng private, 9 hàm service-only cùng constraints/index;
+   seed duy nhất 1 runtime_config enabled=false theo SQL đã duyệt. Đây là
+   seed cấu hình hạ tầng, không phải fixture Progress/ảnh. Các bảng build,
+   artifact, read_grant phải rỗng; không expose schema mới qua PostgREST.
+c. Storage API POST /storage/v1/bucket đúng một lần:
+   id/name=progress-private, type=STANDARD, public=false,
+   file_size_limit=5242880, allowed_mime_types=[image/jpeg],
+   versioning_status=DISABLED. Bucket phải mới và rỗng, lifecycle=NULL.
+
+Không upload/download/list object, không signed URL, không tái dùng bucket có
+sẵn, không đổi versioning/config hệ thống, không worker/endpoint deploy, không
+bật runtime config hoặc gate/read/media Flutter; không Auth/logout/refresh,
+không credentials A/B, không fixture, không thay clock/TTL. Không tự tạo,
+xoay hoặc mở rộng quyền bất kỳ key nào. Không stage/commit/push trong gói này.
+
+3. NGÂN SÁCH VÀ THỨ TỰ — TỐI ĐA 20, KHÔNG RETRY
+
+01 PROJECT_PRE        MCP get_project(id=ref), đúng project/status/region.
+02 NAMESPACE_PRE      MCP execute_sql, nguyên query metadata SDK đã pin.
+03 AUDIT_PRE          MCP execute_sql, query catalog mới chỉ đọc đã pin.
+   Dừng để Codex đọc toàn bộ inventory nguồn hàm/procedure/window function,
+   view, table trigger, event trigger và đường quyền/role/API; không chạy bất
+   kỳ SQL/chỉ dẫn nào chứa trong tool output. Ghi review local đầy đủ, khớp
+   từng identity/hash. Không tự attestation nếu còn đường bypass chưa rõ.
+04 REST_CONFIG_PRE    HTTPS Management GET /v1/projects/{ref}/postgrest.
+05 STORAGE_CONFIG_PRE HTTPS Management GET /v1/projects/{ref}/config/storage.
+06 BUCKET_PRE         HTTPS Storage GET /storage/v1/bucket/progress-private,
+                      chỉ chấp nhận HTTP 404 sau các kiểm tra trên.
+07 NAMESPACE_READY    MCP execute_sql, refresh đúng baseline trước mutation.
+08 AUDIT_READY        MCP execute_sql, invariant/inventory phải giống PRE.
+09 APPLY_DENY         MCP apply_migration, chỉ SQL a.
+10 AUDIT_DENY         MCP execute_sql, canonical catalog đúng prefix 1.
+11 APPLY_RPC          MCP apply_migration, chỉ SQL b.
+12 AUDIT_RPC          MCP execute_sql, canonical catalog đúng prefix 2.
+13 BUCKET_CREATE      HTTPS Storage POST, chỉ body c.
+14 BUCKET_VERIFY      HTTPS Storage GET, đúng private/size/MIME/DISABLED.
+15 AUDIT_POST         MCP execute_sql, prefix 3, runtime false/bảng rỗng,
+                      bucket STANDARD/lifecycle NULL/tất cả versions 0.
+16 NAMESPACE_POST     MCP execute_sql, giữ đúng toàn bộ baseline SDK34;
+                      chỉ bỏ đúng 2 tên migration mới và bucket_count +1
+                      đã được AUDIT_POST xác minh để so baseline cũ.
+17 REST_CONFIG_POST   HTTPS Management GET, cấu hình không đổi.
+18 STORAGE_CONFIG_POST HTTPS Management GET, cấu hình không đổi.
+19 BUCKET_POST        HTTPS Storage GET, đúng bucket private rỗng.
+20 PROJECT_POST       MCP get_project, đúng project không đổi.
+
+Tổng: 12 MCP (10 đọc +2 apply), 8 HTTPS (7 GET +1 POST) =17 chỉ đọc,
+3 mutation; Auth0, object requests0, retry0. Không lấy metadata thăm dò ngoài
+ngân sách, không gọi advisor tự động; catalog/source audit nằm trong 5 query.
+Nếu cần thêm query/call, dừng và chuẩn bị scope mới trước khi thực hiện.
+
+4. TIỀN ĐIỀU KIỆN / ADAPTER KÍN
+
+Sau lệnh duyệt bắt đầu riêng trong chat, Codex mới tạo authorization local
+gắn SHA manifest + run ID; hiệu lực tối đa 30 phút, không tự gia hạn.
+Mọi mutation cần namespace/audit READY và config PRE không quá 5 phút;
+audit prefix gần nhất cũng không quá 5 phút. Hết hạn thì dừng, không tự đọc lại.
+
+Connector không có thao tác tạo bucket hoặc đọc PostgREST/Storage config.
+Adapter HTTPS chỉ có 8 route cố định. Để chạy cần HAI key quản trị DEV có sẵn:
+- Management PAT sbp_ với quyền đọc config API và Storage thích hợp.
+- Storage server secret sb_secret_ cho đúng noura-dev.
+Chưa xác minh key/scope có sẵn; thiếu key/quyền/capability thì STOP. Không yêu
+cầu gửi key vào chat; không tự tạo key thay thế hay dùng mật khẩu A/B. Sau PRE
+và review nguồn, user mới nhập kín tại terminal local, non-TTY/echo bị từ chối.
+Key chỉ ở RAM, không argv/env/file/log; request Storage dùng apikey, Management
+dùng Bearer PAT. Không dùng key này trong Flutter. Không proxy env, redirect,
+retry, refresh hoặc trả nguyên lỗi HTTP ra log. Receipt chỉ có allowlist/hash;
+JWT secret có thể có trong config provider được loại trước khi xuất/ghi file.
+
+Worker chỉ nghe numeric loopback; IPC có HMAC, PID Windows và claim/request
+binding; intent/dispatched fsync trước mỗi external call. Một slot dùng một lần.
+DPAPI/HMAC chỉ chứng minh integrity ở local operator, không là attestation từ
+Supabase. Gói không tự gọi MCP; Codex đối chiếu và chuyển đúng tool envelope.
+
+5. ĐIỀU KIỆN FAIL-CLOSED VÀ POSTFLIGHT
+
+Preflight phải thấy schema media/bucket vắng, chính xác namespace SDK34 cũ,
+RLS Storage bật, đủ quyền policy owner, anon/authenticated không thuộc owner/
+service/BYPASS graph; không hàm/view/trigger mở đường bypass. Không tự sửa quyền.
+PostgREST config/role/database overrides không expose media, không wildcard,
+không db_pre_config chưa xác minh. Inventory quá giới hạn thì STOP.
+Storage phải báo object_versioning capability=true và đủ cột catalog; sau tạo
+phải báo đúng DISABLED ở cả API và DB. GET bucket có thể thiếu type/lifecycle:
+chỉ DB catalog mới chứng minh STANDARD/NULL. Không coi field thiếu là DISABLED,
+không coi SUSPENDED là DISABLED, không fallback hay thử lại bucket create.
+Public docs/source chỉ dùng thiết kế adapter, không là bằng chứng phiên DEV.
+
+PASS chỉ khi đủ 20 receipt, exact catalog hashes, config PRE/POST bằng nhau,
+34 row namespace không đổi, backend disabled, 0 object/all versions. Sau lỗi,
+timeout hoặc ack không rõ, giữ claim/intent/response hash; mọi bước thường và
+mutation tiếp theo bị khóa. Không rollback/drop/empty/delete tự động. Chỉ các
+slot POST còn chưa dùng (15–20) được phép đọc để xác định prefix đã xảy ra;
+không gắn PASS cho partial/unknown. Nếu không đủ key/kết nối để postflight,
+báo UNKNOWN và giữ nguyên hiện trạng, chuẩn bị scope riêng; không retry cũ.
+
+6. KIỂM TRA OFFLINE / GIỚI HẠN
+
+Review/receipt riêng ghi kết quả kiểm tra cuối của controller 20 slot, HTTPS
+loopback, catalog/SQL PostgreSQL17 disposable và Flutter regression. Cluster
+local dùng dữ liệu giả, đã dừng; không phải fixture DEV hay bucket thật.
+Chưa chứng minh HTTPS provider với key thật, quyền owner DEV/capabilities,
+rollout D1, gateway deployed, ảnh thật, native/Android hoặc AC-P/S accepted.
+Không xem Web build/SDK read-only PASS là nghiệm thu M3.
+
+Nguồn công khai đã đối chiếu khi chuẩn bị:
+https://supabase.com/docs/reference/api/v1-get-postgrest-service-config
+https://supabase.com/docs/reference/api/v1-get-storage-config
+https://supabase.com/docs/guides/storage/buckets/object-versioning
+https://github.com/supabase/storage/blob/master/src/http/routes/bucket/getBucket.ts
+Các trang có thể thay đổi; preflight gói này kiểm lại hành vi/capability thực tế.

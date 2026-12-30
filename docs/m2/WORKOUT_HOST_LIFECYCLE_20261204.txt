@@ -1,0 +1,88 @@
+NOURA M2 — profile/SDK lifecycle and host readiness — 04/12/2026
+Scope: SDK/profile binding + readiness contract/provider/panel; M2 PARTIAL.
+
+New files
+lib/features/workout/data/supabase_workout_host_controller.dart
+lib/features/workout/application/workout_host_providers.dart
+lib/features/workout/presentation/widgets/workout_host_panel.dart
+test/features/workout/workout_host_controller_test.dart
+
+Lifecycle
+Host listens to existing SupabaseWorkoutSessionSource and complete-profile auth
+state. Riverpod bridge subscribes to the app's authControllerProvider; source is
+created from existing supabaseClientProvider. Shared client remains caller-owned.
+Host exclusively manages workspace auth binding; caller owns workspace/store.
+Host disposal locks workspace, detaches listeners, invalidates late loads; provider
+then disposes its SDK source. It does not sign in/out/refresh SDK credentials.
+Do not externally bind the same workspace while a host is attached.
+
+Readiness
+On eligible opaque SDK identity, clear visible workspace before asynchronous I/O.
+Capture a request lease and request a fresh WorkoutHostContext from loader with
+timeout. Only publish for the exact identity object, matching complete profile
+owner, current lease and generation. A->B, same-owner new session, incomplete
+profile, expired session and disposal mask data and invalidate responses.
+A same-session token refresh does not authorize an expired old request lease:
+that load becomes unavailable rather than remaining loading indefinitely.
+Loaded catalog/label collections are immutable; duplicate full catalog option
+identities rejected. Empty catalog is valid read result, not seeded fixture.
+Unsupported/missing date resolver and invalid zone fail closed. Resolve current
+local day on each click, never cache today from the load or infer device/UTC zone.
+Use the SAME authoritative zone/day resolver for host and session controller.
+Retry only unavailable context, not a ready editor with unsaved changes.
+
+Integration contract (NOT a new database schema decision)
+WorkoutHostContextLoader.load(WorkoutSessionLease) must perform protected fresh
+profile/catalog reads using pinned lease credentials, checking before dispatch
+and after response. It returns identity, profileOwnerId, profileComplete,
+timezoneIana, catalog and historical exerciseLabels for that exact request.
+Local matching and parsed SDK claims are lifecycle safeguards, NOT JWT signature,
+server session, catalog permission or RLS proof. Gateways must enforce authority.
+No user_metadata authorization, token persistence/logging or service keys added.
+The existing profile/auth model has no Workout timezone/catalog response today;
+no nonexistent columns or user-editable metadata were guessed as their source.
+Actual protected context loader and persisted timezone contract remain to wire.
+
+Providers/presentation
+Startup can supply workoutWorkspaceProvider, workoutHostContextLoaderProvider
+and workoutTodayResolverProvider. Missing workspace returns null before creating
+SDK/auth dependencies; missing loader/resolver blocks rather than simulating.
+WorkoutConnectedHostPanel consumes host provider; WorkoutHostPanel mounts reviewed
+WorkspaceView only when ready, otherwise locks/loads/retries with static text.
+Catalog/labels and date zone come from current loaded profile context.
+No product router or startup overrides installed; no fake gateway made production.
+Provider dependency replacement intentionally resets binding; keep dependencies
+stable while editing, or explicitly manage a confirmed lifecycle reset.
+
+Validation
+13 new tests use installed Supabase SDK with synthetic local sessions/claims,
+controlled profile/context loader and fake workspace gateway/store. No live auth
+or PostgREST. Covers profile gating, exact session/result correlation, A->B and
+same-owner rotation, wrong owner/completion/identity, unsupported zone, duplicate
+catalog, immutable/empty catalog, current-day rollover, error/timeout/late result,
+expiry after same-session refresh, missing loader, disposal, actual Riverpod auth
+notifier bridge, provider-owned source/shared-client ownership, missing startup
+config, and widget privacy mask/create wiring.
+Initial widget test used fake pumping around a real-SDK-zone future; changed to
+runAsync/drain before settling. Five initial style lints and local rename shadowing
+were fixed before final gates. No existing implementation files changed.
+Final gates: focused13/13, format0, analyze0, full681/681, Web build0.
+Source/log hashes and guards are in matching receipt.
+Web keeps existing CupertinoIcons/Wasm dry-run notices; build succeeds.
+
+Docs checked (installed SDK remains v2; no upgrade)
+https://supabase.com/changelog.md
+https://supabase.com/docs/reference/dart/auth-onauthstatechange
+Reviewed relevant Flutter v3 migration notice; existing locked v2 APIs retained.
+SDK auth errors/expiry/recovery remain handled in existing session source.
+
+Limits / next
+No real protected loader/RPC/session/history gateway, catalog provisioning,
+profile timezone persistence, product route/startup configuration, database apply
+or Android acceptance. Independent backend review remains open.
+Next: concrete profile-timezone/catalog read contract + protected context adapter
+on reviewed schema, then real gateway/route/API/Android integration. Do not apply
+foundation SQL or seed without separately reviewed scope/hash approval.
+No Git stage/commit/push/PR, dependencies/tooling upgrades or original repo edits.
+Nutrition, Workout, Progress, AI and Progress Review remain required.
+No Antigravity task dispatched; user relays UI tasks/results manually.

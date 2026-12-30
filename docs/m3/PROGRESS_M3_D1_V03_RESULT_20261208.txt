@@ -1,0 +1,22 @@
+NOURA M3 D1v03 RESULT — 08/12/2026
+STOPPED: preflight freshness exceeded5minutes while private-key worker was
+waiting for credentials. This is not an Auth/key rejection, SQL permission or
+network diagnostic. Worker endpoint was never ready. No private HTTPS dispatch.
+Run18206215-56cf-432c-9321-ce6354a69d1e is consumed; no automatic retry/reopen.
+Package SHA2562e606908a8b1f6875a42d7184baa8b843cd0088412362a2da52db797f0c7ee0d.
+
+Exactly6read-only calls: PROJECT_PRE,NAMESPACE_PRE,AUDIT_PRE,AUDIT_POST,
+NAMESPACE_POST,PROJECT_POST.0SQLapply/StorageHTTP/Auth/fixture/objects/device.
+Fresh PRE inventory manual review bound to exact receipt; candidate recognized,
+native ownershipfalse retained, deployed versionunknown. No DDL proof claimed.
+Private prompt opened; not known whether any partial key was typed. No completed
+worker endpoint or HTTPS send; worker child and this run's terminal closed after
+expiry. No key read from terminal or recorded. No raw source/config/key persisted.
+POST accepted and sealed: catalog prefix0, same invariant/inventory/capability
+hashes PRE/POST; exact34retained namespace unchanged; healthy same DEV project.
+Assessment D1_STOPPED_OR_UNRESOLVED/deployment_passfalse; baseline unchanged,
+not D1PASS or M3/native acceptance. Flutter read/write/config/media gates unchanged.
+Old pins/receipts/source package immutable. No code change or package repin.
+Next: prepare credentials privately before approving any newly reviewed runID;
+current ID cannot be reused. Existing keys only; creation/rotation/scope expansion
+not authorized by current manifest. Plan deadline grants no additional authority.

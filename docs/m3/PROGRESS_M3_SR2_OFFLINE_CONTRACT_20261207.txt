@@ -1,0 +1,65 @@
+NOURA M3 — SR2 READ/LOOKUP OFFLINE CONTRACT — 2026-12-07
+PROPOSAL / OFFLINE CONTRACT ONLY / NO LIVE OPERATOR OR START AUTHORIZATION.
+
+Purpose
+Prepare exact next SDK coverage after B2 RETRY1 accepted ordinary context A.
+B2 is context-only, not SR18 success or a historical clock-cause diagnosis.
+Keep original SR/B1/B2 claims, source pins, results and old ambiguous keys.
+Current instruction authorizes OFFLINE preparation only. No Auth, project/SQL
+metadata call, credential prompt, fixture, Storage or device action in this work.
+
+Files
+tools/progress_runtime/sr2_offline_contract.py compiles/verifies the future plan.
+test_sr2_offline_contract.py checks contract in RAM using frozen existing scope.
+PROGRESS_M3_SR2_OFFLINE_PROPOSAL_20261207.json is a NEW proposed identity/budget.
+PROGRESS_M3_SR2_OFFLINE_PACKAGE_20261207.json pins only these new offline inputs.
+Existing consumed packets and the61readonly UI-fix inputs are not repinned/edited.
+The concurrent Antigravity two editable files are not dependencies of this SDK
+proposal. No UI/domain/application/data/SDK/lockfile changes are made.
+
+Proposed future maximum22 calls (NOT approved for execution)
+PROJECT_PRE; EXACT34_PRE; original SRQ01..SRQ18 in their original order;
+EXACT34_POST; PROJECT_POST.6Auth (A/B password,getUser,own local logout),
+2context+5snapshot+5lookup=12SDK RPC;2project reads+2metadata SELECTs.
+No preview/execute, grant creation, media/Storage, refresh/retry or extra clock
+SELECT. Gate probes remain blocked before transport. Snapshot/receipt values,
+command keys/envelopes and retained34-row oracle are referenced byte-for-byte
+from the original consumed SDK_READ_SCOPE, not recreated or replaced fixtures.
+MCP model acknowledgements VALIDATED_PROJECT/VALIDATED_EXACT34 are NOT HTTP200
+observations. SDK requests retain their actual expected200/204 statuses.
+
+Required cases inherited exactly
+SR01 verified A/B getUser and real SDK lease; SR02 UTC/version1 server context;
+SR03 nonempty/tombstone snapshots; SR04 historical original receipt bindings;
+SR05 B cannot lookup A receipt; SR06 old expired key not_found is not retirement;
+SR07 inclusive range/ALL phases; SR08 ordinary preview/execute closed before IO.
+Keep R07-R09 and native/write/media coverage outside this read-only proposal.
+
+What is implemented here
+Strict offline proposal shape/budget/alias/UID/source/oracle checks; frozen B2
+root hashes and original SDK reader package verification; compiled endpoint/order
+allowlist; RAM-only reservation/dispatch/reply model, rejected/unverified/unknown
+reply stops with no reset/retry API. It cannot send a request or allocate a live
+root/claim. CLI exposes --check and --show-plan only; --live/--Auth/--activate etc
+fail during argument parsing before source access/input/claim. All flags false.
+Model completion is SYNTHETIC_OFFLINE_PLAN_VALIDATION, never LIVE or M3 PASS.
+
+Still required BEFORE proposing an actual start
+Build/review a separate durable live operator, new gated Dart entry and launcher;
+this offline model is NOT that operator. It must preserve the unchanged ordinary
+SDK/guard/TTL, exclusive durable admin4slot ledger and separate Auth claim,
+new owner-start file binding exact source/run/budget, own child PID/result/launcher
+binding, fresh metadata before/after hidden input and in child, exact A/B alias
+checks before password, no getpass echo fallback, raw child streams discarded,
+source/tool pins, one-shot unknown/timeout stop and bounded process cleanup.
+Admin replies must use the verified exclusive-write/readback procedure learned
+from B2. A/B may need M2 login again; current M2 idle must be reconfirmed for start.
+Unknown calls require review, not another request. Final PASS requires all8cases,
+exact18trace and new ordered unchanged exact34 postflight. No synthetic promotion.
+No calendar predicate/clock/JWT/TTL/freshness relaxation is part of this proposal.
+
+Why no live launcher now
+User explicitly requested continuing offline while UI F1/P2 is being fixed.
+The executable contract is safe to review now without creating a disguised live
+permission. Later operator implementation/review and explicit execution approval
+remain separate; this packet cannot be activated by flipping a boolean.

@@ -1,0 +1,68 @@
+{
+  "version": "noura-sr-context-observation-v1",
+  "live_kind": "LIVE_SDK_READ_CONTEXT_OBSERVATION_V1",
+  "synthetic_kind": "SYNTHETIC_SDK_READ_CONTEXT_OBSERVATION_V1",
+  "request_ids": [
+    "SRQ05",
+    "SRQ07"
+  ],
+  "fields": [
+    "version",
+    "evidence_kind",
+    "request_id",
+    "actor",
+    "candidate",
+    "sdk_outcome",
+    "runner_policy",
+    "scope_before",
+    "scope_after",
+    "dispose_failed",
+    "http_status"
+  ],
+  "candidate": [
+    "notObserved",
+    "httpNon200",
+    "responseIncomplete",
+    "observerLimit",
+    "invalidJson",
+    "envelopeShape",
+    "envelopeFields",
+    "protocolMismatch",
+    "actionMismatch",
+    "ownerMismatch",
+    "nonceMismatch",
+    "contextShape",
+    "contextFields",
+    "preferenceVersion",
+    "unconfigured",
+    "unconfiguredFields",
+    "timezoneShape",
+    "calendarShape",
+    "calendarFields",
+    "timestampShape",
+    "ttlNonPositive",
+    "ttlOverLimit",
+    "issuedAfterObserverClock",
+    "expiredAtObserverClock",
+    "monotonicBudgetExhausted",
+    "dateShape",
+    "configuredCandidate",
+    "observerUnavailable"
+  ],
+  "sdk_outcome": [
+    "accepted",
+    "nullCalendar",
+    "rejected"
+  ],
+  "runner_policy": [
+    "notReached",
+    "missingCalendar",
+    "utcVersionMismatch",
+    "expiredAtRunnerClock",
+    "candidate"
+  ],
+  "authorization": "OFFLINE_BUILD_REVIEW_ONLY_NO_AUTH_START",
+  "no_extra_RPC": true,
+  "observer_candidate_is_not_acceptance": true,
+  "historical_SR_cause": "NOT_ESTABLISHED"
+}

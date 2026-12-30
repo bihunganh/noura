@@ -1,0 +1,203 @@
+NOURA M3 — LOCAL PHOTO ENTRY UI REPORT (STANDALONE WIDGET)
+Date: 2026-12-09 (Asia/Saigon)
+Status: HANDOFF_FOR_CODEX_REVIEW
+Role: MANUAL_USER_RELAY_ANTIGRAVITY_UI_ONLY
+Integrated: false
+M3 Accepted: false
+AC-P/S Accepted: false
+
+1. WORKSPACE, BASELINE & SOURCE PIN AUDIT
+- Workspace: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+- Branch: feat/m3-completion-20261207
+- HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7
+- Original frozen C:/dev checkout accessed or mutated: false
+- Subagents spawned: false
+- Git mutations (commit/stage/push/reset/stash/checkout): false
+- Task specification: docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_TASK_20261209.txt
+  SHA-256: 840caf3d6a2fda23f4984696fbd5f408bc5f8d0a3bbcd3f63860ca4770bde965
+- Native photo entry contract: docs/m3/PROGRESS_M3_NATIVE_PHOTO_ENTRY_CONTRACT_20261209.txt
+  SHA-256: 34766e8a033c1a33cff4b8ee89169d39a39bc6371abb936057be60f70d789260
+- Source pin manifest: docs/m3/PROGRESS_M3_PHOTO_ENTRY_UI_SOURCE_PINS_20261209.json
+  SHA-256: 1b424ff69cf649a9a227d687fdb555b379b9b685434a8effa9632a8aa29d00ea
+- Read-only source pin verification:
+  - Total pinned read-only files: 42
+  - Pre-edit mismatches: 0
+  - Post-edit mismatches: 0
+  - All 4 allowlisted new output files absent before edit: true
+  - Earlier confirmation UI files, reports, receipts, and historical pins remain
+    completely untouched.
+
+2. ALLOWLIST & OUTPUT SHA-256 (EXACT 4 NEW FILES ONLY)
+1. lib/features/progress/presentation/widgets/progress_photo_entry_section.dart
+   SHA-256: 2865e38f6ab2546c271754fa970ab1468c272edf7aff2c8c0171dfd506a8a7dc
+2. test/features/progress/progress_photo_entry_section_test.dart
+   SHA-256: 77d9a07dc02bd186391e6fc0f80d8ad49473d97b9291b68ac947a8474e18db06
+3. docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_REPORT_20261209.txt
+   (SHA-256 recorded in receipt.json outputs_sha256)
+4. docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_REPORT_20261209.receipt.json
+   (self-excluded from receipt.json; SHA-256 delivered out-of-band in relay)
+- Existing files modified by Antigravity: NONE (0).
+
+3. IMPLEMENTATION SUMMARY
+File: lib/features/progress/presentation/widgets/progress_photo_entry_section.dart
+- Public API:
+  ProgressPhotoEntrySection({
+    required ProgressPhotoEntryController controller,
+    Key? key,
+  })
+- Lifecycle & ownership:
+  - Listens to controller in initState, detaches/reattaches on controller
+    replacement in didUpdateWidget, and detaches in dispose. Never disposes
+    controller or any injected service (ProgressController, picker, upload, SDK,
+    runtime, journal).
+  - Derives busy strictly from state.isBusy (picking/submitting/reconciling);
+    no widget-local async busy ownership, success, or server error state.
+  - Zero SDK/DB/MethodChannel/Storage/Auth/calendar calls from UI outside the
+    controller's explicit action methods; zero auto actions on mount, build,
+    reload, listener, rebind, or unknown result.
+- Locked/default gate:
+  - When state.phase == ProgressPhotoEntryPhase.locked, renders exact
+    controller.writeGateLabel and omits all date/pick/confirm/cancel/reconcile
+    controls. Does not enable gates or use .forTesting outside tests.
+- Local preview & ui.Image clone lifecycle:
+  - Keeps at most one widget-owned ui.Image clone from
+    state.preview.clonePreview() per selection/controller binding and renders it
+    via RawImage with responsive sizing.
+  - Never touches original bytes, MemoryImage, Image.file, global ImageCache,
+    filenames, URIs, or EXIF.
+  - Retires old clones safely via post-frame disposal on replacement/revocation/
+    session/locked transitions, and disposes active + retired clones on unmount.
+  - Shows explicit "Chưa lưu" badge, target date, account timezone, and JPEG /
+    EXIF metadata removal notice before save.
+- ISO date input (yyyy-MM-dd):
+  - Binds ONLY user gestures to setDate(ProgressDate) (or local cancelPreview on
+    invalid/cleared-after-set text, never a database operation).
+  - Empty before choosing uses account-calendar default; never DateTime.now().
+  - Invalid text shows local bounded error, disables pick/confirm, and revokes
+    obsolete preview/saved message. Valid changed date requires a new photo.
+  - Clears obsolete text and local error on controller replacement or binding
+    reset without setter calls from build or listener loops.
+  - Never displays an old saved message over mismatched/invalid local date text.
+- Explicit inline actions:
+  - "Chọn ảnh": calls pick() only when canPick && !isBusy && _dateError == null.
+  - "Xác nhận lưu ảnh": inline explicit confirmation calling
+    confirm(userConfirmed: true) only when canConfirm && !isBusy && text matches
+    state.date (no dialog workflow).
+  - "Bỏ ảnh": local cancelPreview() rendered only while previewing and not busy;
+    omitted while submitting/reconciling/pending/locked.
+  - "Đối soát ảnh chờ": calls reconcile(userConfirmed: true) only when
+    canReconcile && !isBusy; never offers clear/new-key/erase/resend actions;
+    renders controller.state.message directly.
+- Stable widget keys:
+  - rootKey: 'progress-photo-entry-section'
+  - closedGateKey: 'progress-photo-entry-closed-gate'
+  - dateFieldKey: 'progress-photo-entry-date-field'
+  - statusMessageKey: 'progress-photo-entry-status'
+  - busyNoticeKey: 'progress-photo-entry-busy'
+  - pickButtonKey: 'progress-photo-entry-pick'
+  - previewCardKey: 'progress-photo-entry-preview-card'
+  - previewImageKey: 'progress-photo-entry-preview-image'
+  - unsavedBadgeKey: 'progress-photo-entry-unsaved-badge'
+  - previewMetaKey: 'progress-photo-entry-preview-meta'
+  - normalizationNoticeKey: 'progress-photo-entry-normalization-notice'
+  - confirmButtonKey: 'progress-photo-entry-confirm'
+  - cancelPreviewButtonKey: 'progress-photo-entry-cancel-preview'
+  - recoverySectionKey: 'progress-photo-entry-recovery'
+  - reconcileButtonKey: 'progress-photo-entry-reconcile'
+
+4. INTERMEDIATE FAILURES & CANCELED RUNS PRESERVED
+1. Run 1 (compile errors in new files — complete focused run, exit 1):
+   - Issue: AppRadii.chip / AppColors.surface token names (fixed to AppRadii.pill
+     and AppColors.surfacePrimary) and missing dart:typed_data import in test.
+   - Logs:
+     - C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_format_run1.log
+       SHA-256: 22409739bdba3b0a037f5d6faa6b501b20d7995f0d689fdcc6901e7bad6fc390
+     - C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_analyze_run1.log
+       SHA-256: 54151a53a367be01eff5b0ba6f14200d33d7a39e30bd7745f4363bdbe74ba9bc
+     - C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_focused_combo_run1.log
+       SHA-256: c5452aa1ffd6077b0280f432771db6bd42105db4f9882e4c0bf6f6021d0ea679
+2. Run 2 (CANCELED focused combo run — stalled under FakeAsync):
+   - Issue: Real Skia ImageDescriptor/Codec decoding inside entryTestSelection()
+     ran inside FakeAsync instead of tester.runAsync, stalling codec.getNextFrame
+     and allowing _calendarTimer to expire during pumpAndSettle.
+   - Status: CANCELED after 180s (28 passed, 2 failed before stall).
+   - Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_focused_combo_run2_canceled.log
+     SHA-256: fdfcb485baa3e6b64de7b51711a4807d982f763ab567fdc5947f05526c0bc673
+   - Fix: Decoded real ProgressPickedPhoto via tester.runAsync(entryTestSelection)
+     with guaranteed disposal in tearDown.
+3. Run 3 (complete focused combo 32 PASS / 6 FAIL + complete Progress suite 554 PASS / 6 FAIL):
+   - Issues: (a) ProgressController calendar timer still pending when disposed in
+     tearDown instead of finally (3 tests); (b) phase fixture 'note' was null
+     instead of '' (1 test); (c) expect() called inside Zone.root HTTP callback
+     in real-SQLite test (1 test); (d) imported EntryTestUpload.submit called
+     expect() inside synchronous pump() callback (1 test).
+   - Logs:
+     - C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_focused_combo_run3.log
+       SHA-256: 3548ae27f0c988dd2044c00f2b8eed86134b836d59c6910c7cc70ce0a4cef25c
+     - C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_progress_suite_run3.log
+       SHA-256: 9db8be2abfd07f21ecf137a99bed761707b97e666b8996f1e067de5028ab4b1a
+4. Run 4 & Run 5 (complete focused widget-only runs during test-harness cleanup):
+   - Run 4 (3 PASS / 8 FAIL, exit 1): double-dispose of ProgressController when
+     disposed in both finally and tearDown; fixed with idempotent
+     disposeProgressOnce().
+     Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_section_run4.log
+     SHA-256: 477ce2f6f075fbe30fc433a8b8e47133b7c3f042d0ac4a0be50aca10e28288fe
+   - Run 5 (10 PASS / 1 FAIL, exit 1): remaining single failure isolated to
+     imported EntryTestUpload.submit calling expect() inside synchronous pump();
+     replaced with widget-test-local _WidgetTestUpload recording
+     lastOriginalLength for assertion in test body.
+     Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_section_run5.log
+     SHA-256: bc6cbe6608b1df57b858f6481b74771b800f11829c8443f3c4d475a5f4720fdb
+
+5. FINAL VALIDATION COMMANDS & RESULTS (ALL COMPLETE RUNS, EXIT CODE 0)
+1. Format check (2 allowlisted Dart files only):
+   Command: dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_photo_entry_section.dart test/features/progress/progress_photo_entry_section_test.dart
+   Exit code: 0 (complete run)
+   Summary: Formatted 2 files (0 changed) in 0.11 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_format_final.log
+   Log SHA-256: b0c3ea74d80ec6a76ef2576b19af1f8d8321d1b0d7378947e72b657e973ca0fa
+
+2. Static analysis:
+   Command: flutter --suppress-analytics --no-version-check analyze --no-pub
+   Exit code: 0 (complete run)
+   Summary: No issues found! (ran in 7.9s)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_analyze_final.log
+   Log SHA-256: fcb34231adc152aea2130598ce2a4c56b8971ce07d85808a1247a462c1f4e15f
+
+3. Combined focused suite (new widget + read-only native picker + entry controller + SDK integration):
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_photo_entry_section_test.dart test/features/progress/progress_native_photo_picker_test.dart test/features/progress/progress_photo_entry_controller_test.dart test/features/progress/progress_photo_entry_sdk_integration_test.dart
+   Exit code: 0 (complete focused run)
+   Summary: 00:10 +38: All tests passed! (38 passed = 11 new widget tests + 10
+   read-only native picker + 16 read-only entry controller + 1 read-only SDK
+   integration; 0 failed, 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_focused_combo_final.log
+   Log SHA-256: 43048214ddbe5b9435cdf24e37fa5f7d408ab2ffad53ee58d964a999f36c65a6
+
+4. Full Progress suite:
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded --concurrency=1 test/features/progress
+   Exit code: 0 (complete full Progress suite run)
+   Summary: 03:07 +560: All tests passed! (560 passed = 549 pre-existing + 11
+   new widget tests; 0 failed, 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_progress_suite_final.log
+   Log SHA-256: 80f2d36e14c52d7f5553301a82b937f3c0120a4a4b959d79c65eb422ce074186
+
+5. Git diff check:
+   Command: git -C "C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura" diff --check
+   Exit code: 0 (complete run)
+   Summary: Clean diff check (0 errors; only pre-existing LF->CRLF warnings on untouched docs).
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_entry_git_diff_check_final.log
+   Log SHA-256: fe6682d34deb8172f1c144633a59eba67d2ffefa009bb4dd3185d3347502d87b
+
+6. EXPLICIT LIMITATIONS & NON-CLAIMS
+- Standalone offline widget only: ProgressPhotoEntrySection is NOT mounted in
+  ProgressPage, routes, or app shell. Codex owns review and mounting afterward.
+- Both Dart write gate (progressWritesEnabled == false) and native picker gate
+  remain closed; no production runtime, permissions, dependencies, or native
+  files were modified.
+- Widget tests use real local Skia decoding, synthetic pickers/HTTP/credentials,
+  loopback-only .forTesting hooks, and a temporary host SQLite file; no DEV,
+  Auth, keys, SQL apply, Storage, fixture/object write, or Android device/
+  emulator run was performed.
+- No claim of visual fidelity against reference images, native Android runtime,
+  live persistence/RLS/TTL/delete, or M3 / AC-P/S acceptance. M3 remains PARTIAL
+  until real Android acceptance and independent review/integration.

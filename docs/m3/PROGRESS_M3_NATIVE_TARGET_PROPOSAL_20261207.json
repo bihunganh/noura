@@ -1,0 +1,44 @@
+{
+  "status": "PROPOSAL_ONLY_NO_DEVICE_CREATION_INSTALL_RUN",
+  "date": "2026-12-07",
+  "np_run_id": "3092047e-527b-4338-b2dc-ac8a92c6a55e",
+  "package": "com.example.noura.progressm3diag",
+  "APK_sha256": "d7cf6657d0a4a37790181032fbe81bdd83c82e1c2c4aa47cde820d41570c755c",
+  "system_image_proposed": {
+    "directory": "C:/Android/Sdk/system-images/android-35/google_apis/x86_64",
+    "sdk_package": "system-images;android-35;google_apis;x86_64",
+    "api": 35,
+    "abi": "x86_64",
+    "revision": 9,
+    "source_properties_sha256": "809a6f5103c048607257f03f18e22dd740137e9009c99d4a496de846b6ee3412"
+  },
+  "AVD_name_proposed": "NOURA_M3_OFFLINE_API35_20261207",
+  "create_approved": false,
+  "install_run_approved": false,
+  "target_serial": null,
+  "target_fingerprint": null,
+  "port": null,
+  "tool_install_allowed": false,
+  "preserve_existing_AVDs_apps_data": true,
+  "network_Auth_Storage_operations": 0,
+  "external_checker": {
+    "file": "tools/progress_runtime/progress_native_checkpoints.py",
+    "sha256": "9f029c5ee6c4f5b34efe7df9211c32c27c5f2d50198fc9cbab2f82c830739e6f",
+    "expected_checkpoints": 28,
+    "observed_process_end_barriers": 6,
+    "orderly_reboots": 1,
+    "expected_instances": 8,
+    "model_only": true,
+    "live_capture_driver_built": false,
+    "runtime_cases": {
+      "NP01": "NOT_RUN",
+      "NP02": "NOT_RUN",
+      "NP03": "NOT_RUN",
+      "NP04": "NOT_RUN",
+      "NP05": "NOT_RUN",
+      "NP06": "NOT_RUN",
+      "NP07": "NOT_RUN",
+      "NP08": "NOT_RUN"
+    }
+  }
+}

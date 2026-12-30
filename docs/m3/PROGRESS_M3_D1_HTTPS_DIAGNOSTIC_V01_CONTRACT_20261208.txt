@@ -1,0 +1,62 @@
+NOURA M3 — SAFE HTTPS DIAGNOSTIC COMPONENT v01 — OFFLINE ONLY — 08/12/2026
+Owner authorized diagnosis/review offline only; keep RETRY1 claim/evidence/pins.
+No DEV/Auth read or mutation, credentials prompt, SQL, fixture, Storage or gate.
+
+SCOPE / WHAT THIS DOES NOT CONCLUDE
+RETRY1 raw HTTP status/exception/body was not retained. This component cannot
+retroactively recover it or identify its cause. No synthetic case is a DEV result.
+A worker accepting key prefixes is not proof a provider accepts key/scopes.
+401/403 are observed status categories, never proof a particular secret is wrong.
+Source canaries are fake, no actual key is read from env/file/clipboard/keychain.
+
+OFFLINE ENTRY POINT
+OfflineWire defaults LIVE_DISABLED. No production wire, no key arguments and
+no CLI live/target/key option. Only exact numeric127.0.0.1 or::1 HTTP loopback
+with synthetic fixed headers, or FakeCase payload in RAM. Reject hostnames,
+https, userinfo, path/query/fragment, public/non-loopback addresses; never proxy,
+redirect or retry. Only fixed old GET slots, no BUCKET_CREATE/APPLY/POST/SQL.
+No old authorization or claim opened as runtime authority; old permits read for
+source/evidence hash comparison only. Does not modify any old transport/runner.
+
+DIAGNOSTICS — STRICT ENUMS, NOT RAW EXCEPTIONS
+Fields: kind/source/allowlisted slot, operation phase, code, allowlisted field,
+HTTP status100..599 ornull, Content-Type category UNKNOWN/JSON/MISSING/OTHER,
+read byte count capped65537 ornull, bounded progress flags and close outcome.
+Forcedfalse: live_allowed,retry_allowed,mutation_permitted,raw_retained,runtime_gate.
+Exact schema codec rejects extra fields, arbitrary strings, bool status, unknown
+codes or permission flips. No exception object/str/repr/args/reason/errno, body,
+header values, URLs/hostnames, key hashes, schemas/config hash or error snippet.
+Progress is local observation, not an authenticated provider receipt or RLS proof.
+Source explicitly SIMULATED/NUMERIC_LOOPBACK, never DEV; not a fresh D1 permit.
+No issuer/request/claim sealing here: future controller must bind trusted source,
+slot/run/package/request and validate its own owner/freshness/admission rules.
+A diagnostic record, even well formed or ACCEPTED, never opens a write gate.
+
+PHASES / INTERPRETATION
+ADMISSION,CONNECT,REQUEST,RESPONSE,STATUS,CONTENT_TYPE,BODY,JSON,PAYLOAD,
+CLOSE,COMPLETE. CONNECT has TLS certificate/TLS error subcodes; TLS faults in
+later phases retain that phase. Real TLS is NOT executed/tested in this slice.
+DNS/timeout/TLS/connection/HTTP-protocol/incomplete-body/I/O/unclassified errors
+map from exception class only. Unknown errors stay unknown, no guessed reason.
+HTTP401/403/404/429/3xx/5xx have explicit codes; non200 never read the error body.
+BUCKET_PRE404 alone is the old expected absence result and skips body parsing;
+BUCKET_POST404 stays rejected, no fabricated bucket-creation success.
+200 response: require old exact application/json token; bytes <=65536; strict
+UTF8/JSON decoding rejects duplicate keys/nonfinite values. Invalid JSON does
+not echo decode errors. Shape failures distinguish missing/type/schema grammar,
+media schema exposure, min size/versioning capability/migration version/bucket
+configuration. Only fixed field names, no provided values. Frozen sanitize()
+remains final payload oracle; its returned schema/config hash is discarded.
+All slots consumed once per instance even after an error; no automatic retry.
+Close failure preserves an existing failure, or turns otherwise successful
+observation into CLOSE_FAILURE; it cannot silently become success.
+
+PRESERVATION / FUTURE INTEGRATION
+731 prior sources/documents and exact44RETRY1 runtime files plus auth SHA are
+pinned; old27run files and historical source chains remain guarded by predecessor.
+No repin, edit, reclassification, reopening run or reconstruction of raw reply.
+New source capsule3inputs. Unit tests cover privacy canaries and actual local
+numeric-loopback HTTP, no real provider. FullFlutter checks per AGENTS.md.
+Future integration requires a separate versioned runner/capsule, sealed binding,
+review and actual explicit run authorization. Do not retrofit this into RETRY1,
+change timeout/freshness/TTL/clock, create/rotate keys or expand scope. M3 PARTIAL.

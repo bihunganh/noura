@@ -1,0 +1,26 @@
+NOURA — CONTEXT LOAD FIX REVIEW REQUEST — 06/12/2026
+Read WORKOUT_CONTEXT_LOAD_FIX_20261206.txt and receipt in full. Verify all source,
+APK, check, native and preservation evidence hashes before verdict.
+Prefer a reviewer who did not author bridge/D2D3/this fix; disclose relationship.
+Read-only review: no code/Git/DB mutations, credential extraction, installer,
+clear/restore/uninstall, replay/resend or new device operations without scope.
+
+Check failure mechanism vs claim: natural binding timeout5016ms/calendarRead
+rejected5014ms on diagnostic APK; underlying latency cause not proved. Does
+composite budget3*per-attempt and timeout-only read retry address the evidenced
+failure without weakening session/calendar/nonce checks or retrying mutations?
+Review late callbacks, host15s context bound, disposal, nonce freshness, account
+switch, all rejection paths and debug logging contents/default/release gates.
+
+Check fail-before3, corrected focused83, final898+2skips/format/analyze/Web/APK
+and06/12Python11. Do not call synthetic HTTP recovery a native injected outage.
+Distinguish4008old/diagnostic/fixed by hashes, fixed1post-install launch versus
+fixed2/3/4already-installed OS cold boots, runner failures vs actual app results.
+Check native new fixture preview/one confirm/receipt/reopen exact640; existing
+5sessions/8entries/15sets preserved; new counts6/9/16/13/10/2. No cleanup required.
+Check original398files and4003 metadata; historical private-byte proof absent.
+
+Return NEW report+receipt with P1/P2 findings and exact reproduction, or a
+bounded fix verdict. Do not grant owner M2 acceptance, waive coverage, close
+historical incident or claim universal ANR root fix. Existing reports immutable.
+The user relays this package/results; no automatic chat/Antigravity dispatch.

@@ -1,0 +1,53 @@
+NOURA M2 — RE-REVIEW F1/F2 sau tích hợp sửa, 04/12/2026
+
+Đây là yêu cầu kiểm chứng source mới, không là verdict. Chỉ làm trong
+C:\dev\noura-m2-workout-20261202-151651-verified, HEAD
+cd3d1d0a98e88d2257e62b73ef036f1a9605cb90 / feat/ai-workflow-v2.
+Không sửa source, stage/commit/push/PR/reset/checkout/stash, apply/seed DB dự án,
+query tài khoản/token thật hoặc cài APK. Chỉ kiểm cụm PostgreSQL local tổng hợp do
+harness tạo, loopback/SCRAM và stop finally. Giữ nguyên các báo cáo cũ.
+
+Đọc trước:
+1. AGENTS.md, phạm vi/kết luận WORKOUT_WRITER_REVALIDATION_REVIEW_20261204.txt và
+   receipt, báo cáo INDEPENDENT_REVIEW trước đó nếu cần. Không gọi lượt mới là
+   review mù nếu đã đọc chúng.
+2. WORKOUT_WRITER_REVIEW_FIXES_20261204.txt/receipt. Đối chiếu hashes mới trước
+   khi đọc source. Các báo cáo cũ khớp source cũ, không chứng nhận SQL mới.
+3. Diff giới hạn: writer SQL; writer SDK; shared saved decoder; writer tests;
+   run_workout_writer_postgres.py; test pipeline receipt SQL mới. Bốn SQL khác
+   phải giữ hash cũ. Xem bản đồ source cũ/mới trong receipt mới.
+
+F1 cần kiểm lại
+- Auth trước receipt và recheck sau owner lock, sau validate locks, sát trước DML.
+- Hạn not_after qua trong lúc chờ owner/catalog/session lock phải42501 và không
+  có business mutation/receipt mới. Xác nhận request thật sự đợi Lock, không chỉ
+  expired trước lúc vào. Các positive, expired-before-call, revoked/foreign và
+  applied receipt/replay sau auth change còn đúng. Giữ SHARE locks.
+- Không đổi auth failure thành known_not_applied. Không suy kiểm trước DML là
+  COMMIT deadline guarantee. Dùng probe độc lập của reviewer nếu phù hợp, không
+  sửa expected để chỉ làm test xanh.
+
+F2 cần kiểm lại
+- Stored allowlist v1 saved-only/v2 saved+digest, row contract khớp envelope,
+  exact nested shape, unknown root/nested/version/digest không unwrap/rewrap.
+- Explicit receipt_format + receipt_contract_version đi qua SDK. Response cũ
+  thiếu format, marker unknown, mismatch/malformed phải giữ pending nguyên bytes.
+- Full SQL fixture -> SDK -> controller có known-v1/v2 positive để không đóng
+  finding bằng cách chặn mọi reconciliation. Unknown/foreign/absent/account-switch/
+  double-click giữ đúng giới hạn; chỉ exact applied receipt cleanup owner/key.
+- Không rewrite/migrate history, tạo proof v2 cho v1, blind resend hoặc bật gate.
+
+Chạy/đối chiếu bằng chứng
+run_workout_writer_postgres.py --pg-bin <portable PG17 bin> --run-dir <validation mới>
+Sau khi cluster dừng, đặt NOURA_WORKOUT_SQL_FIXTURE tới dart-wire-fixture.json
+của chính lượt đó (cùng thư mục có receipt-format-fixtures.json).
+Chạy writer/legacy/receipt_sql_pipeline tests, full Flutter, format/analyze.
+Phân biệt những build Web/Android nào chạy mới và artifact nào chỉ đối chiếu hash.
+Không gọi SQL claims giả/HTTP loopback là signed Supabase JWT/PostgREST thật.
+
+Trả file report/receipt MỚI: hashes đọc, nguồn code/probes, kết quả chạy thật,
+finding mức độ/file/dòng và verdict PASS_WRITER_LOCAL_ONLY hoặc BLOCKED. Nêu rõ
+F1/F2 có đóng trong phạm vi local hay chưa, các điều kiện runtime vẫn thiếu.
+Chủ dự án chuyển task/kết quả bằng tay. Không tự gửi qua agent/chat/Antigravity.
+Production write gate vẫn false và5 SQL chưa apply. Chỉ sau review PASS mới
+chuẩn bị kế hoạch preflight/apply/test/cleanup có exact hashes để duyệt riêng.

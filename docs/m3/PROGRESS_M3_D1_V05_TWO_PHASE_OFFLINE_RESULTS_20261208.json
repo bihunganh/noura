@@ -1,0 +1,117 @@
+{
+  "Auth": 0,
+  "D1_live_adapter_code_implemented": true,
+  "D1v04_authorization_unchanged": true,
+  "D1v04_exact_runtime_files_unchanged": 46,
+  "D1v04_root_cause_identified": false,
+  "DEV_calls": 0,
+  "Flutter_checks": [
+    {
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "name": "test"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "web"
+    }
+  ],
+  "Flutter_skipped": 25,
+  "Flutter_tests": 1405,
+  "M3": "PARTIAL",
+  "PRE_max_seconds_unchanged": 300,
+  "SQL_apply": 0,
+  "SQL_or_query_bytes_changed": false,
+  "Storage_calls": 0,
+  "Web_build": "PASS",
+  "Web_warning": "Existing CupertinoIcons font declaration warning",
+  "actual_local_RPC_kernel_PID_tested": true,
+  "actual_private_entrypoint_fake_reader_process_tested": true,
+  "analyze_issues": 0,
+  "blocked_fake_reader_process_expiry_tested": true,
+  "date": "2026-12-08",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261208-m3-d1-two-phase-live-adapter-v01",
+  "execution_max_seconds_unchanged": 1800,
+  "fixture_DEV": 0,
+  "format_changed": 0,
+  "format_files": 290,
+  "frozen_broker_AST_methods_unchanged": 28,
+  "frozen_tests": {
+    "diagnostic": 29,
+    "header_input": 42,
+    "total": 71
+  },
+  "input_collection_approved": false,
+  "kind": "NOURA_D1V05_TWO_PHASE_OFFLINE_RESULTS",
+  "mock_TLS_only": true,
+  "native": 0,
+  "new_execution_permit_absent": true,
+  "new_execution_root_absent": true,
+  "new_failure_policy_live_approved": false,
+  "new_input_grant_absent": true,
+  "new_input_root_absent": true,
+  "new_localPG_run": false,
+  "new_timing_live_approved": false,
+  "owner_start_approved": false,
+  "package_sha256": "fd7d292d7420312327fce495f08ac5e7ed9b86551dc391505f3f2d20b07a5fc4",
+  "planned_input_id": "e07e6178-60d9-472d-afed-7126b2b76427",
+  "planned_run_id": "d84cc9cf-f227-4dd3-929c-8afcbe18d7f0",
+  "proposed_READY_max_seconds": 30,
+  "proposed_input_max_seconds": 3600,
+  "protected_sources_unchanged": 770,
+  "provider_TLS_RLS_or_SQL_acceptance": false,
+  "real_getpass_used": false,
+  "real_hidden_input_code_implemented": true,
+  "real_keys_collected": 0,
+  "report": "docs/m3/CODEX_PROGRESS_M3_D1_V05_TWO_PHASE_OFFLINE_REVIEW_20261208.txt",
+  "runtime_gate": false,
+  "self_review_only": true,
+  "status": "OFFLINE_ADAPTER_REVIEWED_NEW_OWNER_START_REQUIRED",
+  "total_Python_tests": 156,
+  "version_specific_tests": {
+    "D1_protocol": 29,
+    "HTTP_outcomes": 25,
+    "failed": 0,
+    "private_input_bridge": 31,
+    "total": 85
+  }
+}

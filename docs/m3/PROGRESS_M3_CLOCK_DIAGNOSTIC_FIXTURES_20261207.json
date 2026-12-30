@@ -1,0 +1,280 @@
+{
+  "evidence_kind": "SYNTHETIC_CLOCK_CONTRACT_FIXTURES_NOT_LIVE",
+  "times_are_fabricated_relative_epoch_us": true,
+  "uncertainty_pad_us": 100000,
+  "wall_monotonic_tolerance_us": 100000,
+  "endpoint_bracket_limit_us": 25000,
+  "maximum_window_us": 10000000,
+  "samples": [
+    {
+      "id": "ahead",
+      "client_send_us": 0,
+      "client_receive_us": 1000000,
+      "server_us": 1500000,
+      "ticks": [
+        0,
+        0,
+        1000000,
+        1000000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": 400000,
+        "upper_us": 1600000,
+        "classification": "SERVER_AHEAD_AT_SAMPLE"
+      }
+    },
+    {
+      "id": "behind",
+      "client_send_us": 0,
+      "client_receive_us": 1000000,
+      "server_us": -500000,
+      "ticks": [
+        0,
+        0,
+        1000000,
+        1000000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": -1600000,
+        "upper_us": -400000,
+        "classification": "SERVER_BEHIND_AT_SAMPLE"
+      }
+    },
+    {
+      "id": "zero_overlap",
+      "client_send_us": 0,
+      "client_receive_us": 1000000,
+      "server_us": 500000,
+      "ticks": [
+        0,
+        0,
+        1000000,
+        1000000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": -600000,
+        "upper_us": 600000,
+        "classification": "INCONCLUSIVE"
+      }
+    },
+    {
+      "id": "touch_zero",
+      "client_send_us": 0,
+      "client_receive_us": 1000000,
+      "server_us": 1100000,
+      "ticks": [
+        0,
+        0,
+        1000000,
+        1000000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": 0,
+        "upper_us": 1200000,
+        "classification": "INCONCLUSIVE"
+      }
+    },
+    {
+      "id": "asymmetric_latency_no_skew_verdict",
+      "client_send_us": 0,
+      "client_receive_us": 1000000,
+      "server_us": 950000,
+      "ticks": [
+        0,
+        0,
+        1000000,
+        1000000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": -150000,
+        "upper_us": 1050000,
+        "classification": "INCONCLUSIVE"
+      }
+    },
+    {
+      "id": "wall_step",
+      "client_send_us": 0,
+      "client_receive_us": 2000000,
+      "server_us": 1500000,
+      "ticks": [
+        0,
+        0,
+        1000000,
+        1000000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": null,
+        "upper_us": null,
+        "classification": "INVALID_WALL_MONOTONIC"
+      }
+    },
+    {
+      "id": "too_wide",
+      "client_send_us": 0,
+      "client_receive_us": 11000000,
+      "server_us": 12000000,
+      "ticks": [
+        0,
+        0,
+        11000000,
+        11000000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": null,
+        "upper_us": null,
+        "classification": "INVALID_WINDOW"
+      }
+    },
+    {
+      "id": "counter_backwards",
+      "client_send_us": 0,
+      "client_receive_us": 1000000,
+      "server_us": 500000,
+      "ticks": [
+        0,
+        0,
+        1000000,
+        900000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": null,
+        "upper_us": null,
+        "classification": "INVALID_TICKS"
+      }
+    },
+    {
+      "id": "bad_frequency",
+      "client_send_us": 0,
+      "client_receive_us": 1000000,
+      "server_us": 500000,
+      "ticks": [
+        0,
+        0,
+        1000000,
+        1000000
+      ],
+      "frequency_hz": 0,
+      "expected": {
+        "lower_us": null,
+        "upper_us": null,
+        "classification": "INVALID_FREQUENCY"
+      }
+    },
+    {
+      "id": "endpoint_sampling_pause",
+      "client_send_us": 0,
+      "client_receive_us": 1000000,
+      "server_us": 500000,
+      "ticks": [
+        0,
+        30000,
+        1000000,
+        1000000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": null,
+        "upper_us": null,
+        "classification": "INVALID_ENDPOINT"
+      }
+    },
+    {
+      "id": "wall_reversed",
+      "client_send_us": 1000000,
+      "client_receive_us": 0,
+      "server_us": 500000,
+      "ticks": [
+        0,
+        0,
+        1000000,
+        1000000
+      ],
+      "frequency_hz": 1000000,
+      "expected": {
+        "lower_us": null,
+        "upper_us": null,
+        "classification": "INVALID_WALL"
+      }
+    },
+    {
+      "id": "fractional_tick_rounding",
+      "client_send_us": 0,
+      "client_receive_us": 333334,
+      "server_us": 800000,
+      "ticks": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "frequency_hz": 3,
+      "expected": {
+        "lower_us": 366666,
+        "upper_us": 900000,
+        "classification": "SERVER_AHEAD_AT_SAMPLE"
+      }
+    }
+  ],
+  "batches": [
+    {
+      "id": "all_ahead",
+      "classifications": [
+        "SERVER_AHEAD_AT_SAMPLE",
+        "SERVER_AHEAD_AT_SAMPLE",
+        "SERVER_AHEAD_AT_SAMPLE"
+      ],
+      "expected": "CONSISTENT_SERVER_AHEAD_AT_SAMPLE_TIMES"
+    },
+    {
+      "id": "all_behind",
+      "classifications": [
+        "SERVER_BEHIND_AT_SAMPLE",
+        "SERVER_BEHIND_AT_SAMPLE",
+        "SERVER_BEHIND_AT_SAMPLE"
+      ],
+      "expected": "CONSISTENT_SERVER_BEHIND_AT_SAMPLE_TIMES"
+    },
+    {
+      "id": "includes_zero",
+      "classifications": [
+        "SERVER_AHEAD_AT_SAMPLE",
+        "INCONCLUSIVE",
+        "SERVER_AHEAD_AT_SAMPLE"
+      ],
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "directions_disagree",
+      "classifications": [
+        "SERVER_AHEAD_AT_SAMPLE",
+        "SERVER_BEHIND_AT_SAMPLE",
+        "SERVER_AHEAD_AT_SAMPLE"
+      ],
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "id": "invalid_stops",
+      "classifications": [
+        "SERVER_AHEAD_AT_SAMPLE",
+        "INVALID_WALL_MONOTONIC"
+      ],
+      "expected": "INVALID_BATCH_STOPPED"
+    },
+    {
+      "id": "incomplete_is_not_consistent",
+      "classifications": [
+        "SERVER_AHEAD_AT_SAMPLE",
+        "SERVER_AHEAD_AT_SAMPLE"
+      ],
+      "expected": "INCOMPLETE"
+    }
+  ]
+}

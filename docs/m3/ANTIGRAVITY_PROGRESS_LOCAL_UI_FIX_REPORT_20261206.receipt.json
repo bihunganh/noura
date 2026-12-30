@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "task_file": "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_TASK_20261206.txt",
+  "task_sha256": "3a3c97c78258f9c67ed91e40cdf349c4f7a4219d1e1a1684efbf798917769f38",
+  "review_file": "docs/m3/CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.txt",
+  "review_sha256": "c84c8392fa72a0043c6cdfbf632c6f065036f029223d72a51091fd672ba4c03d",
+  "finding_addressed": "F1/P2",
+  "status": "HANDOFF_FOR_CODEX_RE_REVIEW",
+  "integrated": false,
+  "m3_accepted": false,
+  "ac_p_s_accepted": false,
+  "scope_disclosure": "Standalone local ProgressLocalPanel F1/P2 UI busy-ownership fix and widget regression tests only; write gate closed; no app routing, provider/shell wiring, persistence, real Auth/DB/Storage/media, or native proof.",
+  "workspace": "C:/dev/noura-m2-workout-20261202-151651-verified",
+  "original_C_dev_noura_accessed_or_mutated": false,
+  "git": {
+    "branch": "feat/ai-workflow-v2",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "commit_or_push": false,
+    "stash_reset_checkout": false,
+    "diff_check_exit_code": 0
+  },
+  "subagents_spawned": false,
+  "source_pins": {
+    "manifest": "docs/m3/PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json",
+    "verified_before_edit_total": 22,
+    "verified_before_edit_mismatches": 0,
+    "verified_after_edit_non_editable_total": 20,
+    "verified_after_edit_non_editable_mismatches": 0,
+    "codex_regression_unchanged": true,
+    "codex_regression_file": "test/features/progress/progress_local_panel_review_test.dart",
+    "codex_regression_sha256": "4e818c38c42fab6e1cd18b909a53b9e6dd487d37ed4f3d015d1365f3ccf75f8e"
+  },
+  "allowlist_edited_files": [
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+    "test/features/progress/progress_local_panel_test.dart"
+  ],
+  "allowlist_new_files": [
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.receipt.json"
+  ],
+  "prior_candidate_sha256": {
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "694a74b7eccb687822e0dc5c78c4ac06ec0cf2b1aabbdabe63763daf1647f374",
+    "test/features/progress/progress_local_panel_test.dart": "3731ace43e5edcdda6e8c38aeafc869ad592ad9c946eef3fffdf11f30ae1e0fa"
+  },
+  "outputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "00c6708df45e27509678f27d56373d39fb807e5c238ed979c64ba63d2050af1e",
+    "test/features/progress/progress_local_panel_test.dart": "5d0d3110a55e77b53850492d6bab5188d76e37ca1f141f265208e135ae43f9fd",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.txt": "399deea43d7dd45b22cf008accae5bc911cfdd46ffc6e87ffa2a475353a4b6fa"
+  },
+  "hash_self_excluded": "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.receipt.json",
+  "intermediate_failures_fixed": [],
+  "final_checks": [
+    {
+      "name": "dart_format_check",
+      "command": [
+        "dart",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+        "test/features/progress/progress_local_panel_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "Formatted 2 files (0 changed) in 0.07 seconds.",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-185.log",
+      "log_sha256": "34b1a81a6635805e7b82c15d0a132700c07cc78c5e5ce1948a25a32f613e4bfa"
+    },
+    {
+      "name": "flutter_analyze",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "summary": "No issues found! (ran in 4.3s)",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-186.log",
+      "log_sha256": "73b3057771df1f4ec32f726f8a51888b2c52b7aeb8fcace0e442b1f4a05326aa"
+    },
+    {
+      "name": "flutter_test_progress",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress"
+      ],
+      "exit_code": 0,
+      "summary": "00:10 +107: All tests passed!",
+      "passed": 107,
+      "existing_domain_and_controller_tests": 88,
+      "codex_regression_tests_unchanged": 2,
+      "original_panel_widget_tests": 11,
+      "new_f1_p2_panel_widget_tests": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-187.log",
+      "log_sha256": "48b82df3109fbe0a3360f135377b6a5d6efe77d5fe62eebe6aa06c6bf06c128c7"
+    }
+  ],
+  "product_writes_enabled": false,
+  "can_commit_always_false": true,
+  "api_blocking_gaps": [],
+  "limits": [
+    "Standalone local panel only; no app routing, provider/shell composition, or persistence.",
+    "Write gate remains CLOSED (progressWritesEnabled == false, state.canCommit == false).",
+    "No real Supabase Auth, JWT, PostgreSQL, Storage upload/download/signed URL, delete, or export.",
+    "No Android device/emulator/drive or native proof.",
+    "No visual-fidelity claim against reference boards; M3 and AC-P/S remain unaccepted pending Codex re-review and integration."
+  ]
+}

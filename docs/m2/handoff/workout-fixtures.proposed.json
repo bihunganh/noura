@@ -1,0 +1,296 @@
+{
+  "contract_version": "q5-workout-v0.1-PROPOSED",
+  "approval_status": "AWAITING_OWNER_DECISION",
+  "runtime_status": "NOT_RUN",
+  "purpose": "Synthetic expected values for proposed AC-W1-W3; no real database mutation or app tests",
+  "session": {
+    "session_id": "fixture-session-a",
+    "owner_label": "A",
+    "workout_date": "2026-12-02",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "status": "completed",
+    "sets": [
+      {
+        "set_id": "a-warm",
+        "exercise_id": "ex-a",
+        "kind": "warmup",
+        "load_kg": "20.00",
+        "reps": 10,
+        "performed": true,
+        "load_mode": "external_total",
+        "side": "bilateral",
+        "basis_id": "ex-a-basis-v1"
+      },
+      {
+        "set_id": "a-1",
+        "exercise_id": "ex-a",
+        "kind": "working",
+        "load_kg": "80.00",
+        "reps": 8,
+        "performed": true,
+        "load_mode": "external_total",
+        "side": "bilateral",
+        "basis_id": "ex-a-basis-v1"
+      },
+      {
+        "set_id": "a-2",
+        "exercise_id": "ex-a",
+        "kind": "working",
+        "load_kg": "80.00",
+        "reps": 10,
+        "performed": true,
+        "load_mode": "external_total",
+        "side": "bilateral",
+        "basis_id": "ex-a-basis-v1"
+      },
+      {
+        "set_id": "a-3",
+        "exercise_id": "ex-a",
+        "kind": "working",
+        "load_kg": "85.00",
+        "reps": 5,
+        "performed": true,
+        "load_mode": "external_total",
+        "side": "bilateral",
+        "basis_id": "ex-a-basis-v1"
+      },
+      {
+        "set_id": "b-1",
+        "exercise_id": "ex-b",
+        "kind": "working",
+        "load_kg": "20.00",
+        "reps": 10,
+        "performed": true,
+        "load_mode": "external_total",
+        "side": "bilateral",
+        "basis_id": "ex-b-basis-v1"
+      },
+      {
+        "set_id": "b-2",
+        "exercise_id": "ex-b",
+        "kind": "working",
+        "load_kg": "20.00",
+        "reps": 10,
+        "performed": true,
+        "load_mode": "external_total",
+        "side": "bilateral",
+        "basis_id": "ex-b-basis-v1"
+      }
+    ]
+  },
+  "expected": {
+    "working_sets": 5,
+    "loaded_working_sets": 5,
+    "reps_only_working_sets": 0,
+    "external_volume_kg_rep": "2265.00",
+    "per_exercise": {
+      "ex-a": {
+        "working_sets": 3,
+        "external_volume_kg_rep": "1865.00",
+        "pr": {
+          "load_kg": "85.00",
+          "reps": 5
+        },
+        "best_reps_at_80kg": 10
+      },
+      "ex-b": {
+        "working_sets": 2,
+        "external_volume_kg_rep": "400.00",
+        "pr": {
+          "load_kg": "20.00",
+          "reps": 10
+        }
+      }
+    }
+  },
+  "independent_cases": [
+    {
+      "id": "edit-set",
+      "change": {
+        "set_id": "a-3",
+        "reps": 6
+      },
+      "expected": {
+        "working_sets": 5,
+        "external_volume_kg_rep": "2350.00",
+        "ex_a_volume": "1950.00",
+        "ex_a_pr": [
+          "85.00",
+          6
+        ]
+      }
+    },
+    {
+      "id": "delete-top-set",
+      "delete_set_id": "a-3",
+      "expected": {
+        "working_sets": 4,
+        "external_volume_kg_rep": "1840.00",
+        "ex_a_volume": "1440.00",
+        "ex_a_pr": [
+          "80.00",
+          10
+        ]
+      }
+    },
+    {
+      "id": "delete-warmup",
+      "delete_set_id": "a-warm",
+      "expected": {
+        "working_sets": 5,
+        "external_volume_kg_rep": "2265.00",
+        "ex_a_pr": [
+          "85.00",
+          5
+        ]
+      }
+    },
+    {
+      "id": "working-to-warmup",
+      "change": {
+        "set_id": "a-2",
+        "kind": "warmup"
+      },
+      "expected": {
+        "working_sets": 4,
+        "external_volume_kg_rep": "1465.00",
+        "ex_a_volume": "1065.00",
+        "ex_a_pr": [
+          "85.00",
+          5
+        ]
+      }
+    },
+    {
+      "id": "bodyweight-addition",
+      "add_reps_only_sets": [
+        12,
+        10
+      ],
+      "expected": {
+        "working_sets": 7,
+        "loaded_working_sets": 5,
+        "reps_only_working_sets": 2,
+        "external_volume_kg_rep": "2265.00",
+        "bodyweight_volume": null,
+        "bodyweight_pr_reps": 12,
+        "requires_volume_coverage_label": true
+      }
+    },
+    {
+      "id": "date-range",
+      "extra_a_sets": [
+        {
+          "date": "2026-12-03",
+          "exercise_id": "ex-a",
+          "load_kg": "90.00",
+          "reps": 2
+        },
+        {
+          "date": "2026-12-01",
+          "exercise_id": "ex-a",
+          "load_kg": "100.00",
+          "reps": 1
+        }
+      ],
+      "range": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "expected": {
+        "range_working_sets": 6,
+        "range_external_volume": "2445.00",
+        "range_ex_a_pr": [
+          "90.00",
+          2
+        ],
+        "all_time_working_sets": 7,
+        "all_time_external_volume": "2545.00",
+        "all_time_ex_a_pr": [
+          "100.00",
+          1
+        ]
+      }
+    },
+    {
+      "id": "owner-isolation",
+      "extra_owner_b_set": {
+        "exercise_id": "ex-a",
+        "load_kg": "100.00",
+        "reps": 10
+      },
+      "expected": {
+        "owner_a_volume": "2265.00",
+        "owner_a_sets": 5,
+        "owner_b_volume": "1000.00",
+        "owner_b_sets": 1
+      }
+    },
+    {
+      "id": "decimal-exact",
+      "input": {
+        "load_kg": "12.35",
+        "reps": 3
+      },
+      "expected_volume": "37.05"
+    }
+  ],
+  "validation_cases": [
+    {
+      "field": "load_kg",
+      "value": "300.00",
+      "expected": "NO_LOAD_WARNING"
+    },
+    {
+      "field": "load_kg",
+      "value": "300.01",
+      "expected": "WARN_CONFIRM_REQUIRED"
+    },
+    {
+      "field": "load_kg",
+      "value": "1000.01",
+      "expected": "REJECT"
+    },
+    {
+      "field": "load_kg",
+      "value": "12.345",
+      "expected": "REJECT"
+    },
+    {
+      "field": "reps",
+      "value": "8.5",
+      "expected": "REJECT"
+    },
+    {
+      "field": "reps",
+      "value": "30",
+      "expected": "NO_REPS_WARNING"
+    },
+    {
+      "field": "reps",
+      "value": "31",
+      "expected": "WARN_CONFIRM_REQUIRED"
+    },
+    {
+      "field": "reps",
+      "value": "1001",
+      "expected": "REJECT"
+    }
+  ],
+  "additional_required_cases": [
+    "rename same ID unchanged",
+    "same name different ID isolated",
+    "PR equal-load and exact ties",
+    "draft/unperformed exclusion",
+    "persist/reopen Android",
+    "edit/delete completed last set",
+    "date timezone boundaries",
+    "cross-owner and anon RPC/RLS",
+    "same-key replay and payload conflict",
+    "stale version",
+    "warning confirmation bound to exact payload",
+    "A-B-A late response isolation",
+    "Nutrition/auth regression"
+  ],
+  "actual": null
+}

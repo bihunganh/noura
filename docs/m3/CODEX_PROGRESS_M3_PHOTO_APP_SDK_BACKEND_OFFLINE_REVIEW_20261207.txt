@@ -1,0 +1,104 @@
+NOURA M3 — PHOTO APP + SDK/BACKEND OFFLINE REVIEW — 2026-12-07
+VERDICT:PASS_BOUNDED_OFFLINE_INTEGRATION / WRITE_GATE_CLOSED / M3 PARTIAL.
+Codex implementation/self-review; historical non-author F1/P2 widget review retained.
+This is source integration, not a deployed server/native/whole-M3 acceptance.
+
+1. Authorized scope and provenance
+Owner explicitly authorized UI integration and SDK/backend offline work. Integration
+checkout:C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura, feat/m3-completion-20261207.
+Original frozen execution:C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2.
+Both HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, empty index. No commit/push.
+Only TWO existing source files changed this turn:progress_host_providers.dart and
+progress_page.dart. Their BEFORE/AFTER hashes are recorded in the NEW capsule.
+All5 old pin manifests unchanged; old61 UI pins remain historical.59 unaffected
+inputs MATCH,2 authorized integration callers intentionally have NEW hashes. Do
+not report61/61 current MATCH or rebase old evidence. All other582 prior sources,
+Antigravity widget/test/report/receipt, Codex regressions and old SDK/backend
+capsule preserved. Original runtime341source/126external/4tool pins unchanged.
+The final602-file effective snapshot is byte-identical across final verification.
+16new implementation/test/contract files plus new review/capsule/receipt and four
+mutable operational docs. No shared/router/domain/core/SQL/dependency/Android edit.
+
+2. App integration and self-review
+Progress route composes the existing local panel and reviewed private-photo panel
+in one scrollable page. Default disconnected display does not invent photos or
+require an already authenticated user to sign in again. No fixtures/fake gateway
+are installed in app. Profile/SDK/controller listeners are caller-owned.
+Tracking read gateway records actual validated snapshot-to-scope provenance in
+weak-key registry. Media host requires exact recorded scope, current SDK and
+completed profile, not owner equality. Source changes BEFORE Progress rebinding
+still clear old image bytes; same-owner replacement is covered. Loading/failure/
+signout/disposal clear, local preview/rebuild does not reset an unchanged pair.
+Existing F1 dropdown ownership, callbacks and selective image cache eviction are
+unchanged. The4 original F1 review regressions pass inside358Progress cases.
+
+3. SDK media and durable SR2 offline build
+Explicit current-session credentials/grant-source/HTTP ports, exact fixed HTTPS
+media route, nonce/photo/version/no-store response checks, bounded5MiB streaming,
+JPEG framing, monotonic timeout, conservative remaining lifetime, cancel/dispose
+and owned-buffer cleanup. No redirects/retry/storage URL/persistent capability.
+Native HTTP port closes request-scoped clients; Web factory fails closed. Existing
+SDK lease source reused without Auth/refresh or ownership of shared SDK client.
+Tests install synthetic sessions locally, with ZERO localhost Auth requests.
+No server key in Flutter. App media gateway remains NULL, read flagfalse/config
+null and mutation gatefalse. Grant issuer production port is deliberately absent;
+future mint creates metadata and must have its own disclosed runtime write scope.
+
+Separate synthetic durable SR2 operator exercises exclusive claim, file flush/
+fsync reserve->dispatch->verified events, chain/order audit, disk/partial failure
+and unknown/reject stop. Temp synthetic root only, pre-recorded response tape
+only; no credential/callable/network executor, resume/reset or Auth CLI. --live
+denied before source work. Old proposal/compiler/packet/consumed roots unchanged.
+This is NOT a real SDK SR2 operator/entry/credential launcher or admin-bound live
+permit. File fsync does not prove Windows power-loss/directory durability.
+
+4. Backend adapters, not provisioned
+Explicit constructor-injected fetch/keys, no import/constructor network, listener,
+environment loading or deployment. Trusted fixed Auth getUser service checks
+bearer before claims cross-check; no decoded-JWT or user_metadata shortcut.
+Service-only proposed RPC delegates verified UID/session/JWT-exp and exact read
+binding. Modern secret key uses apikey only. Fixed proposed private-bucket object
+GET, bounded input/JSON/object streams, no redirects/cookies/cache, cancel and
+handler timeout. Frozen core still verifies Auth+DB twice around download, validates
+hash/version/descriptor and publishes no-store bytes. Fake fetch tests establish
+component behavior only, not real Auth signature, DB/RLS/session or Storage proof.
+NEW RPC/schema/grants, normalization witness/publisher and real image decoder/
+EXIF normalization are NOT implemented/deployed here; do not assume they exist.
+No SQL, grant mint, upload/delete/export or bucket/policy action. Proposed names/
+quota/codec/retention rules remain distinct from owner's approved access strategy.
+
+5. Fresh final verification
+dart format --output=none --set-exit-if-changed . :PASS,0changed.
+flutter analyze --no-pub :PASS,0issues.
+New Dart integration/transport/existing-SDK-credential checks:32PASS/0FAIL.
+Progress358PASS/0FAIL/0SKIP, including4unchanged Codex F1 regressions.
+Full Flutter1355PASS/0FAIL/24SKIP. Skips are guarded live/SQL-fixture cases and
+are not counted as live verification. flutter build web --no-pub :PASS.
+Node frozen core56PASS +new server adapter26PASS; Python frozen SR2 contract12PASS
++new durable operator11PASS =105component checks. Source/CLI checks PASS; explicit
+--live denial exit2 as expected. No pub update/tool install or live opt-ins.
+git diff --check PASS in both checkouts. Logs/commands/exit codes:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-photo-app-sdk-backend-v1
+Web font/wasm advisories remain documented in final2-web.log; no visual claim.
+
+6. Intermediate failures preserved and fixed
+dev2 analyze:15style lints in new files, fixed without editing frozen files.
+First backend adapter run:18PASS/8FAIL because ineligible principal threw generic
+503 instead of uniform401; verifier now returns ineligible result to frozen core.
+dev5 targeted30PASS/1FAIL: new SDK test read scope before queued public event;
+awaited event drain and distinguished same-session token refresh from new session.
+First broad finalProgress357PASS/1FAIL: new dispose test waited for closure of an
+unsubscribed fake stream. Replaced timing guess with onListen Completer; dev7
+32PASS and fresh final358PASS. No old tests/assertions/oracles removed or changed.
+Self-review added token length bounds and immediate in-flight disposal cancel.
+
+7. Remaining boundaries
+No real Auth, DEV metadata/SQL, fixture, Storage or native/device request this turn.
+No clock/TTL/calendar relaxation or consumed-claim replay. M3 and AC-P/S unaccepted.
+Real SR2 credential/SDK/admin-bound execution path remains separate work. Backend
+DB/grant/normalizer/provision contracts need concrete policy and source review;
+actual schema/Storage/runtime/device work needs separate approved manifests.
+Frozen34/schema SR2 baseline must precede media DDL or use a new reviewed baseline.
+Do not widen old pins/oracles. Offline source integration does not prove server
+TTL/cache, deletion, EXIF removal, Android cache/lifecycle or visual fidelity.
+Detailed current contract:PROGRESS_M3_PHOTO_APP_SDK_BACKEND_OFFLINE_V01_20261207.txt.

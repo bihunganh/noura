@@ -1,0 +1,94 @@
+NOURA M3 — DELETE/PENDING APP BINDING — OFFLINE CANDIDATE — 10/12/2026
+
+Approved policy retained
+PH05 still distinguishes tombstone/request pending from verified physical
+absence. Source session/owner/version/command, confirmation, idempotency and
+durable pending remain mandatory. No gate/live permission, RLS/bucket/TTL/clock
+change or new business rule. Native Android and hosted acceptance NOT granted.
+
+Small existing-source transitions, not historical repins
+1. ProgressPhotoDeletion.pendingIntent(scope): gated current-scope local metadata
+   read, before/after await, no dispatch/lookup/key/retirement. Needed before
+   exposing photos after restart. Does not claim server absence from NULL.
+2. ProgressPhotoDeleteRuntime.pendingIntent: tracks that read in owned operations
+   so close still waits before closing SQLite. No extra reader connection or
+   duplicated runtime/deployment framework.
+3. ProgressController.revokePhotoSelection(ids): local privacy cleanup only.
+   Drops selected photo references, preserving EXACT snapshot, metrics comparison,
+   metric/phase draft object, draft phase, warnings/message, selected phase and
+   canPrepare. No compareDates/reload/DB/server mutation. Old Review leases become
+   stale by state identity; recaptured Review cannot expose quarantined photo IDs.
+4. ProgressPage: mount reviewed confirmation and retain deletion binding while
+   private media is present. No SDK/provider/route/theme/gate change elsewhere.
+All4 old bytes have raw before copies and before/after SHA. Old receipt/pin files
+are immutable; their source checks are historical and may report these explicit
+transitions. A NEW source snapshot/pin package covers the app binding.
+
+Controller API / user intent
+ProgressPhotoDeletionController owns presentation state and listeners only.
+Caller owns ProgressController, private-media controller, SDK port and source.
+Production gate is checked before any local journal/SDK action. forTesting is
+literal loopback only. Scope must be current and snapshot provenance must match
+ProgressMediaSnapshotBindings, not merely equal owner ID. Source listener must
+invoke refreshBinding on every SDK scope replacement, including same-owner.
+
+State: phase(locked/needsCheck/idle/selected/pending/deleted/failed), isBusy,
+choices,selected,pending,message,hiddenPhotoIds. Opaque bindingIdentity changes
+on scope/snapshot/form boundaries for the widget's own selector lifecycle.
+Widget consumes canCheck/canSelect/canConfirm/canReconcile and writeGateLabel.
+No auto journal/network/image operation from construction/listener/build/bind.
+Page keeps the binding alive; merely opening Page with gate closed does no IO.
+
+inspectPending(): EXPLICIT local5field journal inspection, no HTTP/Auth/request.
+When enabled, media is locked until that inspection succeeds. Existing pending
+photo is hidden before re-exposing any choices. Read/schema failure remains
+fail-closed until explicit retry. NULL local metadata is not a deletion claim;
+existing in-memory quarantines remain hidden. Never clears a journal row.
+
+selectPhoto(id,version): exact object from current validated choices, no key or
+write. cancelSelection(): local only before dispatch; never clears pending.
+confirm(userConfirmed:true): one explicit selected target, hide/revoke locally
+BEFORE SDK call. Unknown/throw remains pending; controller does not retry or make
+its own command/proof. SDK still commits intent before HTTP and retires only
+matching verified DELETED. No raw error/body is displayed.
+reconcile(userConfirmed:true): SDK status only, original persisted command and
+version. NULL/throw/mismatch never reports deletion, unhides or dispatches again.
+DELETE_PENDING/UNRESOLVED stay pending; DELETED banner requires current scope/
+operation AND unchanged form intent, using typed SDK proof/version validation.
+
+Privacy / comparison integration
+Quarantine is per-owner in controller memory for its Page lifetime. It is NOT
+backend truth or persistence; durable pending is still SQLite. On restart, initial
+enabled binding locks media until explicit journal read restores quarantine.
+Controller filters photo choices by cloning read metadata for the media
+controller, not changing Progress snapshot/business rows. It re-applies on host
+rebind, stale reload and attempted photo comparison. Held frames are revoked
+through the existing media bind lifecycle; late reads fail epoch checks and
+discard their payload. Review photo references are removed without losing a
+weight/waist/goal draft or metric comparison. No auto reload discards newer forms.
+Closing/disabling runtime does not undo an existing quarantine; a never-enabled
+read-only binding leaves the existing viewer alone. Known deleted IDs remain
+hidden from stale ready snapshots. No claim about screenshots/all decoded copies.
+Binding must stay attached whenever its private viewer is used; Page owns this
+lifetime. No direct Storage URL, image cache, provider or route is managed by UI.
+
+Async ownership
+Same-scope form changes suppress old success but do not unlock the pending
+operation; a replacement session resets UI ownership immediately. Old completion
+and finally cannot clear new busy state. Scope exceptions fail closed. No
+controller/widget disposal of injected service; provider owns runtime close.
+
+Providers / current activation
+progressPhotoDeleteRuntimeProvider returns NULL before config/client/source when
+write gate is closed, Web or non-Android. New controller provider attaches to
+existing tracked snapshot/media host; source listener and controller disposed by
+provider, runtime close uses existing owned semantics. Runtime/metadata inspection
+does not occur implicitly. Deletion PANEL has not been delivered/mounted yet;
+owner must relay the separate4file UI task to Antigravity. No live activation.
+
+Remaining
+Standalone deletion widget + Codex review/mount; actual provider/worker/hosting/
+rate enforcement and reviewed deploy; exact Android APK and real reopen, private
+A/B/anon, comparison, TTL/delete/absence verification. Existing crash-before-
+request/NULL-status pending still needs explicit reviewed operator disposition,
+not automatic clearing. M3 PARTIAL, target10/12 high risk,15/12 core deadline fixed.

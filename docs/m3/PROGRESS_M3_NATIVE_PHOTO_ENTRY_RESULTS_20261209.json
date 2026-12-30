@@ -1,0 +1,112 @@
+{
+  "status": "OFFLINE_NATIVE_PICKER_SDK_ENTRY_AUTHOR_REVIEWED_M3_PARTIAL",
+  "at_utc": "2026-12-09T16:09:39.388092+00:00",
+  "focused_Dart": {
+    "pass": 27,
+    "fail": 0,
+    "exit": 0,
+    "command": "flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_native_photo_picker_test.dart test/features/progress/progress_photo_entry_controller_test.dart test/features/progress/progress_photo_entry_sdk_integration_test.dart",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-native-photo-entry-offline\\flutter-focused-reviewed.log"
+  },
+  "native_policy_JVM": {
+    "checks": 21,
+    "exit": 0,
+    "command": "python -B tools/progress_runtime/test_progress_photo_picker_native.py",
+    "evidence": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-native-photo-entry-offline\\native-policy-2fd7feda02664a4d85637a7f38377710",
+    "actual_Android_provider_or_lifecycle_run": false
+  },
+  "Flutter": {
+    "full_pass": 1546,
+    "full_skip": 25,
+    "full_fail": 0,
+    "format_files": 319,
+    "format_changed": 0,
+    "analyze_issues": 0,
+    "exit_codes": {
+      "web": 0,
+      "analyze": 0,
+      "full_flutter": 0,
+      "format": 0
+    },
+    "format_command": "dart --suppress-analytics format --output=none --set-exit-if-changed .",
+    "analyze_command": "flutter --suppress-analytics --no-version-check analyze --no-pub",
+    "full_command": "flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded --concurrency=1",
+    "web_command": "flutter --suppress-analytics --no-version-check build web --no-pub",
+    "web_warning": "Existing CupertinoIcons font warning"
+  },
+  "Android_build": {
+    "launcher_first": "NOT_EXECUTED_WRAPPER_ABSENT_NOT_BUILD_PASS",
+    "actual_first_exit": 1,
+    "actual_first_failure": "Existing diagnostic relative-target guard",
+    "actual_second_exit": 0,
+    "actual_second_scope": "Cached Gradle9.1 --offline --no-daemon; progressDevelopment=true; existing diagnostic absolute Dart target",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-native-photo-entry-offline\\android-build-second.log",
+    "inspection": {
+      "status": "PASS_NATIVE_COMPILE_AND_APK_INSPECTION_ONLY",
+      "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-native-photo-entry-offline\\artifacts\\noura-progressm3diag-picker-compile-only-v5001.apk",
+      "apk_sha256": "4deedde6ece0a45b08e6b2a8a85fa470336b6035590dfbff2b8b0bc1eec140f0",
+      "package": "com.example.noura.progressm3diag",
+      "version_code": 5001,
+      "new_media_or_camera_permissions": false,
+      "internet_permission": false,
+      "new_native_classes_present": true,
+      "native_source_sha256": {
+        "android/app/src/main/kotlin/com/example/noura/MainActivity.kt": "c0e9c529d576244e75f082d992daf47e324429763a2fc44b101f7bbac6e73e45",
+        "android/app/src/main/kotlin/com/example/noura/ProgressPhotoPickerPlugin.kt": "6d762ef0ee6caa313815a46ae36962859550b735ee53d60bbe6443d1c9772c84",
+        "android/app/src/main/java/com/example/noura/ProgressPhotoPickPolicy.java": "1388344f4f226024fe5e8843141503da5f68eba2826f5dab7572e0c88e34043c"
+      },
+      "Dart_entry": "lib/main_progress_native_diag.dart",
+      "Dart_photo_entry_UI_compiled_or_mounted": false,
+      "native_gate_opened": false,
+      "device_installed_or_run": false
+    },
+    "product_APK_claimed": false,
+    "device_installed_or_run": false
+  },
+  "preservation": {
+    "prior_inputs": 1243,
+    "unchanged_prior_inputs": 1242,
+    "intentional_transition": {
+      "path": "android/app/src/main/kotlin/com/example/noura/MainActivity.kt",
+      "before": "003258f48e0665b94b8aa11f13ee09c9d78385a5b4331f555636a9f136f87336",
+      "after": "c0e9c529d576244e75f082d992daf47e324429763a2fc44b101f7bbac6e73e45",
+      "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-native-photo-entry-offline\\MainActivity.before.kt",
+      "reason": "Minimal gated plugin registration; no old pin/receipt rewrite"
+    },
+    "other_mismatches": [],
+    "code_files_frozen": 577,
+    "code_drift": false,
+    "new_UI_readonly_pins_match": 42,
+    "new_UI_outputs_absent": true,
+    "old_UI_readonly_pins_match": 26,
+    "old_external_files": 522,
+    "old_reference_files": 214,
+    "original_runtime_files": 341,
+    "historical_pin_receipt_claim_files_rewritten": false
+  },
+  "new_UI_task": {
+    "file": "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_TASK_20261209.txt",
+    "source_pins": "docs/m3/PROGRESS_M3_PHOTO_ENTRY_UI_SOURCE_PINS_20261209.json",
+    "source_pins_sha256": "1b424ff69cf649a9a227d687fdb555b379b9b685434a8effa9632a8aa29d00ea",
+    "readonly_pins": 42,
+    "new_outputs": 4,
+    "delivery_status": "READY_FOR_MANUAL_OWNER_RELAY_NOT_IMPLEMENTED"
+  },
+  "rolling_before_sha256": {
+    "docs/STATUS.md": "b45c2f5e3fd1f0d605c8aa30a21505dce527caba293b0b217edbd7f77f019d94",
+    "docs/PLAN.md": "1850045e49cf7d7df9f2894bdffb6c186bf0cb2b55fb4038af1eae92602ec6ef",
+    "docs/DECISIONS.md": "8ab04ea68c8e0db4ac9ef6c45d48b9f6fb3e8982f75ae09cef81b9c6a0e3735e",
+    "docs/AI_PROJECT_BOARD.json": "ef117282c0a7651acdac6ff3d8de64708099a391601eb46e7e5cf4181ba4a1e9"
+  },
+  "rolling_after_sha256": {
+    "docs/STATUS.md": "a146b80936fc0f886a1759cfa4caceac12605715aa2b2fa791265cc2a97ddc95",
+    "docs/PLAN.md": "73288004122fff698be98144aaabb3c51f273d6038f282b04320c571fed03d06",
+    "docs/DECISIONS.md": "e2162b1175d4d4013220c0eb4cd36887f0990964efb6d2b4753de1ca83ee5de4",
+    "docs/AI_PROJECT_BOARD.json": "ac88ee4670d0ada20c0e6d5ee5478b86f5738821a9634d2172b2dd947a3793ee"
+  },
+  "new_DEV_Auth_SQL_Storage_device_operations": 0,
+  "Dart_write_gate_opened": false,
+  "native_picker_gate_opened": false,
+  "independent_reviewer": false,
+  "Android_accepted": false
+}

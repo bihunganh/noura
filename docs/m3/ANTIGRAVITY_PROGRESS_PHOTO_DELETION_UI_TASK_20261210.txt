@@ -1,0 +1,95 @@
+NOURA M3 — PHOTO DELETION/PENDING UI — OWNER MANUAL RELAY
+Status: READY_FOR_OWNER_RELAY; not implemented/delivered. No live authority.
+Workspace C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Read PROGRESS_M3_DELETE_APP_BINDING_CONTRACT_20261210.txt and EVERY entry in
+PROGRESS_M3_PHOTO_DELETION_UI_SOURCE_PINS_20261210.json. This is a NEW baseline;
+never repin/restore old packages to hide their documented source transitions.
+Verify read-only pins before edit and after delivery. If any mismatch or output
+already exists, stop/report; do not overwrite concurrent files or old evidence.
+Codex owns business/data/SDK/host/privacy binding and review. Owner relays task.
+
+ALLOWLIST — ONLY4 NEW FILES
+lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart
+test/features/progress/progress_photo_deletion_section_test.dart
+docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.txt
+docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.receipt.json
+No Page/provider/route/shell/controller/domain/SDK/SQL/native/theme/shared/deps,
+existing confirmation/photo-entry/private-media UI or rolling-doc changes.
+No stage/commit/push/reset/stash/clean/checkout or original C:/dev repo work.
+
+PUBLIC API / LIFECYCLE
+Standalone ProgressPhotoDeletionSection({required ProgressPhotoDeletionController
+controller, Key? key}). Caller owns controller, Progress/media, SDK runtime/source.
+Listen/detach on replacement/unmount; NEVER dispose an injected service. Do not
+make journal/SDK/Auth/HTTP/Storage/image/calendar/provider calls from UI.
+Controller getters: state,writeGateLabel,bindingIdentity,isEnabled,canCheck,
+canSelect,canConfirm,canReconcile. State fields: phase,isBusy,choices,selected,
+pending,message,hiddenPhotoIds. Derive busy/status ONLY from current state.
+No widget-owned async busy/result/success flag or post-await success banner.
+No auto action from init/build/listener/reload/rebind. No implicit inspect/status.
+
+DISPLAY / USER ACTIONS
+- Locked: exact writeGateLabel; omit active selector/check/confirm/reconcile.
+  Both production gates remain FALSE; no forTesting usage outside tests.
+- Explicit 'Kiểm tra yêu cầu xóa chờ' -> inspectPending() only if canCheck.
+  This is LOCAL metadata inspection. State needsCheck/failed explains that photos
+  remain withheld until checked; do NOT infer an empty journal is server absence.
+- Show choices from state only. selectPhoto(id,version), no parsing/UUID creation.
+  Label date plus stable photo identity consistent with existing private viewer,
+  so multiple same-date photos can be distinguished. No URL/path/token/command/
+  proof/hidden metadata display, original bytes, thumbnail/MemoryImage/cache load.
+  A metadata selector is sufficient; the existing private viewer remains separate.
+- Selector's own popup must be keyed by (controller,controller.bindingIdentity)
+  or equivalent ownership. Rebind must dispose only its obsolete menu, not other
+  app dialogs. Selected value must still occur in current choices. Disable/omit
+  selector while !canSelect or isBusy; no local fallback selection/old values.
+- Before submit, clearly show selected target/date and explain it will be hidden
+  locally while server deletion is verified. Explicit inline 'Xác nhận xóa ảnh'
+  -> confirm(userConfirmed:true) ONLY if canConfirm. No auto-confirm from select.
+  No modal workflow introducing a second async busy/success owner.
+- 'Bỏ chọn ảnh' -> cancelSelection() only for an unsubmitted selection and not
+  busy. NEVER expose clear/discard pending, restore/unhide, new-key or resend.
+- Pending/unknown: explicit 'Đối soát yêu cầu xóa' -> reconcile(userConfirmed:true)
+  ONLY if canReconcile. No worker/DELETE/upload/read-image operation from UI.
+- Render state.message; 'yêu cầu đang chờ' is NOT 'đã xóa'. Only controller phase
+  deleted/current message may render success. New selection/form/scope clears
+  old success through the controller; do not cache it or fabricate completion.
+- Empty/failed/loading/rebind states use existing app design. Do not call reload,
+  compareDates, clearPreview, mutate metrics/goal form or fetch an image yourself.
+  Controller already quarantines IDs and revokes local frames/Review references.
+
+TESTS REQUIRED (old source tests remain read-only)
+Use existing synthetic DeletionPort/DeletionMedia, tracked read gateway and
+ProgressPhotoDeletionController.forTesting loopback hook. No real accounts/keys.
+1. Default closed gate exact label, zero local-inspection/request/status/image
+   callbacks. Mount/build/listener/rebuild also zero actions.
+2. Explicit inspect vs select vs confirm/cancel/reconcile; no auto inspect/submit.
+   Same-date distinct identities, empty metadata, DB failure/retry, pending/null,
+   verified deleted, changed selected target and duplicate taps.
+3. Same controller A→B and same-owner new session; replacement controller/unmount.
+   No stale selection/popup/status; no injected service disposed. Own obsolete
+   popup closes without closing an unrelated dialog. Late futures cannot unlock
+   new busy state or display old success over a newer metrics form.
+4. Unknown/pending never offers clear/unhide/new-key/resend. Status recovery does
+   not submit again, request counter remains1. Local inspector makes no HTTP.
+5. Existing controller tests demonstrate frame invalidation/provenance/Review and
+   metric draft preservation; run them unchanged together with widget tests.
+6.320/390px at1.8text scale: no overflow, >=48px enabled hit targets, meaningful
+   semantics including target/date/actions. Use Completers, no sleep/poll loops.
+Dispose test-owned timers/controllers in finally. No global ImageCache operations.
+
+CHECKS / REPORT / RECEIPT
+Format ONLY2new Dart files, non-mutating format check, analyze --no-pub;
+combined widget + progress_photo_deletion_controller_test.dart +
+progress_delete_app_binding_test.dart; complete test/features/progress suite.
+Record exact commands/exits/counts/logs/hash, source identity and all failures/
+canceled attempts separately. Context diagnostics fixture has200ms timeout and
+one recorded full parallel timing failure; do NOT change its code/pins. Use a
+bounded complete lower-concurrency run if needed and report BOTH outcomes.
+Do not splice focused results into a whole-suite PASS. Receipt outputs_sha256
+excludes itself, includes all other outputs, pins manifest SHA and log SHA256s.
+No claim of visual fidelity without references, Android/runtime/hosted erasure
+or M3/AC-P/S acceptance. No DEV/Auth/keys/SQL/Storage/fixture/object/device/ADB,
+no clock/TTL/permission/gate/dependency change. Local synthetic fixtures only.
+Return4output hashes/report/receipt to owner for Codex review; Codex mounts later.

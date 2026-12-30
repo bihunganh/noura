@@ -1,0 +1,34 @@
+{
+  "status": "OFFLINE_NATIVE_ENTRY_NOT_RUNTIME_AUTHORITY",
+  "source_sha256": {
+    "lib/features/progress/application/progress_photo_entry_controller.dart": "dd6e5b256f0ade56e20e815ed43cb93e6f3651b585bec1acf7649f66b851ebcf",
+    "lib/features/progress/application/progress_photo_entry_providers.dart": "64c45421c8793eb7c5a6a3d74e79f5abc618e2576f90f6d6407363ff95778dd1",
+    "lib/features/progress/data/progress_native_photo_picker.dart": "e43dea721c19923eaa834850db4e0310edcf911f0c749db249d4d10adc57f70b",
+    "test/features/progress/progress_native_photo_picker_test.dart": "dbe07f45b6b87d44092208c81004a763e95a70d0e495f4a5bc09f1a2602743c6",
+    "test/features/progress/progress_photo_entry_controller_test.dart": "e5aead0aaa579cc49745ed80de412aa9e45e01a95cef043705f8f682be411b6e",
+    "test/features/progress/progress_photo_entry_sdk_integration_test.dart": "f3ec82c09342855cc388817807a45db177bf950ac92ecffb4542f0b76a6e4dec",
+    "android/app/src/main/kotlin/com/example/noura/ProgressPhotoPickerPlugin.kt": "6d762ef0ee6caa313815a46ae36962859550b735ee53d60bbe6443d1c9772c84",
+    "android/app/src/main/java/com/example/noura/ProgressPhotoPickPolicy.java": "1388344f4f226024fe5e8843141503da5f68eba2826f5dab7572e0c88e34043c",
+    "tools/progress_runtime/ProgressPhotoPickPolicyTest.java": "d8f4e0c9fce51ed79d8dde390e59368cdac9b546ff03202b618a3f994993d560",
+    "tools/progress_runtime/test_progress_photo_picker_native.py": "7111f2df0a3a5b5548d0558fa96101cdc3bdc25acb5abf87a7dfa156ce927beb",
+    "android/app/src/main/kotlin/com/example/noura/MainActivity.kt": "c0e9c529d576244e75f082d992daf47e324429763a2fc44b101f7bbac6e73e45"
+  },
+  "input_transition": {
+    "path": "android/app/src/main/kotlin/com/example/noura/MainActivity.kt",
+    "before": "003258f48e0665b94b8aa11f13ee09c9d78385a5b4331f555636a9f136f87336",
+    "after": "c0e9c529d576244e75f082d992daf47e324429763a2fc44b101f7bbac6e73e45",
+    "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-native-photo-entry-offline\\MainActivity.before.kt",
+    "reason": "Minimal gated plugin registration; no old pin/receipt rewrite"
+  },
+  "toolchain_sha256": {
+    "C:/Program Files/Android/Android Studio/jbr/bin/java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+    "C:/Program Files/Android/Android Studio/jbr/bin/javac.exe": "e6b5fd2788c6708c3641e9b6fb9d53f68adeedac925f32743e977648f685ffdb",
+    "C:/Android/Sdk/build-tools/36.0.0/aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+    "C:/Users/naru miner/.gradle/wrapper/dists/gradle-9.1.0-all/7wzd0jkjit61aq2p43wpjgij9/gradle-9.1.0/bin/gradle.bat": "e47017e1dceba1800add42eda2c1864213314b74bd80c3c5176c03aba5f675fb"
+  },
+  "frozen_code_manifest": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-native-photo-entry-offline\\final-code-source.json",
+  "frozen_code_manifest_sha256": "4e71afba7345556738f5c5768ce114c63bf61cc52007e0840b00e4be10a2838f",
+  "old_inputs_manifest_sha256": "de81a2520d408c2236043c03c3faaec0817ae654afb7d2f8e73ed62260c6faf9",
+  "new_live_authority": false,
+  "gate_opened": false
+}

@@ -1,0 +1,109 @@
+NOURA M3 — PHOTO DELETION SDK AND DURABLE PENDING — 10/12/2026
+Status: OFFLINE IMPLEMENTED / AUTHOR REVIEWED; M3 PARTIAL.
+
+Outcome
+Implemented typed SDK deletion, separate file-backed journal and owned runtime.
+Intent commits before one HTTP request. Tombstone ACK is pending; unknown/lost
+reply or absent status never clears it. Restart/same-owner new session recovers
+the SAME command through status only. Retirement requires exact verified DELETED
+expected+2, not tombstone expected+1. Stale account/session callbacks cannot
+retire another intent or unlock a replacement operation. No retry/rekey/clear.
+
+Added a narrow candidate HTTP facade and actor-checked read-only SQL lookup.
+Private worker status was deliberately NOT exposed directly to client traffic.
+The public facade only requests tombstone and reads authorized status; it never
+calls physical worker/Storage APIs. Backend physical erasure stays separate.
+No hosted endpoint or SQL is deployed, and no real object absence is claimed.
+
+Workspace / scope
+C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+feat/m3-completion-20261207 @ baa327057527ba9c3648e0a270e02e3f05b132f7.
+1284 old checkpoint inputs unchanged, including current Page/UI/provider/native/
+SDK/SQL and historical pins/reports/receipts/claims.15 NEW implementation/test
+files; no pre-existing source edit. No dependencies/tool upgrades. Existing
+uncommitted work retained; index empty. No reset/stash/stage/commit/push or
+original checkout edit. Recent UI and erasure receipt outputs/evidence verified.
+
+New source files
+lib/features/progress/application/progress_photo_deletion.dart
+lib/features/progress/data/progress_photo_delete_gateway.dart
+lib/features/progress/data/progress_photo_delete_http.dart
+lib/features/progress/data/progress_photo_delete_http_io.dart
+lib/features/progress/data/progress_photo_delete_http_unsupported.dart
+lib/features/progress/data/progress_photo_delete_runtime.dart
+lib/features/progress/data/sqlite_progress_photo_delete_journal.dart
+test/features/progress/progress_photo_delete_gateway_test.dart
+test/features/progress/progress_photo_delete_journal_test.dart
+test/features/progress/progress_photo_delete_runtime_test.dart
+supabase/proposals/progress_photo_erasure_client_lookup.sql
+supabase/proposals/progress_photo_erasure_client_http.mjs
+tools/progress_runtime/test_progress_photo_delete_http.mjs
+tools/progress_runtime/test_photo_delete_client_postgres.py
+tools/progress_runtime/photo_delete_loopback_fixture.mjs
+
+Storage / ownership contract
+Separate app-private noura_pending_progress_photo_deletions_v1.db,5 metadata
+columns only: backend,owner_id,photo_id,expected_version,command_id. FULL sync,
+PKbackend/owner, insert-first exclusive admission,5field CAS retirement and
+scope checks inside transactions. No image/token/session/capability/path/body;
+metadata not encrypted by this journal. No migration/access to other journals.
+Runtime fromSdk reads existing SDK currentSession via existing credential adapter,
+never signs in/refreshes/revokes. Closed gate precedes journal/ID/capture/HTTP.
+close invalidates/cancels/settles before DB close; caller SDK/source not disposed.
+
+Validation actually completed on fixed source
+- Focused Dart:50PASS/0FAIL/0SKIP (17 journal/flow,30 gateway/transport,3 runtime).
+  Includes real Dart HTTP -> candidate Node facade/ports -> SQLite close/reopen,
+  lost response, original key/version, owner switch, pending then completion,
+  single request, status-only recovery. Node completion is SYNTHETIC metadata;
+  no actual Storage/physical absence acceptance inferred.
+- Node complete media/photo suite:246PASS/0FAIL/0SKIP (26new facade tests).
+- Actual disposable local PostgreSQL17:53checks PASS.39 existing erasure tests
+  reused byte-identically plus14 client lookup checks: ACL/default-disabled
+  runtime, owner/session/JWT/profile/CAS/command, null status no creation, pending
+  not absent, proof-bound deleted, no logical journal changes, expiry AFTER
+  actual owner-lock wait. Single new cluster stopped and retained. Storage RAM.
+- Full Flutter:1610PASS/25SKIP/0FAIL, EXIT0, ONE complete run, no result stitching.
+- dart format --output=none --set-exit-if-changed .:332files/0changed, EXIT0.
+- flutter analyze --no-pub:0issues, EXIT0.
+- flutter build web --no-pub:EXIT0; existing CupertinoIcons warning. Current app
+  entry only; new SDK/runtime is unmounted, not proof of Android/native behavior.
+- git diff --check:EXIT0; existing LF/CRLF informational warnings retained.
+568 source/config inputs fixed through final validation; no cleanup edit after
+the full run. Exact commands/exits/logs/hashes in matching RESULTS and receipt.
+
+Failures kept separate
+Initial focused46PASS/2FAIL: expected async error matcher attached too late in
+one test; loopback fixture's DNS deny blocked literal127.0.0.1 listener. Fixed
+only new test/fixture, preserved logs. Second48PASS, added2 runtime tests, final
+focused50PASS. Analyzer8 brace-style infos in new tests fixed BEFORE final source
+freeze. No failed/canceled run relabeled PASS or old evidence reconstructed.
+
+Documentation
+New CONTRACT, author REVIEW, this REPORT, SOURCE_SNAPSHOT, RESULTS and receipt.
+STATUS/PLAN/DECISIONS and only M3 board note/evidence updated with raw backups.
+Manager's three scope documents and all other milestone board entries retained.
+This is an implementation-author review, NOT independent whole-feature review.
+
+Evidence
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-photo-delete-sdk-offline
+See PROGRESS_M3_PHOTO_DELETE_SDK_CONTRACT_20261210.txt for candidate wire/schema/
+actor/retention boundaries and CODEX_PROGRESS_M3_PHOTO_DELETE_SDK_REVIEW_20261210.txt.
+
+Not performed / limitations
+0DEV/Auth/hosted SQL/Storage bucket/object mutation/key entry/device/ADB calls.
+No TTL/clock/token privilege change, no native install/run/APK build, no gate open.
+No UI/provider/route mounting of deletion runtime; no existing UI source changed.
+Only offline synthetic data used. Private worker/provider-contract/hosting/rate
+enforcement and newly reviewed deployment remain prerequisites. Client cannot
+request physical DELETE or release quota. Server retention>=30days/24h target
+remain existing requirements, not proven SLA. No backups/downloaded-copy erasure.
+Crash AFTER journal commit but BEFORE request may leave status NULL indefinitely;
+there is no automatic replay/clear escape. Explicit reviewed disposition remains
+needed. One account's unresolved delete blocks more deletions for that account.
+
+Next bounded product work: bind typed deletion/pending to app controller/private
+image invalidation, then hand UI task to Antigravity via owner; review/mount earlier
+confirmation UI. Real host/deployment and Android concrete-APK persistence,
+comparison/A-B-anon/TTL/delete checks require their own authorized execution.
+M3/AC-P/S NOT ACCEPTED. Target10/12 remains HIGH RISK; app deadline15/12 unchanged.

@@ -1,0 +1,64 @@
+NOURA M3 — SEPARATE TWO-PHASE LAUNCHER v01 — OFFLINE CONTRACT — 08/12/2026
+AUTHORITY: integration/tests/self-review OFFLINE only. No real-key input, DEV/Auth,
+SQLapply, hosted Storage, fixture write, native, clock/TTL or runtime gate enable.
+Historical761source/doc pins and46D1v04runtime files/owner permit remain immutable.
+M3 PARTIAL. Original D1v04 REQUEST failure cause remains UNKNOWN.
+
+CONCRETE INTEGRATION, ALWAYS SYNTHETIC
+Separate launcher starts an actual owned Windows child with spawn; authenticated
+AF_PIPE, kernel GetNamedPipeClient/ServerProcessId and held parent process handle.
+Random input/controller/channel capabilities cross spawn in RAM, never provider
+keys. Provider keys are fixed synthetic fixtures constructed only in child. No
+getpass/real-key reader, env/argv/file/key IPC collection or live CLI surface exists.
+Default/--check is source-only. Production activation requires a separate reviewed
+version/manifest; cannot turn this offline launcher live by flags or metadata.
+HTTP is simulated or explicit numeric127.0.0.1/::1 test origin with frozen synthetic
+key check before every test socket. GET-only allowlist3PRE reads; no Auth/SQL/
+bucket creation/objects/redirect/retry paths. Hosted endpoint always denied.
+
+SEQUENCE / GATES
+Input-only synthetic scope is written exclusively/fsynced under a verified owned
+SYNTHETIC temp directory. Its UUID/package/source/target/absolute deadline is bound
+to all later messages. Opening child/collecting synthetic keys creates no execution
+permit, claim or PRE. READY is local header serializability, never provider proof.
+Controller verifies HMAC, new nonce, kernel PID and exact READY metadata; only then
+write separate exclusive SYNTHETIC permit+claim bound to that READY. Child verifies
+actual file digests/schema/context/times independently before model BIND. An opaque
+hash/HMAC message cannot replace missing/tampered files. Separate controller seal
+is required for BIND/PRE; input status seal alone cannot admit execution.
+Only after BIND can controller record a signed SYNTHETIC IPC precondition proof.
+This is NOT D1 namespace/config/catalog/SQL/RLS audit evidence. No provider data is
+read. Child checks this proof/permit/claim/input hashes, freshness and source pins
+again before same-process key handoff; frozen transport is instantiated with fixed
+synthetic keys, local origin only. Keys never leave child or enter records.
+Response HMAC binds control request SHA (sequence+fresh nonce), worker PID, slot,
+package/input/run/binding, execution hashes and PREhash. Parent validates frozen
+outcome/provenance and exact context before writing SYNTHETIC outcome. Late results
+after expiry/tampering rejected. Simulation is never relabeled as FIXED_TLS.
+
+TIME / LIFECYCLE
+Existing backend PREmax5min and executable owner permit max30min unchanged.
+Model input max60min / READYmax30sec remain PROPOSED, NOT LIVE APPROVED. Spawn,
+status, READY and BIND never renew input absolute deadline; execution expiry is
+bounded by input expiry and issued+30min.31min wait BEFORE synthetic collection
+still permits fresh READY/permit/PRE, with <29min execution remaining.
+Single submission, strict control sequence/nonces, no retry/restart/claim reuse.
+At most256control messages; nonce reuse rejected even with next sequence. FINISH
+is claim-bound and consumes the worker once; cancel/EOF cannot rebind it. Held
+parent handle uses process-signaled state, not ambiguous exitcode259/STILL_ACTIVE.
+Input/permit expiry and parent death cause actual owned child process exit;
+EOF/controller close/failure clears reference copies and closes child, with bounded
+owned-process termination fallback. No external process is killed. Python clear is
+not immutable RAM zeroization proof. Fake clock offset only in this synthetic
+launcher; no OS time change. Unexpected failure consumes action/ends worker.
+Metadata fixtures are deliberately temporary, not real claims/results. Historical
+D1v04 root is never opened for writing or cleaned. Exact temp root is checked before
+recursive fixture cleanup. No actual live permit/claim or approval created.
+
+REVIEW BOUNDARY
+Windows process/IPC/expiry/orphan and numeric-loopback tests are concrete local
+integration proof. Synthetic preflight does not satisfy any D1business admission,
+owner authorization, production TLS, deployed SQL/RLS/Storage/native acceptance.
+Future real-key terminal entrypoint, real input-only authorization and D1 execution
+broker/recorder adapter with actual20slot preflight/postflight remain a separate
+versioned integration/manifest before owner approval. Do not reuse v04 root/permit.

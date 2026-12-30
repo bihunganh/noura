@@ -26,9 +26,9 @@ class NouraEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = switch (tone) {
-      NouraFeedbackTone.neutral => AppColors.primary,
-      NouraFeedbackTone.information => AppColors.information,
-      NouraFeedbackTone.error => AppColors.error,
+      NouraFeedbackTone.neutral => AppColors.of(context).primary,
+      NouraFeedbackTone.information => AppColors.of(context).information,
+      NouraFeedbackTone.error => AppColors.of(context).error,
     };
     return Center(
       child: ConstrainedBox(

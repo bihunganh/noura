@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "status": "CLOSURE_ASSESSMENT_NON_AUTHOR_REVIEW_PENDING",
+  "acceptance_granted": false,
+  "criteria": [
+    {
+      "id": "AC-W1.core",
+      "requirement": "Core2bài/working-warmup/lưu và mở lại",
+      "documents": [
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.receipt.json"
+      ],
+      "tests_or_source": [
+        "integration_test/workout_dev_native_test.dart",
+        "test/features/workout/workout_session_editor_panel_test.dart"
+      ],
+      "evidence_summary": "v1=5working/2265.00; cold reopen v3=4/2150.00",
+      "evidence_level": "NATIVE_EVIDENCE_SUPPORTED_PENDING_FINAL_REVIEW",
+      "remaining_limit": "D3 được đo ở4007harness; product4008 khác binary; không fresh rerun trong ma trận",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "AC-W1.validation",
+      "requirement": "Kg/reps/draft partial/complete invalid",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_set_input_test.dart",
+        "test/features/workout/workout_domain_test.dart",
+        "test/supabase/run_workout_writer_postgres.py"
+      ],
+      "evidence_summary": "Fractional reps/hard cap rejected D2; blank complete rejected/draft reopen native",
+      "evidence_level": "MULTILAYER_EVIDENCE_SUPPORTED",
+      "remaining_limit": "Không mọi validation combo được nhập tay trên native",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "AC-W1.warnings",
+      "requirement": "Preview/server warnings/explicit confirm/cancel",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_review_warning_dialog_test.dart",
+        "test/features/workout/workout_server_preview_test.dart"
+      ],
+      "evidence_summary": "300.01kg/31reps review; cancel0business parent; exact receipt cleanup",
+      "evidence_level": "MULTILAYER_EVIDENCE_SUPPORTED",
+      "remaining_limit": "Threshold aggregate caps cólocal/SQL; không đủ mọi tổ hợp native",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "AC-W2.history",
+      "requirement": "Lọc owner/date/ID, không cắt snapshot",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_history_controller_test.dart",
+        "test/features/workout/supabase_workout_read_gateway_test.dart"
+      ],
+      "evidence_summary": "Bench filter giữ2bài snapshot;3working/1865; B không thấy A",
+      "evidence_level": "MULTILAYER_EVIDENCE_SUPPORTED",
+      "remaining_limit": "Date boundary matrix chủ yếu local/SQL; D2/D3 datescope có giới hạn",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "AC-W2.pr",
+      "requirement": "PRload-then-reps, stable IDs/basis/side/mode",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_domain_test.dart"
+      ],
+      "evidence_summary": "D2 benchPR85x5; D3 bodyweightPR20; left/right2PR/550.00",
+      "evidence_level": "MULTILAYER_EVIDENCE_SUPPORTED",
+      "remaining_limit": "Rename/equal-label-different-ID fixture local; không đổi catalog dev để giả runtime",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "AC-W3.math",
+      "requirement": "Working count/volume bỏ warmup; edit/delete recompute",
+      "documents": [
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_domain_test.dart",
+        "test/features/workout/workout_history_controller_test.dart"
+      ],
+      "evidence_summary": "2265.00→2350.00→2150.00;4working cuối; receipts bất biến",
+      "evidence_level": "NATIVE_EVIDENCE_SUPPORTED_PENDING_FINAL_REVIEW",
+      "remaining_limit": "Delete là xóa1set, không có API xóa toàn buổi trong scope M2 đã công bố",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "Q5.bounds",
+      "requirement": "365day/retained-date/caps/warning thresholds",
+      "documents": [
+        "docs/m2/WORKOUT_WRITER_RE_REVIEW_20261204.txt"
+      ],
+      "tests_or_source": [
+        "test/features/workout/workout_domain_test.dart",
+        "test/features/workout/workout_calendar_resolver_test.dart",
+        "test/supabase/run_workout_writer_postgres.py"
+      ],
+      "evidence_summary": "inclusive365/50entries/500sets/100perexercise; strictwarning boundaries",
+      "evidence_level": "LOCAL_SQL_SUPPORTED_NATIVE_MATRIX_INCOMPLETE",
+      "remaining_limit": "Không suy local syntheticPG17.12 thành mọi runtime/Auth case remote17.11",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "AC-S1.workout",
+      "requirement": "Real A/B/anon, directDML denied, replay/version",
+      "documents": [
+        "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt",
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "test/runtime/workout_dev_d2_test.dart"
+      ],
+      "evidence_summary": "D2 signedJWT55assertions; anon13deny separate; B native positive writes",
+      "evidence_level": "BOUNDED_RUNTIME_EVIDENCE_SUPPORTED",
+      "remaining_limit": "Configured Auth timebox/inactivity/single-session chưa đo; không sửa Auth settings",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "AC-S2.pending",
+      "requirement": "Durable SQLite, A-B-A/coldboot/receipt-before-clear",
+      "documents": [
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt"
+      ],
+      "tests_or_source": [
+        "integration_test/workout_dev_native_test.dart",
+        "test/features/workout/sqlite_workout_command_store_test.dart"
+      ],
+      "evidence_summary": "Discarded real success leaves pending; samekey replayv4 afterexpiry clears exact receipt",
+      "evidence_level": "BOUNDED_NATIVE_EVIDENCE_SUPPORTED",
+      "remaining_limit": "Fault injection không phải outage radio; expired unapplied/legacy-v1 matrix chưa đo",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "AC-S2.bridge",
+      "requirement": "Không persist confirmation trong journal",
+      "documents": [
+        "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt",
+        "docs/m2/WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt",
+        "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.txt"
+      ],
+      "tests_or_source": [
+        "tools/workout_runtime/native_bridge.py",
+        "tools/workout_runtime/test_native_bridge.py"
+      ],
+      "evidence_summary": "Forbidden keys all3routes/all depth400, oldbytes unchanged;11PythonPASS",
+      "evidence_level": "SOURCE_BOUND_RE_REVIEW_PASSED",
+      "remaining_limit": "Reviewer relationship disclosed; key filter is not arbitrary-value DLP. No native rerun required for this key guard.",
+      "assessment": "SUPPORTED_AT_DECLARED_LAYERS_PENDING_FINAL_NON_AUTHOR_REVIEW"
+    },
+    {
+      "id": "AC-E1.preservation",
+      "requirement": "Package isolation/provenance và bảo toàn môi trường",
+      "documents": [
+        "docs/m2/WORKOUT_D3_NATIVE_20261205.txt",
+        "docs/m2/WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt"
+      ],
+      "tests_or_source": [
+        "android/app/build.gradle.kts",
+        "tools/workout_runtime/install_isolated_apk.ps1"
+      ],
+      "evidence_summary": "Checkpoint/binary4003 recovery supported; actualfallback uninstall recorded",
+      "evidence_level": "INCIDENT_RECOVERY_LIMITATION_UNRESOLVED",
+      "remaining_limit": "Private-byte parity remains unproved. See delegated G2 disposition; no retrospective preservation PASS.",
+      "assessment": "DISPOSED_HISTORICAL_EXCEPTION_UNDER_OWNER_DELEGATION"
+    }
+  ],
+  "new_evidence": [
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_20261206.txt",
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_20261206.txt",
+    "docs/m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.txt"
+  ],
+  "local_writer_fresh": {
+    "passed": 133,
+    "remote": false,
+    "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m2-closure\\writer\\cluster-155faf355b5f426aa5b1c391321654d5\\result.json"
+  },
+  "coverage_classification": [
+    {
+      "case": "equal label/different ID and rename",
+      "owning_core": "AC-W2",
+      "proof": "domain regression + ID-based server/read contract, D2 ID filtering",
+      "missing": "new mutable catalog rename on remote/native",
+      "interpretation": "No new catalog edit needed for deterministic core test; no claim remote rename performed"
+    },
+    {
+      "case": "caps/date/warning edge combinations",
+      "owning_core": "AC-W1/W3/Q5",
+      "proof": "fresh133SQL, domain/widget checks, selected real D2/D3 boundaries",
+      "missing": "all combinatorial native permutations",
+      "interpretation": "Keep exact test layers; no all-native claim"
+    },
+    {
+      "case": "unapplied expired preview",
+      "owning_core": "stale confirmation",
+      "proof": "fresh SQL expired challenge no receipt rejected",
+      "missing": "native device equivalent",
+      "interpretation": "No expired-unapplied native PASS claimed"
+    },
+    {
+      "case": "legacy receipt reconciliation",
+      "owning_core": "pending safety",
+      "proof": "local controller/SQLite tests + SQL legacy read-only lookup",
+      "missing": "legacy-v1 device fixture",
+      "interpretation": "No automatic legacy resend; no new legacy production support claim"
+    },
+    {
+      "case": "real radio outage/malformed response",
+      "owning_core": "idempotency/pending",
+      "proof": "local malformed matrices + historical real-commit/discarded-response native receipt replay",
+      "missing": "true radio-outage comprehensive native matrix",
+      "interpretation": "Fault injection is disclosed; not reclassified as radio test"
+    },
+    {
+      "case": "configured Auth timebox/inactivity/single-session",
+      "owning_core": "deployment/Auth configuration verification",
+      "proof": "signedJWT A/B/anon and revocation historical; local active session/deadline tests",
+      "missing": "live policy-specific Auth configuration probes",
+      "interpretation": "No Auth settings change or full Auth configuration acceptance; owner scope acceptance must retain limitation"
+    },
+    {
+      "case": "reference visual fidelity",
+      "owning_core": "visual quality",
+      "proof": "UI responsive/accessibility tests",
+      "missing": "Workout reference image set",
+      "interpretation": "No pixel-match acceptance claim"
+    }
+  ],
+  "no_mandatory_behavior_waived": true,
+  "final_scope_acceptance_still_required": true
+}

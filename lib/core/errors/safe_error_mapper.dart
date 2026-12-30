@@ -8,13 +8,12 @@ enum AuthErrorOperation { general, signUp }
 
 abstract final class SafeErrorMapper {
   static const connectionMessage =
-      'We could not connect. Check your connection and try again.';
-  static const serverMessage =
-      "We couldn't complete your request right now. Please try again later.";
+      'Không thể kết nối. Hãy kiểm tra mạng và thử lại.';
+  static const serverMessage = 'Chưa thể xử lý yêu cầu. Vui lòng thử lại sau.';
   static const signUpServerMessage =
-      "We couldn't create your account right now. Please try again later.";
+      'Chưa thể tạo tài khoản. Vui lòng thử lại sau.';
   static const signInTimeoutMessage =
-      'Sign in timed out. Check your connection and try again.';
+      'Đăng nhập quá thời gian chờ. Hãy kiểm tra mạng và thử lại.';
 
   static AuthFailure auth(
     Object error, {
@@ -40,14 +39,14 @@ abstract final class SafeErrorMapper {
       if (code == 'email_not_confirmed' ||
           lower.contains('email not confirmed')) {
         return const AuthFailure(
-          'Confirm your email before signing in.',
+          'Hãy xác nhận email trước khi đăng nhập.',
           emailUnconfirmed: true,
         );
       }
       if (code == 'invalid_credentials' ||
           lower.contains('invalid login') ||
           lower.contains('invalid credentials')) {
-        return const AuthFailure('Email or password is incorrect.');
+        return const AuthFailure('Email hoặc mật khẩu không đúng.');
       }
       if (code == 'otp_expired' ||
           code == 'flow_state_expired' ||
@@ -55,7 +54,7 @@ abstract final class SafeErrorMapper {
           lower.contains('expired') ||
           lower.contains('invalid') && lower.contains('token')) {
         return const AuthFailure(
-          'That code is invalid or expired. Request a new code.',
+          'Mã không hợp lệ hoặc đã hết hạn. Hãy yêu cầu mã mới.',
         );
       }
       if (statusCode == 429 ||
@@ -65,17 +64,17 @@ abstract final class SafeErrorMapper {
           lower.contains('rate') ||
           lower.contains('too many')) {
         return const AuthFailure(
-          'Too many attempts. Please wait and try again.',
+          'Bạn đã thử quá nhiều lần. Vui lòng đợi rồi thử lại.',
         );
       }
       if (error is AuthWeakPasswordException || code == 'weak_password') {
-        return const AuthFailure('Choose a stronger password and try again.');
+        return const AuthFailure('Hãy chọn mật khẩu mạnh hơn rồi thử lại.');
       }
       if (code == 'user_already_exists' ||
           code == 'email_exists' ||
           code == 'identity_already_exists') {
         return const AuthFailure(
-          "We couldn't create your account. Check your details and try again.",
+          'Không tạo được tài khoản. Hãy kiểm tra thông tin và thử lại.',
         );
       }
     }
@@ -90,5 +89,5 @@ abstract final class SafeErrorMapper {
       );
 
   static String persistence(Object error) =>
-      'Your account is confirmed, but your plan could not be saved. Please retry.';
+      'Tài khoản đã được xác nhận nhưng chưa lưu được kế hoạch. Hãy thử lại.';
 }

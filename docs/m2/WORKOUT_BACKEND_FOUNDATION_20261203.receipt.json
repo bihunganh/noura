@@ -1,0 +1,209 @@
+{
+  "status": "PASS_LOCAL_CHECKS_AND_REMOTE_METADATA_ONLY",
+  "recorded_at": "2026-12-02T17:55:30.998152+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 1.97,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 5.34,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 40.95,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 58.8,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "test_count": 538,
+  "new_static_sql_tests": 7,
+  "sql_parse": {
+    "parser": "pglast",
+    "version": "v8.9",
+    "postgres_parser_version": [
+      18,
+      6
+    ],
+    "checks": [
+      {
+        "path": "supabase/proposals/20261202000100_workout_foundation.sql",
+        "status": "PARSE_PASS",
+        "statements": 36,
+        "statement_types": [
+          "TransactionStmt",
+          "VariableSetStmt",
+          "VariableSetStmt",
+          "DoStmt",
+          "CreateSchemaStmt",
+          "GrantStmt",
+          "CreateStmt",
+          "CreateStmt",
+          "CreateStmt",
+          "IndexStmt",
+          "CreateStmt",
+          "IndexStmt",
+          "CreateStmt",
+          "IndexStmt",
+          "CreateStmt",
+          "CreateStmt",
+          "AlterTableStmt",
+          "AlterTableStmt",
+          "AlterTableStmt",
+          "AlterTableStmt",
+          "AlterTableStmt",
+          "AlterTableStmt",
+          "AlterTableStmt",
+          "GrantStmt",
+          "GrantStmt",
+          "GrantStmt",
+          "GrantStmt",
+          "GrantStmt",
+          "GrantStmt",
+          "GrantStmt",
+          "CreatePolicyStmt",
+          "CreatePolicyStmt",
+          "CreatePolicyStmt",
+          "CreatePolicyStmt",
+          "CreatePolicyStmt",
+          "TransactionStmt"
+        ]
+      },
+      {
+        "path": "supabase/proposals/workout_preflight.READONLY.sql",
+        "status": "PARSE_PASS",
+        "statements": 13,
+        "statement_types": [
+          "TransactionStmt",
+          "VariableSetStmt",
+          "SelectStmt",
+          "SelectStmt",
+          "SelectStmt",
+          "SelectStmt",
+          "SelectStmt",
+          "SelectStmt",
+          "SelectStmt",
+          "SelectStmt",
+          "SelectStmt",
+          "SelectStmt",
+          "TransactionStmt"
+        ]
+      },
+      {
+        "query": 1,
+        "status": "PARSE_SINGLE_SELECT_PASS"
+      },
+      {
+        "query": 2,
+        "status": "PARSE_SINGLE_SELECT_PASS"
+      },
+      {
+        "path": "foundation DO guard",
+        "status": "PLPGSQL_PARSE_PASS",
+        "functions": 1
+      }
+    ],
+    "limits": [
+      "No PostgreSQL execution, name/type resolution, privileges or runtime RLS proof.",
+      "Parser version differs from remote PostgreSQL 17.11; matching-version runtime test remains required."
+    ]
+  },
+  "source_sha256": {
+    "supabase/proposals/20261202000100_workout_foundation.sql": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+    "supabase/proposals/workout_preflight.READONLY.sql": "ac9e365cee498ff696b74f6616e98ed8bc9f06697223cac7ebe3bdb7c6345589",
+    "test/supabase/workout_foundation_proposal_test.dart": "108cfca94dcae3c0f0490f4382fc8d59b2e47f1e37fc55f7c9758138513f0900",
+    "docs/m2/WORKOUT_BACKEND_FOUNDATION_20261203.txt": "772ce4baccf0823371ccbd810d2ce92e105ca21a0766aa7094906500444359ca",
+    "docs/m2/WORKOUT_REMOTE_PREFLIGHT_20261203.receipt.json": "4a61e425c524665d389b7ebe6e25f031291b5999fef50eaa7994aebfbae6c3c0",
+    "docs/STATUS.md": "d0f558ac48a7db378606e557a9ecf8c945d4b891920cb037882d04e61cafc434",
+    "docs/DECISIONS.md": "00f29d1baec5622c6f2e15c7b58256b2cc0451d9380a36787882c87549c98be2"
+  },
+  "prior_workout_source_files_unchanged": 20,
+  "prior_workout_source_sha256": {
+    "lib/features/workout/application/workout_catalog_option.dart": "d33226bd1f15f8d7116a4db3470393c55de1c3fe1b8e3ec1bdef0fef300ecce1",
+    "lib/features/workout/application/workout_server_preview.dart": "e5d209eb9b8703457a68321d4b3d57672b0695a7a74f6bc1e848889772e225ae",
+    "lib/features/workout/application/workout_session_controller.dart": "e1555a8c35cff99d948db1a552f021b3b701a5f65222dc29207213ae44f380b5",
+    "lib/features/workout/application/workout_session_draft.dart": "3f2b62a081fca6a5280035549048bf07fce0456f941a11ff31cc29a80bdafd2a",
+    "lib/features/workout/application/workout_set_input.dart": "0bc7f08bd1b1cff7506ecd40c0f60dde9c3010c4d4758921bd8611331fa53b02",
+    "lib/features/workout/data/sqlite_workout_command_store.dart": "7fee0397c3c7aefc0c7c3de8ecc74dac1a84b285335b3eee65634198d5104139",
+    "lib/features/workout/data/workout_pending_codec.dart": "fa9eca540a2a1bbc220e7b8294dfb27610ce668da2e883ebf88f18418e53d725",
+    "lib/features/workout/domain/workout.dart": "4470881ea020b14b0c138dd06e3ae51849e131a380bea693d46477aecca01fd8",
+    "lib/features/workout/domain/workout_summary.dart": "f013b559ebb9e5187a210921e733864ee2cfcafe933504edd82066f2e3446352",
+    "lib/features/workout/presentation/widgets/workout_exercise_card.dart": "43c34233ac21cd615b6b88f7e748eea3fcad668ee11ef234b4e0f48590fa7794",
+    "lib/features/workout/presentation/widgets/workout_review_warning_dialog.dart": "16ae8667c327043faa482fe08a137f2aff8c90cf3174506260f364b0f6a0f64b",
+    "lib/features/workout/presentation/widgets/workout_set_row.dart": "d3c4b6c32432e2dde880034b0b66fa2ed7fe9e0e015f580dccb2e9e59accfec9",
+    "test/features/workout/sqlite_workout_command_store_test.dart": "2b8ec85468edc5434653ad840c97fbe81996d422852348418f0bc8455495105c",
+    "test/features/workout/workout_domain_test.dart": "66b3b57428c52e1e798ae5e2fef0a7a42f789b539c537a37b42b78ec0b0f77e4",
+    "test/features/workout/workout_exercise_card_test.dart": "bfd90a990c173c6bd91a399cb8fa9f908efa9b189ce65df467e95ff4cd5114ed",
+    "test/features/workout/workout_review_warning_dialog_test.dart": "5c65e1e03bf790e0c8bd7260207c29aa5145353c3d63d458dd5c8b4a73127f06",
+    "test/features/workout/workout_server_preview_test.dart": "a76fd56d1225c68030f5671b403fc03a2ee0f5e19f7fb4e47c0f80e8fcca3c50",
+    "test/features/workout/workout_session_controller_test.dart": "1cd1060e8142cda154316db95ca08a8f380c0bdd1865cc375dac2a98ae8daf2b",
+    "test/features/workout/workout_set_input_test.dart": "2b41a3a655f2bf37d95a715bf634e5235065fb6f1f8d2f39d3c8f90e52aeba7f",
+    "test/features/workout/workout_set_row_test.dart": "6cbffbadf3ef8ec9066fd09940999aa54ef41cdacaa1a354a48f87972e79e5bb"
+  },
+  "guards": {
+    "original_files_checked": 398,
+    "original_changed": [],
+    "original_status_matches": true,
+    "original_index_semantic_matches": true,
+    "original_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "original_branch": "feat/ai-workflow-v2",
+    "clone_baseline_changed": [
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "prior_workout_source_changed": [],
+    "clone_staged_paths": [],
+    "diff_check_exit_code": 0,
+    "clone_index_semantic_matches_precheck": true
+  },
+  "guard_rechecked_after_validation": true,
+  "logs_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261202-m2-backend-foundation",
+  "log_sha256": {
+    "analyze.log": "febd54c4ea55dc8aeded85462e1d5bd1441b715a84a4dfc0a22a2533fbd62f90",
+    "format.log": "fe023b925b3481149f14554251ceb5794c045fec97107990e16a62d4d8185f74",
+    "tests.log": "bf50e0e60188967343b859549087543cce55deac26853749cd08126ef2ef5458",
+    "web-build.log": "43239ab9fe5d971c109d0915f9424f49f5b6734654321a4e0dc7abe185869621"
+  },
+  "remote_preflight_receipt": "docs/m2/WORKOUT_REMOTE_PREFLIGHT_20261203.receipt.json",
+  "proposal_sql_executed": false,
+  "backend_applied": false,
+  "catalog_seeded": false,
+  "rpc_implemented": false,
+  "postgres_runtime_verified": false,
+  "real_jwt_rls_verified": false,
+  "native_verified": false,
+  "m2_runtime_acceptance": false,
+  "independent_review": "NOT_RUN",
+  "git_stage_commit_push_pr": false,
+  "next_gate": "Disposable PostgreSQL 17 runtime validation and independent review, then exact-hash dev apply approval; no apply authorized by this receipt"
+}

@@ -1,0 +1,183 @@
+NOURA M3 — ANTIGRAVITY REPORT: STANDALONE LOCAL PROGRESS PANEL
+Date: 2026-12-06 (Asia/Saigon)
+Status: HANDOFF_FOR_CODEX_REVIEW (NOT INTEGRATED, NOT ACCEPTED)
+
+1. Scope and Ownership Disclosure
+- Workspace: C:/dev/noura-m2-workout-20261202-151651-verified
+- Branch: feat/ai-workflow-v2
+- HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7 (with documented M3 dirty delta intact)
+- Source pins verified before editing and re-verified after completion:
+  15/15 files in docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json MATCH exact SHA-256 (0 mismatches).
+- C:/dev/noura was not accessed or mutated.
+- No stash/reset/checkout/commit/push/package upgrade/device/Android tooling operations performed.
+- No subagents or review dispatches spawned.
+- Scope limitation (explicit):
+  THIS DELIVERABLE IS A STANDALONE LOCAL PANEL ONLY.
+  There is NO app routing, NO provider/shell wiring, NO persistence, NO real Supabase/Auth/DB/Storage/media operations, NO fake production persistence, and NO native proof.
+  M3 and AC-P1..P3 / AC-S1..S3 remain NOT accepted.
+  Codex will rerun relevant checks and review source/hashes before any integration.
+
+2. Exact Editable Allowlist & File Inventory (4 new files only; 0 edits outside allowlist)
+1) lib/features/progress/presentation/widgets/progress_local_panel.dart
+   - SHA-256: 694a74b7eccb687822e0dc5c78c4ac06ec0cf2b1aabbdabe63763daf1647f374
+   - Size: 79,058 bytes (2,237 lines)
+2) test/features/progress/progress_local_panel_test.dart
+   - SHA-256: 3731ace43e5edcdda6e8c38aeafc869ad592ad9c946eef3fffdf11f30ae1e0fa
+   - Size: 59,440 bytes (1,676 lines)
+3) docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.txt (this report; SHA-256 recorded in receipt JSON)
+4) docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.receipt.json (machine-readable receipt; self-excluded from hash map)
+
+Diff summary:
+- Only the 4 allowlisted new files were created.
+- 0 modifications to domain/application/data, route/provider/shell, theme, shared widgets, assets, dependencies, SQL, gateway, fixtures, or business docs (docs/STATUS.md, docs/PLAN.md, docs/DECISIONS.md, etc. untouched).
+- `git diff --check` exited with code 0.
+
+3. Implementation Summary
+- Implemented `class ProgressLocalPanel extends StatefulWidget` with constructor:
+  `const ProgressLocalPanel({required this.controller, super.key});`
+- Consumes only public API from `features/progress/application/progress_controller.dart`, `features/progress/domain/progress.dart`, and existing core theme/shared widgets (`AppColors`, `AppSpacing`, `AppRadii`, `AppSizes`, `NouraPrimaryButton`, `NouraOutlinedButton`, `NouraSurface`, `NouraInlineMessage`, `NouraEmptyState`).
+- Lifecycle & ownership:
+  - Caller owns `ProgressController`; widget attaches listener in `initState`, detaches/reattaches cleanly on `didUpdateWidget` controller replacement, detaches on `dispose`, and never disposes caller controller.
+  - Never calls `bind`, `load`, or mutates controller in `initState`/`build`.
+  - Every UI callback captures `(observedController, renderedState, renderedTick)` and verifies `_isRendered(...)` before mutating state or invoking controller.
+  - Overlapping async `reload()` / `selectPhase()` calls are suppressed via `_isBusy` + monotonic `_asyncOpToken`, and busy state resets safely on controller replacement or unmount.
+  - All local `TextEditingController`s and edit/restore/photo selections reset immediately on controller replacement, snapshot replacement (`!identical(_trackedSnapshot, state.snapshot)`), or transition into `locked`/`loading`/`unavailable`, while preserving current-account input on `invalid`/`conflict`.
+- Closed write gate & domain boundary:
+  - Always displays `state.writeGateLabel` verbatim across all phases (`writeGateKey`).
+  - `state.canCommit` remains `false`; no Confirm/Save button, no warning acknowledgement/server confirmation, and no fake pending/saving state invented.
+  - Never parses dates/numbers, never calculates deltas/overlap/summary/warnings, never generates UUIDs/tokens, never infers missing=0, never inspects SDK user, and never downloads or renders body images (`Image` widgets absent).
+- View phases & intentions:
+  - `locked`: Vietnamese sign-in-required notice, no prior records or forms exposed.
+  - `unavailable`: displays `state.message` verbatim, no sample data or forms exposed.
+  - `loading`: `CircularProgressIndicator`, no prior account snapshot exposed.
+  - `failed`: displays sanitized `state.message` verbatim + explicit `reload()` action with double-tap suppression.
+  - `empty`: displays no-data notice + closed-save notice; exposes preparation forms ONLY when `state.canPrepare` is true (read-only notice and no forms when missing calendar).
+  - `ready`: displays live phase list (with `selectPhase`, inline edit bound to selected row ID/version, and delete preview), live daily metrics list (excluding tombstones from visible live rows; edit/delete inspect `snapshot.metricOn(selectedRow.date)` and use row version), separate tombstone restore section (`ProgressMetricOperation.restore` with `tombstone.version`, never blind create), compare two date text fields (`compareDateText`, displaying `weightLabel`/`waistLabel` verbatim), photo metadata list with explicit first/second selection (`compareDates` passing selected rows' typed dates and IDs; `state.photoLabel` metadata-only), and inline create/edit/restore forms.
+  - Read-only (`!state.canPrepare` in `ready`): shows history and comparison/photo metadata, disables all local preparation controls, shows read-only notice and explicit reload.
+  - `invalid`/`conflict`: displays `state.message` verbatim, preserves useful current-account input, no automatic retry/reload/merge; `conflict` adds explicit reload action (`conflictReloadButtonKey`).
+  - `preview`: displays `preview.title`, `preview.summary`, `preview.warningLabels` verbatim, closed-save disclosure, and `cancelPreview()`.
+  - Form field intent: new optional blanks send `ProgressFieldInput.unchanged()` (resolves null); edit blanks send `ProgressFieldInput.unchanged()` (keeps existing value, never silently clears); explicit per-metric clear toggles (`metricEditClearWeightKey`, `metricEditClearWaistKey`) send `ProgressFieldInput.clear()`; helper hints instruct decimal point with up to 2 decimal places; Create and Edit are separate controls so free-text dates are never parsed by the widget.
+- Visual / accessibility / layout:
+  - Vietnamese labels throughout; no shared theme/widget edits; no visual-fidelity claim against reference boards.
+  - Responsive scrolling at 320px and 390px widths, textScale 1.0 and 1.8, keyboard insets (`MediaQuery.viewInsetsOf(context).bottom`), touch targets >= 48px, keyboard focus support, and real `SemanticsAction.tap` on buttons and toggles.
+
+4. Documented Stable Widget Keys (`ProgressLocalPanel.*`)
+- State / root:
+  - `lockedKey`: Key('progress-local-locked')
+  - `unavailableKey`: Key('progress-local-unavailable')
+  - `loadingKey`: Key('progress-local-loading')
+  - `errorKey`: Key('progress-local-error')
+  - `emptyKey`: Key('progress-local-empty')
+  - `contentKey`: Key('progress-local-content')
+- Notices & reload:
+  - `writeGateKey`: Key('progress-local-write-gate')
+  - `readOnlyNoticeKey`: Key('progress-local-read-only-notice')
+  - `controllerMessageKey`: Key('progress-local-message')
+  - `reloadButtonKey`: Key('progress-local-reload')
+  - `conflictReloadButtonKey`: Key('progress-local-conflict-reload')
+- Local preview:
+  - `previewSectionKey`: Key('progress-local-preview')
+  - `previewTitleKey`: Key('progress-local-preview-title')
+  - `previewSummaryKey`: Key('progress-local-preview-summary')
+  - `previewWarningsKey`: Key('progress-local-preview-warnings')
+  - `cancelPreviewButtonKey`: Key('progress-local-cancel-preview')
+- Phases & phase forms:
+  - `phaseSectionKey`: Key('progress-local-phases')
+  - `phaseRowKey(id)`: ValueKey<String>('progress-phase-row:$id')
+  - `phaseSelectButtonKey(id)`: ValueKey<String>('progress-phase-select:$id')
+  - `phaseEditButtonKey(id)`: ValueKey<String>('progress-phase-edit:$id')
+  - `phaseDeleteButtonKey(id)`: ValueKey<String>('progress-phase-delete:$id')
+  - `phaseCreateFormKey`: Key('progress-local-phase-create-form')
+  - `phaseCreateStartFieldKey`: Key('progress-local-phase-create-start')
+  - `phaseCreateEndFieldKey`: Key('progress-local-phase-create-end')
+  - `phaseCreateNameFieldKey`: Key('progress-local-phase-create-name')
+  - `phaseCreateObjectiveFieldKey`: Key('progress-local-phase-create-objective')
+  - `phaseCreateNoteFieldKey`: Key('progress-local-phase-create-note')
+  - `phaseCreateSubmitKey`: Key('progress-local-phase-create-submit')
+  - `phaseEditFormKey`: Key('progress-local-phase-edit-form')
+  - `phaseEditStartFieldKey`: Key('progress-local-phase-edit-start')
+  - `phaseEditEndFieldKey`: Key('progress-local-phase-edit-end')
+  - `phaseEditNameFieldKey`: Key('progress-local-phase-edit-name')
+  - `phaseEditObjectiveFieldKey`: Key('progress-local-phase-edit-objective')
+  - `phaseEditNoteFieldKey`: Key('progress-local-phase-edit-note')
+  - `phaseEditSubmitKey`: Key('progress-local-phase-edit-submit')
+  - `phaseEditCancelKey`: Key('progress-local-phase-edit-cancel')
+- Daily metrics, tombstones & metric forms:
+  - `metricSectionKey`: Key('progress-local-metrics')
+  - `metricRowKey(id)`: ValueKey<String>('progress-metric-row:$id')
+  - `metricEditButtonKey(id)`: ValueKey<String>('progress-metric-edit:$id')
+  - `metricDeleteButtonKey(id)`: ValueKey<String>('progress-metric-delete:$id')
+  - `tombstoneSectionKey`: Key('progress-local-tombstones')
+  - `tombstoneRowKey(id)`: ValueKey<String>('progress-tombstone-row:$id')
+  - `tombstoneRestoreButtonKey(id)`: ValueKey<String>('progress-tombstone-restore:$id')
+  - `metricCreateFormKey`: Key('progress-local-metric-create-form')
+  - `metricCreateDateFieldKey`: Key('progress-local-metric-create-date')
+  - `metricCreateWeightFieldKey`: Key('progress-local-metric-create-weight')
+  - `metricCreateWaistFieldKey`: Key('progress-local-metric-create-waist')
+  - `metricCreateSubmitKey`: Key('progress-local-metric-create-submit')
+  - `metricEditFormKey`: Key('progress-local-metric-edit-form')
+  - `metricEditWeightFieldKey`: Key('progress-local-metric-edit-weight')
+  - `metricEditWaistFieldKey`: Key('progress-local-metric-edit-waist')
+  - `metricEditClearWeightKey`: Key('progress-local-metric-edit-clear-weight')
+  - `metricEditClearWaistKey`: Key('progress-local-metric-edit-clear-waist')
+  - `metricEditSubmitKey`: Key('progress-local-metric-edit-submit')
+  - `metricEditCancelKey`: Key('progress-local-metric-edit-cancel')
+  - `metricRestoreFormKey`: Key('progress-local-metric-restore-form')
+  - `metricRestoreWeightFieldKey`: Key('progress-local-metric-restore-weight')
+  - `metricRestoreWaistFieldKey`: Key('progress-local-metric-restore-waist')
+  - `metricRestoreSubmitKey`: Key('progress-local-metric-restore-submit')
+  - `metricRestoreCancelKey`: Key('progress-local-metric-restore-cancel')
+- Compare & photo metadata:
+  - `compareSectionKey`: Key('progress-local-compare')
+  - `compareFirstDateFieldKey`: Key('progress-local-compare-first-date')
+  - `compareSecondDateFieldKey`: Key('progress-local-compare-second-date')
+  - `compareButtonKey`: Key('progress-local-compare-submit')
+  - `comparisonResultKey`: Key('progress-local-comparison-result')
+  - `comparisonWeightLabelKey`: Key('progress-local-comparison-weight')
+  - `comparisonWaistLabelKey`: Key('progress-local-comparison-waist')
+  - `photoSectionKey`: Key('progress-local-photos')
+  - `photoLabelKey`: Key('progress-local-photo-label')
+  - `photoRowKey(id)`: ValueKey<String>('progress-photo-row:$id')
+  - `photoSelectFirstKey(id)`: ValueKey<String>('progress-photo-select-first:$id')
+  - `photoSelectSecondKey(id)`: ValueKey<String>('progress-photo-select-second:$id')
+  - `comparePhotosButtonKey`: Key('progress-local-compare-photos')
+  - `photoPairResultKey`: Key('progress-local-photo-pair-result')
+
+5. Intermediate Failures and Fixes (observed & resolved cleanly)
+1) Initial `flutter analyze --no-pub` (task-81, exit 1):
+   - Finding: 5 `deprecated_member_use` infos in `test/features/progress/progress_local_panel_test.dart` for `tester.binding.pipelineOwner.semanticsOwner`.
+   - Fix: Replaced with `node.owner!.performAction(node.id, SemanticsAction.tap)` plus explicit `hasAction(SemanticsAction.tap)` assertions.
+   - Result: Subsequent `flutter analyze --no-pub` exited 0 with 0 issues.
+2) Initial `flutter test --no-pub --reporter expanded test/features/progress` (task-107, exit 1: 88 passed, 11 failed):
+   - Finding A (product bug caught by widget tests): `_scheduleDeferredClearIfNeeded` checked `_shouldClearForPhase(state.phase)` unconditionally on `locked`/`loading`/`unavailable`, causing a repeated post-frame `setState` rebuild loop (`pumpAndSettle timed out`).
+   - Fix A: Added `_hasAnyLocalFormState` and `_needsClear(state)` so deferred clear only schedules when `!identical(_trackedSnapshot, state.snapshot)` OR `(_shouldClearForPhase(state.phase) && _hasAnyLocalFormState)`, terminating cleanly after state is cleared.
+   - Finding B (test harness): `addTearDown(controller.dispose)` and `addTearDown(semanticsHandle.dispose)` ran after `testWidgets` end-of-test `!timersPending` / semantics-handle invariant checks (leaving `ProgressController`'s 4-minute calendar `FakeTimer` and `SemanticsHandle` active); also one pending-loading tap used `pumpAndSettle` instead of single-frame `pump`.
+   - Fix B: Disposed all `ProgressController`s and `SemanticsHandle`s in `try/finally` inside each test after unmounting widget tree, and used `_scrollAndTapSinglePump` when intentionally testing in-flight `loading` state.
+   - Result: Final test run exited 0 with 99/99 passed, 0 failed, 0 skipped.
+
+6. Final Validation Commands, Exits, Logs & Counts
+1) Format check:
+   - Command: `dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_local_panel.dart test/features/progress/progress_local_panel_test.dart`
+   - Exit code: 0 (`Formatted 2 files (0 changed) in 0.07 seconds.`)
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-124.log`
+   - Log SHA-256: 34b1a81a6635805e7b82c15d0a132700c07cc78c5e5ce1948a25a32f613e4bfa
+2) Static analysis:
+   - Command: `flutter --suppress-analytics --no-version-check analyze --no-pub`
+   - Exit code: 0 (`No issues found! (ran in 4.4s)`)
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-125.log`
+   - Log SHA-256: a4b3e98ec81292c7a8eb8eb7f1915bbe027c2c3a6f8947e2ef2307635bbcd83a
+3) Progress test suite:
+   - Command: `flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress`
+   - Exit code: 0 (`00:08 +99: All tests passed!`)
+   - Counts: 99 passed (88 existing domain/controller tests + 11 new panel widget tests), 0 failed, 0 skipped.
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-126.log`
+   - Log SHA-256: d6a9d82f0e370326bf0e4f1c43ea9b325bf6a9ffca5bb819fa32dc724bc631ed
+4) Repository hygiene:
+   - `git diff --check`: exit code 0.
+   - All 15 pinned files in `docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json`: 15/15 MATCH.
+
+7. Known Limits & API Notes
+- Standalone local UI panel only; not wired into app routes, providers, or shell.
+- Write gate remains closed (`progressWritesEnabled == false`, `state.canCommit == false`); no backend writer/transport, no local/remote persistence, no real Storage/photo upload/download/signed URL/delete/export, and no native Android/Web device verification.
+- No visual-fidelity claim is made against reference boards; layout tests verify overflow-free rendering and >=48px touch targets at 320/390px and 1.0/1.8 textScale only.
+- No blocking public API gap was encountered in `ProgressController` or `domain/progress.dart`; all task requirements were implemented against the pinned public API without modifying it.

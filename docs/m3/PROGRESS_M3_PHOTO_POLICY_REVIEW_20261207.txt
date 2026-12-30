@@ -1,0 +1,120 @@
+NOURA M3 — CHÍNH SÁCH ẢNH ĐỂ CHỦ DỰ ÁN DUYỆT — 07/12/2026
+PROPOSED / OFFLINE PREPARATION ONLY / M3 PARTIAL
+
+1. Phần đã duyệt và phạm vi yêu cầu hiện tại
+Q5-M3-A: giai đoạn mục tiêu không chồng ngày, kể cả hai đầu mút.
+Q5-M3-B: mỗi tài khoản/ngày có một bản ghi chỉ số, sửa là cập nhật bản ghi đó.
+P-ACCESS đã duyệt riêng: gateway xác thực mỗi lần đọc; kiểm phiên/tài khoản/
+owner/photo/version; capability <=60 giây, không thay thế Auth; no-store;
+không cấp URL Storage trực tiếp. Xem PROGRESS_M3_MEDIA_ACCESS_DECISION_20261207.txt.
+Yêu cầu hiện tại chỉ cho chuẩn bị tài liệu/manifest; KHÔNG cho chạy DEV.
+Các mục PH01–PH08 dưới đây là ĐỀ XUẤT mới để duyệt, chưa phải quyết định đã chốt.
+
+2. Các lựa chọn đề xuất
+PH01 — Định dạng và chuẩn hóa, policy noura-photo-proposal-v01
+Nhận JPEG hoặc PNG, kiểm bằng decoder server; tối đa 10 MiB = 10485760 bytes
+và 20000000 pixel decoded. Từ chối HEIC, GIF, animated/multi-frame, truncated,
+ảnh lỗi, dữ liệu ngoài giới hạn. Không chỉ tin MIME/đuôi file từ client.
+Áp EXIF orientation rồi tạo RGB mới; alpha ghép nền trắng. Re-encode JPEG
+quality85/subsampling2, không upscale, cạnh dài <=2048, stored <=5242880 bytes.
+Bỏ EXIF/GPS/XMP/IPTC/ICC/comment/tên file gốc; giữ JFIF cần cho JPEG.
+Đây là chuyển đổi có mất dữ liệu, có thể đổi màu; không ẩn người/nội dung ảnh.
+Worker tối đa 15 giây và 512 MiB/process. Input chỉ trong bộ nhớ/pipe có giới
+hạn; không lưu bản gốc, không bucket staging, không image payload trong logs.
+Codec Windows đã pin chỉ là bằng chứng offline; bản chạy server cần capsule
+riêng cho OS/container, kiểm tài nguyên, vá lỗi decoder và rate/concurrency limit.
+
+PH02 — Quota và ngày
+Tối đa 3 slot ảnh/tài khoản/ngày theo ngày và timezone server đã xác minh,
+không lấy ngày EXIF, không tự suy chỉ số cơ thể hay sửa giai đoạn mục tiêu.
+Không bắt buộc góc chụp; chỉ chủ tài khoản đọc được ảnh của mình.
+Reservation 15 phút. Reserved, processing, ready và mọi object có kết quả chưa
+rõ/delete_pending đều chiếm slot; failed chỉ nhả slot sau bằng chứng chưa có
+object hoặc đã xóa xong. Reservation hết hạn không tự chứng minh bytes đã mất.
+Quota phải khóa/đếm ở backend để không vượt 3 khi cạnh tranh; chưa có worker/
+quota/reservation transport hoàn chỉnh, không coi normalizer/grant là đủ.
+
+PH03 — Lưu trữ và xuất bản
+Một bucket STANDARD mới: progress-private, public=false, versioning DISABLED,
+lifecycle không cấu hình, allowed_mime_types=[image/jpeg], limit=5242880 bytes.
+Chỉ normalized JPEG được ghi bởi worker server; client không upload/read/list/
+update/delete/sign URL trực tiếp, kể cả owner. Không upload bản gốc vào bucket.
+Object path server tạo: {owner_uuid}/{photo_uuid}.jpg, không tên gốc; không tái
+sử dụng path, không overwrite/upsert. Đổi ảnh tạo photo UUID/path mới.
+Worker phải ghi immutable, read-back đầy đủ và kiểm hash/size/dimensions trước
+RPC chuyển processing sang ready cùng witness. SQL witness không chứng minh
+Storage object tồn tại. Unknown upload giữ trạng thái chờ đối soát, không publish.
+Adapter Storage đang có chỉ đọc; writer/read-back chưa triển khai/chưa duyệt live.
+
+PH04 — Đọc và an toàn nội dung
+Giữ nguyên P-ACCESS đã duyệt. Grant chứa owner/session/photo/version/nonce và
+proof hash server, <=60s và không quá hạn JWT/session; replay không gia hạn.
+Server kiểm lại quyền sau khi đọc Storage trước trả bytes, không redirect/signed
+URL; Content-Type image/jpeg, no-store, nosniff. App không lưu cache ảnh bền vững;
+RAM cache xóa khi đổi phiên/owner/snapshot, hết hạn hoặc dispose.
+Không hứa thu hồi ảnh đã tải/chụp màn hình. Rate limit, stream bound và tổng thời
+gian request phải được kiểm trước mở endpoint. Không log token, grant secret,
+URL chứa capability, bytes ảnh, tên gốc hay dữ liệu cơ thể.
+
+PH05 — Xóa và dữ liệu giữ lại
+Xóa logic/tombstone chặn đọc mới ngay khi transaction xác nhận. Worker xóa bytes
+qua Storage API; chỉ báo deleted/nhả quota khi kiểm chứng object không còn.
+Không dùng DELETE storage.objects/buckets bằng SQL để xóa file.
+Đề xuất mục tiêu vận hành: xóa vật lý trong 24 giờ; quá hạn cảnh báo, vẫn là
+delete_pending và giữ slot, không tuyên bố SLA đã đạt. Không retry mù khi unknown.
+Giữ tối thiểu metadata tombstone/receipt phục vụ đối soát 30 ngày kể từ xác nhận
+xóa vật lý, không giữ ảnh hoặc tên gốc. Sau 30 ngày chỉ purge khi mọi cửa sổ
+idempotency/đối soát liên quan đã đóng; unresolved giữ để xử lý, cần owner xem
+ngoại lệ lưu kéo dài. Job purge/cleanup riêng phải được review trước chạy.
+Không đổi thời hạn của receipt phase/metrics hoặc bằng chứng W1 hiện hữu.
+Ảnh ready giữ đến khi owner xóa, không tự xóa theo tuổi ảnh ở M3.
+Chưa có bằng chứng chính sách backup/erasure của provider: phải xác minh và công
+khai giới hạn trước upload thật; không hứa xóa mọi bản sao vật lý/backup tức thì.
+Versioning không xác minh được DISABLED thì STOP; không coi delete marker là
+bằng chứng bytes đã bị xóa. Không bật/suspend versioning hay lifecycle trong scope.
+
+PH06 — Xuất dữ liệu
+M3 đề xuất JSON snapshot có version/decimal string và danh sách ảnh được phép;
+download normalized JPEG qua gateway đang xác thực. Không đưa token, capability,
+URL Storage hoặc EXIF vào export. Export toàn bộ tài khoản thuộc AC-S3/M6,
+không tuyên bố M3 đã hoàn thành xóa/xuất tài khoản xuyên module.
+
+PH07 — Quyền triển khai cơ sở hạ tầng DEV, đề xuất stage D1
+Chỉ 2 SQL candidate đã pin và 1 bucket private RỖNG; chi tiết trong manifest.
+Thêm 2 restrictive RLS policies riêng bucket để chặn anon/authenticated ngay cả
+khi có policy permissive cũ. Không sửa policy cũ, role, owner hay RLS global.
+Media config vẫn false; normalizer_builds/artifacts/read_grants vẫn rỗng.
+Không mở PostgREST schema, deploy endpoint/worker, thêm secret, Auth/probe RPC,
+upload/grant/fixture/device, hoặc mở gate Flutter trong stage này.
+Preflight phải chứng minh hai media schema không nằm sẵn trong danh sách expose;
+không rõ API config thì dừng, tránh tạo schema làm mở route ngoài ý muốn.
+Một runtime_config(false) seed là cấu hình của DDL, không phải fixture nghiệp vụ.
+
+PH08 — Thứ tự và điều kiện triển khai
+Hoàn tất SR2 SDK thực tế trên baseline 34/schema cũ trước media DDL; hoặc phải
+duyệt baseline/scope mới riêng. Không sửa pin/oracle cũ để hợp thức hóa drift.
+Gói SR2 hiện vẫn loopback-only, chưa có activation/admin adapter live.
+Duyệt chính sách/manifest không tự duyệt chạy SR2 hay triển khai D1. Cần xây/
+review executor, chốt capability Storage/versioning trên DEV và owner ra lệnh
+bắt đầu mới. Chưa có claim chạy DEV nào được tạo bởi gói chuẩn bị này.
+
+3. Căn cứ công khai, kiểm ngày 07/12; không phải metadata DEV hiện thời
+Storage RLS và signed/public bypass:
+https://supabase.com/docs/guides/storage/security/access-control.md
+Bucket limits/private:
+https://supabase.com/docs/guides/storage/buckets/creating-buckets
+Storage records chỉ đọc bằng SQL; file operations qua API:
+https://supabase.com/docs/guides/storage/schema/design.md
+Restrictive policy kết hợp AND; owner/BYPASS cần kiểm riêng:
+https://www.postgresql.org/docs/current/sql-createpolicy.html
+Server secret key chỉ dùng phía tin cậy, không phải JWT của user:
+https://supabase.com/docs/guides/getting-started/api-keys.md
+Versioning alpha 01/12: delete marker vẫn giữ versions; không tự bật:
+https://supabase.com/changelog/object-versioning-lifecycle-policies
+API source tham khảo mutable master, KHÔNG phải deployed version proof:
+https://raw.githubusercontent.com/supabase/storage/master/src/http/routes/bucket/createBucket.ts
+https://raw.githubusercontent.com/supabase/storage/master/src/http/routes/bucket/getBucket.ts
+
+4. Cách duyệt
+Owner có thể chốt PH01–PH08 hoặc sửa từng mã. Mọi mã hiện PROPOSED.
+Manifest hiện PENDING_OWNER_REVIEW / NOT_EXECUTABLE; M3 và AC-P/S chưa accepted.

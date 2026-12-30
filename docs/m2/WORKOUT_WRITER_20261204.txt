@@ -1,0 +1,160 @@
+NOURA M2.1x — protected writer and backend review preparation
+04/12/2026 Asia/Saigon — LOCAL IMPLEMENTATION ONLY, M2 PARTIAL
+
+Workspace C:\dev\noura-m2-workout-20261202-151651-verified
+Branch feat/ai-workflow-v2, HEAD cd3d1d0a98e88d2257e62b73ef036f1a9605cb90.
+Prior product-wiring receipt20 source hashes matched before editing. Both indexes
+had0 staged paths; original status was recorded. End guards, exact source/log/
+artifact hashes and final test counts are in WORKOUT_WRITER_20261204.receipt.json.
+
+Requested part1: save workflow — local implementation complete, deployment OFF
+New proposal20261204000400_workout_writer.sql extends the four earlier proposals;
+ALL FIVE remain outside migrations and UNAPPLIED. No catalog seed or client table
+DML grant. No production endpoint was created by writing this file.
+
+Public preview_workout_session, execute_workout_session and lookup_workout_receipt
+are SECURITY INVOKER wrappers. Private noura_workout_writer.dispatch is the only
+SECURITY DEFINER capability; every helper has PUBLIC/anon/authenticated EXECUTE
+revoked. Authenticated gets schema USAGE and EXECUTE on dispatch only. It validates
+its action/auth/proof itself, including a caller bypassing the public wrapper.
+All functions set empty search_path; no dynamic SQL or caller owner/audit/totals.
+
+Authorization uses auth.uid and auth.jwt session_id, matching auth.sessions.user_id
+and a complete profile. SHARE locks hold profile/session rows through transaction
+completion. Sessions with not_after at/past server clock are rejected even when
+the row remains present. A deleted/foreign session is denied. This complements,
+and does not replace, signature/exp validation by the actual Data API. Local
+synthetic claims do not prove a signed JWT, real revocation or remote permissions.
+
+An advisory transaction lock serializes all keys for an owner. Session expected
+version and row lock protect creates/updates; catalog rows are SHARE-locked until
+commit. Client direct table DML/private SELECT remain denied. New UUID collision
+or a child insert failure rolls back the whole transaction, including parent and
+receipt; generic constraint errors remain ambiguous at the client, not blindly
+classified as not-applied. No partial session is returned as success.
+
+Validation repeats every Q5 bound: exact JSON shape/types, UUID, target/version,
+date/IANA, title, current permitted catalog name/version/basis/mode/side, duplicate
+entry/set IDs,50 entries,500 total sets,100 per stable exercise across entries.
+External kg is an exact fixed-two-place STRING>0..1000; reps integer1..1000;
+repsOnly load=null. Draft retains valid incomplete nulls; completed requires all
+sets complete and at least one performed set, including warmup-only. Working
+count/volume warnings exclude warmup and unperformed/incomplete rows.
+Write date is interpreted in the stored draft timezone at server statement time,
+today..today-365 inclusive. An unchanged persisted historical date is retained.
+Changing a saved session's timezone is rejected; per-session override UI is not
+approved/shipped merely because account-default timezone settings exist.
+
+Preview validates before returning a protected challenge. It writes operational
+metadata in the existing private preview table, never session/exercise/set data.
+UUID token binds owner, command key, exact canonical text, sorted warning signature
+and positive TTL<=5min. Same key/body returns the original challenge and NEVER
+renews it. Catalog/dynamic rules are rechecked on a new execution; TTL is checked
+again after validation before business DML. Localized warning text is not proof.
+
+Execute first checks the owner's immutable receipt under the same lock. An exact
+receipt/proof returns its ORIGINAL saved snapshot and replayed=true before current
+date/catalog/challenge-expiry checks; it cannot create a second mutation. Receipt
+stores saved result and SHA256 of canonical JSONB proof, not raw confirmation token
+or any access/refresh credential. Preview challenge capability remains private.
+Already-applied command with wrong proof is NOT labeled not-applied. A different
+envelope under the same key receives a bound stale rejection for the submitted
+different body while preserving the original receipt. Owner/audit are server-owned.
+
+No receipt means exact challenge/proof/expiry and all current constraints must
+pass. Whole session/child replacement, version increment and immutable receipt
+commit atomically. Existing server created_at survives edits. Custom validation
+rejection rolls back all effects before an exact bound known_not_applied response.
+Unknown/auth/transport/malformed failures keep pending; no automatic new key.
+
+SupabaseWorkoutWriteGateway pins one SDK lease/token per request, checks nonce/
+protocol/owner/key/exact envelope, and rechecks the lease after transport disposal.
+It NEVER auto-retries a mutation or swaps bearer under an in-flight key. It checks
+every receipt against expected version/status/full payload, using the shared
+strict saved-session decoder. Only an exact bound known-not-applied JSON response
+can produce WorkoutSaveRejected. Generic SQLSTATE/HTTP errors are not sufficient.
+Expired proof may be sent unchanged for explicit applied-receipt reconciliation;
+the server enforces freshness only for an actual new mutation.
+
+Legacy compatibility — explicit read-only reconciliation
+lookupReceipt/lookupAppliedReceipt uses owner/key/exact original envelope; absent
+is a typed read result, not permission to resend/delete/migrate. Known v1 snapshots
+may omit catalog revision ONLY on this explicit lookup path; ordinary reads/v2
+remain strict. Unknown historical receipt formats fail closed. No v1 write API.
+WorkoutSessionController.reconcileLegacyPending coalesces attempts, guards auth/
+generation/pending and validates a full exact applied receipt before clearing only
+its owner/key. Absent/malformed/network/foreign results preserve pending bytes.
+No new ID, preview or execute is issued. Cleanup failure uses the existing cleanup
+path. This method has no automatic UI invocation or reset/resend control.
+
+Provider/production boundary
+workoutWriteEnabledProvider defaults FALSE. The opt-in factory joins writer,
+shared read adapter and SDK source; the workspace chooses writer only when the
+explicit gate is enabled. Connected UI uses the same gate. Current main startup
+does not override it: production Save Draft/Complete remain disabled and the
+read-only path is unchanged. No account preference or compile flag enables it.
+Independent review and separately approved deployment must precede enablement.
+
+Requested part2: backend review — author checks complete, independent PENDING
+Author self-review checked ACL/definer boundary, exact response binding, receipt
+atomicity/replay, Q5 semantics and fail-closed legacy handling. Fixes made during
+this review: receipt proof digest instead of raw capability, unambiguous stale
+outcome for an applied key/different body, expiry recheck before DML, final lease
+check after client disposal, and real schema not_after enforcement. Two initial
+test fixtures were corrected: a negative date SQL expression needed parentheses
+to avoid SQL '--' comments, and incomplete-profile fixture now has its own matching
+session so it reaches the intended profile branch. Final result supersedes those
+earlier failures; stopped intermediate clusters/results remain external evidence.
+
+Fresh read-only metadata at2026-12-04T03:18:34.212653Z confirms noura-dev,
+wuhxwgbhioooibquvbrt, PG17.11: auth.uid/jwt INVOKER, auth.sessions has id/user_id/
+not_after timestamptz, authenticated can SELECT profiles,0 Workout public tables,
+0 proposed Workout private schemas. Only schema/privilege metadata was read,
+not account rows, tokens or private auth values. No DB changes were attempted.
+
+WORKOUT_WRITER_REVIEW_REQUEST_20261204.txt is a concrete five-proposal source-bound
+packet for another Codex session. This is NOT an independent PASS: no second
+reviewer, agent or chat has been dispatched. The user relays task/results manually.
+Antigravity specializes in Flutter UI; Codex owns business/contracts/data/rights,
+integration, review and acceptance. Do not substitute Antigravity UI acceptance
+or this author's test report for an independent backend verdict.
+
+Evidence and limits
+Local PostgreSQL17.12 uses disposable loopback-only SCRAM clusters, synthetic auth
+roles/claims/sessions/profiles/catalog. Final checks cover ACLs, live/dead/foreign/
+expired sessions, profile, same-key concurrency/replay, two-key stale race, exact
+canonical binding, challenge expiry, catalog changes, rollback after child failure,
+all Q5 caps/warning/date edges, retained history and exact AC-W1 volume2265/5working/
+PR85x5. Nutrition synthetic sentinel remains unchanged; servers stopped in finally.
+Exact counts/source hashes/fixture hashes are authoritative in the receipt.
+
+Flutter includes SDK/loopback write transport tests, legacy controller guards and
+actual SQL-generated JSON fixture parsing through the SDK/Dart canonical envelope
+and history summary. A controller+SDK committed-but-lost-response simulation
+preserves the durable pending command, then explicitly retries the same key/body/
+proof and clears it only after an exact replay receipt. No automatic retry.
+The optional cross-language fixture tests run with
+NOURA_WORKOUT_SQL_FIXTURE pointing to the receipt's recorded local artifact; normal
+Flutter-only invocations skip those two integration cases. Final recorded gates
+set it explicitly and run them. This is not a network connection to PostgreSQL
+via actual PostgREST or a signed Supabase user JWT.
+Final mandatory format/analyze/full Flutter/Web checks plus Android build4005
+are recorded separately. Debug APK compilation is not install/native restart or
+AC-W1–W3 acceptance. App data and accepted M0/M1 install were not replaced.
+
+Still required before M2 acceptance
+Independent review of all five proposals and adapter/controller changes; exact
+catalog member/basis review; fresh migration/object/auth/ACL preflight and concrete
+hash-bound apply/test/cleanup plan for owner approval. Then actual A/B/anon JWT/
+PostgREST, permission/replay tests and source-bound Android AC-W1–W3 with native
+queue restart. No remote apply/seed, stage/commit/push/PR or original-repo changes.
+Nutrition, Workout, Progress, AI and Progress Review stay in scope.
+
+Documentation consulted:
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/database/functions.md
+https://www.postgresql.org/docs/17/explicit-locking.html
+
+Final verified counts: focused new32/32; full857/857 (32new); PostgreSQL99/99;
+format/analyze/Web/Androidbuild4005 exit0. All7 retained test clusters stopped.
+Author self-review only; independent verdict PENDING; production write gate OFF.

@@ -1,0 +1,21 @@
+NOURA M2 FINAL REVIEW REQUEST — 2026-12-05
+Read WORKOUT_M2_COMPLETION_20261205.txt, .receipt.json and .matrix.json in full.
+Read supplied bridge re-review and immutable D2/D3 review/native reports.
+Verify receipt hashes against actual files and external logs before any verdict.
+Read-only review: no source edits, Git mutations, install/uninstall/clear,
+credential extraction, remote writes/cleanup or database apply.
+
+Check separately:
+1. F1 closure matches exact2source hashes and disclosed reviewer relationship.
+2.11criteria evidence levels are accurate; harness4007 vs product4008 distinction.
+3. Software ANR diagnostics vs host-GPU no-ANR input/discard smoke: no causal
+claim from confounded RAM/renderer comparison; no fresh save/replay acceptance.
+4. Original4003 incident, checkpoint restoration and unproved private-byte parity
+remain explicit. Do not claim the old app was preserved throughout D3.
+5. Coverage gaps are not silently waived; normal/production save stays off.
+6. New final checks, original398hashes,517file guard,Git index and remote counts.
+
+Return a new dated report+receipt, not edits to historical evidence. Provide
+P1/P2 findings with exact paths/lines and reproduction; otherwise a bounded
+technical verdict, separately listing owner scope/incident decisions still needed.
+Do not grant owner acceptance. No agent is assumed to control Antigravity.

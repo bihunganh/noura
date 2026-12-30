@@ -1,0 +1,42 @@
+NOURA M2.1b — Codex review of Antigravity's four component files
+Date: 02/12/2026. Runtime/native M2 acceptance remains open.
+
+Review scope: workout_set_row.dart, workout_review_warning_dialog.dart and
+their two widget-test files. All four initial SHA256 values matched the user-
+relayed submission. Actual Antigravity logs for analyze, 466 tests and Web build
+were readable locally. Failed intermediate logs are retained alongside successful
+logs in the external review evidence directory.
+
+Source inspection confirmed rendering-only widgets, caller-owned text/validation,
+correct callbacks, controller disposal/synchronization, disabled/busy controls,
+explicit reps-only/null-load presentation, warning scopes and no business math,
+backend calls, invented preview tokens or persistence success.
+
+Finding P2, FIXED by Codex:
+_SetStateToggle set excludeSemantics=true on the replacement Semantics node but
+provided no onTap action. The underlying InkWell worked for pointer input while
+its accessibility action was excluded. Label-only semantics tests missed this.
+New regression failed before fix: expected SemanticsAction.tap=true, actual=false.
+Fix: expose onTap on the replacement Semantics node when enabled, null when
+disabled. New test invokes the semantic action for both toggles, verifies the
+correct value and exactly one callback, then verifies disabled nodes have no tap.
+The component suite after the fix passes 13 tests.
+
+Codex modified only workout_set_row.dart and workout_set_row_test.dart within
+the submitted four files. Antigravity's original hashes remain historical;
+current source hashes and final full checks are in the adjacent review receipt.
+
+No full-screen UI, visual/native TalkBack, Android persistence/restart or server
+RLS acceptance is claimed. Existing shared loading semantics still uses English
+'Loading'; localization belongs to a separately scoped shared-component change.
+Web main build validates the current application; these standalone components
+are not yet wired into main routes. Widget tests/analyze compile the new widgets.
+
+Next work is Codex application/session state and persistence/API design, then
+bounded session/exercise-card integration for Antigravity. Do not proceed to
+real writes without server contract, target preflight and approved apply scope.
+The user does not need to relay another fix task for the resolved P2 finding.
+
+Evidence directory:
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261202-m2-widgets-review
+Final disposition and command exit codes: see WORKOUT_WIDGETS_CODEX_REVIEW_20261202.receipt.json.

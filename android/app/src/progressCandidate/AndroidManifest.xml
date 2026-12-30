@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Offline build preparation only; install/run/activation remain separate. -->
+    <application android:label="NOURA M3 DEV Candidate" android:allowBackup="false"
+        android:fullBackupContent="false" android:usesCleartextTraffic="false"
+        android:dataExtractionRules="@xml/food_dev_data_extraction_rules"
+        tools:replace="android:label">
+    </application>
+</manifest>

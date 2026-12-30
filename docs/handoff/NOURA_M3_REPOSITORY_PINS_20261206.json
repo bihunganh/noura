@@ -1,0 +1,2515 @@
+{
+  "format": "git-staged-blob-manifest-v1",
+  "date": "2026-12-06",
+  "repo": "https://github.com/bihunganh/noura.git",
+  "branch": "feat/ai-workflow-v2",
+  "base_commit": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "scope": "Source and documents for accepted M2 + M3 handoff; M3 not implemented",
+  "self_excluded": "docs/handoff/NOURA_M3_REPOSITORY_PINS_20261206.json",
+  "files": {
+    ".env.example": {
+      "mode": "100644",
+      "git_blob": "4dcbde77a1b05e5c3cddefda48f5745d74130ccb"
+    },
+    ".gitattributes": {
+      "mode": "100644",
+      "git_blob": "4d397a7f435b52185e07ca235e549d0fc4cbffd6"
+    },
+    ".gitignore": {
+      "mode": "100644",
+      "git_blob": "c74ec178760feb73a95987bde3bac9c20c4d0743"
+    },
+    ".metadata": {
+      "mode": "100644",
+      "git_blob": "9a7ec1d2777f36742162a15328c3891ce87bcb2a"
+    },
+    ".vscode/launch.json": {
+      "mode": "100644",
+      "git_blob": "dc02a89bd2f177a0da985dd2460fb0202c2aab5b"
+    },
+    "AGENTS.md": {
+      "mode": "100644",
+      "git_blob": "1b0934639bced94e05b4cb65dacdf1e6676e8994"
+    },
+    "README.md": {
+      "mode": "100644",
+      "git_blob": "f515439dbe7bc0bff1787ebed9f5a7878c2229dd"
+    },
+    "analysis_options.yaml": {
+      "mode": "100644",
+      "git_blob": "0d2902135caece481a035652d88970c80e29cc7e"
+    },
+    "android/.gitignore": {
+      "mode": "100644",
+      "git_blob": "be3943c96d8eed92e2a329ce8327616d5e7dc440"
+    },
+    "android/app/build.gradle.kts": {
+      "mode": "100644",
+      "git_blob": "72b94bf46642a070f5211a49e6a415b739abe0b2"
+    },
+    "android/app/src/debug/AndroidManifest.xml": {
+      "mode": "100644",
+      "git_blob": "33a06ab40c88b370c3e15ace1172636390fa0c7e"
+    },
+    "android/app/src/debug/res/xml/food_dev_data_extraction_rules.xml": {
+      "mode": "100644",
+      "git_blob": "224515d8b15faaaff5fbe052391b855b0429ceb2"
+    },
+    "android/app/src/main/AndroidManifest.xml": {
+      "mode": "100644",
+      "git_blob": "bf17c141f2a0f88534bfe9b6ed72d5f742779331"
+    },
+    "android/app/src/main/kotlin/com/example/noura/MainActivity.kt": {
+      "mode": "100644",
+      "git_blob": "b21731c593f66cbc2bbe3d7bd3aeb1931c070064"
+    },
+    "android/app/src/main/res/drawable-v21/launch_background.xml": {
+      "mode": "100644",
+      "git_blob": "cec6ddacc9fa16dbb38e5730669510f5ae8840b9"
+    },
+    "android/app/src/main/res/drawable-xxxhdpi/noura_launch_mascot.png": {
+      "mode": "100644",
+      "git_blob": "c96b4925a0b479a73a80d4374b8d154f3ecdad16"
+    },
+    "android/app/src/main/res/drawable/launch_background.xml": {
+      "mode": "100644",
+      "git_blob": "cec6ddacc9fa16dbb38e5730669510f5ae8840b9"
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+      "mode": "100644",
+      "git_blob": "db77bb4b7b0906d62b1847e87f15cdcacf6a4f29"
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+      "mode": "100644",
+      "git_blob": "17987b79bb8a35cc66c3c1fd44f5a5526c1b78be"
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+      "mode": "100644",
+      "git_blob": "09d4391482be68e9e4a07fab769b5de337d16eb1"
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+      "mode": "100644",
+      "git_blob": "d5f1c8d34e7a88e3f88bea192c3a370d44689c3c"
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "mode": "100644",
+      "git_blob": "4d6372eebdb28e45604e46eeda8dd24651419bc0"
+    },
+    "android/app/src/main/res/values-night/styles.xml": {
+      "mode": "100644",
+      "git_blob": "f8ab3283ab05796101dc218db66abc757e1fc7ef"
+    },
+    "android/app/src/main/res/values/colors.xml": {
+      "mode": "100644",
+      "git_blob": "27ce054267f79d3f464be3a9b12ffb79a36b3fba"
+    },
+    "android/app/src/main/res/values/styles.xml": {
+      "mode": "100644",
+      "git_blob": "e5215be32be691ac7c7778ce472dfc7fe4491589"
+    },
+    "android/app/src/profile/AndroidManifest.xml": {
+      "mode": "100644",
+      "git_blob": "399f6981d5d35475eb18e6068ae67cdd7c731978"
+    },
+    "android/build.gradle.kts": {
+      "mode": "100644",
+      "git_blob": "dbee657bb5b9158516486b3a1b47ef8b6fc72a2a"
+    },
+    "android/gradle.properties": {
+      "mode": "100644",
+      "git_blob": "b61ccaa05939d73daea86ef4edb678c8b8934b5a"
+    },
+    "android/gradle/wrapper/gradle-wrapper.properties": {
+      "mode": "100644",
+      "git_blob": "2d428bfb1672c0f71fc4c7d8cf87582085618e77"
+    },
+    "android/settings.gradle.kts": {
+      "mode": "100644",
+      "git_blob": "c21f0c5b497a12189b1566d04e9ca9ccfdacb79b"
+    },
+    "assets/backgrounds/00_splash_background.png": {
+      "mode": "100644",
+      "git_blob": "8a522d1c9eb583a36cbb2fad7b48b33d1fae069c"
+    },
+    "assets/backgrounds/01_intro_welcome_background.png": {
+      "mode": "100644",
+      "git_blob": "c4f540fb559a32e72ec62591de712eef254a2f76"
+    },
+    "assets/backgrounds/02_intro_nutrition_background.png": {
+      "mode": "100644",
+      "git_blob": "609884ae3ff1943bfe50f44a9f62d2b85b998162"
+    },
+    "assets/backgrounds/03_intro_progress_background.png": {
+      "mode": "100644",
+      "git_blob": "04bae0919a89c3341ace366284f3689689bdd953"
+    },
+    "assets/backgrounds/04_get_started_background.png": {
+      "mode": "100644",
+      "git_blob": "f6f64a2d7fc0289112def70ae797283566140437"
+    },
+    "assets/backgrounds/05_goal_background.png": {
+      "mode": "100644",
+      "git_blob": "70bd6e0a78d833f081dfa1a64c81dace7c602c88"
+    },
+    "assets/backgrounds/06_body_details_background.png": {
+      "mode": "100644",
+      "git_blob": "78679263f551c089e913e5cfdca91c58f47f7bf0"
+    },
+    "assets/backgrounds/07_activity_background.png": {
+      "mode": "100644",
+      "git_blob": "621f93a3ca595101e891410d39a97d904f7c50de"
+    },
+    "assets/backgrounds/08_daily_plan_background.png": {
+      "mode": "100644",
+      "git_blob": "18158b7bb6f255067b2922c96e9e294d86ebac0a"
+    },
+    "assets/backgrounds/09_sign_up_background.png": {
+      "mode": "100644",
+      "git_blob": "d26c400ac07188b50fb89a10709a9c1509491119"
+    },
+    "assets/backgrounds/10_sign_in_background.png": {
+      "mode": "100644",
+      "git_blob": "ccb60b64c363011fc44ec2a9963d48a141f034c7"
+    },
+    "assets/backgrounds/11_otp_background.png": {
+      "mode": "100644",
+      "git_blob": "8494cc5511252d6276ae3084988246dfbb7b755e"
+    },
+    "assets/mascot/noura_mascot_celebrating_progress.png": {
+      "mode": "100644",
+      "git_blob": "b87fc5a24a7a071fcf4b41fe2ba870adb61ad3f8"
+    },
+    "assets/mascot/noura_mascot_curious.png": {
+      "mode": "100644",
+      "git_blob": "2ef637b0259d1ee27d5e5d8cfa4237d40f45875f"
+    },
+    "assets/mascot/noura_mascot_encouraging.png": {
+      "mode": "100644",
+      "git_blob": "136cd1dd139897624d737c7f62f64c3eb2f99c4a"
+    },
+    "assets/mascot/noura_mascot_holding_dumbbell.png": {
+      "mode": "100644",
+      "git_blob": "ae778ec6b5f7525024c7417d12224ba7f55fa17d"
+    },
+    "assets/mascot/noura_mascot_holding_shaker.png": {
+      "mode": "100644",
+      "git_blob": "044193ac933b1c13e23a6095480367f7fdde5a14"
+    },
+    "assets/mascot/noura_mascot_main_hero.png": {
+      "mode": "100644",
+      "git_blob": "c96b4925a0b479a73a80d4374b8d154f3ecdad16"
+    },
+    "assets/mascot/noura_mascot_pointing_up.png": {
+      "mode": "100644",
+      "git_blob": "9ad78060efe0e5c909b5441abeafaec4f7adcc72"
+    },
+    "assets/mascot/noura_mascot_presenting_nutrition.png": {
+      "mode": "100644",
+      "git_blob": "cacfb5f610273b73101914fb146dcc00d08fabbc"
+    },
+    "assets/mascot/noura_mascot_thumbs_up.png": {
+      "mode": "100644",
+      "git_blob": "a1e07b7b2498aa55c4952f3e8652b109c1468d2b"
+    },
+    "assets/overlays/bubble_good_fuel.png": {
+      "mode": "100644",
+      "git_blob": "f0eea54c7f4bb3c84e4c52eca5d1360f2a0b5c87"
+    },
+    "assets/overlays/bubble_grow_stronger.png": {
+      "mode": "100644",
+      "git_blob": "2465374d7d01b5608738e3d310d7a69e5e0e709f"
+    },
+    "assets/overlays/bubble_ready.png": {
+      "mode": "100644",
+      "git_blob": "e29cb9a3fd6756f0b45b5c895170c40b536e04c4"
+    },
+    "assets/overlays/bubble_small_steps.png": {
+      "mode": "100644",
+      "git_blob": "c1b9d077256df88227eaaf5be0f23d28e34af6b9"
+    },
+    "assets/overlays/noura_wordmark.png": {
+      "mode": "100644",
+      "git_blob": "072c8d3bd32a5466ed19e4843a2fb63215ec67ea"
+    },
+    "assets/overlays/nutrition_macro_board.png": {
+      "mode": "100644",
+      "git_blob": "0c187447342f93943c1e98ca70eb2cfd974c79b0"
+    },
+    "assets/overlays/progress_board.png": {
+      "mode": "100644",
+      "git_blob": "1ce2756df60109ffa86ddce999a036b1daea2710"
+    },
+    "assets/references/README.md": {
+      "mode": "100644",
+      "git_blob": "d28d09f7449b18c2cc855a868408c9374e06d78e"
+    },
+    "assets/references/ui-board-01-05.png": {
+      "mode": "100644",
+      "git_blob": "70be6fdbef55f52e78084358a317b978c9031d7f"
+    },
+    "assets/references/ui-board-06-10.png": {
+      "mode": "100644",
+      "git_blob": "7a91c1f7e2847e9e77928268e8726b4f8ccf9d68"
+    },
+    "assets/references/ui-board-11-15.png": {
+      "mode": "100644",
+      "git_blob": "731bf2eb6b391fdc5a04bf1c46d2ac9aea77641c"
+    },
+    "config/dev.example.json": {
+      "mode": "100644",
+      "git_blob": "249a43d7608f6615d4a69076f6f99c3a29bb5630"
+    },
+    "data/food_catalog/README.md": {
+      "mode": "100644",
+      "git_blob": "26db7f215efb580d235b8cc0a6ab3cea5cd37c03"
+    },
+    "data/food_catalog/manifest.v1.json": {
+      "mode": "100644",
+      "git_blob": "9c0ef303efc7bfa903e197dc85598b0b3866be48"
+    },
+    "data/food_catalog/manifest.v1.schema.json": {
+      "mode": "100644",
+      "git_blob": "0d81ce7b74f3e1ca1f092da8cb712871354b3f15"
+    },
+    "data/food_catalog/research/expansion_v1/README.md": {
+      "mode": "100644",
+      "git_blob": "75364a3fac6bb8f62b7164a3e0ce4d9683e46d63"
+    },
+    "data/food_catalog/research/expansion_v1/candidate_spec.batch_01.json": {
+      "mode": "100644",
+      "git_blob": "f1c313be73bd339f0871c290761cd7e97de96480"
+    },
+    "data/food_catalog/research/expansion_v1/candidate_spec.batch_02.json": {
+      "mode": "100644",
+      "git_blob": "f656021dc6aaf350666bcbf23746a1544ceae2d4"
+    },
+    "data/food_catalog/research/expansion_v1/candidate_spec.v1.schema.json": {
+      "mode": "100644",
+      "git_blob": "45c346755f7e51fdab54e3fe927f8f4b6fe144cf"
+    },
+    "data/food_catalog/research/expansion_v1/expansion_nutrient_curation.v1.schema.json": {
+      "mode": "100644",
+      "git_blob": "eca9f659c725d088e45ee02a3aa9ba35a74c3d05"
+    },
+    "data/food_catalog/research/expansion_v1/manufacturer_label_evidence.v1.schema.json": {
+      "mode": "100644",
+      "git_blob": "fa70286a37459613177c74d1e831a674432a8d56"
+    },
+    "data/food_catalog/research/expansion_v1/nutrient_curation.batch_01.json": {
+      "mode": "100644",
+      "git_blob": "61080ce08cc9b8f8aab79f9e0b4e2e751c1f51e1"
+    },
+    "data/food_catalog/research/expansion_v1/recipe_evidence.v1.schema.json": {
+      "mode": "100644",
+      "git_blob": "2dbb27a3e910976e20181dca37116ad0efa21fe5"
+    },
+    "data/food_catalog/research/expansion_v1/source_selection.batch_01.json": {
+      "mode": "100644",
+      "git_blob": "8f6d4757d727744b0644906571e2a7a585d2875b"
+    },
+    "data/food_catalog/research/expansion_v1/source_selection.v1.schema.json": {
+      "mode": "100644",
+      "git_blob": "8425c33c8a97e64dc419b60c68931e59499a90bf"
+    },
+    "data/food_catalog/research/expansion_v1/source_selection.v2.schema.json": {
+      "mode": "100644",
+      "git_blob": "0d269685508a3d783ded8ec9eb06d594c7169fc8"
+    },
+    "data/food_catalog/research/starter_v1/README.md": {
+      "mode": "100644",
+      "git_blob": "b551b510d6edf82c0d57e9e20acf2aa33fc485c2"
+    },
+    "data/food_catalog/research/starter_v1/nutrient_curation.batch_01.json": {
+      "mode": "100644",
+      "git_blob": "3571df97e36111adeb64957b8e48ab4771292830"
+    },
+    "data/food_catalog/research/starter_v1/nutrient_curation.batch_02.json": {
+      "mode": "100644",
+      "git_blob": "f359792bc5822630451acb7199736c5894e531cf"
+    },
+    "data/food_catalog/research/starter_v1/nutrient_curation.batch_03.json": {
+      "mode": "100644",
+      "git_blob": "593d68b0b0c19cbb2b9b8e1084d31055dda5aa10"
+    },
+    "data/food_catalog/research/starter_v1/nutrient_curation.batch_04.json": {
+      "mode": "100644",
+      "git_blob": "ab1a47d6db8caa525128c484e85abefb83143807"
+    },
+    "data/food_catalog/research/starter_v1/nutrient_curation.batch_05.json": {
+      "mode": "100644",
+      "git_blob": "07ee59a066ad7dc6503df28cf8eca3735e33c191"
+    },
+    "data/food_catalog/research/starter_v1/nutrient_curation.v1.schema.json": {
+      "mode": "100644",
+      "git_blob": "c257dbd380f22b094fc2573c1fea806c00cc7295"
+    },
+    "data/food_catalog/research/starter_v1/source_selection.batch_01.json": {
+      "mode": "100644",
+      "git_blob": "2566d01c371e740ea6c1aefa85cfd60543fe8fdf"
+    },
+    "data/food_catalog/research/starter_v1/source_selection.batch_02.json": {
+      "mode": "100644",
+      "git_blob": "74725ca1143013d051f322b8afa37fe290cd3c8d"
+    },
+    "data/food_catalog/research/starter_v1/source_selection.batch_03.json": {
+      "mode": "100644",
+      "git_blob": "2fd4a4b29d4828c362aace36d0bc49efc3862dd4"
+    },
+    "data/food_catalog/research/starter_v1/source_selection.batch_04.json": {
+      "mode": "100644",
+      "git_blob": "02aae9a6fa1acbf971d4246ce0b5ca4b1a49318f"
+    },
+    "data/food_catalog/research/starter_v1/source_selection.batch_05.json": {
+      "mode": "100644",
+      "git_blob": "911addbb4f9a2c5707ddde8d5cdc04765ace3438"
+    },
+    "docs/ACCEPTANCE_CRITERIA.md": {
+      "mode": "100644",
+      "git_blob": "aa05796a24414dacb713b936b924f4e20038a4bf"
+    },
+    "docs/AI_DASHBOARD.md": {
+      "mode": "100644",
+      "git_blob": "d1a68d9bb95724f197f62a2074c6b540b7b0df9d"
+    },
+    "docs/AI_DASHBOARD_QA_20261129.md": {
+      "mode": "100644",
+      "git_blob": "eab05964a5f7ecb9479d3817ef0cf6456d826a85"
+    },
+    "docs/AI_PROJECT_BOARD.json": {
+      "mode": "100644",
+      "git_blob": "dbe6c4edb7f7f1f340193013b6476945369ee067"
+    },
+    "docs/AI_STRATEGY.md": {
+      "mode": "100644",
+      "git_blob": "6ad8ddaec552c8a96fd9107dfc7f18d8e45ac470"
+    },
+    "docs/ANDROID_BACKEND_PREFLIGHT_20261128.md": {
+      "mode": "100644",
+      "git_blob": "c722f795f217338f3401f8c9e485b2423fbe8f41"
+    },
+    "docs/API_CONTRACT.md": {
+      "mode": "100644",
+      "git_blob": "bfdd6f26277a19c3ac5e30c304343b05905372d3"
+    },
+    "docs/ARCHITECTURE.md": {
+      "mode": "100644",
+      "git_blob": "9b0f0697669ffff83214dda95203e48aec6b89a2"
+    },
+    "docs/BACKEND_SCHEMA.md": {
+      "mode": "100644",
+      "git_blob": "b024577e4141e22c98ca868a98918e223d3b63e5"
+    },
+    "docs/DATA_MODEL.md": {
+      "mode": "100644",
+      "git_blob": "5a1ad292212a2d0ad128da5d9a8dc6232c7e5509"
+    },
+    "docs/DECISIONS.md": {
+      "mode": "100644",
+      "git_blob": "948c5e1685f00716356cdc52a3f20c5877f832fb"
+    },
+    "docs/DESIGN_SYSTEM.md": {
+      "mode": "100644",
+      "git_blob": "f982828d176cc707d245789b43c8cece6151cd34"
+    },
+    "docs/FOOD_CATALOG_BATCH_02_ARCHIVE_SCREEN.md": {
+      "mode": "100644",
+      "git_blob": "5c9c2786288395a102d64507fb4e2615d1276b32"
+    },
+    "docs/FOOD_CATALOG_BATCH_02_RESEARCH.md": {
+      "mode": "100644",
+      "git_blob": "3b08395f172d3d6ec4ffe1be9543d5defe2cf184"
+    },
+    "docs/FOOD_CATALOG_BATCH_02_SCREENING.md": {
+      "mode": "100644",
+      "git_blob": "d302cf91dd116fd1441d0b2e28646e75b3e99122"
+    },
+    "docs/FOOD_CATALOG_BATCH_02_SOURCE_EVIDENCE_MATRIX.md": {
+      "mode": "100644",
+      "git_blob": "cd4ee83c4dabbb1d7f742a969471e2f84db9dfc2"
+    },
+    "docs/FOOD_CATALOG_BATCH_02_SOURCE_RESEARCH.md": {
+      "mode": "100644",
+      "git_blob": "1d5ba6d4a0b3133f31607f67f36a4a66ff186362"
+    },
+    "docs/FOOD_CATALOG_EXPANSION_SPEC.md": {
+      "mode": "100644",
+      "git_blob": "bf4ec980aaee06ffe42084b44c43b43c48fe150d"
+    },
+    "docs/FOOD_CATALOG_LOCAL_PILOT_V1.md": {
+      "mode": "100644",
+      "git_blob": "45cc224b6fcd3cd4402d1c01a1eb286d31516622"
+    },
+    "docs/FOOD_CATALOG_M1_GRAM_ONLY_V1.md": {
+      "mode": "100644",
+      "git_blob": "de045f098269ed78cfbaa5c069c14a1ce8327b45"
+    },
+    "docs/FOOD_CATALOG_SOURCE_V2_BINDING_AMENDMENT.md": {
+      "mode": "100644",
+      "git_blob": "b841cac75757809c41c7e6d91f912a0b14ac0e4f"
+    },
+    "docs/FOOD_CATALOG_STARTER_SPEC.md": {
+      "mode": "100644",
+      "git_blob": "1b7543f685a1181559824edd1de542d30949b63a"
+    },
+    "docs/FOOD_DATA_POLICY_V2.md": {
+      "mode": "100644",
+      "git_blob": "14818ab607143fdbc3edff355d56ef62290360b1"
+    },
+    "docs/FOOD_DATA_PRIORITY_V2.md": {
+      "mode": "100644",
+      "git_blob": "b933e5bd80c44f03b8e0e52babc829679d3e969c"
+    },
+    "docs/FOOD_DATA_STRATEGY.md": {
+      "mode": "100644",
+      "git_blob": "2fa3ed91fcc5154e7f67bd548c10136211d3c2d4"
+    },
+    "docs/FOOD_DATA_STRATEGY_V2_AUDIT.md": {
+      "mode": "100644",
+      "git_blob": "0b6df983128dc21dec0a609233265f27372c1505"
+    },
+    "docs/FOOD_LOGGING_ANDROID_B_DATE_CORRECTION.md": {
+      "mode": "100644",
+      "git_blob": "aa232ac99e62a7602f7a8b250e15f545993c42cf"
+    },
+    "docs/FOOD_LOGGING_ANDROID_B_PLAN.md": {
+      "mode": "100644",
+      "git_blob": "2bf5e93b90375dcc2b5b4e592a83fb820f5ad403"
+    },
+    "docs/FOOD_LOGGING_ANDROID_B_REPORT.md": {
+      "mode": "100644",
+      "git_blob": "128892cfffc47b13d0c1ac70a97f335a62b4c85d"
+    },
+    "docs/FOOD_LOGGING_DEV_GATE_AUDIT.md": {
+      "mode": "100644",
+      "git_blob": "5d012a36df4dc2c91efc628834338518412a7d09"
+    },
+    "docs/FOOD_LOGGING_DEV_REPORT.md": {
+      "mode": "100644",
+      "git_blob": "cc92c24054e86d7410dff74210ed2b2beb3afa34"
+    },
+    "docs/FOOD_LOGGING_SPEC.md": {
+      "mode": "100644",
+      "git_blob": "f0aa58d6b1a176c3b6e35b67ddc6092c91e9c764"
+    },
+    "docs/M0_M1_NUTRITION_RUNTIME_20261130.md": {
+      "mode": "100644",
+      "git_blob": "9ab828027339ce9710a737ddc39ef9158f5b2e59"
+    },
+    "docs/NUTRITION_CALCULATION.md": {
+      "mode": "100644",
+      "git_blob": "cfacf7204a8fbebf4fa6e89460b5f248127c7615"
+    },
+    "docs/NUTRITION_DIARY_LIVE_READ_20261129.md": {
+      "mode": "100644",
+      "git_blob": "d749379e7a628d8257f71b08dfa902e067b9bcbe"
+    },
+    "docs/NUTRITION_DIARY_READ_FOUNDATION_20261129.md": {
+      "mode": "100644",
+      "git_blob": "60cefab0a84639b4cc01d12ca0061b5ab458c6ab"
+    },
+    "docs/NUTRITION_DIARY_UI_PREP_20261129.md": {
+      "mode": "100644",
+      "git_blob": "1ce550333ab4bf87ab4069fe6af2246aec5662a4"
+    },
+    "docs/PLAN.md": {
+      "mode": "100644",
+      "git_blob": "b40075b0f41a8e60c99a9a4f7ccfe2d0c3729a17"
+    },
+    "docs/PRODUCT_SPEC.md": {
+      "mode": "100644",
+      "git_blob": "27556554a087ba659ba854817e19188185bae1d1"
+    },
+    "docs/SCREEN_SPEC.md": {
+      "mode": "100644",
+      "git_blob": "a1512baaa6a9f9a724afcc33769ecb1e1a3d45f8"
+    },
+    "docs/SECURITY.md": {
+      "mode": "100644",
+      "git_blob": "b0c4f8180335bb01c5ce6dc97891add4c0936c02"
+    },
+    "docs/STATUS.md": {
+      "mode": "100644",
+      "git_blob": "3e5a0348f31fce1e4e6248f1e181f454435f8d11"
+    },
+    "docs/SUPABASE_4B2A_RUNTIME_TEST_PLAN.md": {
+      "mode": "100644",
+      "git_blob": "ee3acdd063891d194633b37f6f47808fde2668f6"
+    },
+    "docs/SUPABASE_4B2A_STALE_CONFLICT_CORRECTION_PLAN.md": {
+      "mode": "100644",
+      "git_blob": "6c9c58d8f0d4e51b30b3a4094a5a0f1a5d5b1c3f"
+    },
+    "docs/SUPABASE_4B2B_RUNTIME_TEST_PLAN.md": {
+      "mode": "100644",
+      "git_blob": "1535529672066979a4bcde4ed6b4681c8346164b"
+    },
+    "docs/THESIS_SCOPE_V2.md": {
+      "mode": "100644",
+      "git_blob": "7ea0c77329c8fc6fbdd38e3fb57b526ff120ab24"
+    },
+    "docs/UI_ASSET_PROVENANCE.md": {
+      "mode": "100644",
+      "git_blob": "c1c18ce2b3b5fda7a26401b2ad0f2482c49c3270"
+    },
+    "docs/USER_FLOWS.md": {
+      "mode": "100644",
+      "git_blob": "c00452968b24ab8bc10460e6393a3c1b0fd79f40"
+    },
+    "docs/ai/CURRENT_STATE.md": {
+      "mode": "100644",
+      "git_blob": "cb65249c7b65873a4d51c79c27c7053398c28c1f"
+    },
+    "docs/ai/CURRENT_TASK.json": {
+      "mode": "100644",
+      "git_blob": "48ed4d4d7752dbdba470aac2367ecec7861f5ba5"
+    },
+    "docs/ai/CURRENT_TASK.md": {
+      "mode": "100644",
+      "git_blob": "ba6c65473af56b7e4ad66e5560f12f3e41348f85"
+    },
+    "docs/ai/PROMPTS.md": {
+      "mode": "100644",
+      "git_blob": "a75bb0e1911f37535dce0e4c1521563269cde375"
+    },
+    "docs/ai/QA_WORKFLOW_V2_20261128.md": {
+      "mode": "100644",
+      "git_blob": "3642ab92f5fcea6dae56a5c6d909779cba986b1b"
+    },
+    "docs/ai/README.md": {
+      "mode": "100644",
+      "git_blob": "3749a8c3b1e9c65e2c18a636e5919d5375143326"
+    },
+    "docs/ai/WORKFLOW.md": {
+      "mode": "100644",
+      "git_blob": "4bd59cb8a02ee2ae062cf54534e61da40b0c3cae"
+    },
+    "docs/ai/evidence/android-target-20261129.json": {
+      "mode": "100644",
+      "git_blob": "3dd49783077898750fa5cd6f428d1cc5debfd013"
+    },
+    "docs/ai/evidence/dashboard-audit-20261129.json": {
+      "mode": "100644",
+      "git_blob": "c7ebf853cda7f63be5870ac598d3d75fccf62117"
+    },
+    "docs/ai/evidence/environment-readonly-20261128.json": {
+      "mode": "100644",
+      "git_blob": "051634e2da83e27a666cc0465742d9fba17e9cc2"
+    },
+    "docs/ai/evidence/environment-readonly-20261129.json": {
+      "mode": "100644",
+      "git_blob": "9372101ec0fa96aaeae5c89785903d4f594960c9"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130.acceptance.json": {
+      "mode": "100644",
+      "git_blob": "f190e02695a363ec3dff4c950e402f16b9df3b8b"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130.final.json": {
+      "mode": "100644",
+      "git_blob": "26b084dccf64ff249eaff8a0fc675f086d36cbac"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130.json": {
+      "mode": "100644",
+      "git_blob": "6b6445dc76e7921fa1cad195719a780b9ab3bc00"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/android-4003-build.json": {
+      "mode": "100644",
+      "git_blob": "a0756a43d05191cbe4b900356b993aeeb9f65785"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/anonymous-rest-verification.json": {
+      "mode": "100644",
+      "git_blob": "758feeb3e9bf68b9e882ab19c72502d6313da3da"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/final-checks.json": {
+      "mode": "100644",
+      "git_blob": "802467e544ad8db6d209aa90efec51f815fda723"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/final-source-before-docs.json": {
+      "mode": "100644",
+      "git_blob": "ada1b1628b98d8c969177e4e969e1d127f3c3e79"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/finalclosure-review.json": {
+      "mode": "100644",
+      "git_blob": "f67b5364d314359c569efaad2c9ba582355a7bc0"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/independent-source-review-416.json": {
+      "mode": "100644",
+      "git_blob": "d978b85d31dac610848188d6ec638b071bd1116d"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/installed-apk-verified.json": {
+      "mode": "100644",
+      "git_blob": "dd273d043176dd302201264273f5c6ae64c9f43c"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/native-a-4003.json": {
+      "mode": "100644",
+      "git_blob": "c4ce48f02527efc23abddbf173f2fce40364f6c8"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/native-a-b-a-4003.json": {
+      "mode": "100644",
+      "git_blob": "fbcf167cabee84d8427ffd198f2d84d489089b1d"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/native-b-4003.json": {
+      "mode": "100644",
+      "git_blob": "5370a49e1c18e6e65f19ca0cbd6fcc820802fe16"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/native-empty-search.json": {
+      "mode": "100644",
+      "git_blob": "8fdc7c7e721e950c73be911cadc96b0d437e8178"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rls-readonly-observed.json": {
+      "mode": "100644",
+      "git_blob": "8caacafef63b1d0ff79d8db001e43cb96bcd3f96"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rls-two-account.READONLY.BOUND.sql": {
+      "mode": "100644",
+      "git_blob": "a667dac840b58343dbaaaa18b33721bd39bf3623"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability-v1-failure.json": {
+      "mode": "100644",
+      "git_blob": "4f43ad5b2760f9149de196ae68112352d0341680"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability-v2-observed.json": {
+      "mode": "100644",
+      "git_blob": "7ee5b3632c4d2879095cc8db6331c118489bfd45"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability-v3-observed.json": {
+      "mode": "100644",
+      "git_blob": "d4dd32672743e827ad2b29f55afecc6590b0aade"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability.POSTFLIGHT.READONLY.sql": {
+      "mode": "100644",
+      "git_blob": "e8d887e10e2f5c558d4f049637cf17506c8cdf12"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability.READWRITE.sql": {
+      "mode": "100644",
+      "git_blob": "a8df124e950671f9b462007b102873e683b381df"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability.READWRITE.v2.sql": {
+      "mode": "100644",
+      "git_blob": "62ccdf4b18992292ed835fcdd6dcaad9cc43ab81"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability.READWRITE.v3.sql": {
+      "mode": "100644",
+      "git_blob": "a858fa1de0790d3ec86d4bad5d4cb5dfdd87d737"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability.v2.review.json": {
+      "mode": "100644",
+      "git_blob": "14564e53306963e81ae6dce4a6a307c7a3b259d9"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability.v3.POSTFLIGHT.READONLY.sql": {
+      "mode": "100644",
+      "git_blob": "c4d8e7aac8c0b93e97495249b8e42d6ddbd4528e"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/rollback-capability.v3.review.json": {
+      "mode": "100644",
+      "git_blob": "f0f21b9e13e7790aa4cb84d8588ec3c2d92a90cd"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/snapshot-exact-observed.json": {
+      "mode": "100644",
+      "git_blob": "274b645e15e5b23307594071fc9d47cb7bf32b67"
+    },
+    "docs/ai/evidence/m0-m1-runtime-20261130/snapshot-two-account.READONLY.sql": {
+      "mode": "100644",
+      "git_blob": "1063688b46405668525062ace75d47d14379c783"
+    },
+    "docs/ai/evidence/m1-dev-catalog-6/applied-import.sql": {
+      "mode": "100644",
+      "git_blob": "32a8831f75331bc83c72f20d5a68aa99c692e239"
+    },
+    "docs/ai/evidence/m1-dev-catalog-6/manifest.v1.json": {
+      "mode": "100644",
+      "git_blob": "bc4cfce4761d9370c2d0f975dc926aa1f61a002d"
+    },
+    "docs/ai/evidence/m1-dev-catalog-6/offline-checks.json": {
+      "mode": "100644",
+      "git_blob": "b38e98089762272724491b6dad0edbf2dacdbb23"
+    },
+    "docs/ai/evidence/m1-dev-catalog-6/owner-approval.json": {
+      "mode": "100644",
+      "git_blob": "0991ad18727d1d0c5fa00a78e635dc966ef29a95"
+    },
+    "docs/ai/evidence/m1-dev-catalog-6/postflight.json": {
+      "mode": "100644",
+      "git_blob": "f46dac4f0804ef8052f9d2b77149533b7ce70d8f"
+    },
+    "docs/ai/evidence/m1-dev-catalog-6/snapshot.json": {
+      "mode": "100644",
+      "git_blob": "95dacab9c67c495f312d54d9c172d3a33929fc1e"
+    },
+    "docs/ai/evidence/native-smoke-20261123.json": {
+      "mode": "100644",
+      "git_blob": "68d185a84388087923deed8a3d003cb4a2579dd0"
+    },
+    "docs/ai/evidence/nutrition-diary-live-read-20261129.json": {
+      "mode": "100644",
+      "git_blob": "b8bfa3d214e9776543050db603c7e85cb3a27cb0"
+    },
+    "docs/ai/evidence/nutrition-diary-read-20261129.json": {
+      "mode": "100644",
+      "git_blob": "4f3f05dc48a067269b36308a01060c5ad1bdca7f"
+    },
+    "docs/ai/evidence/nutrition-diary-ui-20261129.json": {
+      "mode": "100644",
+      "git_blob": "f5b383ab2adc70114a87c1c4d670bcf4265a844c"
+    },
+    "docs/ai/evidence/patch-smoke-20261122.json": {
+      "mode": "100644",
+      "git_blob": "8b2140cae6f4e9a2970fc9559f79ce4ea475d0af"
+    },
+    "docs/ai/evidence/process-lifecycle-20261128.json": {
+      "mode": "100644",
+      "git_blob": "00e937c5a160afb7761f442df3548ea322621006"
+    },
+    "docs/ai/evidence/process-watcher-20261128.json": {
+      "mode": "100644",
+      "git_blob": "28fd95c85830a07383b43de404569609c326e0de"
+    },
+    "docs/ai/evidence/project-preflight-task-20261128.json": {
+      "mode": "100644",
+      "git_blob": "9bc1be4c05968097353aa67843c65c005ab0bf4b"
+    },
+    "docs/ai/evidence/supabase-diary-read-metadata-20261129.json": {
+      "mode": "100644",
+      "git_blob": "53447078c02f095b52870d9ef9e5b49387ed2597"
+    },
+    "docs/ai/evidence/workflow-v2-audit-20261128.json": {
+      "mode": "100644",
+      "git_blob": "6276cd13b463858663e7a5071c9ff3ee285496ed"
+    },
+    "docs/ai/evidence/workflow-v2-edit-smoke-20261128.json": {
+      "mode": "100644",
+      "git_blob": "c08c64dd210481b73d68ce098dc6760c3fa8e203"
+    },
+    "docs/ai/templates/HANDOFF.md": {
+      "mode": "100644",
+      "git_blob": "032696d70e8cd6e700b0697f199e430a4b4057b1"
+    },
+    "docs/ai/templates/QA_REPORT.md": {
+      "mode": "100644",
+      "git_blob": "99767e3f081db415c590de9b41323472d3ff6139"
+    },
+    "docs/ai/templates/TASK.json": {
+      "mode": "100644",
+      "git_blob": "13f476962e5ed78a990dc5bfcfb24ab910075c7e"
+    },
+    "docs/ai/templates/TASK.md": {
+      "mode": "100644",
+      "git_blob": "7be35016f2b0a09849c9a0efac3a99d0371bfb26"
+    },
+    "docs/evidence/food_logging_android_b/01-raw-100g-preview.png": {
+      "mode": "100644",
+      "git_blob": "f2868598fecc9b8477e0079e1893a37554b20dc9"
+    },
+    "docs/evidence/food_logging_android_b/02-saved-100g.png": {
+      "mode": "100644",
+      "git_blob": "8f12a959a2ee49dd0e91248f39c37360745e360c"
+    },
+    "docs/evidence/food_logging_android_b/03-restart-one-100g.png": {
+      "mode": "100644",
+      "git_blob": "f177bcaf3d05f30176f09e7d28922f9463cad5fa"
+    },
+    "docs/evidence/food_logging_android_b/04-edit-150g-preview.png": {
+      "mode": "100644",
+      "git_blob": "ee3089406248622130ac3a69a9b8fed61cbcd7d1"
+    },
+    "docs/evidence/food_logging_android_b/05-restart-two-150g.png": {
+      "mode": "100644",
+      "git_blob": "c8f10f67f3c0273ed5fe15eb6dc019fd8ad44c6a"
+    },
+    "docs/evidence/food_logging_android_b/evidence.json": {
+      "mode": "100644",
+      "git_blob": "8b9a16be561a53d0dcbc71b3c2839578d026aa44"
+    },
+    "docs/handoff/NOURA_M2_M3_PUBLICATION_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "5f88188ed268ace178ffaa301ff8e0178573ad81"
+    },
+    "docs/handoff/NOURA_M3_HANDOFF_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "8a37fa908dac148540d4938a14e28288125063c1"
+    },
+    "docs/handoff/NOURA_M3_LOCAL_RESOURCES_20261206.json": {
+      "mode": "100644",
+      "git_blob": "8a9532ba13896d4825277973cbf4f18592dd96df"
+    },
+    "docs/m2/ANTIGRAVITY_EXERCISE_CARD_TASK_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "2abd787bf979a0416298ca10a894bbd1aeda12d1"
+    },
+    "docs/m2/ANTIGRAVITY_SET_WIDGETS_TASK_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "5fc7064dfcbb50f6162c9256dd618084966c493b"
+    },
+    "docs/m2/ANTIGRAVITY_WORKOUT_HISTORY_TASK_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "413a059cb4000d90c24e3c2cc1de9f181c5079ff"
+    },
+    "docs/m2/ANTIGRAVITY_WORKOUT_SESSION_EDITOR_TASK_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "2e69902ac5b25a688dac0824c0e0336c65871279"
+    },
+    "docs/m2/ANTIGRAVITY_WORKOUT_TIMEZONE_SETTINGS_TASK_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "2ec2b39649acb30cd93c1b737bad42ed4ff46d8d"
+    },
+    "docs/m2/ANTIGRAVITY_WORKOUT_WORKSPACE_FRAME_TASK_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "aa0fb59a5c7df7f508a5d6e26a0245aa53f87624"
+    },
+    "docs/m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.receipt.json": {
+      "mode": "100644",
+      "git_blob": "51b497a4b64a908985620c0b8bcc866b9ee88fc4"
+    },
+    "docs/m2/WORKOUT_4003_RECOVERY_DISPOSITION_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "ac89094b9962d05c7f692e22223c7da4c411c03a"
+    },
+    "docs/m2/WORKOUT_BACKEND_CONTRACT_V01.txt": {
+      "mode": "100644",
+      "git_blob": "64cbfb22e08f57a744deae8f4d0f175356631f19"
+    },
+    "docs/m2/WORKOUT_BACKEND_CONTRACT_V02.txt": {
+      "mode": "100644",
+      "git_blob": "bf710c96a3c892cb37a6c171bc3cd46df09f6a87"
+    },
+    "docs/m2/WORKOUT_BACKEND_FOUNDATION_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "b151047d52c2785eced2b79f8d310dd4acba30a9"
+    },
+    "docs/m2/WORKOUT_BACKEND_FOUNDATION_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "1603d4b881539b5c03608623c9ab45372abcee33"
+    },
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.receipt.json": {
+      "mode": "100644",
+      "git_blob": "a82a54309af6535c202b76b78c8b7c01e7791ad9"
+    },
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "d42e25619edf81897d030d26bcc3b764f0749669"
+    },
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.receipt.json": {
+      "mode": "100644",
+      "git_blob": "35e73e0bde68af8646467927e9b5bece154f5f5b"
+    },
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "e4ce42ea9248c1c9217b1a541e8adeda8715cf04"
+    },
+    "docs/m2/WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_REQUEST_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "355fe2415a41289a2d12eab676999bbdfa220416"
+    },
+    "docs/m2/WORKOUT_CALENDAR_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "800f64fff76264d1d0321591d7a8f2d8a4e1698c"
+    },
+    "docs/m2/WORKOUT_CALENDAR_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "4f48bf18e188b6f425f32b53e01a8d0d2b23d518"
+    },
+    "docs/m2/WORKOUT_CONTEXT_LOADER_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "b10e1a9faf676c9690c2b1be11c91ff28503439e"
+    },
+    "docs/m2/WORKOUT_CONTEXT_LOADER_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "c10100f82e7d911400a3f6a71c0a65f3182130f7"
+    },
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_20261206.receipt.json": {
+      "mode": "100644",
+      "git_blob": "83633daf873c3ffdefd53ba298f4e0b97af9654c"
+    },
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "51580fdd9e3ef4260cf87c7a8af629b3eac70a47"
+    },
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_20261206.receipt.json": {
+      "mode": "100644",
+      "git_blob": "22a6acf8cea6804a8c3010c86cfa9e37f3fc3115"
+    },
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "29a5b2accda62e630df1deee9b4deee8400bbc01"
+    },
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_INTAKE_20261206.receipt.json": {
+      "mode": "100644",
+      "git_blob": "cc6687e31dea92150b6a20a66fe27420ee48acaa"
+    },
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_INTAKE_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "27afe17c5e204ec296267765e82ea9eb60c646f9"
+    },
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_REQUEST_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "26c132fd6c60f5d6d73b952471a3cb812d4e918e"
+    },
+    "docs/m2/WORKOUT_CONTEXT_READ_CONTRACT_V01_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "3016162a668b7240290073e3c9364c980552a604"
+    },
+    "docs/m2/WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.receipt.json": {
+      "mode": "100644",
+      "git_blob": "606dfdeb01468a8a25008a7a5f04bfecc997d787"
+    },
+    "docs/m2/WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "d10920caabe9ae0bd8cf38ee70b265b07dd000c2"
+    },
+    "docs/m2/WORKOUT_D2_D3_RUNTIME_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "cfbe39e5a6983515dacea886e2759693e1089463"
+    },
+    "docs/m2/WORKOUT_D2_D3_RUNTIME_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "24d81745b856e6095cc1531c70bee5a3969b487d"
+    },
+    "docs/m2/WORKOUT_D2_D3_RUNTIME_REVIEW_REQUEST_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "5bb42e2d94f920a9b7b3e29497144377c347797b"
+    },
+    "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "b59269d2520a9bb499a3803c1522afe794948a48"
+    },
+    "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "8fcec75bc8f9383e1ef4e8217485e6fadd3572cb"
+    },
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.receipt.json": {
+      "mode": "100644",
+      "git_blob": "f6aae98f857e141c4723a0288b177a04953105be"
+    },
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "1a219359efcd415f8f4c62f5559fc106c0618fac"
+    },
+    "docs/m2/WORKOUT_DEV_D1_APPLY_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "e13f7a123ba9ff4d2704277c0cdb2c66f5d28b60"
+    },
+    "docs/m2/WORKOUT_DEV_D1_APPLY_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "d9da1971dd3b87418bb61bea34c01be59bc19120"
+    },
+    "docs/m2/WORKOUT_DEV_D1_INDEPENDENT_REVIEW_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "5089caa2e69347607585bd4793897f57f9ea1474"
+    },
+    "docs/m2/WORKOUT_DEV_D1_INDEPENDENT_REVIEW_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "e8d889aac57b63f6b38c88b52d21837c951da93a"
+    },
+    "docs/m2/WORKOUT_DEV_D1_REVIEW_REQUEST_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "bf8086015907d7b9fb364e9c04458ba525d64abd"
+    },
+    "docs/m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "c88cf06e33c244c40c162c60f657a10d0c280cf6"
+    },
+    "docs/m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "0b081a4758ec5a5258706e823e77aece5aee8efd"
+    },
+    "docs/m2/WORKOUT_DOMAIN_20261202.receipt.json": {
+      "mode": "100644",
+      "git_blob": "76659fdb548892adb55ba64dbe5111b7ccb90ac1"
+    },
+    "docs/m2/WORKOUT_DOMAIN_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "78376c58a9adf74aa70a12e9c94f6ddb60fbf08e"
+    },
+    "docs/m2/WORKOUT_EDITOR_ACTIONS_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "fbcce32946b4914c95f50e236f169f1e1759f630"
+    },
+    "docs/m2/WORKOUT_EDITOR_ACTIONS_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "3112b3e6c9440fc8e330150c0d7baa5bedb46278"
+    },
+    "docs/m2/WORKOUT_EXERCISE_CARD_REVIEW_20261202.receipt.json": {
+      "mode": "100644",
+      "git_blob": "6312066770c9556d3fb270d5418b2d38e9ff7d13"
+    },
+    "docs/m2/WORKOUT_EXERCISE_CARD_REVIEW_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "cc6b6d81fc08e77f293353cb0d5f474952ed03c4"
+    },
+    "docs/m2/WORKOUT_FOUNDATION_POSTGRES_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "2dd57a2e572fa0307fa5a54a32fc4bcb2989a52e"
+    },
+    "docs/m2/WORKOUT_FOUNDATION_POSTGRES_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "97d8338cdbf4e3203383882111235e10d39d55a0"
+    },
+    "docs/m2/WORKOUT_FOUNDATION_REVIEW_REQUEST_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "e105a74701921939b19113b218ec25f87b9785f5"
+    },
+    "docs/m2/WORKOUT_HISTORY_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "24d9d764137e2c686674ed55401e74bf8ab60e2f"
+    },
+    "docs/m2/WORKOUT_HISTORY_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "335b8df951b963e684922bc77ea10ccb7f7d21a1"
+    },
+    "docs/m2/WORKOUT_HISTORY_PANEL_REVIEW_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "376f230bf89072a11f9c31602590da70e04f8702"
+    },
+    "docs/m2/WORKOUT_HISTORY_PANEL_REVIEW_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "a9fdd1fb5a16bc49cb664038abb50e7d36fff4cd"
+    },
+    "docs/m2/WORKOUT_HOST_LIFECYCLE_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "c94aaaa05cf79700d817eec214f978e27188ab6e"
+    },
+    "docs/m2/WORKOUT_HOST_LIFECYCLE_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "64a7d5540938f972bdb700c5420b3598db7ad816"
+    },
+    "docs/m2/WORKOUT_M2_ACCEPTANCE_20261206.json": {
+      "mode": "100644",
+      "git_blob": "6a4e70a1debabeb59b0bb7e42288ebd0f1594359"
+    },
+    "docs/m2/WORKOUT_M2_CLOSURE_20261206.matrix.json": {
+      "mode": "100644",
+      "git_blob": "f0acd1fd94f38758e1662680cdd79c7d341374c2"
+    },
+    "docs/m2/WORKOUT_M2_CLOSURE_20261206.receipt.json": {
+      "mode": "100644",
+      "git_blob": "020dea05fd60dec22d144f22f1a4357424d771a0"
+    },
+    "docs/m2/WORKOUT_M2_CLOSURE_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "41676ebf1d5dc6488a8a8f896d27eb592826b11f"
+    },
+    "docs/m2/WORKOUT_M2_COMPLETION_20261205.matrix.json": {
+      "mode": "100644",
+      "git_blob": "0a4e88ea221d0b959446fcadb224d7faf6586a6a"
+    },
+    "docs/m2/WORKOUT_M2_COMPLETION_20261205.receipt.json": {
+      "mode": "100644",
+      "git_blob": "af5e9e42d47ec8eaec63968424b9ff88535f1d7f"
+    },
+    "docs/m2/WORKOUT_M2_COMPLETION_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "24a229d5c405ab0b0c36bda30b5d0332db48598c"
+    },
+    "docs/m2/WORKOUT_M2_DEV_RUNBOOK_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "92a19719d0f41aac456b67463ecd7acb148c2fdc"
+    },
+    "docs/m2/WORKOUT_M2_FINAL_REVIEW_20261205.receipt.json": {
+      "mode": "100644",
+      "git_blob": "cec7db490900b4f9748d0867cae225fe2505dd4a"
+    },
+    "docs/m2/WORKOUT_M2_FINAL_REVIEW_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "81431edf6c2ed2ab286d4170f0808ef3d8d36e97"
+    },
+    "docs/m2/WORKOUT_M2_FINAL_REVIEW_INTAKE_20261205.receipt.json": {
+      "mode": "100644",
+      "git_blob": "e0ddb8bfcc14dcbfbb8fe496096c9cad20b368fb"
+    },
+    "docs/m2/WORKOUT_M2_FINAL_REVIEW_INTAKE_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "4de92b784e4421b78cd0dda9284cc4491dff707e"
+    },
+    "docs/m2/WORKOUT_M2_FINAL_REVIEW_REQUEST_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "6a2d8c114215475ebe1bc563fae2dd24975b2959"
+    },
+    "docs/m2/WORKOUT_M2_NON_AUTHOR_REVIEW_20261206.receipt.json": {
+      "mode": "100644",
+      "git_blob": "5814f11064d5cebecda3e2b7c347732e41bed4ea"
+    },
+    "docs/m2/WORKOUT_M2_NON_AUTHOR_REVIEW_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "b2e9c9535f6d206113fa4c11c924f955ef590070"
+    },
+    "docs/m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json": {
+      "mode": "100644",
+      "git_blob": "3b88fa7d11a28604c8d41bfec1d4e30c440c49b2"
+    },
+    "docs/m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.receipt.json": {
+      "mode": "100644",
+      "git_blob": "052dc2a792471365978f35e44fa5a8971c6919a8"
+    },
+    "docs/m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.txt": {
+      "mode": "100644",
+      "git_blob": "f6dcbcce5fe684efb007fe7ab11a9952653826ec"
+    },
+    "docs/m2/WORKOUT_M2_STABILITY_20261205.receipt.json": {
+      "mode": "100644",
+      "git_blob": "ac4694727402122cbabe04c9bbbb9de4247a6bb7"
+    },
+    "docs/m2/WORKOUT_M2_STABILITY_20261205.txt": {
+      "mode": "100644",
+      "git_blob": "a161ed7ca26af40bd4ee37765ecb5728a08b41a3"
+    },
+    "docs/m2/WORKOUT_PENDING_STORE_20261202.receipt.json": {
+      "mode": "100644",
+      "git_blob": "c2b7a169c2f3b17169568bbe015d0cd4cebd872d"
+    },
+    "docs/m2/WORKOUT_PENDING_STORE_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "4958dce965639217dd9691e819003f5725981071"
+    },
+    "docs/m2/WORKOUT_PRODUCT_WIRING_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "ee948dccb9bd3840f8a9412d4231917f0f26134d"
+    },
+    "docs/m2/WORKOUT_PRODUCT_WIRING_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "b94ac7292385cdc3cb0fa4076ac491acf1206158"
+    },
+    "docs/m2/WORKOUT_READS_REVIEW_REQUEST_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "74167010e693be518724076a16fb71aa8a602ea1"
+    },
+    "docs/m2/WORKOUT_REMOTE_PREFLIGHT_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "50492a0b8f1cad2309968e0320c9a6b28ddff1b7"
+    },
+    "docs/m2/WORKOUT_SDK_SESSION_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "ca38819b4218e99c31d46200a21c3fb3bce04386"
+    },
+    "docs/m2/WORKOUT_SDK_SESSION_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "7f101f292f6a7d852a0346b64e52401afdaf5e29"
+    },
+    "docs/m2/WORKOUT_SERVER_PREVIEW_V2_20261202.receipt.json": {
+      "mode": "100644",
+      "git_blob": "dfd1454c5484b059572f1f527f87f01bc8954554"
+    },
+    "docs/m2/WORKOUT_SERVER_PREVIEW_V2_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "aed034700b6f6603fbff51fb628ff4d8ebf8ef00"
+    },
+    "docs/m2/WORKOUT_SESSION_CONTROLLER_20261202.receipt.json": {
+      "mode": "100644",
+      "git_blob": "e8037b3656ed48bbbc12d6e6ea38544dd181b1ec"
+    },
+    "docs/m2/WORKOUT_SESSION_CONTROLLER_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "38b55843b40e211e0f2944114da011f46322235e"
+    },
+    "docs/m2/WORKOUT_SESSION_EDITOR_REVIEW_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "69cc4ef5ec47eba38582eb474fc07743614541d8"
+    },
+    "docs/m2/WORKOUT_SESSION_EDITOR_REVIEW_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "19148670c304d6bd126964a2a91860a13434eec9"
+    },
+    "docs/m2/WORKOUT_TIMEZONE_OWNER_DECISION_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "0c4e09fd71b7f454264776b03644fe4ec2810754"
+    },
+    "docs/m2/WORKOUT_TIMEZONE_PANEL_REVIEW_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "64901d717888aefdb330b2d401a3a9f2c2221fce"
+    },
+    "docs/m2/WORKOUT_TIMEZONE_PANEL_REVIEW_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "78e93bce063534538bca96e526af3fb9e9c64ac9"
+    },
+    "docs/m2/WORKOUT_TIMEZONE_PREFERENCE_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "60a4860c9c8141a38e84c166fb86691bbb2ba855"
+    },
+    "docs/m2/WORKOUT_TIMEZONE_PREFERENCE_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "78018c9a4a9171bd4341df908b92994e2e4d1ebf"
+    },
+    "docs/m2/WORKOUT_TIMEZONE_REVIEW_REQUEST_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "b8b55f9458bdf271b6cf02e5baa2067850997382"
+    },
+    "docs/m2/WORKOUT_TIMEZONE_SETTINGS_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "43c9a90159e18da47d63d8406fded8ac74723948"
+    },
+    "docs/m2/WORKOUT_TIMEZONE_SETTINGS_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "aeb08317ecd929c71436c578f162dbe10c76d028"
+    },
+    "docs/m2/WORKOUT_WIDGETS_CODEX_REVIEW_20261202.receipt.json": {
+      "mode": "100644",
+      "git_blob": "fb881a10638e39f20b8b48d8579b2bd747154090"
+    },
+    "docs/m2/WORKOUT_WIDGETS_CODEX_REVIEW_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "74baa27aa7e1448e2404abddc6485926cb1def09"
+    },
+    "docs/m2/WORKOUT_WORKSPACE_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "ab62e74dc1762274f9da29ba048da3356681cb04"
+    },
+    "docs/m2/WORKOUT_WORKSPACE_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "4a3ced4974315bb6f92eb9f186ba6e6834e11cc1"
+    },
+    "docs/m2/WORKOUT_WORKSPACE_FRAME_REVIEW_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "598fe703cfc8d13e52924668256aa40c4aca9a02"
+    },
+    "docs/m2/WORKOUT_WORKSPACE_FRAME_REVIEW_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "d8079094860b668951b7df6ef3938a39a2b201c8"
+    },
+    "docs/m2/WORKOUT_WORKSPACE_VIEW_20261203.receipt.json": {
+      "mode": "100644",
+      "git_blob": "53aed125118e8018cc08a51f5a07c8e0a24f900b"
+    },
+    "docs/m2/WORKOUT_WORKSPACE_VIEW_20261203.txt": {
+      "mode": "100644",
+      "git_blob": "8fd799503de58d1f6643bbd29525dc2e45f06855"
+    },
+    "docs/m2/WORKOUT_WRITER_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "27b8745188f7c388275b9e109b79aa3b51c6d600"
+    },
+    "docs/m2/WORKOUT_WRITER_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "bf8f19b3879a031e4395fe8a4b8348d2b0e00cde"
+    },
+    "docs/m2/WORKOUT_WRITER_INDEPENDENT_REVIEW_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "eeae433f7e50311d4a6715b6714592de79b7b833"
+    },
+    "docs/m2/WORKOUT_WRITER_INDEPENDENT_REVIEW_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "7fd6dfb6ca4c54ff71431af59cafbb5d0585a59c"
+    },
+    "docs/m2/WORKOUT_WRITER_REVALIDATION_REVIEW_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "a3649aa563ded1f3a70dedacf03aa9cfb85c231b"
+    },
+    "docs/m2/WORKOUT_WRITER_REVALIDATION_REVIEW_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "ae38cba4ae624762080a4279591b1aa91a275de0"
+    },
+    "docs/m2/WORKOUT_WRITER_REVIEW_FIXES_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "f3958b21773f03401dcb1b7f24ae5ee280d2258f"
+    },
+    "docs/m2/WORKOUT_WRITER_REVIEW_FIXES_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "97d6653ce461f848c294d2237d586d733006e979"
+    },
+    "docs/m2/WORKOUT_WRITER_REVIEW_REQUEST_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "fc8b1a3cc4060e650059c2857f7d127d69e0b4fe"
+    },
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "39b5f079f286b8121010344766074dcd24c24db7"
+    },
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "35faceaeafa39752442216f982c962cf68ecd5f0"
+    },
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_INTAKE_20261204.receipt.json": {
+      "mode": "100644",
+      "git_blob": "c0525148ce8769ff7a93fd03f7fe2492316c51b6"
+    },
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_INTAKE_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "65518d5a9c1d9281ac2db4eb2523562c2bca1918"
+    },
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_REQUEST_20261204.txt": {
+      "mode": "100644",
+      "git_blob": "c3ba12eea3530612a18df4027ec5ef133ec92a8a"
+    },
+    "docs/m2/deployment/workout_ac_w1_w3.proposed.json": {
+      "mode": "100644",
+      "git_blob": "416e2114ff794b5bf0ea2cdf528ea9af73cecc02"
+    },
+    "docs/m2/deployment/workout_catalog_dev4.proposed.json": {
+      "mode": "100644",
+      "git_blob": "4b8f453fd21db381f4f8b2d14b719e29b6839cc4"
+    },
+    "docs/m2/deployment/workout_catalog_dev4.proposed.sql": {
+      "mode": "100644",
+      "git_blob": "a4806a83b20b1141baec796c804ea2efc3c5d5a4"
+    },
+    "docs/m2/deployment/workout_dev_deployment.manifest.json": {
+      "mode": "100644",
+      "git_blob": "32e84d2aff19ad7a2d68eba2a04b55530c5c26df"
+    },
+    "docs/m2/handoff/ANTIGRAVITY_UI_SURVEY_REVISED_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "9f73c395daa7eba2fb8867e3387f5fd8c8eae6c5"
+    },
+    "docs/m2/handoff/CODEX_M2_UI_CONTRACT_V01.txt": {
+      "mode": "100644",
+      "git_blob": "25f6154bd61d9850e5a16136e7f4d100899c6b05"
+    },
+    "docs/m2/handoff/CODEX_UI_SURVEY_REVIEW_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "012d4041d13b2ed097d186e46167b13d4d129a41"
+    },
+    "docs/m2/handoff/NOURA_M2_TIEP_NHAN_VA_Q5_DRAFT.txt": {
+      "mode": "100644",
+      "git_blob": "23cab5a256e8c466c0a0429be76c6202f45d3079"
+    },
+    "docs/m2/handoff/Q5_OWNER_DECISION_20261202.txt": {
+      "mode": "100644",
+      "git_blob": "8c38a2865250501e9c58ecab35ebfe0f54662133"
+    },
+    "docs/m2/handoff/workout-fixtures.proposed.json": {
+      "mode": "100644",
+      "git_blob": "d554f1012124ee4c395536ab9f587e76fa24006b"
+    },
+    "integration_test/food_diary_android_test.dart": {
+      "mode": "100644",
+      "git_blob": "72d776d3b04c4430125934e11eedf4d1db02e5e3"
+    },
+    "integration_test/workout_dev_native_test.dart": {
+      "mode": "100644",
+      "git_blob": "fd346721e7244e717d4f54146f3e0da9be60011e"
+    },
+    "lib/app/noura_app.dart": {
+      "mode": "100644",
+      "git_blob": "7cdd0da1c10c321af65394be1ff5dc8d78fb80dd"
+    },
+    "lib/app/router/app_router.dart": {
+      "mode": "100644",
+      "git_blob": "885fbc5885f02c323947c11205cb7e0d5a4b56bc"
+    },
+    "lib/app/router/app_routes.dart": {
+      "mode": "100644",
+      "git_blob": "6c25800ff817e04bb2b4a7ffca4cabb9c721049b"
+    },
+    "lib/core/config/configuration_required_page.dart": {
+      "mode": "100644",
+      "git_blob": "517bd1b48804295a3429c944170cf5404b550289"
+    },
+    "lib/core/config/supabase_config.dart": {
+      "mode": "100644",
+      "git_blob": "c9e9f99c5c07e4a3d6b64d0d73e89c0c40b9a398"
+    },
+    "lib/core/errors/safe_error_mapper.dart": {
+      "mode": "100644",
+      "git_blob": "3b2430d4c93d282706d90fce71914a4ee717daca"
+    },
+    "lib/core/theme/app_colors.dart": {
+      "mode": "100644",
+      "git_blob": "1ef4e66d4ff0dc025b54340f22188c2991a7ba29"
+    },
+    "lib/core/theme/app_tokens.dart": {
+      "mode": "100644",
+      "git_blob": "adb53cf29202b558aa81bb88f906cc7d4fc60914"
+    },
+    "lib/core/theme/noura_theme.dart": {
+      "mode": "100644",
+      "git_blob": "a07a0ed6310652d6ace9f63891f54d190a8ede1f"
+    },
+    "lib/core/widgets/noura_branded_page.dart": {
+      "mode": "100644",
+      "git_blob": "974b5839703752ada6e95be11c7e27d60cec9b2a"
+    },
+    "lib/core/widgets/noura_buttons.dart": {
+      "mode": "100644",
+      "git_blob": "3e2e0fa3ae56784a0c8d6639784311cb5642fde3"
+    },
+    "lib/core/widgets/noura_empty_state.dart": {
+      "mode": "100644",
+      "git_blob": "e1a6a0d1dc4a00c4b5c5fa35a9735e6557e60457"
+    },
+    "lib/core/widgets/noura_icon_action.dart": {
+      "mode": "100644",
+      "git_blob": "afc6f3ff1954b2e5819ed38ca1742c6e71d71a8a"
+    },
+    "lib/core/widgets/noura_inline_message.dart": {
+      "mode": "100644",
+      "git_blob": "2d1889ac9ed5813326bdbed954cb0e74c9af79c5"
+    },
+    "lib/core/widgets/noura_intro_composition.dart": {
+      "mode": "100644",
+      "git_blob": "f726b9e8a7336ea014f6b041493f6cd323f578c3"
+    },
+    "lib/core/widgets/noura_mascot_stage.dart": {
+      "mode": "100644",
+      "git_blob": "f0f8cac164901bca97fdae30306765bd7822f206"
+    },
+    "lib/core/widgets/noura_metric_summary.dart": {
+      "mode": "100644",
+      "git_blob": "9a517b1ab50949672ce8665760391c02d94ab0b8"
+    },
+    "lib/core/widgets/noura_page.dart": {
+      "mode": "100644",
+      "git_blob": "793111702942aac8470a20e5ee44cf754d968cf3"
+    },
+    "lib/core/widgets/noura_progress_header.dart": {
+      "mode": "100644",
+      "git_blob": "42e60d93f3f2eb328ee72eddb59d8cfff168221e"
+    },
+    "lib/core/widgets/noura_progress_ring.dart": {
+      "mode": "100644",
+      "git_blob": "1a4e0430dafe147a7a804a7977fdbea7d977f1c7"
+    },
+    "lib/core/widgets/noura_scene_background.dart": {
+      "mode": "100644",
+      "git_blob": "66caacdec4c4912cec72f471ccb874f045452480"
+    },
+    "lib/core/widgets/noura_section_header.dart": {
+      "mode": "100644",
+      "git_blob": "2657c910d8e7d585a52fe1fb0ee9a9c5153fd5af"
+    },
+    "lib/core/widgets/noura_splash_page.dart": {
+      "mode": "100644",
+      "git_blob": "b568cf06a668003cfd7cabd18c62b6630e65c4e3"
+    },
+    "lib/core/widgets/noura_status_chip.dart": {
+      "mode": "100644",
+      "git_blob": "0e7b04feb741beb0e48a8c9fb90e301fa60ac424"
+    },
+    "lib/core/widgets/noura_surface.dart": {
+      "mode": "100644",
+      "git_blob": "b5de26502362ec287c7ae5067506ef647848af74"
+    },
+    "lib/dev/workout_binding_sink_web.dart": {
+      "mode": "100644",
+      "git_blob": "b6132d2c40d386a9556cefa5fdaa86a52bce311d"
+    },
+    "lib/dev/workout_dev_activation.dart": {
+      "mode": "100644",
+      "git_blob": "baa12dca69351351bad81e85421b23fbcbfd79a3"
+    },
+    "lib/dev/workout_runtime_binding.dart": {
+      "mode": "100644",
+      "git_blob": "9c66b17515ed38671af36ec9ff6f657cd1f6f51f"
+    },
+    "lib/development/android_food_development_app.dart": {
+      "mode": "100644",
+      "git_blob": "3aeadf58a892e42bf0cf31255a0a3dc63741abba"
+    },
+    "lib/development/development_catalog_reader.dart": {
+      "mode": "100644",
+      "git_blob": "3539e557f70ddb6539693a983eeac3764d008167"
+    },
+    "lib/development/food_fixture.dart": {
+      "mode": "100644",
+      "git_blob": "77567ce8435ffc5e12e96f70d44321ba4da88a2b"
+    },
+    "lib/development/local_catalog_pilot.dart": {
+      "mode": "100644",
+      "git_blob": "ba9c28cf2c862b83ea8aa1c3ab83d36f78dc4161"
+    },
+    "lib/development/local_catalog_pilot_data.dart": {
+      "mode": "100644",
+      "git_blob": "e448c71bdcc337f16a9f1f80f8d76578ad222de5"
+    },
+    "lib/features/auth/application/auth_controller.dart": {
+      "mode": "100644",
+      "git_blob": "d7dbf08c6db709cb89db1a82325af65bea8d56cd"
+    },
+    "lib/features/auth/data/supabase_authentication_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "fd6d22202d0954cd6c02255a745aa69ea3152860"
+    },
+    "lib/features/auth/domain/auth_models.dart": {
+      "mode": "100644",
+      "git_blob": "154b1e545c1fd6d07337dce99610af76a8f5c522"
+    },
+    "lib/features/auth/domain/authentication_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "787a125de2a21bc4647c37883678e37f3b64b268"
+    },
+    "lib/features/auth/presentation/otp_verification_page.dart": {
+      "mode": "100644",
+      "git_blob": "5ce3df15890fcb6e7e9ce49adfaae2675401f68b"
+    },
+    "lib/features/food_logging/application/food_diary_controller.dart": {
+      "mode": "100644",
+      "git_blob": "05509948ad8597829977820003b5eb15c6f396bf"
+    },
+    "lib/features/food_logging/data/memory_diary_repository.dart": {
+      "mode": "100644",
+      "git_blob": "f4367857c444c125c4da1496149f257121a4a875"
+    },
+    "lib/features/food_logging/data/sqlite_diary_repository.dart": {
+      "mode": "100644",
+      "git_blob": "0572d388fcb921f8fca9a9e700d4391a8fb7b930"
+    },
+    "lib/features/food_logging/domain/diary_storage_failure.dart": {
+      "mode": "100644",
+      "git_blob": "121d8e7a00b0241482b6161102f0a27d983b4d90"
+    },
+    "lib/features/food_logging/domain/food_diary.dart": {
+      "mode": "100644",
+      "git_blob": "ac0f972bb836edd1ec95cb4ccb52875719087c5c"
+    },
+    "lib/features/food_logging/presentation/food_diary_page.dart": {
+      "mode": "100644",
+      "git_blob": "f9795f43d117c88c9e1a8aff94f4019fe3ddfa7e"
+    },
+    "lib/features/nutrition_diary/application/nutrition_add_controller.dart": {
+      "mode": "100644",
+      "git_blob": "6707c72c37d3b5f8ecd0db0f40d8de80f6efd5a9"
+    },
+    "lib/features/nutrition_diary/application/nutrition_diary_controller.dart": {
+      "mode": "100644",
+      "git_blob": "0227a7cffa920912102818bf626551aeef12c25d"
+    },
+    "lib/features/nutrition_diary/data/nutrition_diary_reader.dart": {
+      "mode": "100644",
+      "git_blob": "ca4b96909af2f93728e0dcaf17bb5557acdb6932"
+    },
+    "lib/features/nutrition_diary/data/sqlite_nutrition_pending_store.dart": {
+      "mode": "100644",
+      "git_blob": "b36f08ab88479ec43c1d9ae7edfc15cb48b3d245"
+    },
+    "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart": {
+      "mode": "100644",
+      "git_blob": "3ed4a81744674cfd7df287d4b4452f340391f526"
+    },
+    "lib/features/nutrition_diary/data/supabase_nutrition_food_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "efd249b05c556fb753d6b6e15f9580ebe2daa583"
+    },
+    "lib/features/nutrition_diary/domain/nutrition_diary_read.dart": {
+      "mode": "100644",
+      "git_blob": "48fd07565fe55c24809015243d50647ea1735150"
+    },
+    "lib/features/nutrition_diary/domain/nutrition_food.dart": {
+      "mode": "100644",
+      "git_blob": "d59cd580ed1ba6d88f4f9a99636ddc9b434d17fe"
+    },
+    "lib/features/nutrition_diary/presentation/nutrition_add_screen.dart": {
+      "mode": "100644",
+      "git_blob": "154d42e64b285f0ff4d5bc977753b50c14635e5a"
+    },
+    "lib/features/nutrition_diary/presentation/nutrition_diary_screen.dart": {
+      "mode": "100644",
+      "git_blob": "3a8224f1487b760bcdd0dc56912f55619762e881"
+    },
+    "lib/features/onboarding/application/onboarding_controller.dart": {
+      "mode": "100644",
+      "git_blob": "374f3be0e028028bf4aa49b99e650b1c4c5e6ac8"
+    },
+    "lib/features/onboarding/data/onboarding_rpc_payload.dart": {
+      "mode": "100644",
+      "git_blob": "afed2a511d55f655b2e77875968bc776ed11e7c3"
+    },
+    "lib/features/onboarding/data/supabase_onboarding_persistence_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "6a7b023788d682093542618a1fd14dd13879f907"
+    },
+    "lib/features/onboarding/domain/daily_plan_calculator.dart": {
+      "mode": "100644",
+      "git_blob": "f87dee1f69c648eeaf5959c49321a1a00cd06c51"
+    },
+    "lib/features/onboarding/domain/onboarding_persistence_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "621163cb49bc1ff4808d6c97b90f186d91b4bcbc"
+    },
+    "lib/features/onboarding/domain/onboarding_profile.dart": {
+      "mode": "100644",
+      "git_blob": "b5403b372ec4c2d650e5c0db47f645be6cbeff22"
+    },
+    "lib/features/onboarding/domain/onboarding_validators.dart": {
+      "mode": "100644",
+      "git_blob": "43240f2adfbc9c840086dae2cdbcb2dffe201cef"
+    },
+    "lib/features/onboarding/presentation/activity_level_page.dart": {
+      "mode": "100644",
+      "git_blob": "ecf0c1a408943d5d0dd53bb95d67c336c7dcd60b"
+    },
+    "lib/features/onboarding/presentation/body_details_page.dart": {
+      "mode": "100644",
+      "git_blob": "1607bc1fa191fcb30944ebe975faed02806162c5"
+    },
+    "lib/features/onboarding/presentation/daily_plan_page.dart": {
+      "mode": "100644",
+      "git_blob": "540a550d595a7ddae5d745e16024bd1bcb9784c6"
+    },
+    "lib/features/onboarding/presentation/email_auth_pages.dart": {
+      "mode": "100644",
+      "git_blob": "8f8cbb8554e9335025c99fc245bd2c2c16a183c0"
+    },
+    "lib/features/onboarding/presentation/goal_page.dart": {
+      "mode": "100644",
+      "git_blob": "086e6c5b9ca40ca4db2e18240a7e21aaa803b3c6"
+    },
+    "lib/features/onboarding/presentation/intro_carousel_page.dart": {
+      "mode": "100644",
+      "git_blob": "c7776bbee5d575d5f4cad447e4a99223a73adf6d"
+    },
+    "lib/features/onboarding/presentation/welcome_page.dart": {
+      "mode": "100644",
+      "git_blob": "7cbd00e9c9dd661220c34d15fa40c357e4c7e7de"
+    },
+    "lib/features/onboarding/presentation/widgets/onboarding_step_scaffold.dart": {
+      "mode": "100644",
+      "git_blob": "eb6d4766d38e2b62fee5287bdf3f3d20ce332463"
+    },
+    "lib/features/profile/application/nickname_draft_controller.dart": {
+      "mode": "100644",
+      "git_blob": "734580ceb752d22aae3e9ed13f9e3a34cc7bb2b1"
+    },
+    "lib/features/profile/data/supabase_profile_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "468b36a383f1dbabfce65daf7def8846f806ab97"
+    },
+    "lib/features/profile/domain/nickname_validator.dart": {
+      "mode": "100644",
+      "git_blob": "caafcb3f1841ad97bcbb7e2dbbee5ff777faec33"
+    },
+    "lib/features/profile/domain/profile_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "a81b8fb06da19ece226c6d49945e1ec7c673f341"
+    },
+    "lib/features/profile/presentation/nickname_setup_page.dart": {
+      "mode": "100644",
+      "git_blob": "5bec2df832b41ed9e040ee88966f05cee433cbf3"
+    },
+    "lib/features/shell/presentation/app_shell.dart": {
+      "mode": "100644",
+      "git_blob": "39eeb0ca4e74afb4229fa7fd15765d273d7f5420"
+    },
+    "lib/features/shell/presentation/noura_responsive_frame.dart": {
+      "mode": "100644",
+      "git_blob": "a2570825b75a0331db43b341518d550cd32ea5b9"
+    },
+    "lib/features/shell/presentation/placeholder_page.dart": {
+      "mode": "100644",
+      "git_blob": "29b9ef7af687cce41044a21bc98c5b5ef2cfef77"
+    },
+    "lib/features/today/domain/day_greeting.dart": {
+      "mode": "100644",
+      "git_blob": "b931cfb8e63c30a0edcb3aac86b61e8e7ac44aed"
+    },
+    "lib/features/workout/application/workout_calendar.dart": {
+      "mode": "100644",
+      "git_blob": "106e9690a8cb1c4aee9afe98f6dff09c2b6cf090"
+    },
+    "lib/features/workout/application/workout_catalog_option.dart": {
+      "mode": "100644",
+      "git_blob": "fdef44437028132eb40f8fd0e728580174c22689"
+    },
+    "lib/features/workout/application/workout_draft_editor.dart": {
+      "mode": "100644",
+      "git_blob": "5f9bc9036cb3474726934018ae325d16d8d44b94"
+    },
+    "lib/features/workout/application/workout_history_controller.dart": {
+      "mode": "100644",
+      "git_blob": "4bc29b8366eb2eb98de57805b0e8963298f4e7df"
+    },
+    "lib/features/workout/application/workout_host_providers.dart": {
+      "mode": "100644",
+      "git_blob": "f58a3824130ea0bfaa2bfdf6b9dc3ced4c342171"
+    },
+    "lib/features/workout/application/workout_server_preview.dart": {
+      "mode": "100644",
+      "git_blob": "db1c67d81a2d7138382b2152ba6dcae8fde31411"
+    },
+    "lib/features/workout/application/workout_session_controller.dart": {
+      "mode": "100644",
+      "git_blob": "52554e6fab72744e95632ff1801fdd8bec501feb"
+    },
+    "lib/features/workout/application/workout_session_draft.dart": {
+      "mode": "100644",
+      "git_blob": "f46673b79f03f824dd6d527f8c30dc85f17e2cd5"
+    },
+    "lib/features/workout/application/workout_set_input.dart": {
+      "mode": "100644",
+      "git_blob": "a1e68ad9eadb8a172064327272451a44e28b8714"
+    },
+    "lib/features/workout/application/workout_timezone_settings_controller.dart": {
+      "mode": "100644",
+      "git_blob": "68f8755e254b6083536f44a853a2c7023b0a390f"
+    },
+    "lib/features/workout/application/workout_workspace_controller.dart": {
+      "mode": "100644",
+      "git_blob": "6b3991906cf6955aad7e035820efad82c94a7a94"
+    },
+    "lib/features/workout/data/sqlite_workout_command_store.dart": {
+      "mode": "100644",
+      "git_blob": "7f2c74fd83962858e561e12e3334c0e49f1192f8"
+    },
+    "lib/features/workout/data/supabase_workout_host_context_loader.dart": {
+      "mode": "100644",
+      "git_blob": "587452ba9d170d9b7337287a9758cae88727016c"
+    },
+    "lib/features/workout/data/supabase_workout_host_controller.dart": {
+      "mode": "100644",
+      "git_blob": "15557b1c23c6ff314accc0bab86bb13cffccb282"
+    },
+    "lib/features/workout/data/supabase_workout_read_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "02edbd6b2f0cd4a9ed4ebefec97518261a9396fe"
+    },
+    "lib/features/workout/data/supabase_workout_session_source.dart": {
+      "mode": "100644",
+      "git_blob": "58e6ca8fe411ead518595d0a22f2869ddc6d34f9"
+    },
+    "lib/features/workout/data/supabase_workout_timezone_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "599a4cfa54a256081bda8b6c9037d7c5d89ed1c7"
+    },
+    "lib/features/workout/data/supabase_workout_write_gateway.dart": {
+      "mode": "100644",
+      "git_blob": "50cf58d5ec4af720c042f555a4fabb1b01d5128f"
+    },
+    "lib/features/workout/data/workout_calendar_resolver.dart": {
+      "mode": "100644",
+      "git_blob": "8e0c1e7652cecf95df875e178ca2e9846df9ca50"
+    },
+    "lib/features/workout/data/workout_load_trace.dart": {
+      "mode": "100644",
+      "git_blob": "0b21f548db0c9e333f46ad56bdbb2ae0290cac55"
+    },
+    "lib/features/workout/data/workout_pending_codec.dart": {
+      "mode": "100644",
+      "git_blob": "68b599683363b7da2512513d2a205d062f4b64f4"
+    },
+    "lib/features/workout/domain/workout.dart": {
+      "mode": "100644",
+      "git_blob": "b422578ba5e6eaec2550657f3a3a50cd113a44f3"
+    },
+    "lib/features/workout/domain/workout_summary.dart": {
+      "mode": "100644",
+      "git_blob": "87d5b7f96ec073f70089d8996cbc9f08c2e43e5b"
+    },
+    "lib/features/workout/presentation/widgets/workout_connected_timezone_settings_panel.dart": {
+      "mode": "100644",
+      "git_blob": "68fcd21607fd061836e87495fe2ea21a2777bf6d"
+    },
+    "lib/features/workout/presentation/widgets/workout_exercise_card.dart": {
+      "mode": "100644",
+      "git_blob": "e1bdef67695b4716fe4c06dc8e4cfcddea2ae7f9"
+    },
+    "lib/features/workout/presentation/widgets/workout_history_panel.dart": {
+      "mode": "100644",
+      "git_blob": "701613d56471a2c8f1a04c379ca39d27ddb334c4"
+    },
+    "lib/features/workout/presentation/widgets/workout_host_panel.dart": {
+      "mode": "100644",
+      "git_blob": "6bf7557cb46c836da010af222619d9c50821cb9b"
+    },
+    "lib/features/workout/presentation/widgets/workout_review_warning_dialog.dart": {
+      "mode": "100644",
+      "git_blob": "ce738845f8a9b7363c11c7727fc05b90811c1b4c"
+    },
+    "lib/features/workout/presentation/widgets/workout_session_editor_panel.dart": {
+      "mode": "100644",
+      "git_blob": "f3a0dc0fd521f3de09b4881e43ccad8b364a957f"
+    },
+    "lib/features/workout/presentation/widgets/workout_set_row.dart": {
+      "mode": "100644",
+      "git_blob": "b6d559ff0e00ba710ad3aeed55ded9474cf7d334"
+    },
+    "lib/features/workout/presentation/widgets/workout_timezone_settings_panel.dart": {
+      "mode": "100644",
+      "git_blob": "0a6936de44afa9906b3c002224f167e5a300b9b1"
+    },
+    "lib/features/workout/presentation/widgets/workout_workspace_frame.dart": {
+      "mode": "100644",
+      "git_blob": "786aa469d027b76873b005df379ed00e284ef265"
+    },
+    "lib/features/workout/presentation/widgets/workout_workspace_view.dart": {
+      "mode": "100644",
+      "git_blob": "471bdf7af9146d5addd411c2ae542160d69a8aa8"
+    },
+    "lib/features/workout/presentation/workout_page.dart": {
+      "mode": "100644",
+      "git_blob": "a8dbf3da7ea97228d02587bf2bf257f8227b0ffb"
+    },
+    "lib/main.dart": {
+      "mode": "100644",
+      "git_blob": "5fe271e5c025184c4901444fee4922262ce8ef73"
+    },
+    "lib/main_food_dev.dart": {
+      "mode": "100644",
+      "git_blob": "fcefbc6464ffc5fee70a173bacc14364e4a4532c"
+    },
+    "lib/main_workout_dev.dart": {
+      "mode": "100644",
+      "git_blob": "48118e09d7010d21ed79082f4d7f3e58e1c4bc8b"
+    },
+    "lib/main_workout_runtime.dart": {
+      "mode": "100644",
+      "git_blob": "750c01729a1fa2c92772d3a0a16ddcb6c64cabec"
+    },
+    "pubspec.lock": {
+      "mode": "100644",
+      "git_blob": "b08ebb818cdf914ade82bfe2279e9366e7ac2bb0"
+    },
+    "pubspec.yaml": {
+      "mode": "100644",
+      "git_blob": "cf94a744045a2f51187e3732921859f0e11bf062"
+    },
+    "supabase/README.md": {
+      "mode": "100644",
+      "git_blob": "e343f8a0aff06372a420ec3da502d3f3d124eb2e"
+    },
+    "supabase/migrations/20260816000100_create_core_profiles.sql": {
+      "mode": "100644",
+      "git_blob": "53d5b8b6ff202e59699a8ebef90d4b22439d452d"
+    },
+    "supabase/migrations/20260821000100_complete_nutrition_onboarding_rpc.sql": {
+      "mode": "100644",
+      "git_blob": "2be09c9687d37eed90a8aad2e6a1f0d8e618dfad"
+    },
+    "supabase/migrations/20260822000100_harden_onboarding_rpc_idempotency.sql": {
+      "mode": "100644",
+      "git_blob": "580d12b2cf138708368889f5c85035334af47427"
+    },
+    "supabase/migrations/20260822000200_create_food_logging_schema.sql": {
+      "mode": "100644",
+      "git_blob": "6e0b2db61ddfb716d286e15366bd54893d397598"
+    },
+    "supabase/migrations/20260823000100_create_food_search_and_user_food_rpcs.sql": {
+      "mode": "100644",
+      "git_blob": "e4adf8c82380af59eeda35b4aa9e68254abe8d21"
+    },
+    "supabase/migrations/20260830000100_use_nonretryable_food_stale_conflicts.sql": {
+      "mode": "100644",
+      "git_blob": "fe9d7d64483906366d2462b0171a0239766ea1d8"
+    },
+    "supabase/migrations/20260901000100_create_food_log_mutation_rpcs.sql": {
+      "mode": "100644",
+      "git_blob": "89dc13c35fd0f9ef369e1beea264d393d5f5e91d"
+    },
+    "supabase/migrations/20260912000100_add_profile_nickname.sql": {
+      "mode": "100644",
+      "git_blob": "1f39b323eabd600330afe5d3616efc724257bb9c"
+    },
+    "supabase/proposals/20261202000100_workout_foundation.sql": {
+      "mode": "100644",
+      "git_blob": "c26de0a83cde8d874c1761704002e5e7c2fd050d"
+    },
+    "supabase/proposals/20261204000100_workout_timezone_preference.sql": {
+      "mode": "100644",
+      "git_blob": "03362b8d18bddd9455ba1759e4dd3793cfb5acf4"
+    },
+    "supabase/proposals/20261204000200_workout_calendar.sql": {
+      "mode": "100644",
+      "git_blob": "dd42a53a5d60692e5a04286a0081bb135e4eca98"
+    },
+    "supabase/proposals/20261204000300_workout_reads.sql": {
+      "mode": "100644",
+      "git_blob": "9e1cf8b07dc649dbf2c8cac9e67c53f5f85b18e4"
+    },
+    "supabase/proposals/20261204000400_workout_writer.sql": {
+      "mode": "100644",
+      "git_blob": "e22d7a1b1ea088699593f5f9e922b1d9a0001f77"
+    },
+    "supabase/proposals/workout_preflight.READONLY.sql": {
+      "mode": "100644",
+      "git_blob": "75e5e8685b1bc5ad80c01c6ae065c81cb85dd043"
+    },
+    "test/app/router/auth_routing_test.dart": {
+      "mode": "100644",
+      "git_blob": "2ee2b04a603537ab5e1acfb5d2712492f4301d74"
+    },
+    "test/app/splash_lifecycle_test.dart": {
+      "mode": "100644",
+      "git_blob": "5b52ddad52ed1b9a0a9aaed0f7222b1e6aae699e"
+    },
+    "test/core/config/supabase_config_test.dart": {
+      "mode": "100644",
+      "git_blob": "850d6c93026e473d1c3f870d168597b993ee247d"
+    },
+    "test/core/errors/safe_error_mapper_test.dart": {
+      "mode": "100644",
+      "git_blob": "98921e139f7029106b8e7fae3ea927dd2ce0dd29"
+    },
+    "test/core/theme/ui_foundation_test.dart": {
+      "mode": "100644",
+      "git_blob": "887c98c4a32895fe4c57d4b1ce2f5ceea7cb8feb"
+    },
+    "test/dev/workout_dev_activation_test.dart": {
+      "mode": "100644",
+      "git_blob": "ee782d4dc1a11e0c3adac2ed71c5ee1b53a791f2"
+    },
+    "test/dev/workout_runtime_binding_test.dart": {
+      "mode": "100644",
+      "git_blob": "865f6dbd982e0be09a06e688a688ae179bda8a3d"
+    },
+    "test/features/auth/application/auth_controller_test.dart": {
+      "mode": "100644",
+      "git_blob": "902fe1cbbb1d2e6e210dcc738fe69a61f8885782"
+    },
+    "test/features/auth/presentation/auth_onboarding_routing_loop_test.dart": {
+      "mode": "100644",
+      "git_blob": "f0664af064b985e7e9454d73bf6d2f63376fca4d"
+    },
+    "test/features/food_logging/android_storage_widget_test.dart": {
+      "mode": "100644",
+      "git_blob": "0b887d757d439842411d570ff67951f9b54fd61a"
+    },
+    "test/features/food_logging/food_diary_test.dart": {
+      "mode": "100644",
+      "git_blob": "01e8232b95e5f6aea21c7f21d44f4be644d3e63d"
+    },
+    "test/features/food_logging/food_diary_widget_test.dart": {
+      "mode": "100644",
+      "git_blob": "292899f66ce3db326aad4ce25b457b61513dddc2"
+    },
+    "test/features/food_logging/historical_date_widget_test.dart": {
+      "mode": "100644",
+      "git_blob": "1511f5a5f113ae50111f9d25415fcf4d9dc8fdf6"
+    },
+    "test/features/food_logging/local_catalog_pilot_test.dart": {
+      "mode": "100644",
+      "git_blob": "4ba954c8dd24614426ef66872e7d1c79c74a0b09"
+    },
+    "test/features/food_logging/sqlite_diary_repository_test.dart": {
+      "mode": "100644",
+      "git_blob": "0ef148216251503dc5e26d97496b271750b8b3c3"
+    },
+    "test/features/nutrition_diary/nutrition_add_controller_test.dart": {
+      "mode": "100644",
+      "git_blob": "cce62a0f9d309e412ebe384e74854f4b79d353fa"
+    },
+    "test/features/nutrition_diary/nutrition_add_screen_test.dart": {
+      "mode": "100644",
+      "git_blob": "ac94c89ec9ce2f24ef216aea6d15d9f9f79e8f82"
+    },
+    "test/features/nutrition_diary/nutrition_diary_controller_test.dart": {
+      "mode": "100644",
+      "git_blob": "1988ab91699816d5c7c94c1b68b499d61baba74f"
+    },
+    "test/features/nutrition_diary/nutrition_diary_reader_test.dart": {
+      "mode": "100644",
+      "git_blob": "4effaea8fec99ff494f3984153f1f2f0fdf3bdd4"
+    },
+    "test/features/nutrition_diary/nutrition_diary_screen_test.dart": {
+      "mode": "100644",
+      "git_blob": "99bc3719abebc1f6380a37f349ab879a6fc1e7d0"
+    },
+    "test/features/nutrition_diary/sqlite_nutrition_pending_store_test.dart": {
+      "mode": "100644",
+      "git_blob": "91cfe4a2f78b8eb77b412b20da7a1bd43e24ee42"
+    },
+    "test/features/nutrition_diary/supabase_nutrition_diary_source_test.dart": {
+      "mode": "100644",
+      "git_blob": "3ba0df40dbd3311eb2264aa2788a471785162ccf"
+    },
+    "test/features/nutrition_diary/supabase_nutrition_food_gateway_test.dart": {
+      "mode": "100644",
+      "git_blob": "9605fa2abbdbf78048c169a07d80e099cb016571"
+    },
+    "test/features/nutrition_diary/supabase_session_late_mount_test.dart": {
+      "mode": "100644",
+      "git_blob": "e061266774869660b9737e0b3c4d3010bdf11a89"
+    },
+    "test/features/onboarding/application/onboarding_controller_test.dart": {
+      "mode": "100644",
+      "git_blob": "70adbee1cd9e7cbbae7124bedbeb97da87654be2"
+    },
+    "test/features/onboarding/data/onboarding_rpc_payload_test.dart": {
+      "mode": "100644",
+      "git_blob": "5c97ca4ae67d50fa4f3199aeb65ca4ab9ca2b861"
+    },
+    "test/features/onboarding/domain/daily_plan_calculator_test.dart": {
+      "mode": "100644",
+      "git_blob": "765839e14636a4694e156cf90cd73555ed267d4f"
+    },
+    "test/features/onboarding/presentation/intro_carousel_test.dart": {
+      "mode": "100644",
+      "git_blob": "e934253bb47b5e7a55c658938a89da6fa5d1c154"
+    },
+    "test/features/onboarding/presentation/onboarding_flow_test.dart": {
+      "mode": "100644",
+      "git_blob": "ec3a86d804ca56f92b33088099eb1e5c522f26ad"
+    },
+    "test/features/profile/domain/nickname_validator_test.dart": {
+      "mode": "100644",
+      "git_blob": "5359127290a656d41556275598d9220796c796f5"
+    },
+    "test/features/profile/presentation/nickname_setup_page_test.dart": {
+      "mode": "100644",
+      "git_blob": "be84207c2fcccb8cd8bf2c87cec76307239ecf63"
+    },
+    "test/features/today/domain/day_greeting_test.dart": {
+      "mode": "100644",
+      "git_blob": "43d7ae7b3d976e2735d033c7638bf83c329b4e46"
+    },
+    "test/features/workout/sqlite_workout_command_store_test.dart": {
+      "mode": "100644",
+      "git_blob": "9afd4288363ca02c796424705cd1c13f23c2681a"
+    },
+    "test/features/workout/supabase_workout_host_context_loader_test.dart": {
+      "mode": "100644",
+      "git_blob": "a13026caa6ab3ebaa8682f885c50826908956804"
+    },
+    "test/features/workout/supabase_workout_read_gateway_test.dart": {
+      "mode": "100644",
+      "git_blob": "5855053c225c49735113885cc84e06c311c102ac"
+    },
+    "test/features/workout/supabase_workout_session_source_test.dart": {
+      "mode": "100644",
+      "git_blob": "54c9d33963fe796ac955c59cd78303550cf83870"
+    },
+    "test/features/workout/supabase_workout_timezone_gateway_test.dart": {
+      "mode": "100644",
+      "git_blob": "55ef0ca167fb7ac089e7fce6d5a4f23cc41e54b7"
+    },
+    "test/features/workout/supabase_workout_write_gateway_test.dart": {
+      "mode": "100644",
+      "git_blob": "0d42ba8ec25a34c87c973239899db0c44367950b"
+    },
+    "test/features/workout/workout_calendar_resolver_test.dart": {
+      "mode": "100644",
+      "git_blob": "d62953602ef4d2ed5d7dae84190450243d441920"
+    },
+    "test/features/workout/workout_connected_timezone_settings_panel_test.dart": {
+      "mode": "100644",
+      "git_blob": "0bacaef58b56ea59fd9d3f6a717445010c287eac"
+    },
+    "test/features/workout/workout_domain_test.dart": {
+      "mode": "100644",
+      "git_blob": "a7b8bc0f46c86a67ae29b225678af237a4edb9f4"
+    },
+    "test/features/workout/workout_draft_editor_test.dart": {
+      "mode": "100644",
+      "git_blob": "0c0678e1bd770e3100e198eb2a198cf960d07987"
+    },
+    "test/features/workout/workout_exercise_card_test.dart": {
+      "mode": "100644",
+      "git_blob": "edb33ea3e5d733b94c1129d2d6e0008bc5e27ae4"
+    },
+    "test/features/workout/workout_history_controller_test.dart": {
+      "mode": "100644",
+      "git_blob": "efa0b0b37e3d38a88c8ec037208327d9aefe43ac"
+    },
+    "test/features/workout/workout_history_panel_test.dart": {
+      "mode": "100644",
+      "git_blob": "21026b114ec79174e1f3272535a3a57fe6c44ce6"
+    },
+    "test/features/workout/workout_host_controller_test.dart": {
+      "mode": "100644",
+      "git_blob": "8d27954555dab3ecedd7237dc14392b57a7e2875"
+    },
+    "test/features/workout/workout_legacy_receipt_test.dart": {
+      "mode": "100644",
+      "git_blob": "44a69acf3fd749f545cece62cc727158a3499285"
+    },
+    "test/features/workout/workout_load_trace_test.dart": {
+      "mode": "100644",
+      "git_blob": "09f162f6ea30b9d1c931903477d4c63f9faac2cd"
+    },
+    "test/features/workout/workout_page_composition_test.dart": {
+      "mode": "100644",
+      "git_blob": "3220a779f2dbf19bf34dfaa194e8b050b2e49299"
+    },
+    "test/features/workout/workout_product_wiring_test.dart": {
+      "mode": "100644",
+      "git_blob": "66eaa66f73afebd1cfe225fc7270957fca915a33"
+    },
+    "test/features/workout/workout_receipt_sql_pipeline_test.dart": {
+      "mode": "100644",
+      "git_blob": "117f7783cd349be25ada20eca4bf6edaf3bb8331"
+    },
+    "test/features/workout/workout_review_warning_dialog_test.dart": {
+      "mode": "100644",
+      "git_blob": "34c38bc76f8fe0ee08ed5b7af2c39e9972343d97"
+    },
+    "test/features/workout/workout_server_preview_test.dart": {
+      "mode": "100644",
+      "git_blob": "e77993ffbef985e9a3a92f35d83c280ecfdc92be"
+    },
+    "test/features/workout/workout_session_controller_test.dart": {
+      "mode": "100644",
+      "git_blob": "094b53ae473954332472e5bcb4c2f32260249ce8"
+    },
+    "test/features/workout/workout_session_editor_panel_test.dart": {
+      "mode": "100644",
+      "git_blob": "b9c2aa6274cd00348d35a5c80cf143b7bdeebb18"
+    },
+    "test/features/workout/workout_set_input_test.dart": {
+      "mode": "100644",
+      "git_blob": "2e701b492c19b3391e544ab1d3974062975f6423"
+    },
+    "test/features/workout/workout_set_row_test.dart": {
+      "mode": "100644",
+      "git_blob": "872effeaad105f2c94d17c10ef99f2c0037a8d04"
+    },
+    "test/features/workout/workout_timezone_settings_controller_test.dart": {
+      "mode": "100644",
+      "git_blob": "1972aeb3f04a3add4a283cdd5bb9b5ee59bafc83"
+    },
+    "test/features/workout/workout_timezone_settings_panel_test.dart": {
+      "mode": "100644",
+      "git_blob": "bb498c394ba491e95f133721b516a0c638a32802"
+    },
+    "test/features/workout/workout_workspace_controller_test.dart": {
+      "mode": "100644",
+      "git_blob": "963997c51066830d4b5d8be0d00e9f11b7686bca"
+    },
+    "test/features/workout/workout_workspace_frame_test.dart": {
+      "mode": "100644",
+      "git_blob": "43d044d9734966c4c338156e16854fc07938c307"
+    },
+    "test/features/workout/workout_workspace_view_test.dart": {
+      "mode": "100644",
+      "git_blob": "047a89940e92d1c543bc40092cbaf4975ba7d95b"
+    },
+    "test/helpers/auth_fakes.dart": {
+      "mode": "100644",
+      "git_blob": "2da78e826c59afdf479a8980e865ed861e0368ad"
+    },
+    "test/runtime/workout_dev_auth_preflight_test.dart": {
+      "mode": "100644",
+      "git_blob": "84052de663e50cb1707427bef25cf500deabedba"
+    },
+    "test/runtime/workout_dev_d2_test.dart": {
+      "mode": "100644",
+      "git_blob": "61d34047eadb990c58af5ec73f73e1e0d5168af9"
+    },
+    "test/supabase/migration_static_test.dart": {
+      "mode": "100644",
+      "git_blob": "f62174ade75f5beacdc91399653ca88af36ff61a"
+    },
+    "test/supabase/run_workout_calendar_postgres.py": {
+      "mode": "100644",
+      "git_blob": "1a2b29e9bec6680138f2c40a765e6736e24ec171"
+    },
+    "test/supabase/run_workout_foundation_postgres.py": {
+      "mode": "100644",
+      "git_blob": "12e33798e84189d9de344068bc063316d13f8b68"
+    },
+    "test/supabase/run_workout_reads_postgres.py": {
+      "mode": "100644",
+      "git_blob": "1e6fdf51d73b29a9338adf70c1155f47031e4873"
+    },
+    "test/supabase/run_workout_timezone_postgres.py": {
+      "mode": "100644",
+      "git_blob": "457ea775942980e93bb07bad5f2aacbedf7dfc39"
+    },
+    "test/supabase/run_workout_writer_postgres.py": {
+      "mode": "100644",
+      "git_blob": "74157717b7ba6f088e9693cc2108645844827dab"
+    },
+    "test/supabase/workout_foundation_proposal_test.dart": {
+      "mode": "100644",
+      "git_blob": "69fda08145fc28064077a6bd396d9364afa178db"
+    },
+    "test/support/sqlite_diary_contract.dart": {
+      "mode": "100644",
+      "git_blob": "0aed271d105fb066c7c73b651300233d2b7bd2e6"
+    },
+    "test/widget_test.dart": {
+      "mode": "100644",
+      "git_blob": "7626926c5b07bdc28886137d0e894d43b677212c"
+    },
+    "tool/render_local_catalog_pilot.py": {
+      "mode": "100644",
+      "git_blob": "8eed4674dff2b72aa3e013b9926bbd23a6c1d6d0"
+    },
+    "tool/test_local_catalog_pilot.py": {
+      "mode": "100644",
+      "git_blob": "e046ab6eb48589d2408fbf4ecb525f3522437433"
+    },
+    "tools/food_catalog/README.md": {
+      "mode": "100644",
+      "git_blob": "eb3290f4ec92809ab6cbf32c5de9602d422decff"
+    },
+    "tools/food_catalog/analysis_options.yaml": {
+      "mode": "100644",
+      "git_blob": "76b426d0fd478f077c0d22d9ca2ef4028f514e56"
+    },
+    "tools/food_catalog/bin/draft_expansion_nutrients.dart": {
+      "mode": "100644",
+      "git_blob": "9d1b130ebe21757a3733faf308d228e0602aa582"
+    },
+    "tools/food_catalog/bin/screen_expansion_sources.dart": {
+      "mode": "100644",
+      "git_blob": "feb00cb3db2dadf500380b266fa55d54843dd96e"
+    },
+    "tools/food_catalog/bin/validate_expansion_nutrient_curation.dart": {
+      "mode": "100644",
+      "git_blob": "7d96c9ee36efe26d72da63e50a6ba16f3ebe64f2"
+    },
+    "tools/food_catalog/bin/validate_expansion_research_contract.dart": {
+      "mode": "100644",
+      "git_blob": "045ad7d5069546c93d1a7404bdae31901180779d"
+    },
+    "tools/food_catalog/bin/validate_food_catalog.dart": {
+      "mode": "100644",
+      "git_blob": "2cf364c956e8025b293f1b8173cf460b09f80a4d"
+    },
+    "tools/food_catalog/bin/validate_nutrient_curation.dart": {
+      "mode": "100644",
+      "git_blob": "902c4871811bfbcb4258f12818b2e9b1f6793a60"
+    },
+    "tools/food_catalog/lib/food_catalog.dart": {
+      "mode": "100644",
+      "git_blob": "7deb07bbc916fa2a46e77bff77f3f3c14bbc3443"
+    },
+    "tools/food_catalog/lib/src/exact_decimal.dart": {
+      "mode": "100644",
+      "git_blob": "c385b2ae35374fc684b04f05560a73b6ecae3488"
+    },
+    "tools/food_catalog/lib/src/expansion_nutrient_curation_validator.dart": {
+      "mode": "100644",
+      "git_blob": "c72c9421a40cbef6288db6405d375e917970aaf8"
+    },
+    "tools/food_catalog/lib/src/expansion_nutrient_draft.dart": {
+      "mode": "100644",
+      "git_blob": "8f1706d149b0e43c69c58b940cedf54be07cb84d"
+    },
+    "tools/food_catalog/lib/src/expansion_research_contract_validator.dart": {
+      "mode": "100644",
+      "git_blob": "e1be4e9b131d8fb66d4b8741131548560d3fb061"
+    },
+    "tools/food_catalog/lib/src/expansion_source_screen.dart": {
+      "mode": "100644",
+      "git_blob": "76f9b38aded0fd8143a81921fb4f0b86d8565229"
+    },
+    "tools/food_catalog/lib/src/food_catalog_validator.dart": {
+      "mode": "100644",
+      "git_blob": "c0f0c0c446b7f32be35a7ff25688d6a27408e457"
+    },
+    "tools/food_catalog/lib/src/nutrient_curation_validator.dart": {
+      "mode": "100644",
+      "git_blob": "80f94ea7a46ec381414458d3addfc1e58737225c"
+    },
+    "tools/food_catalog/lib/src/postgres_normalizer.dart": {
+      "mode": "100644",
+      "git_blob": "02f73bb5600d60d310e168ea5c4488cc00946ac2"
+    },
+    "tools/food_catalog/pipeline/README.md": {
+      "mode": "100644",
+      "git_blob": "fc966b419e2b6ee7df8cad044a87a1812cb93d1c"
+    },
+    "tools/food_catalog/pipeline/checkout_verification.py": {
+      "mode": "100644",
+      "git_blob": "21a61deaba9b0cd3251fa0c56f1b4f80ae8e5372"
+    },
+    "tools/food_catalog/pipeline/dataset_draft.py": {
+      "mode": "100644",
+      "git_blob": "7fe2a89e22c15a33dae240afcfbf49476b93f11e"
+    },
+    "tools/food_catalog/pipeline/test_checkout_verification.py": {
+      "mode": "100644",
+      "git_blob": "acfacb3406d8a711b446c3ddffa9d1d46ff29a5a"
+    },
+    "tools/food_catalog/pipeline/test_dataset_draft.py": {
+      "mode": "100644",
+      "git_blob": "211545a677e63b350dae3b3ea9d9af64acc0fb14"
+    },
+    "tools/food_catalog/pubspec.lock": {
+      "mode": "100644",
+      "git_blob": "8d8922ebd384afbd442565790fabb41095d46f8d"
+    },
+    "tools/food_catalog/pubspec.yaml": {
+      "mode": "100644",
+      "git_blob": "8c768adddf206425f5c177a45b31d8a1bffdec30"
+    },
+    "tools/food_catalog/research/batch_02_source_screen_plan.json": {
+      "mode": "100644",
+      "git_blob": "5d4ee4e562f0922ad0b836fa7671747fc0072979"
+    },
+    "tools/food_catalog/research/batch_02_source_screen_report.json": {
+      "mode": "100644",
+      "git_blob": "b47ebdc4cb84e4d5bd90de8958ca6b924cab6e76"
+    },
+    "tools/food_catalog/research/strategy_v2/baseline.json": {
+      "mode": "100644",
+      "git_blob": "9c85c61fa16e16e5a081c4ff473814adf7766c06"
+    },
+    "tools/food_catalog/research/strategy_v2/checkout_contract.v2.1.json": {
+      "mode": "100644",
+      "git_blob": "af085ced4891e5e9cc0f6f487d15446698fe52fb"
+    },
+    "tools/food_catalog/research/strategy_v2/shadow_draft.json": {
+      "mode": "100644",
+      "git_blob": "7e75f6a37edd7166f30a59bfa4af4d28158c5d21"
+    },
+    "tools/food_catalog/research/strategy_v2/shadow_exceptions.json": {
+      "mode": "100644",
+      "git_blob": "acd56bd8a15b3264f858297484efbc2306a97a13"
+    },
+    "tools/food_catalog/research/strategy_v2/shadow_plan.json": {
+      "mode": "100644",
+      "git_blob": "59387e66e05717eca45b77e08550d8254d891124"
+    },
+    "tools/food_catalog/test/expansion_candidate_batch_01_test.dart": {
+      "mode": "100644",
+      "git_blob": "28c07d869b72755b1bd22a4568b04effd2bd582b"
+    },
+    "tools/food_catalog/test/expansion_candidate_batch_02_test.dart": {
+      "mode": "100644",
+      "git_blob": "503cc07247436ee8d41b3e44a3b4db92bb81a099"
+    },
+    "tools/food_catalog/test/expansion_nutrient_batch_01_test.dart": {
+      "mode": "100644",
+      "git_blob": "345588fd10fd843a846e32a6dbc11df970d45437"
+    },
+    "tools/food_catalog/test/expansion_nutrient_curation_contract_test.dart": {
+      "mode": "100644",
+      "git_blob": "b63878b2212ba734fa0a2c5495f93c73366ab1ee"
+    },
+    "tools/food_catalog/test/expansion_nutrient_draft_test.dart": {
+      "mode": "100644",
+      "git_blob": "61b955d7cf2e12b830e266a2e1eb009c1ff7a042"
+    },
+    "tools/food_catalog/test/expansion_research_contract_test.dart": {
+      "mode": "100644",
+      "git_blob": "b349a9eb9645a4f4d594420c88eacd5847eef064"
+    },
+    "tools/food_catalog/test/expansion_source_batch_01_test.dart": {
+      "mode": "100644",
+      "git_blob": "81b62f4b38debc84bfdf7a900898f3bd4a021469"
+    },
+    "tools/food_catalog/test/expansion_source_screen_test.dart": {
+      "mode": "100644",
+      "git_blob": "068c15cef1c41bb8c19f2ce923757aef9a807113"
+    },
+    "tools/food_catalog/test/expansion_source_selection_v2_contract_test.dart": {
+      "mode": "100644",
+      "git_blob": "2f5b3143d06fe2de9c71a0162a17e6fe99817739"
+    },
+    "tools/food_catalog/test/fixtures/expansion_nutrient_test_only.dart": {
+      "mode": "100644",
+      "git_blob": "54e1237da60fa1037b2e2d05302a421d0f9eba73"
+    },
+    "tools/food_catalog/test/fixtures/invalid_manifest.v1.json": {
+      "mode": "100644",
+      "git_blob": "56988ab6d5405f1f72d9c6928e9ce93ae835b7b6"
+    },
+    "tools/food_catalog/test/fixtures/invalid_nutrient_curation.v1.json": {
+      "mode": "100644",
+      "git_blob": "b997a05100e250d9a18bde0254009801ebd23649"
+    },
+    "tools/food_catalog/test/fixtures/valid_manifest.v1.json": {
+      "mode": "100644",
+      "git_blob": "80201f6fff57a0cb8fa2569300491ad74c4c4ad9"
+    },
+    "tools/food_catalog/test/fixtures/valid_nutrient_curation.v1.json": {
+      "mode": "100644",
+      "git_blob": "6cc7bd127fcc92076081329c34c2689120c7e49c"
+    },
+    "tools/food_catalog/test/food_catalog_manifest_test.dart": {
+      "mode": "100644",
+      "git_blob": "8ae63dbe69756e8d286bf130a00db5d980ffd211"
+    },
+    "tools/food_catalog/test/nutrient_curation_test.dart": {
+      "mode": "100644",
+      "git_blob": "1438e024a4fdc06445d2a5d50e4f53766840600b"
+    },
+    "tools/food_catalog/test/starter_manifest_consistency_test.dart": {
+      "mode": "100644",
+      "git_blob": "60a59e7b03e4c7225fef7f686b8abc97d4d67e20"
+    },
+    "tools/food_catalog/test/strategy_v2_v1_boundary_test.dart": {
+      "mode": "100644",
+      "git_blob": "b09490a9adea922db31fa34e82fa3eed80ea29cf"
+    },
+    "tools/food_catalog/vendor/postgresql/POSTGRESQL_COPYRIGHT": {
+      "mode": "100644",
+      "git_blob": "0a397648dcd3c2177acc58bd7daecd11ad64be62"
+    },
+    "tools/food_catalog/vendor/postgresql/PROVENANCE.md": {
+      "mode": "100644",
+      "git_blob": "b4b8e3b6ad1f8166b8ec7b5e27f86e8775ad8e90"
+    },
+    "tools/food_catalog/vendor/postgresql/unaccent.rules": {
+      "mode": "100644",
+      "git_blob": "ca6caa51f521e3f1083bf30eabedfbbfc02a53d4"
+    },
+    "tools/noura_ai/Invoke-NouraAI.ps1": {
+      "mode": "100644",
+      "git_blob": "7a589e6521a31f356574c8954e72f9613335bc82"
+    },
+    "tools/noura_ai/process_supervisor.py": {
+      "mode": "100644",
+      "git_blob": "4f7167e1448875b7c33a0fd73636e16d04356478"
+    },
+    "tools/noura_ai/report.schema.json": {
+      "mode": "100644",
+      "git_blob": "f400a1e59cde03bfb726bf2ba6fedd0bd59a0eaf"
+    },
+    "tools/noura_ai/runner.py": {
+      "mode": "100644",
+      "git_blob": "dd3aea8d7e798dfcbc51dd3a990f8d4ec86429cd"
+    },
+    "tools/noura_ai/tests/test_runner.py": {
+      "mode": "100644",
+      "git_blob": "e64abdd4cb89038dde22ba5ee9404f1d2a38c636"
+    },
+    "tools/noura_dashboard/Start-NouraDashboard.ps1": {
+      "mode": "100644",
+      "git_blob": "36e29a840cea45b2037b22459463a6c148af1774"
+    },
+    "tools/noura_dashboard/server.py": {
+      "mode": "100644",
+      "git_blob": "4f93823cb275e2e61c31b80d40ad76a8d02de33d"
+    },
+    "tools/noura_dashboard/tests/test_server.py": {
+      "mode": "100644",
+      "git_blob": "67067c9877175c337f128d2fc4ed01bea417eadf"
+    },
+    "tools/noura_dashboard/web/dashboard.css": {
+      "mode": "100644",
+      "git_blob": "75fac576473d246e738cc91697f5ad09f9fa9763"
+    },
+    "tools/noura_dashboard/web/dashboard.js": {
+      "mode": "100644",
+      "git_blob": "2536f48046c0424cc16c10333734d810a1d0b32f"
+    },
+    "tools/noura_dashboard/web/index.html": {
+      "mode": "100644",
+      "git_blob": "970a83ad7d86aa9df4cb8aa413da30e9fbeffd4c"
+    },
+    "tools/workout_runtime/binding_collector.py": {
+      "mode": "100644",
+      "git_blob": "fc8c532dc37524f0e8d7eab5ecaa5fe3ef7f9f67"
+    },
+    "tools/workout_runtime/install_isolated_apk.ps1": {
+      "mode": "100644",
+      "git_blob": "a1f26b99b7c65b69b02e75dc3f39d8bdf29f87c6"
+    },
+    "tools/workout_runtime/native_bridge.py": {
+      "mode": "100644",
+      "git_blob": "1fa33f78365910dd67d1c3db37fc759ccd371e0c"
+    },
+    "tools/workout_runtime/test_binding_collector.py": {
+      "mode": "100644",
+      "git_blob": "26b9aef34d226416887a50c646fcbe1540ee3594"
+    },
+    "tools/workout_runtime/test_native_bridge.py": {
+      "mode": "100644",
+      "git_blob": "faa57bce8f8dcff2fdf30175bc1795a19b27169d"
+    },
+    "web/favicon.png": {
+      "mode": "100644",
+      "git_blob": "8aaa46ac1ae21512746f852a42ba87e4165dfdd1"
+    },
+    "web/icons/Icon-192.png": {
+      "mode": "100644",
+      "git_blob": "b749bfef07473333cf1dd31e9eed89862a5d52aa"
+    },
+    "web/icons/Icon-512.png": {
+      "mode": "100644",
+      "git_blob": "88cfd48dff1169879ba46840804b412fe02fefd6"
+    },
+    "web/icons/Icon-maskable-192.png": {
+      "mode": "100644",
+      "git_blob": "eb9b4d76e525556d5d89141648c724331630325d"
+    },
+    "web/icons/Icon-maskable-512.png": {
+      "mode": "100644",
+      "git_blob": "d69c56691fbdb0b7efa65097c7cc1edac12a6d3e"
+    },
+    "web/index.html": {
+      "mode": "100644",
+      "git_blob": "70f6fc6a4a328570a93bd4670afd91931b35dcd4"
+    },
+    "web/manifest.json": {
+      "mode": "100644",
+      "git_blob": "ac32aed4635660cf22316e709515df5a07ffe1e6"
+    }
+  }
+}

@@ -53,7 +53,7 @@ void main() {
         ),
       );
 
-      expect(failure.message, 'Email or password is incorrect.');
+      expect(failure.message, 'Email hoặc mật khẩu không đúng.');
     });
 
     test('preserves unconfirmed email mapping and recovery flag', () {
@@ -65,7 +65,7 @@ void main() {
         ),
       );
 
-      expect(failure.message, 'Confirm your email before signing in.');
+      expect(failure.message, 'Hãy xác nhận email trước khi đăng nhập.');
       expect(failure.emailUnconfirmed, isTrue);
     });
 
@@ -80,7 +80,7 @@ void main() {
 
       expect(
         failure.message,
-        'That code is invalid or expired. Request a new code.',
+        'Mã không hợp lệ hoặc đã hết hạn. Hãy yêu cầu mã mới.',
       );
     });
 
@@ -93,7 +93,10 @@ void main() {
         ),
       );
 
-      expect(failure.message, 'Too many attempts. Please wait and try again.');
+      expect(
+        failure.message,
+        'Bạn đã thử quá nhiều lần. Vui lòng đợi rồi thử lại.',
+      );
     });
 
     test('maps HTTP 429 structurally without relying on raw message text', () {
@@ -101,7 +104,10 @@ void main() {
         const AuthApiException('Request rejected', statusCode: '429'),
       );
 
-      expect(failure.message, 'Too many attempts. Please wait and try again.');
+      expect(
+        failure.message,
+        'Bạn đã thử quá nhiều lần. Vui lòng đợi rồi thử lại.',
+      );
     });
 
     test('preserves weak-password mapping', () {
@@ -113,7 +119,7 @@ void main() {
         ),
       );
 
-      expect(failure.message, 'Choose a stronger password and try again.');
+      expect(failure.message, 'Hãy chọn mật khẩu mạnh hơn rồi thử lại.');
     });
 
     test('keeps already-registered signup behavior non-enumerating', () {
@@ -128,7 +134,7 @@ void main() {
 
       expect(
         failure.message,
-        "We couldn't create your account. Check your details and try again.",
+        'Không tạo được tài khoản. Hãy kiểm tra thông tin và thử lại.',
       );
       expect(failure.message, isNot(contains('registered')));
     });

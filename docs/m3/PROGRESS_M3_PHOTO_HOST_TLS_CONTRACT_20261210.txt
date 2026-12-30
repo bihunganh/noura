@@ -1,0 +1,90 @@
+NOURA M3 — PROPOSED DB TLS / RUNTIME AUTHORITY — 10/12/2026
+DESIGN ONLY. NO CONNECTOR INSTALLED, TLS HANDSHAKE, SQL OR ROLE CHANGE.
+
+Cổng đã có, tái dùng
+createProgressPrivateRpcFetch gọi connect({signal}) để giữ exclusive client;
+query({text,values}) dùng13typed API calls, BEGIN/SET LOCAL/COMMIT cùng client.
+release(true) destroy trên timeout/error/unknown, không trả socket vào pool;
+late connect sau abort phải destroy. SQL NULL jsonb còn nguyên JSON null; writer
+ACK bool không nullable. Giữ P2 tests/commit ordering, không query/COMMIT retry.
+
+Connector đề xuất
+node-postgres pg, version/lock/integrity phải freeze trước build, không latest
+floating và không thêm vào pubspec. Driver chưa có trong repo; gói thiết kế
+không giả đã pin/install/test pg. Dùng pool.connect, không pool.query cho các
+statement của một transaction. Constructor không network, không đọc secret.
+Connect + queue bound3s, SQL statement14s/lock2s/idle15s và whole request15s;
+upstream deadlines không được reset ở mỗi await. Không unlimited wait/retry.
+Pool đề xuất gateway RPC4 + worker RPC1 + admission2 = tối đa7 DB clients trên
+một VM;min0,idle10s. Chưa biết compute capacity: fresh preflight phải dành chỗ
+cho M2/Auth/Storage và điều chỉnh GIẢM, không tự tăng max_connections/pool size.
+
+Typed config, không credential URI
+host/port/database/user phải lấy từ metadata Connect đúng noura-dev và freeze
+trong gói run mới. Không đoán region/pooler hostname/user format. Host không
+IP literal/localhost, không URL/query/userinfo. database=postgres chỉ là tên DB,
+KHÔNG user postgres. Login phải exact dedicated role, không shared admin role.
+Password load riêng qua cơ chế server được duyệt, không viết vào JSON/argv/env
+file. Không reset database password để tiện kết nối.
+
+TLS bắt buộc
+ssl.rejectUnauthorized=true; SNI/servername=exact DB endpoint; CA trust phải
+đúng endpoint (project DB hoặc pooler), có hash/provenance/freshness. Không lấy
+certificate tùy ý từ chính peer rồi tin nó. Giữ Node standard hostname check;
+không callback checkServerIdentity permissive, TLS>=1.2, không plaintext fallback.
+Không dựa sslmode=require để kết luận verify-full. Không trộn connectionString
+sslmode/sslrootcert/sslkey/sslcert vì parser có thể thay ssl object. Đề xuất dùng
+typed fields duy nhất; không downgrade sau verify error. Traditional PostgreSQL
+SSL negotiation trước; không tự bật direct negotiation/channel binding từ ví dụ.
+
+Direct vs session pooler
+Direct ưu tiên khi endpoint/IPv6 trên host được phép hoạt động. IPv4-only chọn
+session pooler từ metadata Connect, cùng exact certificate/hostname validation.
+Không âm thầm đổi endpoint nếu lỗi mạng. Transaction pooler không là fallback
+mặc định của persistent host này; việc session locks/driver prepared statement
+và state nếu đổi mode cần test/gói mới. Không thay cấu hình project/M2.
+
+Đề xuất role nhỏ hơn service_role — chưa duyệt/chưa có SQL
+Gateway LOGIN NOINHERIT NOBYPASSRLS NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION.
+Worker LOGIN cùng restrictions. Chỉ CONNECT DB/USAGE API và EXECUTE function
+được khai báo; không SELECT bảng/private schema, CREATE schema, auth.sessions
+mutation hoặc membership service_role/postgres. Default privileges vẫn đóng.
+Gateway: authorize/mint grant,reserve/begin/fenced claim,writer ACK,publish,
+upload lookup,request tombstone,actor deletion status (10existing functions).
+Worker: erasure lookup/claim/complete (3existing functions), thêm bounded job
+metadata source theo job hiện có, không original/media table read tùy ý.
+Admission nhỏ dùng chung tất cả instance; mới chỉ là thiết kế. Không timer-based
+writer settlement. Worker owner phải lấy từ job tin cậy/đối chiếu DB, không
+mutable global hoặc user header; admitWorker hiện chưa nhận owner, cần nối nhỏ.
+
+Hai thay đổi tương thích cần kiểm chứng, KHÔNG lách trong driver
+- require_service hiện chỉ chấp nhận current_setting('role')='service_role'.
+  Addon mới giữ enabled/locks/checks và cho hai role mới theo explicit allowlist,
+  với API EXECUTE phân tách10/3. Legacy grants không tự revoke khỏi service_role
+  trong lúc M2/các dịch vụ khác chưa được đánh giá; không thay RLS.
+- Bridge hiện literal SET LOCAL ROLE service_role. Host mới phải bind exact
+  role allowlist trong source/config đãpin, không SQL text rewriting, claimJWT
+  spoof hoặc GRANT broad role. Test caller cannot SET ROLE admin/service_role;
+  gateway cannot call erasure complete, worker cannot mint/upload/tombstone.
+Không nói NOINHERIT một mình chặn SET ROLE; role membership là quyền riêng.
+
+Negative/local proof trước manifest live
+CA đúng+hostname đúng -> handshake đạt; CA sai/self-signed chưa tin/mismatch
+hostname/expired cert/plaintext listener -> fail với0 application SQL. Có thể
+test bằng synthetic TLS cert local, không dùng DEV để dò. Kiểm connect queue
+timeout, pre/late cancel, dead socket, malformed response, SQL NULL,0/2rows,
+commit ACK lost và no retry; idle connection error chỉ thông báo đã lọc.
+Local PG role matrix: anon/authenticated/wrong runtime role/table access bị
+chặn; dedicated role chỉ exact10/3 ports và gatefalse chặn mọi mutation.
+Cross-instance admission tests: cùng owner/global được chia sẻ, error failclosed,
+lease expiry không ACK writer, streamed body chưa hết vẫn tính capacity.
+Thử M2 namespace/invariant và source pins bằng frozen fixtures/local PG trước
+khi xin đọc/apply DEV. Sau đó mới review exact additive SQL, target capsule và
+lock; unknown -> NOT_READY, không tự fallback quyền lớn hơn.
+
+Nguồn
+https://supabase.com/docs/guides/database/connecting-to-postgres.md
+https://supabase.com/docs/guides/database/postgres/roles.md
+https://node-postgres.com/features/ssl
+https://node-postgres.com/features/transactions
+https://node-postgres.com/apis/pool

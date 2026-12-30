@@ -1,0 +1,84 @@
+NOURA M3 — APP COMPOSITION + PRIVATE MEDIA CORE — 2026-12-07
+Verdict:BOUNDED_OFFLINE_PASS / MANUAL_UI_TASK_READY / M3 PARTIAL.
+Author self-review; no independent reviewer or visual/native acceptance claim.
+
+Scope and workspace
+Implementation:C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; base HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Frozen runtime authority:C:/dev/noura-m2-workout-20261202-151651-verified, feat/ai-workflow-v2, same HEAD.
+No staging/commit/push. Imported tracked/untracked M3 work preserved byte-for-byte,
+except documented mutable status/plan/decision/board updates. Frozen original
+product/domain/SDK/Antigravity sources and consumed runtime evidence unchanged.
+New runtime B2 RETRY1 files are additions in the original checkout, not product
+integration there. Mirrored packets in the implementation checkout have no live
+authority:do not override branch/source guards or run old consumed claims here.
+
+Product changes
+Progress placeholder replaced by ProgressPage reusing existing Antigravity panel.
+Riverpod read/config defaults are false/null:opening route initializes no Progress
+SDK/network/SQLite/media transport. Mutation gate progressWritesEnabled=false.
+Profile/SDK host requires completed profile, exact UID and identical current SDK
+scope. Profile-only disconnected presentation scope exists ONLY without gateway;
+it cannot authorize a configured transport. Every rebind clears old snapshot/local
+preview synchronously. Account switch, same-owner session replacement, mismatch,
+late completion and borrowed-object disposal tested. Initial1900..2100extent is
+existing technical range, not device today, a365-day rule or extra server authority.
+Old panel/domain/SDK/protocol/store unchanged. Default page remains disconnected
+pending separately reviewed actual read composition and complete SDK read coverage.
+
+Private media core
+Owner explicitly selected authenticated gateway, capability<=60s/no-store/no direct
+Storage URL, DESIGN/OFFLINE BUILD ONLY. Other photo/quota/retention/export details
+remain proposals or technical baseline, not blanket owner approvals.
+New caller-owned controller/typed read port supports explicit two-date ready-photo
+pair; chronological order, exact owner/ID/version, no nearest date/metric inference.
+Opaque bind token changes even for identical scope/metadata. Scoped held buffers,
+timeout/stale completion rejection, monotonic read-duration subtraction and earliest
+pair expiry. Read-only owned byte view is revoked/zeroed on replacement/disposal;
+old callbacks cannot wipe a new pair. No auto reload. UI MUST separately evict its
+own decoded providers/streams; encoded-buffer clearing is not secure RAM erasure
+or proof of cache/server authorization. Tiny generated JPEG fixtures only.
+No production gateway transport, server grant/normalizer, upload/delete/export,
+private bucket, real photo permissions, native cache/persistence proof or app media
+wiring implemented by this controller. No Auth/DEV actions in offline validation.
+
+Fresh verification
+dart format --output=none --set-exit-if-changed . :PASS (0changed).
+flutter analyze --no-pub :PASS (0issues).
+flutter test --no-pub --reporter expanded --concurrency1 :1303PASS/24SKIP/0FAIL.
+flutter build web --no-pub :PASS; standard wasm advisory and existing missing
+Cupertino font-family warning remain. Not evidence of production/Web writes.
+All child checks used whitelisted environment with Auth/DEV opt-ins absent.
+git diff --check:PASS. pubspec/lockfiles/dependencies/Android/tooling unchanged by
+this integration/media slice. Full current Flutter suite preserves all prior tests.
+Previous app-only baseline1289PASS/24SKIP before private-media additions.
+Earlier failures retained:initial new checkout lacked nested food_catalog offline
+package config plus one new lint; first app full run1249PASS/23SKIP/1obsolete
+placeholder expectation; first media analyze found one unnecessary import.
+Fixed setup/lints/expectation, no tests deleted. Final checks above passed.
+Logs:C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-private-media-v3
+
+Manual Antigravity handoff
+ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_TASK_20261207.txt is ready for USER relay.
+55read-only source pins MATCH; four allowed output files absent. Standalone UI
+only, caller-owned controller, per-frame decoded cache eviction, account/session/
+expiry/timeout/error/semantics/320-390width tests. No route/provider/source edits,
+Auth/DEV/Storage/device activity, dependency changes or acceptance claims.
+API/decision/task/fixture/pins are linked in this checkout's docs/m3; original
+checkout is NOT its target workspace. Receipt pins this task and current source.
+
+Separate live checkpoint, already closed
+B2 RETRY1 ordinary SDK context A accepted;3HTTP200+local logout204; fresh ordered
+exact34/project/schema/account/alias postflight unchanged, photos0/buckets0.
+8new calls/9aggregate including original stopped B2 project read.341source/126prior
+external/4tool pins match. issued-minus-SDK=-77672us; historical cause unestablished.
+Consumed claim/root preserved, no retry. No clock/TTL/SDK guard changes, fixtures,
+Storage or device actions. See PROGRESS_M3_ISSUED_TIME_B2_RETRY1_RESULT_20261207.txt
+and receipt in original checkout. Those are context-only, not SR18 or M3 PASS.
+
+Remaining before M3 closure
+Full real SDK A/B snapshot/lookup coverage; confirmed writer/preference/pending UI
+and composition; real private-media backend/normalization/Storage/denial/TTL/delete;
+returned Antigravity UI review/integration; scoped export/delete and Android
+durability/product evidence. Flutter write gate stays closed. No M3/AC-P/S accepted.
+See PROGRESS_M3_COMPLETION_PLAN_20261207.txt for sequence and approval boundaries.

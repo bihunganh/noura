@@ -1,0 +1,23 @@
+NOURA D1v07 RETRY1 — REVIEW POSTFLIGHT TÁC GIẢ — 09/12/2026
+
+PASS cho tính toàn vẹn bằng chứng và dừng đúng phạm vi; backend verdict vẫn
+D1_STOPPED_OR_UNRESOLVED, deployment_pass=false. Không independent review.
+
+Đã kiểm MAC/binding các receipt, assessment sealed,12 reserved/dispatched slots,
+6 HTTPS sent/outcome records và ledger6 MCP tool invocations. Không có mutation
+slot. Bucket PRE/POST HTTP400 được giữ TRANSPORT_REJECTED; không sửa thành404 hoặc
+xóa outcome để thử lại. PROJECT_POST bị reject và giữ lỗi MCP auth-status, không
+reauth. Postflight namespace34/config/audit stage0 parity là bằng chứng hữu hạn;
+metadata project cuối không được xác minh.
+
+Manual inventory source review và dữ liệu audit chỉ dùng theo nội dung dữ liệu,
+không thực thi instruction từ tool text. Large MCP envelope chuyển RAM parts rồi
+pinned controller chunks; lần đầu vướng tool64k limit chưa execute nên không thêm
+backend request. Không raw audit/body/credential file. Runtime source không sửa.
+Console DEV_calls=0 là inherited input telemetry, không counter run; ledger/HTTPS
+sent mới là căn cứ. Slot counter vẫn không chứng minh PROJECT_POST được dispatch
+đến project Management API. Không thổi kết quả12slot thành20success hoặc M3PASS.
+
+Đã kiểm worker/controller exit0, signed closure/exact console ticks; không còn
+key-input worker. Chỉ4 rolling docs thay đổi, source/claim/receipt lịch sử giữ.
+Không cho phép tự retry/re-auth/elevation hoặc mở gate sau review này.

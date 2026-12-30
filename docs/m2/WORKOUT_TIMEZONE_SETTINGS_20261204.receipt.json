@@ -1,0 +1,157 @@
+{
+  "status": "PASS_SETTINGS_AND_FRESH_CREATION_LOCAL",
+  "recorded_at": "2026-12-03T18:09:28.272962+00:00",
+  "client_date": "2026-12-04 Asia/Saigon",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "source_sha256": {
+    "lib/features/workout/application/workout_timezone_settings_controller.dart": "c76341376da02fa5fe4f438458d8af1e2b8e8590fab692ae2a50c3d571d28584",
+    "lib/features/workout/application/workout_host_providers.dart": "b224810808cded3e33a4c38c835acc172a64842c7666ec3cd2fd1ef9d45bfbba",
+    "lib/features/workout/data/supabase_workout_host_controller.dart": "fe680e2ad4dba5bcbcbf8a78fc0563011f95b688ae7bb38aff4d266e8d7b15ac",
+    "lib/features/workout/data/supabase_workout_timezone_gateway.dart": "7ab27c9bd2ef0a6b6940dc03cf9c31431b241430a7c5b1fd5a10376f886b5cfe",
+    "lib/features/workout/presentation/widgets/workout_workspace_view.dart": "5f7dec38306367baf7074c68dabf7d50bf55e38eb25f67eeaf9c0ab74bef23e1",
+    "lib/features/workout/presentation/widgets/workout_host_panel.dart": "3d9d80b26c35a8f302a9b273023ade0040116f3c2981908c291f080585f8d018",
+    "test/features/workout/workout_timezone_settings_controller_test.dart": "22908ca4729f4ff7311c4b4436e412e7e7645d835321122c9500970e9de0d583",
+    "test/features/workout/workout_workspace_view_test.dart": "6535eabd6caabe39e37c2b8a34e979edbd1db965c3320219ca70b548b1503822",
+    "docs/m2/WORKOUT_TIMEZONE_SETTINGS_20261204.txt": "03978a9da5aabbafa17f655f511a64f2d9761d9de8efdc8fa9c98c98fe49a435",
+    "docs/m2/ANTIGRAVITY_WORKOUT_TIMEZONE_SETTINGS_TASK_20261204.txt": "7674375c90b1906ab72085314620fa1d91008e6ef6fd825a88f7e0b2005b4339",
+    "docs/STATUS.md": "eb0ba09a3c375897026211ac02b8eed5aa897efc94718700bb26bf389fd87521",
+    "docs/DECISIONS.md": "0eb82da02ce6851811965939119ed623b753b04fee09b8ec295774c42b182fc2",
+    "docs/AI_PROJECT_BOARD.json": "45144337f1b3c46ec8748c5626ff1a0444c8d261e1772bfe0773421a21b16a5f"
+  },
+  "focused_tests": 24,
+  "new_tests": 16,
+  "full_tests": 750,
+  "checks": [
+    {
+      "name": "focused",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "test/features/workout/workout_timezone_settings_controller_test.dart",
+        "test/features/workout/workout_workspace_view_test.dart",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 8.25
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.41
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ],
+      "exit_code": 0,
+      "seconds": 6.71
+    },
+    {
+      "name": "tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 72.17
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ],
+      "exit_code": 0,
+      "seconds": 75.64
+    }
+  ],
+  "guards": {
+    "original_changed_paths": [],
+    "original_file_count": 398,
+    "original_status_matches": true,
+    "original_index_matches": true,
+    "clone_index_matches_before": true,
+    "clone_changed_intake_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "prior_workout_files_checked": 44,
+    "prior_workout_changed_files": [
+      "lib/features/workout/application/workout_host_providers.dart",
+      "lib/features/workout/data/supabase_workout_host_controller.dart",
+      "lib/features/workout/data/supabase_workout_timezone_gateway.dart",
+      "lib/features/workout/presentation/widgets/workout_host_panel.dart",
+      "lib/features/workout/presentation/widgets/workout_workspace_view.dart",
+      "test/features/workout/workout_workspace_view_test.dart"
+    ],
+    "clone_staged": [],
+    "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "original_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "branch": "feat/ai-workflow-v2",
+    "original_branch": "feat/ai-workflow-v2",
+    "foundation_sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+    "preference_sql_sha256": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24"
+  },
+  "logs": {
+    "analyze-initial.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-settings\\analyze-initial.log",
+      "sha256": "c9d9c9d9ceba5e8545bcef7655f6c573ec25c7acf63c4700e6277e221e631fef"
+    },
+    "analyze.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-settings\\analyze.log",
+      "sha256": "6a33e38516a16c8ed5f16f9830248ac931c9881d76e77621c558ac9440b0ff05"
+    },
+    "connected.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-settings\\connected.log",
+      "sha256": "5a18989d44f31ba0d8540190a1d7f3933a339735dd72cb691a8e87c868f7c5f0"
+    },
+    "focused-controller.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-settings\\focused-controller.log",
+      "sha256": "df96be2453d7fe8d98f62b7db3b09df73985e6878d14a92d6b2840b442adb8db"
+    },
+    "focused.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-settings\\focused.log",
+      "sha256": "7f3a270254f09b58af7136c7567fe511a6c9207ef3b2e6de8dfa197f03bc4d75"
+    },
+    "format.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-settings\\format.log",
+      "sha256": "ef0ca05480ee37467f12cba8542442da52742107a75ee608abd6d9b6ec651128"
+    },
+    "pre-dispatch-before.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-settings\\pre-dispatch-before.log",
+      "sha256": "8717ab8336a1bea69ffb131a4fbc0c42618daf2b2c546dc882babe74cc37e5ea"
+    },
+    "tests.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-settings\\tests.log",
+      "sha256": "f69ded6b7ea8db7a9a10a5cb0af50fe7802077b24ec5a42328cf4ffd7449cccd"
+    },
+    "web-build.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-settings\\web-build.log",
+      "sha256": "b91d23c9940e5da9095c9b518ee7703be9d8724fbc4418d2642513627068c0dd"
+    }
+  },
+  "fixed_new_code_regression": "Profile change during saving notification: before fake gateway writes1 when expected0; current epoch/profile/lease checks before dispatch make writes0. No real API call.",
+  "limits": [
+    "Settings presentation panel not implemented; exact two-file Antigravity task prepared for user relay",
+    "Actual route/startup/timezone date resolver remain unconfigured",
+    "Synthetic SDK/gateway/widget tests, not live JWT/RLS/API/native or visual acceptance",
+    "No SQL changes; previous PostgreSQL67 proof not rerun or expanded",
+    "No DB apply/catalog seed or Git staging/commit/push/PR",
+    "No original repository edits; independent backend review open",
+    "Connected entry reads fresh default, direct legacy component harness may still use explicit synchronous defaults",
+    "No automatic Antigravity dispatch; M2 PARTIAL with required full module scope retained"
+  ]
+}

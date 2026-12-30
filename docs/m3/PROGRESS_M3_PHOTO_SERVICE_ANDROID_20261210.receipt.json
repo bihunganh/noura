@@ -1,0 +1,231 @@
+{
+  "kind": "M3_PHOTO_SERVICE_ANDROID_OFFLINE_RECEIPT",
+  "at_utc": "2026-12-10T07:51:45.334097+00:00",
+  "status": "PASS_BOUNDED_LOCAL_NOT_LIVE_READY_NOT_ANDROID_ACCEPTED",
+  "outputs_sha256": {
+    "supabase/proposals/progress_media_private_rpc.mjs": "9252676d89245a50edce06bce3564ea749e05e62910e0544fe2559f6ff55d029",
+    "supabase/proposals/progress_photo_service.mjs": "1789f9878038b4e5e9fed288f3c859132c5d6c5e2e16adafb8892128a1e44e5c",
+    "tools/progress_runtime/test_progress_media_private_rpc.mjs": "c419d19fe124b3a819ee3938807caaddbaa8415a30bfb250b13f3100fccd4714",
+    "tools/progress_runtime/test_progress_photo_service.mjs": "70a3813a0cdb599f116b1f783b221530722b309cf6a582fc3be49a5c5bf44583",
+    "tools/progress_runtime/test_photo_service_postgres.py": "683b58fbd6ed7a7a2046965f08c587bbc6af901ad590bafe99c7e728df76ff3e",
+    "tools/progress_runtime/test_photo_service_postgres_flow.mjs": "297f6120d65ef81e35e8bab7fa81931435cb8042fe97ff34075eba6e1de5c6e5",
+    "tools/progress_runtime/test_progress_private_rpc_delete_status_review.mjs": "e4ddc7cda85e5e70edc66c600e0f8fc45d62fcdf26bf39916f31ec5627260c9c",
+    "lib/features/progress/application/progress_android_photo_providers.dart": "f2b54c3918f41460eab14eb85b136fe5732a845f3d605477d0d1582da42066d7",
+    "test/features/progress/progress_android_photo_providers_test.dart": "2872023ceb072c8fe96c76040ce52ac026a903c2559c30ef886b0859c4fa57a5",
+    "test/features/progress/progress_photo_entry_deadline_review_test.dart": "e8af31db30dbaed55211fe2f7a40c3b7fef5fe29350ad749c73476412f9bca3e",
+    "lib/features/progress/application/progress_photo_entry_controller.dart": "6c3be84aaa308810d1ca851a403a5f6f68a779403c9479bee3a22a1b0af2099e",
+    "docs/m3/CODEX_PROGRESS_P2_RESPONSE_20261210.txt": "79345b3029158f9e9e0bc9e2b0df87679c62ee4fe3cf3c373b606a52ec6452fb",
+    "docs/m3/PROGRESS_M3_PHOTO_SERVICE_ANDROID_CONTRACT_20261210.txt": "ffb79aa6904b6304b9d9766645588f130f520314175f8790c13fc351a19d1268",
+    "docs/m3/PROGRESS_M3_PHOTO_SERVICE_ANDROID_REPORT_20261210.txt": "bbfd45040cfd396fd9f85b7b3a81dca3895d8489b8a36c05a47fc1f538b1911d",
+    "docs/m3/CODEX_PROGRESS_PHOTO_SERVICE_ANDROID_REVIEW_20261210.txt": "32b598ec36653a3edc672ec34c70411e138171d9b0f82c29737498efc329eed1",
+    "docs/m3/PROGRESS_M3_REVIEW_DATA_HANDOFF_20261210.txt": "fba9631cff5605571fdfbf73dc614e39e1396b89dc82764c90fe4508ce1c04cf",
+    "docs/m3/PROGRESS_M3_ANDROID_CANDIDATE_PREPARATION_20261210.json": "ea40a002cfc2b7dcf682f89d02ab03f09f1ddfff5306fc61a8454a3fe04decff",
+    "docs/m3/PROGRESS_M3_PHOTO_SERVICE_ANDROID_RESULTS_20261210.json": "0a6854f7f859f2ce560b278707c14d8942edf66a958325a4b2e9f8d45e7a614d",
+    "docs/m3/PROGRESS_M3_PHOTO_SERVICE_ANDROID_SOURCE_SNAPSHOT_20261210.json": "bd83b638a9db175793cea8c15b67b0b6907b39b9c155ee8b3961a1250aa6b696"
+  },
+  "rolling_docs_sha256": {
+    "docs/STATUS.md": "d826e69508bb2c2bd417fca35c438d42ca8f8181d598af46a9eedd9bfc48f07c",
+    "docs/PLAN.md": "791778d4e23e57fd9e295147ea3124e8e9fb3761b61005b1441c02a0500e7b0b",
+    "docs/DECISIONS.md": "51ea072ca5ba3f6b1d02f12a0aca9eaaaa6a7dc82ddfdf0b0eff6647239d5ed5",
+    "docs/AI_PROJECT_BOARD.json": "b1e546a704aa56337fdda5f16641c96bc2d71c7e255dbffe20b4e11436bc47d5"
+  },
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\analyze-final.log": "a49f65c716f94e52ac4be8fbd081ca0a1ab724a7971475d77b183faf81d4b7d5",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\android-provider-initial.dart.txt": "e0cc8fe1a604cbe7c6ba9fc7e4b281406ab7c10bfa514f37d0f57f4fa84d2804",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\backend-checks-results.json": "d9b05364cf12355c310534d61bff973080eab443c3a6377d8e1853225792ea6c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\before.json": "ebf31719b2730cb1baac23dab7cd4755c8ac46e0eb5e01b2d74e51f2bb998d6f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\dashboard-final.json": "3b384d726b6427c0e3dde8e55d37806b0e733f09759eae5498ebbe6961f12591",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\final-source-before-checks.json": "6bf771b7d1d523d13b97e9a3111733866ccdf6cc700f9678b69c079a489b92fd",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\final-verification.json": "e6e8c7014e8abd281992466bc9ae7d0aeded5e29158894d47fa9f60d62a9a988",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\flutter-full-final.log": "c33a4be3bf6339a9016d507850e148e434bf886e2c61b437c75f65baa99c7b13",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\format-final.log": "b80883176e425cacc7909ff3db1320254219f750635b0f81baf95ae5777953b4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\git-diff-check-final.log": "e2ce7ee4f2a3d0dede67f51d95e9d9aa3130c0b8997cf8320d64851dc4527344",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\git-status-before.log": "41231169d9d5e33558d56abd7d432ad059ed3dca473f718ca092af6427439710",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\git-status-final.log": "d2e125b84eb1a3de91085c77e8242cbcb051886aa1197df14587e8964c91d609",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\intermediate-failures.json": "d64c65448ba5a121319b1f15885b9bff8fca22da5f396608608f1edcde5d240c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-020d5f8936af447da3403d94e31af548\\FAILED": "d3706f32f68fb1c105258490e08be9dbddebd5f4a856f6420d9d6a9be254a3a4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-020d5f8936af447da3403d94e31af548\\initdb.log": "238dc09ad17994a1df19d45124591cf215277fa94dffe4b20680312afc6ebf52",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-020d5f8936af447da3403d94e31af548\\pg_ctl.log": "6edf3a6f97d7a613ab8d90f0eabeeb0a57adb883d2508f8cb72312fb7f871518",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-020d5f8936af447da3403d94e31af548\\server.log": "f8f2f8a5e299c20cfb294c4eb9c03663e14d2bec1fbcd2feb8bc34c676a6c5d8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-020d5f8936af447da3403d94e31af548\\service-flow.log": "ad3c8f1d753c59fd01e23b3b410e45f26bebeee84a3c0034a38c36b4ee2efb23",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-0d91ec825a1a4bb7b3f7a437a761c672\\FAILED": "d3706f32f68fb1c105258490e08be9dbddebd5f4a856f6420d9d6a9be254a3a4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-0d91ec825a1a4bb7b3f7a437a761c672\\initdb.log": "8e1170ff5d1b78dfce7191ce334813b69c6cc8b03e7c2d288c19e67ec728ac47",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-0d91ec825a1a4bb7b3f7a437a761c672\\pg_ctl.log": "6edf3a6f97d7a613ab8d90f0eabeeb0a57adb883d2508f8cb72312fb7f871518",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-0d91ec825a1a4bb7b3f7a437a761c672\\server.log": "fac9ce831a1cef5c6fdb68566619c877c4faf510ddb6a95448e8d1fe32105c08",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-0d91ec825a1a4bb7b3f7a437a761c672\\service-flow.log": "fbafd6c8a9f170fa70a74ad8c09e288102c733ebcbecc560ed5f64b5628e0680",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-1f7d0cad8c8e419c996995e4fee0a11a\\initdb.log": "4c6ba8ece8df9edafcc9adfd05e5308241518b97b18fdaeed754c503616dc662",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-1f7d0cad8c8e419c996995e4fee0a11a\\pg_ctl.log": "6edf3a6f97d7a613ab8d90f0eabeeb0a57adb883d2508f8cb72312fb7f871518",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-1f7d0cad8c8e419c996995e4fee0a11a\\results.json": "fa95ac655d301f6e00ef7dc5262e1c05d67615d3aa35edc94fcf4120933b6f47",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-1f7d0cad8c8e419c996995e4fee0a11a\\server.log": "248328771e7a273e78268b271b7a49cb317c03213ed4434ba42864c3fa72c4ac",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-1f7d0cad8c8e419c996995e4fee0a11a\\service-flow.log": "d2dbef89da2dbd408e5310b4b6851644e7975fac04891b71145e7d50095a00e2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-5c84d16e24fd4e8e9295538fde2a21e5\\initdb.log": "ece781bc2e4802235f801c8ac4c19b030f62abe00d541cc8d18e9536d0f3e89f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-5c84d16e24fd4e8e9295538fde2a21e5\\pg_ctl.log": "6edf3a6f97d7a613ab8d90f0eabeeb0a57adb883d2508f8cb72312fb7f871518",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-5c84d16e24fd4e8e9295538fde2a21e5\\results.json": "f531776c5c23bfeb33926b3c6c0633daffc280fd036456ba5443dbd15e2f180b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-5c84d16e24fd4e8e9295538fde2a21e5\\server.log": "b2404125bd95ec58d8a02f23c880bc4972b8fbb25823374fc50210d164ef84cb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-5c84d16e24fd4e8e9295538fde2a21e5\\service-flow.log": "f47c8b46aa5b1e137199e49e8ff391a1a94d530c0055964a7e255b5ce48dc1ca",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-72498eca2af645a39780153d3720622f\\initdb.log": "340a61c1a373e2286a2aa67f3f91625908f8634db2219c3d05d666f2f7124571",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-72498eca2af645a39780153d3720622f\\pg_ctl.log": "6edf3a6f97d7a613ab8d90f0eabeeb0a57adb883d2508f8cb72312fb7f871518",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-72498eca2af645a39780153d3720622f\\results.json": "f531776c5c23bfeb33926b3c6c0633daffc280fd036456ba5443dbd15e2f180b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-72498eca2af645a39780153d3720622f\\server.log": "1a67bbb422eb2888f2859d01ce6a374a45b7164e0c168002ce63b8baeded7e54",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-72498eca2af645a39780153d3720622f\\service-flow.log": "f47c8b46aa5b1e137199e49e8ff391a1a94d530c0055964a7e255b5ce48dc1ca",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-8219733f8ab74c238b3537db14326cb4\\FAILED": "d3706f32f68fb1c105258490e08be9dbddebd5f4a856f6420d9d6a9be254a3a4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-8219733f8ab74c238b3537db14326cb4\\initdb.log": "d3b7be5a3e9763917fd572f6c149450a456ce62969dded2baeaf0eb6dc0d9ecc",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-8219733f8ab74c238b3537db14326cb4\\pg_ctl.log": "6edf3a6f97d7a613ab8d90f0eabeeb0a57adb883d2508f8cb72312fb7f871518",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-8219733f8ab74c238b3537db14326cb4\\server.log": "8073813b1e8d23e4ae6c2465301e35f155a59e9affe57bb730258c94e719f3b0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-8219733f8ab74c238b3537db14326cb4\\service-flow.log": "21fc1e0a5ad915ca4f1147919d72e623668aac9a1c109d9b72749f9e9dd37a97",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-d1dbedaefb004ae099a48caf879b5271\\FAILED": "d3706f32f68fb1c105258490e08be9dbddebd5f4a856f6420d9d6a9be254a3a4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-d1dbedaefb004ae099a48caf879b5271\\initdb.log": "4eaf500c268902660c6bcf5d0a3cd7dd8d722007306280f8742ee48faab07adb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-d1dbedaefb004ae099a48caf879b5271\\pg_ctl.log": "6edf3a6f97d7a613ab8d90f0eabeeb0a57adb883d2508f8cb72312fb7f871518",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-d1dbedaefb004ae099a48caf879b5271\\server.log": "0de142b2577a1e5c457cf92e73bb71fadd97bac0d6990446bc7f7e8ffbc29856",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-d1dbedaefb004ae099a48caf879b5271\\service-flow.log": "5ddc72c811d959d613ddd306b40dd24903e9f435e3c75e30d9b4a9961f2b1111",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\local-pg-flow-final.log": "5e075b4a53ab22545d9dcc7733dd425aa2ba090620faabd4dbfad7f046b850f9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\mandatory-checks-results.json": "ec4f92a243d1d72cb6f070bcadb9b027a6bafdfd36cb775a5846009b81b8173c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\node-all-media-final.log": "dd3c9cb16beaa41ea13f274b2efb693065dc5239f2131693cdd59b7d56d2641f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-after-results.json": "7d5ffb96084b04d4ad1797d7193c63bd8c9ef000044514e4ac22d24582d29b09",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-before-results.json": "2f4faa5ef320bcaf423c0be85a5f3a58b1319d6af475da70cae7eb4aa2fa6077",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-before-source\\lib\\features\\progress\\application\\progress_photo_entry_controller.dart": "dd6e5b256f0ade56e20e815ed43cb93e6f3651b585bec1acf7649f66b851ebcf",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-before-source\\supabase\\proposals\\progress_media_private_rpc.mjs": "0a62b8ff5cf14557ce7ce43fd5a24d2e9c40da4ba96f71d066e1ca80412a6471",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-null-after.log": "b0d92d0f033542d5f0006ab0631b0671ec6fab2faef164488e4e6fc6fc6019de",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-null-before.log": "7c6a9f9748c4acaa5e92b4ed5b83a85877e147d1788582f570201ae3ca2f177a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-review-comparison.json": "0d5e644c0354ecb3cdeb6fdede6eb8116f1cdf2bd228b0ad6555fa0992ae998e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-source-transition-before.json": "4cb31db45befe48eb8c13e6ec2a14eae29c6b8093302bec03b9770fa8528f938",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-timer-after.log": "d8773101a77047913cd6a231b279157397d2806d62945f7ac3dfd3b9569050d0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\P2-timer-before.log": "5e622804a1f0a2dd89ea54644647db8c1e7951daa9a0833c453b551ffe74b03d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\rolling-before\\docs\\AI_PROJECT_BOARD.json": "39992c0d39636a2be159fdf6bf4a4bde2fcf41997d45a43e4d0d6c1c462a184b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\rolling-before\\docs\\DECISIONS.md": "962d831622412b6282055cb2e1b79d7dd95c46668dec390e7ba8b9f09e1decfb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\rolling-before\\docs\\PLAN.md": "3f3acc29b3d6367e1a4389d7b4b51ca3dc98915840462879488e3a84f1d5c6dc",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\rolling-before\\docs\\STATUS.md": "063907dcc65e8d5947acd3ee67c30b14424c6daba352ae2b9fed447c4b8aa734",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\service-flow-before-delete-header.mjs.txt": "b24106bc539a9714b65d241ebace359201f4cfd472cb3b9d99754b5f266dc137",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\service-flow-before-line-adapter.mjs.txt": "404898650f53722667397bc21252032ed4a48c5872d8fc48141fbafac4c6b553",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\service-flow-before-unresolved-check.mjs.txt": "ddf60ae7c27a4a88832ececcd1a30e1ba1e058340d968165058e5d4d866ebff2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\service-flow-initial.mjs.txt": "a8294e051e0b211875bf9a5501697f9087793e89753103a4842c4109e690a3e4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\SLICE_CHECKPOINT_BEFORE_P2_REVIEW.json": "ee015aeae671ac6b0c682408b996c38b22db6b77342ce2234d26cb0e9701262f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-photo-service-android-offline\\web-build-final.log": "44115af8a7c68c0d873595f5b150ec6096a34922abf766661fb03dd4f049c316"
+  },
+  "external_review_sha256": {
+    "C:\\Users\\naru miner\\Documents\\NOURA-review-D2-20261210-1796887195254\\REVIEW_M3_D2.txt": "9fd681cd28a3d18d073fc568a44d4a7f3712f4aac50cd4adc2a3bb27b4d364a4",
+    "C:\\Users\\naru miner\\Documents\\NOURA-review-D2-20261210-1796887195254\\snapshot.csv": "976c3c89076858454f27612451f9c044736ab06cfcb3cf43015ef220960c713c",
+    "C:\\Users\\naru miner\\Documents\\NOURA-review-D2-20261210-1796887195254\\supplement.csv": "f30d70caba2349295f50c45b8d533b3aebbc93c1e5dd70015cc5ea6126691b69"
+  },
+  "prior_live_receipt_sha256": "941be02a55ca04f5b9dad0df201bad0a471f8593f69de7bee1730421a84a9b6d",
+  "source_inputs": 1408,
+  "old_inputs_unchanged": 1397,
+  "explicit_controller_transition": {
+    "lib/features/progress/application/progress_photo_entry_controller.dart": {
+      "before": "dd6e5b256f0ade56e20e815ed43cb93e6f3651b585bec1acf7649f66b851ebcf",
+      "after": "6c3be84aaa308810d1ca851a403a5f6f68a779403c9479bee3a22a1b0af2099e"
+    }
+  },
+  "validation_counts": {
+    "Flutter_pass": 1674,
+    "Flutter_skipped": 25,
+    "Node_pass": 334,
+    "local_PG_checks": 24
+  },
+  "mandatory_checks": [
+    {
+      "name": "format",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "started_at_utc": "2026-12-10T07:42:16.613497+00:00",
+      "finished_at_utc": "2026-12-10T07:42:19.572118+00:00",
+      "exit": 0
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "started_at_utc": "2026-12-10T07:42:19.573282+00:00",
+      "finished_at_utc": "2026-12-10T07:42:29.871141+00:00",
+      "exit": 0
+    },
+    {
+      "name": "flutter-full",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency=2"
+      ],
+      "started_at_utc": "2026-12-10T07:42:29.872277+00:00",
+      "finished_at_utc": "2026-12-10T07:45:55.339642+00:00",
+      "exit": 0
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "started_at_utc": "2026-12-10T07:45:55.340694+00:00",
+      "finished_at_utc": "2026-12-10T07:46:56.035877+00:00",
+      "exit": 0
+    }
+  ],
+  "backend_checks": [
+    {
+      "name": "node-all-media",
+      "command": [
+        "node",
+        "--test",
+        "tools/progress_runtime/test_progress_media_artifact_ports.mjs",
+        "tools/progress_runtime/test_progress_media_grant_core_v01.mjs",
+        "tools/progress_runtime/test_progress_media_host.mjs",
+        "tools/progress_runtime/test_progress_media_private_rpc.mjs",
+        "tools/progress_runtime/test_progress_media_read_core_v01.mjs",
+        "tools/progress_runtime/test_progress_media_server_adapters_v01.mjs",
+        "tools/progress_runtime/test_progress_photo_delete_http.mjs",
+        "tools/progress_runtime/test_progress_photo_erasure.mjs",
+        "tools/progress_runtime/test_progress_photo_service.mjs",
+        "tools/progress_runtime/test_progress_photo_upload_core.mjs",
+        "tools/progress_runtime/test_progress_photo_upload_http.mjs",
+        "tools/progress_runtime/test_progress_photo_write_server.mjs",
+        "tools/progress_runtime/test_progress_private_rpc_delete_status_review.mjs"
+      ],
+      "started_at_utc": "2026-12-10T07:42:38.165914+00:00",
+      "finished_at_utc": "2026-12-10T07:42:42.497454+00:00",
+      "exit": 0
+    },
+    {
+      "name": "local-pg-flow",
+      "command": [
+        "python",
+        "-B",
+        "tools/progress_runtime/test_photo_service_postgres.py"
+      ],
+      "started_at_utc": "2026-12-10T07:42:42.499313+00:00",
+      "finished_at_utc": "2026-12-10T07:42:57.418549+00:00",
+      "exit": 0
+    }
+  ],
+  "D2_replay": false,
+  "new_live_authority": false,
+  "hosted_calls": 0,
+  "device_calls": 0,
+  "production_gates_opened": false,
+  "APK_built": false,
+  "APK_sha256": null,
+  "M3_accepted": false,
+  "receipt_self_excluded": true,
+  "local_PG_data_directory_not_hashed_or_packaged": true,
+  "reason_PG_data_excluded": "Synthetic local cluster retained, contains bootstrap password hashes; only bounded logs/results and source evidence packaged, no key/password material"
+}

@@ -1,0 +1,207 @@
+{
+  "Flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "capsule_sha256": "8b8113091707c30df6899a34fade3389491a913dc67bcae081d2c0181705317b",
+  "current_task_operations": {
+    "Auth": 0,
+    "D1v06_retry": 0,
+    "DEV_requests": 0,
+    "bucket_create": 0,
+    "hosted_SQL_apply": 0,
+    "hosted_fixtures": 0,
+    "live_claim_or_start": 0,
+    "objects": 0,
+    "real_key_input": 0,
+    "token_elevation": 0
+  },
+  "date": "2026-12-09",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-readonly-fix-offline-v01",
+  "inputs_sha256": {
+    "docs/m3/PROGRESS_M3_D1_READONLY_FIX_V01_CONTRACT_20261209.txt": "0879c42a6cfb07547d56c4c6f4db63a8a884068a2d331f61ac08195bee04c611",
+    "tools/progress_runtime/d1_readonly_audit_v01.READONLY.sql": "f78acb0f72ab5403e56434ba757bba7a9b36490ddd2bfcc591a078d0e7c7791d",
+    "tools/progress_runtime/d1_readonly_namespace_v01.READONLY.sql": "142501f1e71591d8223deb749e340365e314cf96f4119397957aeccb339cd058",
+    "tools/progress_runtime/d1_readonly_preflight_offline_v01.py": "d88eeba2344998cf2f71ff5e4546b1dc97bc06a35cb8ff8e3fcfc2ea39f0196d",
+    "tools/progress_runtime/d1_readonly_recorder_offline_v01.py": "815f7adafeed014edee7c30aef04e2313d9883a2d51b1a2774bdb660c47543f6",
+    "tools/progress_runtime/d1_readonly_test_fixtures_v01.py": "52cb50d5ba03b868502bde455e397fc80bcf95b6d54f731a2ac7f3e293bed770",
+    "tools/progress_runtime/test_d1_readonly_preflight_offline_v01.py": "b5205770a60898bf71c7e12fbdf688c3793fe822cbbd29866a4cf4a2ba2d1cfa",
+    "tools/progress_runtime/test_d1_readonly_preflight_postgres_v01.py": "c039c19600db3429ad6223292c59d7db8fd2546a13937234f7e1d77c9f81d3f9",
+    "tools/progress_runtime/test_d1_readonly_recorder_offline_v01.py": "cfb179786f1888a5e70c434c724347fe8511b08bddf45b4523bafdf12fcad513"
+  },
+  "intermediate_failures_preserved": [
+    "tests-first.log: fixture wire ordering/hash and missing local preview session_id",
+    "tests-second.log: local psql legacy multi-column decoder",
+    "historical-regression.log: 8 tests PASS; 2 retired suite setup guard errors"
+  ],
+  "kind": "NOURA_M3_D1_READONLY_FIX_V01_OFFLINE_RESULTS",
+  "limits": [
+    "Offline author review only",
+    "DEV namespace validator remains PostgreSQL17.11; local PG17.12 is not DEV evidence",
+    "Synthetic recorder has no live dispatch or authority binding",
+    "No operational runner/manifest/start built in this slice",
+    "SystemDrive/GUI launcher side effect unresolved and outside this slice",
+    "D1v06 stays STOPPED_AT_NAMESPACE_PRE / POSTFLIGHT PARTIAL",
+    "M3 remains PARTIAL, write gates closed"
+  ],
+  "namespace": {
+    "SR2_stable_sha256": "a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221",
+    "actual_observer": "supabase_read_only_user",
+    "executor_permission_proven": false,
+    "identity_normalized": false,
+    "mutation_permitted": false,
+    "rows": 34
+  },
+  "preservation": {
+    "D1v06_pins_claim_receipt_unchanged": true,
+    "D1v06_receipt_sha256": "2aa40979c8d720bc377b7c191ab261056d23126ad7d041da41401a92dbc18935",
+    "historical_sources_match": 853,
+    "original_runtime_match": 341,
+    "protected_external_match": 229,
+    "repin_or_restore_historical": false
+  },
+  "proposed_next_step": "Separate offline operational integration/launcher environment fix/executor binding review, then a new reviewed manifest; no live authority inferred",
+  "review": {
+    "DEV_or_native_proof": false,
+    "author_review": true,
+    "independent": false
+  },
+  "status": "PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS",
+  "synthetic_clusters": [
+    {
+      "checks_passed": 2,
+      "cluster_stopped": true,
+      "run_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-readonly-fix-offline-v01\\cluster-0721d9992fe04b319a0f26ca14a6c54c",
+      "status": "FAIL"
+    },
+    {
+      "checks_passed": 0,
+      "cluster_stopped": true,
+      "run_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-readonly-fix-offline-v01\\cluster-4b56bb55b8a14d2089292b1878eeb841",
+      "status": "FAIL"
+    },
+    {
+      "checks_passed": 24,
+      "cluster_stopped": true,
+      "run_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-readonly-fix-offline-v01\\cluster-6c75a2b3c2cc4481a52c23441db66056",
+      "status": "PASS"
+    },
+    {
+      "checks_passed": 24,
+      "cluster_stopped": true,
+      "run_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-readonly-fix-offline-v01\\cluster-e358ba55fa664df1bda93390bdedb93a",
+      "status": "PASS"
+    }
+  ],
+  "tests": {
+    "Flutter": {
+      "Web_build": "PASS",
+      "analyze_issues": 0,
+      "commands": [
+        {
+          "command": [
+            "C:/flutter/bin/dart.bat",
+            "--suppress-analytics",
+            "format",
+            "--output=none",
+            "--set-exit-if-changed",
+            "."
+          ],
+          "exit_code": 0,
+          "name": "format"
+        },
+        {
+          "command": [
+            "C:/flutter/bin/flutter.bat",
+            "--suppress-analytics",
+            "--no-version-check",
+            "analyze",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "name": "analyze"
+        },
+        {
+          "command": [
+            "C:/flutter/bin/flutter.bat",
+            "--suppress-analytics",
+            "--no-version-check",
+            "test",
+            "--no-pub",
+            "--reporter",
+            "expanded"
+          ],
+          "exit_code": 0,
+          "name": "test"
+        },
+        {
+          "command": [
+            "C:/flutter/bin/flutter.bat",
+            "--suppress-analytics",
+            "--no-version-check",
+            "build",
+            "web",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "name": "web"
+        }
+      ],
+      "format_changed": 0,
+      "format_files": 290,
+      "passed": 1405,
+      "skipped": 25
+    },
+    "frozen_D1v06": {
+      "failed": 0,
+      "modules": [
+        "test_d1_v06_operating_adapter",
+        "test_d1_v06_launcher",
+        "test_d1_v06_controller"
+      ],
+      "passed": 51
+    },
+    "historical_selection": {
+      "SDK_reader_passed": 8,
+      "all_selected_suites_passed": false,
+      "guard_patched": false,
+      "reason": "RETIRED_GUARD_REFUSED_3_OWNER_APPROVED_REPLAN_DOCS",
+      "retired_suite_setUpClass_errors": 2,
+      "retired_suites": [
+        "test_d1_postflight_offline_v03",
+        "test_d1_policy_guard_offline_v04"
+      ]
+    },
+    "loopback_PostgreSQL": {
+      "DEV_rows_replayed": false,
+      "checks_passed": 24,
+      "cluster_stopped": true,
+      "final_result_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-readonly-fix-offline-v01\\cluster-e358ba55fa664df1bda93390bdedb93a\\result.json",
+      "final_result_sha256": "bfedc153440eeeeb59b51a66955c503b1a9fcaf5f6d162f7912a1b26dda3ca12",
+      "real_Auth_or_JWT": false,
+      "version": "17.12"
+    },
+    "new": {
+      "PostgreSQL_integration": 1,
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".",
+        "-p",
+        "test_d1_readonly_*.py",
+        "-v"
+      ],
+      "cwd": "tools/progress_runtime",
+      "failed": 0,
+      "passed": 29,
+      "preflight": 15,
+      "recorder": 13
+    }
+  },
+  "timezone": "Asia/Saigon",
+  "warnings": [
+    "Existing Web CupertinoIcons font warning",
+    "Frozen PG harness ResourceWarning on fingerprint file handles"
+  ]
+}

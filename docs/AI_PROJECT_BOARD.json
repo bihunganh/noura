@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "project": "NOURA",
+  "updated_on": "2026-12-12",
+  "deadline": "Chốt app cốt lõi 15/12/2026; sau đó tập trung báo cáo quyển; bảo vệ bắt đầu tháng 01/2027 (owner thông báo, chưa có ngày cụ thể).",
+  "scope_source": "docs/DELIVERY_PLAN_20261215.md",
+  "manager": "Chat quản lý Codex; chat M3 đã tiếp nhận đầy đủ kế hoạch tại checkpoint offline08/12. Antigravity nhận task/UI qua chủ dự án, chưa có kết nối tự động.",
+  "milestones": [
+    {
+      "id": "workflow",
+      "title": "Workflow hai phiên AI",
+      "status": "ACCEPTED",
+      "note": "Controller đã được kiểm tra chéo; từng task sản phẩm vẫn có kiểm tra riêng.",
+      "evidence": "docs/ai/QA_WORKFLOW_V2_20261128.md"
+    },
+    {
+      "id": "dashboard",
+      "title": "Dashboard theo dõi AI",
+      "status": "ACCEPTED",
+      "note": "Đã có giao diện chỉ đọc tự cập nhật từ các lượt chạy; dữ liệu dự án và hoạt động AI được phân biệt rõ.",
+      "evidence": "docs/AI_DASHBOARD_QA_20261129.md"
+    },
+    {
+      "id": "account",
+      "title": "Tài khoản và mục tiêu dinh dưỡng",
+      "status": "PARTIAL",
+      "note": "A → B → A giữ đúng nhật ký riêng; phiên đăng nhập và dữ liệu giữ sau mở lại app/nâng bản. Quyền Nutrition đã kiểm; tài khoản tổng thể còn theo roadmap.",
+      "evidence": "docs/M0_M1_NUTRITION_RUNTIME_20261130.md"
+    },
+    {
+      "id": "environment",
+      "title": "M0 · Android/backend và hợp đồng",
+      "status": "ACCEPTED",
+      "note": "M0 đã nghiệm thu nền Android4003/noura-dev và hợp đồng/ngày/nguồn6món; quyền A/B và bảo toàn dữ liệu đã kiểm. Phản biện độc lập PASS_CORE_DEV_ANDROID. Không phải toàn bộ backend/production.",
+      "evidence": "docs/ai/evidence/m0-m1-runtime-20261130.acceptance.json"
+    },
+    {
+      "id": "nutrition",
+      "title": "M1 · Nutrition app chính",
+      "status": "ACCEPTED",
+      "note": "Đã nghiệm thu Android/dev6: tìm món, preview/xác nhận, Today/Diary, snapshot và A/B. Giữ giới hạn Web ghi/UI sửa-xóa; không suy ra các module khác chưa làm hoặc toàn app production.",
+      "evidence": "docs/ai/evidence/m0-m1-runtime-20261130.acceptance.json"
+    },
+    {
+      "id": "workout",
+      "title": "M2 · Workout cốt lõi",
+      "status": "ACCEPTED",
+      "note": "Owner nghiệm thu Android DEV: .workoutdev4008/exact APK/Pixel_7 hostGPU/noura-dev/dev4. Giữ đầy đủ giới hạn; không production/Web/normal4003 gate. G2 disposition và non-author review đã ghi.",
+      "evidence": "docs/m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json"
+    },
+    {
+      "id": "progress",
+      "title": "M3 · Progress cốt lõi",
+      "status": "ACCEPTED",
+      "note": "M3 COMPLETE trên Android DEV. C11 đạt 18/18 ca trên Pixel_7 và noura-dev. Hai cổng ảnh đã đóng. Giữ ảnh 29/11, 07/12, hai lệnh chờ 03/12 và 23/11 cùng ca C10 chưa rõ. Chi phí phát sinh 0 đồng.",
+      "evidence": "docs/m3/PROGRESS_M3_C11_ANDROID_ACCEPTANCE_20261212.receipt.json"
+    },
+    {
+      "id": "review",
+      "title": "M4 · Progress Review — trọng tâm · 11/12",
+      "status": "PLANNED",
+      "note": "KẾ HOẠCH: Nutrition, Workout, metrics và ảnh cùng phase/khoảng ngày; độ phủ/dữ liệu thiếu.6kịch bản expected/actual và A/B. Chuẩn bị fixture/UI song song M3; chưa triển khai/nghiệm thu.",
+      "evidence": "docs/DELIVERY_PLAN_20261215.md"
+    },
+    {
+      "id": "assistant",
+      "title": "M5 · AI READ–ANALYZE–ACT · 12–13/12",
+      "status": "PLANNED",
+      "note": "KẾ HOẠCH: đọc thật, giải thích Review, ACT qua preview/sửa/xác nhận/hủy/backend execute/receipt. Voice dùng cùng ACT, giữ AC-A1–A3. Chưa triển khai AI sản phẩm.",
+      "evidence": "docs/DELIVERY_PLAN_20261215.md"
+    },
+    {
+      "id": "evaluation",
+      "title": "M6 · Kiểm thử, đánh giá và hồ sơ",
+      "status": "PLANNED",
+      "note": "KẾ HOẠCH:14/12 QA/sửa lỗi,15/12 chốt APK core có chứng cứ; hồ sơ/đánh giá làm song song và tiếp sau15/12. Không coi toànM6 xong khi có APK; SUS/hiệu năng phải đo thật.",
+      "evidence": "docs/DELIVERY_PLAN_20261215.md"
+    },
+    {
+      "id": "voice",
+      "title": "Giọng nói có xác nhận · 12–13/12",
+      "status": "PLANNED",
+      "note": "Ưu tiên mới: tiếng Việt → transcript sửa được → một food log catalog → preview → xác nhận/hủy → receipt. Thiếu gram/món mơ hồ phải hỏi; mic/lỗi mạng có nhập tay. AC-V1–V3, chưa triển khai/chưa đo nhanh hơn.",
+      "evidence": "docs/DELIVERY_PLAN_20261215.md"
+    }
+  ],
+  "next_steps": [
+    {
+      "title": "12/12 · Bàn giao dữ liệu Progress cho Review",
+      "note": "M3 đã nghiệm thu trên C11. Dùng hợp đồng noura-m3-review-source-v1 để kiểm tra tích hợp ở M4. Giữ hai cổng ảnh đóng và các lệnh chờ nguyên trạng."
+    },
+    {
+      "title": "Song song từ08/12 · Chuẩn bị Review",
+      "note": "Data contract/fixture3miền cùng phase; UI/mock workspace riêng. Không coi mock là tích hợp, không sửa chồng checkoutM3."
+    },
+    {
+      "title": "11/12 · Progress Review",
+      "note": "Đủ/thiếu dữ liệu, biên ngày, A/B: số liệu khớp module, mẫu số/độ phủ rõ. Không suy ra nhân quả."
+    },
+    {
+      "title": "12–13/12 · AI và giọng nói",
+      "note": "READ/ANALYZE từ Review thật; ACT có xác nhận. Voice đơn món catalog/gram; chốt provider/audio, kiểm mic. Không thêm cam kết ảnh món ăn."
+    },
+    {
+      "title": "14–15/12 · QA và chốt app",
+      "note": "14/12 cho lỗi tích hợp, không feature mới; cùng APK Android xuyên module, A/B/restart/confirm/cancel.15/12 bàn giao APK/source/evidence/giới hạn; chưa đạt phải báo."
+    },
+    {
+      "title": "Bắt đầu ngay · Quyển và đánh giá",
+      "note": "Viết nguồn/review thực phẩm/snapshot, kiến trúc, M0–M2 từ bằng chứng; tuyển người thử/Q6. Sau15/12 tập trung quyển; không tự coi M6 hoàn tất."
+    }
+  ],
+  "attention": [
+    {
+      "title": "Deadline đã đổi · app15/12, rủi ro cao",
+      "note": "Owner chốt08/12; lịch13tuần/tháng02 hết hiệu lực. Bảo vệ bắt đầu tháng01 theo owner. Ngày cụ thể/capacity, Q2/Q6 còn cần chốt. Không hạ gate để kịp.",
+      "evidence": "docs/DELIVERY_PLAN_20261215.md"
+    },
+    {
+      "title": "Giới hạn của nghiệm thu M0/M1",
+      "note": "Đã đóng coreAndroid/dev6 qua phản biện độc lập; Web ghi, UI sửa/xóa/món riêng và lỗi mất response thật còn giới hạn. Không suy ra production hoặc nghiệm thu toàn bộ đồ án.",
+      "evidence": "docs/M0_M1_NUTRITION_RUNTIME_20261130.md"
+    },
+    {
+      "title": "Q4 đã áp dụng · Giới hạn dữ liệu demo",
+      "note": "Owner duyệt riêng6món gram-only cho noura-dev, import/postflight xong; canonical40 giữ40reviewed/0published nguyên hash. Không quyền production hoặc publish cả40; không cần100món.",
+      "evidence": "docs/FOOD_CATALOG_M1_GRAM_ONLY_V1.md"
+    },
+    {
+      "title": "Audit CLI gần nhất còn BLOCKED",
+      "note": "Lượt audit CLI reader lịch sử bị chặn role/quota giữ nguyên. Nghiệm thu M0/M1 mới qua kiểm thử runtime và phản biện riêng, không đổi verdict CLI thành ACCEPTED.",
+      "evidence": "docs/NUTRITION_DIARY_READ_FOUNDATION_20261129.md"
+    },
+    {
+      "title": "Giới hạn nghiệm thu M2",
+      "note": "M2 đã nghiệm thu trên Android DEV. Phạm vi không gồm mọi tổ hợp xác thực, gián đoạn dịch vụ và so sánh giao diện. Dữ liệu riêng tư 4003 trước sự cố chưa chứng minh tương đương.",
+      "evidence": "docs/m2/WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json"
+    },
+    {
+      "title": "Giới hạn sau nghiệm thu M3",
+      "note": "C11 là bản Android DEV riêng. Khi còn trạng thái biểu mẫu có thể phải tải lại sau lưu ảnh. Không thử lại thao tác C10 chưa rõ hoặc giải phóng chỗ của yêu cầu đang chờ.",
+      "evidence": "docs/m3/PROGRESS_M3_C11_ANDROID_ACCEPTANCE_20261212.receipt.json"
+    },
+    {
+      "title": "Lượt chạy gần nhất không phải tiến độ M3",
+      "note": "Banner workflow có thể vẫn là audit tháng11 bị BLOCKED; giữ lịch sử. Đọc thẻM0–M6 để theo dõi sản phẩm.",
+      "evidence": "docs/DELIVERY_PLAN_20261215.md"
+    }
+  ],
+  "legacy_runs": [
+    {
+      "run_id": "20261128-115056-e15e940313",
+      "fallback": "docs/ai/evidence/project-preflight-task-20261128.json"
+    },
+    {
+      "run_id": "20261128-114719-review-36399e6f",
+      "fallback": "docs/ai/evidence/workflow-v2-audit-20261128.json"
+    },
+    {
+      "run_id": "20261128-025149-db20af3d9a"
+    },
+    {
+      "run_id": "20261128-021651-95a5472f7f"
+    }
+  ]
+}

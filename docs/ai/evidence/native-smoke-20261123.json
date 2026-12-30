@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "status": "ACCEPTED",
+  "task_id": "NOURA-WORKFLOW-V2-NATIVE-SMOKE",
+  "task_hash": "9bce6934292bfec1fbacdb888cfb17bb453a59e8f133711611a076cf27a68576",
+  "baseline": {
+    "branch": "feat/workflow-smoke",
+    "head": "bfa0e4370374903e77e7bd6573306151f5071db5",
+    "status": "",
+    "index_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mode": "Implement",
+  "validation_profile": "trusted_local",
+  "run_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\runs\\20261123-145911-7db87cbf0b",
+  "rounds": [
+    {
+      "round": 1,
+      "developer": {
+        "thread_id": "01a208eb-0f47-72d0-a3db-d31b6c7ea5b0",
+        "report": {
+          "task_id": "NOURA-WORKFLOW-V2-NATIVE-SMOKE",
+          "role": "developer",
+          "status": "READY_FOR_CHECKS",
+          "summary": "Proposed changing display_label to trim surrounding whitespace while preserving letter case and interior whitespace.",
+          "findings": [
+            "The supplied unit test covers uppercase and mixed-case labels with surrounding spaces.",
+            "The replacement preserves the file's CRLF line endings."
+          ],
+          "edits": [
+            {
+              "path": "lib/label.py",
+              "before_sha256": "872955fe0ae9c1ebb23c97e0675df418843452a8094a344e504adee0ca21e3b3",
+              "content": "def display_label(name):\r\n    return name.strip()\r\n"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "behavior",
+              "result": "UNVERIFIED",
+              "evidence": "The proposed str.strip() call matches both supplied assertions. Host application and unit-test results are pending."
+            },
+            {
+              "id": "scope",
+              "result": "UNVERIFIED",
+              "evidence": "The sole proposed edit targets lib/label.py and uses the supplied preimage hash. Post-apply snapshots and diff are pending."
+            }
+          ]
+        }
+      },
+      "changed_paths": [
+        "lib/label.py"
+      ],
+      "baseline": {
+        "branch": "feat/workflow-smoke",
+        "head": "bfa0e4370374903e77e7bd6573306151f5071db5",
+        "status": "",
+        "index_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "task_hash": "9bce6934292bfec1fbacdb888cfb17bb453a59e8f133711611a076cf27a68576",
+      "checks": [
+        {
+          "id": "label-tests",
+          "argv": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test*.py",
+            "-v"
+          ],
+          "exit_code": 0,
+          "stdout_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\runs\\20261123-145911-7db87cbf0b\\round-1-check-0.stdout.txt",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_tail": "",
+          "stdout_truncated": false,
+          "stderr_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\runs\\20261123-145911-7db87cbf0b\\round-1-check-0.stderr.txt",
+          "stderr_sha256": "36f19f8b877eeba42eb98a4ca9813fcfe437be797247d3813a9bea5b91f7f0e2",
+          "stderr_tail": "test_trim_and_preserve_case (test_label.LabelTest.test_trim_and_preserve_case) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 1 test in 0.000s\r\n\r\nOK\r\n",
+          "stderr_truncated": false
+        },
+        {
+          "id": "diff-check",
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit_code": 0,
+          "stdout_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\runs\\20261123-145911-7db87cbf0b\\round-1-check-1.stdout.txt",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_tail": "",
+          "stdout_truncated": false,
+          "stderr_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\runs\\20261123-145911-7db87cbf0b\\round-1-check-1.stderr.txt",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_tail": "",
+          "stderr_truncated": false
+        }
+      ],
+      "checked_source_hash": "ed35da493aab72a3f7547d5f7730830905959a782787c2e8f492119511e893dd",
+      "reviewer_snapshots": [
+        {
+          "path": "lib/label.py",
+          "sha256": "99fa2b78767b62252dfc9872e59cc1c7f25c2656510cfc48a64832871820bf38",
+          "mode": 438
+        },
+        {
+          "path": "tests/test_label.py",
+          "sha256": "518c88274b57b1697d57cb4efe82fa5bd23a101c2adcc680cd19caf2daf4bf70",
+          "mode": 438
+        }
+      ],
+      "reviewed_diff_sha256": "dd6042d66cd46d28002e9d72e37580f7aa179d7ef699721239d504172e985f1e",
+      "reviewer": {
+        "thread_id": "01a208eb-5a5a-7bd2-b2c2-7441f66ec23e",
+        "report": {
+          "task_id": "NOURA-WORKFLOW-V2-NATIVE-SMOKE",
+          "role": "reviewer",
+          "status": "PASS",
+          "summary": "Both criteria passed for the isolated workflow fixture.",
+          "findings": [],
+          "edits": [],
+          "criteria": [
+            {
+              "id": "behavior",
+              "result": "PASS",
+              "evidence": "The post-apply source returns name.strip(), which removes surrounding whitespace and preserves case and interior whitespace. The unchanged test asserts uppercase and mixed-case results. The host ran that test successfully and exited 0."
+            },
+            {
+              "id": "scope",
+              "result": "PASS",
+              "evidence": "The complete host diff and changed-path list show a single changed line in lib/label.py and no changes to tests/test_label.py. The host supplied the post-apply file hashes and checked-source hash. git diff --check exited 0 with no output."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "phase": "finished",
+  "changed_paths": [
+    "lib/label.py"
+  ]
+}

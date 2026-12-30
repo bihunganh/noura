@@ -1,0 +1,280 @@
+{
+  "status": "D2_PARTIAL_AUTH_REQUIRED_D3_PENDING_D2",
+  "owner_D2_D3_approval": true,
+  "test_timezone": "Asia/Ho_Chi_Minh",
+  "new_accounts_selected_then_existing_account_lookup_requested": true,
+  "account_binding_complete": false,
+  "authenticated_workout_writes": 0,
+  "anon_api": {
+    "observed_at": "2026-12-04T13:00:57.859Z",
+    "target": "https://wuhxwgbhioooibquvbrt.supabase.co",
+    "real_user_jwt": false,
+    "mutation_retried": false,
+    "checks": [
+      {
+        "name": "anon_select_workout_exercises",
+        "method": "GET",
+        "path": "workout_exercises?select=*&limit=0",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_select_workout_exercise_bases",
+        "method": "GET",
+        "path": "workout_exercise_bases?select=*&limit=0",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_select_workout_sessions",
+        "method": "GET",
+        "path": "workout_sessions?select=*&limit=0",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_select_workout_session_exercises",
+        "method": "GET",
+        "path": "workout_session_exercises?select=*&limit=0",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_select_workout_sets",
+        "method": "GET",
+        "path": "workout_sets?select=*&limit=0",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_rpc_read_workout_timezone",
+        "method": "POST",
+        "path": "rpc/read_workout_timezone",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_rpc_set_workout_timezone",
+        "method": "POST",
+        "path": "rpc/set_workout_timezone",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_rpc_read_workout_calendar",
+        "method": "POST",
+        "path": "rpc/read_workout_calendar",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_rpc_read_workout_snapshot",
+        "method": "POST",
+        "path": "rpc/read_workout_snapshot",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_rpc_read_workout_timezone_options",
+        "method": "POST",
+        "path": "rpc/read_workout_timezone_options",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_rpc_preview_workout_session",
+        "method": "POST",
+        "path": "rpc/preview_workout_session",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_rpc_execute_workout_session",
+        "method": "POST",
+        "path": "rpc/execute_workout_session",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      },
+      {
+        "name": "anon_rpc_lookup_workout_receipt",
+        "method": "POST",
+        "path": "rpc/lookup_workout_receipt",
+        "status": 401,
+        "sqlstate": "42501",
+        "pass": true
+      }
+    ]
+  },
+  "real_auth_preflight": {
+    "status": "BLOCKED_AUTH_PREFLIGHT",
+    "phase": "sign_in_A",
+    "accounts": {},
+    "workout_mutations": 0,
+    "failure_type": "AuthApiException",
+    "auth_code": "invalid_credentials",
+    "http_status": "400"
+  },
+  "authentication_inventory_requested_by_owner": true,
+  "authentication_inventory_summary": {
+    "accounts": 5,
+    "email_confirmed": 4,
+    "no_password_hashes_or_tokens": true
+  },
+  "android": {
+    "device": "emulator-5554",
+    "avd": "Pixel_7",
+    "boot_completed": "1",
+    "installed_package": "com.example.noura",
+    "package_metadata": [
+      "versionCode=4003 minSdk=24 targetSdk=36",
+      "versionName=1.0.0",
+      "lastUpdateTime=2026-11-30 21:51:24",
+      "signatures=PackageSignatures{a5bf4bb version:2, signatures:[3b1e4253], past signatures:[]}",
+      "firstInstallTime=2026-09-09 00:49:53"
+    ],
+    "apk_installed_this_run": false,
+    "data_cleared": false
+  },
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.41,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\format.log",
+      "sha256": "40b5d3285b2eb2b2ae844c361c25765d1e5b732cae3c2af63dd8bfcd5afd6bcd",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 6.51,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\analyze.log",
+      "sha256": "0e31dd9e3068a1fa63284421f670bb172b8a690ee6a37fea32788a5bc4d409d3",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    },
+    {
+      "name": "full_tests",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 65.2,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\full_tests.log",
+      "sha256": "32bc6bfd887dbd49fc319b67c8b1723a5661c790a95d529559c5184f8e19d738",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    },
+    {
+      "name": "web",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 83.41,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\web.log",
+      "sha256": "6c0b0c28646aa170de4072097a6b9d5d07fc3524dd849924953c098d49a556c1",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    }
+  ],
+  "full_tests": 887,
+  "full_suite_opt_in_skipped": 1,
+  "collector_tests": 4,
+  "app_gate": false,
+  "m2_status": "PARTIAL",
+  "runtime_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime",
+  "guards": {
+    "clone": {
+      "changed_existing_files": [
+        "docs/AI_PROJECT_BOARD.json",
+        "docs/DECISIONS.md",
+        "docs/STATUS.md"
+      ],
+      "head_unchanged": true,
+      "index_unchanged": true,
+      "staged_paths": []
+    },
+    "original": {
+      "changed_existing_files": [],
+      "head_unchanged": true,
+      "index_unchanged": true,
+      "staged_paths": []
+    }
+  },
+  "original_intake_entries_verified": 398,
+  "source_sha256": {
+    "lib/main_workout_runtime.dart": "19e410e903105541fbe2b598ec9c0a79970f31f247fc90c592c6e2c1e26e0964",
+    "lib/dev/workout_runtime_binding.dart": "5cd2a00442a2911e3b419084ab05b8b104df33a15c16a23b17a3288c2643f857",
+    "lib/dev/workout_binding_sink_web.dart": "e12c74a7822cb825072564f6f2b96f2d23681d5c96a1d71eb106112670784b94",
+    "test/dev/workout_runtime_binding_test.dart": "89f42a92021a83ee59c2df55ac29b09bf846eb0af4460514f89bd2cd2ad66085",
+    "test/runtime/workout_dev_auth_preflight_test.dart": "1f77313af62cd7af21e89d67fdf83b3bebf3784ff6220de0fc317cbfc7d1c668",
+    "tools/workout_runtime/binding_collector.py": "a5f2d52c783b26da299af873273b585ed31fef3bde4a03cb2b301babf61c6319",
+    "tools/workout_runtime/test_binding_collector.py": "ddba3ab42173359ca20649925384bc3bbe58d7aa131fdd1e969409f678acff93",
+    "docs/DECISIONS.md": "128b61dfa32fdf2cf7f233793e6cc697f976a4041c513bc9381a24ddb7daca20",
+    "docs/STATUS.md": "b2917e7f3ee2213a6429f778853a95c55d45847decbccab6dc34cab0a8097416",
+    "docs/AI_PROJECT_BOARD.json": "8887fc9e957e8a1de0e86af6447ad7469bf6e2cf3bfeb2ad9d3d50d5b2a8cd49"
+  },
+  "recorded_at": "2026-12-04T13:22:06.939981+00:00",
+  "report": {
+    "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_D2_D3_RUNTIME_20261204.txt",
+    "sha256": "f5bdde7bc6c93ff3a8b0a58e5ae7f15d9c9737bb6179b609a6727ba424437f95"
+  },
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\analyze.log": "0e31dd9e3068a1fa63284421f670bb172b8a690ee6a37fea32788a5bc4d409d3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\android-before.json": "0c20f6a97f02fa2cc04f5bf1a95fbcffd8fb8e32a06b5a1811f52b4e52206eec",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\anon-api-matrix.json": "153d4bbb89d78b400f843e6103559d55ebf66bc44b50cf7b179ba5c1a185cdf8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\auth-account-inventory.raw.json": "a58d02ed22268065a5a30491ba50c99c94b32dcc90a606034f6e650ef7db8e4d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\auth-preflight-attempt1.json": "00a270f87fc602557167155d40215c8b6dc1e7517fcd39e37ad62364530a45e7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\auth-preflight-attempt1.log": "23aedc107b4a930e12daa0e32cb5a20de8727d06b551d96299eb923a07b289e7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\auth-preflight.json": "0016bf153d1942b957caa40e33dc6ad38319947731201315ebd334617dd9430e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\auth-preflight.log": "42c591bc9889dfb39d0c572118a3bccc33b4d951719ce43fe2f5760330983507",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\before.json": "f05e2c355f5d97ba573d473793ab17479637c820fd58a762b27523660a708c72",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\checks.json": "799cbba0b612a2536e43bb40ad5bc7f0c3d92e81e1590f61893b0b4b7acdde93",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\client-config.json": "8bc2374474b329ade9d10809e8780339df06e947302069a2f71c392b36767a94",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\collector-tests.log": "1a6f3c424ac71761ba5d0c9dc8b29526af44c2df1698cb652d46c0da91ec6167",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\finalize_progress.py": "fb5d1b5118c6c0f8be96ba4de312fdfb795abea1b1aa53a94a9493a0945ad0bc",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\format.log": "40b5d3285b2eb2b2ae844c361c25765d1e5b732cae3c2af63dd8bfcd5afd6bcd",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\full_tests.log": "32bc6bfd887dbd49fc319b67c8b1723a5661c790a95d529559c5184f8e19d738",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\postflight-preflight-comparison.json": "66c311dbf0de9f8e028eed48cf27a039f80ef3f454bd9f2b7a474862ad474210",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\remote-after-preflight.raw.json": "674d324370ec2b878df42a762f36de8cf1aa1bfe2489d44907b8530224615b81",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\remote-before.raw.json": "a0c819282a89b4811f10afea5c312b46fdad793e4131f9e12b272439d887a571",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\report-body.txt": "4e312309e0a371b680a7f58c2f5edb01db39432e98b145aa71cb8c4ca9b7c945",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\run-config.json": "3c57154784e5cf475415e1ac4a5966183eec4979de9131792a722eb9f7fd7036",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\run_checks.py": "20572d89aaef13a6ef29836e5e7263c8698894a674510b0dc3c70122878c7276",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime\\web.log": "6c0b0c28646aa170de4072097a6b9d5d07fc3524dd849924953c098d49a556c1"
+  },
+  "limitations": [
+    "Full authenticated mutation harness not implemented in this slice",
+    "Two successful normal SDK logins/profiles and immutable UID/run binding still needed",
+    "Anon/local checks are not PASS_D2/D3; D3 build/install/activation and native acceptance not run"
+  ]
+}

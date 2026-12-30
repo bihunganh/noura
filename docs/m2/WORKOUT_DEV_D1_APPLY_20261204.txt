@@ -1,0 +1,111 @@
+NOURA M2 — D1 DEV APPLY + SELF POSTFLIGHT — 04/12/2026
+STATUS: D1_APPLIED_SELF_POSTFLIGHT_PASS; M2 PARTIAL; app save gate OFF.
+Không phải independent runtime acceptance hoặc PASS_M2.
+
+1. Quyền và phạm vi đã thực hiện
+Owner duyệt gói D1 bằng: ok duyệt triển khai đi, sau câu hỏi cụ thể apply5SQL
+và seed4bài trên noura-dev, giữ app gatefalse. Chỉ đích project
+wuhxwgbhioooibquvbrt / noura-dev / ap-southeast-1, PG17.11/service17.11.0.003.
+Không production hoặc health_ai. Không stage/commit/push/PR/checkout/reset/stash,
+đổi dependency, code app, gate, cài APK, tạo account hoặc chỉnh Auth settings.
+Nutrition, Workout, Progress, AI, Progress Review vẫn đủ scope.
+
+2. Before/apply và chứng cứ exact source
+Gói kế hoạch/manifest/receipt đã hash-match trước thực thi; SQL text đọc raw
+UTF8 để không chuẩn hóa CRLF. Đã kiểm current_user postgres, prerequisite
+columns/auth helpers,8 migration nền và collision schema/table/index/type/RPC.
+Lưu full metadata DDL/functions/ACL/RLS/policies/constraints/index baseline trước
+mutation; đây là schema evidence, KHÔNG là full user-data backup hoặc PITR.
+API schema configuration không có tại pg_db_role_setting; đã kiểm thực qua
+invalid Accept-Profile: PGRST106 chỉ public/graphql_public, không schema private.
+Probe API root ban đầu trả401 Secret API key required; không lấy secret để vượt,
+chuyển sang GET profiles?select=id&limit=0 với invalid schema, không yêu cầu rows.
+
+Apply_migration đúng5query exact bytes, không sửa proposals đã review:
+- m2_workout_foundation: 20261204123734 | SHA256 2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783
+- m2_workout_timezone_preference: 20261204123815 | SHA256 4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24
+- m2_workout_calendar: 20261204123933 | SHA256 400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9
+- m2_workout_reads: 20261204123956 | SHA256 901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4
+- m2_workout_writer: 20261204124017 | SHA256 f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09
+History server hiện13entries (8cũ+5mới); hash SQL statements lưu tại history
+khớp CẢ5 file input.22stored function bodies khớp source (normalize EOL cho
+so body; hash toàn SQL vẫn byte-exact). Không tạo migration file local bằng tên
+bịa. Local migrations vẫn8,5proposal vẫn ngoài migrations: trước db push/pull/
+repair phải review việc sync lịch sử, không tự đồng bộ trong D1.
+
+3. Lỗi kết nối và cách xác định kết quả
+Một preflight SELECT gặp transport error, đã đọc lại thành công. Apply calendar
+lần đầu gặp transport send error: chưa suy là rollback/success và không retry mù.
+Đọc migration history không có calendar, inventory chỉ5func preference, không
+calendar object; kiểm lại không matching active apply. Sau đó mới gửi lại đúng
+hash, success. History chỉ1calendar version20261204123933. Các lỗi và kết quả
+đối soát lưu riêng, không xóa log để tạo lịch sử chỉ có PASS.
+
+4. Postflight schema/quyền và bảo toàn miền cũ
+8bảng mới (5public+3private), tất cảRLS;5policy public SELECT đúng catalog/owner.
+Authenticated chỉ SELECT public tables, không DML/TRUNCATE/REFERENCES/TRIGGER;
+anon không SELECT/DML;3private tables không client SELECT. Composite constraints/
+FK/index/policy giữ theo exact DDL.8public RPC wrappers INVOKER;14private funcs,
+trong đó writer9helpers/capability chỉ dispatch DEFINER. Preferences/calendar có
+DEFINER riêng theo proposal.22new funcs search_path rỗng, PUBLIC/anon EXECUTE
+false; authenticated chỉ intended wrappers/capabilities, không helper bypass.
+Postflight public/functions/table/ACL/columns/constraints/indexes/policies cũ
+khớp baseline Nutrition/account;8old migrations và auth.uid/jwt không đổi.
+Không đọc user records hoặc khẳng định full user-data snapshot equality từ metadata.
+
+Readonly HTTP postflight:3private schemas trả406/PGRST106 (không exposed);
+public workout_exercises limit0 với publishablekey/no user JWT trả401/42501.
+Không gọi RPC ghi bằng user/JWT hoặc fake claims ở remote; probes không là D2 PASS.
+
+5. Seed đã duyệt, exact4/4
+Seed SQL SHA25634f287ff2c6bb9e0baff7676613aead37b9462db0081a67b976fc1ff05722407.
+Đã execute1lần transaction; before8tables rỗng, after catalog4exercises/4bases.
+Đối chiếu từng ID,label,basis,mode,sides,retired=false, revision
+noura-dev4-20261204-v1 với JSON proposal đã duyệt:
+- Đẩy ngực thanh đòn và squat thanh đòn: tổng kg cả thanh+bánh, bilateral.
+- Kéo tạ đơn một bên: left/right tách, không tự nhân đôi kg/reps/volume.
+- Chống đẩy: repsOnly,loadnull,volumeN/A, không suy body mass.
+Sessions/entries/sets/previews/receipts/account_defaults đều0 tại postflight;
+không seed synthetic owner/dates/legacy receipt hoặc user Workout.
+Giữ nguyên tên/status PROPOSED trong manifest/seed lịch sử; receipt này ghi sự
+kiện approval/apply sau đó, không sửa ngược các bytes đã duyệt.
+
+6. Advisor delta — có đánh giá, không claim hệ thống sạch mọi cảnh báo
+Security/performance/health coverage đều complete. Không mới warning/critical.
+Cảnh báo Auth leaked-password disabled và8public Nutrition/account DEFINER
+functions đã có TRƯỚC D1; không tự sửa ngoài scope.
+6info mới:3private RLS enabled/no-policy là intentionally deny-client/capability
+only;3index mới unused vì chưa có Workout runtime. Không thêm policy/grant/drop
+index chỉ để tắt info. Cần theo dõi sau D2 và query thực; không bỏ index mù.
+Remediation references:
+https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
+https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable
+https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy
+https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index
+
+7. Kiểm tra local chạy MỚI trong lượt D1
+Format203files/0changed, flutter analyze, full878Flutter với SQL fixture local
+và flutter build web đều exit0. Command/log/hash và fixture path ở receipt.
+Fixture đến từ local140checks ở gói chuẩn bị; không rerun140PG trong lượt apply
+và không gọi local fixture là output/JWT/PostgREST của remote17.11.
+Không build Android mới hoặc cài APK; APK4005 là binary source cũ.
+
+8. Giới hạn, gate và bước kế tiếp
+App workoutWriteEnabledProvider vẫnfalse, startup không override. Backend RPC
+đã mở cho mọi authenticated đủ điều kiện theo contract trên DEV; không A/B
+allowlist. Settings timezone có thể lưu preference khi API hiện có, gate chỉ
+khóa lưu buổi tập; không claim mọi ghi module bị chặn bởi appgate.
+Chưa signed A/B JWT/API/replay/session refresh/revocation/real warnings/lifecycle,
+SQLite process-death/restart, AndroidAC-W1–W3 hoặc independent remote postflight.
+M2 PARTIAL. Không tự cấp quyền D2/D3 hoặc bật app từ D1.
+Đã chuẩn bị WORKOUT_DEV_D1_REVIEW_REQUEST_20261204.txt để owner chuyển thủ công
+cho Codex khác review read-only. Không tự gửi task/kết quả cho agent/Antigravity.
+Sau review D1 mới chuẩn bị account binding2test riêng và scope D2 cụ thể.
+
+9. Bảo toàn, báo cáo và provenance
+Repo gốc398manifest entries và trạng thái/index/HEAD/branch giữ nguyên. Clone
+code/test/proposals/input report/receipt giữ nguyên. Chỉ cập nhật STATUS/DECISIONS/
+board và tạo report/receipt/reviewrequest D1. Staged0. Không remote cleanup/drop/
+revoke/history repair sau apply; schema/catalog giữ để pha kế tiếp dùng.
+Artifact evidence directory: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261204-m2-dev-d1-apply
+Remote final metadata observed_at: 2026-12-04T12:44:20.520432+00:00.

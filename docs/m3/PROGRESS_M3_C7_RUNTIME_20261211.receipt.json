@@ -1,0 +1,308 @@
+{
+  "kind": "C7_EXACT_APK_BOUNDED_ANDROID_QA",
+  "recorded_on": "2026-12-12",
+  "runtime_window_utc": [
+    "2026-12-11T14:20:00Z",
+    "2026-12-11T14:57:30Z"
+  ],
+  "apk_sha256": "2c42b936e88dead80ed0d8c847d595e8dd67529be0193d41bffbab4a1e90036b",
+  "package": "com.example.noura.progressm3candidate",
+  "device": "Pixel_7/emulator-5554/API36",
+  "project": "noura-dev",
+  "project_ref": "wuhxwgbhioooibquvbrt",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "owner_approval": "Exact C7 + same pending command + expanded QA; retain29Nov; close gates",
+  "process_starts": 3,
+  "planned_starts": 3,
+  "hard_limit": 5,
+  "data_clear": false,
+  "new_infrastructure_cost_vnd": 0,
+  "full_M3_acceptance": false,
+  "source_integrity": {
+    "pins": 113,
+    "drift": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "runtimeSourceChanged": false
+  },
+  "results": {
+    "original_pending_recovery": {
+      "status": "PASS_BOUND_C7",
+      "key": "0cf1b74e-39a3-4f7c-b2cb-96f798358dbd",
+      "review_close_kept_exact_row": true,
+      "same_key_envelope_target_explicit_confirm": true,
+      "receipt_count": 1,
+      "metric": [
+        71,
+        79,
+        3
+      ],
+      "pending_after": 0
+    },
+    "numeric_comparison": {
+      "status": "PASS_BOUND_C7",
+      "dates": [
+        "2026-12-07",
+        "2026-12-11"
+      ],
+      "weight_delta_kg": 1,
+      "waist_delta_cm": -1
+    },
+    "native_preview_cancel": {
+      "status": "PASS_BOUND_C7",
+      "backend_new_photos": 0,
+      "photo_pending": 0
+    },
+    "two_new_native_saves": {
+      "status": "PASS_BOUND_C7",
+      "ids": [
+        "f1871315-f1a0-40de-a1ba-eb6bb25d29d2",
+        "a522f02a-efac-4978-bdb2-06bcad43b76f"
+      ],
+      "explicit_confirmations": 2,
+      "ready_versions": [
+        3,
+        3
+      ],
+      "objects_each": 1,
+      "jpeg_bytes": [
+        5106,
+        5019
+      ],
+      "reopened_same_APK_both_visible": true,
+      "date_input_note": "Android handwriting composition dismissed by Back before commit on one attempt. Wrong-date preview canceled, exact11Dec preview checked before save; no wrong-date save."
+    },
+    "timed_expiry": {
+      "status": "PASS_BOUND_C7",
+      "ready_to_hidden_observed_upper_bound_seconds": 52.386,
+      "frames_after": 0,
+      "pause_or_clock_change": false,
+      "secure_RAM_erasure_claim": false
+    },
+    "background_lifecycle": {
+      "status": "FAIL_C7",
+      "samples": [
+        {
+          "utc": "2026-12-11T14:49:51.284411+00:00",
+          "phase": "ready",
+          "frames": 2,
+          "stage": "ready_before_home"
+        },
+        {
+          "utc": "2026-12-11T14:49:55.812922+00:00",
+          "phase": "ready",
+          "frames": 2,
+          "stage": "background_after_3s"
+        },
+        {
+          "utc": "2026-12-11T14:49:57.146121+00:00",
+          "phase": "ready",
+          "frames": 2,
+          "stage": "same_process_resume"
+        }
+      ],
+      "elapsed_seconds": 14.392,
+      "gap": "Real Home3s/same-process resume retained ready2frames before TTL. No Flutter OS lifecycle observer installed. C8 fix needed."
+    },
+    "selected_delete_lost_response": {
+      "status": "PASS_BOUND_C7_REMOVE_ACK_VARIANT",
+      "photo_id": "a522f02a-efac-4978-bdb2-06bcad43b76f",
+      "command_id": "a8a10cab-0163-4b42-b022-47d71c56ae1f",
+      "base_version": 3,
+      "rapid_confirm_taps": 2,
+      "actual_DELETE_200_count": 1,
+      "ACK_discarded_after_2xx": true,
+      "pending_before_restart": 1,
+      "unknown_state": [
+        "delete_pending",
+        4,
+        0
+      ],
+      "same_command_after_restart": [
+        "deleted",
+        5,
+        0
+      ],
+      "absence_verified_at_utc": "2026-12-11T14:52:53.028588Z",
+      "pending_after": 0,
+      "manual_journal_edit": false
+    },
+    "A_B_anon_read": {
+      "status": "PASS_BOUND_C7_READ_NON_DISCLOSURE",
+      "A": [
+        "verifiedOwnerRead",
+        200,
+        "exact JPEG SHA"
+      ],
+      "B_snapshot": "No A phases/metrics/photos; own Dec6 tombstone only",
+      "B_direct_GET": [
+        400,
+        "NoSuchKey",
+        "server actor B"
+      ],
+      "anon_direct_GET": [
+        400,
+        "NoSuchKey",
+        "no-user-JWT, empty server actor"
+      ],
+      "not_claimed": "Not explicit403, all Storage permissions, or deletion proof from400/404/list"
+    },
+    "C6_only_history_not_relabelled_C7": [
+      "phase creation/edit",
+      "offline Android",
+      "upload ACK loss"
+    ]
+  },
+  "sanitized_wire_observation": {
+    "source": "Supabase read-only unified edge logs; only timestamp/method/path/status/actor projected, no headers/body/token/capability",
+    "window": [
+      "2026-12-11T14:20:00Z",
+      "2026-12-11T14:57:30Z"
+    ],
+    "execute_progress_mutation_POST_200_count": 1,
+    "uploads_POST_200_count": 2,
+    "remove_DELETE_200_count": 1,
+    "A_control_GET_200_utc": "2026-12-11T14:50:18.931000",
+    "anon_GET_400_utc": "2026-12-11T14:53:47.461000",
+    "B_GET_400_utc": "2026-12-11T14:55:03.894000",
+    "raw_projection_not_persisted": true
+  },
+  "final_backend": {
+    "metric": {
+      "id": "988ae22f-a6b4-4a02-83df-b2d7b2356e8e",
+      "waist": 79,
+      "weight": 71,
+      "version": 3
+    },
+    "photos": [
+      {
+        "id": "9da4e77a-1835-4447-87a5-349de7b9de23",
+        "date": "2026-11-29",
+        "bytes": 5106,
+        "state": "ready",
+        "sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+        "objects": 1,
+        "version": 3
+      },
+      {
+        "id": "f1871315-f1a0-40de-a1ba-eb6bb25d29d2",
+        "date": "2026-12-07",
+        "bytes": 5106,
+        "state": "ready",
+        "sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+        "objects": 1,
+        "version": 3
+      },
+      {
+        "id": "a522f02a-efac-4978-bdb2-06bcad43b76f",
+        "date": "2026-12-11",
+        "bytes": 5019,
+        "state": "deleted",
+        "sha256": "51c9d98bd52fff174b8e7c40cb502544b21f747b5113399a7df21ca993b765b4",
+        "objects": 0,
+        "version": 5
+      }
+    ],
+    "sdk_gate": false,
+    "legacy_gate": false,
+    "old_key_receipts": 1
+  },
+  "final_budget_process3": {
+    "readOnly": true,
+    "paused": false,
+    "sdkInvoke": false,
+    "ProgressCandidateFaults": {
+      "_inspectPhoto": "null",
+      "_ackInFlight": "false"
+    },
+    "ProgressCandidateRequestBudget": {
+      "_forwarded": "16",
+      "_logins": "2",
+      "_logouts": "2",
+      "_workStopped": "false"
+    }
+  },
+  "final_cleanup": {
+    "sdk_gate": false,
+    "legacy_gate": false,
+    "network": "No C7 setting changed",
+    "faults": "process3 none; inspectPhoto null/ackInFlight false",
+    "debugger_pause": false,
+    "created_VM_forward_removed": true,
+    "actor_at_window_end": "A; natural45min budget expiry later expected, no silent restart/refresh",
+    "journals": {
+      "commands": 0,
+      "photos": 0,
+      "deletions": 0
+    },
+    "backend_DDL": false,
+    "get_project_calls": 0,
+    "retained29Nov": "readyv3, exact hash/bytes/object1 unchanged"
+  },
+  "remaining": [
+    "M3A10 background/inactive/detached clear and late response across resume",
+    "M3A02 stale/revoked final APK session",
+    "M3A09 negative sign/upsert/copy/move and list ambiguity",
+    "M3A14 real in-flight session replacement",
+    "M3A15 upload/delete race",
+    "M3A16 concurrent final slot",
+    "M3A17 actual M4 route/projection integration",
+    "M3A18 offline-write/remaining response-loss variants"
+  ],
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c7-runtime",
+  "evidence_sha256": {
+    "after-native-cancel-photo-journal.db": "8542b7b245a1471699cdc987bc9fcbe7ce8cd5db2ca04f72becbd1d7f5346fb5",
+    "after-review-close-pending.db": "f0c6c3b139a31c215a3cdba1f12e1c19d6a782ed38ed6ac2717688a08ffab67c",
+    "after-two-saves-commands.db": "e5c0a35933526bd89d8f984e63331470ec2b25b0945b8b73ff55c5bc0639f4a8",
+    "after-two-saves-deletions.db": "5aa8a8f4e1fbb2f9f62a4adaca8ccd49f08f24815339a4a299f6f869b18f67ba",
+    "after-two-saves-journals.json": "7f63edd48312f2449ee9ce0347382dcb44b0703813f24b7e27b6cd4d4a4c16b2",
+    "after-two-saves-photos.db": "452fff06c048b9a676454ee2acbbe1d75ac9d70a084d3b1948180f516e0669dc",
+    "anon-read-result.png": "a3ad8e77a2c76971df7d48a392e8daca82aa0cf6f74d5433d95132792ed83a13",
+    "B-anon-read-results.png": "dbf54a70cd8eb0fb6c309a5e89e7d7fbf720402d280968dbdf57bff8ce285d49",
+    "B-own-snapshot-no-A.png": "a0b713e5260cd1a357122dba944379dad9353aef096ec1eaf1fe32f136e562b2",
+    "backend-recheck-20261212.json": "a1408e07ece54f62c714dc3a25f70eb9acceca9aea40ad67605011bc92da3f45",
+    "before-noura_pending_progress_photos_v1.db": "8542b7b245a1471699cdc987bc9fcbe7ce8cd5db2ca04f72becbd1d7f5346fb5",
+    "before-noura_pending_progress_photo_deletions_v1.db": "5aa8a8f4e1fbb2f9f62a4adaca8ccd49f08f24815339a4a299f6f869b18f67ba",
+    "before-noura_pending_progress_v1.db": "f0c6c3b139a31c215a3cdba1f12e1c19d6a782ed38ed6ac2717688a08ffab67c",
+    "C6-expired-locked-before-upgrade.png": "57a55d18458859eac24aedb762663f6000deefb9c43e7dc6fbcfec9e8899962f",
+    "c7-source-runtime-integrity.json": "f9cd1bb9af3573589e6e057b8a9207ebc41e8de5bed3f93431c14dddf1d1bbb7",
+    "date-input-focus.png": "37d7f0e3957a29b036b3500e84af9c88322be85cd47763932b0aa684e35af119",
+    "delete-ack-lost-pending.db": "913b76597683e96fdb8ec849154ab8e9ccac06b96f25b92f53e8e1dbdcb4b53e",
+    "delete-ack-lost-proof.json": "03980cda37cc4c25d571ba0ca0344a9797c7bb4c78a60d9eb1077a5884b64e8e",
+    "delete-ack-lost-ui.png": "99b15c8192955785f2d0b11d764adeee551d8ca1c5ffd0d2a9333074e6015174",
+    "delete-after-reconcile.db": "f51fb5250bcada7a110ec57797afdb446eb2afe89960c8519bbb77ab904ae869",
+    "delete-completed-ui.png": "341e7b5408c2fc361bd02d69355527df9630b858dfefe9b3843567464fa042ee",
+    "delete-confirm-timing.json": "dcfca7e927187bdebed64b842b0b50c63c810c63be76f56f510005af0f8d95df",
+    "delete-local-retired.json": "944f3e6fcbc631fd523bf2deea729866b969150afd60da5fcb4fea243e91cef6",
+    "delete-selected-end-before-confirm.png": "b479f7ad1ad355c56200db7c330a18901219cab241332fed8c4f19d001233360",
+    "home-resume-same-process.json": "4c295f877b12a9dcb9cddfa8b796c1589ff195807f0873d004ac40b5442c1795",
+    "installed-sha.json": "88a616feed183fa1a72d95a045e7f24c24c7e0cdd54c1c1650115f59f63fcc3e",
+    "lifecycle-after-resume.png": "5f19e7ae07cbcff2dc1b73e7ac24e5df9e8322dbaf76ad23e276f58e9180e48d",
+    "lifecycle-android-home.png": "3db522be6d16ccbf3da616f1ed796cbef98e9e9d8a88e5ba8e072377172bff34",
+    "lifecycle-home-resume.json": "4ef844d202e289d6e32dd494542e10ee04182ec070b8ce9d6a89d088b07e40fd",
+    "lifecycle-pair-before-home.png": "5f19e7ae07cbcff2dc1b73e7ac24e5df9e8322dbaf76ad23e276f58e9180e48d",
+    "metric-delta-plus1-minus1.png": "b367635cc25389554d99bf731f229341ba846dee4ea45b4eb6639da66e105c03",
+    "metric-v3-after-recovery.png": "1e1c050d7f41d64ae38708317ce6d8f5f4a6aef33b251e0ef61c2f9b779d695b",
+    "native-cancel-proof.json": "5ed817a130c69eacda4842a345aaf54879ee43614f0d4f554f2bc6c00a1f706b",
+    "native-cancel-ui.png": "68f928aa33083c9c78c0356ae5fac67ced3a35b2e6bf2f871ea88e6e0128d751",
+    "owner-approval.json": "ff01af647a8ac23b08578ce0e7ac1f416b5813552fd9ce7c12167a1035f5eb24",
+    "pair-before-ready-after-restart.png": "102338a1afa9023faf0a8a4c6d38762f804002bf5b6ce2b2206028ad2b96fb70",
+    "pair-both-visible-after-restart.png": "caecd3cfbcfa0acaffb42e4c22e483df2e7a80be7a79b8f05361cc3021747944",
+    "pair-first-visible-time.json": "eaf48ac8596ba397daee69605c4ec0f7ee5ba661c2445c660e7f03f7d6ab521b",
+    "pending-original-review.png": "74756e4469c4799284642849cccccd9740377c84eab4df453d9747f05e0043d1",
+    "photo-end-local-preview-correct-date.png": "fc23c28abb11fa0f861c0d2f569a053d071ef63484c3dc271d6e7e1a1cb9418e",
+    "photo-end-return-wrong-date-blocked.png": "9b233972bf1407f8db2a1df09d36312c9e10d61544514de552dabd003f6e0420",
+    "photo-start-local-preview.png": "e4b394316021096cbb19aee3da49bf8ba2926e6a3b83d2d1668f6a692e68bfb9",
+    "photo-start-saved-ui.png": "7a8f05cc3d77c949134e7c997f797982d85099f6be2601fa01787c9d3b9cafad",
+    "recovered-command.db": "e5c0a35933526bd89d8f984e63331470ec2b25b0945b8b73ff55c5bc0639f4a8",
+    "recovery-journal-proof.json": "19d87829918321dc43d6069bf8e367d5c4707b68fa5d78902f381da2111fb96f",
+    "review-close-proof.json": "4343b35a6208037840636b701ce946e1a4852d121ac81d2df573057033115ec6",
+    "runtime-final-budget.json": "977c31a1fb20a840307c66f09c7532ff6098662c08956727e522f0822883a318",
+    "timed-expiry-readonly.json": "806b0cb4e3e42d1e23808156eef10ef8487770c5300dcaad14ccfb6156b75fa6",
+    "timed-pair-expired.png": "2ad4f0ad23ffcba4594bee3485bef9826ba3d86f65863f60fbe10bd5c9c03439",
+    "timed-pair-ready.png": "09cf11a5c668c8c2ccadfa8057f205656a2914abb477d1956edc42217cef8d4a"
+  }
+}

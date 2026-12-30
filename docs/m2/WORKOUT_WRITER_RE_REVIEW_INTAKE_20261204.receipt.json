@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-12-04T12:21:02.211280+00:00",
+  "status": "VERIFIED_PASS_WRITER_LOCAL_ONLY",
+  "finding_status": {
+    "F1": "CLOSED_LOCAL",
+    "F2": "CLOSED_LOCAL"
+  },
+  "m2_status": "PARTIAL",
+  "production_write_enabled": false,
+  "input_receipt": {
+    "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_WRITER_RE_REVIEW_20261204.receipt.json",
+    "sha256": "b88e84a4eef6679699dbd889a69c622c10c785aec92501c45fac97ce8067223d"
+  },
+  "input_report": {
+    "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_WRITER_RE_REVIEW_20261204.txt",
+    "sha256": "69da19dfb8741262f4a39dee0157880cb054081bf78b6b2fff18e944a41e778b"
+  },
+  "verified_hash_entries_before_progress_update": 59,
+  "hash_mismatches_before_progress_update": [],
+  "intentionally_updated_historical_doc_bindings": [
+    "docs/STATUS.md",
+    "docs/DECISIONS.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "all_other_referenced_hashes_still_match": true,
+  "tests_rerun_in_intake": false,
+  "reviewer_tests": {
+    "full_flutter": 878,
+    "focused": 53,
+    "postgres_baseline": 133,
+    "postgres_supplement_total": 141
+  },
+  "original_manifest_checked": 398,
+  "original_status_and_index_unchanged": true,
+  "clone_git_head_branch_index_unchanged": true,
+  "modified_existing_files": [
+    "docs/STATUS.md",
+    "docs/DECISIONS.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "source_sql_historical_reviews_unchanged": true,
+  "outputs_sha256": {
+    "docs/STATUS.md": "b44282db9ac55d26bad40a9a98c67f98a5952c8769a0a08c71c74d85076c2bcb",
+    "docs/DECISIONS.md": "a68e55d3f312a2ed812e2e146dad2d23743a395ec854eb543adaeef6f08cb2d1",
+    "docs/AI_PROJECT_BOARD.json": "d4c8df7679a041555af39dc0fc184efb7beca6da4aa318a3d1e2e68348d35b08",
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_INTAKE_20261204.txt": "ac669d0c5ede81a08dbad0c4041da6db8e42e3ad310c5672aef623fdf85e7f1a"
+  },
+  "not_performed": [
+    "remote query",
+    "DB apply/seed",
+    "write gate enable",
+    "Android install",
+    "stage/commit/push/PR/checkout/reset/stash"
+  ]
+}

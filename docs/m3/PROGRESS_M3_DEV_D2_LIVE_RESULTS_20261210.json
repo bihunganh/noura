@@ -1,0 +1,189 @@
+{
+  "kind": "M3_DEV_D2_LIVE_RESULTS",
+  "at_utc": "2026-12-10T04:58:43.780961+00:00",
+  "date_local": "2026-12-10",
+  "status": "D2_INFRASTRUCTURE_VERIFIED_DISABLED",
+  "run_id": "12bf5794-473b-48e1-a07d-91858f75cb6b",
+  "input_id": "ac45a099-db59-49e0-a221-849a543488b5",
+  "project": {
+    "ref": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "connection": "supabase_noura_scoped"
+  },
+  "authorization_scope": "Owner-approved D2 14 caller requests; M2 idle through postflight; gate closed; no Auth, fixtures or objects; only declared SQL bundle and private empty bucket",
+  "caller_counts": {
+    "Auth_calls": 0,
+    "HTTPS_dispatches": 7,
+    "MCP_intents": 7,
+    "bucket_create_intents": 1,
+    "caller_intents": 14,
+    "fixture_object_calls": 0,
+    "migration_intents": 1
+  },
+  "ordered_caller_intents": [
+    "PROJECT_PRE",
+    "NAMESPACE_PRE",
+    "AUDIT_PRE",
+    "REST_CONFIG_PRE",
+    "STORAGE_CONFIG_PRE",
+    "BUCKET_PRE",
+    "APPLY_BUNDLE",
+    "BUCKET_CREATE",
+    "PROJECT_POST",
+    "NAMESPACE_POST",
+    "AUDIT_POST",
+    "REST_CONFIG_POST",
+    "STORAGE_CONFIG_POST",
+    "BUCKET_POST"
+  ],
+  "automatic_retry": false,
+  "provider_query_replay": false,
+  "caller_count_is_not_provider_internal_HTTP_count": true,
+  "migration": {
+    "name": "noura_m3_media_d2_disabled_20261210",
+    "sql_source_count": 6,
+    "bundle_path": "supabase/proposals/progress_media_dev_d2_bundle.sql",
+    "bundle_sha256": "9d4a111454ff1453c0e472529b6638e9d5570964bb8879e0edfb69a1bc9cb45a",
+    "new_history_rows": 1,
+    "old_history_preserved": true,
+    "version": null,
+    "version_note": "Not retained by approved projection; no extra query performed"
+  },
+  "catalog": {
+    "media_schemas": 2,
+    "functions_body_header_owner_acl_definer_language_verified": 27,
+    "private_tables_RLS_ACL_verified": 7,
+    "runtime_config_rows": 1,
+    "runtime_config_enabled": false,
+    "empty_business_media_tables": 6,
+    "relations": 22,
+    "indexes": 15,
+    "new_tables": 3,
+    "new_indexes": 10,
+    "namespace_baseline_relations_preserved": 34,
+    "new_table_columns": {
+      "photo_upload_jobs": 15,
+      "photo_writer_fences": 4,
+      "photo_erasure_jobs": 11
+    },
+    "new_table_constraints": {
+      "photo_erasure_jobs": 12,
+      "photo_upload_jobs": 7,
+      "photo_writer_fences": 4
+    },
+    "api_relations_empty": true
+  },
+  "bucket": {
+    "id": "progress-private",
+    "private": true,
+    "type": "STANDARD",
+    "versioning": "DISABLED",
+    "allowed_mime_types": [
+      "image/jpeg"
+    ],
+    "file_size_limit_bytes": 5242880,
+    "lifecycle": null,
+    "objects": 0
+  },
+  "postflight": {
+    "automatic_checks": {
+      "REST_CONFIG_observed": true,
+      "REST_CONFIG_parity": true,
+      "REST_CONFIG_safe_projection": true,
+      "STORAGE_CONFIG_observed": true,
+      "STORAGE_CONFIG_parity": true,
+      "STORAGE_CONFIG_safe_projection": true,
+      "aliases": true,
+      "api_relations_empty": true,
+      "apply_ack": true,
+      "bucket_create_post": true,
+      "client_role_graph_safe": true,
+      "deny_exact": true,
+      "empty_disabled_visible": true,
+      "function_bodies_exact": true,
+      "function_metadata_exact": true,
+      "media_delta": true,
+      "namespace_34": true,
+      "new_columns_exact": true,
+      "non_media_invariant": true,
+      "one_new_migration": true,
+      "only_bucket_added": true,
+      "ordered_observations": true,
+      "original_relations_exact": true,
+      "preflight_verified": true,
+      "private_empty_bucket_exact": true,
+      "project_exact": true,
+      "project_pre_post": true,
+      "schema_accounts_history_unchanged": true,
+      "schemas_acl_exact": true,
+      "storage_rls": true,
+      "tables_rls_acl_exact": true
+    },
+    "automatic_checks_passed": 31,
+    "manual_catalog_signoff_checks": 3,
+    "manual_signoff_verified": true,
+    "reviewer": "Codex operator/author review; not independent",
+    "archive_assessment_same_verdict": true,
+    "core_NAMESPACE_POST_AUDIT_POST_outcomes_preserved": "UNVERIFIED",
+    "new_signed_projection_and_assessment": "D2_INFRASTRUCTURE_VERIFIED_DISABLED",
+    "REST_Storage_configs_unchanged": true,
+    "full_config_equality_in_RAM_only": true
+  },
+  "closed": {
+    "journal": "CLOSED",
+    "worker_exit_code": 0,
+    "private_worker_closed": true,
+    "controller_stdin_ended": true,
+    "M2_idle_hold_released": true
+  },
+  "gates": {
+    "Flutter_writes": false,
+    "native_picker": false,
+    "media_host_default": false,
+    "backend_runtime_config": false
+  },
+  "prohibited_operations_performed": {
+    "Auth": 0,
+    "fixtures": 0,
+    "object_writes": 0,
+    "device_install_run_ADB": 0,
+    "clock_TTL_changes": 0
+  },
+  "preservation_checks": {
+    "protected_old_sources": 1394,
+    "prior_evidence": 118,
+    "rolling_before": 4,
+    "fixed_source": 609,
+    "external_sha256": 522,
+    "reference_sha256": 214,
+    "original_runtime_sha256": 341
+  },
+  "operating_sources_verified": 86,
+  "executable_hashes_verified": 2,
+  "validation_this_slice": {
+    "actual_DEV_caller_intents": 14,
+    "admin_postflight": "PASS_BOUNDED_INFRASTRUCTURE_DISABLED",
+    "git_diff_check": "PASS_EXIT_0",
+    "source_code_changed": false,
+    "Flutter_tests_rerun": false,
+    "reason": "Frozen source hashes unchanged; this slice only executes approved deployment and updates evidence/docs",
+    "prior_offline_tests_are_not_live_acceptance": true
+  },
+  "evidence_limitations": [
+    "No real gateway/worker/normalizer deployed or exercised",
+    "No Auth or photo fixture/object written",
+    "No Android device/exact APK execution in this slice",
+    "No save/reopen/compare A-B-anon TTL/deletion/absence acceptance",
+    "No production or whole-M3 acceptance",
+    "Exact migration version not retained"
+  ],
+  "M3_status": "PARTIAL",
+  "Android_accepted": false,
+  "M3_target_20261210": "HIGH_RISK",
+  "core_app_deadline": "2026-12-15",
+  "next_work": "Reuse existing SDK/journal/host/UI for real gateway/worker/codec integration and exact Android QA; any further live execution needs a new approved scope/baseline; do not replay consumed D2",
+  "transport_notes": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-d2-start-12bf5794-473b-48e1-a07d-91858f75cb6b\\transport-notes.json",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-d2-start-12bf5794-473b-48e1-a07d-91858f75cb6b",
+  "runtime_journal": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d2\\12bf5794-473b-48e1-a07d-91858f75cb6b",
+  "console_metadata": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d2-console\\12bf5794-473b-48e1-a07d-91858f75cb6b"
+}

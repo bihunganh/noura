@@ -1,0 +1,75 @@
+{
+  "kind": "OFFLINE_ISSUED_TIME_ANALYSIS_AND_PROPOSAL_RECEIPT",
+  "date": "2026-12-07",
+  "status": "ANALYSIS_COMPLETE_B1_AWAITING_OWNER_APPROVAL",
+  "M3": "PARTIAL",
+  "branch": "feat/ai-workflow-v2",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "source_pins_match": 301,
+  "preserved_external_files_match": 85,
+  "baseline_files": 876,
+  "unchanged_baseline_files": 872,
+  "modified_existing_files": [
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/STATUS.md"
+  ],
+  "new_packet_files": [
+    "docs/m3/PROGRESS_M3_ISSUED_TIME_PROPOSAL_20261207.txt",
+    "docs/m3/PROGRESS_M3_ISSUED_TIME_MANIFEST_20261207.json",
+    "docs/m3/PROGRESS_M3_ISSUED_TIME_FIXTURES_20261207.json",
+    "docs/m3/PROGRESS_M3_ISSUED_TIME_RECEIPT_20261207.json"
+  ],
+  "validation": {
+    "SDK_loopback_cases": 12,
+    "parser_cases": 2,
+    "result": "14_PASS",
+    "clock_interval_artifact_recalculation": "3_INCONCLUSIVE_CONTAINS_ZERO",
+    "git_diff_check": "PASS",
+    "index_empty": true,
+    "runtime_SQL_dependency_source_changes": 0,
+    "full_product_suites": "NOT_RERUN_DOCS_FIXTURES_ONLY",
+    "review": "AUTHOR_SELF_REVIEW_NOT_INDEPENDENT"
+  },
+  "commands": [
+    "flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-issued-time-offline-v1\\issued_time_offline_test.dart",
+    "python C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-issued-time-offline-v1\\audit-offline.py",
+    "git diff --check"
+  ],
+  "actual_live_App_Auth_DEV_calls": 0,
+  "clock_JWT_TTL_freshness_changes": false,
+  "fixture_Storage_native_operations": 0,
+  "Flutter_write_gate": false,
+  "run_id": null,
+  "claim_created": false,
+  "B1": "AWAITING_OWNER_APPROVAL",
+  "B2": "NOT_AUTHORIZED_NOT_BUILT",
+  "historical_evidence_and_ledgers": "UNCHANGED",
+  "limits": [
+    "historical private SDK branch not observed",
+    "no numeric old issued-minus-clock retained",
+    "three later measurements inconclusive",
+    "synthetic clock inputs do not measure actual OS accuracy/resolution",
+    "no new live run or M3 acceptance"
+  ],
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_ISSUED_TIME_PROPOSAL_20261207.txt": "16ad1a240502e301fcb20ca738f3d76036606f9e500aa586df40beba5c3e5139",
+    "docs/m3/PROGRESS_M3_ISSUED_TIME_MANIFEST_20261207.json": "6d4fa1c2be987ef40d87fe2f27265e1db0efd4b3539f290cba8d0cf4ac01fc48",
+    "docs/m3/PROGRESS_M3_ISSUED_TIME_FIXTURES_20261207.json": "8fd249282d4bb693b5d3b3289da48bae9973450837a1be534d378136a24c7b90",
+    "docs/AI_PROJECT_BOARD.json": "7b78065071d87c34b181bf0c9e95604fe0d8f91e6a22f668bddfc2d7ef0c3192",
+    "docs/DECISIONS.md": "387ccf48bde5e445ad79c7fafe9ba4a38c524f3672e60d0944e438f818635efb",
+    "docs/PLAN.md": "68420f6bea38b79790581c4ea5572ba34c8941462d31ac363ad538578ae28deb",
+    "docs/STATUS.md": "ae5c96880dd831a5fbe12c6eac4675c1060ee92f2f49196d07cf1da0add53edc"
+  },
+  "evidence_sha256": {
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-issued-time-offline-v1/audit-offline.py": "8463f7a40102114655b9ac282c9c94c6508cec80d7e9583e78196cfc2e6095e0",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-issued-time-offline-v1/baseline.json": "cb3a8105d350f53dc59eb5d2bb2497a7fc2b3acfbeff9c1d1bbf2b7242f51ad2",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-issued-time-offline-v1/finalize-receipt.py": "5141dfca7b8910ca881b98d92b3af88802316c3404d9a116daa42b916e65b8a1",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-issued-time-offline-v1/flutter-test.log": "d0b9dba65c926b3665ac6669fee70063d12e67bf8df1625a3eaecda6128535e4",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-issued-time-offline-v1/issued_time_offline_test.dart": "f6159c0256dcf618795f7d8f72036f5995d2809ba85f7766c19b397ed1bf8348",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-issued-time-offline-v1/manifest-build-summary.json": "0097d714027ef974de517837addfb98217416506bc72e3cb722a51b8fca4a4b6",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-issued-time-offline-v1/offline-audit.json": "3e02205bf78207f074756ad7919cb9d69145cd5426106b0ba5965f7fa309b6f5"
+  },
+  "receipt_self_excluded": true
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "NOURA_BUCKET_ERROR_READ_ONLY_PACKET",
+  "status": "REVIEWED_OFFLINE_AWAITING_SEPARATE_OWNER_START",
+  "run_id": "92ba5f78-d757-44da-82cb-6934973b885b",
+  "target": {
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "project_name": "noura-dev",
+    "host": "wuhxwgbhioooibquvbrt.supabase.co",
+    "method": "GET",
+    "path": "/storage/v1/bucket/progress-private"
+  },
+  "max_requests": {
+    "scoped_get_project": 1,
+    "storage_bucket_GET": 1,
+    "total": 2
+  },
+  "metadata_tool": "mcp__supabase_noura_scoped__get_project",
+  "requires_separate_owner_start": true,
+  "live_start_authorized": false,
+  "mutations_allowed": false,
+  "Auth_allowed": false,
+  "automatic_retry": false,
+  "socket_timeout_seconds": 15,
+  "post_input_hard_process_deadline_seconds": 30,
+  "metadata_max_age_seconds": 300,
+  "credential": "One noura-dev sb_secret_ entered through hidden local Windows getpass only; no Management PAT, argv/env/file/log/key hash",
+  "claim_policy": "Exclusive fsynced claim before HTTP; consumed run never replayed. Local invalid input before claim sends nothing, may be corrected manually within unchanged metadata admission; no automatic loop.",
+  "result_policy": "Only HTTP/semantic/parse enums retained, no raw error or successful bucket body. HTTP200 is not config/provisioning proof; all deployment flags stay false.",
+  "hard_timeout_policy": "May leave claim without result; classify unresolved, no replay.",
+  "metadata_admission": "Created only after owner start and one fresh scoped get_project validates ref/name/ACTIVE_HEALTHY; exact manifest hash/run binding. No privileged-role or catalog permission proof inferred.",
+  "no_postflight_mutation": "No mutation is reachable: no Auth, SQL, Storage create/object access or new bucket policy. No extra admin/API calls beyond two. Read result never starts D1.",
+  "inputs_sha256": {
+    "tools/progress_runtime/progress_bucket_read_once.py": "757f34ae21c7753f88e973ddb91095b71fc046443fbc3a97f0ea1aee6f891727",
+    "tools/progress_runtime/d1_bucket_error_codec_offline_v01.py": "84d2941930766c76febeeaf437f4722b4a1579c54959cafb38a86bf70cad0963"
+  },
+  "separate_D1_authority": false,
+  "request_count_basis": "Two caller-dispatched slots: one scoped MCP get_project invocation plus one direct Storage GET; provider-internal HTTP count is not asserted."
+}

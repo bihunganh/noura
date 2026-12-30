@@ -1,0 +1,27 @@
+NOURA M3 D1v05 MANUAL INPUT RETRY1 — ACTIVE INPUT STAGE — 08/12/2026
+Owner explicitly requested new terminal after wrong input. Old Management header
+was NON_ASCII; worker16248 exited74, console absent. Old5files/grant preserved,
+no execution permit/root and0DEV; no admin postflight needed for that input-only stop.
+Fresh inputID 3c6de4e4-7241-4d76-8459-68688f477977, runID bc8d6668-8cf9-4b01-8412-c1caebe5bd24.
+Only operator: tools/progress_runtime/d1_deployment_v05_retry1.py
+Package: docs/m3/PROGRESS_M3_D1_V05_RETRY1_PACKAGE_20261208.json
+PackageSHA 512ad76be5f21ac80dbbdb812e81b2257ec55b7c45b760c8c731025330e5074f
+Original20request approval and M2idle-until-postflight remain. Latest owner message
+explicitly authorizes this MANUAL replacement, not automatic retry. Across old0
+and replacement<=20; same SQL/body/routes/17reads+2SQL+1emptyprivatebucket; no Auth/
+fixture/object/extra privilege/runtime gate change. New grant expires no later than
+old grant at 2026-12-08T15:35:50.941582+00:00; no old clock/TTL/claim extension.
+New root/grant/namespaced module copies; no old source or journal moved/reset.
+789historical source/doc hashes and old input evidence match. Worker/transport
+AST equivalent after module/path rebinding; broker only check_package changes its
+protected cancellation lineage. Operational modules are not monkey-patched.
+31reused private-input/guard/process tests PASS; Dartformat290/0,analyze0,
+fullFlutter1405PASS/25SKIP,WebPASS (existing font warning). No native/provider proof.
+Reviewed source/config replacement only; actual backend still not started.
+At 2026-12-08T14:51:53.740814+00:00, console36100/worker31792
+passed kernel/claim binding and status was WAITING_INPUT. No execpermit/root.
+Keys remain private RAM; console not captured, no keys in env/argv/files/IPC.
+Input is required from owner. After valid input, use this RETRY1operator only,
+fresh READY/BIND then actual20slot PRE/execute/POST from original operations plan.
+Do not invoke consumed original v05 or retry again without new owner instruction.
+M3PARTIAL; gateclosed,0DEV/Auth/SQL/Storage/fixture/object at this snapshot.

@@ -1,0 +1,75 @@
+NOURA M3 — Clock measurement attempt stopped before CP01 — 2026-12-07
+Verdict: STOPPED_LOCAL_BRIDGE_SQL_GUARD / 0CLOCK_SAMPLES / EXTERNAL_POSTFLIGHT_EXACT34_UNCHANGED.
+Offset NOT_MEASURED. No live clock verdict, normal controller completion or M3 acceptance.
+
+Authorization and preserved scope
+Owner explicitly approved one-shot clock measurement with no Auth/settings/data/Storage.
+Run ac7e6c17-4326-4b10-a6b1-879a3e9072ae is consumed; keep active capsule/claim/client files/result immutable.
+Prepared282capsule snapshotted byte-for-byte; only a new pinned clock start record added as283.
+Approved271, oldSDK246/diagnostic262/runtime binary hashes and both historical run roots MATCH.
+Repo feat/ai-workflow-v2 / baa327057527ba9c3648e0a270e02e3f05b132f7; index empty, no commit/push.
+No source/SQL/dependency/Android/app changes during this run. Gate remains false.
+
+What actually happened
+The reviewed bridge/controller were started with real conversation Supabase tools injected.
+PROJECT_PRE and EXACT34_PRE completed; preflight observed15:31:21.616140local, healthy
+noura-dev, approved exact34/schema/account flags/history/Storage0 using unchanged oracle.
+Client helper captured/flushed CP01 BEFORE and controller reserved CP01, but no DISPATCH
+ACK or connector invocation occurred. The bridge stopped at strict SQL text validation.
+Host adapter prepared expected query strings with Node fs.readFileSync, retaining CRLF;
+controller Python read_text emits LF. CP01 source has8CRLF delimiters. Exact strings differ.
+This is an agent orchestration adapter mistake. The SQL guard correctly prevented send;
+it is not owner input/Auth failure, a DEV transport diagnosis or a reason to weaken guards.
+Original top-level bridge catch recorded CLOCK_BRIDGE_OR_PIPE_FAILED; independent local
+fake-connector reproduction with the actual bridge/config reproduces CLOCK_BRIDGE_SQL
+after exactly2mock preflight calls and before any CP01 mock dispatch.
+No consumed source, nonce, SQL, time threshold or gate was altered to force progress.
+Helper QUERY_DEADLINE10s expired; no AFTER/server frame/sample exists. Remaining CP stopped.
+Controller stdin then closed deliberately to retain stopped evidence; controller exited2.
+Raw result remains POSTFLIGHT_PENDING/INCOMPLETE/sample_count0/failureCLOCK_INPUT_OR_IO_FAILED,
+unresolved_call=false, postflight_verified=false. This raw generic stop is not rewritten.
+
+Requests and bounded external postflight
+Actual connector calls:2metadata SELECTs +2project metadata reads. Dedicated CP clock
+queries0/3, Auth0, PostgREST/SDK RPC0, fixture/Storage/device operations0. No automatic retry.
+All actually dispatched calls were known finished; CP01 was provably unsent (reserved only).
+Used remaining authorized metadata/project read slots for external postflight after local stop.
+Those two external reads were requested concurrently, outside normal reviewed controller
+EXACT34_POST -> PROJECT_POST sequencing. This procedural deviation is disclosed; it is
+not a successful controller run or a normal finalizer result. No additional reads were
+made to replace them or exceed the budget. Both are read-only and causally after local stop.
+External postflight observed15:32:56.940047local: exact34 namespace matches preflight,
+expected schema/ACL/history/account flags match, photos0/Storage buckets0. Scope only,
+not global private-data byte parity. External assessment is separate from raw pending flag.
+
+Meaning and limits
+No valid client/server clock sample exists, so no offset, sign, midpoint or skew conclusion.
+Do not derive one from helper C0/file mtime or unbracketed metadata timestamps.
+The previous issuedAfterObserverClock observation and older unknown SR cause are unchanged.
+The live attempt exposed a gap in the host adapter path: offline serialized tests built
+scope using Python-normalized text, while this real host adapter loaded raw Node text.
+No real clock probe reached Supabase; there is no evidence of a backend clock-probe failure.
+No Windows clock/timezone/Time service, server clock generation, JWT/TTL/SDK guard or
+freshness policy changed. No app Auth credentials/key requested, M2 sessions untouched.
+Historical W1/R0 ledger25PASS/3NOT_RUN, W16FAIL/ambiguous key, both SR assessments,
+nativeNP NOT_RUN and M3 PARTIAL remain unchanged. Flutter write gate closed.
+
+Next proposal only
+Prepare a separate canonical scope adapter with regression against actual CRLF source
+files and LF controller output; review offline without mutating consumed283 or old evidence.
+Then a new separately authorized one-shot identity/capsule would be needed. Do NOT rerun
+this consumed attempt, reuse BEFORE, synthesize AFTER, or bypass exact query comparison.
+No new measurement/Auth/clock fix/data/Storage action is authorized by this report.
+
+Artifacts / hashes
+active capsule 9594fa455b97b600cb13d2bf15840dcff5673698f547f6a95ad25c5f21d04c88
+approved plan 1988729d39ba4080e8677f18437b7928b846bef994fafaa78b43a8053353c0d7
+raw result 17defca1399114df92924d2c759d48b477c38dd3360c61297aa305df9eae2410
+client BEFORE 7e4a0786ffe090ff13c548ae97d185f629bd29b293cd5ea96ae38ef718f966b3
+client stopped 8b9e04cd1138ca0db66e722c56bb955ca71f4a40838d54970bb87d128976923d
+preflight 2e06b45853288af00fde7f797d417b1732aad6f7d62af023776b173d70502d78
+external postflight c4638815034082056b470a5dd7c18b98631fdd77e486093077b7b77be6c673bb
+run root C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-clock-live/ac7e6c17-4326-4b10-a6b1-879a3e9072ae
+start/external-postflight/reproduction C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-start-1796632163098
+Receipt hashes new reports, status docs, active/start/prepared capsule and raw run files.
+All raw flags/capsules/claims remain unchanged after consumption.

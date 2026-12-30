@@ -1,0 +1,175 @@
+{
+  "status": "PASS_SERVER_CALENDAR_LOCAL",
+  "recorded_at": "2026-12-03T19:01:46.575179+00:00",
+  "client_date": "2026-12-04 Asia/Saigon",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "source_sha256": {
+    "supabase/proposals/20261204000200_workout_calendar.sql": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+    "lib/features/workout/application/workout_calendar.dart": "fb781be8943fb15240308be279ad4c41742451366be359ea213cefebdd664e8c",
+    "lib/features/workout/data/workout_calendar_resolver.dart": "13399f57dcfa254810bc23fbc59df64161e4e6a7feb318d3cd408f4478dcd05c",
+    "lib/features/workout/data/supabase_workout_timezone_gateway.dart": "205df801319dc476ee7fc7be7f9802fac5bbbb9330c23bc2b41ac6228be13e60",
+    "lib/features/workout/application/workout_host_providers.dart": "15c6459177be1a40ff9a2270b273b798177ad6c1f154537b622089ffffcd989f",
+    "lib/features/workout/application/workout_workspace_controller.dart": "878ef526f12f12a5f6398c0299771028e45e9fc8e6aa0ca238bb216f313f3364",
+    "lib/features/workout/application/workout_session_controller.dart": "2f34af5af1351fd21818db26ca57a0ad0158c33f4c8fb0ef79d31539df196888",
+    "lib/features/workout/presentation/widgets/workout_host_panel.dart": "38a9eb952128176faa37654bfbb9980dbf1ba0a974207015b3d2a644af7a33f6",
+    "lib/features/workout/presentation/widgets/workout_workspace_view.dart": "babdd5391d5a185738fadda6487b86dfc5edbe97893d68fef7d17b43a9d8fce3",
+    "test/features/workout/workout_calendar_resolver_test.dart": "7fa79490a2f016da911b3b919ba5455adf6c899c1b36b6e33e894e945143ffd2",
+    "test/features/workout/supabase_workout_timezone_gateway_test.dart": "aa190aa497b5789d1508e53077c1030b0c63f37f38778353a06a8295ff06d205",
+    "test/features/workout/workout_timezone_settings_controller_test.dart": "2b4cd5d216bef52fe9d98f27c01d5ccd0b26e2e6fda435012dd99c6b1781b438",
+    "test/supabase/run_workout_calendar_postgres.py": "90abdf7f187e26e7829838001d5ade4c2f0d93c25da4ad8b7ed6335bf22cddba",
+    "docs/m2/WORKOUT_CALENDAR_20261204.txt": "38c3caf3918c1ce4ad11d64255c025b305c71e9594e3276a941934d33a7550e8",
+    "docs/STATUS.md": "f36b728360026b99f7ad25d2e105d8db19ef62c5bcab47db77aaca7ce39b752f",
+    "docs/DECISIONS.md": "2ec71432c772fa73f7674a26f615c2aa1bb0bb7cc21a5b0390a27ec913be5b89",
+    "docs/AI_PROJECT_BOARD.json": "64312169579592934ac793731139243d61123f9e44732977a98ed02ee884dc2b"
+  },
+  "focused_tests": 56,
+  "new_tests": 25,
+  "full_tests": 789,
+  "checks": [
+    {
+      "name": "focused",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "test/features/workout/workout_calendar_resolver_test.dart",
+        "test/features/workout/supabase_workout_timezone_gateway_test.dart",
+        "test/features/workout/workout_timezone_settings_controller_test.dart",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 7.67
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.41
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ],
+      "exit_code": 0,
+      "seconds": 5.36
+    },
+    {
+      "name": "tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 77.51
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ],
+      "exit_code": 0,
+      "seconds": 74.9
+    }
+  ],
+  "postgres_checks": 48,
+  "postgres_result": {
+    "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-calendar\\cluster-4c9ea12e82054ff0aba06ad80b63a3be\\result.json",
+    "sha256": "83548c739c72c6bfc820228fff9fde1790aa81b4d887ba37e1cc207aad5ee93f",
+    "server_stopped": true,
+    "postmaster_pid_absent": true,
+    "version": "postgres (PostgreSQL) 17.12",
+    "proposal_sha256": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+    "remote_access": false,
+    "real_supabase_auth": false
+  },
+  "guards": {
+    "original_changed_paths": [],
+    "original_file_count": 398,
+    "original_status_matches": true,
+    "original_index_matches": true,
+    "clone_index_matches_before": true,
+    "clone_changed_intake_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "prior_workout_files_checked": 50,
+    "prior_workout_changed_files": [
+      "lib/features/workout/application/workout_host_providers.dart",
+      "lib/features/workout/application/workout_session_controller.dart",
+      "lib/features/workout/application/workout_workspace_controller.dart",
+      "lib/features/workout/data/supabase_workout_timezone_gateway.dart",
+      "lib/features/workout/presentation/widgets/workout_host_panel.dart",
+      "lib/features/workout/presentation/widgets/workout_workspace_view.dart",
+      "test/features/workout/supabase_workout_timezone_gateway_test.dart",
+      "test/features/workout/workout_timezone_settings_controller_test.dart"
+    ],
+    "clone_staged": [],
+    "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "original_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "branch": "feat/ai-workflow-v2",
+    "original_branch": "feat/ai-workflow-v2",
+    "foundation_sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+    "preference_sql_sha256": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24"
+  },
+  "logs": {
+    "analyze-initial.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-calendar\\analyze-initial.log",
+      "sha256": "393ab0a78b96211e4b9d045abebd05309aadd82c2294a8a7bf37c318819fcee0"
+    },
+    "analyze.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-calendar\\analyze.log",
+      "sha256": "febd54c4ea55dc8aeded85462e1d5bd1441b715a84a4dfc0a22a2533fbd62f90"
+    },
+    "focused-core.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-calendar\\focused-core.log",
+      "sha256": "c4ee59dd6be1813175b111ddd99a50fd516e2368d5b341fc26fa81752d347435"
+    },
+    "focused.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-calendar\\focused.log",
+      "sha256": "b69220e316bc47debd5a32095d71abf39338faa353131f15f6851c09654d2be3"
+    },
+    "format.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-calendar\\format.log",
+      "sha256": "bf6912a22dfb724e4ef8b508f54e3bfacc191097e11b30c325be07ec0e4bc2bd"
+    },
+    "regression-before.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-calendar\\regression-before.log",
+      "sha256": "71b666b8cf68a720b878b37c005b34ab0f20b51e2144c1846c835d416264a354"
+    },
+    "tests.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-calendar\\tests.log",
+      "sha256": "088af45380e9753de8f24cccbf0f57d094502b51c5c109042064a2e8c9a2ccd9"
+    },
+    "web-build.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-calendar\\web-build.log",
+      "sha256": "17138ba3d77995cea3fb4ec88df18a02beb3209adb271a7a14522da210ffb052"
+    }
+  },
+  "fixed_regression": "Synchronous date callback invalidated auth; old preview catch resurrected invalid/old-draft state. Failed before, passes after generation/identity/draft/persisted guard. No real write or UI leak claimed.",
+  "docs_consulted": [
+    "https://supabase.com/changelog.md",
+    "https://www.postgresql.org/docs/17/functions-datetime.html"
+  ],
+  "limits": [
+    "New calendar SQL is draft/unapplied; no remote apply or seed",
+    "Local PG synthetic roles and SDK HTTP fixtures, not live API/JWT/RLS/native acceptance",
+    "Witness is client validation hint, not write authorization or execution-time date check",
+    "Production context/session/workspace factories and date chooser must share/refresh resolver",
+    "Product startup/route and real session/history gateway remain unconfigured",
+    "Independent backend review and deployed tzdata verification remain open",
+    "No Git staging/commit/push/PR or original repository edits",
+    "No automatic Antigravity dispatch; M2 PARTIAL with full required scope retained"
+  ]
+}

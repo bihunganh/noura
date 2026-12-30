@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-06",
+  "local_only_artifacts": [
+    {
+      "role": "accepted_apk",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-context-fix\\noura-workoutdev-4008-fixed.apk",
+      "available": true,
+      "bytes": 210007428,
+      "sha256": "d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142",
+      "included_in_git": false
+    },
+    {
+      "role": "sql_wire_fixture",
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json",
+      "available": true,
+      "bytes": 5463,
+      "sha256": "e09f1b612e317b2a96d06e5ea20aff5d45bbd64b19362345fc1e37767c9163df",
+      "included_in_git": false
+    }
+  ],
+  "external_evidence_directories": [
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-context-fix",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m2-closure",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m2-non-author-review",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d3-native-r3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d3-native-r1\\incident-backup"
+  ],
+  "no_credentials_in_manifest": true,
+  "if_unavailable": "Ask owner for needed artifacts/check output; do not assume source receipts prove fresh runtime"
+}

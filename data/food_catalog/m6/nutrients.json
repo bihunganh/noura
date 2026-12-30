@@ -1,0 +1,1221 @@
+{
+  "source": "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central",
+  "license": "CC0 1.0",
+  "archives": {
+    "SR Legacy, April 2018": {
+      "file": "usda.zip",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+    },
+    "Foundation Foods, April 2026": {
+      "file": "foundation_04.zip",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+      "sha256": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a"
+    }
+  },
+  "generator": "python tool/food_nutrients.py",
+  "verification": "python tool/food_nutrients.py --check",
+  "foods": 250,
+  "supplemental_fields": 199,
+  "supplemental_values": 21916,
+  "reported_zeros": 7175,
+  "coverage": [
+    {
+      "fdc_id": 1079,
+      "label": "Chất xơ",
+      "unit": "g",
+      "foods": 234
+    },
+    {
+      "fdc_id": 2000,
+      "label": "Tổng đường",
+      "unit": "g",
+      "foods": 211
+    },
+    {
+      "fdc_id": 1051,
+      "label": "Nước",
+      "unit": "g",
+      "foods": 250
+    },
+    {
+      "fdc_id": 1258,
+      "label": "Chất béo bão hòa",
+      "unit": "g",
+      "foods": 242
+    },
+    {
+      "fdc_id": 1257,
+      "label": "Chất béo chuyển hóa",
+      "unit": "g",
+      "foods": 171
+    },
+    {
+      "fdc_id": 1292,
+      "label": "Chất béo không bão hòa đơn",
+      "unit": "g",
+      "foods": 241
+    },
+    {
+      "fdc_id": 1293,
+      "label": "Chất béo không bão hòa đa",
+      "unit": "g",
+      "foods": 241
+    },
+    {
+      "fdc_id": 1253,
+      "label": "Cholesterol",
+      "unit": "mg",
+      "foods": 243
+    },
+    {
+      "fdc_id": 1093,
+      "label": "Natri",
+      "unit": "mg",
+      "foods": 250
+    },
+    {
+      "fdc_id": 1092,
+      "label": "Kali",
+      "unit": "mg",
+      "foods": 250
+    },
+    {
+      "fdc_id": 1087,
+      "label": "Canxi",
+      "unit": "mg",
+      "foods": 250
+    },
+    {
+      "fdc_id": 1089,
+      "label": "Sắt",
+      "unit": "mg",
+      "foods": 250
+    },
+    {
+      "fdc_id": 1090,
+      "label": "Magiê",
+      "unit": "mg",
+      "foods": 250
+    },
+    {
+      "fdc_id": 1091,
+      "label": "Phốt pho",
+      "unit": "mg",
+      "foods": 250
+    },
+    {
+      "fdc_id": 1095,
+      "label": "Kẽm",
+      "unit": "mg",
+      "foods": 249
+    },
+    {
+      "fdc_id": 1098,
+      "label": "Đồng",
+      "unit": "mg",
+      "foods": 250
+    },
+    {
+      "fdc_id": 1101,
+      "label": "Mangan",
+      "unit": "mg",
+      "foods": 240
+    },
+    {
+      "fdc_id": 1103,
+      "label": "Selen",
+      "unit": "µg",
+      "foods": 234
+    },
+    {
+      "fdc_id": 1099,
+      "label": "Florua",
+      "unit": "µg",
+      "foods": 35
+    },
+    {
+      "fdc_id": 1100,
+      "label": "Iốt",
+      "unit": "µg",
+      "foods": 3
+    },
+    {
+      "fdc_id": 1102,
+      "label": "Molypden",
+      "unit": "µg",
+      "foods": 3
+    },
+    {
+      "fdc_id": 1106,
+      "label": "Vitamin A (RAE)",
+      "unit": "µg",
+      "foods": 233
+    },
+    {
+      "fdc_id": 1165,
+      "label": "Vitamin B1 (thiamin)",
+      "unit": "mg",
+      "foods": 246
+    },
+    {
+      "fdc_id": 1166,
+      "label": "Vitamin B2 (riboflavin)",
+      "unit": "mg",
+      "foods": 244
+    },
+    {
+      "fdc_id": 1167,
+      "label": "Vitamin B3 (niacin)",
+      "unit": "mg",
+      "foods": 246
+    },
+    {
+      "fdc_id": 1170,
+      "label": "Vitamin B5",
+      "unit": "mg",
+      "foods": 232
+    },
+    {
+      "fdc_id": 1175,
+      "label": "Vitamin B6",
+      "unit": "mg",
+      "foods": 244
+    },
+    {
+      "fdc_id": 1176,
+      "label": "Vitamin B7 (biotin)",
+      "unit": "µg",
+      "foods": 6
+    },
+    {
+      "fdc_id": 1177,
+      "label": "Vitamin B9 (folate)",
+      "unit": "µg",
+      "foods": 239
+    },
+    {
+      "fdc_id": 1178,
+      "label": "Vitamin B12",
+      "unit": "µg",
+      "foods": 241
+    },
+    {
+      "fdc_id": 1162,
+      "label": "Vitamin C",
+      "unit": "mg",
+      "foods": 239
+    },
+    {
+      "fdc_id": 1114,
+      "label": "Vitamin D (D2 + D3)",
+      "unit": "µg",
+      "foods": 218
+    },
+    {
+      "fdc_id": 1109,
+      "label": "Vitamin E (alpha-tocopherol)",
+      "unit": "mg",
+      "foods": 206
+    },
+    {
+      "fdc_id": 1185,
+      "label": "Vitamin K1",
+      "unit": "µg",
+      "foods": 206
+    },
+    {
+      "fdc_id": 1180,
+      "label": "Choline",
+      "unit": "mg",
+      "foods": 195
+    },
+    {
+      "fdc_id": 1104,
+      "label": "Vitamin A (IU)",
+      "unit": "IU",
+      "foods": 235
+    },
+    {
+      "fdc_id": 1105,
+      "label": "Retinol",
+      "unit": "µg",
+      "foods": 231
+    },
+    {
+      "fdc_id": 1107,
+      "label": "Beta-carotene",
+      "unit": "µg",
+      "foods": 204
+    },
+    {
+      "fdc_id": 1108,
+      "label": "Alpha-carotene",
+      "unit": "µg",
+      "foods": 203
+    },
+    {
+      "fdc_id": 1110,
+      "label": "Vitamin D (IU)",
+      "unit": "IU",
+      "foods": 218
+    },
+    {
+      "fdc_id": 1111,
+      "label": "Vitamin D2",
+      "unit": "µg",
+      "foods": 8
+    },
+    {
+      "fdc_id": 1112,
+      "label": "Vitamin D3",
+      "unit": "µg",
+      "foods": 60
+    },
+    {
+      "fdc_id": 1113,
+      "label": "25-hydroxycholecalciferol",
+      "unit": "µg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1119,
+      "label": "Zeaxanthin",
+      "unit": "µg",
+      "foods": 1
+    },
+    {
+      "fdc_id": 1120,
+      "label": "Beta-cryptoxanthin",
+      "unit": "µg",
+      "foods": 203
+    },
+    {
+      "fdc_id": 1121,
+      "label": "Lutein",
+      "unit": "µg",
+      "foods": 1
+    },
+    {
+      "fdc_id": 1122,
+      "label": "Lycopene",
+      "unit": "µg",
+      "foods": 199
+    },
+    {
+      "fdc_id": 1123,
+      "label": "Lutein + zeaxanthin",
+      "unit": "µg",
+      "foods": 199
+    },
+    {
+      "fdc_id": 1125,
+      "label": "Tocopherol, beta",
+      "unit": "mg",
+      "foods": 101
+    },
+    {
+      "fdc_id": 1126,
+      "label": "Tocopherol, gamma",
+      "unit": "mg",
+      "foods": 101
+    },
+    {
+      "fdc_id": 1127,
+      "label": "Tocopherol, delta",
+      "unit": "mg",
+      "foods": 101
+    },
+    {
+      "fdc_id": 1128,
+      "label": "Tocotrienol, alpha",
+      "unit": "mg",
+      "foods": 89
+    },
+    {
+      "fdc_id": 1129,
+      "label": "Tocotrienol, beta",
+      "unit": "mg",
+      "foods": 90
+    },
+    {
+      "fdc_id": 1130,
+      "label": "Tocotrienol, gamma",
+      "unit": "mg",
+      "foods": 90
+    },
+    {
+      "fdc_id": 1131,
+      "label": "Tocotrienol, delta",
+      "unit": "mg",
+      "foods": 88
+    },
+    {
+      "fdc_id": 1159,
+      "label": "cis-beta-Carotene",
+      "unit": "µg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1160,
+      "label": "cis-Lycopene",
+      "unit": "µg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1161,
+      "label": "cis-Lutein/Zeaxanthin",
+      "unit": "µg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1183,
+      "label": "Vitamin K (Menaquinone-4)",
+      "unit": "µg",
+      "foods": 21
+    },
+    {
+      "fdc_id": 1184,
+      "label": "Vitamin K (Dihydrophylloquinone)",
+      "unit": "µg",
+      "foods": 94
+    },
+    {
+      "fdc_id": 1186,
+      "label": "Axit folic",
+      "unit": "µg",
+      "foods": 232
+    },
+    {
+      "fdc_id": 1187,
+      "label": "Folate tự nhiên",
+      "unit": "µg",
+      "foods": 234
+    },
+    {
+      "fdc_id": 1190,
+      "label": "Folate (DFE)",
+      "unit": "µg",
+      "foods": 232
+    },
+    {
+      "fdc_id": 1194,
+      "label": "Choline tự do",
+      "unit": "mg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1195,
+      "label": "Choline từ phosphocholine",
+      "unit": "mg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1196,
+      "label": "Choline từ phosphatidylcholine",
+      "unit": "mg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1197,
+      "label": "Choline từ glycerophosphocholine",
+      "unit": "mg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1198,
+      "label": "Betaine",
+      "unit": "mg",
+      "foods": 105
+    },
+    {
+      "fdc_id": 1199,
+      "label": "Choline từ sphingomyelin",
+      "unit": "mg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1242,
+      "label": "Vitamin E bổ sung",
+      "unit": "mg",
+      "foods": 190
+    },
+    {
+      "fdc_id": 1246,
+      "label": "Vitamin B12 bổ sung",
+      "unit": "µg",
+      "foods": 192
+    },
+    {
+      "fdc_id": 2028,
+      "label": "trans-beta-Carotene",
+      "unit": "µg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2029,
+      "label": "trans-Lycopene",
+      "unit": "µg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2032,
+      "label": "Alpha-cryptoxanthin",
+      "unit": "µg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1009,
+      "label": "Tinh bột",
+      "unit": "g",
+      "foods": 60
+    },
+    {
+      "fdc_id": 1010,
+      "label": "Sucrose",
+      "unit": "g",
+      "foods": 89
+    },
+    {
+      "fdc_id": 1011,
+      "label": "Glucose",
+      "unit": "g",
+      "foods": 89
+    },
+    {
+      "fdc_id": 1012,
+      "label": "Fructose",
+      "unit": "g",
+      "foods": 89
+    },
+    {
+      "fdc_id": 1013,
+      "label": "Lactose",
+      "unit": "g",
+      "foods": 87
+    },
+    {
+      "fdc_id": 1014,
+      "label": "Maltose",
+      "unit": "g",
+      "foods": 87
+    },
+    {
+      "fdc_id": 1075,
+      "label": "Galactose",
+      "unit": "g",
+      "foods": 84
+    },
+    {
+      "fdc_id": 1050,
+      "label": "Bột đường (cộng thành phần)",
+      "unit": "g",
+      "foods": 1
+    },
+    {
+      "fdc_id": 2033,
+      "label": "Chất xơ (AOAC 2011.25)",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2038,
+      "label": "Chất xơ phân tử lượng cao",
+      "unit": "g",
+      "foods": 1
+    },
+    {
+      "fdc_id": 2065,
+      "label": "Chất xơ phân tử lượng thấp",
+      "unit": "g",
+      "foods": 1
+    },
+    {
+      "fdc_id": 2058,
+      "label": "Beta-glucan",
+      "unit": "g",
+      "foods": 1
+    },
+    {
+      "fdc_id": 1210,
+      "label": "Tryptophan",
+      "unit": "g",
+      "foods": 209
+    },
+    {
+      "fdc_id": 1211,
+      "label": "Threonine",
+      "unit": "g",
+      "foods": 207
+    },
+    {
+      "fdc_id": 1212,
+      "label": "Isoleucine",
+      "unit": "g",
+      "foods": 207
+    },
+    {
+      "fdc_id": 1213,
+      "label": "Leucine",
+      "unit": "g",
+      "foods": 207
+    },
+    {
+      "fdc_id": 1214,
+      "label": "Lysine",
+      "unit": "g",
+      "foods": 212
+    },
+    {
+      "fdc_id": 1215,
+      "label": "Methionine",
+      "unit": "g",
+      "foods": 212
+    },
+    {
+      "fdc_id": 1216,
+      "label": "Cystine",
+      "unit": "g",
+      "foods": 197
+    },
+    {
+      "fdc_id": 1217,
+      "label": "Phenylalanine",
+      "unit": "g",
+      "foods": 207
+    },
+    {
+      "fdc_id": 1218,
+      "label": "Tyrosine",
+      "unit": "g",
+      "foods": 205
+    },
+    {
+      "fdc_id": 1219,
+      "label": "Valine",
+      "unit": "g",
+      "foods": 207
+    },
+    {
+      "fdc_id": 1220,
+      "label": "Arginine",
+      "unit": "g",
+      "foods": 207
+    },
+    {
+      "fdc_id": 1221,
+      "label": "Histidine",
+      "unit": "g",
+      "foods": 207
+    },
+    {
+      "fdc_id": 1222,
+      "label": "Alanine",
+      "unit": "g",
+      "foods": 205
+    },
+    {
+      "fdc_id": 1223,
+      "label": "Axit aspartic",
+      "unit": "g",
+      "foods": 205
+    },
+    {
+      "fdc_id": 1224,
+      "label": "Axit glutamic",
+      "unit": "g",
+      "foods": 205
+    },
+    {
+      "fdc_id": 1225,
+      "label": "Glycine",
+      "unit": "g",
+      "foods": 205
+    },
+    {
+      "fdc_id": 1226,
+      "label": "Proline",
+      "unit": "g",
+      "foods": 204
+    },
+    {
+      "fdc_id": 1227,
+      "label": "Serine",
+      "unit": "g",
+      "foods": 205
+    },
+    {
+      "fdc_id": 1228,
+      "label": "Hydroxyproline",
+      "unit": "g",
+      "foods": 15
+    },
+    {
+      "fdc_id": 1232,
+      "label": "Cysteine",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1272,
+      "label": "PUFA 22:6 n-3 (DHA)",
+      "unit": "g",
+      "foods": 218
+    },
+    {
+      "fdc_id": 1278,
+      "label": "PUFA 20:5 n-3 (EPA)",
+      "unit": "g",
+      "foods": 218
+    },
+    {
+      "fdc_id": 1280,
+      "label": "PUFA 22:5 n-3 (DPA)",
+      "unit": "g",
+      "foods": 218
+    },
+    {
+      "fdc_id": 1404,
+      "label": "PUFA 18:3 n-3 c,c,c (ALA)",
+      "unit": "g",
+      "foods": 46
+    },
+    {
+      "fdc_id": 1085,
+      "label": "Chất béo (NLEA)",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 1259,
+      "label": "SFA 4:0",
+      "unit": "g",
+      "foods": 209
+    },
+    {
+      "fdc_id": 1260,
+      "label": "SFA 6:0",
+      "unit": "g",
+      "foods": 209
+    },
+    {
+      "fdc_id": 1261,
+      "label": "SFA 8:0",
+      "unit": "g",
+      "foods": 210
+    },
+    {
+      "fdc_id": 1262,
+      "label": "SFA 10:0",
+      "unit": "g",
+      "foods": 214
+    },
+    {
+      "fdc_id": 1263,
+      "label": "SFA 12:0",
+      "unit": "g",
+      "foods": 216
+    },
+    {
+      "fdc_id": 1264,
+      "label": "SFA 14:0",
+      "unit": "g",
+      "foods": 233
+    },
+    {
+      "fdc_id": 1265,
+      "label": "SFA 16:0",
+      "unit": "g",
+      "foods": 237
+    },
+    {
+      "fdc_id": 1266,
+      "label": "SFA 18:0",
+      "unit": "g",
+      "foods": 237
+    },
+    {
+      "fdc_id": 1267,
+      "label": "SFA 20:0",
+      "unit": "g",
+      "foods": 75
+    },
+    {
+      "fdc_id": 1268,
+      "label": "MUFA 18:1",
+      "unit": "g",
+      "foods": 234
+    },
+    {
+      "fdc_id": 1269,
+      "label": "PUFA 18:2",
+      "unit": "g",
+      "foods": 234
+    },
+    {
+      "fdc_id": 1270,
+      "label": "PUFA 18:3",
+      "unit": "g",
+      "foods": 231
+    },
+    {
+      "fdc_id": 1271,
+      "label": "PUFA 20:4",
+      "unit": "g",
+      "foods": 220
+    },
+    {
+      "fdc_id": 1273,
+      "label": "SFA 22:0",
+      "unit": "g",
+      "foods": 69
+    },
+    {
+      "fdc_id": 1274,
+      "label": "MUFA 14:1",
+      "unit": "g",
+      "foods": 68
+    },
+    {
+      "fdc_id": 1275,
+      "label": "MUFA 16:1",
+      "unit": "g",
+      "foods": 227
+    },
+    {
+      "fdc_id": 1276,
+      "label": "PUFA 18:4",
+      "unit": "g",
+      "foods": 215
+    },
+    {
+      "fdc_id": 1277,
+      "label": "MUFA 20:1",
+      "unit": "g",
+      "foods": 220
+    },
+    {
+      "fdc_id": 1279,
+      "label": "MUFA 22:1",
+      "unit": "g",
+      "foods": 215
+    },
+    {
+      "fdc_id": 1281,
+      "label": "TFA 14:1 t",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1283,
+      "label": "Phytosterols",
+      "unit": "mg",
+      "foods": 37
+    },
+    {
+      "fdc_id": 1285,
+      "label": "Stigmasterol",
+      "unit": "mg",
+      "foods": 16
+    },
+    {
+      "fdc_id": 1286,
+      "label": "Campesterol",
+      "unit": "mg",
+      "foods": 16
+    },
+    {
+      "fdc_id": 1288,
+      "label": "Beta-sitosterol",
+      "unit": "mg",
+      "foods": 16
+    },
+    {
+      "fdc_id": 1299,
+      "label": "SFA 15:0",
+      "unit": "g",
+      "foods": 71
+    },
+    {
+      "fdc_id": 1300,
+      "label": "SFA 17:0",
+      "unit": "g",
+      "foods": 74
+    },
+    {
+      "fdc_id": 1301,
+      "label": "SFA 24:0",
+      "unit": "g",
+      "foods": 56
+    },
+    {
+      "fdc_id": 1303,
+      "label": "TFA 16:1 t",
+      "unit": "g",
+      "foods": 26
+    },
+    {
+      "fdc_id": 1304,
+      "label": "TFA 18:1 t",
+      "unit": "g",
+      "foods": 38
+    },
+    {
+      "fdc_id": 1305,
+      "label": "TFA 22:1 t",
+      "unit": "g",
+      "foods": 26
+    },
+    {
+      "fdc_id": 1306,
+      "label": "TFA 18:2 t (chưa phân loại)",
+      "unit": "g",
+      "foods": 26
+    },
+    {
+      "fdc_id": 1307,
+      "label": "PUFA 18:2 i",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1310,
+      "label": "TFA 18:2 t,t",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 1311,
+      "label": "PUFA 18:2 CLAs",
+      "unit": "g",
+      "foods": 28
+    },
+    {
+      "fdc_id": 1312,
+      "label": "MUFA 24:1 c",
+      "unit": "g",
+      "foods": 39
+    },
+    {
+      "fdc_id": 1313,
+      "label": "PUFA 20:2 n-6 c,c",
+      "unit": "g",
+      "foods": 66
+    },
+    {
+      "fdc_id": 1314,
+      "label": "MUFA 16:1 c",
+      "unit": "g",
+      "foods": 28
+    },
+    {
+      "fdc_id": 1315,
+      "label": "MUFA 18:1 c",
+      "unit": "g",
+      "foods": 35
+    },
+    {
+      "fdc_id": 1316,
+      "label": "PUFA 18:2 n-6 c,c",
+      "unit": "g",
+      "foods": 36
+    },
+    {
+      "fdc_id": 1317,
+      "label": "MUFA 22:1 c",
+      "unit": "g",
+      "foods": 26
+    },
+    {
+      "fdc_id": 1321,
+      "label": "PUFA 18:3 n-6 c,c,c",
+      "unit": "g",
+      "foods": 46
+    },
+    {
+      "fdc_id": 1323,
+      "label": "MUFA 17:1",
+      "unit": "g",
+      "foods": 64
+    },
+    {
+      "fdc_id": 1325,
+      "label": "PUFA 20:3",
+      "unit": "g",
+      "foods": 60
+    },
+    {
+      "fdc_id": 1329,
+      "label": "Axit béo trans monoenoic",
+      "unit": "g",
+      "foods": 36
+    },
+    {
+      "fdc_id": 1330,
+      "label": "Axit béo trans dienoic",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 1331,
+      "label": "Axit béo trans polyenoic",
+      "unit": "g",
+      "foods": 28
+    },
+    {
+      "fdc_id": 1332,
+      "label": "SFA 13:0",
+      "unit": "g",
+      "foods": 7
+    },
+    {
+      "fdc_id": 1333,
+      "label": "MUFA 15:1",
+      "unit": "g",
+      "foods": 62
+    },
+    {
+      "fdc_id": 1334,
+      "label": "PUFA 22:2",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 1335,
+      "label": "SFA 11:0",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 1405,
+      "label": "PUFA 20:3 n-3",
+      "unit": "g",
+      "foods": 26
+    },
+    {
+      "fdc_id": 1406,
+      "label": "PUFA 20:4 n-6",
+      "unit": "g",
+      "foods": 26
+    },
+    {
+      "fdc_id": 1409,
+      "label": "PUFA 18:3i",
+      "unit": "g",
+      "foods": 11
+    },
+    {
+      "fdc_id": 1410,
+      "label": "PUFA 21:5",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1411,
+      "label": "PUFA 22:4",
+      "unit": "g",
+      "foods": 34
+    },
+    {
+      "fdc_id": 1414,
+      "label": "PUFA 20:3 n-9",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2003,
+      "label": "SFA 5:0",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2004,
+      "label": "SFA 7:0",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2005,
+      "label": "SFA 9:0",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2006,
+      "label": "SFA 21:0",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2007,
+      "label": "SFA 23:0",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2008,
+      "label": "MUFA 12:1",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2009,
+      "label": "MUFA 14:1 c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2010,
+      "label": "MUFA 17:1 c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2012,
+      "label": "MUFA 20:1 c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2013,
+      "label": "TFA 20:1 t",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2014,
+      "label": "MUFA 22:1 n-9",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2015,
+      "label": "MUFA 22:1 n-11",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2016,
+      "label": "PUFA 18:2 c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2018,
+      "label": "PUFA 18:3 c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2019,
+      "label": "TFA 18:3 t",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2020,
+      "label": "PUFA 20:3 c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2021,
+      "label": "PUFA 22:3",
+      "unit": "g",
+      "foods": 2
+    },
+    {
+      "fdc_id": 2022,
+      "label": "PUFA 20:4c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2023,
+      "label": "PUFA 20:5c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2024,
+      "label": "PUFA 22:5 c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2025,
+      "label": "PUFA 22:6 c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 2026,
+      "label": "PUFA 20:2 c",
+      "unit": "g",
+      "foods": 4
+    },
+    {
+      "fdc_id": 1002,
+      "label": "Nitơ",
+      "unit": "g",
+      "foods": 11
+    },
+    {
+      "fdc_id": 1007,
+      "label": "Tro",
+      "unit": "g",
+      "foods": 250
+    },
+    {
+      "fdc_id": 1018,
+      "label": "Cồn",
+      "unit": "g",
+      "foods": 208
+    },
+    {
+      "fdc_id": 1032,
+      "label": "Axit citric",
+      "unit": "mg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1039,
+      "label": "Axit malic",
+      "unit": "mg",
+      "foods": 2
+    },
+    {
+      "fdc_id": 1041,
+      "label": "Axit oxalic",
+      "unit": "mg",
+      "foods": 1
+    },
+    {
+      "fdc_id": 1043,
+      "label": "Axit pyruvic",
+      "unit": "mg",
+      "foods": 1
+    },
+    {
+      "fdc_id": 1044,
+      "label": "Axit quinic",
+      "unit": "mg",
+      "foods": 1
+    },
+    {
+      "fdc_id": 1057,
+      "label": "Caffeine",
+      "unit": "mg",
+      "foods": 201
+    },
+    {
+      "fdc_id": 1058,
+      "label": "Theobromine",
+      "unit": "mg",
+      "foods": 201
+    }
+  ],
+  "basis": "Exact thousandths of each listed unit per 100 g. Null means unreported.",
+  "mapping": "FDC 1063 and 2000 are both Sugars, Total. Duplicate values fail generation. Distinct fiber methods 1079 and 2033 are shown separately.",
+  "macros": "Use catalog or stored NOURA totals. Energy equals USDA 1008 or 2048. Original catalog macros may round to 0.1 g. Omit alternate energy calculations and kJ."
+}

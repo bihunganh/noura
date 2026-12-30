@@ -1,0 +1,31 @@
+NOURA M2 — RE-REVIEW F1 BRIDGE CONFIRMATION FILTER — 05/12/2026
+
+Scope read-only: review đúng2Python files và các bằng chứng sửa F1/P2;
+không build/install/native run/login thật/DB mutation/cleanup/reset/Git mutation.
+Owner đã cho triển khai bước sửa sau review NEEDS_FIX_RUNTIME_TOOLING.
+Không gửi task/kết quả tự động; owner chuyển thủ công sang reviewer.
+
+Đọc đầy đủ:
+WORKOUT_D2_D3_INDEPENDENT_REVIEW_20261205.txt và .receipt.json (giữ nguyên);
+WORKOUT_BRIDGE_CONFIRMATION_FIX_20261205.txt và .receipt.json (candidate mới).
+Repo C:/dev/noura-m2-workout-20261202-151651-verified; không sửa repo gốc.
+
+F1: native_bridge.py phải reject confirmation/server_confirmation/mixed-case
+ở mọi depth, trước khi mở start/journal/result files. String/map/list values
+đều bị từ chối. Payload bị400 không tạo file và không thay bytes cũ. Control
+confirmation_token/password/token/authorization/proof vẫn bị chặn. Native
+metadata hợp lệ (IDs/checks/pending_key/pending_expires_at) vẫn journal được.
+Kiểm test_native_bridge.py với HTTPServer synthetic loopback port0, không dùng
+server8898 hoặc credential thực. Kiểm fail-before/pass-after giữ log cũ.
+Bộ lọc chỉ kiểm tên key; không tuyên bố ngăn mọi secret trá hình trong arbitrary
+string/value. Không tự chuyển sang export/đọc SQLite pending hoặc actual proof.
+
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261205-m2-bridge-confirmation-fix.
+Candidate chỉ2Python files +3progress docs; không Dart/Gradle/SQL/native APK đổi.
+Giới hạn incident gỡ4003/private-data parity và missing runtime coverage giữ nguyên;
+fix bridge không là quyết định chấp nhận phục hồi, không cần lặp native/DB writes.
+
+Output report/receipt mới WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.* với
+exact hashes, commands mới, findings và verdict bounded cho F1. Không sửa lịch
+sử NEEDS_FIX, không tự cấp PASS_M2 hoặc cleanup quyền. Giữ đủ Nutrition,Workout,
+Progress,AI và Progress Review. Báo rõ quan hệ reviewer/implementer nếu cùng thread.

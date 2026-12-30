@@ -1,0 +1,679 @@
+{
+  "DEV_requests": 0,
+  "Flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "MCP_reference_sha256": {
+    "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\docs\\m3\\PROGRESS_M3_D1_V07_RETRY1_PREPARED_PACKAGE_20261209.json": "6ff4639ef26acc77dda5cf73433096eeb9c89dc51aa3507b0908677af22812ac",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@mjackson\\multipart-parser\\dist\\multipart-parser.js": "88c1de99c5a3323e425ab8d78f4f9c0436010b6671485b0b586dd454feee16d6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\core\\dist\\auth-UMQCo-ad.mjs": "6ea7a63dfceca17fd7ab5325947bcd4d4602b5c40f2736d406de69d906559db8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\core\\dist\\internal.mjs": "c2ce2d072c43d3b8be0ce76642f7d5c19f98127ff705dac566a84fae331f6341",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\core\\dist\\schemas-DscsoNZN.mjs": "e4419e9d2c8059c512b28e57d4dbdf4daee773ecfce698c389585a0cbea2fd73",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\server\\dist\\ajvProvider-_BPY-P_q.mjs": "2ef2f58c4a826446485fb3a52d3c677161f01b6334194454f320bcbc2ca2c5e6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\server\\dist\\chunk-vYduTEsO.mjs": "d4a000980e7c6a8a2ee04c12d80cf538b11e5040e8487dad7661b09d85894e74",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\server\\dist\\dialects-CDpMbily.mjs": "9f87722e2b700a170ea4de4c88719df0ab321fa84e9f4fcf666bec3d5cb04c38",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\server\\dist\\index.mjs": "f5c3aa3b0baa71d5de0574ea4c03c18929f6e8f5a7c5b59ed2584ce8be3532df",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\server\\dist\\listenRouter-Bd_k7n68.mjs": "342e44db221d34d007990d5199b10b81372b82e72f5f9bc7375f42b36c8f5201",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\server\\dist\\mcp-CmoAeoeF.mjs": "c31eb7e0b5cc5912e3c6ff1922130907c6dfeee98df6e3835ab9dd337195c611",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\server\\dist\\shimsNode.mjs": "5e820163d91e40b45b73bca1274f5ebfe436414be435939a7358c1b67cd04880",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@modelcontextprotocol\\server\\dist\\src-DVkcFPAa.mjs": "25e82388bf06414fb8ea2e0eceee5b9da4cd04e41bd843e7c400b94ded672fdd",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\api\\context.js": "349fca2dfd51b5d8a44275c0b6d552cc8bb41681e18fee5403d7863268c016f8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\api\\diag.js": "93195d7db2761fb50870cbac6559c4427ccedec6bd36c9da0d195d4c84cea3ad",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\api\\metrics.js": "ba33b99c7612a7d674c640be36e83d7e8d4cc81eb66673e01bcabc76d70b5e04",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\api\\propagation.js": "060d4ca800389b7a380e847b374a59e3f8ba59438ba356f7c0b6efab84d2212a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\api\\trace.js": "20253fc8a5e82d176f6242bd33f67c51f8192929fe16a79e3cf9e02e70cf9863",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\baggage\\context-helpers.js": "2d248e39da31414a48cfbd9afc0ece8fe5f49c4a3adde384fbfe5c589672d9b6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\baggage\\internal\\baggage-impl.js": "d4222fb73870770d320b4f9b4cca53b883ffe3889d5f8cf03cce3e0f640cf598",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\baggage\\internal\\symbol.js": "9cb2b6a8bf44d06ba58f584f4c3b95fa251f4d5e04908e1458023c20030d716b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\baggage\\utils.js": "81bd5d724727efefdf7e0edd49e1ad6cabe5a56085f3fe74aca65502a3c92229",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\context-api.js": "06fc4cda438409abe1fbfffa556be5c81b5b2fb22c3b6bb106d85cb1c659cc4c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\context\\NoopContextManager.js": "c4dacf285b255f1d95f9b8444f470db4246e90c0e5d87f74285bea98b07766dd",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\context\\context.js": "eabb015f18d03ba371959f0990ae55a564134ed33004093e3f3455339f86ec48",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\diag-api.js": "7e6a8c4b27097ffe7d5e2a93b70837c263a248a01c385372726d1e58eeab8ca8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\diag\\ComponentLogger.js": "40231cc1806d660b2dc96483c558e58367c6af511765041566fbc071d39c447c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\diag\\consoleLogger.js": "a85d2371ec21853578f6783dea279b8d9bd79a2c1ad7ab480869bfe2906bf1d2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\diag\\internal\\logLevelLogger.js": "8d765002b3703144fb4ff89171167d567118c8ff805131de1112a5ba429d3da6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\diag\\types.js": "5c0d435706aea41769639630e768fe6437f40c4f9cf4f81ed57e8be3bbbee476",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\index.js": "d2ad421c473ecbbb5540907de8b808bd9b9965667304e85a9af82bfff76e4f3f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\internal\\global-utils.js": "edb6389c9889e2723d60b095cb1078ac7d10d37a7c99d2f0a86c257f28ae0905",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\internal\\semver.js": "8c7e1db4650e97c19d899aa38208028b388744aa7745df4d786298633149d64e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\metrics-api.js": "6e260747fa2bd5c8ec1a059401ec1c03774d14bc540bee2a26b3f52463b4088f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\metrics\\Metric.js": "fa72dc6ac5adb204264926108fa9a6ad9fd8856e79cb45f7f67e2ea39803f25e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\metrics\\NoopMeter.js": "1f03854eabb720306f149f679017f68d71c3ca2080d74516378da88c3d01c7b2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\metrics\\NoopMeterProvider.js": "abd056607d8a43c980fb5f596860fbd3178bb7b8baa4e0cfdfccd5ee7d4225de",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\propagation-api.js": "acb5a701162485548a1ac34a3384100d36aa9292696d2e0962e418d0898e6e9c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\propagation\\NoopTextMapPropagator.js": "08e2ce9621acf92bca881c36adfd4bc24ff5b4859bcaf4d9ac3fd796194da10f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\propagation\\TextMapPropagator.js": "fd5ad991db0386a7d0ee6e39f90d75bac0c914d2507985841b2810abd4148813",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace-api.js": "02fdd267ae3027fd91d29818ae67a4b803982783a1003fc3822b4f6a36769c2c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\NonRecordingSpan.js": "1beda8efe159a8b3e4d474495dad8711eabeed5862d6b168315ebe6b9438a56c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\NoopTracer.js": "61b589f8f5d89f41a11d4558831c8458f405192299fc7cfd1a789ab0a9f454b3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\NoopTracerProvider.js": "0e78ebd519073f09541138a41ca05de8d3728140aff95af4e5e9997169aace3a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\ProxyTracer.js": "52b8b2294cd66dfdafc5c71890585e04287d4b3069fe07c85629c0a051e9e00f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\ProxyTracerProvider.js": "e4b05489a61e2ffc05968e269d7737aff1cc497ace705166836b935aafe20180",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\SamplingResult.js": "ccc31e1ff51f1eaa35376702c701b5152a6e86e3d3c8f293cb4732cb5e6f2e38",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\context-utils.js": "7be409d659b0f10b9cd9d8363a2a34202028dbfa9d0eef7ecf7a5f43cface62b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\internal\\tracestate-impl.js": "0b2e1d90ed9f4486eb2b794f02a1c2b162e37857cf910453f320c5af2a082f49",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\internal\\tracestate-validators.js": "ba3be164ab83dc4bb5164451c75f0fac577efc5df1186191e5c5a556c1f3b3f9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\internal\\utils.js": "1a7d93102ccbdb7bc03f235acd3563296ee38e9d5c34c5b76a53e7efa2233d60",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\invalid-span-constants.js": "63c70c4d504e30e296089d49de4abecdc5938d2ab6077228f96cfc0997094c7e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\span_kind.js": "968202bdc8f5cff5081f755c93b6e38eed60c9d6bb77e79507b9b78fe64aab8a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\spancontext-utils.js": "2b4b4f094a47f5b670dcd3aac75975fb384f73af5eb6d965e455a5effa56d399",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\status.js": "844242529d7a6d4332d20c89054031a4fc02e5efbeb74552c7c50c31a0c2de5e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\trace_flags.js": "ccdff2a3b16a6e3fe8ef8812b8365362b6fb8f62cab38562c0748b944b5544ac",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@opentelemetry\\api\\build\\src\\version.js": "a09622828f4c0119b3e4eaf63780cd7394690dfbb6c2e465f7f4595163948502",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-437OMWI7.js": "5b15632f719157b0bfcd7317b6413ae3491c80233d2932c4e6ec44c41f1dbeb3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-437OMWI7.js.map": "277fadc9de04d4ba2d406f8e39bb1542727f1134736cf94b51fcc5183b7ce874",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-6CWFTRTZ.js": "07b154ec8c8b4b25bdf48a406a2d87b156be8c9abac6d5405a500545085545c8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-YUN7NQWS.js": "2f5dfe827a45ebbb1656a15d97d0d439b893799ea780f28c239a799df2a1d8b3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-utils\\dist\\index.js": "5e8dd08dbe5bc0b1c7ff79371800f3030c2260732156c30a472c4c442639eac3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-utils\\dist\\index.js.map": "ef24594965eb336671a7af2f6f3485244c11b5442d705901199319c3bb5552b0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\TemplateTag\\TemplateTag.js": "fe7d33c54e6745e6d50925364c3181f15f7ae69dce47ba3b3cf2151f3e9c4474",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\TemplateTag\\index.js": "55a4a550b700382fde5776c7e137e7c1b30f8bade193ad4331baf6e86a5aeb4b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\codeBlock\\index.js": "6444d47315c2691a010a1f598af3ddb9cc069baf7a2657eebfc05fd8902bbd49",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\commaListsAnd\\commaListsAnd.js": "61b71c5643a909bf9346e7aa8eb9e26513f0416ab9834060d8df1f7350bcc214",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\commaListsAnd\\index.js": "87c035be3036d7fe7f9d76c6424e9f1ee14b1120ee9c83b4cab2c1df02834d89",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\commaListsOr\\commaListsOr.js": "b6b7e6555c3eea80971a978149ef0fd72617dd33cd09adc99da38184dfb4afae",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\commaListsOr\\index.js": "a41fabebba381a7bdc8030a787e87c49031ea0ed9a605a3d9fc5a8733deebda2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\commaLists\\commaLists.js": "db60407cb6d0290c98b214b4440b9965d0f4fd02a521572151a291ca5aa2ea92",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\commaLists\\index.js": "bbe13da3596b42fca622e205893906b8fdb19dd1d96e8646fd4e2da6c038ed2d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\html\\html.js": "cb98ffdc422d700d1ebc6e2dfe3898613f19e1a643b43ea7f7e04904379f22f3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\html\\index.js": "29265a522c26cc6eab47e5faf6270b0c3e0a49287ecfe4210842e8e9c20e8bda",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\index.js": "d86a30e785646efbbd1bd89dd8eea5560e89c11d4648b4f822b0be18fca3abba",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\inlineArrayTransformer\\index.js": "39d40ba5300e0fc056d2e44ba90187610ea71c549ceed1c7c0fac71e7c60e9cf",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\inlineArrayTransformer\\inlineArrayTransformer.js": "cb8c1a0a7e797c2adff6ab9ff658372f78fe540159312a032dee4e2882405f0c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\inlineLists\\index.js": "9a385904759e5986c115a27b6cebd111751532c66a1c30c475b20a69a680ca79",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\inlineLists\\inlineLists.js": "adaa5ae5e31c73ab576c9f795522f758107dd796b73b87181ea2469c6697f6f8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineCommaListsAnd\\index.js": "42d814ea1ed0b93ffa80bd5f594d77d0cfbcb1c0d7332cd32b7087c9b7271ecf",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineCommaListsAnd\\oneLineCommaListsAnd.js": "2ddeb0f70937616058195b88bd878d621546e849259325f5b6e1aaea7631b2ea",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineCommaListsOr\\index.js": "ad675fee178df8216946859d3726539619703fdb2980ba9742c8ab666b4c3b5f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineCommaListsOr\\oneLineCommaListsOr.js": "c4b868169870c227da188cc9f62eb59c4e32d03814d903cd3a2e11aefb73896b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineCommaLists\\index.js": "5d24030511281c8949ad7bead7e153bc6ec91358fc5e74d136193bcb58e71d9e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineCommaLists\\oneLineCommaLists.js": "a8f8c4996fc4910dae286391cf50fb80b9a11811c3fd849eac8c7a0de01050be",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineInlineLists\\index.js": "b4419b1fab519099c624304dbfa0120eabb46948db53d95de8da4a9fc79903ce",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineInlineLists\\oneLineInlineLists.js": "796627e4dfd82fa10f04aab3ad12475ff99ddc1dc00e2ed828ce8a2e2fe87dc5",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineTrim\\index.js": "f2829a33363dd2640ba792424c1d7458f29ce9f6ed8c40b913e6042bf7788f61",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLineTrim\\oneLineTrim.js": "d95e10ee22bc61ce9e3e34c60970290a45d65a2d84f4e7c8e84101fe9bcee296",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLine\\index.js": "0429a0042f580f41a5bcac90f8bbb1e8b8c7745a81a5da30502a3d1a0d62faca",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\oneLine\\oneLine.js": "66c6c57e9a687f7c6e755958630d2e46abfd3317ea142ee477ad6814672369c2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\removeNonPrintingValuesTransformer\\index.js": "a0ec7e1f83f55934fd8084de30e12023f26a9a0cd57a20d5e7375014aba8ee7c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\removeNonPrintingValuesTransformer\\removeNonPrintingValuesTransformer.js": "186a8ec81531216a7354d33a32ca3534bfe0ad6366cbce2d7e8fae86a7a909b1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\replaceResultTransformer\\index.js": "3db8ea9d97b2e778232c46ee38239252b519f0ccb0cad17d829953aa528e9315",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\replaceResultTransformer\\replaceResultTransformer.js": "3d0f14471f2fde5a1aa80c57b85cc396e0415b11ffd05cd82845e1e4d5d63b32",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\replaceStringTransformer\\index.js": "38e605453f054db6bb64b0aa4901e690ee3c2d676d447dc35d9ab4fe643067b0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\replaceStringTransformer\\replaceStringTransformer.js": "12c23f2a2564f56a5751b1206b6b6349c5cac7b4273a8fecb3567699b0adf457",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\replaceSubstitutionTransformer\\index.js": "963c64a89de140fc301426e475419409a3c876c7ce691215dc44598310948172",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\replaceSubstitutionTransformer\\replaceSubstitutionTransformer.js": "d2d6e50d626dd2b30218b2309038c06b225c6b1a8fb7ad5c1d620fbafa87fd0a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\safeHtml\\index.js": "2a3bbb88efa5c5c522a0804ff4be3284d06d2b670a7cf2ebc4118a20dfa602b3",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\safeHtml\\safeHtml.js": "5ea3e89526ff96f978808144dac77dbb34adfaca179aa6becf40a3fb485a4820",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\source\\index.js": "6cae6d2c3f31f7c893339fd2c53a37f8f712d2e2f2533f7e0b41f52409aa936e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\splitStringTransformer\\index.js": "e411d423f85e5840f273c7c258003ca822be2ee437a6d830daf1d95287a21be5",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\splitStringTransformer\\splitStringTransformer.js": "650e7ef58cc3f09935e989e480654752f187e044ddfff6ab5ad419c961858ab9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\stripIndentTransformer\\index.js": "12123e5e53b361849014797062ddf28e08a1f19f033d97e2f5267d964cf3bdec",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\stripIndentTransformer\\stripIndentTransformer.js": "28c26ecd3bca928f3e15c26cb79fc1e2d61a08b6075bc835ce2ccc62d17b7dfa",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\stripIndent\\index.js": "eb791f275372d5b4a97d229ee83bec1884e1bcc74082195507ac4298ec33f893",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\stripIndent\\stripIndent.js": "a81dcaab1bc74862b1f2e7166d1cecb8a0bd90a78879c88c787276afed00e5c0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\stripIndents\\index.js": "44d158f268b59fff6b4edad0aa38c6279764b7b1c082c97f9712d9e510c4bc2e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\stripIndents\\stripIndents.js": "f16ee467b93245d20374646051e9305ac1b8e41fbae55dedc8bd29f087dc4182",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\trimResultTransformer\\index.js": "462431d0feb8657b8e0215b2aa9ab41bc64db638926173ce51f14e2f1ed71459",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\common-tags\\lib\\trimResultTransformer\\trimResultTransformer.js": "df61489b4374c958b9b377105eb05cc257fbb7e05ac2accf2512c12cd8c466a2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\openapi-fetch\\dist\\index.js": "a84c89b40046ec51d63cdf3037781e22fdd7fcd16a216607d0935a1d2424bb3a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\checks.js": "7543391a9ad5e7df287bbfecaa79844d46af44c75c1de0d43a411d65795d9dd1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\coerce.js": "fb2efe3b6eacc475c77cbb571b5fb8650d92a10f316dc869e49b722973d83c3c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\compat.js": "0e948b101771cc0e7b753e54b3f5b486929d3db9bd4c09d98fe4ce86271bcf7b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\deep-partial.js": "0abffcc9838e04dc6f091229c1d522fbfd43aab9563316b52d3eb8ff2bacf26d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\errors.js": "d32f7c1ef8e2c70072f6f0ec8ba7081bbc331353cc3a7cb4429e5ece91409543",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\external.js": "c6b584ae70ba4e7132b2cd78c23ea4ecedc9828abf999edee312372e1fb453d6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\from-json-schema.js": "31dc999a26cb6928f5e99ea564d648567e85cf9aa47565198fb6186dbd6c070e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\in-out.js": "34370913842ff02d14a9796b11c5ec2af160bdb35a7148edc286e9a9c6fb5c17",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\index.js": "978a923075be24db9051635ccd2c21ade18d7a6b5ce0fe6e0029660072073398",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\iso.js": "deaa026b7c5302e59719f401248e7866691d8d8a892884dd2b6868b1cb7252d8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\parse.js": "11941573401bbef138842c7a523dff554873343fccbf0e8b0a144259d2d703f1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\classic\\schemas.js": "2bf4a631a18f734a9a7ab7fc11bcf919214774d2235a312dcec0dd53d0324c32",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\api.js": "03ae6016abc9585e3f3481d6b8d775a95ae4ee65badbde73ca1ed953ff14c0e7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\checks.js": "bc42543274218aa7ef72192b3218d2a4a399e53df8de240a04d9ff275096f563",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\compile.js": "53fcf24821f50ecf42492ab7101abe8a50ead8286a53567d71648fe5ca346b99",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\core.js": "c7ce485c97263e42568d16b11bb4a90133221c7e807498a9273d70f41ba16ef6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\doc.js": "be4c1b1a1ad247cc70f360a572060edd7e0cea24252c3a319f33d247899c5643",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\errors.js": "a0c95ef2f7085b5bc2931f7b566f524b26a0360c8df741e3f87f923745cf9792",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\index.js": "2a0e452323aa5b75b7d7de4879289e2579b9dd2d6af291c0416ba6806ca2199d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\json-schema-generator.js": "beaeab6faa654e99e443b8a9f5d8a4adc08cd8226f92a0cd32477a58ecfa1807",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\json-schema-processors.js": "b6d2aee72212c076b9cde38da6333591c76a24eb049a4ee4e7bd2b7825d8b817",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\json-schema.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\memoizer.js": "18a3188c51229d9189a5408b0b7fbc3e121b55c2b4c3c406d79cb9b77e7ad964",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\parse.js": "fb05b91ec260f3f484f7c00a177b6126ceb8fd1b09dc90b1200afdffd4d98efd",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\regexes.js": "24fc98f6fc9175e50ff29d28b040e3b4ac5650de19914d45ee27b853d367ecc6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\registries.js": "f04d4b2c0bc5b4ac2d6610ea34edf2e5260eade18f20976b79916dcdbeb9fa4d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\schemas.js": "0ee56e8afbae28eeb1060a162ad7e56f0675ee6fb83f0ae56bea2e088f6cdbc0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\to-json-schema.js": "85b883eb8f05e9f060c71a39fce7df9345b566af29d5bc9c8fa477fe616a051d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\util.js": "bb08133b11b478c8e715038fff26ebea204d7fd5443fba31fe138b142d202efb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\versions.js": "28439030e50c35b90e1f88726297a346f5285e32e24da7ea4ce15618661d9ac1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\core\\visit.js": "a804062900869e09ea0b975cfa569fd3c70dc33bad7fc30b63872d451cae29f7",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\index.js": "5ba6cdbd3839d2a9df5c6d91d2121ef680f3d22fd60ee9d2c0b4611b7cb49a65",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ar.js": "eec4016c2b3063ae929617d90ec609e4c425e60c97a954d3a24de0f457b6ec97",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\az.js": "5bd03646b9d18b73e71356cd28937e4e6413b806bb23e14689cc88f6f65ff3a6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\be.js": "f969afea5d9800a71958a621658943b85a2576a2bfefdd5dea70afc4924d4af4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\bg.js": "96741333a790320e05aef7286b5b709a4a7c48cfffc50fc5e6acff5b505275e9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\bn.js": "6d8227b52a6864465b7c52a9ef7e09d261d904ec8a619932e15dd9f9f826e8dd",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ca.js": "67f6f38b59a6e3ee81cc5155480465331dd9a142b2471a495503a81dafba0684",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ckb.js": "bdb9ef0cfda4009f8892585a1780fff863cd409931d6f89394c271042c131137",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\cs.js": "4ffa0e484ad1842a2c0e5c7f2dfe9160155ff5be4b95ab6e524d3a30a2210488",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\da.js": "29addcd60e88422bed9ed78c6c864220a15c06b31fdb4ab7ad4f87be4098e6ae",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\de.js": "f344eb96ba18d9db907f3f9c95897ce2590ab0cde1553c023daffbb1cb5ef6f4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\el.js": "fdea833aa0a8c381d26216db1521dd7fbc4dccb6d3aa50f9a585ffb975df91eb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\en.js": "d5930e10d137b048b37823e168e4177947e1f696ada8419c71bb0d32da4333c0",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\eo.js": "97797bd22319ecc3f2044da6c305f1114b851803697029ffce2b66644757da3a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\es.js": "12e762b921b1e3fdb8e265d2b554de81ce9706ceb23a81527f48ae2dddf355db",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\fa.js": "60e7eeff4c000c85f8420168374344305d3c2110a5f91a2fb672b2a2381eeddf",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\fi.js": "1e72af4193e564cd37dce4a850dc18bc1bcd6ca280f29e9f5f8c6bbab6a2cad9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\fr-CA.js": "a2ca0451ff943766bb6a88b392b25447462a1d3ed75c1adda5ddb0bc474bcd42",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\fr.js": "477345d6401d0e4f07794b1a2cff8b78953723f1fc8cfaeb6b660c19be47125a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\gu.js": "b1921ac6b4158e6360a8da6099df8bbf2d7bce7c1cf381d5a5e47aa0c74874d2",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\he.js": "1cfff31fac19616d900d1f3febd9690ea87711e13b5be299326ebfd3f33aad4d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\hi.js": "c31e466c2a31dc10ba6a288e1aebf429a6e9566a26918d0240aae058693f6329",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\hr.js": "ff2bebef0761f2d6095103d58484e3b95551bc51d56770db8f161b8e0e0ec941",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\hu.js": "9816c21ee0b3be9d973f9e033e9587a608f2d35dd1b984d415b88e03242b0189",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\hy.js": "daf6d0c590d9b061759598ba9f7f97041e2874c7a58da2c64b86f152840d68fa",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\id.js": "e5c23bb0b6f696fa936bafd7969e64738504cf7a5be3ec04b24ae899d4912b58",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\index.js": "7ea85250d1e7bd9459cda61f38c78757a410d561a5421bb3f08019bba79c9849",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\is.js": "1cce1285bbf55c8a76303fea0be0fb6d39fbd0ece833137ea23a22f406ac1ae1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\it.js": "096b497df6c5fe7de4422482b7733e764e4b344e8d7f768a7289556687acdb82",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ja.js": "2a6bbbd6dbd573687b22f35873a13cdf730c07423b4ab114e5a8b12d8777146d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ka.js": "baf3204123cf4246df654fd1948b6c8da6917e7a06e470aeeaf7c1eaa7003628",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\kh.js": "78c3d1991041bb8c8fc0f7c5d745aae422d4c2e4e8f30bae44f3fef4765900a8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\km.js": "e61079f14070dfa9c7b2047eb79f5bea6d4e845f192756d103c121bbd63ee18a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\kn.js": "884b1b68a1ca02fe9a774b8de9cbfa3486892eea36192699120f57b31f0a1f42",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ko.js": "11fcef61a2f23e010bf0f569d71be0d49524afc97f3072cc03fdc6fe3ea2f14d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\lt.js": "d2e67a35a3c6e7241a9eb9c5851e4b5b651ac8b23278854862e6055829946c48",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\mk.js": "64ddd914c432ba5690d0686bff6603651ce886a891f84823d7dc766c9c980cd1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ms.js": "94faf0d306ffa2a4f95e57f3e53060d27220a639b9cb529f00d1d01b6270f045",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ne.js": "6da69989b702ae15baa27b799b6b2b32fd011ba3980a190dd0eccfc9233083d6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\nl.js": "296ced8be508c5f9e82b562049d2974882029bcd5b2ab4ade14401b33ec99909",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\nn.js": "bae9756817629db30841eb54a27ed9b3c71c2a4208314d8d070be624bd2e9359",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\no.js": "f358e5586940350ee25a05db184565d23eb1c66903e182ebec812172f31cb55a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ota.js": "66ed8c3ce00b2e9971ed5a17f002937405d8cdfeb399ebe012db9d2317f42146",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\pl.js": "b7f82cf9f747785beeec05cd31d3d7493c52bd3647598924141568f148c07222",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ps.js": "1c15b81fcce0cdc59dbcca18df5c4ecf4e176fc3fb7668207b9ba54df43cce46",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\pt-BR.js": "abc52db767b9dd938954776728ea7480cdcab569a5a17664f60e5a2c1d63e60b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\pt.js": "93a820f60d571607bf34b69198f5b24617475584c0b22c0f8d160fcdef096a46",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ro.js": "54751d2866171c9c7ce1a72868dec09efa54d1b2b67401767594c5b360aca38a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ru.js": "40a019b53bd1684fd4b750db87021520dd5d710f714010c0a594e5bcf5787478",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\sk.js": "ae7c49242e70149434c9051dd00209afbd517d98ba54c13692371a5340b616da",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\sl.js": "490ca48f8aae3aed660758b32856d49a9fc5c7e255dad220e75abaef8c35140b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\sv.js": "448f36996bb0d159489b34ad7d86df03e520a13e43b1c98ea2fb18d7ed4a3c95",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ta.js": "8b6e1bc033fdaefb1acfc7edf88c9f53c3a50cc892066effdab306103e994d42",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\tg.js": "9a5c9a3b18b8ccded28d66033575b22d823df17a7afa8bb9a733f31fe071462f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\th.js": "913cc4962ddf5cb54ed694d04b7008493ef401d3333b26426b32f4890712574e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\tk.js": "445abfed18c5a9d79143b02c9cf9c171b41fb5dff8ffc2cb59b7aef7203e5a7f",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\tr.js": "bca07607a27f518f19877dd9c2235fada9c73eb56896f0f6e274781fab71d64e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ua.js": "9391169ffbc72f777a83230b6ffcc3f4cf46ab5945ec540de9ef4609dca1f4cc",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\uk.js": "1e59ba41296aeb5b6142a6e5ed84712931e33e54ab0b9ae5d83faf436fc3d968",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\ur.js": "d37ed2c93408e0a6b6e1cd290117a6f0e9d7b2c83509cd34b502e1dd94899c87",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\uz.js": "2cbe07635b03064ffad0bfcc98d2d570f3264b9cd3e22bbd5c160cd0343f7872",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\vi.js": "15939adaf263e0869c602d4b34c206178a235b8bec11c8207ccd3fa50de3a141",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\yo.js": "88b33f6527c1a2faaf159568330cf727c448dc468eac72142a6fb24f8714ac1e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\zh-CN.js": "8fc02f2bd4d92f46b24b8d82da0ee95c962fc80c14dd7dd469500e14de08d320",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\zod\\v4\\locales\\zh-TW.js": "01d9b119e318d8b9f1a8fa720d06424457429425a61d0730984b750e6a5edf7d"
+  },
+  "MCP_replay": {
+    "Auth": 0,
+    "DEV_requests": 0,
+    "actual_network_calls": 0,
+    "arbitrary_status_request_id_cause_discarded": true,
+    "cases": [
+      {
+        "original_status": 400,
+        "retained": {
+          "message": "Failed to check user auth status",
+          "name": "Error"
+        },
+        "synthetic_status": 400
+      },
+      {
+        "original_status": 401,
+        "retained": {
+          "message": "Unauthorized. Please provide a valid access token to the MCP server via the --access-token flag or SUPABASE_ACCESS_TOKEN.",
+          "name": "Error"
+        },
+        "synthetic_status": 401
+      },
+      {
+        "original_status": 403,
+        "retained": {
+          "message": "Failed to check user auth status",
+          "name": "Error"
+        },
+        "synthetic_status": 403
+      },
+      {
+        "original_status": 429,
+        "retained": {
+          "message": "Failed to check user auth status",
+          "name": "Error"
+        },
+        "synthetic_status": 429
+      },
+      {
+        "original_status": 500,
+        "retained": {
+          "message": "Failed to check user auth status",
+          "name": "Error"
+        },
+        "synthetic_status": 500
+      },
+      {
+        "original_status": 503,
+        "retained": {
+          "message": "Failed to check user auth status",
+          "name": "Error"
+        },
+        "synthetic_status": 503
+      }
+    ],
+    "exact_remote_root_cause_proven": false,
+    "fake_fetch_calls": 8,
+    "fake_requests": [
+      {
+        "method": "GET",
+        "path": "/v1/projects/offlineproject00000000",
+        "synthetic_origin": true
+      },
+      {
+        "method": "GET",
+        "path": "/v1/projects/offlineproject00000000",
+        "synthetic_origin": true
+      },
+      {
+        "method": "GET",
+        "path": "/v1/projects/offlineproject00000000",
+        "synthetic_origin": true
+      },
+      {
+        "method": "GET",
+        "path": "/v1/projects/offlineproject00000000",
+        "synthetic_origin": true
+      },
+      {
+        "method": "GET",
+        "path": "/v1/projects/offlineproject00000000",
+        "synthetic_origin": true
+      },
+      {
+        "method": "GET",
+        "path": "/v1/projects/offlineproject00000000",
+        "synthetic_origin": true
+      },
+      {
+        "method": "GET",
+        "path": "/v1/projects/offlineproject00000000",
+        "synthetic_origin": true
+      },
+      {
+        "method": "GET",
+        "path": "/v1/projects/offlineproject00000000",
+        "synthetic_origin": true
+      }
+    ],
+    "identical_403_500_retained_error": true,
+    "kind": "ACTUAL_PINNED_API_CLIENT_FAKE_FETCH_AND_EXTRACTED_SERIALIZER",
+    "mutation_allowed": false,
+    "network_guard_self_test_blocked": 1,
+    "real_key_input": false,
+    "success_control": true,
+    "tests_passed": 10,
+    "transport_control": {
+      "message": "fetch failed",
+      "name": "TypeError"
+    }
+  },
+  "MCP_source_anchors": {
+    "../src/management-api/index.ts": {
+      "anchors": {
+        "GET('/v1/projects/{ref}'": null,
+        "async getProject(": null,
+        "execute: async ({ id })": null,
+        "function assertSuccess": 47,
+        "throw Object.assign(new Error(errorContent.message)": 77
+      },
+      "map_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-437OMWI7.js.map",
+      "map_sha256": "277fadc9de04d4ba2d406f8e39bb1542727f1134736cf94b51fcc5183b7ce874",
+      "source_content_sha256": "2ed3d29d150b210709432a9a158c32767e2ac808f625f49ff804a9b4dcaf1320"
+    },
+    "../src/platform/api-platform.ts": {
+      "anchors": {
+        "GET('/v1/projects/{ref}'": 148,
+        "async getProject(": 147,
+        "execute: async ({ id })": null,
+        "function assertSuccess": null,
+        "throw Object.assign(new Error(errorContent.message)": null
+      },
+      "map_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-437OMWI7.js.map",
+      "map_sha256": "277fadc9de04d4ba2d406f8e39bb1542727f1134736cf94b51fcc5183b7ce874",
+      "source_content_sha256": "f690296d411c30ec0db701038f370300384b8205f0a093822e851c4669940ceb"
+    },
+    "../src/tools/account-tools.ts": {
+      "anchors": {
+        "GET('/v1/projects/{ref}'": null,
+        "async getProject(": null,
+        "execute: async ({ id })": 284,
+        "function assertSuccess": null,
+        "throw Object.assign(new Error(errorContent.message)": null
+      },
+      "map_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-server-supabase\\dist\\chunk-ZH2Y2BRY.js.map",
+      "map_sha256": "18806beb8ff1d20e68e9a618a62712f66409de350ea75fdb257c1be18d7786eb",
+      "source_content_sha256": "216b473e1eddecc54a7a399946318506609f0e3f928b1b7e9a340ca683a68918"
+    },
+    "mcp-utils-runtime": {
+      "compiled_key_whitelist_confirmed": true,
+      "compiled_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-utils\\dist\\index.js",
+      "compiled_sha256": "5e8dd08dbe5bc0b1c7ff79371800f3030c2260732156c30a472c4c442639eac3",
+      "historical_pins_not_modified": true,
+      "package_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-utils\\package.json",
+      "package_sha256": "84c83b06761f38d0bcecf33b63e13aa5f8e6be2855b724d15222113b4a3df272",
+      "version": "0.11.1"
+    },
+    "mcp-utils/server.ts": {
+      "anchors": {
+        "const errorProps = ['name', 'message']": 739,
+        "function enumerateError(": 728,
+        "text: JSON.stringify({ error: enumerateError(error) })": 546
+      },
+      "map_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\connections\\supabase-noura-dev\\node_modules\\@supabase\\mcp-utils\\dist\\index.js.map",
+      "map_sha256": "ef24594965eb336671a7af2f6f3485244c11b5442d705901199319c3bb5552b0",
+      "source_content_sha256": "6e205a60ab158e34d1262f9cf2d9733c54f5d2995a4b17f10179a25d274b2a6b"
+    }
+  },
+  "SQL_apply": 0,
+  "Storage_create": 0,
+  "clock_TTL_change": false,
+  "credential_input_or_vault_read": false,
+  "date": "2026-12-09",
+  "evidence_root": "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-d1-bucket-mcp-offline-v01",
+  "facts": {
+    "Auth": 0,
+    "DEV_requests": 0,
+    "MCP_retained_message_facts": {
+      "HTTP_status_known": false,
+      "app_Auth_operation": false,
+      "expired_token_proven": false,
+      "key_invalid_proven": false,
+      "kind": "CLOSED_MCP_DIAGNOSIS_ONLY",
+      "live_allowed": false,
+      "network_loss_proven": false,
+      "project_management_delivery_proven": false,
+      "reauth_allowed": false,
+      "retry_allowed": false,
+      "safe_code": "MCP_AUTH_STATUS_CHECK_FAILED"
+    },
+    "SQL": 0,
+    "Storage_create": 0,
+    "bridge_recorded_rejection": {
+      "DEV_requests": 0,
+      "accepted_envelope_file_exists": true,
+      "code": "OUTCOME_UNAVAILABLE",
+      "durable_worker_outcome_exists": true,
+      "evaluation": "TRANSPORT_REJECTED",
+      "exception_class": "ChannelRejected",
+      "fake_RPC_calls": 1,
+      "phase": "OUTCOME",
+      "real_AUTH_or_binding_proof": false,
+      "rejection_calls": 3,
+      "request_reservations": 1
+    },
+    "broker_recorded_rejection": {
+      "DEV_requests": 0,
+      "accepted_envelope_file_exists": true,
+      "code": null,
+      "durable_worker_outcome_exists": true,
+      "evaluation": "TRANSPORT_REJECTED",
+      "exception_class": "Stop",
+      "fake_RPC_calls": 0,
+      "phase": null,
+      "real_AUTH_or_binding_proof": false,
+      "rejection_calls": 2,
+      "request_reservations": 0
+    },
+    "candidate_body_replay": {
+      "Auth": 0,
+      "DEV_requests": 0,
+      "all_error_body_reads": [
+        0,
+        0,
+        0
+      ],
+      "all_error_header_reads": [
+        0,
+        0,
+        0
+      ],
+      "distinct_candidate_bodies": 3,
+      "identical_retained_observation": true,
+      "kind": "SYNTHETIC_RECORDER_REPLAY_NOT_DEV_PROOF",
+      "mutation_allowed": false,
+      "replays": {
+        "bad_request": {
+          "DEV_requests": 0,
+          "body_reads": 0,
+          "closed": true,
+          "header_reads": 0,
+          "result": {
+            "diagnostic": {
+              "accepted": false,
+              "body_bytes": null,
+              "close_code": "CLOSED",
+              "code": "HTTP_STATUS_UNEXPECTED",
+              "connection_established": true,
+              "content_type": "UNKNOWN",
+              "field": "NONE",
+              "kind": "D1_HTTPS_DIAGNOSTIC_V03",
+              "live_allowed": false,
+              "mutation_permitted": false,
+              "phase": "STATUS",
+              "raw_retained": false,
+              "request_completed_locally": true,
+              "request_intent": true,
+              "response_received": true,
+              "retry_allowed": false,
+              "runtime_gate": false,
+              "slot": "BUCKET_PRE",
+              "slot_consumed": true,
+              "source": "SIMULATED",
+              "status": 400
+            },
+            "summary": null
+          },
+          "synthetic_requests": 1
+        },
+        "invalid_jwt": {
+          "DEV_requests": 0,
+          "body_reads": 0,
+          "closed": true,
+          "header_reads": 0,
+          "result": {
+            "diagnostic": {
+              "accepted": false,
+              "body_bytes": null,
+              "close_code": "CLOSED",
+              "code": "HTTP_STATUS_UNEXPECTED",
+              "connection_established": true,
+              "content_type": "UNKNOWN",
+              "field": "NONE",
+              "kind": "D1_HTTPS_DIAGNOSTIC_V03",
+              "live_allowed": false,
+              "mutation_permitted": false,
+              "phase": "STATUS",
+              "raw_retained": false,
+              "request_completed_locally": true,
+              "request_intent": true,
+              "response_received": true,
+              "retry_allowed": false,
+              "runtime_gate": false,
+              "slot": "BUCKET_PRE",
+              "slot_consumed": true,
+              "source": "SIMULATED",
+              "status": 400
+            },
+            "summary": null
+          },
+          "synthetic_requests": 1
+        },
+        "legacy_missing": {
+          "DEV_requests": 0,
+          "body_reads": 0,
+          "closed": true,
+          "header_reads": 0,
+          "result": {
+            "diagnostic": {
+              "accepted": false,
+              "body_bytes": null,
+              "close_code": "CLOSED",
+              "code": "HTTP_STATUS_UNEXPECTED",
+              "connection_established": true,
+              "content_type": "UNKNOWN",
+              "field": "NONE",
+              "kind": "D1_HTTPS_DIAGNOSTIC_V03",
+              "live_allowed": false,
+              "mutation_permitted": false,
+              "phase": "STATUS",
+              "raw_retained": false,
+              "request_completed_locally": true,
+              "request_intent": true,
+              "response_received": true,
+              "retry_allowed": false,
+              "runtime_gate": false,
+              "slot": "BUCKET_PRE",
+              "slot_consumed": true,
+              "source": "SIMULATED",
+              "status": 400
+            },
+            "summary": null
+          },
+          "synthetic_requests": 1
+        }
+      }
+    },
+    "closed_bucket_facts": {
+      "BUCKET_POST": {
+        "HTTP_status": 400,
+        "body_available_in_retained_evidence": false,
+        "bucket_absence_proven_by_HTTP_status_only": false,
+        "connection_missing_explains_this_response": false,
+        "content_type_was_observed": false,
+        "evaluation": "TRANSPORT_REJECTED",
+        "key_invalid_proven": false,
+        "kind": "CLOSED_BUCKET_DIAGNOSIS_ONLY",
+        "live_allowed": false,
+        "missing_outcome_label_supported": false,
+        "mutation_allowed": false,
+        "outcome_present": true,
+        "response_observed": true,
+        "retry_allowed": false,
+        "root_cause": "UNDETERMINED_WITHOUT_ERROR_BODY"
+      },
+      "BUCKET_PRE": {
+        "HTTP_status": 400,
+        "body_available_in_retained_evidence": false,
+        "bucket_absence_proven_by_HTTP_status_only": false,
+        "connection_missing_explains_this_response": false,
+        "content_type_was_observed": false,
+        "evaluation": "TRANSPORT_REJECTED",
+        "key_invalid_proven": false,
+        "kind": "CLOSED_BUCKET_DIAGNOSIS_ONLY",
+        "live_allowed": false,
+        "missing_outcome_label_supported": false,
+        "mutation_allowed": false,
+        "outcome_present": true,
+        "response_observed": true,
+        "retry_allowed": false,
+        "root_cause": "UNDETERMINED_WITHOUT_ERROR_BODY"
+      }
+    },
+    "fixture_object": 0,
+    "gate": false,
+    "hypothesis_correction": "Initial test expected FileExistsError from duplicate evaluation. Actual frozen _evaluation is idempotent; it preserves TRANSPORT_REJECTED and Broker raises policy Stop. Generic bridge mapping, not duplicate write, produces OUTCOME_UNAVAILABLE. Initial failing assertion log kept.",
+    "kind": "OFFLINE_OBSERVATIONS_NOT_A_NEW_AUTHORIZATION"
+  },
+  "fixture_objects": 0,
+  "kind": "NOURA_M3_BUCKET_MCP_OFFLINE_DIAGNOSIS_V01",
+  "live_result_reinterpreted_as_PASS": false,
+  "next_live_start_approved": false,
+  "preservation": {
+    "external": 500,
+    "historical_refs": 7,
+    "original_runtime": 341,
+    "source": 934
+  },
+  "proposed_runtime_fixes_implemented": false,
+  "public_sources": {
+    "changelog_reviewed": "https://supabase.com/changelog.md",
+    "dependency_upgrades": false,
+    "not_proof_of_deployed_Storage_version": true,
+    "public_sources_not_DEV_calls": true,
+    "references": [
+      {
+        "finding": "REST renderable errors can use HTTP400 while retaining semantic statusCode in the JSON body; provider-version/options dependent.",
+        "lines": "65-79",
+        "observed_date": "2026-12-09",
+        "url": "https://raw.githubusercontent.com/supabase/storage/master/src/http/error-handler.ts"
+      },
+      {
+        "finding": "GET bucket route uses findBucket; an inaccessible or absent bucket is not distinguished by raw status alone.",
+        "lines": "25-42",
+        "observed_date": "2026-12-09",
+        "url": "https://raw.githubusercontent.com/supabase/storage/master/src/http/routes/bucket/getBucket.ts"
+      },
+      {
+        "finding": "Error body includes semantic code; NoSuchBucket is documented404, InvalidRequest400, InvalidJWT401.",
+        "observed_date": "2026-12-09",
+        "url": "https://supabase.com/docs/guides/storage/debugging/error-codes"
+      },
+      {
+        "finding": "Publishable/secret keys are sent on apikey, not treated as JWT Bearer. Existing wire uses apikey for Storage; no header rewrite justified.",
+        "observed_date": "2026-12-09",
+        "url": "https://supabase.com/docs/guides/getting-started/api-keys"
+      }
+    ]
+  },
+  "real_Auth": 0,
+  "review_independent": false,
+  "status": "DIAGNOSIS_COMPLETE_WITH_REMOTE_CAUSES_UNRESOLVED_AND_FULL_SUITE_LIMIT",
+  "tests": {
+    "Node_checks": {
+      "failed": 0,
+      "passed": 10
+    },
+    "Python": {
+      "failed": 0,
+      "log": "python-tests-confirmed.log",
+      "passed": 10
+    },
+    "Web": {
+      "exit": 0,
+      "known_font_warning": true
+    },
+    "analyze": {
+      "exit": 0,
+      "issues": 0
+    },
+    "format": {
+      "changed": 0,
+      "exit": 0,
+      "files": 290
+    },
+    "full_Flutter": {
+      "cause_proven": false,
+      "exit": 1,
+      "failed": 1,
+      "failing_file": "test/features/progress/progress_context_diagnostics_test.dart",
+      "line": 144,
+      "passed": 1404,
+      "pinned_timeout_ms": 200,
+      "skipped": 25
+    },
+    "isolated_context_file": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 31
+    }
+  },
+  "timezone": "Asia/Saigon",
+  "token_elevation": 0
+}

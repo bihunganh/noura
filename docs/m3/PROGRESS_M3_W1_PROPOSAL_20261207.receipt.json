@@ -1,0 +1,166 @@
+{
+  "status": "CONCRETE_W1_MANIFEST_PREPARED_FOR_OWNER_APPROVAL_NOT_RUN",
+  "date": "2026-12-07",
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "branch": "feat/ai-workflow-v2",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "proposed_run_id": "80347497-532d-49e0-990d-f627a16c1424",
+  "manifest_sha256": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+  "proposal_sha256": "8241847105e4828bbff3c87148d3896b8d37f5f20d7d23e608c42319b7450fb5",
+  "owner_execution_approved": false,
+  "live_permitted": false,
+  "Auth_start_approved": false,
+  "runner_implemented": false,
+  "proposed_footprint": {
+    "successful_mutations_A_B": [
+      10,
+      3
+    ],
+    "preview_rows_A_B": [
+      11,
+      3
+    ],
+    "receipt_rows_A_B": [
+      10,
+      3
+    ],
+    "final_counts": {
+      "A": {
+        "account_preferences": 1,
+        "goal_phases": 2,
+        "daily_metrics": 1,
+        "photos": 0,
+        "previews": 11,
+        "mutation_receipts": 10
+      },
+      "B": {
+        "account_preferences": 1,
+        "goal_phases": 0,
+        "daily_metrics": 1,
+        "photos": 0,
+        "previews": 3,
+        "mutation_receipts": 3
+      }
+    },
+    "UTC_preferences_and_tombstones_ledgers_remain": true,
+    "request_count": 73,
+    "Auth_cap": 6,
+    "RPC_cap": 67,
+    "commands": 18,
+    "cases": 18
+  },
+  "validation": {
+    "status": "PASS_PREPARATION_ONLY_NOT_LIVE_W1",
+    "baseline_files": 724,
+    "changed_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/PLAN.md",
+      "docs/STATUS.md"
+    ],
+    "added_before_receipt": [
+      "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+      "docs/m3/PROGRESS_M3_W1_PROPOSAL_20261207.txt"
+    ],
+    "all_other_baseline_files_unchanged": 720,
+    "source_pins_matched": 38,
+    "json_diff_index": "PASS",
+    "original_R0_ledger": "UNCHANGED_7PASS_21NOTRUN",
+    "manifest_sha256": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+    "model": {
+      "status": "PASS_OFFLINE_MANIFEST_COHERENCE_NOT_LIVE_W1",
+      "command_envelopes": 18,
+      "RPC_nonces": 67,
+      "requests": 73,
+      "Auth": 6,
+      "RPC": 67,
+      "per_action": {
+        "preview": 20,
+        "execute": 15,
+        "lookup": 15,
+        "context": 6,
+        "snapshot": 11
+      },
+      "preview_rows_model": 14,
+      "receipt_rows_model": 13,
+      "final_counts_model": {
+        "A": {
+          "account_preferences": 1,
+          "goal_phases": 2,
+          "daily_metrics": 1,
+          "photos": 0,
+          "previews": 11,
+          "mutation_receipts": 10
+        },
+        "B": {
+          "account_preferences": 1,
+          "goal_phases": 0,
+          "daily_metrics": 1,
+          "photos": 0,
+          "previews": 3,
+          "mutation_receipts": 3
+        }
+      },
+      "cases": 18,
+      "source_pins_matched": 38,
+      "model_clock_seconds": 375,
+      "production_execution_or_DB_writes": false,
+      "note": "Independent Python state/count model + actual Dart parser; not actual SQL/Auth/runtime-harness proof"
+    },
+    "dart_parser": {
+      "status": "PASS_OFFLINE_DART_PROTOCOL_ONLY",
+      "commands": 18,
+      "targets": 14,
+      "network_requests": 0,
+      "auth_requests": 0,
+      "fixture_writes": 0
+    },
+    "no_W1_runtime_claim_or_live_entry": true,
+    "flutter_gate": false,
+    "preparation_DB_access": "Read-only metadata/pure UTC calendar only",
+    "real_auth_requests": 0,
+    "fixture_writes": 0,
+    "storage_operations": 0
+  },
+  "preparation_raw_metadata_sha256": {
+    "project-result.json": "6ab14d9c150d6bfdb78a369d48947ed26339711d8e62c1de2205f8187c809e19",
+    "sql-result.json": "5873e29788cc7a308b9ec05b8b9b8fdc5717089322dc9f56a1d404f414fadeb0",
+    "date-result.json": "d43bdb806d98e09248d770964bfddbd443e83aea2377914a78c4d764102cf676",
+    "prepared-metadata.json": "ae6fbce16610228cfbadc2b3773e4f0846ecd26a6b6fe18bc9c02e3e3afef796"
+  },
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606",
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606\\manifest-validation-final.log": "9d97d3a58b58a26b3d45919dd12773385712eab50d2ed17fb3b89e9cd814ca22",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606\\manifest-validation-final.json": "e382d1797143f5d2126c8fa35969593dbd5a4cce5c3b7d2ff16b81717f916a61",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606\\dart-protocol-final.log": "475b99b0613cb623eca8a301690d97bb52b25ad39878ca631c1e8c6c4d240f1d",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606\\validate_manifest.py": "1bd87c86b44daa3fcb5df055fd1429ee078b5f316520ad3dc4220aca084519d1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606\\validate_protocol.dart": "4ffc6a6d543b2a7452f0f51077c23471d21ee4315451839347897b1817801eca",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606\\final-audit.json": "27ba803942e5a03d53edce28fc7b18a1c96fcc0c88581cef4ca5799a671c01a4",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606\\source-before.json": "92e1bd284867ba9054dd02f79da53c39a9738e1af5d7ebc0c5d6521cb4cdd1ba",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606\\r0-reference.json": "2b0f6281e70d4a337a1acb7e782bc4e3248a854530cf01663d4a9f645997b72f"
+  },
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "a01a94ced03666c3c423293d4956c2cc63c0b3245b304855e89250fc2b9b2fd6",
+    "docs/DECISIONS.md": "ffd088707b2e7a81c73494551de63642ecee04a92e6d4e5eb38f3266f2b2b98c",
+    "docs/PLAN.md": "b5948cba33f869dfa89bc5a3cbd9ff5ffef6e6a3c148804c04226dac4f0837f1",
+    "docs/STATUS.md": "8c36e0ec8f84b1d9f24b6c579a36b4f8e247462c9392879b0f9a203907fe582a",
+    "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+    "docs/m3/PROGRESS_M3_W1_PROPOSAL_20261207.txt": "8241847105e4828bbff3c87148d3896b8d37f5f20d7d23e608c42319b7450fb5"
+  },
+  "receipt_self_excluded": true,
+  "M3": "PARTIAL",
+  "W1": "NOT_RUN",
+  "current_case_ledger": {
+    "PASS": 7,
+    "NOT_RUN": 21
+  },
+  "known_limits": [
+    "No live W1/SQL/runtime harness execution",
+    "No actual credentials or fixture/Storage write",
+    "Future source-pinned reviewed raw HTTP runner required, no Flutter SDK gate bypass",
+    "Approval must cover UTC preferences/tombstone/ledger retention and partial-run reconciliation",
+    "No full Flutter test/build rerun: no runtime source changed; actual pure Dart parser validated manifest",
+    "Source date/calendar metadata is preparation evidence only and must be refreshed at actual start"
+  ],
+  "review": "Author self-review only"
+}

@@ -1,0 +1,461 @@
+{
+  "kind": "NOURA_D1_CANONICAL_CATALOG_BLUEPRINT_V2",
+  "deny_catalog": [
+    {
+      "name": "noura_media_bucket_deny_v01",
+      "check": "(id IS DISTINCT FROM 'progress-private'::text)",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "buckets",
+      "using": "(id IS DISTINCT FROM 'progress-private'::text)",
+      "command": "*",
+      "permissive": false
+    },
+    {
+      "name": "noura_media_objects_deny_v01",
+      "check": "(bucket_id IS DISTINCT FROM 'progress-private'::text)",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "objects",
+      "using": "(bucket_id IS DISTINCT FROM 'progress-private'::text)",
+      "command": "*",
+      "permissive": false
+    }
+  ],
+  "media_catalog": {
+    "schemas": [
+      {
+        "acl": "{postgres=UC/postgres,service_role=U/postgres}",
+        "name": "noura_media_api",
+        "owner": "postgres"
+      },
+      {
+        "acl": "{postgres=UC/postgres,service_role=U/postgres}",
+        "name": "noura_media_private",
+        "owner": "postgres"
+      }
+    ],
+    "functions": [
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "args": "p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_version integer, p_grant uuid, p_proof_sha256 text, p_request_nonce uuid",
+        "name": "authorize_progress_media_read_v01",
+        "owner": "postgres",
+        "schema": "noura_media_api",
+        "definition": "CREATE OR REPLACE FUNCTION noura_media_api.authorize_progress_media_read_v01(p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_version integer, p_grant uuid, p_proof_sha256 text, p_request_nonce uuid)\n RETURNS jsonb\n LANGUAGE sql\n SET search_path TO ''\nAS $function$ SELECT noura_media_private.authorize_read(p_owner,p_session,p_jwt_exp,p_photo,p_version,p_grant,p_proof_sha256,p_request_nonce);$function$\n"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "args": "p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_version integer, p_grant uuid, p_proof_sha256 text, p_request_nonce uuid",
+        "name": "mint_progress_media_grant_v01",
+        "owner": "postgres",
+        "schema": "noura_media_api",
+        "definition": "CREATE OR REPLACE FUNCTION noura_media_api.mint_progress_media_grant_v01(p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_version integer, p_grant uuid, p_proof_sha256 text, p_request_nonce uuid)\n RETURNS jsonb\n LANGUAGE sql\n SET search_path TO ''\nAS $function$ SELECT noura_media_private.mint_grant(p_owner,p_session,p_jwt_exp,p_photo,p_version,p_grant,p_proof_sha256,p_request_nonce);$function$\n"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "args": "p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_expected_version integer, p_stored_bytes integer, p_width integer, p_height integer, p_sha256 text, p_normalizer_build text, p_policy text",
+        "name": "publish_progress_media_artifact_v01",
+        "owner": "postgres",
+        "schema": "noura_media_api",
+        "definition": "CREATE OR REPLACE FUNCTION noura_media_api.publish_progress_media_artifact_v01(p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_expected_version integer, p_stored_bytes integer, p_width integer, p_height integer, p_sha256 text, p_normalizer_build text, p_policy text)\n RETURNS jsonb\n LANGUAGE sql\n SET search_path TO ''\nAS $function$ SELECT noura_media_private.publish_artifact(p_owner,p_session,p_jwt_exp,p_photo,p_expected_version,p_stored_bytes,p_width,p_height,p_sha256,p_normalizer_build,p_policy);$function$\n"
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "args": "u uuid, s uuid, e bigint",
+        "name": "actor_current",
+        "owner": "postgres",
+        "schema": "noura_media_private",
+        "definition": "CREATE OR REPLACE FUNCTION noura_media_private.actor_current(u uuid, s uuid, e bigint)\n RETURNS boolean\n LANGUAGE sql\n SET search_path TO ''\nAS $function$\n SELECT u IS NOT NULL AND s IS NOT NULL AND e BETWEEN 1 AND 253402300799\n AND e>extract(epoch FROM clock_timestamp())\n AND EXISTS(SELECT 1 FROM auth.users WHERE id=u AND is_anonymous IS NOT TRUE AND deleted_at IS NULL\n   AND (banned_until IS NULL OR banned_until<=clock_timestamp()))\n AND EXISTS(SELECT 1 FROM auth.sessions WHERE id=s AND user_id=u AND (not_after IS NULL OR not_after>clock_timestamp()))\n AND EXISTS(SELECT 1 FROM public.profiles WHERE id=u AND onboarding_completed_at IS NOT NULL\n   AND char_length(regexp_replace(nickname,'^[[:space:]]+|[[:space:]]+$','','g')) BETWEEN 2 AND 24);$function$\n"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "args": "p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_version integer, p_grant uuid, p_proof_sha256 text, p_request_nonce uuid",
+        "name": "authorize_read",
+        "owner": "postgres",
+        "schema": "noura_media_private",
+        "definition": "CREATE OR REPLACE FUNCTION noura_media_private.authorize_read(p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_version integer, p_grant uuid, p_proof_sha256 text, p_request_nonce uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\n SET \"TimeZone\" TO 'UTC'\nAS $function$\nDECLARE p noura_progress_private.photos%ROWTYPE; a noura_media_private.normalized_artifacts%ROWTYPE;\n g noura_media_private.read_grants%ROWTYPE; until_at timestamptz; session_until timestamptz;\n ms bigint; ttl bigint; stamp timestamptz;\nBEGIN\n PERFORM noura_media_private.require_service();\n IF p_photo IS NULL OR p_grant IS NULL OR p_version IS NULL OR p_request_nonce IS NULL\n OR p_proof_sha256 IS NULL OR p_proof_sha256!~'^[0-9a-f]{64}$'\n OR NOT noura_media_private.lock_actor(p_owner,p_session,p_jwt_exp) THEN RETURN NULL; END IF;\n SELECT * INTO p FROM noura_progress_private.photos WHERE id=p_photo AND owner_id=p_owner FOR SHARE;\n IF NOT FOUND OR p.version<>p_version OR p.state<>'ready' THEN RETURN NULL; END IF;\n SELECT * INTO a FROM noura_media_private.normalized_artifacts WHERE photo_id=p_photo AND photo_version=p_version AND owner_id=p_owner FOR SHARE;\n IF NOT FOUND OR a.stored_bytes<>p.stored_bytes OR a.width<>p.pixel_width OR a.height<>p.pixel_height\n OR a.content_sha256<>p.content_sha256 THEN RETURN NULL; END IF;\n PERFORM 1 FROM noura_media_private.normalizer_builds WHERE build_sha256=a.normalizer_build_sha256\n   AND policy_version=a.policy_version AND enabled FOR SHARE;\n IF NOT FOUND THEN RETURN NULL; END IF;\n SELECT * INTO g FROM noura_media_private.read_grants WHERE id=p_grant FOR SHARE;\n IF NOT FOUND OR g.owner_id<>p_owner OR g.session_id<>p_session OR g.photo_id<>p_photo\n OR g.photo_version<>p_version OR g.proof_sha256<>p_proof_sha256 OR g.revoked_at IS NOT NULL THEN RETURN NULL; END IF;\n -- All waits have finished. Row locks prevent committed delete/logout/profile\n -- changes until transaction end; time predicates MUST be evaluated again here.\n IF NOT noura_media_private.actor_current(p_owner,p_session,p_jwt_exp) THEN RETURN NULL; END IF;\n SELECT not_after INTO session_until FROM auth.sessions WHERE id=p_session AND user_id=p_owner;\n stamp:=clock_timestamp();\n until_at:=least(g.expires_at,to_timestamp(p_jwt_exp::double precision),coalesce(session_until,'infinity'::timestamptz));\n ms:=floor(extract(epoch FROM (until_at-stamp))*1000)::bigint;\n ttl:=floor(extract(epoch FROM (g.expires_at-g.issued_at))*1000)::bigint;\n IF ms<=0 OR ttl<=0 OR ttl>60000 OR ms>ttl THEN RETURN NULL; END IF;\n RETURN jsonb_build_object('kind','NOURA_MEDIA_READ_AUTHORIZATION_V1','ownerId',p_owner,'sessionId',p_session,\n  'photoId',p_photo,'version',p_version,'grantId',p_grant,'requestNonce',p_request_nonce,\n  'userEligible',true,'sessionCurrent',true,'profileEligible',true,'photoState','ready',\n  'ttlMs',ttl,'remainingMs',ms,'proofSha256',g.proof_sha256,'objectKey',p.object_key,\n  'normalizationVersion',a.normalization_version,'storedBytes',a.stored_bytes,'width',a.width,'height',a.height,'contentSha256',a.content_sha256);\nEND;$function$\n"
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "args": "u uuid, s uuid, e bigint",
+        "name": "lock_actor",
+        "owner": "postgres",
+        "schema": "noura_media_private",
+        "definition": "CREATE OR REPLACE FUNCTION noura_media_private.lock_actor(u uuid, s uuid, e bigint)\n RETURNS boolean\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nBEGIN\n IF u IS NULL OR s IS NULL OR e IS NULL OR e NOT BETWEEN 1 AND 253402300799 THEN RETURN false; END IF;\n PERFORM 1 FROM auth.users WHERE id=u FOR SHARE;\n IF NOT FOUND THEN RETURN false; END IF;\n PERFORM 1 FROM auth.sessions WHERE id=s AND user_id=u FOR SHARE;\n IF NOT FOUND THEN RETURN false; END IF;\n PERFORM 1 FROM public.profiles WHERE id=u FOR SHARE;\n RETURN FOUND AND noura_media_private.actor_current(u,s,e);\nEND;$function$\n"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "args": "p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_version integer, p_grant uuid, p_proof_sha256 text, p_request_nonce uuid",
+        "name": "mint_grant",
+        "owner": "postgres",
+        "schema": "noura_media_private",
+        "definition": "CREATE OR REPLACE FUNCTION noura_media_private.mint_grant(p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_version integer, p_grant uuid, p_proof_sha256 text, p_request_nonce uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\n SET \"TimeZone\" TO 'UTC'\nAS $function$\nDECLARE p noura_progress_private.photos%ROWTYPE; g noura_media_private.read_grants%ROWTYPE;\n stamp timestamptz; deadline timestamptz; session_until timestamptz;\nBEGIN\n PERFORM noura_media_private.require_service();\n IF p_photo IS NULL OR p_grant IS NULL OR p_version IS NULL OR p_request_nonce IS NULL\n OR p_proof_sha256 IS NULL OR p_proof_sha256!~'^[0-9a-f]{64}$'\n OR NOT noura_media_private.lock_actor(p_owner,p_session,p_jwt_exp) THEN RETURN NULL; END IF;\n SELECT * INTO p FROM noura_progress_private.photos WHERE id=p_photo AND owner_id=p_owner FOR SHARE;\n IF NOT FOUND OR p.version<>p_version OR p.state<>'ready' THEN RETURN NULL; END IF;\n PERFORM 1 FROM noura_media_private.normalized_artifacts a JOIN noura_media_private.normalizer_builds b\n ON b.build_sha256=a.normalizer_build_sha256 AND b.enabled AND b.policy_version=a.policy_version\n WHERE a.owner_id=p_owner AND a.photo_id=p_photo AND a.photo_version=p_version\n AND a.stored_bytes=p.stored_bytes AND a.width=p.pixel_width AND a.height=p.pixel_height AND a.content_sha256=p.content_sha256 FOR SHARE OF a,b;\n IF NOT FOUND OR NOT noura_media_private.actor_current(p_owner,p_session,p_jwt_exp) THEN RETURN NULL; END IF;\n SELECT not_after INTO session_until FROM auth.sessions WHERE id=p_session AND user_id=p_owner;\n stamp:=clock_timestamp();deadline:=least(stamp+interval '60 seconds',to_timestamp(p_jwt_exp::double precision),coalesce(session_until,'infinity'::timestamptz));\n IF deadline<=stamp THEN RETURN NULL; END IF;\n INSERT INTO noura_media_private.read_grants(id,owner_id,session_id,photo_id,photo_version,proof_sha256,mint_nonce,issued_at,expires_at)\n VALUES(p_grant,p_owner,p_session,p_photo,p_version,p_proof_sha256,p_request_nonce,stamp,deadline)\n ON CONFLICT(id) DO NOTHING;\n IF NOT noura_media_private.actor_current(p_owner,p_session,p_jwt_exp) THEN\n  RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='Private media unavailable';\n END IF;\n SELECT * INTO g FROM noura_media_private.read_grants WHERE id=p_grant FOR SHARE;\n IF g.owner_id<>p_owner OR g.session_id<>p_session OR g.photo_id<>p_photo OR g.photo_version<>p_version\n OR g.proof_sha256<>p_proof_sha256 OR g.mint_nonce<>p_request_nonce THEN RETURN NULL; END IF;\n -- Repeating identical mint IDs never extends the original deadline.\n RETURN noura_media_private.authorize_read(p_owner,p_session,p_jwt_exp,p_photo,p_version,p_grant,p_proof_sha256,p_request_nonce);\nEND;$function$\n"
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "args": "p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_expected_version integer, p_stored_bytes integer, p_width integer, p_height integer, p_sha256 text, p_normalizer_build text, p_policy text",
+        "name": "publish_artifact",
+        "owner": "postgres",
+        "schema": "noura_media_private",
+        "definition": "CREATE OR REPLACE FUNCTION noura_media_private.publish_artifact(p_owner uuid, p_session uuid, p_jwt_exp bigint, p_photo uuid, p_expected_version integer, p_stored_bytes integer, p_width integer, p_height integer, p_sha256 text, p_normalizer_build text, p_policy text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\n SET \"TimeZone\" TO 'UTC'\nAS $function$\nDECLARE p noura_progress_private.photos%ROWTYPE; a noura_media_private.normalized_artifacts%ROWTYPE;\nBEGIN\n PERFORM noura_media_private.require_service();\n IF p_photo IS NULL OR p_expected_version IS NULL OR p_expected_version NOT BETWEEN 1 AND 2147483646\n OR p_stored_bytes IS NULL OR p_stored_bytes NOT BETWEEN 4 AND 5242880\n OR p_width IS NULL OR p_width NOT BETWEEN 1 AND 2048 OR p_height IS NULL OR p_height NOT BETWEEN 1 AND 2048\n OR p_sha256 IS NULL OR p_sha256!~'^[0-9a-f]{64}$' OR p_normalizer_build IS NULL\n OR p_policy IS DISTINCT FROM 'noura-photo-proposal-v01'\n OR NOT noura_media_private.lock_actor(p_owner,p_session,p_jwt_exp) THEN RETURN NULL; END IF;\n SELECT * INTO p FROM noura_progress_private.photos WHERE id=p_photo AND owner_id=p_owner FOR UPDATE;\n IF NOT FOUND THEN RETURN NULL; END IF;\n PERFORM 1 FROM noura_media_private.normalizer_builds WHERE build_sha256=p_normalizer_build AND policy_version=p_policy AND enabled FOR SHARE;\n IF NOT FOUND OR NOT noura_media_private.actor_current(p_owner,p_session,p_jwt_exp) THEN RETURN NULL; END IF;\n IF p.state='ready' AND p.version=p_expected_version+1 THEN\n  SELECT * INTO a FROM noura_media_private.normalized_artifacts WHERE photo_id=p_photo AND photo_version=p.version AND owner_id=p_owner FOR SHARE;\n  IF NOT FOUND OR a.content_sha256<>p_sha256 OR a.stored_bytes<>p_stored_bytes OR a.width<>p_width OR a.height<>p_height\n  OR a.normalizer_build_sha256<>p_normalizer_build OR a.policy_version<>p_policy\n  OR p.content_sha256<>p_sha256 OR p.stored_bytes<>p_stored_bytes OR p.pixel_width<>p_width OR p.pixel_height<>p_height THEN RETURN NULL; END IF;\n ELSIF p.state='processing' AND p.version=p_expected_version THEN\n  UPDATE noura_progress_private.photos SET state='ready',version=version+1,stored_bytes=p_stored_bytes,\n   pixel_width=p_width,pixel_height=p_height,content_sha256=p_sha256,updated_at=clock_timestamp() WHERE id=p_photo;\n  INSERT INTO noura_media_private.normalized_artifacts(photo_id,owner_id,photo_version,stored_bytes,width,height,content_sha256,normalization_version,normalizer_build_sha256,policy_version,completed_at)\n  VALUES(p_photo,p_owner,p_expected_version+1,p_stored_bytes,p_width,p_height,p_sha256,'noura-jpeg-stripped-v1',p_normalizer_build,p_policy,clock_timestamp());\n ELSE RETURN NULL; END IF;\n IF NOT noura_media_private.actor_current(p_owner,p_session,p_jwt_exp) THEN\n  RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='Private media unavailable';\n END IF;\n RETURN jsonb_build_object('photo_id',p_photo,'version',p_expected_version+1,'state','ready','content_sha256',p_sha256);\nEND;$function$\n"
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "args": "",
+        "name": "require_service",
+        "owner": "postgres",
+        "schema": "noura_media_private",
+        "definition": "CREATE OR REPLACE FUNCTION noura_media_private.require_service()\n RETURNS void\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nBEGIN\n IF current_setting('role',true) IS DISTINCT FROM 'service_role'\n THEN\n  RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='Private media unavailable';\n END IF;\n PERFORM 1 FROM noura_media_private.runtime_config WHERE singleton AND enabled FOR SHARE;\n IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='Private media unavailable'; END IF;\nEND;$function$\n"
+      }
+    ],
+    "relations": [
+      {
+        "acl": null,
+        "rls": false,
+        "kind": "i",
+        "name": "media_grants_owner_session_idx",
+        "force": false,
+        "index": "CREATE INDEX media_grants_owner_session_idx ON noura_media_private.read_grants USING btree (owner_id, session_id, expires_at)",
+        "owner": "postgres",
+        "columns": [
+          {
+            "name": "owner_id",
+            "type": "uuid",
+            "default": null,
+            "notnull": false
+          },
+          {
+            "name": "session_id",
+            "type": "uuid",
+            "default": null,
+            "notnull": false
+          },
+          {
+            "name": "expires_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "notnull": false
+          }
+        ],
+        "constraints": []
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "normalized_artifacts",
+        "force": false,
+        "index": null,
+        "owner": "postgres",
+        "columns": [
+          {
+            "name": "photo_id",
+            "type": "uuid",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "owner_id",
+            "type": "uuid",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "photo_version",
+            "type": "integer",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "stored_bytes",
+            "type": "integer",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "width",
+            "type": "integer",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "height",
+            "type": "integer",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "content_sha256",
+            "type": "text",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "normalization_version",
+            "type": "text",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "normalizer_build_sha256",
+            "type": "text",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "policy_version",
+            "type": "text",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "completed_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "notnull": true
+          }
+        ],
+        "constraints": [
+          "CHECK (content_sha256 ~ '^[0-9a-f]{64}$'::text)",
+          "CHECK (height >= 1 AND height <= 2048)",
+          "CHECK (normalization_version = 'noura-jpeg-stripped-v1'::text)",
+          "FOREIGN KEY (normalizer_build_sha256) REFERENCES noura_media_private.normalizer_builds(build_sha256)",
+          "FOREIGN KEY (owner_id, photo_id) REFERENCES noura_progress_private.photos(owner_id, id) ON DELETE RESTRICT",
+          "CHECK (photo_version > 0)",
+          "PRIMARY KEY (photo_id, photo_version)",
+          "CHECK (policy_version = 'noura-photo-proposal-v01'::text)",
+          "CHECK (stored_bytes >= 4 AND stored_bytes <= 5242880)",
+          "CHECK (width >= 1 AND width <= 2048)"
+        ]
+      },
+      {
+        "acl": null,
+        "rls": false,
+        "kind": "i",
+        "name": "normalized_artifacts_pkey",
+        "force": false,
+        "index": "CREATE UNIQUE INDEX normalized_artifacts_pkey ON noura_media_private.normalized_artifacts USING btree (photo_id, photo_version)",
+        "owner": "postgres",
+        "columns": [
+          {
+            "name": "photo_id",
+            "type": "uuid",
+            "default": null,
+            "notnull": false
+          },
+          {
+            "name": "photo_version",
+            "type": "integer",
+            "default": null,
+            "notnull": false
+          }
+        ],
+        "constraints": []
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "normalizer_builds",
+        "force": false,
+        "index": null,
+        "owner": "postgres",
+        "columns": [
+          {
+            "name": "build_sha256",
+            "type": "text",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "policy_version",
+            "type": "text",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "default": "false",
+            "notnull": true
+          }
+        ],
+        "constraints": [
+          "CHECK (build_sha256 ~ '^[0-9a-f]{64}$'::text)",
+          "PRIMARY KEY (build_sha256)",
+          "CHECK (policy_version = 'noura-photo-proposal-v01'::text)"
+        ]
+      },
+      {
+        "acl": null,
+        "rls": false,
+        "kind": "i",
+        "name": "normalizer_builds_pkey",
+        "force": false,
+        "index": "CREATE UNIQUE INDEX normalizer_builds_pkey ON noura_media_private.normalizer_builds USING btree (build_sha256)",
+        "owner": "postgres",
+        "columns": [
+          {
+            "name": "build_sha256",
+            "type": "text",
+            "default": null,
+            "notnull": false
+          }
+        ],
+        "constraints": []
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "read_grants",
+        "force": false,
+        "index": null,
+        "owner": "postgres",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "owner_id",
+            "type": "uuid",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "session_id",
+            "type": "uuid",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "photo_id",
+            "type": "uuid",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "photo_version",
+            "type": "integer",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "proof_sha256",
+            "type": "text",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "mint_nonce",
+            "type": "uuid",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "issued_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "expires_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "revoked_at",
+            "type": "timestamp with time zone",
+            "default": null,
+            "notnull": false
+          }
+        ],
+        "constraints": [
+          "CHECK (expires_at > issued_at AND expires_at <= (issued_at + '00:01:00'::interval))",
+          "FOREIGN KEY (photo_id, photo_version) REFERENCES noura_media_private.normalized_artifacts(photo_id, photo_version)",
+          "CHECK (photo_version > 0)",
+          "PRIMARY KEY (id)",
+          "CHECK (proof_sha256 ~ '^[0-9a-f]{64}$'::text)"
+        ]
+      },
+      {
+        "acl": null,
+        "rls": false,
+        "kind": "i",
+        "name": "read_grants_pkey",
+        "force": false,
+        "index": "CREATE UNIQUE INDEX read_grants_pkey ON noura_media_private.read_grants USING btree (id)",
+        "owner": "postgres",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "default": null,
+            "notnull": false
+          }
+        ],
+        "constraints": []
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres}",
+        "rls": true,
+        "kind": "r",
+        "name": "runtime_config",
+        "force": false,
+        "index": null,
+        "owner": "postgres",
+        "columns": [
+          {
+            "name": "singleton",
+            "type": "boolean",
+            "default": null,
+            "notnull": true
+          },
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "default": "false",
+            "notnull": true
+          }
+        ],
+        "constraints": [
+          "PRIMARY KEY (singleton)",
+          "CHECK (singleton)"
+        ]
+      },
+      {
+        "acl": null,
+        "rls": false,
+        "kind": "i",
+        "name": "runtime_config_pkey",
+        "force": false,
+        "index": "CREATE UNIQUE INDEX runtime_config_pkey ON noura_media_private.runtime_config USING btree (singleton)",
+        "owner": "postgres",
+        "columns": [
+          {
+            "name": "singleton",
+            "type": "boolean",
+            "default": null,
+            "notnull": false
+          }
+        ],
+        "constraints": []
+      }
+    ]
+  },
+  "deny_catalog_sha256": "0822d696f1ab2519e50bbfc6ee14565047edffbc4303d5157591ae1816531f0f",
+  "media_catalog_sha256": "6d6fe40132b2b0fa5bcce4f5df2ef907a8e543becf34d610b76a6bb056bf9cff",
+  "deny_source_sha256": "564fb71f79514acccf60f336141e57a7ec5a793eb3ff81b95aafe9e87a970397",
+  "media_source_sha256": "2ca3990cdc6865249e19e931c6a2901ebdf1bd3a299839eff908ffba0311855a",
+  "catalog_query_sha256": "1b1f6b484b479591e5982d52dbcdb66181fc21092672b01416d7177409e06293",
+  "normalization": "SQL definition CRLF to LF only, never namespace data"
+}

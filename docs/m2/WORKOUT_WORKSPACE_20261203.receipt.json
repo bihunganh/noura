@@ -1,0 +1,98 @@
+{
+  "status": "PASS_WORKSPACE_LOCAL_COMPOSITION",
+  "recorded_at": "2026-12-02T19:11:08.591063+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 2.42,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 7.62,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 86.58,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 81.38,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "test_count": 600,
+  "new_workspace_tests": 18,
+  "source_sha256": {
+    "lib/features/workout/application/workout_workspace_controller.dart": "4a7d1198361bbd031b354ff666b61eba6210abf3570a29ab49d4299e20ac0e0b",
+    "lib/features/workout/application/workout_session_controller.dart": "54e4d9b390f467f46eeea823c8e35cf0924f387e4bb0ffe9590eb91df7fd3d26",
+    "test/features/workout/workout_workspace_controller_test.dart": "8a1a5eea5c80668946656b060b3bacd64290bb6f5d63d7b5ba7153534edda30b",
+    "docs/m2/WORKOUT_WORKSPACE_20261203.txt": "fb037665f6881f8e22dd01aed351c7aac31a726ad8aa29911a8afc13816188da",
+    "docs/m2/ANTIGRAVITY_WORKOUT_WORKSPACE_FRAME_TASK_20261203.txt": "e54619355f53aea77ee41e7f4139b13e8bb91f2c46603e95baec7b164a4c4a84",
+    "docs/STATUS.md": "aa6d14e90f0c9e8f17daedcdf15a1748bf077d3429054a55b8ac35dabcc595cc",
+    "docs/DECISIONS.md": "5acd9b8db3e551305a5293ac624b09d711e79d053452b5e5172955429f3833ce",
+    "docs/AI_PROJECT_BOARD.json": "a2923a2f16cc9220a2304b0ebc7436e0f39aa1e1e4c92f99f8308dde2c20ad10"
+  },
+  "guards": {
+    "original398_unchanged": true,
+    "original_status_index_head_branch_match": true,
+    "clone_index_unchanged": true,
+    "staged_paths": [],
+    "clone_baseline_changed": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "prior_workout_changed": [
+      "lib/features/workout/application/workout_session_controller.dart"
+    ],
+    "prior_workout_unchanged": 23,
+    "foundation_sql_unchanged": true,
+    "diff_check_exit_code": 0
+  },
+  "logs_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-workspace",
+  "log_sha256": {
+    "analyze.log": "62813fce8e5b23c49fa92ed08e489a79bd660473162ecec917b0f51441ce3331",
+    "focused.log": "868e8cb63f110e29500a33051cebada574ec5034689ae0537f0384754f6c4d2a",
+    "format.log": "07d880aefcbcbc3f34d7caad5ea9abdda4c818d9c304f2d937faafe771b69b36",
+    "tests.log": "01b5f039a5756fed15261068d97c86bf4ab5870e820824a4c9214f2be24ffc51",
+    "web-build.log": "ba40351fb011d0a7ae6fe36f329d063215e1e13aecb5a3c0bb1ca094cb55f50e"
+  },
+  "live_dashboard": "PASS_PARTIAL_WORKSPACE",
+  "auth_evidence": "SYNTHETIC_AUTH_MODEL_AND_CALLER_BINDING",
+  "gateway_evidence": "FAKE_TEST_ONLY",
+  "queue_evidence": "REAL_FILE_SQLITE_HOST_FFI_CLOSE_REOPEN",
+  "production_sdk_binding": false,
+  "production_route_provider": false,
+  "backend_applied": false,
+  "remote_access": false,
+  "native_verified": false,
+  "m2_runtime_acceptance": false,
+  "antigravity_dispatched": false,
+  "independent_backend_review": "NOT_RUN",
+  "next_gate": "User-relayed workspace UI frame, full editor composition and verified SDK/provider/route; protected backend review/adapter/RPC before real Android acceptance"
+}

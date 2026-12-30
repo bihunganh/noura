@@ -1,0 +1,72 @@
+{
+  "kind": "NOURA_M3_SDK_BACKEND_OFFLINE_RECEIPT_V1",
+  "verdict": "BOUNDED_OFFLINE_COMPONENT_PASS",
+  "M3": "PARTIAL",
+  "not_ready_for_live_execution": true,
+  "Flutter_write_gate": false,
+  "python_tests_passed": 12,
+  "node_tests_passed": 56,
+  "live_Auth_DEV_fixture_Storage_device_calls": 0,
+  "preserved_readonly_UI_pins": 61,
+  "preserved_runtime_source_pins": 341,
+  "preserved_runtime_external": 126,
+  "preserved_runtime_toolchain": 4,
+  "existing_manifests_rewritten": false,
+  "concurrent_UI_editable_observed_sha256": {},
+  "Antigravity_fix_receipt_present": true,
+  "checks": [
+    {
+      "check": "node-syntax",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.262,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "node-policy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 0.845,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "python-contract",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 7.081,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "sdk-package",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "seconds": 3.777,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "deny-live-mode",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "passed": true,
+      "seconds": 0.328,
+      "Auth_DEV_optins": false
+    }
+  ],
+  "source_capsule_sha256": "4f417a994ffd47e49e8abe781d4148193f742338369c59f08a135513cc799709",
+  "report_sha256": "ee68ac881f3427942ce19a45163bbf4fbdd3416c65ba98673cedee5047fe0d6f",
+  "log_sha256": {
+    "deny-live-mode.log": "d1753c8f883be91edd9c8339787f9d6030058b249f9b301cb848f0183927bc31",
+    "node-policy.log": "393e1cb4b264cc090dcf7890ff330e3637e49197375a2e9e8362ab2ae28e607e",
+    "node-syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "node-tests.log": "3dd0eb02470537b9c37435a85bca67be78d6760ad0066e2043f32d5c7b3145b6",
+    "python-contract.log": "66eb898729a580bb0fb1278b3b12c60e7127ec644aa1a80cf303374f3e5a967b",
+    "python-tests.log": "435dfeac59e70b88b05d1444eb5daed32577300ca98d85985e0b72753abedc46",
+    "sdk-package.log": "4b6fb0c17f61d21ab26a094e92a209b2dd653e108395804fc2aa351072554088"
+  },
+  "Codex_modified_pinned_Dart_UI_SDK_source": false,
+  "full_app_acceptance_claimed": false
+}

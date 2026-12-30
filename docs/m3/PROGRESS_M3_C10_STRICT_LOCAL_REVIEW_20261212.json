@@ -1,0 +1,124 @@
+{
+  "status": "LOCAL_STRICT_REPAIR_CHECKED_RUNTIME_PENDING_AFTER_NEW_FLOOR",
+  "date": "2026-12-12",
+  "APK": "a58e1781d9fb07b63c2ee3fdb10b71c7df232b8b76b84093b4ea08471f8e0b80",
+  "APK_changed": false,
+  "Dart_Android_inputs_unchanged": true,
+  "source_inputs": 395,
+  "postbuild_changes": [
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/STATUS.md",
+    "supabase/functions/noura-progress-photo-read/handler.mjs",
+    "supabase/functions/noura-progress-photo-read/handler.test.mjs",
+    "supabase/functions/noura-progress-photo-read/index.ts",
+    "tools/progress_runtime/test_photo_sdk_free_postgres.py"
+  ],
+  "new_server_proposal": "supabase/proposals/progress_photo_edge_origin_strict.sql",
+  "server_input_sha256": {
+    "supabase/functions/noura-progress-photo-read/handler.mjs": "1b46a7063fb06b7293c195b008920667453199ff5c61e3fc6f38c0fd6cbb5fc0",
+    "supabase/functions/noura-progress-photo-read/handler.test.mjs": "c0fbae74a57cecc7427f72e379f9c79e97b688dca28c792154561323d33d33ce",
+    "supabase/functions/noura-progress-photo-read/index.ts": "fd7ba44be2f5b5b56c2ba6042f3285b5f4148d0e12c88e69c5e2f735235f9c53",
+    "supabase/proposals/progress_photo_edge_origin_strict.sql": "dcbbb01ac44ac928ce374a07bdce990c333b9194f05a723edd487e00f17cb3a2",
+    "tools/progress_runtime/test_photo_sdk_free_postgres.py": "0616e157f0699af05f748a415d8bcfaf62ca18c76198c40bbd3a22bcc2157bc6"
+  },
+  "server_version": 4,
+  "server_bundle": "2f45c4b5e3fa7ba3942842e725ee57704a6168a2eaa84a159b2f9fd1b5f84d53",
+  "deployed_sources_equal": true,
+  "tests": {
+    "Flutter_pass": 1835,
+    "Flutter_skip": 25,
+    "Edge_Node": 29,
+    "SQL_local": 41
+  },
+  "validation": [
+    {
+      "name": "format-root",
+      "argv": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit": 1
+    },
+    {
+      "name": "format-source",
+      "argv": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "lib",
+        "test"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "analyze",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "tests",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--concurrency=2"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "web",
+      "argv": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "edge-unit",
+      "argv": [
+        "node",
+        "--test",
+        "supabase/functions/noura-progress-photo-read/handler.test.mjs"
+      ],
+      "exit": 0
+    }
+  ],
+  "validation_sha256": {
+    "analyze.log": "7a91935658a58873e52008f42dd134e5335264558ed044b25f2f483f9883be2f",
+    "edge-unit.log": "884e93316fc6c125f5958bd412d13e0ad73ceb96cde812d2e80b201b610bc9e5",
+    "format-root.log": "19402e4db2b0caec3bd5d077bd5ffeb254240d0f71af478d52d307193881d1ff",
+    "format-source.log": "23d6b130a2eb542ab3ae2849940f62ce45ce915876ba40d392dffe4feacb027e",
+    "tests.log": "e4747a3757c80be0defb97aa5b9fff4c5ff7cb2d5064217642a6df551210a3f2",
+    "validation.json": "a86d79218e798e7d0ac1a5231b5dda4001b43c88104978dd0983eee79a63f198",
+    "web.log": "f71c19a272bdeef1a83a51bedde38d6e5686331056fbb308dcd65c463b48c69f"
+  },
+  "strict_SQL_live_applied": true,
+  "strict_Storage_Android_acceptance": false,
+  "known_failure": "C10 v4 Edge200 was followed by user canonical200/HIT; halted and gates closed. Strict origin applied afterward; no passing new runtime yet.",
+  "gates": {
+    "sdk": false,
+    "legacy": false,
+    "attested": null
+  },
+  "retirement_floor_utc": "2026-12-12T04:57:45.115720Z",
+  "retirement_floor_local": "2026-12-12T11:57:45.115720+07:00",
+  "cost_vnd": 0,
+  "get_project_calls": 0,
+  "new_keys": false,
+  "S3_or_paid_purge": false,
+  "limitations": [
+    "Root formatter existing generated Windows path failure.",
+    "Web existing CupertinoIcons font warning.",
+    "Node native Fetch loopback and Windows SQL are local evidence.",
+    "Do not claim universal CDN eviction or byte erasure."
+  ]
+}

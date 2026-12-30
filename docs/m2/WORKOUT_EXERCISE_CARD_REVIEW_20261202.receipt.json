@@ -1,0 +1,34 @@
+{
+  "status": "REVIEWED_COMPONENT_CHECKS_PASS",
+  "findings": [],
+  "source_sha256": {
+    "lib/features/workout/presentation/widgets/workout_exercise_card.dart": "43c34233ac21cd615b6b88f7e748eea3fcad668ee11ef234b4e0f48590fa7794",
+    "test/features/workout/workout_exercise_card_test.dart": "bfd90a990c173c6bd91a399cb8fa9f908efa9b189ce65df467e95ff4cd5114ed"
+  },
+  "source_unchanged_during_review": true,
+  "source_original_guard": "PASS",
+  "prior_workout_hash_guard": "PASS",
+  "clone_index_guard": "PASS",
+  "diff_check_exit_code": 0,
+  "codex_focused_tests": {
+    "exit_code": 0,
+    "count": 8
+  },
+  "codex_format_exit_code": 0,
+  "antigravity_actual_logs_read": {
+    "analyze": "No issues found",
+    "full_tests": 499,
+    "web_build": "Built build/web"
+  },
+  "log_sha256": {
+    "antigravity-task-202.log": "d308d7b7a58fa642211fc80e13d6846cf52fc6506dba2c7db5ff9a2ad7e7a86c",
+    "antigravity-task-216.log": "ef36c66971d255dd15006f7153f61be485a73126c7f683d691ebb909af0056e1",
+    "antigravity-task-220.log": "a482c99e171a49838b081d28baae4c884069f1b40ef9342cf738022e2cb67bd4",
+    "antigravity-task-225.log": "06e1a8147807e0c7b31752f018d917aff109866fd696c99e01ea170e55aefa49",
+    "focused-widget-tests.log": "3bd44b1f2f6a0aeb209248dba658a7cf9d1181dc5582bd09bc7d8d97ffab510f",
+    "format.log": "48119b7f93f88ac166398c1576d4686ff2163286c1e198494980483fef718e84"
+  },
+  "code_changes_by_codex": [],
+  "native_acceptance": false,
+  "m2_runtime_acceptance": false
+}

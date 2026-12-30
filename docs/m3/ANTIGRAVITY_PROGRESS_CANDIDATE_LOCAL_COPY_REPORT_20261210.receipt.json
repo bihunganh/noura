@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-11 Asia/Saigon",
+  "task_date": "2026-12-10",
+  "status": "HANDOFF_FOR_CODEX_REVIEW",
+  "role": "MANUAL_USER_RELAY_ANTIGRAVITY_UI_COPY_ONLY",
+  "integrated": false,
+  "m3_accepted": false,
+  "ac_p_s_accepted": false,
+  "workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "git": {
+    "branch": "feat/m3-completion-20261207",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "commit_or_push": false,
+    "clean_stage_stash_reset_checkout": false,
+    "diff_check_exit_code": 0
+  },
+  "task_file": "docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_TASK_20261210.txt",
+  "task_sha256": "c6c73ba58361838623f0b46bc7c1071c852124eb69c98353183246278f9e8f3e",
+  "source_pins_file": "docs/m3/PROGRESS_M3_CANDIDATE_LOCAL_COPY_SOURCE_PINS_20261210.json",
+  "source_pins_sha256": "97c8183312b0d254ff4c1b37b2ca7c74bed74405703690b6ac6adb52adfd8824",
+  "subagents_spawned": false,
+  "source_pins": {
+    "manifest": "docs/m3/PROGRESS_M3_CANDIDATE_LOCAL_COPY_SOURCE_PINS_20261210.json",
+    "manifest_sha256": "97c8183312b0d254ff4c1b37b2ca7c74bed74405703690b6ac6adb52adfd8824",
+    "pre_edit_total": 10,
+    "pre_edit_mismatches": 0,
+    "post_edit_readonly_total": 8,
+    "post_edit_readonly_mismatches": 0,
+    "new_outputs_absent_before_edit": true
+  },
+  "allowlist_files": [
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+    "test/features/progress/progress_local_panel_test.dart",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_REPORT_20261210.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_REPORT_20261210.receipt.json"
+  ],
+  "editable_existing_modified": [
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+    "test/features/progress/progress_local_panel_test.dart"
+  ],
+  "modified_non_allowlist_files_by_antigravity": [],
+  "outputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "b122e60707f6e6d635305ba6c3a9a74b80dc1b6e7c9f4b6adb281cec660b3353",
+    "test/features/progress/progress_local_panel_test.dart": "8f5f923ca5cc428e180c0407a3f4b8597b50eacf494d4401485839cf7834cf8c",
+    "docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_REPORT_20261210.txt": "bb703ea3a56f12ab1a3fcc1ce462d7d5a6058ab16f2803b5ca647bd2cc233df3"
+  },
+  "hash_self_excluded": "docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_REPORT_20261210.receipt.json",
+  "intermediate_failures_and_canceled_runs": [],
+  "final_checks": [
+    {
+      "name": "dart_format_apply",
+      "run_type": "complete",
+      "command": [
+        "dart",
+        "--suppress-analytics",
+        "format",
+        "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+        "test/features/progress/progress_local_panel_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "Formatted 2 files (0 changed) in 0.10 seconds.",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\candidate_local_copy_format_apply_20261210.log",
+      "log_sha256": "28f3ebedf2301468018000bb36a03c98f0e8613559b8dfaaf2f66b6c9a6c20b6"
+    },
+    {
+      "name": "dart_format_check",
+      "run_type": "complete",
+      "command": [
+        "dart",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+        "test/features/progress/progress_local_panel_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "Formatted 2 files (0 changed) in 0.09 seconds.",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\candidate_local_copy_format_check_20261210.log",
+      "log_sha256": "bff5ffa7d4d95b01b859f12881412ac5c4428e7bf262b6f5855cac207d7d1428"
+    },
+    {
+      "name": "flutter_analyze",
+      "run_type": "complete",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "summary": "No issues found! (ran in 21.0s)",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\candidate_local_copy_analyze_20261210.log",
+      "log_sha256": "637200c1d3e219264f3ea4a2ce3c97d6c91bbd0db76e5424c97c1201b4fbc994"
+    },
+    {
+      "name": "flutter_test_progress_local_panel",
+      "run_type": "complete_focused",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress/progress_local_panel_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "00:40 +19: All tests passed!",
+      "passed": 19,
+      "preexisting_panel_tests": 17,
+      "new_copy_regression_tests": 2,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\candidate_local_copy_panel_test_20261210.log",
+      "log_sha256": "7b6fe4a6bc0a32df2c90aa3d356b0842d8eabd67705df0db2070f1cb6b523777"
+    },
+    {
+      "name": "flutter_test_progress_suite",
+      "run_type": "complete_full_progress_suite",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress"
+      ],
+      "exit_code": 0,
+      "summary": "02:30 +731: All tests passed!",
+      "passed": 731,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\candidate_local_copy_full_progress_20261210.log",
+      "log_sha256": "82e7e345305978a8b5175cd0c74f4b31b56ff0d5e2a2104339955de92ae870c0"
+    },
+    {
+      "name": "git_diff_check",
+      "run_type": "complete",
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "summary": "Clean diff check (0 errors; only pre-existing LF->CRLF warnings on untouched docs).",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\scratch\\candidate_local_copy_git_diff_check_20261210.log",
+      "log_sha256": "2f3b234cb712ae1bf45183b410f0e2cd31f5446032615dbd037033e9e4357e39"
+    }
+  ],
+  "local_can_commit_changed": false,
+  "default_gates_closed": true,
+  "live_allowed": false,
+  "limits": [
+    "Copy-only optional bool serverConfirmationAvailable=false added to ProgressLocalPanel; ProgressPage is untouched and will be wired by Codex after review.",
+    "Local state.canCommit remains false; no Save/Confirm button added in local panel; all default gates remain closed.",
+    "Fake gateway only; zero SDK, Auth, file, network, DEV, SQL, Storage, fixture/object, device/ADB, APK build, or tool/dependency changes.",
+    "Widget tests do not grant Android runtime or visual-reference acceptance; M3 remains PARTIAL."
+  ]
+}

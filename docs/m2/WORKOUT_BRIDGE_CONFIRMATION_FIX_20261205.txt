@@ -1,0 +1,61 @@
+NOURA M2 — F1/P2 BRIDGE CONFIRMATION FIX — 05/12/2026
+STATUS: FIXED_LOCAL_PENDING_RE_REVIEW; M2 PARTIAL.
+
+1. Quyền và phạm vi
+Owner yêu cầu triển khai bước kế tiếp sau review NEEDS_FIX_RUNTIME_TOOLING.
+Chỉ sửa native bridge/journal guard và tests, kiểm local, cập nhật tài liệu.
+Không gọi Supabase/Auth, không đọc credential thực/private app data, không chạy
+native/ADB/buildAPK/install/uninstall/clear/restore/cleanup, không đổi Git index.
+Không tự giải quyết sự cố gỡ4003 bằng thao tác phục hồi mới. Giữ đủ Nutrition,
+Workout,Progress,AI và Progress Review; không tự nghiệm thu M2.
+
+2. Thay đổi đúng2file Python
+native_bridge.py: recursive key filter thêm confirmation (case-insensitive
+substring) bên cạnh password/token/authorization/proof. Kiểm toàn payload trước
+khi mở file cho start/journal/result, nên string/map/list dưới forbidden key bị
+400 ở mọi depth. Loại bỏ docstring hứa tuyệt đối never logs secrets: guard kiểm
+tên key, không thể hứa nhận diện mọi secret được ngụy trang trong arbitrary value.
+Không đổi GET credential routing/SDK/network, port mặc định, schema/pendingcodec,
+startup/write policy hoặc native test. Không rewrite journal lịch sử đang giữ.
+test_native_bridge.py:3test methods mới.81negative subcases bao phủ3routes ×3key
+forms ×3value shapes ×3nesting placements; testbytes cũ không đổi cho cả3routes,
+positive native metadata (IDs/checks/pending_key/pending_expires_at) vẫn được ghi.
+Các test chỉ chạy HTTPServer synthetic ở loopback ephemeral port0, tự dừng cuối.
+Đây là3tests mới, không cộng81subcases thành81lượt native độc lập.
+
+3. Fail-before/pass-after
+Đã thêm regression TRƯỚC sửa bridge: exit1,7methods với failures88 do subcases
+lặp và guard file assertion. Đây là1finding, không phải88lỗi khác nhau. Log giữ
+ở before-fix-regression.log/.json; không sửa/xóa để lịch sử chỉ có PASS.
+Sau fix:11Python tests PASS (7native bridge +4binding collector). Rerun đúng
+review probe: confirmation,server_confirmation,confirmation_token đều400,
+marker không lưu và bytes journal hợp lệ cũ không đổi. after-review-probe.json.
+
+4. Required checks MỚI
+Format203Dart files/0changed; flutter analyze --no-pub; flutter test --no-pub
+--reporter expanded; flutter build web --no-pub đều exit0.
+Flutter893PASS/2runtime opt-in SKIP.17SQL-fixture cases được bật bằng fixture
+local có source-hash phù hợp từ gói140checks04/12; không rerun140PG trong lượt
+này và không gọi JSONfixture thành output remote mới. Runtime approval/env bị
+loại khỏi subprocess; không đăng nhập/ghi DB thật.2skips không tính là PASS.
+Logs/hash/commands/fixture path có trong receipt. Không nâng toolchain/dependency.
+
+5. Bảo toàn và ranh giới acceptance
+Không đổi Dart/Gradle/SQL/SDK/provider/normal gate hoặc DEV activation. Không tạo
+APK mới; binary4008 và các native measurement cũ không được gọi là rerun bằng
+bridge mới. D3 report/receipt cũ còn pin bridge trước fix và giữ nguyên bytes;
+receipt này pin candidate mới. Review cũ NEEDS_FIX giữ nguyên theo source cũ.
+Sự cố uninstall4003, checkpoint recovery và việc chưa chứng minh full private
+bytes vẫn là giới hạn chưa được xóa/chấp nhận bởi bản sửa này. Không có remote
+query mới, không suy current device/server state từ bằng chứng local này.
+Repo gốc398intake manifest/status/HEAD/branch/index giữ nguyên; clone chỉ2Python
+files+3progress docs đổi,3report/receipt/request files mới. Staged0; không stage/
+commit/push/PR/reset/checkout/stash. Input review/report/evidence giữ nguyên.
+
+6. Tiếp theo
+Gói WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_REQUEST_20261205.txt để owner chuyển
+thủ công. F1 chỉ FIXED_LOCAL_PENDING_RE_REVIEW, không tự cấp independent PASS.
+Reviewer đối chiếu2hash mới, HTTP negative/bytes guard và phạm vi khôngDB/native;
+không cần đọc credential thật hoặc tái chạy mutation. Incident disposition và
+native/Auth/visual coverage giữ riêng, không tự cleanup/ACCEPTED từ fix này.
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261205-m2-bridge-confirmation-fix.

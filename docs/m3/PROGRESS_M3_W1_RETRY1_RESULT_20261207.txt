@@ -1,0 +1,123 @@
+NOURA M3 W1 RETRY1 RESULT / ADMIN POSTFLIGHT / NETWORK REVIEW — 07/12/2026
+Verdict: STOPPED_NOT_PASS_W1 / EXACT_PARTIAL_POSTFLIGHT_MATCH
+Run6e4a8306-5fba-447a-bd8a-87cf374cd286, parent80347497-532d-49e0-990d-f627a16c1424.
+Workspace C:/dev/noura-m2-workout-20261202-151651-verified
+Branch feat/ai-workflow-v2 / HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Claimed wrapper5c5a0e6d05568a9403f3341b33e2c0d67d9a5608af0e62b9b8e7dd1247ddfba6
+Original scope d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af.
+68pins MATCH; original W1/RETRY1 wrapper/source/claim/result/journal preserved.
+Both runs consumed; no rerun, reset, repin, rekey, cleanup or new Auth this review.
+
+1. Actual runtime
+07/12 local02:18:58–02:24:25; exit1, statusSTOPPED_NOT_PASS_W1.
+Q001/Q002 A andQ003/Q004 B: password/getUser HTTP200, exact approved UID binding.
+This attempt has no Auth400; correct A/B identity verified. Does not retroactively
+identify the original W1 Auth400 cause (original body discarded).
+W01–W15 PASS by bound runtime checks; W16 FAIL because transport execution stopped;
+D01/D02 NOT_RUN. No overall W1/M3 acceptance; W16 is not a proved backend defect.
+Trace56attempt entries:6Auth/50PostgREST,52HTTPresponses observed before stop; Q031 body
+deliberately discarded, followed by applied bound lookup and resolved journal.
+Nine successful mutation commands verified:
+A_PREF,A_PHASE1,A_PHASE2,A_METRIC_CREATE,A_PATCH,A_DELETE,A_RESTORE (A7);
+B_PREF,B_METRIC_CREATE (B2).
+Historical replay/daily sameID/explicit null/restore, overlap/duplicate/CAS and
+A/B/anon isolation were exercised within bounded W01–W15 scope.
+This remains raw HTTP evidence, not production SDK/SQLite/native/radio-fault E2E.
+
+Q052 A_EXPIRED preview HTTP200 bound. Natural monotonic wait302.000555seconds.
+Q053 execute: no HTTP status, bindingNONE, reasonTRANSPORT.
+One approved same-command recovery Q054 lookup: no HTTP status/NOT_CONFIRMED.
+Q072/Q073 local logout attempts: no HTTP status, bothNOT_CONFIRMED.
+No more requests/mutations/disposition after the recovery; remaining17scheduled
+requests not attempted. W16 client outcome unresolved; no known_not_applied claim.
+Transport catches an exception but retains no stage/OS/TLS/DNS exception detail.
+Auth error summaries empty is expected: no Auth4xx/5xx response was received.
+Unknown transport origin cannot be retrospectively classified from that enum.
+
+Expired command key97a04647-5e61-4201-ad18-0761264f63bb;
+envelope SHA31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb.
+Preserve exact original key/envelope. Do not resend, clear, replace or infer safe
+retry from no HTTP, missing receipt or current snapshot alone.
+A_PATCH journal remains RESOLVED_APPLIED with exact original patch key/hash/newrun;
+it is distinct from the unresolved expired execute, not an unresolved patch save.
+No logout/revocation proof for either current session or any older session.
+
+2. Independent admin postflight
+Pinned w1_postflight.READONLY.sql via MCP, observed07/12 02:38:43local
+(2026-12-06T19:38:43.56006+00:00), after child finished.
+noura-dev ACTIVE_HEALTHY,PG17.11; schema/ACL/functions/migrations unchanged;
+A/B flags/owner/profile guards match claimed preflight; Storage0/photos0.
+Separate read-only partial assessment checks exact IDs/versions/values/keys/
+envelope hashes and all9historical receipt targets, not just row counts:
+
+owner prefs phases metrics photos previews receipts total
+A       1      2      1      0       8        7      19
+B       1      0      1      0       2        2       6
+Total25rows retained. Both Progress preferences UTC/v1.
+A phase IDs6225cace-e706-42c8-8bd5-e29dce7da4f1 and
+0fce567a-c932-4f6e-aec3-bc3da2e00132: v1,deleted=false,
+06–12/12 and13–19/12 inclusive, original synthetic names/notes.
+A metric736f9070-50f1-42c4-80ac-59c7781d326b:06/12UTC,v4,deleted=false,
+72.00kg/82.00cm.
+B metric684131bd-df81-48ab-8cc5-bb0f6d0fbdb2:06/12UTC,v1,deleted=false,
+90.00kg/100.00cm.
+Exact10preview rows,TTL300,all expired at observation. Exact9receipts match
+verified commands/hashes/historical saved targets. No A_EXPIRED receipt at this
+observation and A stillv4; record as bounded admin state, not client lookup proof.
+D01/D02 were gated on W16PASS and did not run: fixtures are active, NOT soft-deleted,
+not empty-baseline restoration, not normal approved33row final disposition.
+Strict completed-W1 postflight correctly rejects BINDING. No validator weakened,
+no completed postflight/finalized PASS artifact produced. No data changed by review.
+
+3. User network question and conditional rerun request
+User asked whether connection was lost and requested rerun if confirmed.
+Read-only Windows event queries cover19:18–19:26UTC. Sanitized records retain
+only provider/event/time/field names and fixed numeric/message-class booleans;
+no SSID/profile/interface GUID/MAC/IP/password or raw event messages exported.
+WLAN8003 message confirms successful disconnect at07/12 02:22:30.942742local.
+WLAN8001 confirms successful reconnect at02:22:33.330770local.
+Both fall during the W16 wait; NetworkProfile events also show changes.
+The actual Wi-Fi interruption is confirmed, but WLAN reconnected before the
+approximate02:24failed-request period. This does NOT prove continuous internet
+availability after reconnect, nor establish that interruption caused Q053.
+No approved-host DNS timeout event was found in queried System events.
+No remote probe, adapter/network change or Auth retry performed.
+Current Supabase admin health is a different observation, not proof of historical
+client reachability.
+
+Event format cross-check (public source, not this machine evidence):
+https://learn.microsoft.com/en-us/answers/questions/3910988/i-can-very-rarely-play-video-games-as-when-i-do-my
+
+Conditional rerun is not started: root cause remains uncertain and current25row
+state violates the original zero-count/key-free preflight. Even with stable network,
+re-running the original or retry runner would duplicate/contradict fixture scope.
+Original manifest explicitly stops further mutations/disposition on such failure.
+A separate continuation/reconciliation manifest must account for current IDs/
+versions/retained ledgers and unresolved expired-command evidence; any fresh
+expiry challenge/new key or changed retention budget is a proposal requiring
+explicit scope approval, not implicitly authorized by re-running from zero.
+No cleanup/mutation is performed to manufacture an empty baseline.
+
+4. Current case ledger and deliverables
+New PROGRESS_M3_W1_RETRY1_RESULTS_20261207.json:
+22PASS = prior bounded R0 BASIC7 + W01–W15;
+1FAIL W16 (transport/incomplete verdict);
+5NOT_RUN = R07/R08/R09/D01/D02.
+Old R0 ledger and original template remain immutable historical evidence, not
+the new current state. No overall W1/M3 acceptance and no R07–R09/native/SDKwriter/
+Storage/media evidence added. M3 remains PARTIAL.
+Report/receipt plus updated STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD point to new ledger.
+No runtime source changes;68pins/claim/hash/trace/postflight/ledger/diff checks PASS.
+No full Flutter rerun necessary for read-only evidence/document reconciliation.
+
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-retry1-postflight-1796585922833
+project-result.json,sql-result.json,postflight-observed.json,assessment.json,
+assess-partial.py,network-events-sanitized.json,dns-events-sanitized.json,
+wifi-message-classification-sanitized.json.
+Claimed preflight/launch:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-retry1-start-1796584615149
+Immutable actual runtime:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-w1-live/6e4a8306-5fba-447a-bd8a-87cf374cd286
+Read-only review only; no new Auth, RPC retry, fixture/Storage writes, session
+inventory/revoke, device/app/queue operations. Flutter/ordinary SDK gates closed.
+

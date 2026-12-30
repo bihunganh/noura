@@ -1,0 +1,206 @@
+{
+  "status": "NOT_RUN_NOT_ACCEPTED",
+  "APK": null,
+  "source_matrix": "PROGRESS_M3_ANDROID_CANDIDATE_QA_PACKAGE_20261210.json",
+  "final_runtime_plan": "PROGRESS_M3_C11_ACCEPTANCE_PLAN_20261212.md",
+  "cases": [
+    {
+      "id": "M3A01",
+      "lane": "ADMISSION",
+      "name": "Exact final candidate admission and authorized startup",
+      "precondition": "Final APK SHA/cert/API28/flags bound; separate live approval before launch",
+      "expected": "Only approved candidate starts; closed/default startup safety remains separately proven offline; no unintended requests",
+      "required_evidence": "Packaging inspection and same final APK startup trace; no carry-over of C0 packaging/unit PASS to C1 runtime",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A02",
+      "lane": "CORE",
+      "name": "Authenticated owner/session",
+      "precondition": "A/B M2 identities bound privately, no new account",
+      "expected": "Correct owner/profile/server calendar; stale session locked",
+      "required_evidence": "actual candidate auth/session traces with no token export",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A03",
+      "lane": "CORE",
+      "name": "Phase inclusive boundaries",
+      "precondition": "One new phase [serverToday-6,serverToday], no old-row conflict",
+      "expected": "Both boundaries included, outside excluded; overlap rejected",
+      "required_evidence": "same APK plus saved phase ID/range/version",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A04",
+      "lane": "CORE",
+      "name": "Metrics create/edit/reopen",
+      "precondition": "Two new daily rows at phase boundaries",
+      "expected": "70/80 to71/79; edit71.5 then71 uses same second ID; final +1kg/-1cm",
+      "required_evidence": "same APK values, IDs/versions and restart readback",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A05",
+      "lane": "CORE",
+      "name": "JPEG preview/cancel",
+      "precondition": "Synthetic local JPEG/PNG input, native approved candidate",
+      "expected": "Preview exact normalized JPEG; cancel0reserve/upload; no original persistence",
+      "required_evidence": "native codec/output descriptor and actual request counters",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A06",
+      "lane": "CORE",
+      "name": "Two dated private saves",
+      "precondition": "Explicit confirmation, two new stable IDs at distinct dates",
+      "expected": "One dispatch each; readyv3 only after exact catalog and byte validation",
+      "required_evidence": "same APK, real Storage SDK, IDs/dates/versions, no raw bytes in report",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A07",
+      "lane": "CORE",
+      "name": "Compare after process restart",
+      "precondition": "Same exact APK, golden ready pair",
+      "expected": "Correct date/ID/version pair and delta; no silent alternate pair",
+      "required_evidence": "APK SHA, process-end/reopen evidence and projection",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A08",
+      "lane": "SECURITY",
+      "name": "A/B/anon isolation",
+      "precondition": "A ready object exists before/after negative probe",
+      "expected": "A authenticated read works; B/no-user-JWT denied by actual API",
+      "required_evidence": "same APK account-switch behavior AND dispatched SDK backend probes; UI absence alone insufficient",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A09",
+      "lane": "SECURITY",
+      "name": "No sign/upsert/copy/move",
+      "precondition": "Disposable IDs only, reviewed negative SDK probe",
+      "expected": "No capability/overwrite/copy; unexpected allow stops without use/logging secret URL",
+      "required_evidence": "sanitized semantic response plus positive object control",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A10",
+      "lane": "CORE",
+      "name": "RAM viewer lifetime",
+      "precondition": "Ready frames, unchanged session; no signed URL",
+      "expected": "Frames revoked <=60s monotonic budget and on lifecycle/session changes",
+      "required_evidence": "same APK timed/lifecycle observation; no clock/TTL modification",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A11",
+      "lane": "ADVERSARIAL",
+      "name": "Confirmed deletion/slot",
+      "precondition": "Disposable settled or never-dispatched intent, no golden deletion",
+      "expected": "Tombstone hides viewer/compare/M4; complete only exact absence and writer condition",
+      "required_evidence": "actual remove/inspect result, same command/version; no400/404/empty-list inference",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A12",
+      "lane": "ADVERSARIAL",
+      "name": "Lost upload/finalize ACK",
+      "precondition": "Reviewed fault boundary AFTER actual SDK request",
+      "expected": "Retain stable photo_id/journal; reconcile same intent, never blind upload",
+      "required_evidence": "actual dispatch trace plus SQLite restart, no synthetic success",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A13",
+      "lane": "ADVERSARIAL",
+      "name": "Lost remove ACK",
+      "precondition": "Actual remove request sent, ACK discarded only in reviewed candidate hook",
+      "expected": "Same delete command reconciles; no false completion or auto new request",
+      "required_evidence": "real API, exact absence proof and pending journal",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A14",
+      "lane": "ADVERSARIAL",
+      "name": "Session replacement/late callback",
+      "precondition": "In-flight real request; A->B or same-owner replacement",
+      "expected": "Old callback cannot paint/unlock new session; old intent retained",
+      "required_evidence": "same exact APK session/process trace; metric draft preserved",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A15",
+      "lane": "ADVERSARIAL",
+      "name": "Upload-delete race",
+      "precondition": "Separate disposable date; actual writer in-flight",
+      "expected": "No reappearance after verified deletion; unsettled writer stays pending/holds slot",
+      "required_evidence": "real publish/delete ordering, not only local SQL simulation",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A16",
+      "lane": "ADVERSARIAL",
+      "name": "Concurrent final slot",
+      "precondition": "2seed reservations;2parallel reserve probes with stable IDs",
+      "expected": "Exactly one third reservation; loser no fourth slot; explicit cleanup of never-dispatched winner",
+      "required_evidence": "reviewed actual SDK probe; one UI double tap is not server concurrency proof",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A17",
+      "lane": "M4",
+      "name": "Review contract/missing endpoint",
+      "precondition": "Same current owner/range/revision, ready pair or missing endpoint",
+      "expected": "Deltas and pair ID/date/version only; incomplete explicit; tombstone/session change invalidates",
+      "required_evidence": "same APK projection plus existing local contract tests",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    },
+    {
+      "id": "M3A18",
+      "lane": "ADVERSARIAL",
+      "name": "Offline/restart pending",
+      "precondition": "Do not clear app data/uninstall/rekey",
+      "expected": "Original durable intent survives; unknown remains pending; no blind retry",
+      "required_evidence": "actual sqflite/process evidence under same APK",
+      "status": "NOT_RUN",
+      "Android_PASS": false,
+      "exact_APK_required": true
+    }
+  ]
+}

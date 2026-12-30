@@ -1,0 +1,43 @@
+{
+  "kind": "NEW_OFFLINE_ERASURE_CANDIDATE_NOT_REPIN_OF_OLD_PACKAGE",
+  "at_utc": "2026-12-09T16:49:36.857132+00:00",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "new_sources": [
+    "supabase/proposals/progress_photo_erasure.sql",
+    "supabase/proposals/progress_photo_erasure_ports.mjs",
+    "tools/progress_runtime/test_photo_erasure_postgres.py",
+    "tools/progress_runtime/test_photo_erasure_postgres_flow.mjs",
+    "tools/progress_runtime/test_progress_photo_erasure.mjs"
+  ],
+  "source_sha256": {
+    "docs/m3/PROGRESS_M3_NORMALIZER_CODEC_CAPSULE_20261207.json": "c7d820791872817a180fef8ece849b17948121fe8103966f75d91761e849aff2",
+    "supabase/proposals/media_normalize_v01.py": "d4353fe12f5be7ca093e75405b4d1237eba035c6e6c64411f77d0aba19f11324",
+    "supabase/proposals/progress_foundation_v01.sql": "c3ca21d620e25c077ee8270f78aa92fbac51fdaa1de5192d77457fd95c19407e",
+    "supabase/proposals/progress_media_artifact_ports.mjs": "0a9798f04a4eee05966caed6584b63ce58f7cf93140963661f5106dbd8eb4f3b",
+    "supabase/proposals/progress_media_grant_core_v01.mjs": "93f5357d86a6e1bbb433612234a44a86fdcc461e6ccfedaab3169bb8f37efee9",
+    "supabase/proposals/progress_media_grants_v01.sql": "2ca3990cdc6865249e19e931c6a2901ebdf1bd3a299839eff908ffba0311855a",
+    "supabase/proposals/progress_media_read_core_v01.mjs": "4625086bae52101f8097851452f9622c5f42e03a0a505a2de5981d9e13f28f97",
+    "supabase/proposals/progress_media_server_adapters_v01.mjs": "cdbbb0ad1f9b814fd29b38529abca821dde9f5816afbed016c8c6ceb92143d1d",
+    "supabase/proposals/progress_photo_erasure.sql": "b4b5a1ad5d870ba906f1711a5a595e5a8bbc3e7ead9eb1198f9d44dc75aa2914",
+    "supabase/proposals/progress_photo_erasure_ports.mjs": "d13d2f6bc7e32d44d635daf6ed15899eace1bcc87fc59a1ea10dd106a4c04467",
+    "supabase/proposals/progress_photo_normalizer_port.mjs": "c36d6d333b820b707832d512bc92e2de7a50beb1d06961020da8b6d6f98ea3cc",
+    "supabase/proposals/progress_photo_upload_core.mjs": "da045a1db4feadd18c1851eaa9da2019e9e11f16187d8bffc3ae7ec13ee54a0f",
+    "supabase/proposals/progress_photo_upload_http.mjs": "67ccfc15b6fe17957112928dcb6217f9fff635e5034a4ef8b13b12671056789e",
+    "supabase/proposals/progress_photo_upload_intents.sql": "22349092cb64310a1e53feaa2bde6ce33fc96356f3c06569636badf8aa2f6865",
+    "supabase/proposals/progress_photo_upload_lookup.sql": "fedd690f10e367715e12a5c62d84e9683565241c748b5d8377d5cc5e1013129a",
+    "supabase/proposals/progress_photo_upload_server.mjs": "d714354e5248af0528c12c3e78f33d10c58b1c135e8d49551fc7e057f18b6573",
+    "tools/progress_runtime/test_photo_erasure_postgres.py": "dc55dcf96af48a7107320c5f866008af9e477c1d291eb9160a2b1b0bcb132182",
+    "tools/progress_runtime/test_photo_erasure_postgres_flow.mjs": "8c06c0edef762e87c88303c15ce91c9b273a5d3cf7bf0b7f075dbf12e4461541",
+    "tools/progress_runtime/test_progress_media_artifact_ports.mjs": "32d24e74e6a920251ca4d261942e464e090f6f94c0fa829d6fc0ef950c4c52d2",
+    "tools/progress_runtime/test_progress_media_grant_core_v01.mjs": "15edfe34694fb6c229bb527f0ad778f878ff0de9b636fb42ec39ae1fb171ae7e",
+    "tools/progress_runtime/test_progress_media_read_core_v01.mjs": "a74c62ae0ce0887b48e2d357031abb5794b8e55843eb92826ab1967b65e88f2e",
+    "tools/progress_runtime/test_progress_media_server_adapters_v01.mjs": "f0c8a91eb4e28502fdeda0522861bdacc13e6105f2e86337c9873e5eb5dfd788",
+    "tools/progress_runtime/test_progress_photo_erasure.mjs": "c0cd7947afc03ddc27dcff26b437282d57733f92e3e474fa4b58c24064b61a2c",
+    "tools/progress_runtime/test_progress_photo_upload_core.mjs": "5134c611daa5ca48f370760a4e7adafa4985b1831dc86791dff1e94e3935a424",
+    "tools/progress_runtime/test_progress_photo_upload_http.mjs": "a73aadd7a147d244d5d472b62e7708a959074cc21125c6d1ee597acd79941509"
+  },
+  "historical_UI_pins_file_unchanged_sha256": "1b424ff69cf649a9a227d687fdb555b379b9b685434a8effa9632a8aa29d00ea",
+  "baseline_before_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-erasure-offline\\before.json",
+  "baseline_before_sha256": "8fafb773129525aae5c993f2510f84dddc615696fa864ca96a3f3f4b048ae3fd",
+  "does_not_confer_live_authority": true
+}

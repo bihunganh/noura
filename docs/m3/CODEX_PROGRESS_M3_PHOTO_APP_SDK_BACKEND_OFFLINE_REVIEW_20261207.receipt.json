@@ -1,0 +1,266 @@
+{
+  "kind": "NOURA_M3_PHOTO_APP_OFFLINE_REVIEW_RECEIPT_V1",
+  "verdict": "PASS_BOUNDED_OFFLINE_INTEGRATION",
+  "M3": "PARTIAL",
+  "source_UI_integration": true,
+  "production_media_connected": false,
+  "Flutter_write_gate": false,
+  "real_Auth_DEV_fixture_Storage_device_calls": 0,
+  "existing_source_files_modified": [
+    "lib/features/progress/application/progress_host_providers.dart",
+    "lib/features/progress/presentation/progress_page.dart"
+  ],
+  "old_pin_files_rewritten": false,
+  "old_UI_readonly_matching": 59,
+  "authorized_UI_pin_input_transitions": 2,
+  "original_runtime_source_pins_preserved": 341,
+  "runtime_external_preserved": 126,
+  "runtime_tools_preserved": 4,
+  "test_totals": {
+    "new_Dart": 32,
+    "progress": {
+      "passed": 358,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full_flutter": {
+      "passed": 1355,
+      "failed": 0,
+      "skipped": 24
+    },
+    "Node_core": 56,
+    "Node_adapters": 26,
+    "Python_contract": 12,
+    "Python_durable": 11
+  },
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 5.583,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "check": "analyze",
+      "exit_code": 0,
+      "seconds": 15.114,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ]
+    },
+    {
+      "check": "progress",
+      "exit_code": 0,
+      "seconds": 133.872,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency",
+        "1",
+        "test/features/progress"
+      ]
+    },
+    {
+      "check": "flutter-all",
+      "exit_code": 0,
+      "seconds": 303.7,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "--concurrency",
+        "1"
+      ]
+    },
+    {
+      "check": "web",
+      "exit_code": 0,
+      "seconds": 89.027,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ]
+    }
+  ],
+  "component_checks": [
+    {
+      "check": "node-core",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.683,
+      "Auth_DEV_optins": false,
+      "command": [
+        "node",
+        "--test",
+        "tools/progress_runtime/test_progress_media_read_core_v01.mjs"
+      ]
+    },
+    {
+      "check": "node-adapters",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.591,
+      "Auth_DEV_optins": false,
+      "command": [
+        "node",
+        "--test",
+        "tools/progress_runtime/test_progress_media_server_adapters_v01.mjs"
+      ]
+    },
+    {
+      "check": "python-contract",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 5.392,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/progress_runtime",
+        "-p",
+        "test_sr2_offline_contract.py",
+        "-v"
+      ]
+    },
+    {
+      "check": "python-durable",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 3.741,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/progress_runtime",
+        "-p",
+        "test_sr2_durable_offline_operator.py",
+        "-v"
+      ]
+    },
+    {
+      "check": "sr2-check",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 1.703,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "tools/progress_runtime/sr2_offline_contract.py",
+        "--check"
+      ]
+    },
+    {
+      "check": "durable-check",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 1.473,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "tools/progress_runtime/sr2_durable_offline_operator.py",
+        "--check"
+      ]
+    },
+    {
+      "check": "durable-deny-live",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "seconds": 0.146,
+      "Auth_DEV_optins": false,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "tools/progress_runtime/sr2_durable_offline_operator.py",
+        "--live"
+      ]
+    }
+  ],
+  "logs_sha256": {
+    "dev1-analyze.log": "1f062aaced89df33e3cc03f09ac97055dc943a7b8e636ad9277916e7aac7f97d",
+    "dev1-format.log": "1d5ec2dad73a6c067e6a6facab3d4d916325ec05ac3e52a6ba9ef133dd29be4a",
+    "dev1-integration.log": "8ca81cd7c15438b2dd9ebf25608ed5a1cf3d58abc1b35257481454af2e5c1c08",
+    "dev2-analyze.log": "0cd756d8d9fed08bad2fd8f24c14360bc5c7d7bb1323199018422db04f4c38c5",
+    "dev2-format.log": "3ff42236fd435de701bc3d57903de854fc49dbab9791a19d9beacdb588b4a8e9",
+    "dev3-analyze.log": "cfd581854323186af6afc65192ecdbe8010ef6bfd7c0fda92cc9004251792a6e",
+    "dev3-format.log": "62a70644641e2c90796c02933da593e1fcb76abb37af59a47e9fc5a0fcc98007",
+    "dev3-integration.log": "721dedf7db950f12e62fe136a5a98844579737669cb7394fe0800913ca69a3e0",
+    "dev4-analyze.log": "5fd262de4cd4b68a0c3efd2eb0ddb7c98e439249660431e073675f9334209207",
+    "dev4-format.log": "722a01142999d8214081d2ad6677c4e575d9b5cddf0a20f436ed26b61996adc7",
+    "dev4-integration.log": "faeaefd3900be70a750ad541789c96dfb1056f797692394f5546032069a4d50f",
+    "dev5-analyze.log": "f517728a7832437a20f96e84b712350f2b119dc79b837f7ed7bcc1533c837a7b",
+    "dev5-format.log": "5853766dba471ce38ee5af6006a4d529bbf057a1088bc4e4a66c2d606bc17021",
+    "dev5-integration.log": "2eed35c068cee8970d9eea52d2bea00955188293e97d5438c64818a5c42d2236",
+    "dev6-analyze.log": "5ed56bf7a333c94787a36ceb3e429152cbfbee808cfc0db9116db6828ddbe042",
+    "dev6-format.log": "049cac2e4ffc12289796bd6c53d91e02d1dba66131aa0eda329f9b11f61ed445",
+    "dev6-integration.log": "efb65a512d629bd05e4ee5b3a031dbcb6e9193d8046808c265da6bef7aff3914",
+    "dev7-analyze.log": "ce10f5cc3cfef834dc0f4dd493474584092c581638886888849e396b80cbf0fd",
+    "dev7-format.log": "049cac2e4ffc12289796bd6c53d91e02d1dba66131aa0eda329f9b11f61ed445",
+    "dev7-integration.log": "f825a6f08ad259c83f923e7f68c96e179c641af6a11ee431e86d7e1535457b45",
+    "durable-check.log": "a7dcafa53bd1d70328c9fbea8bf8395300b466c349628f34535791bb22ef8c3c",
+    "durable-deny-live.log": "79329b158da071a183aba8729bd44beb672109e6d9a9fce5c627a0400f79dea7",
+    "final-analyze.log": "909fd6f3eb7c83f827b742e0f1b806438b7ea08ba149b6b250f5645dce3784d0",
+    "final-durable-check.log": "a7dcafa53bd1d70328c9fbea8bf8395300b466c349628f34535791bb22ef8c3c",
+    "final-durable-deny-live.log": "79329b158da071a183aba8729bd44beb672109e6d9a9fce5c627a0400f79dea7",
+    "final-format-write.log": "ad1a8b9768d9e465ec0fc39e1137e6adc65825e72b4908b38451dc79cf3db218",
+    "final-format.log": "ea26a9938d2a877618d6df20f831e8129a36de4bc3055416d758f008f7d16292",
+    "final-node-adapters.log": "e78f2b25d92acad8f354634e07830037e77cc2fba76a060380f9fbe2f118be12",
+    "final-node-core.log": "0c9dc9b80ded5d1284e93fd46d1e4b74fa728dc2d0b2c6ef4c4003df0470f134",
+    "final-progress.log": "4f1103e4cae6a45cc86514797bd9f63d684a28aa45b423bd7a91e4e81a5f9165",
+    "final-python-contract.log": "50f2ecbcf59436ba2fbcb1e517ea7714202e15b7d6963c17f4bab59c1c45d34e",
+    "final-python-durable.log": "c755fa07e02775c5b62db764d1eedb27e0c19c5da8aa7cc63cdd0324cc8a1a71",
+    "final-sr2-check.log": "4b6fb0c17f61d21ab26a094e92a209b2dd653e108395804fc2aa351072554088",
+    "final2-analyze.log": "e59d7639083b85107bc8e79c809c8af9424e9a70ae79c8101fa5bccb21c87384",
+    "final2-flutter-all.log": "efb1d545db10c531ac7ae3cc8c6b7d2708f87bc9d23c9acd55aa6f250ab984df",
+    "final2-format.log": "b61dbf934bf8963ea46c05af67e71dc9da05c779d2756d5c08ea996d8b65da1c",
+    "final2-progress.log": "73191a752f6023a44a824be5c8a109309b3c9926f1994a8eaa71f7a02adb50f4",
+    "final2-web.log": "e676415c64309320ebfd82ae98ae68bdcfdcbd6023fcece3c8773b21f7549deb",
+    "node-adapters.log": "0a929114a5740f4a56be44c1e94f615f3948552202ad7f2c1eb8a5df73875539",
+    "node-core.log": "612f979bdc931a748c3ad3d64fd6e44be9fce36a1af202b83b97338184205800",
+    "python-contract.log": "e821a2fcc036dab308fb36fd58870863c76192ac912c817af5008236a8fe823d",
+    "python-durable.log": "6cbf2db2209a3f9e51a856c0e2efad969fa29b629bbaa0f362a69377cdfdd4f0",
+    "sr2-check.log": "4b6fb0c17f61d21ab26a094e92a209b2dd653e108395804fc2aa351072554088"
+  },
+  "report_sha256": "9c4c6c8739eb72d33b86b072bece1f4fa910c120780b74293a3672ef532ec8cd",
+  "capsule_sha256": "8d85a6bbb62c350850c26762cc8219e9176c22d35e5c1f7a16f2e4107f8815e7",
+  "historical_evidence_rewritten": false,
+  "self_review_only_for_new_Codex_sources": true
+}

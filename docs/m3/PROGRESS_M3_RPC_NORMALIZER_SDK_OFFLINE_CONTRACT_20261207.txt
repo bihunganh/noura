@@ -1,0 +1,126 @@
+NOURA M3 — RPC/GRANT, NORMALIZER AND SDK RUNNER OFFLINE — 2026-12-07
+SOURCE ONLY / NO HOSTED AUTH, DEV DATA, STORAGE OR DEVICE EXECUTION AUTHORITY.
+
+Scope and immutability
+This revision adds files only. All605 prior source/document files, old pin
+manifests, prior source capsules, original341 runtime pins/126external/4tools,
+consumed claims and existing app composition/gates stay unchanged. No SQL is
+applied to noura-dev, no new DEV metadata read, credential entry or grant minted.
+Local PostgreSQL tests create a NEW disposable loopback cluster with synthetic
+Auth/profile/photo rows only; no Storage schema/bucket or old cluster is used.
+Synthetic tests are not evidence of real Supabase Auth/JWT/RLS/PostgREST behavior.
+
+Decisions versus proposals
+Approved:inclusive nonoverlap phases, one editable metrics row/account/day,
+authenticated per-request image gateway, capability<=60s, no-store, no direct
+Storage URL. Owner authorized implementing these remaining components OFFLINE.
+P-PHOTO format/limits/codec/quota/retention/delete/export policy is still proposed.
+The normalizer explicitly implements the earlier proposed JPEG/PNG10MiB/20MP,
+orientation-normalized RGB JPEG<=2048long-edge/5MiB, JPEG85/subsampling2, white alpha
+background policy. These are build/test choices under policy tag
+noura-photo-proposal-v01, not silent approval for real uploads/deployment.
+Quota3/day and15minute reservations are NOT implemented/approved by read grants.
+New SQL/runtime and normalizer-build allowlist start disabled/empty, independent
+of Flutter's still-false write gate. No production fake or fallback is installed.
+
+RPC and grant protocol
+progress_media_grants_v01.sql is an offline proposal, NOT an apply manifest or
+generated migration. NEW private tables:runtime config, normalizer build allowlist,
+normalized artifacts and hashed read grants; RLS enabled, all direct table access
+revoked from PUBLIC/anon/authenticated/service_role. NEW service-only invoker RPC
+wrappers call narrowly exposed private definer helpers with empty search_path.
+Privileged helpers are explicit for private Auth/photo tables, not a permission
+workaround. Service-role ACL + role check + delegated live actor checks replace
+auth.uid() for this trusted server path; arbitrary clients cannot delegate UID.
+Normal users/anonymous cannot execute these functions. Custom API schema is NOT
+exposed/configured by this file. No existing phase/metric API or Storage SQL changes.
+
+Per transaction lock order:enabled runtime -> live user -> session -> completed
+profile -> exact owner/photo -> artifact/build -> grant. Read locks retained
+through transaction; clock/JWT/session/grant deadlines rechecked after waits.
+Mint uses DB time, max60s and earlier JWT/session expiry; secret generated only
+on server with CSPRNG32bytes, only SHA256(text secret) stored. Identical mint ID/
+nonce/proof cannot renew deadline; changed ID binding rejects. No caller TTL.
+Read requires ready/version + exact bytes/hash/dimensions/build witness and live
+actor at final authorization. Expired/revoked/deleted/deletion-pending/missing/
+wrong-owner states return generic unavailable, never objects/paths to the client.
+Publish only service/background normalizer:processing expected version -> ready
+version+1 atomically with witness; replay same descriptor idempotent, changed
+descriptor rejected. Auth expiry after writes raises and rolls back together.
+Trusted publisher MUST confirm immutable Storage bytes before calling publish;
+SQL witness alone cannot prove an object exists or that uploaded bytes match.
+Upload/reservation/Storage writer remains outside this grant/read slice.
+
+Issuer server and SDK adapters
+progress_media_grant_core_v01.mjs parses exact4keys:protocol,photo_id,
+expected_version,request_nonce. No owner/session/key/proof/TTL/URL supplied by
+client. Auth verifier before mint, re-verifier and final DB authorization before
+returning capability. Final descriptor cannot drift. Full DB RPC durations are
+deducted from monotonic budget; larger final remaining cannot extend first budget.
+No retry on uncertain mint. Failed calls may have consumed a grant ID/metadata;
+future runtime manifest must disclose/reconcile those rows, not assume no write.
+Response exact protocol/owner/photo/version/grant_id/grant_secret/nonce/TTL/
+remaining, no-store. Secret exists in transient response/RAM, never in URLs/logs.
+Server ports use explicit injected fetch/keys; no constructor/import request,
+listener, env load or deployment. Modern server keys apikey-only, never Flutter.
+SDK grant source captures an ALREADY existing matching SDK lease/token, sends
+fixed endpoint body, bounds response4096bytes and verifies all identity/nonce/
+TTL/cache bindings. Grant budget interpreted conservatively at request start.
+Native grant HTTP client is explicit, request-scoped, no redirects/cookies/cache,
+cancelled on disposal. Web factory rejects. Existing app providers stay null;
+constructing source code is not permission to mint server metadata.
+
+Actual normalizer
+media_normalize_v01.py uses the EXISTING pinned Pillow13.0.0 installation;
+codec capsule pins105Python/native codec files plus Python executable. No install,
+dependency upgrade or Flutter pubspec/lock edit. Build identity includes worker
+source SHA + codec capsule. Caps are OS-specific local evidence, not Linux/Edge
+deploy readiness or a fully reproducible external image-build attestation.
+Actual full decode, reject animation/wrong format/truncation/over-limit dimensions,
+apply EXIF orientation, resize without upscale, alpha composite, create new RGB
+pixels-only image, bounded JPEG encode and decode/marker recheck. EXIF/GPS/XMP/
+IPTC/ICC/comment/original filename not propagated. JFIF framing is retained.
+This strips metadata, not faces/body/identifying photo content, and makes no
+color-fidelity or lossless promise. Determinism tested only for exact pinned codec.
+normalize_in_worker uses a fresh -S Python child with only pinned Pillow directory,
+15s parent deadline,512MiB process memory limit (Windows Job Object / POSIX rlimit),
+bounded length-prefixed stdin/stdout, raw stderr discarded. No file/photo-path
+input, Auth/DB/Storage access or original-image persistence. No all-VM-copy erasure
+claim. Unisolated normalize_bytes is a pure helper for trusted synthetic tests.
+Deployment still requires container/process isolation, patch/rate-limit review,
+approved policy, immutable Storage writer/readback and real failure/revoke tests.
+
+Prepared SDK SR2 runner
+New Dart driver is a separately versioned copy/adaptation of frozen SDK18 runner,
+not a rewrite of old pins. It invokes the REAL pinned Supabase SDK and ordinary
+Progress gateway through synthetic HTTP loopback only, including context,
+nonempty/tombstone snapshots, old receipt lookups and own-session logout guards.
+New durable file journal writes exclusive claim and flushes reserve->dispatch
+BEFORE socket creation, then observed HTTP and verified semantic reply. Unknown
+or disk error blocks ordinary requests; only existing verified-owned cleanup slots
+may still dispatch. Skipped/unverified slots never become PASS.22ordered slots
+include4SYNTHETIC admin facts; bad namespace/row count/schema/health proof rejects.
+File collision/partial claim cannot reopen. No real power-loss/directory durability
+claim. Journal stores IDs/statuses only, not credentials/tokens/health/body values.
+Success requires all18 verified requests AND postflight, not only core cases.
+
+Prepared package binds frozen34namespace/schedule/scope, old A/B M2 UIDs and
+lookup-only commands. Constructor AND network guard restrict HTTP127.0.0.1/::1;
+DEV/remote/proxy/refresh/mutation/Storage routes denied. Synthetic credentials only
+in tests. Old expired command is not retired; gate remains false.
+Python --check/--describe only, --live/--auth/--credentials/--activate denied before
+source checks or any prompt/root creation. No real credential launcher, real admin
+receipt consumer or activated DEV entry is delivered. The runner is now actual
+SDK-backed offline code rather than only a response tape. Future live use requires
+a separately reviewed activation adapter/capsule and explicit owner start; it
+cannot be enabled by toggling old manifests. No existing consumed run is rerun.
+Run SDK SR2 against frozen34/schema BEFORE any media DDL; later schema requires a
+new reviewed baseline. Never edit old oracles/pins to absorb schema drift.
+
+Public docs reviewed, no DEV observations
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/api/securing-your-api
+https://supabase.com/docs/guides/database/postgres/row-level-security
+https://pillow.readthedocs.io/en/stable/reference/ImageOps.html
+https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html
+M3/AC-P/S remain PARTIAL; no runtime acceptance or gate opening by these sources.

@@ -1,0 +1,85 @@
+NOURA M3 FREE CORE — R1 LIVE DISABLED DEPLOY — 10/12/2026
+Status: FREE_CORE_DISABLED_SCHEMA_VERIFIED. M3 remains PARTIAL.
+Run: 0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed. Old claims not reused.
+Workspace: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+
+AUTHORITY AND REQUESTS
+Owner explicitly approved R1/M2 idle until postflight, closed gates, no Auth,
+Storage API/fixture/object/device/D2 replay. All six declared calls completed:
+1 get_project: exact noura-dev/wuhxwgbhioooibquvbrt ACTIVE_HEALTHY.
+2 original read-only catalog: expected post-D2 baseline, no SDK tables/object.
+3 role catalog: honest read-only observer, separate postgres catalog metadata;
+  no session relabeling, token read/input, SET ROLE or privilege escalation.
+4 one apply_migration: progress_m3_free_core_disabled_v1, exact original SQL,
+  normalized wire SHA256 from approved manifest; structured success=true.
+5 original read-only postflight:19/19 comparisons PASS.
+6 get_project: same healthy project/region/PG17.11.0.003 after migration.
+Final budget:6/6requests,5reads,1migration intent,0retry. No further DEV calls.
+R1 metadata freshness/pins passed immediately before the sole migration.
+No new key/scope was needed. Actual successful guarded migration proves its
+execution separately from the earlier read-only catalog declaration.
+Old failed run remains2reads/0DDL; combined old+R1=8calls,1migration total.
+
+WHAT CHANGED ON DEV
+Only approved post-D2 delta:2new private tables,4private routines,4metadata
+RPCs,2Storage row triggers,3narrow policies,1restrictive object-guard change,
+and declared ACL changes. Built-in migration bookkeeping owned by the tool;
+version was not separately queried, no extra call/history repair performed.
+Runtime sdk_photo_runtime=false (exactly1closed singleton), intent rows0.
+Legacy media runtime remains exactly1closed singleton. Client-facing RPCs
+are authenticated-only; only private sdk_photo_allowed predicate executable
+by authenticated role. Exact bodies/args/config/owner/ACL match local oracle.
+No new table client grants in pinned/applied SQL, RLS enabled on new tables;
+actual client/JWT behavior remains outside this scope, not claimed from SQL.
+New before-I/U/D barrier and after-INSERT ledger triggers match definitions;
+existing protect_objects_delete/update_objects_updated_at remain unchanged.
+RESTRICTIVE guard is altered, not bypassed by ALLOW. New INSERT/SELECT/DELETE
+policies match approved operation-specific owner predicates; no UPDATE added.
+All19 comparison details are in LIVE_RESULTS and postflight-comparison.json.
+
+DATA / PRESERVATION
+Bucket remains progress-private/private/JPEG/5242880bytes/versioningDISABLED;
+catalog objects0. Phase rows2, metrics2, photos0; all unchanged. This is catalog
+evidence, not Storage HTTP/file-provider proof. No fixture/object/user writes.
+Bucket-admin/other Storage policy fingerprints, old API routines/client roles
+and pre-existing triggers unchanged. Postflight project stays healthy.
+21/21 input pins match before and after;603historical server/M3 documents
+remain byte-identical. Original manifests/H1/D2 receipts/pins untouched.
+No source code edits this turn; pre-existing dirty/untracked work preserved,
+index empty; no reset/stash/stage/commit/push. New documents only.
+Flutter progressWritesEnabled=false, canCommit=false, candidate read=false,
+native gate=false. Backend runtime gates false. No activation or APK build.
+
+LIMITS / NEXT PRODUCT STEP
+This receipt proves disabled schema deployment, not M3/AC-P3/Android acceptance.
+No Auth/JWT/PostgREST RPC smoke/Storage API/upload/remove/download/fixture or
+device call was allowed. Cache visibility and hosted SDK/trigger behavior
+are unverified despite correct installed definitions. No physical-byte-erasure
+claim, nor hosted image normalization/EXIF guarantee against modified clients.
+Local25SQL checks and1test/5role checks were prior evidence on identical SQL;
+not rerun to inflate counts. Prior54UI tests are separate, no new Flutter/Web
+or Android/runtime PASS claimed for this deployment. No exact APK/SHA here.
+Postflight completed: M2 idle requirement for this run has ended. Future QA
+will need its own idle/activation/Auth/object/device approval.
+
+Next three outputs toward app functionality (PROPOSED, NOT APPROVED HERE):
+1 Review candidate-only activation wiring offline. Normal/default app stays
+  closed; current source still hard-disables read/write/canCommit. No gate
+  toggles or runtime table updates just to test availability.
+2 Prepare exact Android candidate build/QA scope preserving installed apps,
+  sessions and data. Build/install/device actions respect owner video-edit
+  resource limits; no host/Linux/trial or secret in APK.
+3 Bounded real JWT/Storage/API + same-APK QA plan: A/B/anon, at least two
+  dated photos/compare/restart, phase/metrics/deltas, confirmation/cancel,
+  pending/duplicate/lost-ACK/session-switch/late-upload-delete and RAM TTL.
+  Declare retained fixtures/object cleanup/indefinite unknown-writer pending.
+  Only after separate approval may activate or write fixture/object data.
+No new deployment framework or D2 rerun needed. Core15/12 still depends on
+real API/native QA and remains at risk; no completion promise from SQL only.
+
+EVIDENCE
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-free-core-dev-disabled-r1/0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed/
+claim,6intent/result pairs,admission,postflight-comparison,terminal retained.
+No raw credentials, Auth rows, object paths or raw sensitive error bodies.
+Author/operator verification, not an independent backend review.

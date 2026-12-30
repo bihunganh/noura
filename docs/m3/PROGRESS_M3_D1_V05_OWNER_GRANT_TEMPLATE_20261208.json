@@ -1,0 +1,26 @@
+{
+  "collection_approved": false,
+  "execution_approved": false,
+  "expires_at": null,
+  "input_id": "e07e6178-60d9-472d-afed-7126b2b76427",
+  "issued_at": null,
+  "kind": "NOURA_D1V05_EXPLICIT_TWO_PHASE_OWNER_START",
+  "m2_idle": false,
+  "owner_statement": "UNAPPROVED_TEMPLATE_DO_NOT_USE_AS_GRANT",
+  "package_sha256": "fd7d292d7420312327fce495f08ac5e7ed9b86551dc391505f3f2d20b07a5fc4",
+  "run_id": "d84cc9cf-f227-4dd3-929c-8afcbe18d7f0",
+  "scope": "HIDDEN_INPUT_THEN_DISABLED_INFRASTRUCTURE_ONLY",
+  "target": {
+    "id": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "region": "ap-southeast-1",
+    "status": "ACTIVE_HEALTHY"
+  },
+  "timing_policy": {
+    "execution_max_seconds": 1800,
+    "input_max_seconds": 3600,
+    "preflight_max_seconds": 300,
+    "ready_max_seconds": 30
+  },
+  "timing_policy_approved": false
+}

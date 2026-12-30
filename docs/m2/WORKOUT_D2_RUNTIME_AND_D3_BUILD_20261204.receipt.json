@@ -1,0 +1,343 @@
+{
+  "status": "PASS_D2_CORE_JWT_API_D3_APK_PREPARED_NOT_INSTALLED",
+  "project": "wuhxwgbhioooibquvbrt",
+  "binding": {
+    "binding": {
+      "binding_version": 2,
+      "target_project": "wuhxwgbhioooibquvbrt",
+      "run_id": "c71a180a-2b23-41bb-8bd4-47150e11f4fc",
+      "purpose": "m2-d2-d3-runtime",
+      "owners": {
+        "A": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "B": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+      },
+      "timezone_iana": "Asia/Ho_Chi_Minh",
+      "explicit_test_use_confirmed": true
+    },
+    "recorded_at": "2026-12-04T13:50:03.749081+00:00"
+  },
+  "d2": {
+    "status": "PASS_D2_CORE_JWT_API",
+    "checks": [
+      {
+        "name": "readonly candidate preflight already passed",
+        "status": "PASS"
+      },
+      {
+        "name": "SDK A owner matches verified candidate",
+        "status": "PASS"
+      },
+      {
+        "name": "SDK A complete profile",
+        "status": "PASS"
+      },
+      {
+        "name": "SDK A has no previous Workout rows",
+        "status": "PASS"
+      },
+      {
+        "name": "SDK A source ready",
+        "status": "PASS"
+      },
+      {
+        "name": "SDK B owner matches verified candidate",
+        "status": "PASS"
+      },
+      {
+        "name": "SDK B complete profile",
+        "status": "PASS"
+      },
+      {
+        "name": "SDK B has no previous Workout rows",
+        "status": "PASS"
+      },
+      {
+        "name": "SDK B source ready",
+        "status": "PASS"
+      },
+      {
+        "name": "immutable UID pair acknowledged before writes",
+        "status": "PASS"
+      },
+      {
+        "name": "A default reconciled and B still unconfigured",
+        "status": "PASS"
+      },
+      {
+        "name": "A prior settings result reconciled without resend",
+        "status": "PASS"
+      },
+      {
+        "name": "A setting did not configure B",
+        "status": "PASS"
+      },
+      {
+        "name": "B explicit default configured",
+        "status": "PASS"
+      },
+      {
+        "name": "real calendar dates agree in selected IANA zone",
+        "status": "PASS"
+      },
+      {
+        "name": "real JWT catalog exact member count",
+        "status": "PASS"
+      },
+      {
+        "name": "real controller durable queue ready",
+        "status": "PASS"
+      },
+      {
+        "name": "primary draft edit accepted",
+        "status": "PASS"
+      },
+      {
+        "name": "server preview accepted, no parent yet",
+        "status": "PASS"
+      },
+      {
+        "name": "controller confirms through actual SDK",
+        "status": "PASS"
+      },
+      {
+        "name": "durable pending cleared only on exact receipt",
+        "status": "PASS"
+      },
+      {
+        "name": "history complete snapshot boundary",
+        "status": "PASS"
+      },
+      {
+        "name": "AC-W1 server wire 2265/5 working",
+        "status": "PASS"
+      },
+      {
+        "name": "history complete snapshot boundary",
+        "status": "PASS"
+      },
+      {
+        "name": "exercise filter retains whole session",
+        "status": "PASS"
+      },
+      {
+        "name": "AC-W2 bench 1865/3/PR85x5",
+        "status": "PASS"
+      },
+      {
+        "name": "exact repeat is immutable replay",
+        "status": "PASS"
+      },
+      {
+        "name": "B cannot table-read A workout_sessions",
+        "status": "PASS"
+      },
+      {
+        "name": "B cannot table-read A workout_session_exercises",
+        "status": "PASS"
+      },
+      {
+        "name": "B cannot table-read A workout_sets",
+        "status": "PASS"
+      },
+      {
+        "name": "B snapshot cannot load A",
+        "status": "PASS"
+      },
+      {
+        "name": "B scoped receipt absent",
+        "status": "PASS"
+      },
+      {
+        "name": "wrong proof for applied key stays ambiguous",
+        "status": "PASS"
+      },
+      {
+        "name": "authenticated direct parent insert denied",
+        "status": "PASS"
+      },
+      {
+        "name": "authenticated direct parent update denied",
+        "status": "PASS"
+      },
+      {
+        "name": "authenticated direct parent delete denied",
+        "status": "PASS"
+      },
+      {
+        "name": "authenticated direct child insert denied",
+        "status": "PASS"
+      },
+      {
+        "name": "forbidden direct DML preserved exact parent",
+        "status": "PASS"
+      },
+      {
+        "name": "two signed JWT keys same expected version one wins",
+        "status": "PASS"
+      },
+      {
+        "name": "old receipt snapshot remains version1",
+        "status": "PASS"
+      },
+      {
+        "name": "owner spoof field rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "stale catalog revision rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "future date rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "fractional reps rejected on server",
+        "status": "PASS"
+      },
+      {
+        "name": "hard kg cap rejected on server",
+        "status": "PASS"
+      },
+      {
+        "name": "negative previews did not update parent",
+        "status": "PASS"
+      },
+      {
+        "name": "real warning tuples match client",
+        "status": "PASS"
+      },
+      {
+        "name": "cancel preview created no business session",
+        "status": "PASS"
+      },
+      {
+        "name": "SDK refresh preserves owner-bound identity",
+        "status": "PASS"
+      },
+      {
+        "name": "refreshed signed JWT can read calendar",
+        "status": "PASS"
+      },
+      {
+        "name": "revoked real session rejects old signed JWT receipt",
+        "status": "PASS"
+      },
+      {
+        "name": "local SDK auth source locked after signout",
+        "status": "PASS"
+      },
+      {
+        "name": "no unresolved primary pending",
+        "status": "PASS"
+      },
+      {
+        "name": "wire command settled",
+        "status": "PASS"
+      },
+      {
+        "name": "wire command settled",
+        "status": "PASS"
+      }
+    ],
+    "native_tested": false,
+    "configured_timebox_inactivity_single_session_tested": false,
+    "challenge_expiry_wallclock_tested": false,
+    "owner_purpose": "existing approved accounts; old Nutrition/profile data preserved",
+    "retained_test_data": true
+  },
+  "metadata_unchanged": {
+    "bases": true,
+    "bodies": true,
+    "exercises": true,
+    "migrations": true,
+    "privileges": true
+  },
+  "validation_exit_codes": {
+    "format": 0,
+    "tests": 0,
+    "analyze": 0,
+    "web": 0,
+    "android_build": 0,
+    "signature_verify": 0,
+    "python_tests": 0,
+    "diff_check": 0
+  },
+  "full_test_pass": 875,
+  "full_test_skip": 19,
+  "python_test_pass": 4,
+  "apk": {
+    "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime-r4\\noura-workoutdev-4006.apk",
+    "sha256": "4ec1194e843a787729386cb20ecc990814b25fcb037903e4127d4eeb6dcc38e5",
+    "package": "com.example.noura.workoutdev",
+    "version_code": 4006,
+    "signature_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "installed": false
+  },
+  "source_sha256": {
+    "lib/main.dart": "9fda46941aae789f943da2be1eedf203e362a7b7f19976f7da8d9ddd3fe06cd4",
+    "lib/main_workout_dev.dart": "e6142ea50cb910fbccdc2c86709c7a2bfa22f520ddb7992bac3b715b18e11acc",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "lib/dev/workout_runtime_binding.dart": "2e5aee37949599ab8492ba9b0acf360e3871b2311c0e684af73cd39d58d3e9c0",
+    "lib/dev/workout_binding_sink_web.dart": "e12c74a7822cb825072564f6f2b96f2d23681d5c96a1d71eb106112670784b94",
+    "lib/main_workout_runtime.dart": "133738eff8d2de9ebd11bfbce1d050b5729f260bf85a2f9a3708dae2335cab0f",
+    "android/app/build.gradle.kts": "9da53a283e74b83e8643fd330c9121022e7e68f7b7b053e072b7551d9c7d183a",
+    "test/dev/workout_runtime_binding_test.dart": "6330f89a475d098a6c43b2c581fcab431e8641cdcf5a5d3fc420919a04c27708",
+    "test/dev/workout_dev_activation_test.dart": "09b746222134a5028ac40ff6cdbadc86b78c3206f8857e28c7b0d8800f38333f",
+    "test/runtime/workout_dev_auth_preflight_test.dart": "80dda2e399e5245edac32467048d1ec069abc8abb7f1d115cc06e0a14293b456",
+    "test/runtime/workout_dev_d2_test.dart": "6c9cd072017bf668361d7991f3208cd5b856df0d3f92d0633cbef7702b242ffb",
+    "tools/workout_runtime/binding_collector.py": "0b8c5a0d00075c6445a10c98af223c3bf69c40e807c653d6964e38d2965692fd",
+    "tools/workout_runtime/test_binding_collector.py": "97b3214a1f7a793e1ab6c40a858ed31547283138bc66774efb615273cd009692"
+  },
+  "source_guards": {
+    "original": {
+      "changed_existing_files": [],
+      "head_unchanged": true,
+      "index_unchanged": true,
+      "staged_paths": []
+    },
+    "clone": {
+      "changed_existing_files": [
+        "lib/main.dart",
+        "lib/main_workout_runtime.dart",
+        "lib/dev/workout_runtime_binding.dart",
+        "test/dev/workout_runtime_binding_test.dart",
+        "test/runtime/workout_dev_auth_preflight_test.dart"
+      ],
+      "head_unchanged": true,
+      "index_unchanged": true,
+      "staged_paths": []
+    }
+  },
+  "evidence_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-d2-d3-runtime-r4",
+  "retention": "Retain exact D2 session/previews/receipts and local run evidence; no cleanup or resend.",
+  "limitations": [
+    "D3 native lifecycle and AC-W3 not run",
+    "No wall-clock challenge expiry or configured timebox/inactivity/single-session proof",
+    "No production or full M2 acceptance",
+    "No claim that existing test accounts are unused by M0/M1",
+    "D3 activation requires independent review; device-install approval remains separate"
+  ],
+  "evidence_sha256": {
+    "accounts.binding.json": "1cfdde2d0afbc2c35fce853e0e31a40a6f267d15a85dcd72367d7abd4e1c1931",
+    "auth-preflight.json": "d328ce69e8c7b60d8a13a3e0960964ee4a6f2a39f3bf4b16ac56c2ebfd2f372f",
+    "d2-result.json": "26ad9c0547eabbc22e2916091147917885ac394946877f645c922e51a1e4d6ec",
+    "d2-run-manifest.json": "5bbe18c45b38e1f605da11e7a00b08e249611eb57ada3d485785a625271022eb",
+    "d2-runtime.log": "2c1a35f88567312dc9e222fd7f5a8d559bbc9d809c608375a7a3b9ccddb90205",
+    "postflight-metadata.raw.json": "7532d8d72caf3e9e3d509fcdec83d827e4395b71e621e6940af0847d6317430e",
+    "metadata-comparison.json": "57ec1ba39081b9c17ae25844eecd40d81c216ac3eb69b282ee5bad5707ad533d",
+    "postflight-counts.raw.json": "b898b7f9e6cdf53bb095c3e0c57412e9147e334d3265f74abca943f20d0fea9d",
+    "final-source-guards.json": "073f592b2b5e6a301e4b7a9ef13a02259abd7ca671127821d1a9538f272a2816",
+    "final-format.log": "d96a3508469e45bc73902a48be29dfb4d1cac8d4d2256dd0297254b78d88af26",
+    "final-analyze.log": "cb80fa528b5949f1a3c10cd0067ceb879b7407e1d2eedc80e2050f4f9f4cd652",
+    "final-tests.log": "f1fb3c24e94ee7aa15636a73733727e745deb5c704b8f42f2706012c4c67c225",
+    "final-web.log": "ced72524b94048d921fd8db350c9b6fbbc3bb917a30d68b00db2f8200d6dac2f",
+    "final-python-tests.log": "72f5595d3b7def0aedf14601dce26d3ce3ed29eee815fe930e26ed611dc705ec",
+    "android-build.log": "f7e96aa1110427ded565c159d7e1324ac874fd67e49f2930ee013847a338e22c",
+    "apk-badging.txt": "f7ee5d1da74ad60b2ac3a43a327c8436a507815cfe6630721e7a332783ccb422",
+    "apk-signature.txt": "c92a96d967894c2df116c7e85bbb4afa1105faccfb7172eb28b04e3df215e00a",
+    "android-4003-postflight.txt": "997378fa182e42f21c1879327a8dc8e0ad7e6c0c98de9ff297e8d67d69dac111",
+    "final-doc-diff-check.log": "f3d10e478791105dfe7fb63141955ec70ce5b669ab38d8a8644ab7944ab00910"
+  },
+  "local_validation_note": "19 conditional skips are not passing assertions; live D2 was run separately."
+}

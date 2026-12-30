@@ -1,0 +1,8 @@
+{
+  "kind": "OFFLINE_PREPARATION_SCOPE_RECORD",
+  "preparation_approved": true,
+  "B2_live_approved": false,
+  "manifest_sha256": "337826315681893fffb98eb6bb5cd86a3bd14b76d4a367827d72da2e3a71a23c",
+  "owner_statement": "tiếp tục triển khai việc làm và hoàn tất M3",
+  "interpretation": "Authorizes continued offline implementation/preparation. Does not renew consumed B2 live scope or authorize Auth/DEV/Storage/device actions."
+}

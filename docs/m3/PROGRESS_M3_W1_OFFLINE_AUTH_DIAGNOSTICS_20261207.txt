@@ -1,0 +1,114 @@
+NOURA M3 W1 — OFFLINE AUTH DIAGNOSTICS — 07/12/2026
+Verdict: PASS_OFFLINE_DIAGNOSTIC_CANDIDATE / REAL_LOGIN_CAUSE_UNRESOLVED
+Review: author self-review only; no independent/non-author review.
+Owner instruction: bổ sung chẩn đoán offline, gate Flutter đóng, chưa chạy Auth lại,
+không ghi fixture hay tạo Storage.
+
+Workspace/branch/HEAD:
+C:/dev/noura-m2-workout-20261202-151651-verified
+feat/ai-workflow-v2 / baa327057527ba9c3648e0a270e02e3f05b132f7
+Consumed run80347497-532d-49e0-990d-f627a16c1424 remains immutable.
+Manifest d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af
+Wrapper 4b931cd341380813ea5d7fd0fa77982739436b3e5687d37b8c5af52db0e8cd9c
+All53 old source pins match before/after; original wrapper/claim/started/result/
+launcher hashes unchanged. No old source/test repin, run reset or retry authorization.
+
+1. Actual evidence vs offline finding
+Actual W1 Q001 A password login returned HTTP400 with diagnostic HTTP and no bound
+identity. No B/getUser/PostgREST/fixture dispatch. Error body was not retained.
+The previous fresh admin postflight verified empty baseline/Storage0. This task
+makes no new live database or Auth observation and does not infer session cleanup.
+
+Frozen parser checks only raw body.code == string invalid_credentials. Upstream
+Supabase supports an initial HTTPError with numeric code plus error_code/msg,
+and newer code/message response; OAuth errors also have error/error_description.
+Frozen request includes correct /auth/v1/token?grant_type=password, POST JSON
+email/password, and no explicit API-version header. No request change proposed.
+A synthetic initial-format invalid_credentials response reproduces frozen HTTP;
+the candidate identifies ERROR_CODE / INVALID_CREDENTIALS. This is a proved
+diagnostic coverage gap, NOT proof of the real login's body/cause or deployed
+Auth version. Even server invalid_credentials does not isolate email/password/
+missing identity/grant/hook causes. Do not call the earlier run invalid_credentials
+retroactively, infer user fault, or change credentials/API version from this finding.
+
+Public sources consulted07/12 (no DEV requests):
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/auth/debugging/error-codes
+https://github.com/supabase/auth/blob/master/internal/api/errors.go
+https://github.com/supabase/auth/blob/master/internal/api/apierrors/apierrors.go
+https://github.com/supabase/auth/blob/master/internal/api/token.go
+Current upstream examples inform fixtures; no dependency or version upgrade.
+
+2. New candidate, separate from consumed runner
+tools/progress_runtime/w1_auth_diagnostics.py:
+- Pure classifier: initial error_code/numeric code, modern code, OAuth error.
+- Export only fixed allowlisted enums and HTTP status. No message/msg/description,
+  raw body, body hash/length, unknown codes, credentials/tokens/returned IDs/headers
+  or arbitrary exception text. No credential trimming/substitution/reset.
+- Unknown/conflicting/numeric-status-mismatch/invalid fields remain ambiguous.
+  Bound16KiB/depth16, UTF8 JSON object, duplicate keys/NaN rejected.
+- Synthetic observer retains old stop/cleanup/recovery/trace semantics; additive
+  summary only. No live/child factory, real Auth entry, header change or new request.
+  Requires synthetic transport and empty external scratch; refuses live evidence
+  directories before creation/IO. Results stay SYNTHETIC_NOT_LIVE_W1.
+- CLI default/--check offline; unknown args rejected with fixed redacted text.
+Candidate is NOT integrated into the old live runner; future explicit owner retry
+requires adopting/reviewing a new runner and result contract first. No auth start
+approved by this task. Original wrapper remains historical start-authorized but
+consumed, not a new attempt permission; no new run/key/date allocated.
+
+tools/progress_runtime/test_w1_auth_diagnostics.py:
+18new tests, including old-gap reproduction, both response formats/OAuth, allowlist,
+malformed/oversize/deep/conflicting/unknown data, sensitive-field redaction, status
+type checks, no live entry, evidence directory preservation, unchanged full73
+synthetic flow, non-Auth exclusion, actual loopback HTTP400 wire and Unicode/
+whitespace preservation, no retry/no B or RPC after A error.
+
+tools/progress_runtime/run_w1_offline_checks.py:
+Runs existing24R0+46W1 and18new tests (88total) under literal-loopback-only DNS/
+connect/connect_ex fence. Frozen preparation tests expect a locked wrapper;
+supply temporary copied wrapper live/start=false/startpath empty while leaving
+actual consumed files unchanged. Real source-pin validation remains intact
+before/after, no broad validation mock. Temporary test artifacts cleaned.
+Known unrelated frozen malformed-wrapper issue: forged live=true with null start
+path can raise TypeError before Auth rather than typed Stop; CLI still redacts/
+fails closed. Not patched in consumed sources or presented as a permission bypass.
+
+README_W1_AUTH_DIAGNOSTICS.md documents boundaries, commands and future adoption.
+
+3. Final validation
+- Python88 PASS:24R0+46W1+18candidate, no skipped/failed.
+  Final release log after quiet-argument hardening: python-release.log.
+- dart --suppress-analytics format --output=none --set-exit-if-changed .:
+ 234files,0changed,exit0.
+- flutter --suppress-analytics --no-version-check analyze --no-pub:
+ No issues,exit0.
+- flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded:
+ 1078PASS,20SKIP,0failed,exit0.17require optional existing local SQL fixture,
+ 3live opt-ins intentionally absent. No new local SQL cluster/fixture generated
+ and no live test activated. This does not claim current coverage of skipped tests.
+- flutter --suppress-analytics --no-version-check build web --no-pub:PASS/exit0.
+ Existing CupertinoIcons font warning remains; no new visual/native fidelity claim.
+- frozen W1 --check and candidate --check PASS; git diff --check PASS.
+- Validation child environment scrubbed through existing system-only whitelist;
+ no live flags/credentials passed. No DEV Auth/DB/fixture/Storage/device/app/queue
+ operations, no dependency/SQL/gate changes.
+- All372 pre-existing monitored files preserved except STATUS/DECISIONS updates.
+ All53 frozen source pins and actual4run files unchanged. Git index remains empty.
+
+Intermediate offline failures/logs retained:
+first88-predecessor suite86tests failed due2new tests missing required syntheticB
+credential, absent explicit depth bound, and temporary null start-path fixture.
+Added depth bound, supplied syntheticB, used empty string locked fixture; final88
+PASS. No frozen old test/source modified and no remote request attempted.
+One patch context mismatch was corrected; no partial source changes from it.
+
+4. Evidence and state
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-offline-auth-diagnostics-1796582288014
+baseline.json, synthetic-reproduction.json, validation.json, python-release.log,
+format/analyze/flutter-tests/web/package/diagnostic/diff-final.log; receipt hashes.
+Real old W1 report/receipt remain unchanged. New report/receipt are separate;
+STATUS and DECISIONS updated. Existing current ledger remains7PASS/21NOT_RUN.
+M3 PARTIAL. Gate Flutter/ordinary SDK closed. No SDK writer/SQLite/native E2E,
+media/Storage/W1 acceptance or actual login-cause resolution claim.
+

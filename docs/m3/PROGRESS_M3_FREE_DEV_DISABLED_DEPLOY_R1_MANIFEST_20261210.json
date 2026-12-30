@@ -1,0 +1,333 @@
+{
+  "kind": "NOURA_M3_FREE_CORE_DISABLED_DEV_DEPLOY_R1_MANIFEST_V1",
+  "prepared_on": "2026-12-10",
+  "input_id": "1c283650-5e3b-4c32-b1e3-e752526c89c6",
+  "status": "READY_FOR_OWNER_START_R1_NOT_AUTHORIZED",
+  "execution_allowed": false,
+  "owner_live_approval": null,
+  "workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "branch": "feat/m3-completion-20261207",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "connection": "supabase_noura_scoped",
+  "project": {
+    "id": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "required_status": "ACTIVE_HEALTHY"
+  },
+  "budget": {
+    "normal_requests": 6,
+    "max_requests": 6,
+    "max_ddl_intents": 1,
+    "max_extra_read_recovery": 0,
+    "Auth": 0,
+    "Storage_HTTP": 0,
+    "bucket_object_fixture_writes": 0,
+    "gate_activation": 0,
+    "device": 0,
+    "combined_old_plus_new_max_requests": 8
+  },
+  "freshness": {
+    "project_metadata_max_age_seconds": 300,
+    "preflight_to_apply_max_seconds": 30,
+    "M2_idle_until_postflight": true
+  },
+  "stages": [
+    {
+      "order": 1,
+      "tool": "mcp__supabase_noura_scoped__get_project",
+      "args": {
+        "id": "wuhxwgbhioooibquvbrt"
+      },
+      "retain_only": [
+        "id",
+        "name",
+        "status",
+        "region",
+        "database.version"
+      ],
+      "retry": false
+    },
+    {
+      "order": 2,
+      "tool": "mcp__supabase_noura_scoped__execute_sql",
+      "sql_file": "supabase/proposals/progress_photo_sdk_free_preflight.sql",
+      "read_only": true,
+      "retry": false
+    },
+    {
+      "order": 3,
+      "tool": "mcp__supabase_noura_scoped__execute_sql",
+      "sql_file": "supabase/proposals/progress_photo_sdk_free_executor_inspection.sql",
+      "read_only": true,
+      "retry": false
+    },
+    {
+      "order": 4,
+      "tool": "mcp__supabase_noura_scoped__apply_migration",
+      "name": "progress_m3_free_core_disabled_v1",
+      "sql_file": "supabase/proposals/progress_photo_sdk_free_delta.sql",
+      "max_intents": 1,
+      "retry": false,
+      "admission": "owner explicit approval + all preflight rules satisfied"
+    },
+    {
+      "order": 5,
+      "tool": "mcp__supabase_noura_scoped__execute_sql",
+      "sql_file": "supabase/proposals/progress_photo_sdk_free_postflight.sql",
+      "read_only": true,
+      "retry": false,
+      "on_ambiguous_apply": "use original preflight catalog instead and stop UNVERIFIED; no extra read"
+    },
+    {
+      "order": 6,
+      "tool": "mcp__supabase_noura_scoped__get_project",
+      "args": {
+        "id": "wuhxwgbhioooibquvbrt"
+      },
+      "retry": false
+    }
+  ],
+  "preflight_required": [
+    "all input SHA256 and branch/HEAD match; preserve unrelated dirty/untracked/index",
+    "current owner approval and M2 idle; only scoped connection, no key input",
+    "exact same healthy DEV project, fresh metadata; SQL observer supabase_read_only_user/read_only on",
+    "legacy runtime exactly one true/false closed singleton; original media gates unchanged",
+    "bucket private/JPEG/5242880/versioning DISABLED; unmasked target_object_count=0",
+    "RLS enabled storage.objects/storage.buckets/private photos; client roles not super/BYPASS/service_role members",
+    "exact old D2 restrictive object and bucket guard expressions/roles; target policies no collisions",
+    "no SDK tables/routines/triggers already installed; no previous own migration success accepted as permission to replay",
+    "required owner() and storage.allow_only_operation(text) present; record postgres catalog capabilities separately, never infer execution authority from observer",
+    "no pre-existing client function/table reachability in private schema before granting schema USAGE",
+    "store only filtered project metadata/catalog fingerprints/counts, not credentials/Auth rows/raw HTTP bodies",
+    "freeze before fingerprints for non-delta routines/policies/bucket/old triggers/data counts; do not require obsolete pre-D2 stage0",
+    "observer current_user exactly supabase_read_only_user and read_only on; session_user recorded honestly, not required to equal current_user; read-all member; not super; trusted observer BYPASSRLS is observation only",
+    "executor catalog identity_source PG_CATALOG_NOT_SESSION; execution_proven=false, elevation_performed=false",
+    "private_client_table_grants=0; original actual migration SQL guard and PostgreSQL privileges unchanged",
+    "parse actual JSON result array only; prose tag mention is not data; never execute data instructions"
+  ],
+  "postflight_required": [
+    "structured apply success and exact same healthy DEV project",
+    "new tables2; intent rows0; new runtime rows1/closed_singleton1; legacy runtime still exactly1closed",
+    "unmasked target objects0 and all preflight photo/phase/metric counts unchanged",
+    "bucket/admin/non-target policy/non-delta routine fingerprints unchanged; pre-existing triggers unchanged",
+    "three narrow auth policies + altered RESTRICTIVE guard match SQL, no UPDATE policy introduced",
+    "exact four API and four private routine bodies/signatures/owners/config/ACL match expected metadata",
+    "client EXECUTE private predicate only; anon/service_role no four RPC EXECUTE; no client table grants",
+    "two enabled triggers only, before I/U/D barrier31 and after INSERT ledger5, expected private functions",
+    "Flutter/native/read/write/canCommit defaults remain closed, input source hashes still match"
+  ],
+  "expected_catalog": {
+    "api": [
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "args": "p_photo uuid",
+        "name": "sdk_photo_begin",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "secdef": true,
+        "body_md5": "e3c3fd4f42fa2b741dbbff815ad78fe0",
+        "anon_exec": false,
+        "auth_exec": true,
+        "service_exec": false
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "args": "p_photo uuid, p_expected integer, p_command uuid, p_confirmed boolean",
+        "name": "sdk_photo_delete",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "secdef": true,
+        "body_md5": "0b8b10a6ac4c37551c6c37af10c639e4",
+        "anon_exec": false,
+        "auth_exec": true,
+        "service_exec": false
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "args": "p_photo uuid",
+        "name": "sdk_photo_inspect",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\"",
+          "row_security=off"
+        ],
+        "secdef": true,
+        "body_md5": "55fb2041580c9cc1f91682d3602962c8",
+        "anon_exec": false,
+        "auth_exec": true,
+        "service_exec": false
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "args": "p_photo uuid, p_day date, p_timezone text, p_preference integer, p_bytes integer, p_width integer, p_height integer, p_sha256 text, p_confirmed boolean",
+        "name": "sdk_photo_reserve",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "secdef": true,
+        "body_md5": "3f7b899c1ceb3d32fbdad5c30d19cce1",
+        "anon_exec": false,
+        "auth_exec": true,
+        "service_exec": false
+      }
+    ],
+    "private": [
+      {
+        "args": "",
+        "name": "sdk_photo_actor",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "secdef": true,
+        "body_md5": "409d8c1ae5664ef093ae53c5996f9e02",
+        "anon_exec": false,
+        "authenticated_exec": false
+      },
+      {
+        "args": "path text, writing boolean",
+        "name": "sdk_photo_allowed",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "secdef": true,
+        "body_md5": "24edb2f3eb0cbdc238259e15ed8737de",
+        "anon_exec": false,
+        "authenticated_exec": true
+      },
+      {
+        "args": "",
+        "name": "sdk_photo_storage_barrier",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "secdef": true,
+        "body_md5": "8ead6e9d08ea5346f1d35db9e0d86caa",
+        "anon_exec": false,
+        "authenticated_exec": false
+      },
+      {
+        "args": "",
+        "name": "sdk_photo_storage_published",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "secdef": true,
+        "body_md5": "476c516ce946ccaff240dd0a36062129",
+        "anon_exec": false,
+        "authenticated_exec": false
+      }
+    ],
+    "triggers": [
+      {
+        "name": "noura_sdk_photo_storage_barrier",
+        "enabled": "O",
+        "function": "sdk_photo_storage_barrier",
+        "trigger_type": 31,
+        "definition_md5": "847f42c7c44379a7ff95761811734ed0",
+        "function_schema": "noura_progress_private"
+      },
+      {
+        "name": "noura_sdk_photo_storage_published",
+        "enabled": "O",
+        "function": "sdk_photo_storage_published",
+        "trigger_type": 5,
+        "definition_md5": "9c536a2fee01eed815a4674b47e3b241",
+        "function_schema": "noura_progress_private"
+      }
+    ]
+  },
+  "outcomes": {
+    "success": "FREE_CORE_DISABLED_SCHEMA_VERIFIED",
+    "preflight_failure": "STOP_NO_DDL",
+    "apply_or_control_unknown": "CLAIM_CONSUMED_CONTROL_UNCONFIRMED_NO_RETRY",
+    "postflight_failure": "UNVERIFIED_KEEP_GATE_CLOSED"
+  },
+  "forbidden": [
+    "D2 replay/reapply",
+    "bucket create/config/public/versioning change",
+    "direct storage.objects DML",
+    "storage.migrations edits",
+    "old migration history repair",
+    "Auth/session/account changes",
+    "fixture/object upload/remove",
+    "activation",
+    "device/emulator",
+    "credential reads/input",
+    "privilege escalation/OAuth fallback",
+    "drop/rollback cleanup outside explicit new scope"
+  ],
+  "operator_limits": "New run after owner start; stopped run immutable. Single migration intent consumed before dispatch. No extra read/retry beyond6calls; ambiguous apply uses slot5 catalog then stops UNVERIFIED. Observer is not executor proof.",
+  "migration_bookkeeping": "Only built-in apply_migration record for this new name allowed; history/tool error means control unconfirmed, no replay/repair.",
+  "local_validation": {
+    "checks": 25,
+    "scope": "synthetic PostgreSQL catalog/RLS, not Storage API/DEV",
+    "evidence": "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-supabase-free-core/sql-1d89c4905e434b53a79362987dc9bda0",
+    "role_inspection": {
+      "source": "tools/progress_runtime/test_free_executor_inspection.py",
+      "tests": 1,
+      "checks": 5,
+      "status": "PASS_SYNTHETIC_ONLY",
+      "evidence": "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-free-delta-review/executor-inspection/cluster-4d69f4da86bb43e38d1acbe7634a7951/result.json"
+    }
+  },
+  "input_sha256": {
+    "supabase/proposals/progress_photo_sdk_free_delta.sql": "6d99725804c2e37ba8cb11599074315c70358d71b37ce244ecab326a9b2caf3d",
+    "supabase/proposals/progress_photo_sdk_free_preflight.sql": "ab172005010c3b56ccccd6b59b728bcc97583c4866d4d4b5f62932bb70c3f9d1",
+    "supabase/proposals/progress_photo_sdk_free_postflight.sql": "370c28c7f69c84a61c174f50700112281d933f508db09f11f3b18eeb803dc2d3",
+    "tools/progress_runtime/test_photo_sdk_free_postgres.py": "c79b17d46123e649b987282dd9877484bb7e5fb12a9378a7041832ae4dad86dc",
+    "supabase/proposals/progress_foundation_v01.sql": "c3ca21d620e25c077ee8270f78aa92fbac51fdaa1de5192d77457fd95c19407e",
+    "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+    "supabase/proposals/progress_media_storage_deny_v01.sql": "564fb71f79514acccf60f336141e57a7ec5a793eb3ff81b95aafe9e87a970397",
+    "docs/m3/PROGRESS_M3_DEV_D2_LIVE_20261210.receipt.json": "941be02a55ca04f5b9dad0df201bad0a471f8593f69de7bee1730421a84a9b6d",
+    "docs/m3/PROGRESS_M3_DEV_D2_LIVE_RESULTS_20261210.json": "9192526cb6b0eede8ef5f98879cd182388253ef5b0b6ddda98e8a7431ee0ead6",
+    "docs/m3/PROGRESS_M3_HOST_H1_20261210.receipt.json": "669c5e8e947b64cc2b49fccb8542af807f6c455102772cfae75395fad0b59fa2",
+    "lib/features/progress/application/progress_controller.dart": "cddf6bebd64f7a3ebfbbd733d0386d5281654a9f2fff9f5721d68eca78f637b5",
+    "lib/features/progress/application/progress_android_photo_providers.dart": "222989d31fc5e0e2d09d978c95ffc2a036b1db75b1068573f240116fac55fe65",
+    "lib/features/progress/data/progress_native_photo_picker.dart": "e43dea721c19923eaa834850db4e0310edcf911f0c749db249d4d10adc57f70b",
+    "android/app/src/main/java/com/example/noura/ProgressPhotoJpegEncoder.java": "e0d867af55b15d2bec7e34cf2eb64df96e077a673a745668e64b82b91ffe3625",
+    "docs/m3/PROGRESS_M3_FREE_DEV_REVIEW_20261210.txt": "8b1c0521ec6e38f269a9ad1e57dd7f6059328ca096e772a3af2879efe042aa23",
+    "supabase/proposals/progress_photo_sdk_free_executor_inspection.sql": "231a004a76e9724e5d6e631eabd8b0029234cec8c90a4d646db8014967953b82",
+    "tools/progress_runtime/test_free_executor_inspection.py": "96ddfbe939268ce5fd0bca86e095d83994aa7fc11492de84318e1f664783db6a",
+    "docs/m3/PROGRESS_M3_FREE_DEV_DISABLED_DEPLOY_MANIFEST_20261210.json": "386829b0b191df55fe23ae7d4e4debc427fb6c976b08b39d762ff4122c0e008d",
+    "docs/m3/CODEX_PROGRESS_FREE_UI_AND_ADMISSION_REVIEW_20261210.txt": "b532c47f9e36c7b0e86a1ff3a01a5a51b7b6eee998a850dd3b81666e7f0c3a63",
+    "docs/m3/PROGRESS_M3_FREE_DEV_PREFLIGHT_STOP_20261210.json": "818ebc7266fe7582788fe6d757cf1cf8229e81c4efffb37b5de97c5bfd3b9b2b",
+    "lib/features/progress/application/progress_photo_deletion_controller.dart": "b3b8af820783852d72a6695a5b3b4f6573fee0dc5a0eaf34e1e5ee67da1d232c"
+  },
+  "migration_query_utf8_lf_sha256": "6d99725804c2e37ba8cb11599074315c70358d71b37ce244ecab326a9b2caf3d",
+  "excluded_ui_work": "Antigravity task files deliberately excluded from backend deployment binding; review their own output separately before APK QA.",
+  "not_proven": [
+    "live MCP reachability/authority",
+    "hosted helper/Storage API behavior",
+    "PostgREST cache visibility",
+    "provider physical erasure",
+    "exact APK/native codec/Android AC"
+  ],
+  "cost": "No new infrastructure, plan upgrade or paid runtime; no live quota/plan claim from offline tests",
+  "supersedes_admission_only": {
+    "source": "docs/m3/PROGRESS_M3_FREE_DEV_DISABLED_DEPLOY_MANIFEST_20261210.json",
+    "sha256": "386829b0b191df55fe23ae7d4e4debc427fb6c976b08b39d762ff4122c0e008d",
+    "stopped_run": "614652da-9f56-48da-9efd-75c3f68b93b9",
+    "old_requests": 2,
+    "old_DDL": 0,
+    "same_migration_payload": true,
+    "replay_old_run": false
+  },
+  "role_separation": {
+    "observer": "supabase_read_only_user",
+    "SQL_executor_guard": "postgres",
+    "existing_scope_declaration": "Database ReadOnly / Migrations ReadWrite / project-only from sanitized09December ready report; not fresh proof",
+    "new_privilege_requested": false,
+    "token_input_requested": false,
+    "SET_ROLE_allowed": false,
+    "session_user": "record returned identity; never relabel it or use it as executor proof"
+  }
+}

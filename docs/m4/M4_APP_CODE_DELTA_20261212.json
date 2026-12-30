@@ -1,0 +1,389 @@
+{
+  "workspace": "feat/m4-review-20261210",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "base": "working tree before app integration (not HEAD)",
+  "c11InputsSha256": "040ae7fb05ac198a36043e39afc1d895c0300ce7b4e09a7c8d4c5709ace13131",
+  "fixtureSha256": "5ffe52cd0f3bffa0b2b6ee390fef5e49ab6bc553f777063ca61f2520aafcf30e",
+  "files": [
+    {
+      "path": "lib/app/noura_app.dart",
+      "before": "ab8f2c0b30a42d7ebea0d02944867599500751ac6c5d7c20544d24a5445ec134",
+      "sha256": "4cb946d2692e7a495e88c335fc77d7382edb027cbcf22a992ebe6c9b4105d578"
+    },
+    {
+      "path": "lib/app/router/app_router.dart",
+      "before": "9d982b32c3ec3f6f515e5312d055ae6775cb3b91bd8c3acec3d92a007d3b02ba",
+      "sha256": "c9749236e63d1d37fd2e19dc41ae451df5cf81cdb06289d0f5bdc59a72b2e05f"
+    },
+    {
+      "path": "lib/app/router/app_routes.dart",
+      "before": "75be4fb344518eb5232df393aef4b27d7770bedf642cb50a0812e89d06c44ad4",
+      "sha256": "d76b3b3f57b058cbaf2cfbd1cd5aea3633622bdf88bb7f2903d48d777d827c89"
+    },
+    {
+      "path": "lib/core/config/progress_candidate_qa_targets.dart",
+      "before": null,
+      "sha256": "268d6f08ea39552d72e20b027238789da8d5cda887a42ac4ed72fcfbb4f64fff"
+    },
+    {
+      "path": "lib/core/config/progress_dev_origin.dart",
+      "before": null,
+      "sha256": "715643124d7eb19cc20416eec4b82386e402bf6018c3f418b6066acccbba0795"
+    },
+    {
+      "path": "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart",
+      "before": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574",
+      "sha256": "946d388e2f755a26ba4ffb23d4a949ac3b80e4bcdab38d070119e6cb34d3b02e"
+    },
+    {
+      "path": "lib/features/progress/application/progress_android_photo_providers.dart",
+      "before": null,
+      "sha256": "2900730f1fb614666245fbb794d74c0eb341d5808e84102567c98261a3df6f59"
+    },
+    {
+      "path": "lib/features/progress/application/progress_comparison_media_binding.dart",
+      "before": null,
+      "sha256": "a49a83270a00024cbc0c4d4a49503d09d7dd364a9dfbdd194c54a81fe265fcdc"
+    },
+    {
+      "path": "lib/features/progress/application/progress_controller.dart",
+      "before": null,
+      "sha256": "2a617caf58f997511ef71a86f276af08384cf5be8b121d39ea77d2e633f313d5"
+    },
+    {
+      "path": "lib/features/progress/application/progress_draft_submission.dart",
+      "before": null,
+      "sha256": "7c44b5ff1e89955f4d796c4fc5bc1370792354889d39abc91fb3b95fc1edd28f"
+    },
+    {
+      "path": "lib/features/progress/application/progress_host_binding.dart",
+      "before": null,
+      "sha256": "e7cec9b45734eecbd5af3045c062482d0474d09ad984e143da474118974d5aad"
+    },
+    {
+      "path": "lib/features/progress/application/progress_host_providers.dart",
+      "before": null,
+      "sha256": "ae164b31f7b0a932bd33ed53874fa2df763bcf29f983f7c85c2ca4520a44b6ad"
+    },
+    {
+      "path": "lib/features/progress/application/progress_media_host_binding.dart",
+      "before": null,
+      "sha256": "ecf73ab1abdb0e4e8b4fd87bc8cf4941e98388162d501ed29a3c208245be63b1"
+    },
+    {
+      "path": "lib/features/progress/application/progress_media_providers.dart",
+      "before": null,
+      "sha256": "4ec141b988e7598f4d9300a5c02dbeec45696b2cff3f84cafc459df104aa0fb6"
+    },
+    {
+      "path": "lib/features/progress/application/progress_pending.dart",
+      "before": null,
+      "sha256": "9bf79736be20fc28a45a9a5bece2e25d00038489b3ae3a408e851c87d8c3aa10"
+    },
+    {
+      "path": "lib/features/progress/application/progress_photo_deletion.dart",
+      "before": null,
+      "sha256": "2d82ac18c7dc066e5c083e7165c4822ce89379a8a58b6a14c71eb21df767b997"
+    },
+    {
+      "path": "lib/features/progress/application/progress_photo_deletion_controller.dart",
+      "before": null,
+      "sha256": "aae79ceccdc0364d1a4db2a5d64f2a8cd7755b0875da896dbc7d0614406546e9"
+    },
+    {
+      "path": "lib/features/progress/application/progress_photo_deletion_providers.dart",
+      "before": null,
+      "sha256": "0cc3db00cc5ea6a50060b1b18e7b0ae751d5c814e399807106fe3a8f326ebf4f"
+    },
+    {
+      "path": "lib/features/progress/application/progress_photo_entry_controller.dart",
+      "before": null,
+      "sha256": "d7de63e2237b8a000d626e8b1f9d1ff19c0a6bcde592f3c7455ab37d74207745"
+    },
+    {
+      "path": "lib/features/progress/application/progress_photo_entry_providers.dart",
+      "before": null,
+      "sha256": "17c3b91e592865ac8bef1caea2a14709e3b95ccc89862d99ba786666bb89166c"
+    },
+    {
+      "path": "lib/features/progress/application/progress_photo_submission.dart",
+      "before": null,
+      "sha256": "ef360054d963326b13bfa6981fbaea054596ab42669b9a41afd9ceda0bf73cbf"
+    },
+    {
+      "path": "lib/features/progress/application/progress_private_media_controller.dart",
+      "before": null,
+      "sha256": "0726bf3c91322195773e2665bc9c6d1b9706197bbe54c5a96285c4b80a5eb619"
+    },
+    {
+      "path": "lib/features/progress/application/progress_protocol.dart",
+      "before": null,
+      "sha256": "ddad7a26c43d694e4331d3cabf729a1371030dc6efa03b48eb2353b60c5a3184"
+    },
+    {
+      "path": "lib/features/progress/application/progress_review_projection.dart",
+      "before": null,
+      "sha256": "cac4d47bf3f33151bf4cc7b084a6125eade987b89552f741fa1ca9d6c96a299a"
+    },
+    {
+      "path": "lib/features/progress/application/progress_runtime_policy.dart",
+      "before": null,
+      "sha256": "24803e2a676787262d672df436316accb110a8512887891a3ef286b47b1a85a1"
+    },
+    {
+      "path": "lib/features/progress/application/progress_submission_providers.dart",
+      "before": null,
+      "sha256": "81bc3737ad56a14c5ab2de10c5bfd4546dda7caaa86ccb53c919426f9bbbe7ea"
+    },
+    {
+      "path": "lib/features/progress/data/progress_candidate_faults.dart",
+      "before": null,
+      "sha256": "7f720899fea40ed5b1733fbb4a7bb986cb53dc5261d7fcbc4be545e0e3b439fd"
+    },
+    {
+      "path": "lib/features/progress/data/progress_candidate_http.dart",
+      "before": null,
+      "sha256": "3557f8fffb098b236a18207f187a61bffca964d4440677618d156b458316c41b"
+    },
+    {
+      "path": "lib/features/progress/data/progress_direct_photo_gateway.dart",
+      "before": null,
+      "sha256": "53166301507176a962391130aa381ef07a614aac0e2ae22d436af28810a3116c"
+    },
+    {
+      "path": "lib/features/progress/data/progress_media_grant_http_io_v01.dart",
+      "before": null,
+      "sha256": "ebbdf11bfd42e2e105beb0fbbfff69fc505d952c64225dee8d330ac4a9e95c93"
+    },
+    {
+      "path": "lib/features/progress/data/progress_media_grant_http_v01.dart",
+      "before": null,
+      "sha256": "8c68a1d840c194b3e40a1c8594a7e867b93b766c37edc599bdf6ca6b73ef9730"
+    },
+    {
+      "path": "lib/features/progress/data/progress_media_grant_source_v01.dart",
+      "before": null,
+      "sha256": "c9ab2006a86c3de5e088b63a8eb06a843171696f2ac0f0a291238d92cc209d48"
+    },
+    {
+      "path": "lib/features/progress/data/progress_media_http.dart",
+      "before": null,
+      "sha256": "1123816fd96d5f82568b5e3a2dea4a68ea740fe0534b69d55cc2832a676c0c23"
+    },
+    {
+      "path": "lib/features/progress/data/progress_media_http_io.dart",
+      "before": null,
+      "sha256": "f8aed010ddb727dad09e0280f36a0604b0de9f0ea2bd90135ddbf957fd43b5af"
+    },
+    {
+      "path": "lib/features/progress/data/progress_media_http_unsupported.dart",
+      "before": null,
+      "sha256": "e6eaaa48305e127593f2bd3df680c7a11bad5c0424d47c795d3d08911d68e5e3"
+    },
+    {
+      "path": "lib/features/progress/data/progress_media_transport.dart",
+      "before": null,
+      "sha256": "b6815a5f5c101c758fa7b0df15a7a51f2d23c5c8b96537461ca0fa53b567c457"
+    },
+    {
+      "path": "lib/features/progress/data/progress_native_photo_picker.dart",
+      "before": null,
+      "sha256": "e54c2e9266cd69c68eafbe0d716a43cbb655fd688946d8dfcbc03a27d8d70d62"
+    },
+    {
+      "path": "lib/features/progress/data/progress_normalized_photo_picker.dart",
+      "before": null,
+      "sha256": "0f69aa77ada11062f79417745a3cc0091d62535b55cd2a6d6fb7fb37799f205a"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_delete_gateway.dart",
+      "before": null,
+      "sha256": "e2bcf007199572e178400148a1246c817991f2c0912da81a204d1d15bce6dc5d"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_delete_http.dart",
+      "before": null,
+      "sha256": "7be70ccda247df27deac8c18b607e251e3ecc7544fdfc9b59e1d503a211d5f2d"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_delete_http_io.dart",
+      "before": null,
+      "sha256": "3cc6c599cc1cc64c22272571c0927e1702c614031879bcfd831b8af172f1b2cc"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_delete_http_unsupported.dart",
+      "before": null,
+      "sha256": "df6c5deb19856357e31bcf595df7024307f4565e2d87986faaad5a07cf1351d0"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_delete_runtime.dart",
+      "before": null,
+      "sha256": "8dbd67c292a71672a2c6ada7b06238abffa3450842326c0c6cf6f32a71ba70c6"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_upload_gateway.dart",
+      "before": null,
+      "sha256": "16903d18996bc3e09a7fad0370c9ae98df44df6f486eface631c3465214955d1"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_upload_http.dart",
+      "before": null,
+      "sha256": "145f15c62c79d9954cde251c1af80cf41206e294c0ebf49d91e7d1221728f948"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_upload_http_io.dart",
+      "before": null,
+      "sha256": "54a05262253743f9e871984749c22934b4fa1eb4b9116cbda2cead09af290b3f"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_upload_http_unsupported.dart",
+      "before": null,
+      "sha256": "f53146ed2bc015da09477a79c3c891963f14b9fa995e52b0e589b9484eabffa9"
+    },
+    {
+      "path": "lib/features/progress/data/progress_photo_upload_runtime.dart",
+      "before": null,
+      "sha256": "d0443fef72f64bddcfb10ab9b68c3195c075ecd3235a9a3135f7c116365bde73"
+    },
+    {
+      "path": "lib/features/progress/data/progress_private_media_runtime.dart",
+      "before": null,
+      "sha256": "0c459907bbe8c4f50a6966979e283721a386e30138bcb88de962830fb163e621"
+    },
+    {
+      "path": "lib/features/progress/data/sqlite_progress_pending_store.dart",
+      "before": null,
+      "sha256": "0c947b4cfe1f4af32825573acc95ee39006aa6149ab22674f7dd61ba113b449e"
+    },
+    {
+      "path": "lib/features/progress/data/sqlite_progress_photo_delete_journal.dart",
+      "before": null,
+      "sha256": "12942ab915db3f7c0e1c11ad961c65b50c36927a127b892178652bc7d5fe76c2"
+    },
+    {
+      "path": "lib/features/progress/data/sqlite_progress_photo_journal.dart",
+      "before": null,
+      "sha256": "474807d7f3bbc4a97bc18e33e2d125506de66a8ede130b10b9ed03b143b50124"
+    },
+    {
+      "path": "lib/features/progress/data/supabase_direct_photo_io.dart",
+      "before": null,
+      "sha256": "6765952459dba12001f0ad8a5d34ab64d8befa2957988ef90633290258907769"
+    },
+    {
+      "path": "lib/features/progress/data/supabase_progress_gateway.dart",
+      "before": null,
+      "sha256": "aca03a4c23fe22161bfdae0f2b84b78aee04da5dfdcc7dc16085dc20f0663ab4"
+    },
+    {
+      "path": "lib/features/progress/data/supabase_progress_media_credentials.dart",
+      "before": null,
+      "sha256": "66696efcfb7cf627a3383f0e8bc18f8783ae30a91fba772fb63f5ee4f28a9897"
+    },
+    {
+      "path": "lib/features/progress/presentation/progress_media_section.dart",
+      "before": null,
+      "sha256": "afde61bd69cba987082e960a7c91e3e9287d5acd630c9449ea9040a82a576a3e"
+    },
+    {
+      "path": "lib/features/progress/presentation/progress_page.dart",
+      "before": null,
+      "sha256": "96eaf7515e7fa1e254c79b56ef897df469b6cd35efdbfa1ee6e8b94cce4cada3"
+    },
+    {
+      "path": "lib/features/progress/presentation/widgets/progress_confirmation_section.dart",
+      "before": null,
+      "sha256": "43eb07f6fd899626585468a7ffe8647633da395d1550d112ef579817f02dbb47"
+    },
+    {
+      "path": "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+      "before": null,
+      "sha256": "b122e60707f6e6d635305ba6c3a9a74b80dc1b6e7c9f4b6adb281cec660b3353"
+    },
+    {
+      "path": "lib/features/progress/presentation/widgets/progress_pending_recovery_section.dart",
+      "before": null,
+      "sha256": "00e67930cb08b3ac85c1346649df51e320375c70eada13a253dc4c780175ec4f"
+    },
+    {
+      "path": "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart",
+      "before": null,
+      "sha256": "851c415a59c4828606e0d3f994137bd9b03c56b4f7ea08239554851cabc54d35"
+    },
+    {
+      "path": "lib/features/progress/presentation/widgets/progress_photo_entry_section.dart",
+      "before": null,
+      "sha256": "3d3d03b0f52987c169919664f173e0da7f78fc245df33d349c3ef766af29e754"
+    },
+    {
+      "path": "lib/features/progress/presentation/widgets/progress_private_photo_panel.dart",
+      "before": null,
+      "sha256": "2f71219c90c86a649cd78754eebf511c7155f231256eb4716fe68a26041dc087"
+    },
+    {
+      "path": "lib/features/progress_review/application/review_app_host.dart",
+      "before": null,
+      "sha256": "15d55995c215aa8bce2c98132817c983189923f9e763892dbc6a1070b3edd17c"
+    },
+    {
+      "path": "lib/features/progress_review/application/review_providers.dart",
+      "before": null,
+      "sha256": "6a97f396e832ac2f0ef5e94153b81ea1dde971f51ffb9b5802eb8723d81f2d64"
+    },
+    {
+      "path": "lib/features/progress_review/data/module_review_source.dart",
+      "before": "32b41567cdd78b257535432869be3727eec07a064cd613a545076cf785221e1c",
+      "sha256": "87267c759d8055875c9a5e776664c1d1acaa2606f694d8976f3b4f38126875e3"
+    },
+    {
+      "path": "lib/features/progress_review/data/review_progress_gateway.dart",
+      "before": null,
+      "sha256": "dc8f4d562be787d975bbbb817cfeb9bf4116507b8928362b04afb517645ea12a"
+    },
+    {
+      "path": "lib/features/progress_review/presentation/progress_review_page.dart",
+      "before": "42c764f1cbcc9d2bd787e091d65a44775429a50597b82ca560af5fa0c160b30b",
+      "sha256": "99a4651dac28cf68dfdc2d95e7d7b70a36da300a56f8b569b6479863e9a5d19f"
+    },
+    {
+      "path": "lib/features/progress_review/presentation/review_route.dart",
+      "before": null,
+      "sha256": "239eb65a4f2e5b9f371f33d7d8d69fd74b17ea32cea5618e038b2f4f513c663b"
+    },
+    {
+      "path": "lib/main.dart",
+      "before": "9fda46941aae789f943da2be1eedf203e362a7b7f19976f7da8d9ddd3fe06cd4",
+      "sha256": "342f02d5bf2cdec4033572d12c30b2ae0553605079bb3db62ed2df50a987e581"
+    },
+    {
+      "path": "pubspec.lock",
+      "before": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+      "sha256": "9de4c8bbca6f2a73e0243fb6e9face50605bb56066a3699c38cf07a05e8d40b2"
+    },
+    {
+      "path": "pubspec.yaml",
+      "before": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+      "sha256": "3b4de43a5c361fbbbb91458073ad0c593c667bc6aafcfadedb9a1b87237075dd"
+    },
+    {
+      "path": "test/app/router/auth_routing_test.dart",
+      "before": "fc35ef67ad8aa8fd5a5524da2078e7d2ce6375d227d371398aa82b6f839482ba",
+      "sha256": "74cae6de70d143feab5892444de7462a4d831c553b7982ff4f5675a2b0eab251"
+    },
+    {
+      "path": "test/features/progress_review/review_app_host_test.dart",
+      "before": null,
+      "sha256": "ba615bf9e69045f8729bcdb1af830054423697a0d3eef9f07e9103f5f5a7cd31"
+    },
+    {
+      "path": "test/features/progress_review/review_diary_source_test.dart",
+      "before": null,
+      "sha256": "a6e9a8310fe66b7eb585e16ec2b483f8605cd78d39d119ae4dfa060a9dd56617"
+    },
+    {
+      "path": "test/widget_test.dart",
+      "before": "b92cb43418d4f55fdd984908772c8ff566b19bdafae9a13813b3afaa46457809",
+      "sha256": "d798325356bf168514dc9e42a8de8e778559507d3b019621584a1a854abff18d"
+    }
+  ]
+}

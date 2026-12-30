@@ -1,0 +1,79 @@
+{
+  "kind": "M3_DELETE_APP_BINDING_OFFLINE_RESULTS",
+  "completed_local_date": "2026-12-10",
+  "status": "OFFLINE_INTEGRATION_PASS_WITH_PRESERVED_INITIAL_FULL_FAILURE",
+  "source_inputs_fixed_during_validation": 572,
+  "checks": {
+    "format": {
+      "exit_code": 0,
+      "files": 336,
+      "changed": 0
+    },
+    "analyze": {
+      "exit_code": 0,
+      "issues": 0
+    },
+    "focused": {
+      "passed": 88,
+      "failed": 0,
+      "skipped": 0,
+      "composition": "18 deletion controller + 3 app binding + 17 confirmation + 50 existing SDK deletion"
+    },
+    "full_initial": {
+      "exit_code": 1,
+      "passed": 1630,
+      "skipped": 25,
+      "failed": 1,
+      "failure_file": "test/features/progress/progress_context_diagnostics_test.dart",
+      "observation": "Existing 200ms local HTTP fixture; configuredCandidate expected, notObserved observed. Socket closed receiving data at teardown. No test/source/timeout changed."
+    },
+    "old_context_file_rerun": {
+      "passed": 31,
+      "concurrency": 1,
+      "exit_code": 0
+    },
+    "full_complete_rerun": {
+      "passed": 1631,
+      "skipped": 25,
+      "failed": 0,
+      "concurrency": 2,
+      "exit_code": 0,
+      "same_frozen_inputs": true
+    },
+    "node": {
+      "passed": 246,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "web": {
+      "exit_code": 0,
+      "warning": "Existing CupertinoIcons font warning"
+    },
+    "local_postgres": {
+      "rerun_this_slice": false,
+      "prior_receipt_checks": 53,
+      "prior_results_not_promoted_to_current_run": true
+    }
+  },
+  "limitations": [
+    "No independent full feature review; Codex authored controller/SDK/app integration",
+    "Deletion UI not delivered or mounted",
+    "No Android APK/device/reopen or real A/B/anon, TTL, Storage absence proof",
+    "No DEV/Auth/hosted SQL/Storage/object/key/device calls",
+    "Runtime Dart/native gates remain false",
+    "Crash before dispatch can retain NULL-status pending; no automatic retirement/rekey/resend"
+  ],
+  "ui_handoff": {
+    "status": "READY_FOR_OWNER_MANUAL_RELAY_NOT_DELIVERED",
+    "task": "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_TASK_20261210.txt",
+    "source_pins": 47,
+    "allowlist": [
+      "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart",
+      "test/features/progress/progress_photo_deletion_section_test.dart",
+      "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.txt",
+      "docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.receipt.json"
+    ]
+  },
+  "M3": "PARTIAL",
+  "target_2026_12_10": "HIGH_RISK"
+}

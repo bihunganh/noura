@@ -1,0 +1,161 @@
+{
+  "status": "PASS_COMPONENT_AFTER_FIX",
+  "recorded_at": "2026-12-03T18:39:33.324293+00:00",
+  "client_date": "2026-12-04 Asia/Saigon",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "incoming_sha256": {
+    "lib/features/workout/presentation/widgets/workout_timezone_settings_panel.dart": "51015802f40a6cea217285a375c833ab8523ccf4abfd8c99ae675c36a48070b9",
+    "test/features/workout/workout_timezone_settings_panel_test.dart": "335c1d8040988b36065895dd9f798996ef0f28f59e096b7933f2cdecbf45e15f"
+  },
+  "user_attachment": {
+    "path": "C:\\Users\\naru miner\\.codex\\attachments\\1f2945a8-5b03-4a46-b3f1-97a42d513ea2\\Pasted text.txt",
+    "sha256": "0740e684e658a50c17e447db5ab54c62930368deb9d6b5290caaa925b506eedd"
+  },
+  "source_sha256": {
+    "lib/features/workout/presentation/widgets/workout_timezone_settings_panel.dart": "f97a660b287063e147ffcd06f40722c31a5d5ecf2a8e149ed095d0412d6eabb3",
+    "test/features/workout/workout_timezone_settings_panel_test.dart": "f7f9086160438712ace7877798c3b8ce1d327701347473f0c3635a5309f90381",
+    "lib/features/workout/presentation/widgets/workout_connected_timezone_settings_panel.dart": "18262599325795ba5241d83632cf4cd1c8e71da3948c08653663fa0448c6767e",
+    "test/features/workout/workout_connected_timezone_settings_panel_test.dart": "0da46b988ed21ed13382371429da55100f8370586a53d7a5f3e4c419bf53a38a",
+    "docs/m2/WORKOUT_TIMEZONE_PANEL_REVIEW_20261204.txt": "4b937bc289568f560a6ca676d673ea4a857b7879a9a9277f19faa8fe47adf5c2",
+    "docs/STATUS.md": "34588d1ad6cf208bd47a8a3f4fa665d9c1e1d7d19fe9e7964326650242ccdf7a",
+    "docs/DECISIONS.md": "8bdd0fdde346d4a87601ada826034586e79c4040532185bd9826b5c424a03061",
+    "docs/AI_PROJECT_BOARD.json": "809ea57b0e867d9c485ed8d1469c7d75b807ce73042d7af4183bf2192925fb54"
+  },
+  "focused_tests": 14,
+  "panel_tests": 12,
+  "provider_entry_tests": 2,
+  "full_tests": 764,
+  "checks": [
+    {
+      "name": "focused",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "test/features/workout/workout_timezone_settings_panel_test.dart",
+        "test/features/workout/workout_connected_timezone_settings_panel_test.dart",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 10.71
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.64
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ],
+      "exit_code": 0,
+      "seconds": 7.0
+    },
+    {
+      "name": "tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 60.52
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ],
+      "exit_code": 0,
+      "seconds": 73.45
+    }
+  ],
+  "guards": {
+    "original_changed_paths": [],
+    "original_file_count": 398,
+    "original_status_matches": true,
+    "original_index_matches": true,
+    "clone_index_matches_before": true,
+    "clone_changed_intake_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "prior_workout_files_checked": 48,
+    "prior_workout_changed_files": [
+      "lib/features/workout/presentation/widgets/workout_timezone_settings_panel.dart",
+      "test/features/workout/workout_timezone_settings_panel_test.dart"
+    ],
+    "pre_antigravity_workout_files_checked": 46,
+    "pre_antigravity_workout_changed_files": [],
+    "clone_staged": [],
+    "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "original_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "branch": "feat/ai-workflow-v2",
+    "original_branch": "feat/ai-workflow-v2",
+    "foundation_sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+    "preference_sql_sha256": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24"
+  },
+  "logs": {
+    "analyze-initial.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-panel-review\\analyze-initial.log",
+      "sha256": "7f873aff5d3bb1f208e194cfba3d215cc440fce092a3a8b439b1a04b0e7fe42f"
+    },
+    "analyze.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-panel-review\\analyze.log",
+      "sha256": "d873ed996d3f94a853829f04dd216becb168e7174e747ff2c54107b2dd47d61b"
+    },
+    "connected.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-panel-review\\connected.log",
+      "sha256": "4dab29868968885ae0677e0838544e0ab093918362ce77e55d53176455f2076b"
+    },
+    "focused.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-panel-review\\focused.log",
+      "sha256": "f9d7518dc1b8534759c56b2e2a50d106bd3f071bf14454581069ded6e8090b90"
+    },
+    "format.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-panel-review\\format.log",
+      "sha256": "55072e2564b0f6a76e493116f5dd81762d76c56951999f2ffccb52ec22aa8660"
+    },
+    "regression-before.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-panel-review\\regression-before.log",
+      "sha256": "819f94dcbbeab51bb6d44427875ba1a70e1ec9a1018c8e91cc96f6ec1f56d7d1"
+    },
+    "tests.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-panel-review\\tests.log",
+      "sha256": "49fc147161305cd3e4a2988c17c107dc3ff24e350ca2d9bed5dbe5b558b0aca6"
+    },
+    "web-build.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-timezone-panel-review\\web-build.log",
+      "sha256": "7a556515da393f7b0713eae2a993ae3d2ba80faf1e88ea8cfa73d8850f35ee0f"
+    }
+  },
+  "fixed_finding": {
+    "severity": "P2",
+    "summary": "Old Save callback acted on latest selection/account or after unmount",
+    "before": "Three synthetic regressions expected0writes but got1 on incoming source",
+    "after": "All three pass with0writes using mounted/controller/exact-rendered-state checks",
+    "not_claimed": "Not a demonstrated JWT/RLS bypass or real remote write"
+  },
+  "limits": [
+    "Settings component and connected provider entry only; no product router/startup override",
+    "Synthetic SDK/gateway tests; no live API/JWT/RLS/native/visual acceptance",
+    "No SQL changes or rerun of prior PostgreSQL proof; no remote apply/seed",
+    "Authoritative IANA local-day resolver/options source and protected session/history adapters remain open",
+    "Independent backend review not completed",
+    "No Git staging/commit/push/PR or original repository edits",
+    "No automatic Antigravity dispatch; user relays results manually",
+    "M2 PARTIAL; required Nutrition/Workout/Progress/AI/Progress Review scope retained"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "status": "PARTIAL_C10_INSTALLED_STARTUP_CLOSED_GATE_CHECKED_WAITING_RETIREMENT",
+  "date": "2026-12-12",
+  "apk_sha256": "a58e1781d9fb07b63c2ee3fdb10b71c7df232b8b76b84093b4ea08471f8e0b80",
+  "device": "Pixel_7/emulator-5554",
+  "project": "noura-dev",
+  "owner_runtime_approval": true,
+  "installed_exact_sha": true,
+  "Android_run": true,
+  "process_starts": [
+    {
+      "start": 1,
+      "pid": "2827",
+      "utc": "2026-12-11T19:36:09.443112+00:00",
+      "purpose": "Closed-gate startup and authenticated Edge rejection pre-floor; not cache retirement acceptance",
+      "APK": "a58e1781d9fb07b63c2ee3fdb10b71c7df232b8b76b84093b4ea08471f8e0b80"
+    }
+  ],
+  "data_clear": false,
+  "pre_floor": {
+    "login_A": "Normal form login200; Progress loaded, no ANR observed.",
+    "edge": "Real Edge POST403 and edge_photo_inspect RPC403 under exact A; gate/floor closed; not successful photo read.",
+    "canonical": "SDK GET400 NoSuchKey masked; diagnostic only, not cache retirement acceptance.",
+    "logout": "Normal app signout, scope null; budget7/login1/logout1, workStoppedfalse.",
+    "after": "App force-stopped; no debugger pause/SDK eval or invoke."
+  },
+  "cache_retirement_floor_utc": "2026-12-11T20:18:12.469327Z",
+  "cache_retirement_floor_local": "2026-12-12T03:18:12.469327+07:00",
+  "gates": {
+    "sdk": false,
+    "legacy": false,
+    "attested": null
+  },
+  "preserve": "29Nov readyv3/exactSHA;03Dec delete_pendingv3/unsettled/same command retained.",
+  "cost_vnd": 0,
+  "next": "After floor, process2 fresh A/B/anon canonical witnesses, conditional attestation and SDK enable, Edge QA/stale; close both gates on exit.",
+  "evidence_sha256": {
+    "A-canonical-closed-pre-floor-state.json": "914ce5627fdc38f4da9897d2dd4e1d47c14ba86b7245bb2d71164456afd554ae",
+    "A-canonical-closed-pre-floor-ui.json": "52defd3aca63178cc6bc878885b53636dd62f999485320797a1366bcbc331d6b",
+    "A-edge-closed-immediate-ui.json": "d3a371356cdc80f1bcd43825a209eb184fe79195c0b2178664ae98b0f93ff85f",
+    "A-edge-closed-state.json": "d449ace07561531a935a3f4de4ae5a60c9c2e109a670ff0999d0baf1769f72a9",
+    "A-login-before-floor.json": "ea92660d074476da8732e407650c6df4170a99bc11b6e9da413caac230156717",
+    "after-install-commands.db": "e5c0a35933526bd89d8f984e63331470ec2b25b0945b8b73ff55c5bc0639f4a8",
+    "after-install-deletions.db": "f51fb5250bcada7a110ec57797afdb446eb2afe89960c8519bbb77ab904ae869",
+    "after-install-photos.db": "7ec2737de52164bc0da376a650d5f3e82feb411709952a6561d070684886c4b1",
+    "before-auth.json": "aa07ef302eb86fd94760d1ab507d4cb562d39d7564f0e0d799b1cb21ea926e1f",
+    "before-commands.db": "e5c0a35933526bd89d8f984e63331470ec2b25b0945b8b73ff55c5bc0639f4a8",
+    "before-deletions.db": "f51fb5250bcada7a110ec57797afdb446eb2afe89960c8519bbb77ab904ae869",
+    "before-photos.db": "7ec2737de52164bc0da376a650d5f3e82feb411709952a6561d070684886c4b1",
+    "closed-edge-wire.json": "cc46a49519e78b183f9ddc98fc4efcaaf0977e6a115cedd3c873a9df1c2f8151",
+    "install.json": "d4772db31faa10ec393794c9d8f0c04ab0f639da941faffddb379d9b84696db9",
+    "installed-sha.json": "940e7c135aa58eceba93f8007fca6a337da2342e76723f404b1d64c594be3f4f",
+    "owner-approval.json": "228b54308429e5b43035816fbea3adc65e42f78e259c3676fea116d63c589915",
+    "pre-floor-final-state.json": "b19423968fb7ff645f5bcd0608c3fca847aa487ecdca9604c903685ed6f686b7",
+    "pre-install.json": "bd522de888e320a1aae7b3d8f855a6298da7000a1c3f2a952945f2ce79109515",
+    "process-starts.json": "369c8dec02e156641618fd64cd95f16f7261803fda48cfca56f019b6a33d0c1d",
+    "wait-boundary.json": "34067d3f3d3a51fdb465a26b6c14e3b5b70c47fc9ec602157fe3c68f9b9add9c"
+  }
+}

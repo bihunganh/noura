@@ -1,0 +1,18 @@
+{
+  "purpose": "OWNER_REPAIRED_CLOCK_ADAPTER_ONE_SHOT_START",
+  "date": "2026-12-07",
+  "measurement_run_id": "cf3e4efe-3888-440f-b256-9df5f4a2fd57",
+  "plan_sha256": "1988729d39ba4080e8677f18437b7928b846bef994fafaa78b43a8053353c0d7",
+  "prepared_capsule_sha256": "424d8c64890e9a813d507d7d67f1ac37bde909bee732ed94c611ca7623951619",
+  "measurement_start_approved": true,
+  "owner_statement": "Duyệt bắt đầu lượt đo mới bằng adapter đã sửa theo manifest. Kiểm tra metadata mới, giữ nguyên claim/bằng chứng cũ và gate Flutter đóng; không Auth, chỉnh clock/TTL, ghi fixture hay tạo Storage.",
+  "clock_SELECT_max": 3,
+  "metadata_SELECT_max": 2,
+  "project_metadata_reads_max": 2,
+  "App_Auth_allowed": false,
+  "clock_JWT_TTL_changes_allowed": false,
+  "fixture_Storage_device_operations_allowed": false,
+  "Flutter_write_gate": false,
+  "automatic_retry_allowed": false,
+  "old_claim_BEFORE_result_must_not_be_reused": true
+}

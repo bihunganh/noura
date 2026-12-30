@@ -1,0 +1,45 @@
+{
+  "status": "OFFLINE_PREPARED_LIVE_QA_NOT_STARTABLE",
+  "source_changes": [
+    "lib/main_progress_candidate.dart",
+    "test/features/progress/progress_candidate_bootstrap_test.dart",
+    "android/app/build.gradle.kts",
+    "android/app/src/progressCandidate/AndroidManifest.xml",
+    "docs/STATUS.md",
+    "docs/PLAN.md",
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md"
+  ],
+  "new_source_files": [
+    "tools/progress_runtime/progress_candidate_apk.py",
+    "tools/progress_runtime/test_progress_candidate_apk.py"
+  ],
+  "input_pins": 79,
+  "R1_input_pins_unchanged": 21,
+  "historical_files_unchanged": 603,
+  "tests": {
+    "focused_Flutter": {
+      "pass": 24,
+      "fail": 0
+    },
+    "full_Flutter": {
+      "pass": 1698,
+      "skip": 25,
+      "fail": 0
+    },
+    "analyze_issues": 0,
+    "format": {
+      "files": 351,
+      "changed": 0
+    },
+    "web": "PASS_existing_Cupertino_font_warning",
+    "inspector_synthetic_tests": 8
+  },
+  "Gradle_APK_native": "NOT_RUN_RESOURCE_HOLD",
+  "all_QA_cases": "18NOT_RUN",
+  "DEV_Auth_Storage_fixture_device": 0,
+  "gates": "CLOSED",
+  "package_sha256": "22a6f70714849094512ab85a325f589a28d3e7f7ff68c69616917ca8c5a7f4f7",
+  "reviewer": "AUTHOR_SELF_REVIEW",
+  "index_empty": true
+}

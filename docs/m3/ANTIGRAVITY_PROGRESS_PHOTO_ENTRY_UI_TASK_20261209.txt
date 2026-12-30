@@ -1,0 +1,86 @@
+NOURA M3 — LOCAL PHOTO ENTRY UI — OWNER MANUAL RELAY
+Status: READY_FOR_OWNER_RELAY_AFTER_CODEX_CHECKPOINT; NOT implemented/delivered.
+Workspace C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Read PROGRESS_M3_NATIVE_PHOTO_ENTRY_CONTRACT_20261209.txt and ALL entries in
+PROGRESS_M3_PHOTO_ENTRY_UI_SOURCE_PINS_20261209.json. Verify before edit and after
+delivery. If mismatch or any output already exists, stop/report; do not repin,
+overwrite concurrent work or change old reports/receipts/claims/pins.
+This is separate from the earlier confirmation UI fix; neither task owns the
+other's files. Codex owns domain/data/host integration/review; owner relays work.
+
+ALLOWLIST — ONLY4 NEW FILES
+lib/features/progress/presentation/widgets/progress_photo_entry_section.dart
+test/features/progress/progress_photo_entry_section_test.dart
+docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_REPORT_20261209.txt
+docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_REPORT_20261209.receipt.json
+No other file changes: SDK/entry/controller/picker/providers/domain/Android/SQL,
+routes/Page, existing panels/confirmation widget, dependencies/theme/shared or
+rolling docs. No stage/commit/push/reset/stash; Codex mounts after review.
+
+PUBLIC UI API / OWNERSHIP
+Standalone ProgressPhotoEntrySection accepts ProgressPhotoEntryController from
+caller. Listen/detach on replacement; never dispose controller/Progress/picker/
+SDK/runtime/journal. State fields phase,date,preview,timezone,message; getters
+writeGateLabel,canPick,canConfirm,canReconcile. Derive busy from state.isBusy;
+do not create independent async busy ownership/success/error state in widget.
+Controller owns outcomes, stale callbacks and journal policy. No SDK/DB/Method-
+Channel/Storage/Auth/calendar request from UI except controller's explicit actions.
+No auto actions in build/reload/listener/rebind or after unknown result.
+
+DISPLAY / ACTIONS
+- Locked/default gate: show exact writeGateLabel; no active choose/confirm/recovery
+  action. Do not enable gate, use forTesting outside tests or hide gate text.
+- Explicit "Chọn ảnh" calls pick() only when canPick. Display picking/loading,
+  canceled/empty/failed states from controller. Local photo preview says "Chưa lưu".
+- Preview is state.preview.clonePreview(): keep one WIDGET-owned clone per
+  selection/controller binding, render RawImage with responsive sizing; dispose
+  old clone on replacement/unmount (safe frame lifecycle). Do NOT use original
+  bytes, MemoryImage/Image.file, global cache, file/URI/name/EXIF or copy original.
+  Replacement/session/locked state immediately removes old preview.
+- ISO date input yyyy-MM-dd binds only user gestures to setDate(ProgressDate).
+  Empty before choosing means account-calendar default; never DateTime.now as
+  hidden target. Invalid text gives local bounded error, disables pick/confirm
+  and revokes any obsolete preview via cancelPreview, not a database operation.
+  A valid changed date requires selecting a new photo. Clear obsolete text/error
+  on controller replacement/binding reset, without setter calls from build or
+  listener/rebuild loops. Capture new form intent, never show old saved over it.
+- After visible preview/date/timezone, explicit "Xác nhận lưu ảnh" calls
+  confirm(userConfirmed:true) only when canConfirm AND text matches state.date.
+  Label explains normalized JPEG/metadata removal before save. No auto confirm
+  from pick/text/change or implicit second button. Do not add a dialog workflow
+  with independent stale/busy state; inline explicit confirmation is sufficient.
+- "Bỏ ảnh" is local cancelPreview only while previewing; omit/disable while SDK
+  busy/pending. Never offer a button to clear pending, new key, erase or resend.
+- "Đối soát ảnh chờ" calls reconcile(userConfirmed:true) only when canReconcile.
+  This can publish metadata server-side but never re-uploads. Unknown/rejected
+  stays pending; null does not assert server absence. Render controller message,
+  not a widget-created success banner. Existing parent reload refreshes photo list;
+  do not auto reload or discard a Metrics draft from this widget.
+
+TESTS REQUIRED
+Gate zero callbacks; explicit pick vs confirm/cancel; valid/invalid/date reset;
+loading/idle/failed/preview/submitting/pending/reconciling/saved. Double tap must
+dispatch once, no UI-local busy ownership. Same controller rebind A->B AND same-
+owner new session; controller replacement/unmount; dispose own preview clone but
+not injected services. Late picker/confirm/reconcile + new form/date/new busy must
+not display old image/success or unlock new operation. New metrics form/phase or
+reload revokes photo preview without clearing that other form. Recovery does not
+pick/submit/upload again, rejected does not clear pending. Real local decoder /
+existing synthetic ports and real local SQLite may be used; no real Auth/device.
+Keep ALL readonly Codex tests unchanged. Use Completers, no sleeps or production
+fallback. Dispose test-owned controllers/timers/preview clones in finally.
+320/390px,1.8text scale: no overflow, >=48px controls, meaningful semantics.
+Use existing theme; do not claim visual fidelity/native/live acceptance.
+
+CHECKS / REPORT / RECEIPT
+Format only2allowlisted Dart files; analyze --no-pub; new widget + readonly native
+picker/entry/controller/SDK integration tests together; whole test/features/progress.
+Record exact commands/exits/counts/logs, intermediate failures/canceled runs and
+source identity. Do not stitch focused results into a full PASS. Report all4 new
+output SHA256s and final readonly pins. Receipt outputs_sha256 excludes itself;
+include exact source-pins SHA256 and log SHA256s. Original reports unchanged.
+No DEV/Auth/keys/SQL/Storage/fixture/object write or device install/run, no app
+mount/runtime/permission/dependency changes. Local synthetic test DBs only.
+Owner manually returns report/receipt to Codex; M3 remains PARTIAL until real
+Android acceptance, not merely a standalone offline widget or green tests.

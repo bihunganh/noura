@@ -1,0 +1,43 @@
+{
+  "status": "OWNER_SR_START_AUTHORIZED_HIDDEN_INPUT_TERMINAL_OPENED_NOT_RUNTIME_PASS",
+  "run_id": "30725eab-cf53-4774-ba5e-ad0cd7cb3afb",
+  "scope_sha256": "d28afd62c3ea0c5b9efc4ac91b673401a0fdcb7c9709f22f3e808c67c33feb14",
+  "wrapper_sha256": "18942af9d94fbce7a72bfced0901858302731e35b2c2f19e80ae541959fe9034",
+  "pin_count": 246,
+  "preflight_observed_at": "2026-12-07T04:31:39.433011+00:00",
+  "preflight_file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-sdk-read-start-1796617896936\\preflight.json",
+  "preflight_sha256": "454da35653fee74fd9490e21baa9162f55ffe56214ff753ff5311ae1d25fde85",
+  "baseline_rows": 34,
+  "source_schema_namespace_accounts_match": true,
+  "before_start_wrapper": {
+    "file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-sdk-read-start-1796617896936\\wrapper-before-start.json",
+    "sha256": "c4f3f172fc38af685acfa52e9f3e45eba96017460e5f9a7214d752559f69bb73"
+  },
+  "terminal": {
+    "process_id": 23332,
+    "script": "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-read-start-1796617896936/start-sdk-read.ps1",
+    "status": "HIDDEN_INPUT_TERMINAL_OPENED_NOT_RUNTIME_PASS"
+  },
+  "raw_tool_inputs_sha256": {
+    "project-result.json": "6ab14d9c150d6bfdb78a369d48947ed26339711d8e62c1de2205f8187c809e19",
+    "sql-result.json": "466ddd33c37e8eb83c9b112eaa5cc46b7a31eb0511f35df24699fd2cfe8addfe"
+  },
+  "flutter_write_gate": false,
+  "Progress_write_operations_allowed": 0,
+  "Storage_operations_allowed": 0,
+  "device_install_run_approved": false,
+  "M2_idle_confirmed": true,
+  "cases_SR": {
+    "SR01": "NOT_YET_VERIFIED",
+    "SR02": "NOT_YET_VERIFIED",
+    "SR03": "NOT_YET_VERIFIED",
+    "SR04": "NOT_YET_VERIFIED",
+    "SR05": "NOT_YET_VERIFIED",
+    "SR06": "NOT_YET_VERIFIED",
+    "SR07": "NOT_YET_VERIFIED",
+    "SR08": "NOT_YET_VERIFIED"
+  },
+  "admin_postflight_required": true,
+  "automatic_retry": false,
+  "M3": "PARTIAL"
+}

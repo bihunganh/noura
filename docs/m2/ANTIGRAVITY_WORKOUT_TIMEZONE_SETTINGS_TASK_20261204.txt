@@ -1,0 +1,60 @@
+NOURA M2 — account timezone settings UI — 04/12/2026
+User-relayed Antigravity task; no automatic dispatch. Antigravity: Flutter UI;
+Codex: business/data/integration/review. Workspace ONLY:
+C:\dev\noura-m2-workout-20261202-151651-verified.
+Read AGENTS.md and WORKOUT_TIMEZONE_SETTINGS_20261204.txt, owner decision,
+WorkoutTimezoneSettingsController/state/provider, reviewed theme/shared widgets.
+Existing files READ-ONLY. Create ONLY:
+lib/features/workout/presentation/widgets/workout_timezone_settings_panel.dart
+test/features/workout/workout_timezone_settings_panel_test.dart
+
+API: WorkoutTimezoneSettingsPanel({required controller, required timezoneOptions,
+super.key}). controller: WorkoutTimezoneSettingsController, caller-owned.
+timezoneOptions: Map<String,String> zone ID -> caller-supplied friendly label.
+Do not dispose controller, query gateway/SDK, calculate timezone offsets/day,
+create an owner/zone choice, or add a built-in/default/auto-selected option.
+Picker callbacks pass zone ID, not label, to controller.select(zone).
+Read immutable controller.state via listener/AnimatedBuilder. Never create/save/
+reload in build. Mounting the panel must not emit a settings write.
+
+Vietnamese fields: default currently read, picker for change, clear static status,
+explicit 'Lưu mặc định' -> saveSelection(). No additional confirmation dialog is
+required: explicit Save button is the user's action. Explain changes apply to new
+sessions, current unsaved session/history unchanged. Display current saved zone
+only as confirmed after successful read/save. No auto-save when selecting.
+Use state.canSelect and canSave; saving immediately disables all actions. Do not
+mirror business validation/version arithmetic, mutate snapshots or retain owner
+private fields in local state across changes. All raw errors stay in controller.
+
+States:
+locked: hide all private saved/selected values.
+loading: progress, no fake initial zone or zero version presented as saved.
+missing: ask explicit first choice, no guessed Vietnam/UTC/device setting.
+ready: show read/saved default and editable choice; Save only canSave.
+saving: lock picker, Save and reload, prevent double-click/keyboard dispatch.
+conflict/uncertain: disable selection/Save; offer 'Tải lại để đối chiếu' -> reload()
+ONLY (read-only reconciliation). No resend/retry-write button. Previous snapshot
+is last-read/unverified, never proof that an uncertain write was not applied.
+failed: show safe message and reload, no guessed values.
+After reload, display controller's new snapshot; do not reapply the old selection
+or automatically save again. Correcting rejected input uses controller's message.
+
+Options can be empty or omit stored zone. Show existing stored zone read-only
+using fallback zone ID if label absent; do not replace/clear it automatically.
+Picker empty/unsupported selection must not assert or choose first entry.
+No fixed UTC offsets/DST math; friendly labels come from caller map.
+Accessible touch>=48, keyboard, real enabled/disabled semantics actions; width
+320/390px and text1.0/1.8; reuse Noura buttons/surface/inline message/theme.
+No global route/provider/host reset after saving. Existing draft must stay intact.
+First-time setup must be usable outside a ready Workout host; panel is standalone.
+Codex will compose route/provider after review; do not wire main.dart/router.
+
+Tests: missing no initial write, explicit choice then Save, phase locks and
+single-dispatch, unchanged-choice disabled, unknown/empty options, rejection,
+conflict/uncertainty -> read0writes and explicit reselect, late A->B/same-owner new
+SDK session/failed profile masking, controller replacement/unmount (not disposed),
+layout/touch/keyboard and actual SemanticsAction.tap. Use synthetic test gateways;
+no real accounts/API. Existing application tests provide harness patterns.
+Run format/analyze/full tests/Web build; return exact logs/exits/file SHA256.
+No Git stage/commit/push/PR, DB apply, catalog import, dependencies/tooling changes,
+existing source edits or M2/native/visual-reference acceptance claim.

@@ -1,0 +1,109 @@
+NOURA M3 — PHOTO DELETION / PENDING UI DELIVERY REPORT (2026-12-10)
+Status: HANDOFF_FOR_CODEX_REVIEW (standalone UI only; NOT mounted; gates CLOSED; M3 remains PARTIAL)
+Date: 2026-12-10 Asia/Saigon
+Role: MANUAL_USER_RELAY_ANTIGRAVITY_UI_ONLY
+
+1. WORKSPACE & SOURCE PIN IDENTITY
+- Target Worktree: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+- Branch: feat/m3-completion-20261207
+- HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7
+- Original C:/dev checkout accessed or mutated: NO
+- Subagents spawned: NO
+- Git stage / commit / push / reset / stash / clean / checkout performed: NO
+- Task File: docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_TASK_20261210.txt
+  SHA-256: a66d1d415612111395d5cfb41fa3809cc361ad61a1287bd011a19422cef20756 (MATCH)
+- Contract File: docs/m3/PROGRESS_M3_DELETE_APP_BINDING_CONTRACT_20261210.txt
+  SHA-256: 395330ea09868289bfc19386134cc673b2cd67c78021459dad08065adbdce890 (MATCH)
+- Source Pin Manifest: docs/m3/PROGRESS_M3_PHOTO_DELETION_UI_SOURCE_PINS_20261210.json
+  SHA-256: ee2ec00778531a5a970d10126fb14efc0c4dcebd400a76a995abcea65c94dadf
+- Pre-Edit Pin Audit: 47/47 read-only source pins MATCH (0 mismatches); all 4 allowlisted outputs absent before edit.
+- Post-Edit Pin Audit: 47/47 read-only source pins MATCH (0 mismatches); 0 existing files modified by Antigravity.
+
+2. ALLOWLISTED NEW OUTPUTS (ONLY 4 FILES)
+1) lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart
+   SHA-256: 6e58634da5a7acc923ffbb35f93ef4bcbf39caede97d826b1e31ca56897795e3 (23236 bytes)
+2) test/features/progress/progress_photo_deletion_section_test.dart
+   SHA-256: 9415cb5e74c9302becaecb62cbdbc6dec24d3f7eb93e74e79c4bed9a73acfd7d (47517 bytes)
+3) docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.txt (this report)
+4) docs/m3/ANTIGRAVITY_PROGRESS_PHOTO_DELETION_UI_REPORT_20261210.receipt.json (receipt; self-excluded from outputs_sha256)
+
+3. IMPLEMENTATION SUMMARY
+- Standalone StatefulWidget ProgressPhotoDeletionSection({required ProgressPhotoDeletionController controller, Key? key}) with caller-owned lifecycle.
+- Attaches/detaches listener cleanly on initState, didUpdateWidget (controller replacement), and dispose; NEVER disposes injected controllers/services; performs zero journal, SDK, Auth, HTTP, Storage, image/thumbnail/MemoryImage/ImageCache, calendar, or provider calls.
+- Zero automatic actions on init/build/listener/reload/rebind; derives busy and status strictly from controller.state with zero widget-owned async busy/result/success flags.
+- Locked gate renders exact controller.writeGateLabel and omits all active check/selector/selected/confirm/cancel/pending/reconcile controls.
+- needsCheck/failed explains that private photos remain withheld until local pending inspection completes and that an empty local journal does NOT imply server absence; exposes explicit 'Kiểm tra yêu cầu xóa chờ' -> inspectPending() only when canCheck && !isBusy.
+- Metadata selector (_DeletionPhotoSelector) uses Material 3 MenuAnchor + MenuController keyed by ValueKey<(ProgressPhotoDeletionController, Object)>((observed, bindingIdentity)) so rebind or controller replacement disposes ONLY its own obsolete popup overlay without closing unrelated app dialogs and without triggering DropdownButton's Navigator.removeRoute during BuildOwner.lockState inside a DialogRoute.
+- Selector choices render '${photo.date.value} · ${photo.id}' (consistent with existing private viewer so same-date photos are distinguishable), never expose URL/path/token/command/proof/hidden metadata or image bytes, keep selected value strictly within current choices, and disable when !canSelect || isBusy.
+- Selected target card displays target/date, explains immediate local hiding while server deletion is verified, exposes explicit inline 'Xác nhận xóa ảnh' -> confirm(userConfirmed: true) only when canConfirm && !isBusy (keeping the loading confirmation card visible while controller hides the photo on submit), and exposes 'Bỏ chọn ảnh' -> cancelSelection() only for unsubmitted selection when not busy.
+- Pending card distinguishes pending/unknown from verified deletion, exposes zero commandId/backend/URL metadata and zero clear/discard/unhide/restore/new-key/resend buttons, and exposes explicit 'Đối soát yêu cầu xóa' -> reconcile(userConfirmed: true) only when canReconcile && !isBusy.
+- Status messages render strictly from controller.state.message; NouraMessageTone.success is used ONLY when phase == ProgressPhotoDeletionPhase.deleted (never for pending/unknown).
+
+4. INTERMEDIATE FAILURES & FIXES (RECORDED HONESTLY)
+All intermediate failed logs are preserved unmodified under the brain scratch directory:
+- Run 1 (analyze exit 1):
+  Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_analyze_20261210.log
+  SHA-256: 883d2cf0bef40e8c9d141bfe1ecbc9191aff971c06beefb37d8bc638ef39dd14
+  Cause: Wrong theme import path ('app_theme.dart' / 'AppTheme') in new test file. Fixed to 'noura_theme.dart' / 'NouraTheme'.
+- Run 2 (analyze exit 1, combo test exit 1 [21 passed, 1 failed]):
+  Analyze Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_analyze_final_20261210.log
+  SHA-256: 94d114b114d18356b4dafadf147e47bc10e47871c6c143264187e9b1bcc67eb6
+  Combo Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_combo_test_20261210.log
+  SHA-256: d58b3d20ecca987935af9f07921d4549a5433f56bd9e5b1d0678ca8bca9ee376
+  Cause: Called NouraTheme.light() instead of getter NouraTheme.light in new test file. Fixed.
+- Run 3 (analyze exit 0, combo test exit 1 [37 passed, 1 failed]):
+  Analyze Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_analyze_v2_20261210.log
+  SHA-256: 804d2643b8f00b0f337efaf1780ff505dbe2e39dd0df2e6b055cbe283acc7210
+  Combo Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_combo_test_v2_20261210.log
+  SHA-256: d392cb88034478fa1512e1aa2d05856cc6521f005dd60d12d1faa4694c31e978
+  Cause: Test expected findsAtLeastNWidgets(2) for an unselected DropdownButton option that is off-stage when hint is active. Fixed assertion and also added controller-replacement popup coverage inside the same test.
+- Run 4 (analyze exit 0, combo test exit 1 [37 passed, 1 failed]):
+  Analyze Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_analyze_v3_20261210.log
+  SHA-256: f8e70290ec7fb861174a00373bcaddd04742f168a7f9aa4c4e14f7937e33c088
+  Combo Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_combo_test_v3_20261210.log
+  SHA-256: 1a5370fa35458b0194b3c8723c92441f07880a1200bb678ea6a443d7620e0d59
+  Cause: Unmounting Flutter DropdownButton while its _DropdownRoute sat above a DialogRoute caused _DropdownButtonState.dispose() -> NavigatorState.removeRoute during BuildOwner.lockState, throwing "setState() or markNeedsBuild() called when widget tree was locked". Fixed in progress_photo_deletion_section.dart by replacing DropdownButton with an owned Material 3 MenuAnchor + MenuController keyed by ValueKey<(ProgressPhotoDeletionController, Object)>((observed, bindingIdentity)).
+- Run 5 (analyze exit 1, combo test exit 1 [21 passed, 1 failed]):
+  Analyze Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_analyze_v4_20261210.log
+  SHA-256: 394cbe8a8353cf46385e37fe982be88b9d2ffddb76e51e997e55e0281abb9561
+  Combo Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_combo_test_v4_20261210.log
+  SHA-256: 943b9fa50bb6296aa9cafa09f1c86b770c47b0fe9a50803dba7e10e4da9f7f0d
+  Cause: Used AppRadii.input instead of AppRadii.control on selector InkWell. Fixed to AppRadii.control.
+
+5. FINAL VALIDATION RUNS (ALL PASS, EXIT 0)
+1) Format apply (2 new Dart files only):
+   Command: dart --suppress-analytics format lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart test/features/progress/progress_photo_deletion_section_test.dart
+   Exit: 0 | Output: Formatted 2 files (0 changed) in 0.06 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_format_apply_v5_20261210.log
+   SHA-256: 9887d1aa0fe48c5a144b22b4a36e508e2bfaa14c0d7f537a3980aa6dd3784285
+2) Non-mutating format check (2 new Dart files only):
+   Command: dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart test/features/progress/progress_photo_deletion_section_test.dart
+   Exit: 0 | Output: Formatted 2 files (0 changed) in 0.06 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_format_check_v5_20261210.log
+   SHA-256: 9887d1aa0fe48c5a144b22b4a36e508e2bfaa14c0d7f537a3980aa6dd3784285
+3) Static analysis:
+   Command: flutter --suppress-analytics --no-version-check analyze --no-pub
+   Exit: 0 | Output: No issues found! (ran in 6.2s)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_analyze_v5_20261210.log
+   SHA-256: e86e1ee729e717ce33a023ce316ccec666401b0b151065421e4328db41a611ae
+4) Combined focused deletion suite (complete run):
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_photo_deletion_section_test.dart test/features/progress/progress_photo_deletion_controller_test.dart test/features/progress/progress_delete_app_binding_test.dart
+   Exit: 0 | Result: 00:05 +38: All tests passed! (38 passed: 17 new widget + 18 unchanged controller + 3 unchanged app-binding; 0 failed; 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_combo_test_v5_20261210.log
+   SHA-256: e07275b6f59e2a8a72250ff41d18f608bd5f0d6076a0a6985bdff2d47991d618
+5) Full test/features/progress suite (complete default parallel run):
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress
+   Exit: 0 | Result: 00:50 +651: All tests passed! (651 passed: 634 pre-existing + 17 new widget; 0 failed; 0 skipped; no lower-concurrency retry needed)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_full_progress_default_20261210.log
+   SHA-256: 402ff3065ead6227a2ab27d7ed13493f0fa4fdd499031d27fcef0a713d81581e
+6) Git diff whitespace/conflict check:
+   Command: git -C "C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura" diff --check
+   Exit: 0 (0 errors; only pre-existing LF->CRLF warnings on untouched rolling docs)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\photo_deletion_git_diff_check_20261210.log
+   SHA-256: 775f12df2e7214e792d07f9f3c4074d22b78acdf4797a5b9a73e370af3ea050e
+
+6. LIMITATIONS & NON-CLAIMS
+- Standalone UI widget only; NOT mounted in ProgressPage, providers, routes, or app shell. Codex owns review and mounting later.
+- Both production write gates remain FALSE; ProgressPhotoDeletionController.forTesting is used only in tests.
+- Local synthetic DeletionPort / DeletionMedia / tracked read gateway fixtures only; zero DEV, Auth, keys, SQL, Storage, fixture/object write, or Android device/ADB execution; zero clock/TTL/permission/gate/dependency changes; zero global ImageCache operations.
+- No claim of visual fidelity against reference images, Android/runtime/hosted erasure, or M3 / AC-P/S acceptance. M3 remains PARTIAL.

@@ -1,0 +1,130 @@
+NOURA M3 — ANTIGRAVITY TASK: STANDALONE LOCAL PROGRESS PANEL
+06/12/2026. READY_FOR_OWNER_MANUAL_RELAY, NOT DISPATCHED.
+
+1. Ownership / workspace
+Owner manually transfers this file to Antigravity, then returns your report paths
+to Codex. No automatic dispatch/integration/acceptance. Use ONLY verified checkout
+C:/dev/noura-m2-workout-20261202-151651-verified, branch feat/ai-workflow-v2,
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7 with the documented M3 dirty delta.
+Read AGENTS.md and docs/m3/PROGRESS_M3_IMPLEMENTATION_BASELINE_20261206.md.
+Do not operate C:/dev/noura. No stash/reset/checkout/commit/push/package upgrade.
+Before edit verify ALL hashes in PROGRESS_M3_UI_SOURCE_PINS_20261206.json.
+If source differs, STOP changes and report exact mismatches; never restore it.
+Codex retains recoverable source baseline outside repo (path in pin manifest).
+
+2. EXACT editable allowlist (new files only)
+lib/features/progress/presentation/widgets/progress_local_panel.dart
+test/features/progress/progress_local_panel_test.dart
+docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.txt
+docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.receipt.json
+No other edits. In particular NO domain/application/data, route/provider/shell,
+theme, asset, dependency, SQL, gateway, fixture or business-document modifications.
+If API blocks a requirement, report a scoped API request; do not patch it yourself.
+No subagents/review dispatch without explicit owner authorization.
+
+3. Deliverable and scope disclosure
+Implement class ProgressLocalPanel extends StatefulWidget:
+  const ProgressLocalPanel({required ProgressController controller, Key? key});
+Import public API from features/progress/application/progress_controller.dart
+and domain/progress.dart. This is an independent panel, NOT an app page/route.
+Caller owns controller; widget listens, detaches on didUpdateWidget/dispose,
+never disposes caller controller. No load/bind/mutation from build/initState.
+Caller starts binding/reads. Existing controller fakes belong ONLY in tests.
+No real network/auth/DB/Storage/media operations, no fake production persistence.
+Always render state.writeGateLabel. Saving is CLOSED, canCommit ALWAYS false.
+Do not show a working Confirm/Save action or label preview as persisted.
+No pending/saving state invented for this slice: transport does not exist yet.
+
+4. Present actual state and issue intentions
+Use ListenableBuilder or correctly managed listeners; NEVER parse dates/numbers,
+calculate delta/overlap/summary/warnings, generate UUIDs/tokens, infer missing=0,
+create controllers/services, or inspect current SDK user in widgets.
+Raw editable text may live in widget-owned TextEditingControllers.
+Controller owns validation and comparison/preview labels; display them verbatim.
+Reset local form text on controller/session/snapshot replacement; do not retain
+old account values. Clear form text when state becomes locked/loading/unavailable.
+
+Read state:
+- locked: sign-in-required explanation, no old records/forms exposed.
+- unavailable: source not connected explanation, no invented sample data.
+- loading: progress indicator; no prior account snapshot visible.
+- failed: sanitized state.message + explicit reload() action; suppress double taps.
+- empty: no-data notice AND forms only if state.canPrepare, with closed-save notice.
+- ready: phase list; daily metrics list (exclude tombstones from visible live rows);
+  compare two date text fields; local phase/metric preparation forms.
+- missing calendar/read-only: show history, disable preparation; explicit reload.
+- draft invalid/conflict: show state.message, preserve useful current-account input;
+  no automatic retry/reload/merge/resend. conflict has explicit reload action.
+- local preview: show preview.title, preview.summary, preview.warningLabels and
+  cancelPreview(). Do not implement warning acknowledgement/server confirmation.
+
+Public actions (read exact signatures in pinned source):
+- reload(); selectPhase(id, version) reloads the phase range and checks version.
+- compareDateText(first, second): controller parses; display
+  state.comparison.weightLabel / waistLabel; state.photoLabel is metadata-only.
+  For explicit photo metadata selection, pass the selected rows' typed dates/IDs
+  to compareDates(first.date, second.date, firstPhotoId:first.id,
+  secondPhotoId:second.id). Controller checks distinct dates/ready/ownership;
+  widget does not calculate it. Show metadata/notice only, no media download.
+- prepareMetricText(dateText:, operation:, expectedVersion:, weight:, waist:).
+  ProgressFieldInput.set(rawText), .clear(), .unchanged() preserve intent.
+  For Create use operation.create + expectedVersion0; do NOT choose this merely
+  because live list omits tombstones. Inspect snapshot.metricOn(selected typed
+  record.date) only for an existing selected row; existing edit/delete uses row
+  version. For free-text new date, send create expected0 and let controller reject
+  duplicates/tombstones, not a widget lookup/parser. Restore is explicit for an
+  existing selected tombstone, same row.version, never blind create over it.
+- preparePhaseText(id?, expectedVersion:, startDate:, endDate:, name:, objective:,
+  note:, delete:). Existing selected row supplies ID/version. No client overlap rule.
+Forms label blank/keep/clear deliberately: new blank optional field can send
+unchanged (resolves null); Edit blank is not silently clear. Expose clear action
+for each metric or explicit field intent. At least one resulting value is checked
+by controller. Hint users to use a decimal point, up to2decimal places.
+Do not parse a free-text date to choose create vs edit; use separate explicit
+Create action and Edit controls bound to a selected record.
+
+5. Interaction/lifecycle and visual constraints
+Vietnamese labels. Existing AppColors/AppSpacing/AppRadii/NouraTheme and shared
+surface/button/inline-message components; inspect actual names before import.
+No shared-theme changes. Scroll forms/results at320/390px, textScale1.0/1.8,
+keyboard visible. Touch targets>=48px, keyboard/focus/semantics accessible.
+Give stable keys for locked/loading/error/content/phase-row/metric-row/forms/
+preview/cancel/reload/compare and text fields, document them in report.
+Avoid dialogs if inline forms suffice. Any async or dialog callback captures
+controller+rendered state and rejects results on controller/session/snapshot
+change or dispose; remove only a route YOU own, never Navigator.pop unrelated UI.
+Do not attach listeners twice or mutate controller during build. Repeated taps
+must not overlap reload/selectPhase calls; disable local in-flight UI controls
+and clear local busy state safely if controller is replaced.
+No visual-fidelity claim without real reference comparison; existing reference
+boards are visual context only, not evidence that this panel matches a design.
+
+6. Widget-test matrix — within allowed test file
+Use pinned progress_controller_test.dart as fixture/API usage reference; do not
+edit/import its test helpers into product. Construct test-only Gateway and
+opaque scopes; no Supabase SDK, real JWT, account data, network or timers leaked.
+Required:
+locked/unavailable/loading/failed-reload/empty/ready/read-only;
+controller replacement while load/phase-select pending, dispose and late result;
+phase inclusive overlap validation surfaced from controller, next-day adjacent;
+metric same-day edit retains ID, clear one/clear both validation; stale version;
+local warning preview+cancel, closed save gate and unchanged snapshot;
+A01/12=70kg/80cm, A06/12=71kg/79cm => +1.00kg/-1.00cm;
+missing field/one/no metric => missing labels, no fake0;
+zero/one/two ready dated PHOTO METADATA only, no generated/real body images;
+account A->B->A never preserves A form values in B;
+320/390px x textScale1.0/1.8, keyboard insets, focus/keyboard,
+SemanticsAction.tap for reload/compare/local preview/cancel and repeated taps.
+Use flutter_test tests; test-only API calls can prime controller outside widget
+build. Record any requirement blocked by the public API rather than mocking it
+into a false product behavior.
+
+7. Validation / report
+Run dart format on two allowed Dart files; flutter analyze --no-pub;
+flutter test --no-pub --reporter expanded test/features/progress.
+Do not run Android installers/flutter drive/test -d; no device operations.
+Return exact file list + SHA256 + diff summary, command/exit/log paths, test
+counts/skips, intermediate failures/fixes and limits. State explicitly:
+standalone local panel only; no app routing/persistence/real Storage/native proof.
+Do not mark M3 or AC-P/S accepted. Codex reruns relevant checks and reviews
+source/hashes before integrating. Only write the four allowlisted files.

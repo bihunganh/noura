@@ -1,0 +1,68 @@
+NOURA M3 — R0 BASIC RETRY1 RESULT / ADMIN POSTFLIGHT — 06/12/2026
+STATUS: STOPPED_NOT_PASS_R0_ADMIN_POSTFLIGHT_MATCH. M3 remains PARTIAL.
+
+Authorization and source binding
+Owner: "Duyệt mở RETRY1 để tôi nhập credentials kín lại. M2 vẫn idle; giữ scope
+R0 cơ bản 7 case, gate đóng, không ghi fixture hay tạo Storage."
+Verified workspace C:/dev/noura-m2-workout-20261202-151651-verified,
+branch feat/ai-workflow-v2, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+27/27 RETRY1 source pins match; Git index empty. Existing dirty work retained.
+Only new RETRY1 scope/manifest activated before input; original run untouched.
+Manifest claim SHA8800efc733459dc316f2b9d8f1d01aa3293ae06ec6d4688853bce28c684b0476.
+Run29461d9c-30af-4d41-bebc-f66b2147c2d3, claimed16:29:57.916715UTC,
+started16:30:01.099402UTC, finished16:30:03.721941UTC (23:30 local06/12).
+Hidden input occurred only in local terminal; raw child output discarded.
+
+Observed result, not inferred cause
+Parent child_exit1; exclusive claim/started/result/launcher-status files retained.
+result.status STOPPED_NOT_PASS_R0. Exactly one trace entry: auth/password/A,
+positive mode, HTTP200. No traced getUser, B login, RPC/private table GET or logout.
+All R01-R06/R10 NOT_RUN. R07-R09 deferred NOT_RUN. Original28case file unchanged.
+HTTP200 does not establish the expected A identity, parsed SDK session, JWT
+validity or PostgREST behavior. Source path stops before a traced getUser attempt;
+sanitized evidence cannot distinguish parsing/session/owner/claim/local guard
+failure. No raw exception/response recovery attempted; exact cause UNDETERMINED.
+This attempt differs from original pre-Dart Windows bootstrap failure.
+
+Cleanup and session disposition
+result.cleanup={A:NOT_CONFIRMED}; B not attempted. No local logout was dispatched.
+Runner allows cleanup only a freshly owned getUser-verified current session; this
+attempt never reached that verification. A session may have been issued; cleanup
+and its effect on previous M2 sessions remain unproved. Do not claim no Auth
+effect. No operator logout, refresh, second login, token/cache discovery, account
+reset, global/other-session signout or automatic retry performed.
+No new attempt is authorized by the already-consumed RETRY1 start approval.
+
+Independent read-only admin postflight
+get_project: exact noura-dev/wuhxwgbhioooibquvbrt/ap-southeast-1 ACTIVE_HEALTHY.
+Pinned metadata SELECT observed2026-12-06T16:31:52.093229+00:00, after finished_at.
+Pack validated all7schema sections,16migration entries and PostgreSQL17.11;
+approved A/B existence/confirmed/eligible/profile flags still match, each of
+their6Progress table counts0, Storage bucket count0. No auth.sessions inventory,
+Auth settings or private row contents were read. This metadata cannot prove
+session revocation or absence of changes outside the measured schema/counts.
+Exact finalizer rejected CORE_NOT_PASS, as required; no finalized.json created.
+Metadata MATCH is separate from R10 PASS: R10 remains NOT_RUN, R0 is NOT_PASS.
+Flutter/ordinary SDK mutation gate false; fixture_writes0/storage_operations0.
+No preview/execute, fixture writes, Storage provisioning, native/device operation.
+
+Evidence and verification
+Run directory:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-r0-live/29461d9c-30af-4d41-bebc-f66b2147c2d3
+Fresh admin postflight, source/Git validation, rejection and SHA256 assessment:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-r0-retry1-postflight-1796574710011
+Preflight/activation/terminal receipt:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-r0-retry1-start-1796574472250
+Original run ae13db9f-c564-40df-b325-4a4b504e13fb preserved, claim SHA remains
+0300fb252330bbede24febb3e13c7a47964452a265946faf202eb56078d8001e.
+No source/SQL/Dart/test/dependency change during result closeout. Docs only:
+this report/receipt, STATUS, PLAN, DECISIONS and AI_PROJECT_BOARD. Package check,
+fresh metadata pack/order check, fail-closed finalizer and git diff --check used;
+prior Flutter/Python suites not represented as fresh reruns for this docs task.
+Author self-review only. No M3/AC-P/S/native/production acceptance.
+
+Next bounded work (proposal only)
+Offline synthetic fixtures may add fixed redacted stage/failure categories to
+distinguish session parsing, owner mismatch and claim validation, with no raw
+token/email/SDK error persisted. This is not a confirmed repair of this run.
+No RETRY2 manifest/claim or new credential prompt has been created or launched.

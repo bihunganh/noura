@@ -1,0 +1,68 @@
+NOURA M3 — CODEX F1/P2 UI RE-REVIEW — 06/12/2026
+VERDICT: PASS_BOUNDED_F1_UI_REVIEW (final checks PASS in sibling receipt).
+Disposition: F1/P2 CLOSED for this standalone local component. Eligible for
+future Codex composition; NOT wired into routes/providers/backend by this review.
+M3 remains PARTIAL, write gate CLOSED, no milestone owner acceptance inferred.
+
+1. Intake / exact scope
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, feat/ai-workflow-v2 unchanged.
+Actual diff against retained fix baseline: exactly two editable UI/test files
+changed; twenty read-only fix inputs MATCH, including original15pins and the
+unchanged Codex regression. Exactly two new FIX_REPORT files observed; no
+other source/business-document changes from Antigravity detected by retained
+review-output hashes. Three fix output hashes and fix receipt self hash match
+owner-provided values. Retained24candidate source/doc copies and three author
+logs before reviewer documentation changes.
+
+2. F1 fix review
+New synchronous-start bracket reserves only the initial loading emit for the
+current UI action. Subsequent source notification invalidates local operation
+token and clears busy ownership. Old finally checks token/controller and cannot
+clear the new operation. No ownerId-only shortcut: same-owner new scope works.
+Deferred synchronization invalidates busy after silent getter-state changes out
+of loading without reintroducing the old deferred-clear loop.
+No business/controller/API/auth changes. Caller ownership, current-account form
+behavior, stale callbacks, double-tap suppression and closed save gate preserved.
+
+3. Evidence level and current checks
+Author reported107Progress PASS. Codex independently reran the current Progress
+directory:107PASS, including two original read-only Codex regressions,88domain/
+controller cases and17widget cases (11original +6new). Original regressions that
+failed during prior review now pass unchanged; source hash remains pinned.
+Fresh full Flutter1005PASS +2runtime opt-inSKIP; format223files/0change,
+analyze0issues, Web build and git diff --check exit0.
+Fresh full Flutter/format/analyze/Web/diff-check command/exits/counts/log SHA256
+are recorded in sibling receipt. No fresh PG, real JWT, Storage or native work.
+This is Codex integration review of Antigravity UI, not independent whole-M3
+review (Codex authored the domain/controller). No subagent/external reviewer.
+
+4. Author log hash discrepancy — do not label MATCH
+task-185.log(format) and task-186.log(analyze) match declared hashes.
+FIX_REPORT and receipt declare task-187.log SHA256 as:
+48b82df3109fbe0a3360f135377b6a5d6efe77d5fe62eebe6aa06c6bf06c128c7
+That value has65hex characters and is not a valid SHA256 encoding. Actual
+19248-byte task-187.log has64-character SHA256:
+48b82df3109fbe0a3360f35377b6a5d6efe77d5fe62eebe6aa06c6bf06c128c7
+LF normalization gives the same actual hash; CRLF normalization does not match
+the declared value either. Do not call this newline MATCH or silently alter the
+original author report/receipt. Captured raw log ends107PASS; fresh Codex runs
+provide separate verification. This receipt records an erratum, not a rewritten
+author artifact or claim that the original test-log hash matched.
+
+5. Remaining boundaries
+No newly reproduced P1/P2 in this bounded fix/source/test review. F1 closure
+accepts component quality for local integration, not functional M3 acceptance.
+No app composition, server calendar/SDK lease integration, protected writer/
+preview/receipt/pending, actual photo normalization/access/TTL/delete/export or
+native comparison/preservation proof. Existing Web CupertinoIcons warning stays.
+Keep prior failing reports/results as history; no tests removed/skipped to pass.
+Original C:/dev/noura and M2 accepted source/gates unchanged by this review.
+No DB/storage provisioning, device action, commit/push or automatic dispatch.
+
+6. Next implementation boundary
+Codex next owns authenticated Progress read/calendar and protected writer/API/
+durable pending integration, followed by real private media lifecycle/export and
+main-app composition against these reviewed widgets. Foundation SQL remains a
+non-applied proposal; remote btree_gist dependency and exact apply package need
+explicit scope/review before provisioning. Do not wire a fake production gateway
+or call missing server/storage behavior complete merely to display this panel.

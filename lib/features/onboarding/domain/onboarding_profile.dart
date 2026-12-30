@@ -19,90 +19,86 @@ enum OnboardingStep { goal, body, activity, plan }
 
 extension NutritionFocusDetails on NutritionFocus {
   String get label => switch (this) {
-    NutritionFocus.weightManagement => 'Weight management',
-    NutritionFocus.muscleAndBodyComposition => 'Muscle & body composition',
+    NutritionFocus.weightManagement => 'Kiểm soát cân nặng',
+    NutritionFocus.muscleAndBodyComposition => 'Cơ và mỡ cơ thể',
   };
 
   String get description => switch (this) {
-    NutritionFocus.weightManagement =>
-      'Manage a lower, stable, or higher body weight.',
+    NutritionFocus.weightManagement => 'Giảm cân, giữ cân hoặc tăng cân.',
     NutritionFocus.muscleAndBodyComposition =>
-      'Support fat loss, muscle growth, or recomposition.',
+      'Hỗ trợ giảm mỡ, tăng cơ hoặc kết hợp cả hai.',
   };
 }
 
 extension WeightGoalDetails on WeightGoal {
   String get label => switch (this) {
-    WeightGoal.loseWeight => 'Lose weight',
-    WeightGoal.maintainWeight => 'Maintain weight',
-    WeightGoal.gainWeight => 'Gain weight',
+    WeightGoal.loseWeight => 'Giảm cân',
+    WeightGoal.maintainWeight => 'Giữ cân',
+    WeightGoal.gainWeight => 'Tăng cân',
   };
 
   String get description => switch (this) {
-    WeightGoal.loseWeight =>
-      'Move toward a lower scale weight with a calorie target.',
-    WeightGoal.maintainWeight =>
-      'Keep your weight stable and build consistent eating habits.',
-    WeightGoal.gainWeight =>
-      'Move toward a higher scale weight with a controlled surplus.',
+    WeightGoal.loseWeight => 'Tôi muốn giảm số kg trên cân.',
+    WeightGoal.maintainWeight => 'Tôi muốn duy trì cân nặng hiện tại.',
+    WeightGoal.gainWeight => 'Tôi muốn tăng thêm vài kg.',
   };
 
   String get directionLabel => switch (this) {
-    WeightGoal.loseWeight => 'Toward a lower scale weight',
-    WeightGoal.maintainWeight => 'Keep scale weight stable',
-    WeightGoal.gainWeight => 'Toward a higher scale weight',
+    WeightGoal.loseWeight => 'Giảm dần',
+    WeightGoal.maintainWeight => 'Giữ ổn định',
+    WeightGoal.gainWeight => 'Tăng dần',
   };
 }
 
 extension BodyCompositionGoalDetails on BodyCompositionGoal {
   String get label => switch (this) {
-    BodyCompositionGoal.loseFat => 'Lose fat',
-    BodyCompositionGoal.buildMuscle => 'Build muscle',
-    BodyCompositionGoal.recomposition => 'Body recomposition',
+    BodyCompositionGoal.loseFat => 'Giảm mỡ',
+    BodyCompositionGoal.buildMuscle => 'Tăng cơ',
+    BodyCompositionGoal.recomposition => 'Tăng cơ và giảm mỡ',
   };
 
   String get description => switch (this) {
-    BodyCompositionGoal.loseFat =>
-      'Reduce body fat while supporting muscle retention.',
-    BodyCompositionGoal.buildMuscle =>
-      'Support muscle growth with protein and a controlled surplus.',
+    BodyCompositionGoal.loseFat => 'Tôi muốn gọn hơn và giữ cơ.',
+    BodyCompositionGoal.buildMuscle => 'Tôi muốn phát triển cơ bắp.',
     BodyCompositionGoal.recomposition =>
-      'Support muscle gain and fat loss around a stable body weight.',
+      'Tôi muốn săn chắc hơn mà vẫn giữ cân.',
   };
 
   String get planExplanation => switch (this) {
     BodyCompositionGoal.loseFat =>
-      'Uses a conservative calorie deficit and a higher protein target. '
-          'It does not guarantee muscle retention.',
+      'Mục tiêu chất đạm giúp bạn giữ cơ khi giảm mỡ. '
+          'Khả năng giữ cơ còn tùy thuộc từng người.',
     BodyCompositionGoal.buildMuscle =>
-      'Uses a modest calorie surplus and a protein target to support training. '
-          'It is not a weight-gain prescription.',
+      'Kế hoạch chú trọng chất đạm để hỗ trợ cơ bắp khi tập luyện. '
+          'Bạn không cần đặt mục tiêu tăng cân.',
     BodyCompositionGoal.recomposition =>
-      'Uses estimated maintenance calories with a higher protein target. '
-          'Simultaneous muscle gain and fat loss is not guaranteed.',
+      'Kế hoạch hướng tới giữ cân và chú trọng chất đạm. '
+          'Tốc độ thay đổi cơ và mỡ có thể khác nhau.',
   };
 }
 
 extension EquationSexDetails on EquationSex {
   String get label => switch (this) {
-    EquationSex.female => 'Female equation',
-    EquationSex.male => 'Male equation',
+    EquationSex.female => 'Công thức cho nữ',
+    EquationSex.male => 'Công thức cho nam',
   };
 }
 
 extension ActivityLevelDetails on ActivityLevel {
   String get label => switch (this) {
-    ActivityLevel.sedentary => 'Sedentary',
-    ActivityLevel.light => 'Lightly active',
-    ActivityLevel.moderate => 'Moderately active',
-    ActivityLevel.veryActive => 'Very active',
+    ActivityLevel.sedentary => 'Ít vận động',
+    ActivityLevel.light => 'Vận động nhẹ',
+    ActivityLevel.moderate => 'Vận động vừa',
+    ActivityLevel.veryActive => 'Vận động nhiều',
   };
 
   String get description => switch (this) {
-    ActivityLevel.sedentary => 'Mostly seated with little planned exercise.',
-    ActivityLevel.light => 'Light exercise or active movement 1–3 days a week.',
-    ActivityLevel.moderate => 'Moderate exercise 3–5 days a week.',
-    ActivityLevel.veryActive => 'Hard exercise or physical work most days.',
+    ActivityLevel.sedentary => 'Tôi thường ngồi làm việc, ít đi lại và ít tập.',
+    ActivityLevel.light => 'Tôi đi bộ thư thả hoặc tập nhẹ 1–3 ngày mỗi tuần.',
+    ActivityLevel.moderate =>
+      'Tôi tập vừa sức 3–5 ngày mỗi tuần hoặc đi lại nhiều khi làm việc.',
+    ActivityLevel.veryActive =>
+      'Tôi làm việc nặng hoặc tập cường độ cao hầu hết các ngày.',
   };
 
   double get factor => switch (this) {
@@ -115,10 +111,10 @@ extension ActivityLevelDetails on ActivityLevel {
 
 extension ResistanceTrainingFrequencyDetails on ResistanceTrainingFrequency {
   String get label => switch (this) {
-    ResistanceTrainingFrequency.notCurrently => 'Not currently',
-    ResistanceTrainingFrequency.oneToTwo => '1–2 days/week',
-    ResistanceTrainingFrequency.threeToFour => '3–4 days/week',
-    ResistanceTrainingFrequency.fivePlus => '5+ days/week',
+    ResistanceTrainingFrequency.notCurrently => 'Hiện chưa tập',
+    ResistanceTrainingFrequency.oneToTwo => '1–2 ngày/tuần',
+    ResistanceTrainingFrequency.threeToFour => '3–4 ngày/tuần',
+    ResistanceTrainingFrequency.fivePlus => 'Từ 5 ngày/tuần',
   };
 }
 

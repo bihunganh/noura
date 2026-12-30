@@ -1,0 +1,67 @@
+NOURA M3 — CODEX REVIEW OF RETURNED ANTIGRAVITY PANEL — 06/12/2026
+VERDICT: CHANGES_REQUESTED_P2 / NOT_INTEGRATED / M3_PARTIAL.
+Review by Codex integration owner; not a non-author-independent review of the
+whole M3 (Codex authored domain/controller). No subagent or external reviewer.
+
+1. Verified intake and provenance
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7 / feat/ai-workflow-v2 unchanged.
+Exactly4new files since Codex slice match the Antigravity allowlist. All24prior
+slice output hashes still match;15/15public API/theme/task source pins match.
+Returned3output hashes + receipt self hash match user's supplied hashes.
+Three author final logs exist and match their hashes. No author edits outside
+allowlist observed by comparison to the retained slice output manifest.
+This verifies artifact consistency, not every historical operation reported.
+
+2. Fresh reviewer checks versus author report
+Author reported99Progress tests; reviewer reran the exact three returned/base
+test files and got99PASS,0skip. Reviewer format of the two author files and
+flutter analyze --no-pub returned0. Author log evidence and fresh results are
+separate entries in the sibling receipt.
+Codex added two regression tests in
+test/features/progress/progress_local_panel_review_test.dart; both FAIL against
+unchanged returned panel, expected callbacks enabled / actual null. They stay
+in repository as failing regressions until the actual UI fix passes. Do not
+delete, skip, weaken or change domain/controller to conceal them.
+Full-check outcomes and logs are in the sibling receipt, including expected
+failure of these new cases; do not call the current full suite green.
+Fresh full Flutter run:997PASS,2SKIP,2FAIL (only the two Codex repros), exit1.
+Format223files/0changed, analyze0issues, Web build and diff-check exit0.
+Web retains existing CupertinoIcons font warning; no UI/native visual claim.
+
+3. F1 — P2 — old UI busy state survives same-controller session rebind
+Location: progress_local_panel.dart:298-307,389-425.
+Trigger: panel onA starts reload() (or selectPhase) and that read remains pending;
+caller binds the SAME ProgressController toB (or a new scope forA). Replacement
+read finishes; controller.state is ready/canPrepare=true with correct new
+snapshot. However _onControllerChanged only clears forms. _isReloading or
+_selectingPhaseId and _asyncOpToken still belong to the old operation. All new
+account UI actions use _isBusy and remain disabled until oldA Future completes
+or times out (default15s). A stale operation controls the new session's UI.
+
+Two reviewer repros verify new accountB and same-owner new-session replacement.
+Both assert replacement snapshot ready before checking the actual OutlinedButton
+callback. Both fail with Actual null. This is a usability/lifecycle P2, not a
+claim of data leakage or backend writes. Form/data masking worked in these repros.
+
+Required behavior: invalidate UI busy ownership when the old operation no longer
+owns the active session/snapshot/lifecycle; enable completed replacement state
+without waiting for stale read. Late completion/finally from the old operation
+must not clear a newer operation's busy state. Preserve rapid-tap suppression,
+stale callback guards, current-account form behavior and caller ownership.
+Scope a UI fix first; if public API cannot disambiguate lifecycle, report the
+exact required API change to Codex rather than editing business/auth source.
+
+4. Reviewed boundaries and limits
+Returned panel has caller-owned controller lifecycle, no business numeric/date
+parsing, no network/SDK/DB/Storage calls, no UUID generation, no active Save/
+Confirm, state labels and local-only preview. No route/provider/theme changes.
+Source review and widget tests do not prove real Auth/RLS/Storage/native behavior
+or reference-image fidelity. M2 accepted scope/gates remain unchanged.
+No P1 reproduced in this bounded review. One P2 blocks UI integration acceptance.
+
+5. Follow-up
+Owner manually relays ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_TASK_20261206.txt.
+New source pin manifest freezes candidate + Codex regression and recoverable
+copies. Keep original report/receipt immutable. Antigravity returns FIX_REPORT
+and receipt; Codex checks actual diff/hashes and reruns before integration.
+No automatic dispatch, device/cloud operations, commit/push or write activation.

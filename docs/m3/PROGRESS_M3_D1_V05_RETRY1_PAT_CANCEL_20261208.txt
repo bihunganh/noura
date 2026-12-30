@@ -1,0 +1,6 @@
+NOURA D1v05 RETRY1 PAT REPLACEMENT CANCEL — 08/12/2026
+Owner reported broad Read/write PAT scopes and requested a replacement token/input.
+Worker31792 CLOSE acknowledged and exit observed, console36100 closed by verified identity.
+Key value never read/displayed, no provider call/execpermit/root;0DEV/Auth/SQL/Storage/fixture/object.
+Old4input files and owner grant retained immutable; PAT not revoked by agent.
+Owner creates scoped replacement; same original20budget, no extra authority or lease extension.

@@ -65,20 +65,30 @@ class PlaceholderDestinationPage extends ConsumerWidget {
         title: '${content.title} foundation ready',
         message: content.message,
         action: destination == PlaceholderDestination.profile
-            ? OutlinedButton.icon(
-                key: const Key('profile-sign-out'),
-                onPressed: auth.isSubmitting
-                    ? null
-                    : () async {
-                        final success = await ref
-                            .read(authControllerProvider.notifier)
-                            .signOut();
-                        if (context.mounted && success) {
-                          context.goNamed(AppRoutes.welcomeName);
-                        }
-                      },
-                icon: const Icon(Icons.logout_rounded),
-                label: const Text('Sign Out'),
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () => context.pushNamed(AppRoutes.workoutName),
+                    icon: const Icon(Icons.fitness_center),
+                    label: const Text('Tập luyện'),
+                  ),
+                  OutlinedButton.icon(
+                    key: const Key('profile-sign-out'),
+                    onPressed: auth.isSubmitting
+                        ? null
+                        : () async {
+                            final success = await ref
+                                .read(authControllerProvider.notifier)
+                                .signOut();
+                            if (context.mounted && success) {
+                              context.goNamed(AppRoutes.welcomeName);
+                            }
+                          },
+                    icon: const Icon(Icons.logout_rounded),
+                    label: const Text('Sign Out'),
+                  ),
+                ],
               )
             : null,
       ),

@@ -1,0 +1,114 @@
+{
+  "status": "PASS_FRAME_AFTER_FIX",
+  "recorded_at": "2026-12-03T13:43:27.970732+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "incoming_sha256": {
+    "lib/features/workout/presentation/widgets/workout_workspace_frame.dart": "371e608c9b24e9ea01c661bf6226a6eaba7b82782603868565327e0af0ced5f6",
+    "test/features/workout/workout_workspace_frame_test.dart": "3d0cb5fb8828193e5f518e473639a5516f198a7d3502c7f894fb3a4580fe8e20"
+  },
+  "source_sha256": {
+    "lib/features/workout/presentation/widgets/workout_workspace_frame.dart": "1ea8905edf3d4008b062099557bb38d72390fc30fe4574829abb1de11ef57cc7",
+    "test/features/workout/workout_workspace_frame_test.dart": "7d179aa02023e7f9fefca4b10b9a913836ea30dc26154f292068b3dc56d6da40",
+    "docs/m2/WORKOUT_WORKSPACE_FRAME_REVIEW_20261203.txt": "0b7a8b801b1a8daf176799daaa2845d6e3de49e75de9b1973295896b11adc929",
+    "docs/STATUS.md": "7352641d50ea62e7411075637146ca4e7475ebb08b4afa05ca6d1095db0681e0",
+    "docs/DECISIONS.md": "a26fb240e98a4e73a273a5f98cf667ddef7caed9736d62124f8bc5ffd84a4e3f",
+    "docs/AI_PROJECT_BOARD.json": "6182b476150bc9a71d27e6728d7a803f5adfb4b52e9acd24941bb92bbcaa3dff"
+  },
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 3.12,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 5.6,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 45.13,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 72.23,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "test_count": 633,
+  "frame_tests": 10,
+  "resolved_findings": [
+    {
+      "issue": "Editor not read-only while session queue restoration blocks coordinator actions",
+      "reproduced_before": true,
+      "before_result": "FAILED_ASSERTION_LOG",
+      "fix": "Respect !canNavigate and render restoration progress",
+      "after_frame_exit_code": 0
+    }
+  ],
+  "additional_dialog_boundary_test": "PASS_BEFORE_AND_AFTER_NOT_A_FINDING",
+  "guards": {
+    "original398_unchanged": true,
+    "original_status_index_head_branch_match": true,
+    "clone_index_unchanged": true,
+    "staged_paths": [],
+    "clone_baseline_changed": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "previous_workout_files_unchanged": 28,
+    "sdk_and_dependency_sources_unchanged": true,
+    "foundation_sql_unchanged": true,
+    "diff_check_exit_code": 0
+  },
+  "logs_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-workspace-frame-review",
+  "log_sha256": {
+    "analyze.log": "a43ce59546333f746a23f03104823f1265b7cb4f28bbf1fa9512c695978901a0",
+    "dialog-before.log": "72d7c426e778c184e01dbf6f1a2fa68fb9f4eb868c95979dba5eb9a3a96ebba8",
+    "format.log": "29ad512a9a7d67d93fcf0ae8b199022c40c9aa44a767d09eb2ba7d292037f702",
+    "frame-after.log": "8b0732ad6cbad708d9ab967c61d3ed625e466c2292b48f22e6383405da91fd83",
+    "restore-before.log": "daa4409d81ab62b9e19baf7acff0ec1c38a1fa950c8c96a22a114e8ed0458b9e",
+    "tests.log": "59a00d686c34aaf4f84d6cd214500dc74fc456bf3282fbcdead8e491bf5f3bad",
+    "web-build.log": "cab6c0fbb3a676c4241a91789b395c9c6f946d550593f695857d9e1d13962158"
+  },
+  "incidental_cleanup": {
+    "path": "C:\\dev\\noura-m2-workout-20261203-151651-verified",
+    "temporary_placeholder_removed": true,
+    "empty_directory_removal": "REJECTED_BY_AUTOMATIC_REVIEW",
+    "reason": "blocked by policy",
+    "directories_left_in_place": true,
+    "no_code_or_data_impact": true
+  },
+  "reference_visual_comparison": false,
+  "full_editor_implemented": false,
+  "production_route_provider": false,
+  "real_jwt_api_verified": false,
+  "backend_applied": false,
+  "native_verified": false,
+  "m2_runtime_acceptance": false,
+  "independent_backend_review": "NOT_RUN",
+  "next_gate": "Full editor/caller and lifecycle-fresh SDK/profile/provider/route; reviewed protected gateway/RPC then real native acceptance"
+}

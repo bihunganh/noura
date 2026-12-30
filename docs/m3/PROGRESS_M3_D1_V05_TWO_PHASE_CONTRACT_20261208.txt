@@ -1,0 +1,75 @@
+NOURA M3 — D1v05 HIDDEN INPUT + LIVE ADAPTER — OFFLINE CONTRACT — 08/12/2026
+CURRENT AUTHORITY: build/tests/self-review offline only. No real key prompt,
+DEV/Auth, SQLapply, DEVfixture, Storage create, device, clock/TTL or runtime gate.
+770historical source/doc hashes and46D1v04files/permit remain immutable.
+
+PREPARED CODE, NOT A LIVE START
+New versioned D1broker/recorder/transport/codec and private-input bridge. Same20
+backend slots:17reads+2pinned SQL+1emptyprivatebucket; Auth/objects/retries0. Same
+SQL/query/migration/route/body bytes and exact34namespace/catalog/stage guards.
+Default/--check/--plan read sources only. No live authorization ships with package.
+No grant is minted by CLI. New explicit owner grant is required before prepare or
+getpass; it separately approves collection and the fixed future execution scope,
+M2idle and proposed timing. Old v04/older approvals cannot authorize this version.
+
+TWO-PHASE ENTRYPOINT
+Future --input-prepare writes new input-only one-shot claim and DPAPI control
+capabilities after grant/source validation; no execution claim/permit or backend.
+Future --secret-worker requires that grant, immutable claim, real interactive
+console and single worker-launch intent before opening local IPC/private reader.
+getpass warnings fail closed; never fall back to echo. Validate authorization
+before/after each read and header validity before second prompt. No trim or token
+normalization. Key values stay in worker RAM, never argv/env/file/status/IPC or
+receipt. Fixed enum input diagnostic only, no raw key/value/hash/length/errors.
+Reader injection is test API only, not selectable from operational CLI.
+
+--ready obtains a fresh challenge/PID-bound HMAC status; READY proves local header
+serializability only. --begin itself asks fresh READY, verifies signed worker/PID,
+nonce/context/timestamp, then exclusively records attestation and derives a NEW
+execution permit and claim from the explicit owner grant. No implicit approval:
+missing grant/timing acceptance fails before prompt/mkdir/network. Execution
+permit timestamp is after READY and expiry bounded by input absolute deadline.
+Signed BIND ties run/input/package/source/target/worker/controller/challenge and
+claim/permit/attestation hashes. Worker independently checks actual files, latest
+READY and grant, then sets BOUND. Only sealed matching ACK permits first MCPPRE.
+Lost ACK preserves claim/binding and blocks normal requests; no automatic retry.
+
+REAL D1 ADAPTER / RECORDING
+Initial3MCPPRE start only after BOUND, so human waiting spends no PRE freshness.
+Existing full privileged-source review,5min namespace/config/capability checks,
+stage-based mutation gates and config parity remain. Key handoff stays IN THE
+WORKER to fixed new HTTPS adapter. Persisted .https-sent intent precedes TLS. Per
+slot nonce/hash/run/package/claim/PID+HMAC verification protects requests/outcomes.
+Channel, typed HTTP diagnostic and local parity/admission remain separate; no raw
+summary bypass. Header/client errors get fixed class+REQUEST-phase codes, not
+exception text. No failure body/redirect/retry. Simulation/loopback provenance
+retains labels; mocked TLS unit path is not actual provider/TLS proof.
+
+TIME / FAILURE POLICY — NEW LOCAL POLICY IS STILL PROPOSED
+PREmax5min and executable permitmax30min unchanged. Input absolute max60min and
+local READYmax30sec remain PROPOSED, requiring explicit approval of new manifest/
+grant before live. Waiting/READY/BIND never renew input deadline; execution expiry
+<=input expiry AND issued+30min.31min wait leaves less than29min execution.
+Worker exits on input/execution expiry or held console-parent death, including
+while getpass is blocked. CLOSE clears transport/model refs and exits. Python
+clearing is not guaranteed immutable RAM wipe. No host clock/TTL edits.
+Unlike the old fixture-only launcher, a normal HTTP failure keeps keys only for
+remaining authorized POST slots until the same bound deadline; normal slots stop
+through broker. No new principal/key recollection/restart allowed. After worker/
+execution expiry, remaining authorized MCPPOST may still be recorded; HTTPSPOST
+is unavailable and recorded as missing/channel failure, not invented or retried.
+Partial POST cannot finalize as deployment success. This failure policy must be
+included in owner review of the future manifest; it is not new runtime authority.
+After successful finalization, CLI preserves the sealed business assessment and
+separately attempts local worker CLOSE/held-handle exit observation. Output wraps
+assessment+assessmentSHA and a fixed worker-close code; unknown closure is never
+reported as observed. Early finalize leaves worker available for remaining POST.
+
+VALIDATION BOUNDARY
+Offline fake readers/warnings/toxic errors, synthetic grants under isolated owned
+temp paths, actual DPAPI roundtrips, guarded D1code with mocked TLS and full20slot
+synthetic protocol/negative recorder tests. No real authorization/key/DEVcall is
+created by tests. Frozen SQL/oracle reuse; no SQL changes. Windows orphan/IPC
+behavior from protected v01 remains separate evidence; new private-entrypoint
+integration tests cover its own admission/order/reader/guard and worker transport.
+Native/realTLS/hosted RLS/Storage/source-version acceptance not inferred. M3 PARTIAL.

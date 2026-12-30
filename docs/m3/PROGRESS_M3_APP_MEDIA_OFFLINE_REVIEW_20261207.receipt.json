@@ -1,0 +1,58 @@
+{
+  "kind": "NOURA_M3_APP_MEDIA_OFFLINE_REVIEW_RECEIPT",
+  "status": "BOUNDED_OFFLINE_PASS_MANUAL_UI_TASK_READY",
+  "workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "branch": "feat/m3-completion-20261207",
+  "base_HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "Flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "flutter_passed": 1303,
+  "flutter_skipped": 24,
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 4.68,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "analyze",
+      "exit_code": 0,
+      "seconds": 12.705,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "flutter-all",
+      "exit_code": 0,
+      "seconds": 495.184,
+      "Auth_DEV_optins": false
+    },
+    {
+      "check": "web",
+      "exit_code": 0,
+      "seconds": 167.703,
+      "Auth_DEV_optins": false
+    }
+  ],
+  "source_sha256": {
+    "lib/app/router/app_router.dart": "1637e0ac57e6f5240ae0420807dd489ccc0fa0e02a97086f674a4047810f35cd",
+    "lib/features/progress/application/progress_host_binding.dart": "e7cec9b45734eecbd5af3045c062482d0474d09ad984e143da474118974d5aad",
+    "lib/features/progress/application/progress_host_providers.dart": "15321f11d33b9afd43bbc741e1c9bf5a7a23f3632e2af69fc0e67f526d45dde4",
+    "lib/features/progress/presentation/progress_page.dart": "d69bba90db0d856718c2ed5b5df83c3766cb98d637844bddc48d73d78a6b2b11",
+    "test/app/router/auth_routing_test.dart": "462e0087f20f9963343bfe6283b9a74eb5befac99f960cbff58daa17b61daecf",
+    "test/widget_test.dart": "d798325356bf168514dc9e42a8de8e778559507d3b019621584a1a854abff18d",
+    "test/features/progress/progress_host_binding_test.dart": "edda1af2fef73ccf4d85e8d47731814e21e17eacad5e1432bf75f3063480ca79",
+    "test/features/progress/progress_host_providers_test.dart": "c3737a4ee8f00f7d9b88ac1384620d9855a71bab51daa3cf70bfb049610d8a77",
+    "lib/features/progress/application/progress_private_media_controller.dart": "defca31c1fda037019fa9b757b44b7509d53f590838d0afdaec1ea630a4ea877",
+    "test/features/progress/progress_private_media_controller_test.dart": "03aae88967719372e53a14701d3cc8973cafcf9f85cf740dcea04b5a46053035"
+  },
+  "fixture_sha256": "5d6289f6a7fa40548cf398df393c2a5d56a2cc0daa20f7024af8fd92f2505aea",
+  "readonly_ui_pins": 55,
+  "ui_pins_sha256": "c65b05731d4b8f929c35df239a7eded3cbd348b624283407c08002ba0aace025",
+  "task_sha256": "700e1dcf2f8266212a0e169a48e2a7c7c87cfbfb0bb767ef041f06b77ec869c5",
+  "report_sha256": "f0e8792147d3c8a40a14a5a473dcb7f1441281e51d127078f3533ea916bccaf5",
+  "consumed_runtime_source_pins_still_match": true,
+  "original_B2_retry1_assessment_sha256": "d8389292b511a1880eec1780d340b87b65e4e8334b408e4c9b4ed3ddb4f355c0",
+  "new_Auth_DEV_fixture_Storage_device_in_offline_checks": 0,
+  "author_self_review_only": true
+}

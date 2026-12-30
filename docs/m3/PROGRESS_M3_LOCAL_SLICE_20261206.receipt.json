@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "status": "PARTIAL_LOCAL_SLICE_READY_FOR_OWNER_MANUAL_UI_RELAY",
+  "owner_instruction": "ok tiếp tục triển khai",
+  "explicit_owner_approved_rules": [
+    "Q5-M3-A",
+    "Q5-M3-B"
+  ],
+  "recommended_defaults_used_for_local_implementation": true,
+  "all_proposals_separately_owner_approved": false,
+  "git": {
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "branch": "feat/ai-workflow-v2",
+    "index_staged_paths": [],
+    "commit_or_push": false
+  },
+  "fresh_progress_tests": 88,
+  "fresh_full_flutter_tests": 986,
+  "runtime_opt_in_skips": 2,
+  "retained_sql_wire_fixture_cases_enabled": 17,
+  "fresh_postgres": {
+    "scope": "ISOLATED_SYNTHETIC_PG_NOT_SUPABASE_AUTH",
+    "checks_passed": 154,
+    "cluster_stopped": true,
+    "result_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-foundation\\cluster-0c49df25b74445bbb2d29df107255f50\\result.json",
+    "result_sha256": "7fab9caf3f8f08f53a10af7058d1e88c944d3622342e16ef9534e126d4ef540f",
+    "proposal_sha256": "c3ca21d620e25c077ee8270f78aa92fbac51fdaa1de5192d77457fd95c19407e"
+  },
+  "pg_failed_run_retained": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-foundation\\cluster-cc57296e6ba8420bae86e4b9be0d85c8\\result.json",
+  "failures_fixed": [
+    {
+      "step": "first analyze",
+      "result": "9curly-brace lint infos",
+      "resolution": "scoped fixes in two new Progress Dart files; fresh analyze0issues"
+    },
+    {
+      "step": "first isolatedPG",
+      "result": "124checks then expected22000 mismatch; actual23514 rejects reversed dates",
+      "resolution": "correct expected23514; fresh cluster154PASS; keep failure artifact"
+    }
+  ],
+  "remote_preflight": {
+    "observed_at_utc": "2026-12-06T08:40:14.757671+00:00",
+    "progress_collisions": [],
+    "storage_bucket_count": 0,
+    "btree_gist_installed": false,
+    "remote_mutation": false
+  },
+  "product_writes_enabled": false,
+  "backend_writer_sdk_pending_integrated": false,
+  "photo_storage_gateway_export_implemented": false,
+  "native_work": false,
+  "antigravity_task": "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_TASK_20261206.txt",
+  "antigravity_dispatched": false,
+  "subagents_spawned": false,
+  "source_pins": "docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json",
+  "recoverable_source_copies": 15,
+  "original_C_dev_noura_accessed_or_mutated": false,
+  "modified_existing_files": [
+    "docs/ACCEPTANCE_CRITERIA.md",
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/PRODUCT_SPEC.md",
+    "docs/STATUS.md",
+    "docs/THESIS_SCOPE_V2.md"
+  ],
+  "new_files": [
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_TASK_20261206.txt",
+    "docs/m3/PROGRESS_M3_AC_FIXTURE_MATRIX_20261206.md",
+    "docs/m3/PROGRESS_M3_BACKEND_STORAGE_PROPOSAL_20261206.md",
+    "docs/m3/PROGRESS_M3_CONTRACT_DRAFT_20261206.md",
+    "docs/m3/PROGRESS_M3_IMPLEMENTATION_BASELINE_20261206.md",
+    "docs/m3/PROGRESS_M3_INTAKE_20261206.json",
+    "docs/m3/PROGRESS_M3_LOCAL_SLICE_20261206.receipt.json",
+    "docs/m3/PROGRESS_M3_LOCAL_SLICE_20261206.txt",
+    "docs/m3/PROGRESS_M3_REMOTE_METADATA_20261206.json",
+    "docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json",
+    "docs/m3/fixtures/progress_m3_v01.json",
+    "lib/features/progress/application/progress_controller.dart",
+    "lib/features/progress/domain/progress.dart",
+    "supabase/proposals/progress_foundation_v01.sql",
+    "test/features/progress/progress_controller_test.dart",
+    "test/features/progress/progress_domain_test.dart",
+    "test/supabase/run_progress_foundation_postgres.py",
+    "tools/progress_contract/validate_m3_fixture.py"
+  ],
+  "outputs_sha256": {
+    "docs/ACCEPTANCE_CRITERIA.md": "e510aff8b1bc342cac2caba0ea277cb0c318b04e1771a45586261d77a92600b2",
+    "docs/AI_PROJECT_BOARD.json": "29daca5acd7e20fcd2acd31505d1af219e85d9228c31957687b14a532b5f73e5",
+    "docs/DECISIONS.md": "3ec39aceb75fb0c238537c63d0f438727a861b0b1c06c73908a09db92c564a9b",
+    "docs/PLAN.md": "504b558c2794125c54de57d358abc8bc2c10def0d08338915d4631041fcfb429",
+    "docs/PRODUCT_SPEC.md": "86c80b1b9dca87bd6ec59092cb97e2d02191fd89e9fd50f13a4b720ea689c410",
+    "docs/STATUS.md": "60b6427eade59a3109b10b7d7a09790bcf739b7fc8da685780b271d37036a025",
+    "docs/THESIS_SCOPE_V2.md": "ee746e742c980141d421d689543c439052903ca83927a440446298e221a45c8f",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_TASK_20261206.txt": "dc364334e56dbfee567f98be0791d691f5da6052ff118b96d07aebcdf534d197",
+    "docs/m3/PROGRESS_M3_AC_FIXTURE_MATRIX_20261206.md": "ad0188c521f550038316d21397ce9c43715b8be81b3d7ba7e58d9bfaaddacb0f",
+    "docs/m3/PROGRESS_M3_BACKEND_STORAGE_PROPOSAL_20261206.md": "7c9a4ddb032acf59f409494bc11d2ebda79696871cdf392a194dc21a25d0f696",
+    "docs/m3/PROGRESS_M3_CONTRACT_DRAFT_20261206.md": "69fa0a274e3956a863ce013da8f24bbdd1efd412f5369bfdc94d265d245d943a",
+    "docs/m3/PROGRESS_M3_IMPLEMENTATION_BASELINE_20261206.md": "5cdd3da0b4599d90acb3bdf3d8a062e0020f7bb8d0ff06146b2ea34d572a2fc0",
+    "docs/m3/PROGRESS_M3_INTAKE_20261206.json": "cb94e21293ffe86cd05160ae3127d60de3d96543cbc5ee9603064c218a235167",
+    "docs/m3/PROGRESS_M3_LOCAL_SLICE_20261206.txt": "376ce6314f32b59c36e5e7550d945f488adc795de3ea6dd519d58f3c0e9ab9d3",
+    "docs/m3/PROGRESS_M3_REMOTE_METADATA_20261206.json": "5001d4f5a02eb155d6b1e2922550c519d23d5c6655e844e2b88a7d52b2a651cf",
+    "docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json": "4cb677a4236b120076384dfa70d7d4a5c8e9b7ea5d891bc35937e4591aa11ca3",
+    "docs/m3/fixtures/progress_m3_v01.json": "5115243e0f5be12ab9c138882d6cb356f02fb18b7ce267d876e8c61e269ab019",
+    "lib/features/progress/application/progress_controller.dart": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "supabase/proposals/progress_foundation_v01.sql": "c3ca21d620e25c077ee8270f78aa92fbac51fdaa1de5192d77457fd95c19407e",
+    "test/features/progress/progress_controller_test.dart": "2077fd41688efced03e2c5e85a2e0d4b796f6b398b7abf05027c18861ec10891",
+    "test/features/progress/progress_domain_test.dart": "986c06bea067ab83a62b0503e73329fe84bc2c7782d4c6446e2d08f299d99db0",
+    "test/supabase/run_progress_foundation_postgres.py": "9380e7eb67d535c0692fc00526701319816b8fa7b24199502a479cb22656ac4b",
+    "tools/progress_contract/validate_m3_fixture.py": "403463db00d6aac06339475f52d456076ea541602b834600bc59a225787e6d49"
+  },
+  "hash_self_excluded": "docs/m3/PROGRESS_M3_LOCAL_SLICE_20261206.receipt.json",
+  "m2_status": "ACCEPTED_BOUNDED_ANDROID_DEV_UNCHANGED",
+  "limits": [
+    "No real Progress backend/Auth/Storage/native evidence yet.",
+    "Foundation6private tables only; future writer must enforce rights/calendar/CAS/immutable fields/receipts and quota.",
+    "M3 is not accepted or complete.",
+    "UI is a user-relayed standalone component task; no application composition.",
+    "Existing Web CupertinoIcons font warning; no visual fidelity claim."
+  ],
+  "checks_before_remaining_ttl_fix": [
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.52,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\format.log",
+      "sha256": "015a7b039a81ca2f6b184a6047fa65502ee4c810a1b7d9dd405f0f84790b6b24"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 5.9,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\analyze.log",
+      "sha256": "ed3f5d2a11a44ce343ed85682f44c0e161fad95493440b84fd07eef1583d6ca8"
+    },
+    {
+      "name": "progress_tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress"
+      ],
+      "exit_code": 0,
+      "seconds": 4.66,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\progress_tests.log",
+      "sha256": "e329a2592f1cb892c45ea164745d2049f2288bc4311d37eb2ed767362aed5834"
+    },
+    {
+      "name": "full_tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 58.29,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\full_tests.log",
+      "sha256": "91eb8ba67b057f5ca5e2fd25e305d68ab51f790b20f706535fb29da22d4eddb7"
+    },
+    {
+      "name": "web",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 43.33,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\web.log",
+      "sha256": "fff2ae66fa8e61b8387a4d32dcb2ba28a31a476a4ea2b770f9a654a912b063d0"
+    },
+    {
+      "name": "fixture",
+      "command": [
+        "python",
+        "-B",
+        "tools/progress_contract/validate_m3_fixture.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\fixture.log",
+      "sha256": "5c9364cc7ded9e0a7fb4394e1d0d15d22a94fb2fbc20e7fd9f6c0ecad6d51043"
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\diff_check.log",
+      "sha256": "e2ce7ee4f2a3d0dede67f51d95e9d9aa3130c0b8997cf8320d64851dc4527344"
+    }
+  ],
+  "final_source_checks": [
+    {
+      "name": "format_remaining_ttl",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 3.94,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\format_remaining_ttl.log",
+      "sha256": "42c1981bfdedda588fbfb3d7d8666ad57d14956db8d11f81ac3210acf50a5b7a"
+    },
+    {
+      "name": "analyze_remaining_ttl",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 9.12,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\analyze_remaining_ttl.log",
+      "sha256": "a4b3e98ec81292c7a8eb8eb7f1915bbe027c2c3a6f8947e2ef2307635bbcd83a"
+    },
+    {
+      "name": "progress_remaining_ttl",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress"
+      ],
+      "exit_code": 0,
+      "seconds": 9.06,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\progress_remaining_ttl.log",
+      "sha256": "d4daf137fa15aad6f208399be66ca1dbdbf48de1f2d0f4b46119cd3a0e2698a0"
+    },
+    {
+      "name": "full_remaining_ttl",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 106.84,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\full_remaining_ttl.log",
+      "sha256": "44885c731e3c88f7cc48d61613147d15e74b8622785f7a8aaaf7634c8c8f46e6"
+    },
+    {
+      "name": "web_remaining_ttl",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 69.34,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-local-slice\\web_remaining_ttl.log",
+      "sha256": "e6838d87329a1da5565d25708e21b3745b2aa60b753ff20f8ba0d583b6faa84c"
+    }
+  ],
+  "final_full_summary": "01:36 +986 ~2: All tests passed!",
+  "remaining_ttl_guard_review": {
+    "finding": "Do not reset full issued lifetime when a delayed calendar arrives; expiry must remain spent despite wall-clock rollback.",
+    "resolution": "Capture remaining TTL at receipt; monotonic budget and timer spent-state; controlled Flutter-clock regression.",
+    "regression_passed": true,
+    "tests_after_fix": 88,
+    "independent_non_author_review": false
+  },
+  "origin_branch_rechecked_at_close": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "final_diff_check_exit_code": 0
+}

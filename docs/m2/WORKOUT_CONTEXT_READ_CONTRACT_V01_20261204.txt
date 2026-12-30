@@ -1,0 +1,64 @@
+NOURA M2 — context read contract v0.1 — 04/12/2026
+Status: client SELECT adapter implemented and locally tested. Catalog schema is
+still the unapplied foundation proposal, NOT a live deployment or apply approval.
+
+Transport and authority
+Startup supplies trusted SupabaseConfig (HTTPS root URL + client-safe key).
+Loader creates an isolated PostgrestClient per load with the captured lease token.
+It does not modify shared client headers, refresh credentials or use service keys.
+Automatic retries are disabled; each GET has an explicit request deadline.
+Check lease before dispatch and after each awaited response. Same-session refresh
+keeps the original token for this load; expired original lease or identity rotation
+rejects the load, even if the shared SDK has a newer token.
+Production server must validate JWT/RLS on every statement. Local lease checks
+and URL/key validation cannot establish server-side authorization.
+
+GET1 /profiles
+Projection id,onboarding_completed_at,nickname,updated_at; explicit id=eq.owner;
+exact count, range0..1, require exactly one matching row. Missing/incomplete profile,
+invalid existing nickname or timestamps fail closed. Nickname normalization reuses
+existing NicknameValidator (2..24 runes), not a new profile business rule.
+
+GET2 /workout_exercise_bases
+Projection exercise_id,id,basis_label,load_mode,allowed_sides,retired and
+exercise:workout_exercises!inner(id,display_name,catalog_version,retired).
+Filters base and joined exercise retired=false; explicit ascending exercise_id,id.
+Single response supplies complete joined catalog snapshot; count=exact and
+range0..999. Require data.length==count<=1000, no missing/unknown count, no partial
+page or fallback. 1000 is a transport resource bound, not a Q5 catalog-size rule.
+A larger catalog requires a separately reviewed snapshot-read design.
+Validate matching parent ID, exact enum/boolean/string types, nonempty unique
+allowed sides, nonretired parent/base and unique (exercise_id,basis_id). Keep
+separate stable IDs/bases even if display labels match. Map immutable options.
+
+GET3 /profiles
+Repeat GET1 and compare normalized profile fingerprint and updated_at. Reject
+observable profile changes. This is NOT an atomic/serializable transaction across
+all three SELECTs, and cannot prevent every concurrent change or revocation.
+Future preview/save must independently validate profile, catalog revision, owner,
+permissions and authoritative local-day semantics at execution. No write approval
+is established by fetching this context.
+
+Timezone input — owner business choice OPEN
+profiles has no Workout timezone column in current local migrations. No column,
+user_metadata field, device timezone or UTC fallback is invented. Adapter requires
+an asynchronous timezoneForLease returning exact-identity WorkoutTimezoneBinding,
+then validates zone through supplied authoritative todayForTimezone resolver.
+Two possible sources presented to owner (neither selected by this implementation):
+A. Explicit per-session selection, stored with each saved session.
+B. Owner-specific persisted default preference; needs schema/read/write contract.
+Both preserve each saved session's existing date/zone/audit. No preference table or
+profile modification is created. No new route/default UI installed until choice.
+
+History
+Return empty exerciseLabels map rather than applying current catalog names to
+old session revisions. Saved history labels must come from a future snapshot read;
+IDs remain visible via existing fallback. No resnapshot of historical values.
+
+Errors and activation
+All failures surface WorkoutContextReadFailure with static Vietnamese text;
+PostgREST details/headers/tokens are not forwarded. No cache or production fixture.
+Adapter is opt-in; startup and loader provider remain unconfigured here because
+catalog foundation is unapplied/unreviewed independently and timezone source open.
+Named forTesting constructor allows HTTP ONLY on explicit numeric loopback hosts;
+production constructor permits HTTPS only. No production HTTP downgrade.

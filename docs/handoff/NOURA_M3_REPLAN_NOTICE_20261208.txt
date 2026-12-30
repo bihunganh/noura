@@ -1,0 +1,53 @@
+THÔNG BÁO QUYẾT ĐỊNH CHỦ DỰ ÁN — 08/12/2026
+
+Chủ dự án đã chốt: hoàn tất app cốt lõi ngày 15/12/2026 để làm báo cáo quyển;
+bảo vệ bắt đầu tháng 01/2027 (chưa có ngày cụ thể). Giả định tháng 02 và lịch
+13 tuần cũ không còn điều hành. Giữ Nutrition, Workout, Progress, Progress Review,
+AI READ–ANALYZE–ACT. Ưu tiên Progress Review cùng giai đoạn và nhập liệu giọng
+nói có preview/sửa/xác nhận/hủy; backend tính toán, kiểm quyền, lưu và trả receipt.
+Không coi ảnh món ăn là cam kết mới, không bỏ ảnh riêng tư của Progress.
+
+Đây là prompt để chủ dự án chuyển thủ công; việc tạo file không có nghĩa chat M3
+đã nhận/đọc/đồng ý, không tự cấp thêm quyền runtime hay thay đổi source capsule.
+
+Hãy đọc TOÀN BỘ kế hoạch mới trong checkout đang làm:
+C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura/docs/DELIVERY_PLAN_20261215.md
+Bản runtime/dashboard và các docs điều hành vừa cập nhật nằm tại:
+C:/dev/noura-m2-workout-20261202-151651-verified/docs/DELIVERY_PLAN_20261215.md
+C:/dev/noura-m2-workout-20261202-151651-verified/docs/PLAN.md
+C:/dev/noura-m2-workout-20261202-151651-verified/docs/AI_PROJECT_BOARD.json
+
+1. Tiếp nhận thay đổi tại ranh giới lát an toàn. Không hủy mù lượt đang chạy;
+   giữ journal/claim và đưa tác vụ về checkpoint rõ ràng theo protocol. Kiểm tra
+   Git status/HEAD/branch và bằng chứng mới nhất trước kết luận. Không reset,
+   stash, stage, commit/push, ghi đè dirty/untracked hoặc sửa lịch sử/receipt/pins.
+2. Chỉ rõ M3 đã chứng thực gì, phần nào local/offline, phần nào chưa native/live.
+   Giữ nguyên kết quả M0/M1/M2 và những ngoại lệ; không nâng thành production.
+   Kế hoạch snapshot ngày08/12 có thể cũ hơn tác vụ vừa làm: cập nhật kết quả mới
+   bằng evidence thật, không chạy lại run đã tiêu thụ hoặc thử Auth/SQL ngoài scope.
+3. Hợp nhất quyết định mới vào docs điều hành HIỆN CÓ của checkout đang làm.
+   Đối chiếu diff runtime/docs trước copy, không mirror ghi đè cả file. Kế hoạch
+   mới được thêm riêng; các docs đang active của checkout không bị bên quản lý sửa.
+   Không sửa gói/hash cũ để hợp thức hóa docs mới; nếu gói tương lai phụ thuộc tài
+   liệu đã đổi, chuẩn bị baseline/manifest mới, giữ lịch sử và review như quy định.
+4. Tập trung đường ngắn nhất hợp lệ đưa Progress vào luồng Android hoàn chỉnh:
+   goal phase → metrics → ảnh riêng tư/so sánh → dữ liệu cho Review. Tái dùng phần
+   đã có. Không mở thêm workflow/controller/refactor/catalog lớn không chặn demo.
+   Không bỏ safety/RLS/TTL/pending/idempotency hoặc coi candidate là quyền DDL.
+   Tiến độ gấp không cấp thêm quyền DEV/Auth/Storage/migrations/device/gate.
+5. Mục tiêu M3 10/12; chuẩn bị contract dữ liệu cho M4 ngay để Review/fixture/UI
+   có thể làm song song trong workspace tách biệt. M4 11/12; AI/voice 12–13/12;
+   14/12 kiểm thử tích hợp/sửa lỗi; 15/12 chốt app. Đây là lịch mục tiêu rủi ro cao,
+   không bảo đảm. Nếu một blocker tốn nửa ngày tập trung mà chưa có hướng khả thi,
+   báo rõ phương án hợp lệ/ảnh hưởng và quyết định cần owner, không tự bypass.
+6. Voice lát đầu là một food log đơn món từ catalog được phép; thiếu lượng/món
+   mơ hồ phải hỏi/chọn, gram-only theo hợp đồng. Không thay các ACT khác bằng voice,
+   không tự mở nhiều món/voice Workout. Hợp đồng provider/audio cần chốt trước live.
+7. Chạy test theo lát và AGENTS.md; chứng minh app/native chứ không chỉ tăng số
+   test offline. Cuối lát cập nhật STATUS/dashboard bằng kết quả ngắn, dễ hiểu,
+   phân biệt làm xong/đang làm/blocker/tiếp theo và dẫn evidence.
+
+Phản hồi đầu tiên: trạng thái lát đang chạy và checkpoint; đã tiếp nhận deadline;
+3 đầu ra M3 tiếp theo và phụ thuộc; blocker thực sự; kế hoạch bàn giao data contract
+cho Review; khả năng đạt10/12 và quyết định còn cần chủ dự án. Chưa có đủ chứng cứ
+thì nói chưa rõ. Tiếp tục trong phạm vi đã được phép, không chỉ tạo thêm tài liệu.

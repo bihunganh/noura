@@ -1,0 +1,60 @@
+{
+  "observed_at_utc": "2026-11-28T19:52:32.607072+00:00",
+  "scope": "read-only environment metadata; no AVD boot, app install or data changes",
+  "app_package": "com.example.noura",
+  "debug_package": "com.example.noura.fooddev",
+  "backend_admin_ui": "in-app browser redirected to Supabase sign-in; live metadata not accessible",
+  "live_schema_verified": false,
+  "adb_devices": [],
+  "avds": [
+    {
+      "name": "Pixel_7",
+      "abi.type": "x86_64",
+      "hw.cpu.arch": "x86_64",
+      "image.sysdir.1": "system-images\\android-36\\google_apis_playstore\\x86_64\\",
+      "tag.id": "google_apis_playstore",
+      "target": "android-36"
+    },
+    {
+      "name": "Noura_B_Smoke_20261030",
+      "abi.type": "x86_64",
+      "hw.cpu.arch": "x86_64",
+      "image.sysdir.1": "system-images\\android-35\\google_apis\\x86_64\\",
+      "tag.id": "google_apis",
+      "target": null,
+      "registered_target": "android-35",
+      "note": "Trimmed config keys; registered ini target retained separately when config lacks target."
+    }
+  ],
+  "system_images": [
+    {
+      "AndroidVersion.ApiLevel": "36",
+      "SystemImage.Abi": "x86_64",
+      "Pkg.Revision": "7",
+      "SystemImage.TagId": "google_apis_playstore"
+    },
+    {
+      "AndroidVersion.ApiLevel": "35",
+      "SystemImage.Abi": "x86_64",
+      "Pkg.Revision": "9",
+      "SystemImage.TagId": "google_apis"
+    }
+  ],
+  "project_ref": "wuhxwgbhioooibquvbrt",
+  "client_key_kind": "publishable",
+  "probes": [
+    {
+      "path": "/auth/v1/settings",
+      "http_status": 200
+    },
+    {
+      "path": "/rest/v1/",
+      "http_status": 401
+    }
+  ],
+  "limitations": [
+    "Anonymous reachability is not schema, ACL, RLS, RPC or authenticated diary verification.",
+    "No connected Android target; configured AVD metadata is not native acceptance.",
+    "No credentials, response bodies, personal records or auth tokens recorded."
+  ]
+}

@@ -1,0 +1,120 @@
+NOURA M3 — SCOPE TÁI DÙNG A/B M2 CHO R0 — 06/12/2026
+STATUS: PREPARED_FOR_OWNER_REVIEW / NO_AUTH_EXECUTION / ALL_R0_NOT_RUN.
+
+1. Quyền hiện tại và đề xuất tiếp theo
+Owner giao chuẩn bị scope A/B, giữ gate Flutter đóng, chưa fixture/Storage.
+Owner chọn: “Muốn dùng cặp A/B cũ của M2; cần nêu rõ ảnh hưởng phiên trước
+khi chốt”. Lựa chọn này cho phép chuẩn bị tái dùng, CHƯA chốt login/logout R0.
+Đây là ngoại lệ theo lựa chọn owner đối với khuyến nghị dùng cặp riêng trong
+kế hoạch JWT trước. Không sửa lịch sử hoặc suy quyền chạy từ approval M2.
+Manifest cùng tên .json đóng băng đích/UID/case/budget; receipt ghi việc đã làm.
+
+2. Cặp cụ thể và provenance
+ONLY noura-dev / wuhxwgbhioooibquvbrt / ap-southeast-1 / PostgreSQL17.11.
+M3-R0-A = M2-A = 618d36e7-fbef-4ae2-91f4-48f05e3e9a1e
+M3-R0-B = M2-B = 5effae06-c2c7-4d3a-b9fe-bec8f25ee050
+Đối chiếu docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.receipt.json,
+WORKOUT_D3_NATIVE_20261205.txt và lib/dev/workout_dev_activation.dart.
+Không chọn account theo nickname/email suy đoán; không coi dev4/dev6 là account:
+đó là nhãn catalog/evidence scope. Không khẳng định A/B chưa dùng M0/M1.
+Email lịch sử có trong report M2, không nhân thêm vào manifest mới; KHÔNG chứa
+password/token/refresh token, không đọc credential từ backup/app/DB/session.
+Khi chạy, Auth getUser phải khớp đúng UID và hai owner khác nhau; mismatch dừng.
+
+3. Kiểm tra đã làm để chuẩn bị (không là R0 JWT)
+Repo/HEAD feat/ai-workflow-v2 / baa327057527ba9c3648e0a270e02e3f05b132f7;
+16outputs receipt SDK/pending khớp trước thay đổi, index vẫn rỗng.
+Management get_project đúng DEV ACTIVE_HEALTHY. Metadata SELECT có chủ đích
+cho đúng2UID trả: users/profiles tồn tại, email confirmed, user flags eligible,
+profile guard eligible. KHÔNG đọc email/nickname/body values/password hash.
+Mỗi owner:0preference/phase/daily/photo/preview/receipt; Storage bucket0.
+Postflight schema/function/ACL7nhóm khớp fixture; migration history được lưu.
+Không đọc auth.sessions inventory hay Auth settings; không login/refresh/logout,
+không gọi REST/Auth endpoint hoặc Progress RPC bằng JWT người dùng.
+Thời điểm/metadata/queries/hash chính xác: sibling metadata JSON và receipt.
+Các cờ/profile/count tại thời điểm SELECT không chứng minh password hiện đúng,
+JWT hợp lệ, session đang sống, single-session OFF hay app M2 đang rảnh.
+
+4. Ảnh hưởng phiên cần owner hiểu trước khi chốt
+- Fresh sign-in tạo Auth session mới, có thể cập nhật last_sign_in/audit/session
+  records; không phải giao dịch chỉ SELECT trên toàn hệ thống.
+- Nếu Single session per user bật, phiên đăng nhập mới có thể làm phiên cũ
+  của A/B mất hiệu lực khi Auth thực thi policy/refresh. Tài liệu mô tả check
+  lúc refresh; không hứa APK M2 bị logout ngay hoặc hoàn toàn không bị ảnh hưởng.
+- Auto-refresh=false trên client R0 KHÔNG vô hiệu policy server hoặc ngăn app
+  M2 tự refresh. Single-session/timebox/inactivity thật hiện CHƯA xác minh, giữ
+  giới hạn M2 đã công bố. Không tắt/chỉnh settings để tiện test.
+- Dùng token/refresh mới của phiên R0 trong RAM; không lấy/copy/replay refresh
+  token của APK hoặc phiên M2. R0 cơ bản không explicit refresh.
+- Cleanup chỉ signOut(scope: SignOutScope.local) cho chính phiên mới do run này
+  tạo và xác minh, tối đa1/account. Không global/others/admin revoke. SDK Dart
+  gotrue2.27.2 mặc định local, vẫn phải truyền local rõ ràng; không suy default
+  của ngôn ngữ khác. dispose client không tự chứng minh đã revoke server session.
+- Logout local không nhắm tới M2 session khác, nhưng không đảo ngược tác động
+  single-session đã xảy ra lúc login/refresh. Không tự đăng nhập lại app M2,
+  restore checkpoint, clear pending hay đụng file app để “bảo toàn”.
+- Nếu cleanup lỗi/mạng mờ: ghi NOT_CONFIRMED; không retry/global fallback và
+  không tuyên bố session đã biến mất. JWT có thể còn hạn; NOURA còn server-side
+  session guard. Cleanup204 không tự thành PASS cho ca revoke R09 chưa chạy.
+Nguồn hiện hành + source package đã đọc:
+https://supabase.com/docs/guides/auth/sessions
+https://supabase.com/docs/guides/auth/signout
+https://supabase.com/docs/reference/dart/auth-signout
+
+5. Đề xuất R0-BASIC để chốt trước
+R01,R02,R03,R04,R05,R06,R10, timebox20phút sau khi nhận đủ input, timeout15s/
+request, không retry. Fresh preflight ngay trước Auth phải còn đúng hashes/
+migrations/eligibility và Progress0rows cho A/B; khác thì dừng/reconcile.
+Tối đa1password sign-in/account,1getUser/account và1local signout/account.
+Nếu A thất bại/ambiguous/mismatch thì dừng, chưa thử B, không đoán password,
+không reset/resignup/OTP fallback. Không đọc password từ nơi lưu sẵn để tự dùng.
+Hai SupabaseClient Dart riêng, memory-only, autoRefreshToken=false; không dùng
+singleton/storage SDK của app. Credential nhập kín vào launcher local khi chạy,
+không chat/command args/Git/file/log; launcher/runner sẽ cần được chuẩn bị và
+kiểm offline trước dispatch. Scope này chưa tạo hoặc bật runtime runner.
+Auth source không được tự đổi phiên/đăng nhập lại. Chỉ dùng REST header bearer
+đã capture cho từng request; so getUser/owner/action/nonce/exact envelope.
+Snapshot from=to=2026-12-06 (range đọc cố định, không gán timezone). Context
+null/version0 vẫn null/0; không set Progress preference theo Workout/default máy.
+Lookup A/B dùng2key mới từ manifest và envelope preference_set giả định UTC,
+chỉ cho lookup_progress_receipt. Đây là probe JSON, KHÔNG chọn default UTC,
+KHÔNG preview/execute. Nếu fresh context/counts khác null0/empty thì dừng,
+không auto-rewrite envelope. Không dùng probe keys cho bất kỳ mutation tương lai.
+Budget positive RPC: context/snapshot/lookup1lần mỗi role=6calls.
+Negative RPC: no bearer/malformed/tampered signature3variants x3read RPC=9calls.
+Giả signature chỉ để negative denial trong RAM; không sửa claim để giả JWT thật.
+Direct private-table read limit0: anon,A,B x6tables=18GET, expected42501/PGRST106/
+explicit auth-denied;500/network error không được tính denied,2xx là unexpected.
+Tổng PostgREST≤33requests; Auth≤6requests (2login+2getUser+2local cleanup).
+Management metadata pre/post là SELECT riêng, không thay real-JWT assertions.
+Không đọc Nutrition/Workout rows, không gọi RPC M2 hoặc mở SQLite queues.
+
+6. Giảm scope có chủ đích, không tự tuyên bố full R0
+Tạm HOÃN R07/R08/R09: cạnh tranh phiên A->A, refresh, expiry/revoke matrices.
+Đây là ĐỀ XUẤT scope cơ bản để owner chốt, không xóa3case của kế hoạch gốc,
+không gán PASS từ local tests. R0-BASIC xong cũng chỉ report7case đã đo;3case
+vẫn NOT_RUN. Hành vi session swap/refresh đã có synthetic local coverage, không
+là proof policy hiện tại. Auth full coverage cần scope phiên/timebox riêng.
+Giữ nguyên CASES gốc28NOT_RUN, W1 write budgets chưa được duyệt/chạy.
+
+7. Bảo toàn và điều kiện chạy
+Trước login owner xác nhận M2 không đang Save/ambiguous pending; agent không
+tự mở/đọc/clear app để kiểm. Nếu đang Save/pending thì hoãn Auth, không tạo key/
+resend/discard. Không chứng minh M2 private bytes hoặc mọi session cũ được giữ.
+Không install/launch APK, adb, checkpoint, backup restore hay account mutation.
+Không ghi profile/preference/phase/metric/photo/preview/receipt; không Storage;
+không SDK mutation hook/proxy bypass. Gate Flutter và ordinary SDK writes đóng.
+Không thông báo/sửa/xóa dữ liệu người khác để chuẩn bị account sạch.
+Nếu unexpected success/owner leak, profile drift hoặc token deadline tới:
+dừng request mới, chỉ cleanup local phiên R0 đã xác minh theo budget; report.
+R10 xác minh A/B Progress counts/metadata không đổi, không hứa toàn bộ user
+rows hay Auth table bytes không đổi. Empty snapshot không chứng minh full
+cross-owner isolation; W1 có hai bộ record phân biệt vẫn cần scope ghi riêng.
+
+8. Chốt và bằng chứng sau này
+Owner cần chốt đúng scope R0-BASIC + tác động Auth session nêu trên + M2 idle
+trước runtime. Nếu không chấp nhận khả năng phải login lại M2, không dùng cặp
+này cho fresh login; quay lại đề xuất cặp riêng, chưa tự tạo account.
+Sau chốt mới chuẩn bị/chạy runner opt-in đúng manifest với input local an toàn.
+Log chỉ role/UID approved/status/error code/binding verdict; no raw tokens/body/
+nickname/email/proof. Mọi case hiện NOT_RUN. Chưa có PASS_R0/PASS_M3 hoặc quyền W1.

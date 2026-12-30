@@ -1,0 +1,61 @@
+NOURA M3 — DUI-F1/P2 FIX RE-REVIEW — 10/12/2026
+VERDICT: BOUNDED_FIX_PASS; eligible for closed-gate Page integration.
+Codex non-author review of delivered widget/test only. Codex authored the
+underlying SDK/controller and integration/regression tests. NOT independent
+whole-feature, Android, privacy, visual or M3/AC-P/S acceptance. No subagent.
+
+Identity / evidence checked before integration
+Branch feat/m3-completion-20261207,HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Fix receipt c0ffe68e6666d8417b492276f080b9c7224004ccd353d986576bed0e3bd2b451.
+Widget804ad0f0c1a1cbd07f8c29417cae2da609b979537173b9d0dd349e9b3467782c.
+Widget test6ce0e7e79a35d2a70eea2c14fb6a57f5a2a4c4e9bb6e98e518477807682b5fdd.
+Report6cab2259f321662f050b1cc64f0cf355670a1f20b2753488ab8a52a54ba3ef43.
+53input manifest bytes unchanged;51readonly inputs match,2editable outputs match
+fix receipt rather than their pre-fix source hashes.4fix outputs,6logs and
+exact task/review/contract references verified. Historical FAIL source/logs/
+pins/receipt retained; no restoration/repin to hide authorized UI source changes.
+
+DUI-F1/P2 verified closed
+All actions capture rendered state and binding, then synchronously require
+mounted,current injected controller,bindingIdentity,identical immutable state
+and !isBusy before capability/action. Confirm/cancel match exact rendered
+owner/id/version (confirm also current choices); reconcile matches exact pending
+intent's5fields or correspondingNULL unresolved state. Select and both inspect
+buttons share strict guard. Intervening ABA, form, controller, scope/session,
+state or unmount requires a newly rendered explicit action. No cached success/
+busy owner, API/core/SQL change, automatic IO or injected service disposal.
+MenuAnchor owned-popup fix retained; unrelated dialogs remain untouched.
+
+Codex reran FULL focused combination unchanged:46PASS/0FAIL/0SKIP:
+20AGwidget (17original+3owner),5readonly Codex regressions,18controller,3app-
+binding. Existing functional coverage retained.5regressions that originally FAILED now PASS as-is.
+No new finding in bounded reviewed widget/action lifecycle scope.
+
+Closed-gate integration decision
+ProgressPage can import/instantiate the reviewed section with the already-retained
+progressPhotoDeletionControllerProvider. Sameprovider lifecycle, no route/shell/
+SDK/auth/backend/native/theme/dependency/gate change. Do not auto inspect/journal/
+status from mount. One old Page source transition has rawbefore +newSHA snapshot;
+original fix/UI pins and report/receipt stay immutable. After Page transition,
+50/51readonly old pins still match, Page's one explicit transition is historical,
+not permission to edit/repin the old53input manifest.4AGfix outputs remain exact.
+
+New app tests
+3Codex tests exercise actual mounted Page: default closed gate ->0SDK/native/
+pending IO through profile changes; synthetic tracked source/controller/port
+checks both A->B and same-owner new session, metric draft preserved on submit,
+late old completion suppressed, pending restored/status-only recovery of same
+command, no duplicate submit. These use forTesting ONLY in test override; no
+production gate or real account/device/Storage touched.
+Initial2new test failures were fixture calendar expiry (default real clock
+against reused06/12/2026 fixture). Fixed only new test controller's injected
+fixture clock, no system clock/TTL/controller/old test change.3app tests PASS.
+See app integration RESULTS/report/receipt for final focused/full/build outcomes.
+
+Limits
+New Page is compiled/tested offline, not actual Android runtime, image deletion
+or physical absence proof. Host/admission/provider/targetOSnormalizer/worker/
+reviewed deployment and exact APK save/reopen/compare/A-B-anon/TTL/delete remain.
+No24h SLA/all-copy erasure/visual-reference fidelity claim. No DEV/Auth/key/SQL/
+Storage/fixture/object/device/ADB, Git mutation or reopening consumed live runs.
+All write gates remainFALSE. M3 PARTIAL; target10/12 HIGH RISK, core15/12 fixed.

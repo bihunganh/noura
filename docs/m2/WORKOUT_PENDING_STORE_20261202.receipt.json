@@ -1,0 +1,94 @@
+{
+  "status": "CHECKS_PASS_PENDING_SQLITE_SLICE",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 2.25,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 5.15,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 42.78,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 73.52,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "test_count": 515,
+  "new_store_tests": 16,
+  "source_sha256": {
+    "lib/features/workout/application/workout_session_controller.dart": "36a7fdb0fdfc9b7b81973be7f71a06d9ccb76087da86610a13cdffefe1f75f27",
+    "lib/features/workout/application/workout_session_draft.dart": "0c32910a8be568bedac77ed028a3b94f2487ee6203a22fdad764c7a6fad4bdf6",
+    "lib/features/workout/application/workout_set_input.dart": "0bc7f08bd1b1cff7506ecd40c0f60dde9c3010c4d4758921bd8611331fa53b02",
+    "lib/features/workout/data/sqlite_workout_command_store.dart": "fff9443c5a590b73cee7a208310e259b9cb83229c948377f3a135acefac1dcc3",
+    "lib/features/workout/data/workout_pending_codec.dart": "db3bfdd9d417bcbafa84e701f9fdcb7fc92424b2f1df6d86a427c7b699e7eb1c",
+    "lib/features/workout/domain/workout.dart": "4470881ea020b14b0c138dd06e3ae51849e131a380bea693d46477aecca01fd8",
+    "lib/features/workout/domain/workout_summary.dart": "f013b559ebb9e5187a210921e733864ee2cfcafe933504edd82066f2e3446352",
+    "lib/features/workout/presentation/widgets/workout_exercise_card.dart": "43c34233ac21cd615b6b88f7e748eea3fcad668ee11ef234b4e0f48590fa7794",
+    "lib/features/workout/presentation/widgets/workout_review_warning_dialog.dart": "16ae8667c327043faa482fe08a137f2aff8c90cf3174506260f364b0f6a0f64b",
+    "lib/features/workout/presentation/widgets/workout_set_row.dart": "d3c4b6c32432e2dde880034b0b66fa2ed7fe9e0e015f580dccb2e9e59accfec9",
+    "test/features/workout/sqlite_workout_command_store_test.dart": "13f7b26cca76e57cfa58be3522e5f439034c9ad96464a77517c4991a382af896",
+    "test/features/workout/workout_domain_test.dart": "66b3b57428c52e1e798ae5e2fef0a7a42f789b539c537a37b42b78ec0b0f77e4",
+    "test/features/workout/workout_exercise_card_test.dart": "bfd90a990c173c6bd91a399cb8fa9f908efa9b189ce65df467e95ff4cd5114ed",
+    "test/features/workout/workout_review_warning_dialog_test.dart": "5c65e1e03bf790e0c8bd7260207c29aa5145353c3d63d458dd5c8b4a73127f06",
+    "test/features/workout/workout_session_controller_test.dart": "ae69ab80154b5aff2ea03128806bf5cedb17efe92e69eef11db8ba7b2ae35ac0",
+    "test/features/workout/workout_set_input_test.dart": "2b41a3a655f2bf37d95a715bf634e5235065fb6f1f8d2f39d3c8f90e52aeba7f",
+    "test/features/workout/workout_set_row_test.dart": "6cbffbadf3ef8ec9066fd09940999aa54ef41cdacaa1a354a48f87972e79e5bb"
+  },
+  "log_sha256": {
+    "analyze.log": "37b1d4df48c9509dcf356c45ec0aa8d83ed413cf5adf577fc5a3c878affe1eca",
+    "format.log": "3146822651227856a140e99883db112dbcaa5c93c5c579e5377b7e6b7ff17e46",
+    "tests.log": "0800b5040ccd2b359fac1e39f6cf06b613829443b77355665ba4238d94ee9d99",
+    "web-build.log": "555e5817527d5e08fad6f07ba2363899e16aec6d6f876078ce590bf606199e62"
+  },
+  "source_original_guard": "PASS",
+  "clone_index_guard": "PASS",
+  "diff_check_exit_code": 0,
+  "baseline_clone_files_changed": [
+    "docs/DECISIONS.md",
+    "docs/STATUS.md"
+  ],
+  "test_database_scope": "temporary host file-backed SQLite via FFI only",
+  "production_queue_wired": false,
+  "native_Android_verified": false,
+  "backend_applied": false,
+  "m2_runtime_acceptance": false,
+  "independent_review": "NOT_RUN",
+  "schema_failure_observation": "initial-schema-test-observation.json",
+  "backend_proposal": "docs/m2/WORKOUT_BACKEND_CONTRACT_V01.txt",
+  "backend_gaps": [
+    "server-issued warning confirmation binding",
+    "catalog version/freshness DTO"
+  ]
+}

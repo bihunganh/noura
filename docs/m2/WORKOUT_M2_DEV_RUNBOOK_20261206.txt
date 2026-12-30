@@ -1,0 +1,47 @@
+NOURA M2 — ANDROID DEV RUNBOOK — 06/12/2026
+Tested candidate: com.example.noura.workoutdev debug4008; identify by SHA256
+ d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142.
+Old4008, diagnostic4008 and fixed4008 have different hashes. Never select by
+versionCode alone. Entry lib/main_workout_dev.dart; noura-dev/dev4; approvedA/B.
+Tested Pixel_7 hostGPU with no snapshot load/save. Production/Web writes and
+normal4003 gate are not activated. All native evidence is bounded to this setup.
+
+Use existing isolated app, Profile -> Tập luyện. Normal SDK login UI only if
+needed; do not extract tokens from app-private files/backup. History is owner
+scoped. Save uses preview -> review warnings/summary -> explicit confirmation.
+New test fixture06/12: session9a4e9f9c-56cf-4fc2-9963-b89eaf44cc12,80kg x8,
+completedv1,640kg.rep. A totals after fixture3completed/10working/5055.00.
+These are timestamped evidence, not a live guarantee if user later edits data.
+Keep audit fixtures; no automated cleanup or reusing command/session keys.
+
+For local trial create a NEW unsaved session, choose catalog exercise/side,
+enter sets and mark performed intentionally. Compare warmup vs working; volume
+uses performed working external load only. Reps-only does not infer bodyweight.
+Discard local changes via explicit app dialog when no server save is intended.
+A full2exercise expected fixture is5working/2265.00; bench subset3/1865.00,
+PR85kg x5 (before later historical fixture edits); never relabel stored history
+using current catalog names. PR groups stable ID/basis/mode/side.
+
+Unavailable context: one manual Retry is a read-only recovery action. Only the
+calendar read can auto-retry one timeout. Persistent failure: record screen/
+safe step trace; do not disable lease/calendar checks or guess a timezone.
+Saving/ambiguous/queue-failed: do not create a replacement command or repeat
+Save. Use the app's pending reconciliation path, retaining the exact command
+and receipt. Legacy pending is read-only reconciliation; never force resend.
+Conflict: explicit discard/reload decision before modifying saved session.
+
+For a future APK update, first verify candidate/source/APK hashes and package
+using tools/workout_runtime/install_isolated_apk.ps1 -VerifyOnly. Install only
+under separately applicable update scope with guarded direct install-r. Never
+use Flutter drive/test installer against the normal app; never downgrade,
+uninstall, clear app data or load checkpoints as an automatic fallback.
+
+G2: recovered4003 checkpoint/binary is the forward baseline under delegated
+incident disposition. Full historical private-byte equality is unproved. Retain
+backup/checkpoint/incident reports; do not restore or merge speculative state.
+
+Remaining unclaimed coverage: configured vendor Auth timebox/inactivity/single-
+session policy matrix, all native input permutations, true-radio-outage matrix,
+legacy/unapplied-expiry native fixtures, reference-image fidelity. Local/SQL
+coverage is separately reported; no full production/security-policy acceptance.
+Full Nutrition/Workout/Progress/AI/Progress Review scope remains intact.

@@ -1,0 +1,64 @@
+NOURA M3 — AUTHOR REVIEW: PHOTO SDK / DURABLE JOURNAL — 09/12/2026
+Author review and actual local tests; no independent reviewer/sub-agent used.
+M3 PARTIAL; runtime gate remains closed. No live/device scope added.
+
+DELIVERED
+New photo coordinator/typed intent/result/journal port; separate file-backed
+SQLite implementation; strict binary SDK gateway/native transport and owned
+Android SDK+journal runtime. New candidate server HTTP adapter plus loopback
+interop fixture. No old source/dependency/UI/SQL/RLS was edited.
+
+SECURITY / DATA / LIFECYCLE REVIEW
+Closed gate short-circuits ID/journal/SDK/HTTP. No real Auth API in Flutter path;
+existing session lease source is reused. Fixed endpoint/no direct Storage URL,
+no cookie/redirect/cache/key exposure. New same-owner scope supersedes old busy
+ownership; old finally cannot unlock a newer reconciliation. Stale completion,
+lease expiry/disposal and malformed/wrong-bound receipts cannot retire journal.
+SQLite exact schema/PK/FULL sync, INSERT-first and independent owned connections;
+atomic scope rollback and exact all-field retirement. No bypass/clear/retry for
+unresolved/rejected/null. Images/paths/tokens never enter the6-column journal.
+Release buffers/late bodies, cancel per-request client, settle operations before
+SQLite close, preserve caller SDK/source and caller original bytes.
+Server facade requires real verifier/admission ports and a whole-request budget;
+synthetic loopback admission/verifier are explicitly NOT deployable defaults.
+HTTP candidate is an offline integration contract, no owner policy/hosting grant.
+
+ACTUAL CHECKS BEFORE COMPLETE REQUIRED RUN
+51new Dart tests PASS:17journal,31gateway,1Dart/Node HTTP interop,2runtime tests.
+Includes two real SQLite connections racing to stage exactly1 intent, FULL sync,
+connection ownership, close/reopen, lost reply/no resend, A/B/new same-owner scope,
+late-finally/busy overlap, dispose, invalid schema/memory DB and stream bounds.
+Interop uses real native Dart HTTP + Node Request adapter and real SQLite reopen;
+Node's backing verifier/use case are synthetic. Not actual backend Storage/Auth.
+Combined Node media/backend+new HTTP tests:180PASS, including20new adapter cases.
+Earlier18test adapter run passed after first17PASS/1FAIL at missing posix/ timezone
+shape rejection. Added posix/right rejection to align existing SDK timezone rules;
+subsequent complete Node run is separate, not stitched with focused results.
+
+INTERMEDIATE FAILURES / FIXES RETAINED
+First format/analyze failed on an accidental JS-style `void future.then` in new
+Dart source; replaced with unawaited. Subsequent analyzer runs reported missing
+braces/wildcard style/import infos in NEW files only; fixed there. Earlier logs
+remain. Static analysis ultimately0issues before source freeze. No old test was
+weakened/skipped to obtain PASS. All meaningful new regressions remain intact.
+Review changed the new SQLite stage from SELECT-then-INSERT to INSERT-first PK
+admission and native connections to singleInstance=false; added independent-
+connection race/close proof. New retirement compares all6 metadata fields.
+
+FULL CHECKS / PRESERVATION
+Exact full Flutter/format/analyze/Web commands, exits and source identity are in
+the companion RESULTS. Do not infer whole-project/native acceptance from focused
+checks. Frozen final-code-source.json includes lib/test/tools/proposals, not just
+the changed files. Old1196inputs and original external/toolchain/runtime maps are
+checked separately; Antigravity's two editable UI files are not modified by Codex.
+Only4 rolling project docs update after raw backups; old reports/receipt/pins stay.
+
+OPEN PRODUCT LIMITS
+No UI/route/provider chooses this runtime, no native picker, deployed HTTP handler
+or compatible hosted codec/rate admission. No generic safe resume/absence cleanup
+for jobs never reaching a committed server intent; their rows deliberately stay
+unresolved. No Android install/run, device process-kill durability, RLS/JWT/Storage
+or physical deletion/retention acceptance. Current gate/default providers remain
+closed/null; SQL proposals are still outside consumed D1 scopes.
+Current Supabase changelog checked; no library/toolchain upgrade. SDK session is
+a client lifecycle hint; server verifier and live DB actor checks are authority.

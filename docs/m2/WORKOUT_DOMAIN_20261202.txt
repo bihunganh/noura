@@ -1,0 +1,62 @@
+NOURA M2.1a — domain and set-input implementation, 02/12/2026
+
+Authority: user approved Q5-W1..W5, then selected the recommended small curated
+exercise-list approach with "OK CHỐT, TRIỂN KHAI ĐI". Implementation is direct
+Codex work in the verified M2 clone, authorized after intake/snapshot. No workflow
+runner IMPLEMENT run or controller gate change is claimed. No Git checkpoint is
+created; the preserved baseline remains dirty and distinct from this slice.
+
+Implemented files:
+- lib/features/workout/domain/workout.dart: immutable normalized session/exercise/
+  set model; hundredths-of-kg parser; reps parser; calendar window helper;
+  structural/hard-limit validation and multi-level warnings.
+- lib/features/workout/domain/workout_summary.dart: owner/date/session-scoped
+  deterministic working sets, volume, PR and best reps by load. Groups by exercise
+  ID+basis+side+mode, stable ties by date/createdAt/set ID; excludes draft/warm-up/
+  unperformed. Bodyweight contributes working count, has reps PR and null volume.
+  Session count includes completed warm-up-only sessions; exercise count includes
+  distinct performed exercise IDs, even when they have no working set.
+- lib/features/workout/application/workout_set_input.dart: immutable unsaved text
+  and field validation for future set-row widgets. Incomplete draft fields remain
+  text; malformed present fields reject. No database or persistence controller.
+- test/features/workout/workout_domain_test.dart and workout_set_input_test.dart.
+
+This is local domain evidence, not completion of AC-W1 native persistence or
+AC-W2/W3 backend implementation. Backend derives owner and must revalidate
+load/basis/catalog/timezone, dates, version, idempotency and warning binding.
+WorkoutDate requires an explicit local-today date resolved in a validated IANA
+timezone by the future gateway; it does not infer IANA correctness from a string.
+Domain session model is normalized; incomplete drafts use a separate text buffer.
+No server RPC/SQL/migration, real catalogue data, route or UI wiring exists yet.
+
+Catalogue approach selected: a small curated list; no personal exercise creation
+in the first M2 slice. Candidate list for later review/provisioning (not seeded):
+- noura-ex-bench-barbell-v1: Đẩy ngực với thanh đòn; external total including bar.
+- noura-ex-squat-barbell-v1: Squat với thanh đòn; external total including bar.
+- noura-ex-row-dumbbell-v1: Kéo tạ đơn một bên; external load per recorded side,
+  separate left/right entries, no automatic rep multiplier.
+- noura-ex-pushup-reps-v1: Chống đẩy; reps-only, no inferred body mass.
+These are manual tracking identities, not exercise instruction or a programme.
+Exercise provisioning and allowed equipment/basis/side combinations must be
+reviewed as data before backend apply; no nutrition catalog permission is reused.
+
+Technical conventions: per-exercise cap/warning groups all entries with same
+exerciseId in a session (including split sides) to prevent bypass; PR uses the
+finer basis/side/mode key. Warnings inspect entered load/reps even when a set is
+unperformed, but aggregate working-set/volume thresholds use performed working
+sets only. Confirming a warning never overrides a hard validation failure.
+
+Validation logs: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261202-m2-domain
+Initial analyze failed because a fresh clone lacked tools/food_catalog package
+config. Restored root and nested dependencies offline from unchanged lockfiles;
+analyze retry passed. Retain failed log. Final check receipt records final code.
+
+Next: bounded Antigravity set-row and warning-dialog widgets against these typed
+inputs, followed by Codex application/persistence state and backend review.
+Native/RLS/restart, completed edit/delete and catalogue application remain open.
+
+Final results: dart format --set-exit-if-changed . PASS; flutter analyze PASS;
+flutter test PASS (454 total, 38 new); flutter build web PASS; git diff --check PASS.
+Source hashes remained stable for final validation. Receipt is adjacent
+WORKOUT_DOMAIN_20261202.receipt.json. This is CHECKS_PASS_DOMAIN_SLICE,
+not independent review, native/backend acceptance or workflow runner ACCEPTED.

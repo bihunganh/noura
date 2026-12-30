@@ -1,0 +1,82 @@
+NOURA M3 — ANTIGRAVITY PRIVATE PHOTO UI FIX REPORT (F1/P2)
+Date: 2026-12-07 (Asia/Saigon)
+Status: HANDOFF_FOR_CODEX_RE_REVIEW (MANUAL_USER_RELAY_ONLY; NOT INTEGRATED, NOT ACCEPTED)
+
+1. Workspace, Git Provenance, and Source Pin Verification
+- Resolved workspace: C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura
+- Branch: feat/m3-completion-20261207
+- Base HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7 (caller-owned dirty M3 changes preserved untouched)
+- Original frozen C:/dev checkout and runtime artifacts were NOT accessed or mutated.
+- Fix task file: docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_FIX_TASK_20261207.txt
+  (SHA-256: 4ce3e8f36201ca68a4e13d48ea1b7bc403043148d665d860357a26ec7bfabd5a)
+- Review basis: docs/m3/CODEX_PROGRESS_PRIVATE_PHOTO_UI_REVIEW_20261207.txt
+  (SHA-256: 2cf45411d99ba069232bf84a6f8da5cbf6ee79fbe1861028820141a4a88c4a95)
+- Source pin manifest: docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_FIX_SOURCE_PINS_20261207.json
+  - Pre-edit verification: 61/61 read-only pins MATCH (0 mismatches) and 2/2 editable-before hashes MATCH (0 mismatches).
+  - Post-edit verification: 61/61 read-only pins STILL MATCH (0 mismatches), including original historical report/receipt (`ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_REPORT_20261207.{txt,receipt.json}`), read-only Codex regression (`test/features/progress/progress_private_photo_panel_review_test.dart`), and all protected domain/application/data/theme/shared/fixture/dependency/doc files.
+- No git stage/commit/push/reset/clean/stash/checkout; no pub/dependency/tool changes; no Auth/DEV/Storage/device actions; no subagents spawned.
+
+2. Exact Editable Allowlist & File Hashes (2 modified + 2 new files only)
+1) lib/features/progress/presentation/widgets/progress_private_photo_panel.dart (modified)
+   - Before SHA-256: 2cb9efcb48a2730ad582d1cf6a45b59a3bdef9b203b3cc50352ec3db58b7ab66
+   - New SHA-256:    2f71219c90c86a649cd78754eebf511c7155f231256eb4716fe68a26041dc087
+   - Size: 27,907 bytes (794 lines; +13 lines net from 781)
+2) test/features/progress/progress_private_photo_panel_test.dart (modified)
+   - Before SHA-256: ff8020c929be8808875f6f4dce21906b670858a18012dbec9ac0b8e6fa8af3ea
+   - New SHA-256:    813886f03d5b3e21ae1190208e203ccc9e9be670d497ffe4a92d914df687a0ad
+   - Size: 53,092 bytes (1,497 lines; +298 lines net from 1,199)
+3) docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_FIX_REPORT_20261207.txt (new)
+   - SHA-256 recorded in sibling fix receipt JSON (`outputs_sha256`).
+4) docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_FIX_REPORT_20261207.receipt.json (new)
+   - Self-excluded from `outputs_sha256`; its own SHA-256 is delivered separately in chat.
+
+3. Diff Summary (F1/P2 Fix)
+- `lib/features/progress/presentation/widgets/progress_private_photo_panel.dart`:
+  - Added `required Key dropdownKey` parameter to `_PhotoChoiceField` and attached `key: dropdownKey` to its inner `DropdownButton<String>` while preserving the stable outer keys (`firstPhotoDropdownKey` and `secondPhotoDropdownKey`).
+  - Both first and second `_PhotoChoiceField` instances pass `dropdownKey: ValueKey<(ProgressPrivateMediaController, Object)>((observed, binding))`, binding each `DropdownButton` `State` identity directly to the current controller instance and opaque `bindingIdentity` token.
+  - When the controller instance changes or `bindingIdentity` changes (account A -> B, same-owner new scope with replacement or identical metadata, or revocation), Flutter disposes ONLY the old owned `_DropdownButtonState`, whose `dispose()` calls `_removeDropdownRoute()` -> `_dropdownRoute?._dismiss()`, removing ONLY that owned popup route without ever calling global `Navigator.pop()`/`popUntil()` or disturbing any unrelated app dialog or shell route.
+  - On ordinary parent rebuilds with unchanged `(observed, binding)`, the `ValueKey` remains equal (`==`), preserving the open current-session menu and allowing valid item selection without regenerating keys.
+  - Kept all existing callback binding guards, selective `MemoryImage` provider eviction (no global `imageCache.clear()`), caller ownership, media labels/ID formatting, and read-only boundary unchanged.
+- `test/features/progress/progress_private_photo_panel_test.dart`:
+  - Preserved all 11 original widget tests untouched.
+  - Added 5 new deterministic widget tests (no sleeps, controllers disposed after unmount in `finally`):
+    1) Second selector open menu retires old metadata on A -> B same-controller rebind (0 reads, replacement menu works).
+    2) Second selector open menu retires old metadata on same-owner new binding (both replacement snapshot AND identical metadata, 0 reads).
+    3) Second selector open menu removed on controller instance replacement (0 reads, replacement menu works, old controller not disposed).
+    4) Ordinary parent rebuild (`ValueNotifier`) with unchanged controller/binding preserves open first and second menus and supports subsequent valid selection + pair load.
+    5) Controller instance replacement preserves an unrelated open app `AlertDialog` intact (0 reads).
+
+4. Intermediate Failures and Fixes
+- None during this fix cycle: format check, `flutter analyze --no-pub`, all 326 Progress tests (including all 4 unchanged read-only Codex review tests), and `git diff --check` passed on the first run.
+
+5. Final Validation Commands, Exit Codes, Counts, and Log Paths
+1) Format check (2 editable Dart files only):
+   - Command: `dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_private_photo_panel.dart test/features/progress/progress_private_photo_panel_test.dart`
+   - Exit code: 0 (`Formatted 2 files (0 changed) in 0.06 seconds.`)
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\private_photo_fix_format_20261207.log`
+   - Log SHA-256: b71f47074172960495cc3f424adde3fc64c47734057a40fa3441af669f698c7f
+2) Static analysis:
+   - Command: `flutter --suppress-analytics --no-version-check analyze --no-pub`
+   - Exit code: 0 (`No issues found! (ran in 15.3s)`)
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-307.log`
+   - Log SHA-256: 0242314aee3abda94bd6355c8f9392d8e01d061d469406837da9b420f299bbae
+3) Progress test suite (`--concurrency=1`):
+   - Command: `flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded --concurrency=1 test/features/progress`
+   - Exit code: 0 (`01:45 +326: All tests passed!`)
+   - Counts: 326 passed, 0 failed, 0 skipped:
+     - 317 original Progress tests (306 prior + 11 original private photo panel tests): PASS
+     - 4 read-only Codex review tests (`progress_private_photo_panel_review_test.dart`, UNCHANGED): PASS
+     - 5 new Antigravity F1/P2 widget tests (`progress_private_photo_panel_test.dart`): PASS
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\.system_generated\tasks\task-308.log`
+   - Log SHA-256: 66f7f3781578fc8c942448a0d1ae40a2f343f0aff3ebbd864021a72ef7a63bfc
+4) Git diff hygiene:
+   - Command: `git -C "C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura" diff --check`
+   - Exit code: 0
+   - Log: `C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\private_photo_fix_diff_check_20261207.log`
+   - Log SHA-256: 4fe7ff90e44c0158f1fc36b22651f2db7a2e0af880fa322269403ecc73572e59
+
+6. Explicit Limitations
+- Standalone offline read/compare widget only; NOT wired into app routes, providers, or shell.
+- Uses synthetic tiny color JPEG fixtures in widget tests only; no real backend, Auth, JWT, Storage, server TTL/cache, image normalization/EXIF removal, upload/delete/export, or native Android/device proof.
+- No visual-fidelity claim against reference images.
+- M3 and AC-P/S remain unaccepted; Codex will independently verify hashes, re-review behavior/regressions, and integrate separately after F1 closes.

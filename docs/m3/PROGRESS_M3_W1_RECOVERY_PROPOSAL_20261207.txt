@@ -1,0 +1,139 @@
+NOURA M3 — ĐỀ XUẤT MANIFEST PHỤC HỒI W16 + D01/D02 — 07/12/2026
+TRẠNG THÁI: CHỈ LÀ ĐỀ XUẤT CHỜ DUYỆT; CHƯA CÓ QUYỀN AUTH/GHI/START.
+Không phải runner chạy được, không thay thế/reset W1 hoặc RETRY1.
+
+Manifest: docs/m3/PROGRESS_M3_W1_RECOVERY_MANIFEST_20261207.json
+SHA256: aaf6913aab7729f81b2e070f53cc482c711002e707cce9935a784a25da0cdfb4
+Run ID đề xuất: 20b17311-ce0a-41fd-a191-d0cf317d15ce (chỉ dành trước, chưa claim).
+Parent RETRY1: 6e4a8306-5fba-447a-bd8a-87cf374cd286.
+Giữ original W1: 80347497-532d-49e0-990d-f627a16c1424.
+Repo/branch/HEAD: C:/dev/noura-m2-workout-20261202-151651-verified /
+feat/ai-workflow-v2 / baa327057527ba9c3648e0a270e02e3f05b132f7.
+
+1. Đã duyệt / đã có bằng chứng, không xin duyệt lại
+- Hai quy tắc nghiệp vụ: phase không chồng ngày tính cả hai đầu; một metrics
+  account/ngày, sửa cập nhật đúng record ngày đó.
+- Đúng A/B M2 và6entity IDs, ngày06/12UTC/range06–19/12, dữ liệu synthetic,
+  tất cả18command key và canonical envelope/hashes gốc giữ nguyên.
+- W01–W15 đã PASS bounded rawHTTP. R0 BASIC7PASS còn nguyên giới hạn.
+- W16 cũ FAIL do transport/incomplete; D01/D02 chưa chạy. Không sửa kết quả cũ.
+- W1/RETRY1 đã consumed, không reset/rerun/repin; Flutter/SDK gate đóng,
+  không Storage/media/hard-delete/ledger cleanup/global logout.
+- Current ledger22PASS/1FAIL/5NOT_RUN, M3PARTIAL, không nghiệm thu W1/M3/native.
+
+2. Baseline thực tế đã đối chiếu chỉ đọc trong lượt chuẩn bị này
+Admin metadata mới: 07/12 02:51:45 local
+(2026-12-06T19:51:45.492465+00:00), noura-dev ACTIVE_HEALTHY/PG17.11.
+So với postflight RETRY1: schema/ACL/functions/history/accounts và toàn bộ
+namespace/hashes/saved targets vẫn khớp; Storage0. Không thay dữ liệu.
+Tổng25rows: A19 / B6. Hai prefsUTC/v1; A2phases active/v1, Ametricactive/v4
+72.00kg/82.00cm; Bmetricactive/v1 90.00kg/100.00cm, cùng ngày06/12UTC.
+10preview rows đều expired,9receipts khớp; A_EXPIRED hiện1preview/0receipt.
+4key D01/D02 chưa có preview/receipt. Photos/Storage0.
+Đây là snapshot thiết kế, không phải preflight đủ mới để start trong tương lai.
+Trước Auth phải lấy lại metadata<=5phút và khớp chính xác25rows; drift=>STOP,
+không auto sửa baseline/dọn dữ liệu/rekey/đổi version/ngày để cho qua.
+
+3. Ba thay đổi cần bạn DUYỆT RÕ trong scope phục hồi
+A. Cho phép tiếp tục từ25rows hiện hữu; mang bằng chứng W01–W15 sang lượt mới,
+   thay điều kiện D01 bằng W16_RECHECK mới PASS + snapshot A vẫnv4=72/82.
+   Không replay W01–W15 hoặc execute lại9mutation key đã có receipt thành công.
+B. Cho phép đúng1preview MỚI cho A_EXPIRED dưới phiên A mới, dùng nguyên key
+   97a04647-5e61-4201-ad18-0761264f63bb và envelope/hash cũ
+   31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb.
+   Đây là ngoại lệ cụ thể được đề xuất với policy no-repreview sau ambiguity,
+   KHÔNG phải quyền hiện đã có và KHÔNG phải đổi key/resend proof cũ.
+   Proof cũ không được lưu và không thể khôi phục. Proof mới chỉ ở RAM, ràng
+   đúng current session/target/warnings; chỉ execute sau khi đã đợi>=302s.
+C. Chấp nhận final footprint34rows thay cho33: API append preview mới, không
+   overwrite preview cũ. Giữ cả2preview cùng key A_EXPIRED, khác challenge.
+   Không tạo command key/entity ID mới và không xóa ledger để giảm số lượng.
+   Chỉ đề xuất25RPC nonces mới +1run ID cho bằng chứng lượt phục hồi.
+
+Nếu duyệt scope A/B/C, vẫn phải xây/review/pin runner phục hồi riêng và nhận
+explicit start/M2idle trước khi nhập credentials hay gửi request. Duyệt manifest
+không tự mở Auth hoặc thực thi. Tất cả authorization flags trong JSON hiện false.
+
+4. Kịch bản đề xuất:31request cố định, không request thăm dò/poll/retry thêm
+RC001–004: password/getUser A rồi B; bound đúng UID M2, token budget đủ.
+RC005–008: read context/snapshot A/B; so khớp UTC/v1 và retained state.
+RC009: lookup nguyên A_EXPIRED key/envelope. Chỉ đi tiếp nếu boundnot_found,
+ known_not_applied=false; KHÔNG retire/clear/reset/abandon request cũ vì kết quả này.
+ Applied/unknown/rejected/mismatch/transport=>STOP; không phỏng đoán rồi ghi tiếp.
+RC010: fresh preview cùng key/envelope, targetv5=73.00/82.00, warnings[].
+ Target này chỉ để kiểm thử hết hạn, KHÔNG được lưu bằng execute còn hạn.
+ Preview phải append đúng1row; trảapplied/replay/unknown/rejected=>STOP.
+Đợi tự nhiên>=302s từ nhận preview, chia đoạn<=30s; không sửa clock/TTL/Auth
+policy, không HTTPpoll, không refresh/re-preview. Operator giữ mạng xuyên suốt.
+RC011: execute đúng proof RC010/current session, bắt buộc HTTP200 boundrejected,
+ known_not_applied=true,stale=false. Applied hoặc mọi sai khác=>STOP, không D01.
+RC012: lookup cùng key phảinot_found/false; chỉ ghi nhận quan sát, không
+ biến thành no-write proof cho request cũ.
+RC013: snapshot A phải vẫnv4=72/82, hai phasesv1 active, không phát sinh receipt
+ A_EXPIRED. Chỉ khi cả RC010–013PASS mới mở D01.
+RC014–019 (D01): dùng nguyên2phase-delete key/envelopes gốc, mỗi phase đúng
+ preview→execute→lookup; v1→v2 deleted=true; receipt/target/hash phải khớp.
+RC020–025 (D02): chỉ sau D01 hoàn tất cả2phase, dùng nguyên A_FINAL_DELETE
+ và B_FINAL_DELETE; Ametricv4→v5 và Bv1→v2, deleted=true, kg/cm vềnull.
+RC026–029: contexts/snapshots A/B xác minh4tombstones +UTCprefs.
+RC030–031: local logout đúng2fresh getUser-verified sessions, expected204.
+ Không inventory/revoke/global logout/đọc token cache hoặc dọn các phiên cũ
+ chưa xác nhận. Accepted logout cũng không là revocation proof.
+
+5. Ngân sách và dữ liệu giữ lại được đề xuất
+Auth6; RPC25 =context4+snapshot5+lookup6+preview5+execute5.
+Execute5 gồm1expected expiry rejection,4successful soft-deletes.
+Thêm5preview rows (A4/B1), thêm4receipts (A3/B1).
+Không thêm metrics/phase/entity/preferences. Không tạo Storage/photos.
+Final:
+owner prefs phases metrics photos previews receipts total
+A       1      2      1      0      12       10      26
+B       1      0      1      0       3        3       8
+Total34=2prefs+4tombstones+15preview rows+13receipts.
+A_EXPIRED có2preview rows, đều expired, không receipt; so multiset, không
+collapse thành dictionary theo key vì sẽ đếm sai và che mất row cũ.
+4tombstones vàUTCprefs giống disposition gốc. 9receipt/saved targets và10preview
+rows trước phục hồi phải giữ nguyên, không hard-delete/truncate/update ledger.
+D preview rows có thể expired hoặc còn hạn ở postflight, đúng TTL300; hai
+A_EXPIRED rows bắt buộc đã expired. API/schema/ACL/migration/Storage vẫn khớp.
+
+6. Quy tắc dừng / lỗi / session
+Một request tối đa15s gồmDNS/connect/read; run20phút,60s reserve cleanup,
+không request thường mới sau19phút. Token remaining>=1260s khi đăng ký,
+guard trước wait phải đủ cho302s+các request còn lại+cleanup. Không refresh.
+Mọi ambiguity=>ngừng mutation/disposition. Chỉ tối đa1lookup chưa dùng được
+preallocate cho đúng command preview/execute đó, rồi cleanup/admin postflight
+vàSTOP dù lookup trảapplied. Không resume ở giữa nếu chưa có scope mới.
+Lookup lỗi không retry. Partial delete đã commit phải giữ nguyên, không rollback
+mù. Mọi request/nonce/key/order/cap đều cố định trong JSON.
+Old A_EXPIRED outcome vẫn chưa bound; fresh expiry rejection là bằng chứng riêng
+của proof/request mới. Không sửa oldFAIL thànhPASS hoặc tự tuyên bố original
+request đãknown_not_applied. Không coi đây là 1lượt73request W1 gốc hoàn chỉnh.
+
+7. Điều kiện trước khi được chạy thật — CHƯA THỰC HIỆN
+- Bạn duyệt scope3thay đổi trên; sau đó mới build/test/review/pin runner recovery,
+  verifier25→34rows và typed transport stage diagnostics an toàn.
+- Không dùng nguyên runner W1/RETRY1 để dispatch manifest này; chúng chỉ biết
+  zero-baseline/33rowfinal và claim đã consumed.
+- Runner phải log enum stage/family lỗi DNS/connect/TLS/send/headers/read,
+  không rawexception/credential/IP/SSID. Không thêm remote network probe.
+- Fresh admin preflight, sourcepins, M2idle và explicit start riêng trước input kín.
+- Chỉ finalizer recovery riêng được xác nhận tổ hợp evidence; không rewrite raw,
+  không sửa cũ, không gánnhãn PASS_single_original73request hoặc nghiệm thu M3.
+- Nếu không duyệt thêm preview/34row, giữ25row và lịch sử hiện tại; không có
+  cách lấy lại secret proof cũ từ cache/chat/log hoặc sửa ledger để tránh xin scope.
+
+8. Kiểm tra chuẩn bị / provenance
+74source pins khớp; oracle validate_w1_recovery_manifest.py kiểm tra lịch31,
+nguyên5keys/envelopes,25nonce mới, budgets,25→34state, preview multiplicity,
+gates/wait/failure policy và không retroactivePASS.13tamper testsPASS.
+Đã đối chiếu mã SQL pinned: preview cùng key/session chỉ reuse khi còn hạn;
+nếu không có preview hợp lệ thì INSERT row mới. Bảng preview không unique
+theo owner/key; receipt mới unique(owner,key). Vì vậy34 là số đúng theo source,
+không suy diễn từ FakeBackend kiểu dictionary theo key.
+Đây là phân tích source/oracle, chưa chạy SQLfixture/localPG/Auth/runner phục hồi.
+Format/analyze/Flutter/Web và diff/immutability audit được ghi trong receipt sau
+khi hoàn tất; không có bằng chứng live phục hồi.
+Evidence chuẩn bị: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-recovery-manifest-1796586703393
+Chỉ có2MCP read-only calls (project+metadata); DEVAuth0,fixturewrites0,Storageops0.
+

@@ -1,0 +1,81 @@
+NOURA M3 — D2 INPUT / CLAIM / RECORDER — 10/12/2026
+Kết quả: bounded offline binding PASS; chưa cấp quyền input/start DEV.
+M3 PARTIAL, chưa nghiệm thu Android hoặc triển khai backend.
+
+Đã nối phần cụ thể
+Hai file mới media_dev_d2_channel.py và test_media_dev_d2_channel.py nối reader
+kín, owner-grant binding, one-shot claim, journal và observer HTTPS D2. Tái sử
+dụng private_keys, frame/HMAC, ParentHandle, source proof và fsynced exclusive
+writer hiện có; không sửa Wire, controller hay nguồn D1/D2 đã đóng dấu.
+
+Đúng 14 slot của manifest cũ, gồm 7 scoped MCP do operator dispatch và 7 HTTPS
+do private worker thực hiện. Không thêm retry, launcher, MCP client hoặc key
+store. CLI chỉ --check. Không có owner grant thật hay key input permission.
+Packet mới PROGRESS_M3_DEV_D2_CHANNEL_PACKET_20261210.json tham chiếu manifest/
+51 pins cũ và 77 nguồn của lớp nối; giữ nguyên các trường lịch sử của gói cũ.
+
+Claim và input ID đều exclusive; dấu INPUT_STARTED được fsync trước reader.
+Không nhập lại trên cùng claim hoặc đổi run ID để dùng lại input ID. Mỗi intent
+chỉ một lần, append kiểm expected head trước exclusive create; HTTPS phải ghi
+DISPATCH trước connect. Event có sequence/hash/HMAC. Filtered OUTCOME được ghi
+bền vững trước ACK. ACK buộc request/claim/worker PID, không nhận reply cũ.
+
+TTY/echo-fallback/key format/parent/time/source/nonce/peer sai đều chặn. READY
+không chứng minh key hợp lệ trên provider. Mutation chỉ qua sáu preflight mới
+hợp lệ; cancel hoặc freshness hết sau reservation vẫn bị chặn trước HTTPS.
+Kết quả apply không rõ chặn create; sau lỗi chỉ còn POST chưa tiêu thụ. Input
+hold không được kéo dài vì postflight. Không sinh PASS từ HTTP/MCP success.
+
+Kiểm tra thực sự chạy
+- Final: python -B -m unittest discover -s tools/progress_runtime
+  -p test_media_dev_d2*.py -v: 61 PASS, 0 FAIL, 0 SKIP, exit 0 (203.064s).
+  Gồm 36 test kênh mới và 25 test package/HTTPS cũ chạy lại cùng lượt.
+- Hai smoke tests Windows child/named pipe thật dùng key/response tổng hợp:
+  kernel peer PID + ParentHandle; CLOSE kết thúc child khi reader thứ hai còn
+  đang chờ. Không có secret thật hoặc provider request trong các test này.
+- --check: D2_CHANNEL_SOURCE_CHECK_ONLY, key_input=false, DEV_calls=0.
+- Dart format: 340 file, 0 thay đổi, exit 0; analyze --no-pub: 0 issues, exit 0.
+- Toàn bộ Flutter test --no-pub --reporter expanded --concurrency=2:
+  1659 PASS, 25 SKIP, 0 FAIL, exit 0. Web build --no-pub: exit 0.
+  Cảnh báo Web/Wasm dry-run và thiếu CupertinoIcons được giữ trong log;
+  không nâng dependency hoặc sửa asset ngoài phạm vi.
+- Flutter chạy trên 588 input app/backend cũ giữ nguyên suốt lát này; bộ D2
+  cuối chạy với packet/nguồn kênh mới. Snapshot hợp nhất 595 input khớp hash;
+  không gọi đây là một lượt build Flutter thử quyền DB hoặc Python live.
+- 1367 input cũ, receipt D2 trước cùng 13 output/84 evidence giữ nguyên.
+  522 external, 214 reference và 341 original-runtime hashes khớp. Bốn rolling
+  docs có raw backup trước khi thêm checkpoint mới. Không repin lịch sử.
+
+Lỗi trung gian và review
+Giữ nguyên bốn log đầu bị lỗi: fixture seal sai chiều dài; stderr NUL đụng
+read-only trace; Windows short Temp path; race hai journal và fake-clock
+timestamps. Không nới kiểm tra seal/source/TTL để vượt lỗi. Race được sửa bằng
+CAS; chỉ đồng bộ timestamps của fixture với clock giả. Lượt 32 test sau sửa
+đạt, rồi bổ sung bốn kiểm tra và chạy lại đủ 61 test cuối. Xem review và logs.
+Codex là tác giả/reviewer của lớp nối, không có independent reviewer/subagent.
+
+Giới hạn còn phải công khai
+Đây là binding API/server seam đã kiểm offline, chưa phải gói mở terminal và
+thực thi tự động. Console host của một lượt vận hành thật vẫn phải được gắn
+với packet/owner grant mới, control capability RAM/DPAPI đúng cơ chế cũ và
+dedicated child thoát sau server; chưa mở cửa sổ hay kiểm terminal UX thật.
+Không tự tạo grant, xin key hoặc suy quyền start từ kết quả offline này.
+
+Postflight catalog/ACL/history/namespace phải được operator đối chiếu chính xác
+theo D2 runbook. Recorder giữ các hash/counter đã lọc và ghi UNVERIFIED, không
+có oracle tự động tuyên bố toàn bộ deployment PASS. Không phục dựng raw lỗi
+cũ, không retry query/mutation hay tăng budget để bù kết quả thiếu.
+Composed SQL guard/audit chưa DB-tested; quyền executor/MCP và TLS/provider
+thật chưa được chứng minh. Không rerun các kiểm tra Node/PG lịch sử ở lát này.
+
+Sản phẩm / quyền
+Giữ Flutter/native/host gate đóng; chưa nhập key thật, chạy DEV/Auth, apply SQL,
+tạo Storage/fixture/object hoặc cài/chạy thiết bị/ADB. Chỉ có synthetic claims
+trong Temp của tests, không tạo real D2 claim hay sửa claim đã tiêu thụ.
+SDK/journal/host/UI app cũ giữ nguyên. Chưa có chức năng Android mới được chứng
+minh chạy thật. Còn host/provider/worker/target-OS codec/triển khai và exact APK
+QA lưu/mở lại/so sánh/A-B-anon/TTL/xóa/absence. M3 và AC-P/S chưa accepted;
+mục tiêu 10/12 HIGH RISK, mốc core 15/12 giữ nguyên.
+
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-d2-channel-offline
+Xem CHANNEL_RESULTS JSON, CHANNEL_CONTRACT, CODEX_CHANNEL_REVIEW và receipt.

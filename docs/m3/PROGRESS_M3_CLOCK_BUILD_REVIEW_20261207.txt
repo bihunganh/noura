@@ -1,0 +1,108 @@
+NOURA M3 — Clock helper/controller offline build review — 2026-12-07
+Verdict: OFFLINE_SELF_REVIEW_PASS / DEV_MEASUREMENT_START_LOCKED / M3 PARTIAL.
+Author self-review only; not independent, live, SDK/native or milestone acceptance.
+
+Authorization and unchanged boundaries
+Owner approved the plan/manifest and offline construction/tests/review only, explicitly
+no DEV measurement, new Auth, clock/TTL change, fixture or Storage operation.
+Build approval is separate from historical proposal; the approved proposal bytes/pins
+and both consumed SDK wrapper flags/claims/results remain unchanged. No source repinning
+of old246, consumed262 or approved271. New build282pins MATCH; both historical roots MATCH.
+Repo feat/ai-workflow-v2; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, index empty.
+842 protected baseline files unchanged; no product/domain/gateway/UI/SQL/dependency/Android
+edit, commit/push/reset/stash or installed tooling upgrade. Four project-status docs updated.
+
+Implementation
+Standalone local Dart helper: DateTime UTC plus one continuous Stopwatch; fixed bounded
+stdin commands, canonical JSON, sample/nonce/sequence/PID/instance/runtime bindings.
+Exclusive BEFORE/AFTER files flush before ACK. Helper has no Supabase/network/client
+key/token/server payload or clock/settings command. Query timer10s and total120s stop
+locally; they do not claim remote query cancellation. Raw errors are never serialized.
+Controller: exclusive/fsynced journal reservation and DISPATCH ACK precede connector I/O.
+Ordered schedule PROJECT_PRE/EXACT34_PRE/CP01/CP02/CP03/EXACT34_POST/PROJECT_POST;
+maximum3clock+2metadata SELECT and2project reads, one outstanding attempt, no retry.
+Only validated clock four-field response is retained, even if AFTER capture fails.
+Unknown/rejected/timeout/malformed/mismatched outcome cannot claim server completion;
+it stops further actions with POSTFLIGHT_PENDING. A valid reply followed by local
+capture/quality failure skips remaining CP and permits only bounded postflight.
+Postflight uses the unchanged exact34/freshness oracle, namespace equality and fresh
+project health; no data-unchanged claim when it fails or is pending.
+Injected JS bridge checks action shape/order/exact SQL+target, DISPATCH ACK, attempts
+and deadlines. No direct HTTP/database/Auth implementation exists. Real conversation
+Supabase tools must be supplied only during a future separately approved start.
+Integer/Fraction classifier implements the approved pad/window/endpoint/wall-vs-tick
+rules, strict sign and zero-touch inconclusive. No midpoint/RTT symmetry/intersection.
+Synthetic captures/metadata wrappers cannot silently become live evidence.
+
+Review findings and fixes
+F1: This installed Windows SDK dart.exe creates a dartvm.exe child, so launcher PID
+is not capture PID. Use existing dartvm.exe directly and pin/check both binaries.
+Strict PID equality retained. Initial analytics flag was not a VM flag; direct VM
+invocation needs no DartDev/pub/analytics/download tool. Existing Dart3.12.2 unchanged.
+F2: Windows text pipes deliver CRLF. Strip only the delimiter CR before LF, preserving
+canonical JSON/duplicate-key rejection. End-to-end pipe test verifies this behavior.
+F3: Failed startup originally left child/pipe cleanup incomplete. Constructor now
+aborts/closes owned resources; actual-child failure regression passes with no warnings.
+F4: Preserve a validated server response before AFTER; unknown connector completion
+must not trigger postflight. Local BEFORE failure has an explicit bridge stop notice.
+Negative SQL/target tests now exercise the correct scheduled stage before rejecting.
+13 analyzer non-null assertions fixed in the new helper only; no frozen source touched.
+
+Validation evidence
+11 new Dart state tests PASS: identity/order/replay/unknown fields/counter reversal/
+closed state and retained wall jump. 20 new Python tests PASS: exact classifier matches
+the18proposal examples, budget/dispatch/reply bindings, ambiguous stop, postflight drift,
+valid-response retention, startup cleanup, exclusive files and actual local Dart IPC.
+Real local query timer10s stops without AFTER or next sample. Flush/ACK and continuous
+PID/instance/counter were checked in one running native process; this is synthetic only.
+10 Node bridge tests PASS, including a serialized bridge -> real Python controller ->
+real Dart helper round trip with fake connector data and TEMP-only permit/root/kind
+patches. All7calls are mocked; synthetic kind retained. No production bypass CLI added.
+Full Python suite213PASS=200runtime+13scope under inherited literal-loopback DNS/socket
+fence. Consumed diagnostic preparation expectations use TEMP locked copies/root models
+only; real flags/hash/root state verified before/after. No ResourceWarning in final log.
+dart --suppress-analytics format --output=none --set-exit-if-changed .:
+247files/0changed,exit0. flutter analyze --no-pub:0issues,exit0.
+flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded:
+1165PASS/22SKIP,exit0. Optional SQL/live cases remain SKIP with all live env opt-ins removed.
+flutter --suppress-analytics --no-version-check build web --no-pub:exit0, existing
+CupertinoIcons font warning retained. git diff --check:exit0.
+Controller --serve negative activation: expected exit2 CLOCK_MEASUREMENT_NOT_APPROVED
+before root, claim, helper or connector action. --check passes282pins/historical evidence.
+Final Node test-only refinements were verified separately; runtime Dart/Python/bridge
+code did not change after the full-suite checks. Raw final logs are outside Git.
+
+Readiness and limits
+New build capsule live_permitted=false/measurement_start_approved=false/run_id=null.
+No real one-shot measurement directory/claim/start authorization allocated.
+Actual DEV SQL/project/Auth/clock/fixture/Storage/device operations in this task:0.
+Local DateTime reads are intentional IPC tests; all server samples are fabricated.
+Real connector/TLS/DEV latency behavior remains untested, and no new postflight/data
+state claim is made for this offline task. Last live exact34 evidence remains historical.
+File flush/fsync is ordinary process evidence, not crash/power-loss/native durability.
+Endpoint clocks and counters cannot certify absolute UTC accuracy or rule out all
+clock changes; the approved100ms margin never changes SDK/JWT/TTL policy.
+Existing freshness guard may stop large skew before CP01; it is not bypassed.
+A bridge timeout does not cancel the remote operation; unresolved outcome stays pending.
+Before a future measurement: separate explicit owner start, new identity and pinned
+start record, source/runtime/Git checks and fresh unchanged exact34 metadata are required.
+No Auth/SR retry or automatic clock/timezone/JWT/TTL change is authorized.
+Old SR cause NOT_ESTABLISHED; diagnostic issuedAfterObserverClock remains only its
+observed candidate, not quantified offset. Historical25PASS/3NOT_RUN, W16FAIL/ambiguous
+key, both SR assessments, nativeNP NOT_RUN and M3 PARTIAL remain unchanged.
+Flutter/ordinary SDK progressWritesEnabled=false. No Antigravity product UI edit.
+
+Files / SHA256
+docs/m3/PROGRESS_M3_CLOCK_BUILD_APPROVAL_20261207.json 7161e7726798eaf325ac67c9e54ef635155c39d0ec86aac6a83f2480cdb16834
+docs/m3/PROGRESS_M3_CLOCK_BUILD_CAPSULE_20261207.json 2f42f0961d7bf7ad6d11785cccda713e2e0f7bebf9ac506530296a7461b2e9f7
+test/features/progress/progress_clock_capture_helper_test.dart fc9d109c9ac0e418c1c30420a02ece1bbf9666550a387bfe2008af8f15a09540
+test/runtime/support/progress_clock_capture_helper.dart 5eb3e9b33ece223ea95042511f8489d96978816a3f44a041f47e6e464ee5b145
+tools/progress_runtime/README_CLOCK_CAPTURE.md 8119fe5a634aed49d186b922a2f7ab3794182b06e325abbdd4515d373e01f2a5
+tools/progress_runtime/clock_probe_bridge.cjs 25936ab186c5f92d055008f1249de255dd5b9daab11963fe3eb16dd156abb936
+tools/progress_runtime/clock_probe_bridge_test.cjs abd633fe0695d1d7a4cbb45f854f70b54fee0278cc6245e9add1f878bbad20c1
+tools/progress_runtime/clock_probe_controller.py df674ee005d486a73f1b528ebc8d98b43cdfff4851d5b005f9304a3feea2587f
+tools/progress_runtime/clock_probe_offline_checks.py 8f5b365770c6cbd95140f07890fefceafebf0649a594a00e418a69186d5735b4
+tools/progress_runtime/test_clock_probe_controller.py c137c3b6b0aba2aaf869bbd16df28c4b2a9f89dea2f4c24d440243086f6e3051
+Updated mutable project docs: docs/AI_PROJECT_BOARD.json, docs/DECISIONS.md, docs/PLAN.md, docs/STATUS.md
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build
+Receipt self-excludes; all new outputs/current docs and final logs hashed.

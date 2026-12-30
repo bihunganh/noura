@@ -1,0 +1,218 @@
+{
+  "status": "PARTIAL_C4_ANDROID_FUNCTIONAL_PHOTO_SMOKE_PASS",
+  "date": "2026-12-11",
+  "project": "noura-dev",
+  "device": "Pixel_7/emulator-5554",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "apk_sha256": "9992cd3fb7cb771cb06017764decbb824a16cc788d996b00c25d22045a2dcd5b",
+  "package": "com.example.noura.progressm3candidate",
+  "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+  "build_receipt": "docs/m3/PROGRESS_M3_C4_PRIVATE_READ_FIX_20261211.receipt.json",
+  "runtime_approval": "Owner approved exact C4 and retained existing C1-C3 bounded Pixel_7/noura-dev scope",
+  "backend_fix": {
+    "owner_approval": "Duyet sua backend va tiep tuc C4, in current chat before application",
+    "applied_migration": "progress_photo_read_info_compatibility",
+    "sql": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\supabase\\proposals\\progress_photo_read_info_compatibility.sql",
+    "sql_sha256": "0d39eff4a4302e0f7edcac2cced3fd26f8ab3f81bc8ff1a1d832b4902a219e50",
+    "before_function_md5": "3166873ab0dd9537dd60cd93d71689e4",
+    "after_function_md5": "f6f8dabbe7cea6f8796dbb2ca36f3453",
+    "ACL": "postgres and authenticated EXECUTE unchanged; no anon",
+    "change": "Add object.get_authenticated_info only to ready-state owner/path/intent gated read branch",
+    "actor_session_helper": "UNCHANGED",
+    "gates_during_migration": "BOTH_CLOSED",
+    "DDL_result": "success true; separate read-only postflight verified"
+  },
+  "root_cause": {
+    "C4_before_fix": "GET authenticated endpoint still returned HTTP400 Object not found",
+    "edge_path": "/storage/v1/object/authenticated/progress-private/{A}/{photo}.jpg",
+    "storage_internal_path": "/object/info/authenticated/progress-private/{A}/{photo}.jpg",
+    "storage_operation": "object.get_authenticated_info",
+    "old_policy": "Allowed get_authenticated but not get_authenticated_info",
+    "after_fix": "Same C4 returned HTTP200 readback and comparison GETs; DELETE200",
+    "correction": "Earlier endpoint-only explanation was insufficient; C4 needs deployed read-info compatibility patch"
+  },
+  "Android_smoke": [
+    {
+      "case": "Reconcile retained first photo without re-upload",
+      "result": "PASS",
+      "photo_id": "9da4e77a-1835-4447-87a5-349de7b9de23",
+      "evidence": "first-reconciled.png"
+    },
+    {
+      "case": "Pick second synthetic PNG, native JPEG local preview, explicitly confirm save",
+      "result": "PASS",
+      "photo_id": "3b541101-e346-41f8-9d49-282273882c78",
+      "day": "2026-12-05",
+      "stored_bytes": 5019,
+      "size": [
+        256,
+        320
+      ]
+    },
+    {
+      "case": "Restart same installed C4 without clearing data; phase/metrics/two ready photos persist",
+      "result": "PASS"
+    },
+    {
+      "case": "Inspect local delete journal then manually select two different photo dates and load comparison",
+      "result": "PASS",
+      "evidence": "comparison-first.png"
+    },
+    {
+      "case": "Select second photo, explicit delete confirmation, hide comparison and exact app Storage absence verified",
+      "result": "PASS",
+      "evidence": "selected-photo-deleted.png"
+    },
+    {
+      "case": "A to B to A UI snapshot separation",
+      "result": "PASS_BOUNDED_UI_ONLY",
+      "B": "Verified scoped UUID B; no active data from A, only own preexisting deleted metric 2026-12-06 v2; writes/media gateway unavailable by candidate policy",
+      "A_return": "Verified scoped UUID A; original phase and two metrics retained"
+    }
+  ],
+  "photos_final": [
+    {
+      "id": "9da4e77a-1835-4447-87a5-349de7b9de23",
+      "photo_date": "2026-11-29",
+      "state": "ready",
+      "version": 3,
+      "stored_bytes": 5106,
+      "pixel_width": 256,
+      "pixel_height": 320,
+      "content_sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+      "storage_object_count": 1
+    },
+    {
+      "id": "3b541101-e346-41f8-9d49-282273882c78",
+      "photo_date": "2026-12-05",
+      "state": "deleted",
+      "version": 5,
+      "stored_bytes": 5019,
+      "pixel_width": 256,
+      "pixel_height": 320,
+      "content_sha256": "51c9d98bd52fff174b8e7c40cb502544b21f747b5113399a7df21ca993b765b4",
+      "storage_object_count": 0
+    }
+  ],
+  "journals_final": {
+    "pending_progress_photos": {
+      "integrity": "ok",
+      "total_rows": 0
+    },
+    "pending_progress_photo_deletions": {
+      "integrity": "ok",
+      "total_rows": 0
+    }
+  },
+  "no_manual_journal_edit_in_C4": true,
+  "prior_operator_recovery": "Historical C3 b866 absent-pending operator recovery is documented separately and is not automatic recovery PASS",
+  "validation": {
+    "local_SQL_checks": 31,
+    "local_SQL_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-supabase-free-core\\sql-00a80a59bb5749819d8a113b7339d2fd\\results.json",
+    "local_SQL_receipt_sha256": "373c288982b7234ff4391bee708a8e1bed1608dd264cb76ebe4894ba7cc3445a",
+    "full_flutter_pass": 1746,
+    "skipped": 25,
+    "analyze": "PASS",
+    "web": "PASS",
+    "source_format": "358_FILES_0_CHANGED",
+    "root_format": "FAIL_EXISTING_GENERATED_WINDOWS_PATH",
+    "commands": [
+      {
+        "check": "format-root",
+        "exit_code": 1
+      },
+      {
+        "check": "format-source",
+        "exit_code": 0
+      },
+      {
+        "check": "analyze",
+        "exit_code": 0
+      },
+      {
+        "check": "tests",
+        "exit_code": 0
+      },
+      {
+        "check": "web",
+        "exit_code": 0
+      }
+    ]
+  },
+  "runtime_processes_C4": 2,
+  "final_process_budget": {
+    "forwarded": 20,
+    "logins": 2,
+    "logouts": 2,
+    "workStopped": false
+  },
+  "final_actor": "A",
+  "debugger_exception_pauses": "DISABLED",
+  "current_VM_forward": "REMOVED",
+  "final_sdk_gate": false,
+  "final_legacy_gate": false,
+  "exposed_schemas": "Retain approved noura_progress_api addition",
+  "remaining": [
+    "Full 18-case Android matrix not complete",
+    "Direct hosted Storage B/anon/sign/list/upsert/copy/move probes have no reviewed accessible launcher in C4",
+    "Real Android loss-of-ACK, offline/repeat confirmation, quota and upload/delete race not proven by this smoke",
+    "M4 integration and voice not exercised by C4"
+  ],
+  "UI_observations": [
+    "Read-only media banner remains visible in candidate upload mode",
+    "Delete dropdown label and hint overlap visually",
+    "Photo gate initially waits for local deletion-journal inspection; locked UI alone is not proof that login token expired"
+  ],
+  "cost_increment_vnd": 0,
+  "full_M3_acceptance": false,
+  "modified_this_slice": [
+    "supabase/proposals/progress_photo_read_info_compatibility.sql",
+    "supabase/proposals/progress_photo_read_info_rollback.sql",
+    "tools/progress_runtime/test_photo_sdk_free_postgres.py",
+    "docs/m3/PROGRESS_M3_C4_RUNTIME_20261211.receipt.json",
+    "docs/STATUS.md",
+    "docs/DECISIONS.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c4-runtime",
+  "evidence_sha256": {
+    "A-restored-after-B.png": "91dba7a7e5d5ed81adb9db9b3454c6588a9199ed700ea724abdd539c5f94a2ac",
+    "actor-counts.json": "7462814706c52d826f409d372be36c80fd5c6488810b291b6b98daa1a1489c1d",
+    "analyze.log": "8225e7645f3fa0067602a41dcf47706219a25b55194ae5ec864548d09761bf6e",
+    "B-media-write-locked.png": "4002c96e07877001b5bd524fc494b1dd1585591468f77b33cbc640314931e866",
+    "B-own-snapshot.png": "1410861db00cb70c346857309c4098bca60cd27b93ba6427a61431ccfc747140",
+    "backend-fix-postflight.json": "541d3d21656fc1e4aeb19a7f5bf493e323befcd012a00206c04be3fd4fd99c00",
+    "closed-gates-backend.json": "6e7a6f9a73ffe7daa6169a675c7ad091a1b4dac3a09c85fdf9d02fa5cb11fc06",
+    "comparison-first.png": "b30f7fd7ffa9cae2906801cf230879edb863d8d2f157e8268cdc67df3aa79044",
+    "delete-second-preview.png": "f1f6104566f30dda34a711a3dc0a003d6b093ed43c6de26477e34411ba863259",
+    "edge-log-projection.json": "7e51ae725af6a26ae2bfd7211aac58b2460a92137485f5875b8fae95fb60d5d6",
+    "final-gates.json": "76ad0a5a798661cebc3304ded6a164bc573897f698b1a8ec06a7baaf7d933015",
+    "final-journal-counts.json": "870b34cf7f767b3a77e76e9aad2a319ad2bb2c3f88175489120946ef96e144d1",
+    "final-noura_pending_progress_photo_deletions_v1.db": "e3ef75942ae8df41ac2c86c57a21e36ee8429a7722f05b11458d6919024cecc1",
+    "final-noura_pending_progress_photo_deletions_v1.db-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+    "final-noura_pending_progress_photo_deletions_v1.db-wal": "de4022279774ddf33adbe97757f068d502086e3de0e0dc34fc993046c59983fe",
+    "final-noura_pending_progress_photos_v1.db": "a8923e88fd848059ff8496a4da3b3b06b39233c5828953becc1c4310e7fee37f",
+    "final-noura_pending_progress_photos_v1.db-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+    "final-noura_pending_progress_photos_v1.db-wal": "f0d2e533760317cea2a4c98dc7c2ebbb4874021f66709b76625e6505fdf12830",
+    "final-safe-runtime-projection.json": "637f083b9796de92fade272db218046469ca62f9d39347223f0020a4e6586635",
+    "first-reconciled.png": "56c3ded6090ffd17f8b247f27956ccdca0865264cebc086077b5bc1a8b9f222b",
+    "format-root.log": "19402e4db2b0caec3bd5d077bd5ffeb254240d0f71af478d52d307193881d1ff",
+    "format-source.log": "1acac8e1ee1edbb249c102005f47ab9cb24d518e037c5c513dd2dc9fe0868c21",
+    "owner-approval.json": "1110a1a647d726c428aba397fd546227a406b08075a79d28a30b10b419cc82a7",
+    "pair-after-reopen.png": "54bb2e313c17100018b54da2f7aad06f1dc53ec8fd1bf23eff5982c39c9be4dc",
+    "photos-after-delete.json": "faaf3ca6889fc46f72b1f232928e446bd2e2db6d94df4009a256694e55cf8a2b",
+    "selected-photo-deleted.png": "532d5c6cb7701a1a0075e5bee41470e40deccbe754e0dd761b63a1bf8d6d5826",
+    "storage-log-projection.json": "95d03d3c4c1c3c49a6b9381199a3ea366e54d1bc19eaec9bb614835c1438cfb2",
+    "storage-read-diagnostic.json": "f674ecb7d836344d83e99942c1824ab2691881de058167001eb93c5c6a610aa0",
+    "success-edge-log-projection.json": "22e14ab1eb937d3356ab102440fd5700e2f05e8a2f90c59ca7b1357be38874db",
+    "tests.log": "308b2608398d38c52802176187124dad428c5ef98a0de22c08093208ea56782c",
+    "validation.json": "9f7ffc849b9727f3809c691b69d13d6bbc0f2bc5d8e6284a81d328a96b0dab90",
+    "web.log": "ca5b07a162889e9e17eb0881cf0eb3659402fffc18b1e9158be4047f7398b88d"
+  },
+  "proposal_and_test_sha256": {
+    "supabase\\proposals\\progress_photo_read_info_compatibility.sql": "0d39eff4a4302e0f7edcac2cced3fd26f8ab3f81bc8ff1a1d832b4902a219e50",
+    "supabase\\proposals\\progress_photo_read_info_rollback.sql": "f95e6a7dff397dfd81281be4730494720151a0327c86cb9d34ae68b271b8b76e",
+    "tools\\progress_runtime\\test_photo_sdk_free_postgres.py": "f5c4e956d04ccfa6c65714f0a1eb4634acc0341c4d6023b23b194bf4b717e09d"
+  }
+}

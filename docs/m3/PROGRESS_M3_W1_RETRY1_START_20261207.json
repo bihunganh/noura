@@ -1,0 +1,14 @@
+{
+  "purpose": "M3_W1_RETRY1_OWNER_ONE_SHOT_START",
+  "recorded_at": "2026-12-06T19:16:55.783785+00:00",
+  "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286",
+  "parent_run_id": "80347497-532d-49e0-990d-f627a16c1424",
+  "scope_sha256": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+  "owner_statement": "Duyệt bắt đầu W1 RETRY1 với chẩn đoán mới. M2 vẫn idle; kiểm tra metadata mới và mở terminal để tôi nhập credentials kín đúng A/B M2. Giữ gate Flutter đóng, không tạo Storage.",
+  "auth_start_approved": true,
+  "m2_idle_confirmed": true,
+  "fixture_scope_and_retention": "UNCHANGED_APPROVED_ORIGINAL_MANIFEST",
+  "flutter_write_gate": false,
+  "storage_allowed": false,
+  "automatic_retry_allowed": false
+}

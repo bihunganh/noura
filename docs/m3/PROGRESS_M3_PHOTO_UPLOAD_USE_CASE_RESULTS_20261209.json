@@ -1,0 +1,96 @@
+{
+  "status": "OFFLINE_PRODUCT_USE_CASE_REVIEWED_M3_PARTIAL",
+  "at_utc": "2026-12-09T12:55:03.961455+00:00",
+  "node": {
+    "command": "node --test tools/progress_runtime/test_progress_media_server_adapters_v01.mjs tools/progress_runtime/test_progress_media_read_core_v01.mjs tools/progress_runtime/test_progress_media_grant_core_v01.mjs tools/progress_runtime/test_progress_media_artifact_ports.mjs tools/progress_runtime/test_progress_photo_upload_core.mjs",
+    "exit": 0,
+    "pass": 160,
+    "fail": 0,
+    "new_cases": 27,
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-upload-core-offline\\node-reviewed.log"
+  },
+  "postgres": {
+    "command": "python -B tools/progress_runtime/test_photo_upload_lookup_postgres.py",
+    "exit": 0,
+    "checks_pass": 21,
+    "actual_SQL_and_codec": true,
+    "network_Auth_Storage": "SIMULATED",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-upload-core-offline\\postgres-reviewed.log"
+  },
+  "flutter": {
+    "format_command": "dart --suppress-analytics format --output=none --set-exit-if-changed .",
+    "format_files": 302,
+    "format_changed": 0,
+    "analyze_command": "flutter --suppress-analytics --no-version-check analyze --no-pub",
+    "analyze_issues": 0,
+    "full_command": "flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded --concurrency=1",
+    "full_pass": 1468,
+    "full_skip": 25,
+    "full_fail": 0,
+    "web_command": "flutter --suppress-analytics --no-version-check build web --no-pub",
+    "exit_codes": {
+      "full_flutter": 0,
+      "format": 0,
+      "analyze": 0,
+      "web": 0
+    },
+    "source_drift": false,
+    "includes_new_antigravity_UI_revision": true,
+    "UI_fix_receipt_review_performed": false,
+    "web_warning": "Existing CupertinoIcons font warning"
+  },
+  "first_SQL_run": {
+    "exit": 1,
+    "SQLSTATE": "42601",
+    "status": "FAILED_RETAINED_NOT_STITCHED",
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-upload-core-offline\\postgres-first.log"
+  },
+  "preservation": {
+    "prior_source_files": 1181,
+    "prior_source_mismatches": [],
+    "fix_readonly_pins_match": 26,
+    "backend_source_files": 7,
+    "flutter_source_files": 277,
+    "flutter_source_drift": false,
+    "old_external_files": 522,
+    "old_reference_files": 214,
+    "original_runtime_files": 341,
+    "clusters": [
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-upload-core-offline\\local-lookup-pg-15a8209b86a04937adbd843c5b297349",
+        "passed": true,
+        "stopped": true,
+        "checks_completed": 21
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-upload-core-offline\\local-lookup-pg-72a592cf6e5a4e3d9230d5d3893f23ac",
+        "passed": false,
+        "stopped": true,
+        "checks_completed": 0
+      },
+      {
+        "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-photo-upload-core-offline\\local-lookup-pg-facbf28d8a5c4ec78fd248e4ca40bf03",
+        "passed": true,
+        "stopped": true,
+        "checks_completed": 21
+      }
+    ],
+    "historical_receipts_modified": false
+  },
+  "rolling_before_sha256": {
+    "docs/STATUS.md": "1b432a9c1e18869d6b8f116faee1b0d970a8d552b1325fbdaf1b4af586f007f9",
+    "docs/PLAN.md": "27d84f686ae8e0498c635d9c08f4fac3c1cec0f49eb444d2c06abb2f09e4eb88",
+    "docs/DECISIONS.md": "ffa5bfe91b32f7ce2d4c1fcc6aa64aab9e388b08976782a8fb6b6562717d68fe",
+    "docs/AI_PROJECT_BOARD.json": "a3a4a57665185d5d67cf327504bea2e36818ae82d74c6b6e48276f802ff65739"
+  },
+  "rolling_after_sha256": {
+    "docs/STATUS.md": "216afd33977d29b61326eeea6a9319205fddb15ac6c3a99a51385c19c85795ec",
+    "docs/PLAN.md": "819bcffa47d7350b43a4cc228b76f973e8d06d3949d11ee16a2ae8c9bca3a190",
+    "docs/DECISIONS.md": "57c73862be8b0cb39a6e16b05e610e8f35c89d74870d098cf051dc473b5e17d0",
+    "docs/AI_PROJECT_BOARD.json": "e05f8305a9df01dd5a77aec4e88e72c445067593f702f12b41028b8fd44b77d5"
+  },
+  "new_live_requests": 0,
+  "write_gate_opened": false,
+  "new_SQL_in_D1": false,
+  "Android_accepted": false
+}

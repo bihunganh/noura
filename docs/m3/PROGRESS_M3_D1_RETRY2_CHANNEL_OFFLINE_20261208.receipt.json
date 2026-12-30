@@ -1,0 +1,102 @@
+{
+  "Auth": 0,
+  "DEV_calls": 0,
+  "Flutter_checks": [
+    {
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "name": "test"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "web"
+    }
+  ],
+  "Flutter_passed": 1405,
+  "Flutter_skipped": 25,
+  "M3": "PARTIAL",
+  "SQL_apply": 0,
+  "Storage_calls": 0,
+  "clock_TTL_RPC_timeout_changed": false,
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261208-m3-d1v05-retry2-channel-offline-v01",
+  "evidence_sha256": {
+    "analyze.log": "91d027adf7859f17d4a299e8a085f5b0a360ea77cda583494b4e5a8124c2e127",
+    "before.json": "509cfe8e56130d6aec8b3ee2f3d882d918417d3c08557f808d7d8c658917ea5a",
+    "diagnostic-tests.log": "53a128c99a89f64c2968634977a9d6adcc521591e7d47f7409d934236ffcacc3",
+    "fast-baseline.json": "729d9305225d1c2c91822a7a0408a8f631ad472ebee8927a532e6448d92a9d50",
+    "flutter_checks.py": "7cde4706bdad79c13b8086826565bc54be6d426470da89e598acd9914b5f4054",
+    "flutter_results.json": "7d3c250087f5b7be32978742753fca44374a5206d04384e5bc92903bc519c7e2",
+    "format.log": "aeaf2bac06fc96e490ffbec7f4ffea06ab79426e044111097c52a6e791da4792",
+    "frozen-path-evidence.json": "5a572b516eff20b32aa1f2656f09a38bec2a2c4bd0699f7c7b8b4b9416d44e3a",
+    "frozen-private-input-tests.log": "5a6fa993b6e301c5b2019ecd63220236098d1c7f69c6826243bae2e27c325a42",
+    "preservation-review.json": "416395e0c23818a199f2fb4fde95a2fd98081516548b03ffc2a38465d7ff9dc7",
+    "profile-summary.json": "98e9b935b609b56bf7235946f356573e4c48433e8c0d70b65c9a1869fefb3a0e",
+    "real-source-reproduction.json": "542216321b70b677dd1302b51162f15f8d81e3d41e21e6904466af46e1dbaac4",
+    "reproduction-assessment.json": "49033ba68e0d278da1ffc361e3428817eff664814c3401c719e0bb3b6d7f7d64",
+    "source-check-profile.json": "c36e5107707cd12d06b43308dcdccb1b1a7585991991dcdf2124f9e112138236",
+    "test.log": "cbbbddd70c74749e8897a5fb4087e73d497fa5df99c988c8c067fadb5bc7ec60",
+    "web.log": "bda294eb1776861b5fd3da90a1b0f43072af80841fec9622b29b7e6db71c0d46"
+  },
+  "external_evidence_files_match": 100,
+  "fixture_objects_written_to_DEV": 0,
+  "frozen_tests_passed": 31,
+  "kind": "NOURA_D1_RETRY2_CHANNEL_OFFLINE_DIAGNOSTIC_V01_RECEIPT",
+  "new_tests_passed": 6,
+  "operational_source_changed": false,
+  "outputs_sha256": {
+    "docs/m3/CODEX_PROGRESS_M3_D1_RETRY2_CHANNEL_OFFLINE_REVIEW_20261208.txt": "e7cf0c674852eb7b4bec64f33d19a0dc0b1feeb4db9b485bf8dc5a2599034d85",
+    "docs/m3/PROGRESS_M3_D1_RETRY2_CHANNEL_DIAGNOSTIC_OFFLINE_V01_CAPSULE_20261208.json": "315d4fc99bc4946f12beffe5109389879185d256fbf7e3cd390c324f8a09c680",
+    "docs/m3/PROGRESS_M3_D1_RETRY2_CHANNEL_DIAGNOSTIC_OFFLINE_V01_CONTRACT_20261208.txt": "38057c50553340ae0f5c8a0f6452bd6f4ad8f924b57fcff016e5a13e2335f00f",
+    "docs/m3/PROGRESS_M3_D1_RETRY2_CHANNEL_OFFLINE_REPORT_20261208.txt": "33ec5371db39c1fe8de18816367b0224fc6c922b364f8ae367e3d8bcc0cceef4",
+    "docs/m3/PROGRESS_M3_D1_RETRY2_CHANNEL_OFFLINE_RESULTS_20261208.json": "ec3e24bdc972741234f1bf3a5b5fcbebc331e00b1954aafe7b98622a6a4b13f4",
+    "tools/progress_runtime/d1_retry2_channel_diagnostic_offline_v01.py": "448473f182265f7fbf0943052fb8b220e6f4fd7c7361e0f0bd36f96c06aff0f9",
+    "tools/progress_runtime/test_d1_retry2_channel_diagnostic_offline_v01.py": "baf29626141b8ef26f536e0c1508a950b26a9f6e21187661bef16528cce04b4d"
+  },
+  "real_key_entry": false,
+  "repair_implemented": false,
+  "repair_proposed_only": true,
+  "review_is_independent": false,
+  "runtime_gate": false,
+  "self_excluded": true,
+  "source_pins_match": 811,
+  "status": "REPRODUCED_SOURCE_VALIDATION_RPC_TIMEOUT_OFFLINE"
+}

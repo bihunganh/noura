@@ -1,0 +1,175 @@
+{
+  "purpose": "read_only_metadata_intake_not_runtime_authorization_proof",
+  "project_ref": "wuhxwgbhioooibquvbrt",
+  "project_name": "noura-dev",
+  "metadata": {
+    "tables": [
+      {
+        "rls": true,
+        "table": "buckets_vectors",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "migrations",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "s3_multipart_uploads",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "s3_multipart_uploads_parts",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "objects",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "buckets_analytics",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "profiles",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "vector_indexes",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "buckets",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "nutrition_profiles",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "nutrition_targets",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "food_mutation_receipts",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "catalog_foods",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "catalog_food_aliases",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "catalog_food_portions",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "user_foods",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "user_food_aliases",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "user_food_portions",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "food_log_entries",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "bucket_lifecycle_states",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "lifecycle_abandoned_artifacts",
+        "schema": "storage"
+      },
+      {
+        "rls": true,
+        "table": "workout_exercises",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "workout_exercise_bases",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "workout_sessions",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "workout_session_exercises",
+        "schema": "public"
+      },
+      {
+        "rls": true,
+        "table": "workout_sets",
+        "schema": "public"
+      }
+    ],
+    "buckets": [],
+    "columns": [
+      {
+        "type": "uuid",
+        "table": "profiles",
+        "column": "id",
+        "nullable": "NO"
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "profiles",
+        "column": "onboarding_completed_at",
+        "nullable": "YES"
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "profiles",
+        "column": "created_at",
+        "nullable": "NO"
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "profiles",
+        "column": "updated_at",
+        "nullable": "NO"
+      },
+      {
+        "type": "text",
+        "table": "profiles",
+        "column": "nickname",
+        "nullable": "YES"
+      }
+    ],
+    "policies": [],
+    "observed_at": "2026-12-06T08:11:11.668585+00:00",
+    "server_version": "17.11"
+  }
+}

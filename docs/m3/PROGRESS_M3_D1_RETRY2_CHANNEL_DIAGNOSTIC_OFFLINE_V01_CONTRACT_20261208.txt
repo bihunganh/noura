@@ -1,0 +1,34 @@
+NOURA RETRY2 CHANNEL DIAGNOSTIC OFFLINE V01 — 08/12/2026
+Owner approved OFFLINE diagnosis only, preserve all previous pins/claims/evidence.
+No new live package/owner grant/terminal/key input/DEV/Auth/SQL/Storage/fixture/object.
+No clock/TTL/RPC timeout or frozen operational code modification. Gates closed.
+
+Scope: profile frozen read-only check_package, use frozen worker/broker/RPC in
+separate synthetic child processes and exact owned temporary roots. Existing
+fixture patches are test isolation only: all path/grant/permit output redirected;
+fixed fake key readers and fake HTTPS factory, numeric loopback IPC guarded.
+No hosted DNS/connect/datagrams; no external API connector or real key access.
+Synthetic child has no real permit/root or actual provider key. All synthetic
+JSON is scanned for fake key canary before exact owned fixture cleanup.
+
+Cases: fast validation baseline; source-validator refusal before TLS; actual
+frozen source-validator cost replay at worker admission. Parent/source-test paths
+return a synthetic package; real-source child executes actual frozen validators
+but returns synthetic bindings only. Real source checks are read-only and never
+run old execution CLI/begin/worker/HTTP actions against an existing validation root.
+RPC receive timeout30s and execution/input/READY/PRE timing remain unchanged.
+No artificially reduced timeout, clock advance or real key used to obtain result.
+
+Capture allowlisted phase/call/elapsed metadata only, no locals/arguments/exception
+strings, provider input, control capabilities or interactive output. Child raw
+stdout/stderr discarded. Synthetic child termination uses held Process only.
+Default entrypoint emits plan only. Cases require --synthetic-only; no credential,
+host/path/URL/owner-start/live flags accepted. This harness cannot become live.
+
+811 protected source/docs/receipt hashes +100 external evidence files snapshot
+before work. Preserve RETRY2 actual48runfiles/6inputfiles/grant/permit and all older
+source/claims. New report is additive, never relabel historical assessment/pass.
+Evidence may establish a reproducible cause path; without live trace it cannot
+exclude every other historical failure or prove provider credential validity.
+Next implementation/remediation is a proposal, not authorization to run DEV or
+change timeout/TTL/gate. M3PARTIAL; no new deployment authority.

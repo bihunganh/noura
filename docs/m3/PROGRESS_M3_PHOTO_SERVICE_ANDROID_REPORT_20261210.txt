@@ -1,0 +1,133 @@
+NOURA M3 — PHOTO SERVICE / P2 FIXES / ANDROID PREPARATION — 10/12/2026
+VERDICT: LOCAL_INTEGRATION_PASS; M3 PARTIAL; NO LIVE OR ANDROID ACCEPTANCE.
+
+Current checkpoint
+D2 stayed CLOSED / D2_INFRASTRUCTURE_VERIFIED_DISABLED. ZERO hosted requests
+in this slice: no DEV metadata/Auth/apply SQL/bucket/fixture/object, no private
+key input, no gate activation, no device/ADB/install/run. No D2 replay or new
+deployment claim. Local PostgreSQL fixture and injected test gates are isolated
+from DEV; production Dart/native/host defaults remain false.
+
+Owner-steered checkpoint / independent findings
+The in-progress service slice first closed at LOCAL_PG18_PASS_CHECKPOINT before
+P2 work. Read AGENTS, current STATUS/PLAN, branch/HEAD/index/dirty state and the
+independent review including its source/supplement CSVs. Both reviewed source
+hashes matched current pre-fix bytes; no snapshot restoration. See P2_RESPONSE
+and external P2-review-comparison.json for paths, hashes, execution and limits.
+
+P2 timer: CÒN LỖI before this fix; reproduced then fixed.
+confirm() rechecked calendar but its timer could clear epoch/selection while
+SDK upload was pending. Small4-line addition at entry controller:336–340 cancels
+the preview timer immediately before handoff. Session/snapshot/dispose, SDK,
+durable journal and pre-confirm expiry checks unchanged. New fake-time tests:
+3late outcome failures before; after6/6pass, combined old controller22pass.
+Applied ->saved once; unknown/rejected ->pending + original lookup; same-owner
+new session/A->B reject stale callbacks; expired pre-confirm dispatches zero.
+
+P2 SQL NULL: CÒN LỖI before this fix; reproduced then fixed.
+Private RPC bridge now maps exactly1scalar SQL NULL to JSON null for its12jsonb
+nullable APIs; boolean writer ACK remains nonnullable. Row count/shape/query
+errors still fail. Initial9regressions had2null failures; after9pass, combined
+with22bridge cases31pass. Through actual delete-status handler: null=UNRESOLVED/
+absence=false, pending=false/v4, proved deleted=true/v5; invalid proof/DB/rows
+stay503. No request/claim/complete/delete resend or absence inference from null.
+
+New product code (no new deployment framework)
+1. progress_media_private_rpc.mjs: direct, typed, transaction-scoped service RPC
+   bridge for13D2functions; no private schema exposure. Fixed identifiers and
+   positional values, explicit service_role, bounded SQL timeouts, destroy on
+   abort/unknown/error, no retry. Auth/Storage retain existing fixed HTTPS ports.
+2. progress_photo_service.mjs: reuses existing host6routes/fenced upload/read/
+   grant/normalizer/erasure ports. Server-only worker admission/timeout/cancel,
+   mandatory provider proof; worker/complete never mounted to HTTP. No listener,
+   env load, shared-limiter fake, scheduler or job-source substitute supplied.
+3. progress_android_photo_providers.dart: explicit private-media runtime and
+   prepared candidate overrides with ONE caller-owned SDK/config fixed origin.
+   Existing phase/metric/upload/delete/session providers/UI reused. All gates
+   remain closed before SDK/config; mismatched SDK origin rejected. Not mounted
+   in ordinary main/router; host owns SDK, provider owns its media runtime.
+4. Entry controller P2 fix is the only edit to a previously frozen source file.
+New tests: bridge, delete-status review, service lifecycle, real local PG flow/
+harness, Android providers and fake-deadline controller. Ten new code files in
+SOURCE_SNAPSHOT plus that one old controller transition. No old SQL/UI/native/
+main/Gradle/dependencies/SDK/journal/core changed. No source repin to hide delta.
+
+Actual local service integration
+New disposable loopback PostgreSQL17.12, real existing media SQL + actor/session/
+profile rows; pinned Windows Python/Pillow decoder processes synthetic PNG to
+stripped JPEG. Auth is synthetic, Storage is RAM; provider proof only describes
+that RAM fixture, NOT Supabase. Test-only persistent psql driver is not shipped
+as production driver; it preserves real transaction/role behavior locally.
+Final24checks cover runtime-disabled denial, reserve/process/fenced dispatch/
+ACK/readback/publish, original upload lookup, real grant/read SQL + exact JPEG,
+cross-owner/anon denial, SQL live-session expiry, SQL NULL status, tombstone/read
+revocation, inaccessible worker HTTP route, lost DELETE response -> exact
+NoSuchKey -> witness -> completion/status/retention, no resend. Lost upload ACK
+keeps original intent; readback reconciliation publishes without claiming ACK;
+unsettled writer still blocks physical delete, status stays pending/false.
+Real JWT signatures, hosted TLS/Storage/RLS, platform resource bounds, target OS
+deployment, real provider authority and Android were NOT exercised.
+
+Final validation (one unchanged1408-entry source/input map)
+- dart --suppress-analytics format --output=none --set-exit-if-changed .:
+  exit0,343files/0changed; avoids rewriting historical source/pins.
+- flutter --suppress-analytics --no-version-check analyze --no-pub:
+  exit0,No issues found.
+- flutter --suppress-analytics --no-version-check test --no-pub
+  --reporter expanded --concurrency=2: exit0,1674PASS/25SKIP/0FAIL.
+  One final full-suite run, includes new6deadline +9provider cases and unchanged
+  Review projection/SDK/journal/UI tests. Skips remain skips, not runtime PASS.
+- flutter --suppress-analytics --no-version-check build web --no-pub:
+  exit0; existing font/Wasm diagnostics retained, not native/reference proof.
+- node --test (13explicit media/photo suites):334PASS/0FAIL/0SKIP.
+- python -B tools/progress_runtime/test_photo_service_postgres.py:
+  exit0,24local integration checks. Cluster stopped after run, evidence retained.
+- git diff --check:exit0; branch/HEAD/index unchanged, no Git writes.
+Exact commands, dates, source fingerprints and output hashes are in RESULTS/
+SOURCE_SNAPSHOT/receipt and external mandatory/backend-checks-results.json.
+
+Intermediate failures retained
+Local harness first used wrong synthetic upload/reconcile protocol headers;
+then its psql line adapter needed CRLF handling; then a test wrongly expected
+non200 instead of SDK200/UNRESOLVED for SQL denial; finally deletion test headers
+were corrected to the existing contract. Four failed fresh local clusters/logs
+are kept, none is called PASS or re-used. No production protocol/SQL assertion
+was weakened. First Android compile needed the public Riverpod misc Override
+import. P2 before-fix failures/source copies are also retained. Final validation
+above was on final source, not spliced from these failed/earlier runs.
+
+Android and Progress Review delivery limits
+Prepared candidate package is PROGRESS_M3_ANDROID_CANDIDATE_PREPARATION_20261210.
+It records fixed backend/session composition, closed gates and exact pending
+permissions/cases. NO new UI APK built, so APK SHA/package/version/entry=NULL.
+Existing5001/.progressm3diag is headless, not a UI candidate or this slice's proof.
+No main/Gradle/picker guard bypass. Need isolated UI debug entry/package/config/
+activation scope after server path is chosen; offline bindings are not that APK.
+Reused ProgressReviewProjection already supplies saved owner/range/revision,
+delta and explicit photo{id,date,version}; missing endpoints are null/empty pair.
+REVIEW_DATA_HANDOFF documents units/lease/invalidations and no cross-domain
+atomicity. Existing tests retained; no user-data export or duplicate read model.
+
+Next real blockers / permissions, no additional live work performed
+Select actual server host/OS and routing for the fixed Supabase function URL.
+Current pinned codec is Windows/Python, not an Edge deployment artifact. Need
+real TLS DB connector with scoped authority, shared ingress/admission, internal
+worker job source and provider contract. These required dependencies have NO
+fake defaults. No production entrypoint/connector or new SQL/role provisioning
+is claimed. A small new post-D2 deployment/config/activation package must be
+reviewed before those calls; do not replay bundle/bucket or consumed credentials.
+Auth A/B/anon, synthetic DEV photo/metric fixtures/objects and identified device
+install/run/restart are separate future scopes. Same exact APK must prove
+AC-P1–P3/S save/edit/reopen/delta/dated pair, rights/TTL/network/session/pending
+and physical absence. None is marked accepted. M3 target10/12 remains HIGH RISK;
+15/12 core deadline unchanged, no justified acceptance date forecast yet.
+
+Preservation
+1398old inputs:1397unchanged, one explicitly approved entry-controller fix with
+rawbefore/hash/line-ending preservation. Historical pins/receipts/claims keep
+their bytes; old controller pin stays historical, not silently rewritten.
+1408final input map=those1398(current controller) +10newcode. Manager/reference
+docs/original workspace and old external evidence preserved; four rolling M3
+docs updated with before copies. No reset/stash/stage/commit/push.
+External evidence root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-photo-service-android-offline

@@ -1,0 +1,200 @@
+{
+  "status": "PASS_AUTHOR_REVIEW_FIX_REGRESSIONS",
+  "finding_status": {
+    "F1": "FIX_CANDIDATE_PENDING_EXTERNAL_RE_REVIEW",
+    "F2": "FIX_CANDIDATE_PENDING_EXTERNAL_RE_REVIEW"
+  },
+  "independent_candidate_verdict": "PENDING",
+  "m2_status": "PARTIAL",
+  "production_write_enabled": false,
+  "recorded_at": "2026-12-04T04:36:42.098440+00:00",
+  "client_date": "2026-12-04 Asia/Saigon",
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "incoming_review": {
+    "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified\\docs\\m2\\WORKOUT_WRITER_REVALIDATION_REVIEW_20261204.receipt.json",
+    "sha256": "243442f0a555f54ab71afecf0d29891b216e629b1627db969d577c387fa8b950",
+    "verdict": "BLOCKED",
+    "source_hash_entries_verified_before_edit": 19,
+    "evidence_hashes_verified_before_edit": 37,
+    "report_sha256": "04e656d9c7ad4b785f281b943d63081e9ccdc8d5e0c8829500fb1574ab05503d"
+  },
+  "historical_review_sha256_preserved": {
+    "docs/m2/WORKOUT_WRITER_INDEPENDENT_REVIEW_20261204.receipt.json": "da562c40d9139bfc1820415fbd64a91f5dc9e95216c6c4a6a46ce26e4264b49b",
+    "docs/m2/WORKOUT_WRITER_INDEPENDENT_REVIEW_20261204.txt": "96ddf2e7bd5d22dbbe8f50fb9b5952c4aed45612a030bd5c084d13e723f5b11a",
+    "docs/m2/WORKOUT_WRITER_REVALIDATION_REVIEW_20261204.receipt.json": "243442f0a555f54ab71afecf0d29891b216e629b1627db969d577c387fa8b950",
+    "docs/m2/WORKOUT_WRITER_REVALIDATION_REVIEW_20261204.txt": "04e656d9c7ad4b785f281b943d63081e9ccdc8d5e0c8829500fb1574ab05503d"
+  },
+  "source_sha256": {
+    "supabase/proposals/20261204000400_workout_writer.sql": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+    "lib/features/workout/data/supabase_workout_read_gateway.dart": "774bd398b13583421178a99b24ee734678167738ab7219882185e42ea3fc0071",
+    "lib/features/workout/data/supabase_workout_write_gateway.dart": "0f67dc2034623450e9840c6907d017502e01cff0c494bd5651c1e054c40ba6d3",
+    "test/features/workout/supabase_workout_write_gateway_test.dart": "6c0c3b20a2263cdea71c15098c1ce9bbf2e57cd804ab036d8db9867a319d74a3",
+    "test/features/workout/workout_receipt_sql_pipeline_test.dart": "1220fbedd00350815083c45647b83727162cbdbb9041e701418681dba0bf77f1",
+    "test/supabase/run_workout_writer_postgres.py": "1b38ff4f67d0a8fb0d722c578fdb3ed233d0fc1ab2bd897ca36eab859bdafe46",
+    "docs/STATUS.md": "a10ce9585ea50c63c62e9b0ae5854ca3023d9e67a624e710a1400e85b7ee03d5",
+    "docs/DECISIONS.md": "be7b406a83e065ee53f7f8b21c52eddbdb958acbc9e278e4806c23f1141f5605",
+    "docs/AI_PROJECT_BOARD.json": "6fcd5a0cafa9fc3c30de67a9c6aee615792aeae3815637821f2f104f55cd070b",
+    "docs/m2/WORKOUT_WRITER_REVIEW_FIXES_20261204.txt": "ad8817dea12ef754a26684289cb6cadc9ef4f3c4be687aa952d8daa27fca4d21",
+    "docs/m2/WORKOUT_WRITER_RE_REVIEW_REQUEST_20261204.txt": "596d69bc01080ede1dc8ef850d249d81f8fa9f0bc63f8d0498c4e52409feb7c5"
+  },
+  "source_changes": {
+    "lib/features/workout/data/supabase_workout_read_gateway.dart": {
+      "before": "0d7d5e2c359b8b4f75bdc934202d02ade45c46a77698c186a74ce8d2e7f0e88c",
+      "after": "774bd398b13583421178a99b24ee734678167738ab7219882185e42ea3fc0071"
+    },
+    "lib/features/workout/data/supabase_workout_write_gateway.dart": {
+      "before": "a3f06e8554faa851150e7244197be9b688f123a9c9549cb6ba0dd8a495ae894e",
+      "after": "0f67dc2034623450e9840c6907d017502e01cff0c494bd5651c1e054c40ba6d3"
+    },
+    "test/supabase/run_workout_writer_postgres.py": {
+      "before": "bd7ae77ec37d376bb5fe440b36ad26a0f328bd0dbf8a170e4a0428e232e6c430",
+      "after": "1b38ff4f67d0a8fb0d722c578fdb3ed233d0fc1ab2bd897ca36eab859bdafe46"
+    },
+    "test/features/workout/supabase_workout_write_gateway_test.dart": {
+      "before": "244bdad0c0a396495aecff9dc10fb7be26a8884b83e99590dd4b8c62fa6e387d",
+      "after": "6c0c3b20a2263cdea71c15098c1ce9bbf2e57cd804ab036d8db9867a319d74a3"
+    },
+    "supabase/proposals/20261204000400_workout_writer.sql": {
+      "before": "0ba8f8a644986236bfa79b1aae969166fc35e2175dabd5f08944277ac62478bc",
+      "after": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09"
+    }
+  },
+  "unapplied_proposals_sha256": {
+    "supabase/proposals/20261202000100_workout_foundation.sql": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+    "supabase/proposals/20261204000100_workout_timezone_preference.sql": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24",
+    "supabase/proposals/20261204000200_workout_calendar.sql": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+    "supabase/proposals/20261204000300_workout_reads.sql": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+    "supabase/proposals/20261204000400_workout_writer.sql": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09"
+  },
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 5.99,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\format.log",
+      "sha256": "489f80a8dea69322a1b50cc6b4d1af8bcfbdb143f0256c9207dd7679c499d29e",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\after\\cluster-a8f6dc3983294f1b8a986214b679c222\\dart-wire-fixture.json"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 16.62,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\analyze.log",
+      "sha256": "f8c8d71dd95d674bee5762aab9ce24340878a0a2b87959fcc8e5a8ada2005a11",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\after\\cluster-a8f6dc3983294f1b8a986214b679c222\\dart-wire-fixture.json"
+    },
+    {
+      "name": "focused",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "test/features/workout/supabase_workout_write_gateway_test.dart",
+        "test/features/workout/workout_receipt_sql_pipeline_test.dart",
+        "test/features/workout/workout_legacy_receipt_test.dart",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 7.69,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\focused.log",
+      "sha256": "8035fc80c32e6568e21702e9f59383bcb0b70caecc350f316745cb234c263747",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\after\\cluster-a8f6dc3983294f1b8a986214b679c222\\dart-wire-fixture.json"
+    },
+    {
+      "name": "full_tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 109.49,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\full_tests.log",
+      "sha256": "5868091a7bceead6e5fb108e57f931276c68ac527a141095f5dbeba1db1b62ff",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\after\\cluster-a8f6dc3983294f1b8a986214b679c222\\dart-wire-fixture.json"
+    },
+    {
+      "name": "web",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 140.24,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\web.log",
+      "sha256": "32347ff01d6b1a5ac79d473f0e99b9f32044adc327e087ea1ac81a19cb1ba9d6",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\after\\cluster-a8f6dc3983294f1b8a986214b679c222\\dart-wire-fixture.json"
+    }
+  ],
+  "focused_tests": 53,
+  "full_tests": 878,
+  "new_flutter_tests": 21,
+  "postgres": {
+    "checks": 133,
+    "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\after\\cluster-a8f6dc3983294f1b8a986214b679c222\\result.json",
+    "sha256": "be69da5d6449554a3f220de04cdbe013c1f977b4659e51ca03b52b1023d34391",
+    "server_stopped": true,
+    "synthetic_auth_only": true,
+    "real_postgrest_jwt": false
+  },
+  "fixtures_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\after\\cluster-a8f6dc3983294f1b8a986214b679c222\\dart-wire-fixture.json": "5123c3556d9593b676a5354b54413449f7c179a41f131e81a9270beba98f527a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\after\\cluster-a8f6dc3983294f1b8a986214b679c222\\receipt-format-fixtures.json": "f2a907775644cc87e4bdad44b525e838646f887118417fd0a3ef482436c268db"
+  },
+  "before_fix": {
+    "F1": {
+      "result": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\before-f1\\cluster-a82905f3c02741708cab8f1d1c55aaa2\\result.json",
+      "sha256": "57c6cc987e2b2d26d2ff31d2d8a180909e30b935c49db79110a6055fd3ba0d3e",
+      "status": "EXPECTED_FAIL",
+      "server_stopped": true,
+      "old_sql_sha256": "0ba8f8a644986236bfa79b1aae969166fc35e2175dabd5f08944277ac62478bc"
+    },
+    "F2": {
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes\\before-f2.log",
+      "sha256": "6abcce398c98acb7f63d3a149732e56a6a98493a3d7a8c4158b60b251074e7d0",
+      "status": "EXPECTED_FAIL_TRUE_INSTEAD_OF_FALSE"
+    }
+  },
+  "guards": {
+    "clone": {
+      "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+      "branch": "feat/ai-workflow-v2",
+      "index_unchanged": true,
+      "index_semantic_sha256": "85a71b49a91289f27cbcfadfa0f57042dafdc0d9947bd5d2cc3fe959250b6a02",
+      "staged_paths": 0
+    },
+    "original": {
+      "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+      "branch": "feat/ai-workflow-v2",
+      "index_unchanged": true,
+      "index_semantic_sha256": "85a71b49a91289f27cbcfadfa0f57042dafdc0d9947bd5d2cc3fe959250b6a02",
+      "staged_paths": 0,
+      "intake_manifest_entries_unchanged": 398,
+      "status_unchanged": true
+    }
+  },
+  "preexisting_sources_unchanged": 178,
+  "android_rebuild": false,
+  "android_acceptance": false,
+  "remote_query": false,
+  "database_apply": false,
+  "catalog_seed": false,
+  "git_stage_commit_push_pr": false,
+  "validation_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-review-fixes"
+}

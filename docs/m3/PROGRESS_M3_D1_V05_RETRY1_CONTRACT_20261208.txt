@@ -1,0 +1,29 @@
+NOURA D1v05 MANUAL INPUT REPLACEMENT RETRY1 — 08/12/2026
+Owner reported wrong input and explicitly requested a new terminal. Prior input
+stopped NON_ASCII/MANAGEMENT before any backend dispatch. No execution claim or
+permit exists. Old worker exited74/console absent;5input files and grant frozen.
+This is a MANUALLY requested replacement, not automatic retry or old-claim reuse.
+
+Fresh input/run IDs, separate package/root/authorization and3versioned module
+copies. Business/SQL/query/body/routes/20slot timing/guards unchanged; only module
+binding/config and source validator add cancellation evidence to protected pins.
+No operational monkey-patch or deletion/rename/reset of old journals. Reused
+31-case suite redirects only test module globals in isolated synthetic fixtures.
+
+Total backend budget remains20 across old0 +replacement<=20:17reads+2pinned SQL
++1emptyprivatebucket. No Auth, fixture/object/extra request, new principal/key,
+privilege elevation, clock/TTL or runtime gate change. Old approval of the20scope
+and M2idle-until-postflight remains; latest owner message authorizes replacement
+input. No additional backend authority inferred from the input correction.
+New grant expiry must be no later than the prior input grant deadline; do not
+extend old grant/lease or reuse its claim. Execution still starts only after fresh
+READY/BIND and stays<=30min/inputexpiry; PRE5min, READY30sec unchanged.
+Actual metadata still after READY/BIND, no extra pre-input DEVcall.
+
+Default source check only. New explicit local grant reflects both prior20approval
+and latest manual input retry, bound to this new package. Key values entered only
+in new private console, no chat/env/argv/file/IPC/provider-key hash. Input header
+failure terminal, no automatic restart. Error does not prove provider key validity.
+Failure POST and finalize/worker-close policy identical to reviewed D1v05 code.
+App gateclosed, M3PARTIAL. No live execution until new source/pins/admission checks
+pass; this preparation uses fake readers/TLSmock only.

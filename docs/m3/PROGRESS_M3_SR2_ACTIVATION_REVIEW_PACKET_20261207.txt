@@ -1,0 +1,113 @@
+NOURA M3 — SDK SR2v2 ADMIN/CREDENTIALS EXECUTION PACKET FOR OWNER REVIEW
+Prepared 07–08/12/2026 / PENDING_OWNER_REVIEW / NO_OWNER_START / M3 PARTIAL
+
+1. Scope requested for later approval, NOT authorized by this packet
+Exactly noura-dev / wuhxwgbhioooibquvbrt, existing A/B M2 UIDs and aliases.
+A: 618d36e7-fbef-4ae2-91f4-48f05e3e9a1e, hunganh@example.com.
+B: 5effae06-c2c7-4d3a-b9fe-bec8f25ee050, dev-b@example.test.
+Same SR01–SR08, frozen lookup-only envelopes/keys and retained namespace34.
+New planned run ID is in PROGRESS_M3_SR2_ACTIVATION_PACKAGE_20261207.json.
+Old planned SR2 ID, consumed SR/B2 claims/results, old pins remain untouched.
+This is read-only SDK verification; Auth may require A/B to log in to M2 again.
+M2 idle must be confirmed in a NEW owner start. No new account/user/session
+inventory, account creation/reset, clock/TTL change, mutation/fixture or Storage.
+
+2. Exact request budget and order
+Maximum22 total =6Auth +12PostgREST reads/lookups +4admin calls; retries/refresh0.
+Admin: PROJECT_PRE get_project(exact project), EXACT34_PRE execute_sql(new
+pinned readonly query), then18SDK requests, EXACT34_POST execute_sql(same query),
+PROJECT_POST get_project. New exact-project get_project replaces broad list_projects
+in historical preparation only; still one request per slot, no extra enumeration.
+SDK18: A login/getUser, B login/getUser, A context/snapshot, B context/snapshot,
+five frozen receipt lookups, three more range/phase/tombstone snapshots,
+A owned-local-session logout, B owned-local-session logout. SDK uses real pinned
+Supabase client + ordinary Progress gateway, autoRefreshToken=false and no retry.
+Logout acceptance is not revocation proof. Never clean up an unverified session.
+No RPC preview/execute, server key, service-role client, photo/object calls,
+device/install or D1 apply. Flutter write/read opt-ins remain closed.
+
+3. Fresh admin checks
+Two metadata SELECT calls only. Existing frozen exact34 oracle checks full row
+multisets, owner eligibility/counts, schemas, migrations and zero Storage buckets.
+Same query now ALSO returns only booleans for both email-to-UID aliases and
+absence of media schemas/D1 deny policies. Equal row count is insufficient.
+Fixed aliases occur in pinned SQL source/request; query does not return emails.
+No Auth user login is needed for admin catalog metadata. No auth.sessions scan.
+If schema/namespace/project/alias/storage/media drift, STOP before credentials.
+Preflight freshness retains frozen -30seconds/+5minutes; no clock/TTL change.
+Postflight requires newer server observation and identical stable metadata hash.
+
+4. Local admin adapter and integrity boundary
+Python emits one exact MCP envelope after exclusive reserve+dispatch fsync,
+BEFORE operator invokes connector. Codex/operator manually supplies the connector
+reply to stdin; only parsed/validated summaries and raw-reply hashes persist.
+No returned text/instructions are executed. Raw health row bodies are not saved.
+DPAPI-protected local seal key binds receipt HMAC to run/package/claim/request/
+slot; altered/replayed receipt/request/claim rejects. It is a local operator
+integrity seal, NOT cryptographic attestation issued by Supabase. The operator
+must supply actual connected-tool replies, never synthetic data in a live run.
+No admin server credential is requested; connector account handles admin access.
+Package checks also protect644prior implementation/doc files,341original runtime
+files,126consumed evidence files and4tool wrappers. The18required current inputs
+are fixed in code; removing a transitive guard/admission source cannot pass check.
+Any admin unknown/malformed reply permanently stops ordinary progress; no retry.
+Reserved postflight reads remain permitted after child failure/start expiry.
+
+5. Credentials and prepared child
+No credential prompt exists on --check/--plan; effectful commands first require
+a separate fresh owner-start file bound to final package bytes and run ID.
+Owner-start lifetime <=30minutes, M2-idle confirmation; none is created now.
+Hidden local terminal input only; non-TTY/getpass echo fallback fails closed.
+Accept publishable client key only; reject secret/service keys; validate aliases
+locally before Auth. Password spaces are preserved, not silently trimmed.
+Input intent is single-use; no automatic re-prompt, reuse or launch retry.
+Passwords/key remain in RAM. Parent sends once through127.0.0.1 IPC to a helper
+whose actual Windows TCP-owner PID and ancestry match the owned SDK process.
+Helper passes JSON through a private subprocess stdout PIPE to Dart. No secrets
+in argv/environment/files or Flutter logs; Flutter stdout/stderr discarded.
+Endpoint port, run ID and PID are nonsecret coordination metadata only.
+Owned Windows Job Object membership verified before delivery; abnormal exit
+terminates the owned job, not unrelated processes. DPAPI key is an integrity
+secret, not a stored login credential. No promise of erasing all RAM/OS copies.
+Local same-user/privileged compromise is outside this filesystem/operator model.
+
+New Dart v02 sources preserve every v01 byte. Synthetic admission allows HTTP
+numeric loopback only. Prepared admission allows ONLY fixed DEV HTTPS after
+broker validation; no arbitrary host, redirects, proxy, refresh or Storage.
+SDK journal has reserved/dispatched/observed/verified states before sockets;
+immutable claim and sanitized result, no body/token/password logging.
+Final PASS needs18verified SDK replies, all8cases, own-session cleanup, exact74
+child journal events and all4sealed admin receipts with exact34 postflight.
+SDK success alone remains AWAITING_ADMIN_POSTFLIGHT, never M3 acceptance.
+
+6. Operator sequence AFTER separate approval/start, not current instructions to run
+a. Verify repo/head/index/source/old evidence pins; publish final packet hashes.
+b. Record explicit owner start +M2 idle in a new external authorization file;
+   exact schema is in permit(). Do not edit any old manifest/source pin.
+c. --begin consumes new admin root once. --admin-request PROJECT_PRE, invoke
+   exactly emitted MCP call, --admin-accept PROJECT_PRE with reply via stdin.
+   Repeat for EXACT34_PRE. Do not call MCP before reserve/dispatch succeeds.
+d. --launch in visible local interactive terminal; hidden A/B input. It rechecks
+   preflight/source/start, holds credentials locally and launches ONLY new child.
+e. Preserve child/launcher/journal even on failure; no rerun. Reserve/accept
+   EXACT34_POST then PROJECT_POST. These readonly slots are allowed after an
+   unknown/failed child or expired start. No compensating writes/logouts added.
+f. --finalize validates receipts and actual child journal. Otherwise report STOP
+   with unresolved scope; extra attempt/changed baseline requires owner approval.
+Root: LOCALAPPDATA/NouraAI/validation/m3-sdk-sr2-v2/<planned_run_id>.
+Authorization: sibling m3-sdk-sr2-v2-authorizations/<planned_run_id>.json.
+No root, authorization, live claim or credentials are provisioned by this packet.
+
+7. Limits
+Offline tests use only synthetic metadata/credentials and loopback/native OS
+checks; they do not prove DEV availability, password correctness or real JWT/
+PostgREST success. New readonly alias/media query additions are source-reviewed,
+not executed on DEV. Fresh actual metadata is required before future Auth.
+This packet does not authorize or prepare D1 bucket provisioning credentials.
+Actual SR2 must finish before media DDL; D1 remains a separate later run.
+M3 remains PARTIAL, no AC-P/S/native/production acceptance.
+
+Public docs reviewed without DEV access:
+https://supabase.com/changelog.md
+https://supabase.com/docs/reference/dart/auth-signinwithpassword
+https://supabase.com/docs/guides/getting-started/api-keys.md

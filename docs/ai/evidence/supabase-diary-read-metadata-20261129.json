@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-29",
+  "recorded_at_utc": "2026-11-29T04:10:02.453249+00:00",
+  "method": "Human-visible authenticated Supabase dashboard SQL sheet; three authored SELECT queries against pg_catalog only. Structured transcription of observed results, not a raw SQL export.",
+  "project": {
+    "reference": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "region": "ap-southeast-1",
+    "postgres_version": "17.11"
+  },
+  "table_metadata": [
+    {
+      "name": "catalog_food_aliases",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "catalog_food_portions",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "catalog_foods",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "food_log_entries",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "food_mutation_receipts",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "nutrition_profiles",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "nutrition_targets",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "profiles",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "user_food_aliases",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "user_food_portions",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    },
+    {
+      "name": "user_foods",
+      "rls_enabled": true,
+      "force_rls": false,
+      "owner": "postgres"
+    }
+  ],
+  "diary_read_columns": {
+    "id": {
+      "type": "uuid",
+      "nullable": false
+    },
+    "user_id": {
+      "type": "uuid",
+      "nullable": false
+    },
+    "diary_date": {
+      "type": "date",
+      "nullable": false
+    },
+    "meal_kind": {
+      "type": "text",
+      "nullable": false
+    },
+    "meal_number": {
+      "type": "smallint",
+      "nullable": true
+    },
+    "quantity_grams": {
+      "type": "numeric(9,4)",
+      "nullable": false
+    },
+    "food_name_snapshot": {
+      "type": "text",
+      "nullable": false
+    },
+    "calories_snapshot": {
+      "type": "numeric(12,4)",
+      "nullable": false
+    },
+    "carbohydrate_snapshot": {
+      "type": "numeric(12,4)",
+      "nullable": false
+    },
+    "protein_snapshot": {
+      "type": "numeric(12,4)",
+      "nullable": false
+    },
+    "fat_snapshot": {
+      "type": "numeric(12,4)",
+      "nullable": false
+    }
+  },
+  "diary_primary_key": {
+    "name": "food_log_entries_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  "diary_policies": [
+    {
+      "name": "food_log_entries_select_own",
+      "roles": [
+        "authenticated"
+      ],
+      "command": "SELECT",
+      "permissive": true,
+      "using": "(( SELECT auth.uid() AS uid) = user_id)",
+      "with_check": null
+    }
+  ],
+  "diary_effective_privileges": {
+    "anon": {
+      "select": false,
+      "insert": false,
+      "update": false,
+      "delete": false,
+      "any_column_insert": false,
+      "any_column_update": false
+    },
+    "authenticated": {
+      "select": true,
+      "insert": false,
+      "update": false,
+      "delete": false,
+      "any_column_insert": false,
+      "any_column_update": false
+    }
+  },
+  "database_roles": {
+    "anon": {
+      "superuser": false,
+      "bypass_rls": false
+    },
+    "authenticated": {
+      "superuser": false,
+      "bypass_rls": false
+    }
+  },
+  "query_scopes": [
+    {
+      "rows_observed": 11,
+      "catalogs": [
+        "pg_class",
+        "pg_namespace"
+      ],
+      "projection": [
+        "relname",
+        "relrowsecurity",
+        "relforcerowsecurity",
+        "pg_get_userbyid(relowner)",
+        "current_setting('server_version')"
+      ],
+      "filter": "public ordinary/partitioned tables in the explicit eleven-table nutrition allowlist"
+    },
+    {
+      "rows_observed": 14,
+      "catalogs": [
+        "pg_attribute",
+        "pg_policies"
+      ],
+      "projection": [
+        "eleven explicit diary column names/types/nullability",
+        "policyname/roles/cmd/qual/with_check",
+        "has_table_privilege/has_any_column_privilege for anon/authenticated"
+      ],
+      "filter": "public.food_log_entries; no application rows"
+    },
+    {
+      "rows_observed": 4,
+      "catalogs": [
+        "pg_constraint",
+        "pg_policies",
+        "pg_roles"
+      ],
+      "projection": [
+        "primary key definition",
+        "permissive",
+        "rolsuper/rolbypassrls"
+      ],
+      "filter": "diary primary key/policies and roles anon/authenticated"
+    }
+  ],
+  "local_config_check": {
+    "file": "config/dev.json (ignored, not copied)",
+    "project_matches": true,
+    "client_key_present": true,
+    "secret_key_prefix_present": false,
+    "key_value_not_printed_or_recorded": true
+  },
+  "not_verified": [
+    "actual A/B user access denial through REST",
+    "app-user sign-in or live diary response",
+    "migration bodies/applied history equivalence",
+    "mutation RPC bodies/permissions",
+    "catalog content/release readiness",
+    "native Android provenance/runtime/restart"
+  ],
+  "remote_mutations": [],
+  "privacy": "No API key, token, cookie, personal diary row, real user ID or health data retrieved; no snippet saved. No auth session transferred from dashboard to app."
+}

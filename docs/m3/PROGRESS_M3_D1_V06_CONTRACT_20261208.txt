@@ -1,0 +1,65 @@
+NOURA D1v06 — GÓI CHUẨN BỊ, CHƯA DUYỆT START — 08/12/2026
+
+Owner chỉ duyệt chuẩn bị adapter vận hành, launcher và manifest để review.
+Không nhập key thật, gọi DEV/Auth, apply SQL hay tạo Storage/fixture/object.
+832 pins và 100 file bằng chứng lịch sử giữ nguyên; không tái sử dụng claim.
+Flutter Progress read/write/config/media gates vẫn đóng, M3 PARTIAL.
+
+Adapter v06 dùng source-pass và phase codec đã review, ba bản copy mới với
+namespace và input/run IDs riêng. Giữ Broker, SQL, 20 slots, bucket body, timing
+và policy guard. Cold source proof trước READY; dependency hashes, exact file
+inventories và Git kiểm mỗi pass. Authority, claim, HMAC và expiry kiểm mới.
+Một full pass trước transport và một sau HTTP. Durable observation được sanitize,
+request-bound và sealed trước ACK. Local readback không gửi lại request hoặc xóa
+rejection. Protocol dữ liệu tương thích D1V05; owner-grant D1V06 riêng, bound
+package, manifest, IDs, target và credential policy; grant cũ bị từ chối.
+
+Manifest ĐỀ XUẤT 20 request: 17 đọc, 2 SQL đã pin, 1 bucket private rỗng.
+Không Auth/object/fixture, tạo hoặc thu hồi key, nâng quyền hay mở runtime.
+Hai SQL có thể tạo metadata hạ tầng disabled đúng source đã pin, không dữ liệu
+nghiệp vụ thử. Giữ toàn bộ dữ liệu/key hiện tại và exact namespace 34 dòng.
+M2 cần idle từ start đến hết postflight. Metadata DEV thực tế chỉ đọc sau
+input READY/BIND trong ba slots đầu; không thêm request trước console.
+Review nguồn đặc quyền thực tế sau AUDIT_PRE, trước REST_CONFIG_PRE.
+Bucket progress-private: private, JPEG, 5242880 bytes, STANDARD, versioning DISABLED.
+Không giả native ownership thành true hoặc suy ra deployed version từ declaration.
+
+Launcher chỉ có tác động sau grant mới bên ngoài; template false/null không
+thực thi được. Input prepare là one-shot. Open console ghi signed launch intent
+trước spawn. PS helper claim spawn exclusive rồi mới mở private console.
+Chỉ capture PID/start/executable của helper; không capture private worker.
+Không redirect, tee hoặc transcript key entry. Worker kiểm signed launch/spawn/
+receipt và actual parent PID trước prompt, sau đó giữ kernel parent handle.
+Mất start metadata/ACK giữ claim và dừng; không tự thử lại hoặc reset.
+Expiry/parent death clear RAM và thoát ngay cả reader blocked.
+Hai key chỉ trong RAM worker; không argv/env/file/IPC hay provider-key hash.
+GetPassWarning là lỗi, không echo fallback. Chờ actual hidden prompt mới paste.
+
+PAT chỉ noura-dev với Data API config Read và Storage config Read; không Write
+hay secret-read. Storage dùng server key hiện có đúng project, chỉ fixed routes.
+Owner attestation không chứng minh được quyền token offline; không thêm probe.
+READY chỉ chứng minh định dạng local, không provider/Auth proof.
+Giữ input <=60 phút, READY <=30 giây, execution <=30 phút và <=input expiry,
+PRE <=5 phút, RPC receive30s và HTTP socket15s. Không đổi clock/TTL.
+
+Failure: trước backend dispatch chỉ đóng owned worker và bảo toàn input.
+Sau dispatch/unknown: dừng normal flow, chỉ dùng POST slots15–20 chưa tiêu thụ.
+HTTPS POST chỉ trong bound lease. Worker mất/expiry: MCP POST only; HTTPS
+unavailable phải ghi đúng marker, không mở worker khác hay nhập lại key.
+Không replay SQL/bucket hoặc compensating cleanup khi kết quả chưa rõ.
+Finalize sau PROJECT_POST receipt; partial/unknown không PASS. Close status tách
+assessment và held-handle exit. D1 PASS vẫn không là M3/native/app acceptance.
+
+Lượt chuẩn bị này chỉ tạo source/docs/package/template và chạy synthetic tests.
+Không actual grant/input claim/console intent/execution permit hay terminal thật.
+Start tương lai cần owner duyệt exact package/manifest, timing/failure/key policy
+và M2 idle. Không tự đặt approval booleans từ việc chuẩn bị gói.
+
+Normal flow bắt buộc controller key-free giữ cùng process (binary JSON frames).
+Cold bootstrap một lần trước READY; không mở CLI lạnh cho từng slot khiến PRE
+hết freshness. Controller nhận BEGIN/REQUEST/ACCEPT/HTTP/REVIEW_AUDIT/FINALIZE
+theo allowlist; không nhận key, tự gọi MCP hay retry. Normal transient CLI bị
+chặn; CLI POST-only cho recovery khi controller mất, không mở controller mới.
+Controller EOF sau backend intent giữ worker cho POST trong lease; không tự POST.
+Đã có test actual persistent process + private worker với MCP/TLS giả và source
+verifier thật; chưa chứng minh console GUI, provider hay native trên DEV.

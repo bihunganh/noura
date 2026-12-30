@@ -1,0 +1,66 @@
+NOURA M3 W1 — STOPPED AUTH / ADMIN POSTFLIGHT
+Date: 07/12/2026 Asia/Saigon
+Workspace: C:/dev/noura-m2-workout-20261202-151651-verified
+Branch: feat/ai-workflow-v2
+HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7
+
+Verdict: STOPPED_NOT_PASS_W1.
+Run: 80347497-532d-49e0-990d-f627a16c1424 (consumed; do not rerun).
+Approved manifest SHA256: d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af
+Claimed wrapper SHA256: 4b931cd341380813ea5d7fd0fa77982739436b3e5687d37b8c5af52db0e8cd9c
+All 53 active source pins match. No runtime source or wrapper changed for result review.
+
+Approved: exact W1 fixture/retention scope and explicit one-shot start with A/B M2,
+M2 idle. Flutter/ordinary SDK gate remains false; Storage prohibited.
+The initial terminal was gone and no W1 claim/run existed when reopened.
+Reopen used fresh preflight and the same approved run/keys, before any claim.
+Consumed claim now preserved unchanged; no automatic retry or new keys.
+
+Observed runtime:
+- Start 07/12 01:33:03 local; finish 01:33:04 local, launcher exit 1.
+- One dispatched request: Q001 Auth password login actor A, HTTP 400, binding NONE.
+- Diagnostic reason HTTP; no invalid_credentials-specific reason retained.
+- This does not establish wrong email/password, account reversal, or server root cause.
+  Raw response/error body and credentials were not retained.
+- B not attempted; no getUser, PostgREST RPC, preview, execute, lookup or fixture write.
+- W01-W16/D01-D02 all NOT_RUN; no case FAIL verdict is invented.
+- Pending journal ABSENT; verified receipt list empty; expiry wait 0.
+- Session cleanup A NOT_CONFIRMED, B NOT_ATTEMPTED. Do not infer session revocation
+  or inspect/revoke unrelated/older sessions. No current owned verified session available.
+- No retry, Auth, fixture mutation, Storage, app/device/SQLite queue operation during review.
+
+Fresh independent admin postflight:
+- Pinned w1_postflight.READONLY.sql via MCP; observed 07/12 01:34:06 local
+  (2026-12-06T18:34:06.534222+00:00).
+- noura-dev wuhxwgbhioooibquvbrt ACTIVE_HEALTHY, ap-southeast-1, PostgreSQL17.11.
+- Schema/ACL seven sections, function definitions and migration history match baseline.
+- A/B existence/confirmation/eligibility/profile guards unchanged.
+- All six Progress counts per owner remain zero (12 zero counts).
+- Global generated entity IDs free; preferences/phases/metrics/previews/receipts empty.
+- Storage bucket count0.
+- Strict completed-W1 validator correctly rejected BINDING: expected successful
+  33-row footprint absent. It was not weakened; no completed-W1 metadata/finalized
+  PASS artifact was produced.
+- Separate stopped-run assessment compares exact real postflight against claimed
+  preflight baseline. It confirms empty state, not W1 success.
+
+Evidence (outside Git; no raw credentials):
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-postflight-1796582046105/project-result.json
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-postflight-1796582046105/sql-result.json
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-postflight-1796582046105/postflight-observed.json
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-postflight-1796582046105/assessment.json
+Preflight/launch: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-reopen-1796581916349
+Immutable runtime: C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-w1-live/80347497-532d-49e0-990d-f627a16c1424
+
+Validation: active package53pins PASS; claimed wrapper/preflight hashes match;
+stopped-run baseline comparison PASS; strict success validator rejects as expected;
+git diff --check PASS. No runtime edits, so no repeat full Flutter suite needed.
+
+M3 remains PARTIAL. Existing R0 BASIC seven PASS remains historical evidence;
+21 other original cases remain NOT_RUN, including this W1 scope.
+No SDK writer/SQLite/native E2E/media/Storage or M3 acceptance claim.
+Future Auth retry requires a separate explicit owner instruction and reviewed
+one-shot retry authorization; never reset this claim or rerun this run ID.
+Offline bounded Auth-error classification is a possible next diagnostic proposal,
+not an approved new live attempt.
+

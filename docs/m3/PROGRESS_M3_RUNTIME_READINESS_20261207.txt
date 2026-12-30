@@ -1,0 +1,34 @@
+NOURA M3 — runtime readiness continuation / native model / consumed SR — 07/12/2026
+Scope carried prior Flutter gate closed and no device/fixture/Storage; owner later
+explicitly approved SR18/M2idle through the asynchronous question. No implicit
+Auth grant was inferred from general continue. Exact A/B scope/start recorded.
+
+Offline work added tools/progress_runtime/progress_native_checkpoints.py,
+test_progress_native_checkpoints.py and README_NATIVE_CHECKPOINTS.md. Independent
+oracle validates28checkpoints+6observed process ends+1orderly reboot across8instances:
+fixed row SHA256/key/envelope/backend/target, PID/instance/sequence/host ticks/boot,
+strict types, counters, schemaFULL markers, gate and NOT_RUN disk-full. Rejects
+missing/extra/stale/fake live input and never awards NativePASS.12new tests;
+all174Python (161runtime+13scope) PASS under literal loopback network fence.
+No Flutter/SDK/APK source/dependency/build edit; no new Flutter build claimed.
+Previous1099FlutterPASS+21SKIP/format/analyze/Web/APK evidence remains historical.
+
+Installed system-image file metadata lists API35 Google APIs x86_64 revision9 and
+API36 PlayStore x86_64 revision7. Proposed dedicated API35 AVD uses installed image;
+no tooling install/AVD creation/boot/adb query/APK install/run or product pending
+write. Actual target serial/fingerprint unset; capture/install driver still needs
+implementation/review with approved target. NP01–08 remain NOT_RUN.
+
+Owner-authorized SR then ran once and stopped; see SDK_READ_RESULT report/receipt
+and new assessed ledger. Correct A/B/getUser200, first contextAHTTP200unverified,
+6Auth+1RPC total; own local logout204accepted. Admin exact34 pre/post unchanged,
+Storage0. Raw cause unavailable, no clock/JWT/TTL changes; no automatic rerun.
+Strict success remains rejecting. Consumed source246/capsule/claim/raw bytes kept;
+source245 before-start wrapper is preserved externally. Authorization covers only
+that consumed run, never a retry. Core source/SQL/M2/UI and old W16 evidence intact.
+Gate closed, historical25PASS/3NOT_RUN retained, M3PARTIAL.
+
+Only existing edits this turn: SDK reader wrapper one-time authorized activation
+plus STATUS/PLAN/DECISIONS/board. All other baseline files unchanged. New proposal,
+START receipts/result reports/ledger and new native model tools are separately added.
+Author self-review, not independent or owner milestone acceptance. No commit/push.

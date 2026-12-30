@@ -1,0 +1,64 @@
+NOURA M3 — AUTHOR REVIEW: CONFIRMED PHOTO SAVE USE CASE — 09/12/2026
+Author review and actual local tests only; no independent reviewer or sub-agent.
+Historical pins/receipts/claims are immutable. Flutter write gate remains closed.
+
+REVIEWED IMPLEMENTATION
+New core + server composition + bounded pinned decoder bridge + additive lookup
+SQL. Reuses existing verifier/job/immutable/readback/publish code unchanged. No
+deployment/controller framework, package upgrade, key prompt or live operation.
+
+BOUNDARIES CHECKED
+- No calls/key reads at construction; fixed project and immutable UUID path in
+  existing server ports. Caller owner/path/descriptor is not authorization input.
+- Confirmation + metadata snapshot before awaits; copies caller bytes. Wrong
+  build/bad input fails before reserve. Recheck same principal after normalization
+  and readback; DB checks actual user/session/profile/config at each RPC.
+- Same15s use-case budget across all stages; cancellation blocks later dispatch.
+  Late decoder results relinquish owned bytes. Worker runs existing resource-
+  limited decoder, no image/key argv/file/log or credentials in its environment.
+- Durable intent precedes exactly1 Storage dispatch; no overwrite/upsert. Only
+  full readback/digest/JPEG validation plus exact SQL receipt gives APPLIED.
+- Recovery uses server committed intent and exact version; no new claim/upload,
+  no inferred absence/quota release. Its publication is metadata-writing, not
+  covered by an old read-only manifest. Unknown early stages can remain unresolved;
+  no speculative retry/resume/erasure is implemented to mask this limitation.
+- Lookup ACL denies anon/authenticated and direct service table reads. Definer
+  helper is private/narrow with empty search_path and required delegated actor;
+  wrapper invoker. Uses existing primary-key lookups and established lock order.
+- B, foreign session, expired JWT/session, incomplete profile, disabled build and
+  tombstone cannot obtain an authorized recovery descriptor in actual local SQL.
+  Table bytes/intent/expiry remain identical before/after ordinary lookup.
+
+ACTUAL LOCAL RESULTS SO FAR
+27new Node tests passed including actual pinned decoder and composed existing
+server ports. Combined unchanged media tests + new use case:160PASS/0FAIL.
+Disposable PG17:21checksPASS, including complete JS composition + actual SQL +
+actual decoder + simulated Auth/Storage. Upload ack lost after1 RAM write remains
+processing; publish reply lost after SQL commit remains UNRESOLVED; replacement
+core reconciles ready/version3 with exactly1 artifact and no second upload.
+All disposable clusters stopped. No real Auth, PostgREST/JWT validation service,
+Storage erasure or Android persistence claim from these tests.
+First SQL run FAILED with42601 at a CASE expression inside PL/pgSQL IF. Added
+parentheses in NEW lookup SQL; separate subsequent complete21-check run passed.
+Original failing log/cluster are retained and stopped; no stitched PASS.
+
+Flutter required checks run separately; use RESULTS and its source identity for
+actual exits. Existing CUI-F1/P2 review tests were red at the starting checkpoint;
+do not label whole repository green merely because backend tests pass. Do not
+alter Antigravity's two editable files to affect the outcome of those checks.
+Antigravity's newer UI source appeared during this slice, before the recorded
+Flutter validation source snapshot. A green run of that new source does not
+rewrite the old11PASS/3FAIL review or itself constitute fix receipt review/mount.
+
+OPEN BEFORE HOSTING / SDK / NATIVE
+This is an internal server use case, not an exposed handler or deployed endpoint.
+Host transport/rate/concurrency controls, compatible server codec capsule and
+backend deployment remain. SDK needs reviewed HTTP protocol, native picker and
+durable photo journal; existing metrics journal is not silently reused for bytes.
+Deletion/retention/unknown-unclaimed-job disposition and Android acceptance remain.
+No new policy approval inferred; no SQL appended to old D1. M3 PARTIAL.
+Current public reference checked: Supabase Storage standard upload recommends a
+new path instead of overwrite; existing x-upsert=false behavior retained:
+https://supabase.com/docs/guides/storage/uploads/standard-uploads.md
+Changelog checked; no SDK/CLI/toolchain upgrade performed:
+https://supabase.com/changelog.md

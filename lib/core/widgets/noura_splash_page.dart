@@ -64,31 +64,31 @@ class _NouraSplashPageState extends State<NouraSplashPage> {
                         key: const Key('splash-brand'),
                         style: Theme.of(context).textTheme.headlineSmall
                             ?.copyWith(
-                              color: AppColors.primary,
+                              color: AppColors.of(context).primary,
                               letterSpacing: 4,
                             ),
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
-                        'EAT WELL  •  TRAIN SMART  •  LIVE BETTER',
+                        'ĂN ĐỦ  •  TẬP ĐỀU  •  SỐNG KHỎE',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.secondary,
+                          color: AppColors.of(context).secondary,
                           letterSpacing: 1.2,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
                       const NouraMascotStage(
                         asset: NouraMascotAssets.mainHero,
-                        semanticLabel: 'NOURA fitness companion',
+                        semanticLabel: 'Linh vật NOURA',
                         height: 300,
                         compactHeight: 210,
                         maxWidth: 290,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       Semantics(
-                        label: 'Preparing NOURA',
-                        value: 'Loading',
+                        label: 'Đang mở NOURA',
+                        value: 'Đang tải',
                         child: const ExcludeSemantics(
                           child: SizedBox(
                             width: 44,

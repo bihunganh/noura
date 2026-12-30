@@ -1,0 +1,85 @@
+NOURA M2.1f — client server-preview/catalog binding v2, 02/12/2026
+
+Implemented CLIENT contracts and controller flow, not a deployed server. No
+Supabase survey, endpoint, signing key, catalog seed, migration/apply or native
+acceptance occurred. All issuing/verification endpoints in tests are fakes.
+
+New files:
+- application/workout_server_preview.dart: opaque server confirmation metadata,
+  stable warning-set signature and immutable remote preview.
+- application/workout_catalog_option.dart: versioned exercise/basis/side options,
+  retired/unsupported-side rejection, typed entry creation. No built-in catalog.
+- test/features/workout/workout_server_preview_test.dart:16 protocol/state/store tests.
+
+Changed client code:
+- WorkoutExerciseDraft carries optional catalogVersion, preserved through edits,
+  duplicate rows and canonical payload. Legacy draft serialization omits the
+  field exactly as before. Present invalid revisions reject.
+- WorkoutSaveCommand supports legacy noura-workout-v1 and new
+  noura-workout-v2. V1 forbids revision fields, V2 requires revisions for each
+  entry. The mathematical domain rules remain v1; wire protocol is v2.
+- Default WorkoutSessionController requires WorkoutConfirmedSessionGateway.
+  Legacy gateway cannot enable even initial editing via that controller.
+  forTesting is explicitly @visibleForTesting and used only in old test harnesses;
+  no production binding may use it. No new runtime opt-out boolean is exposed.
+- Local preview performs deterministic checks but cannot be confirmed by the
+  default controller. requestServerPreview(local) calls the gateway preview,
+  validates response binding and returns a NEW preview. Only explicit confirmation
+  of that returned preview can proceed. UI must render preview.warnings, not
+  assume local warning copy is the remote review content.
+- Editing, duplicate, cancelPreview and identity changes invalidate old previews.
+  Late responses after edit/cancel/sign-out/A-B-A do not replace current state.
+- Complete command envelope includes contract, target, expected version, ordered
+  payload, catalog revision and labels. Confirmation binds owner, key, envelope,
+  warning-set signature and issued/expiry metadata. Do not log the opaque token.
+
+Client timing policy for v2: UTC, positive TTL no more than5minutes, expires
+strictly after current clock; server-issued future time tolerance <=30seconds.
+This is a versioned technical client policy for server implementation review,
+not a medical threshold or supervisor-approved requirement. Clock divergence
+causes rejection/re-preview; it never relaxes server validation.
+Client checks metadata binding only. It cannot verify the opaque server token's
+signature or replace actual authenticated authorization. Server MUST verify its
+own protected token/record, caller, envelope, warnings and current permissions.
+
+Pending storage v2:
+The SQLite file/table schema remains v1 (no ALTER or app data migration). New
+payloads use storage_version2 and include optional server_confirmation. Decoder
+continues to read exact legacy storage_version1. New revision fields are allowed
+only in storage2/wire2. Unknown fields/versions or invalid binding reject without
+deleting records. Tokens are scoped approval capabilities, NOT login credentials;
+they remain sensitive plaintext inside the app-private queue, never logs/repo.
+The existing byte cap applies to the whole record including confirmation metadata.
+
+load() never rewrites v1 bytes. An unresolved v1/no-confirmation command enters
+legacyPending in the default controller and blocks edits/retry. It is preserved
+for a future authenticated read-only receipt reconciliation/migration path;
+automatic deletion, invented confirmation or blind sending is prohibited.
+That legacy reconciliation API is NOT implemented in this slice. Since the real
+gateway is absent, do not deploy/enable writes until that path is reviewed.
+
+For v2 unknown outcomes, persist/retry the same confirmation and command exactly.
+SQLite rejects swapping a refreshed token under an unresolved existing key.
+An expired token on an explicit pending retry is sent unchanged: server must
+resolve an already-applied original receipt before checking expiry. If never
+applied and expired, server rejects with no workout mutation; user gets a fresh
+preview/key. A client may not replace an unknown operation with a new key.
+
+Tests: default capability gate, no local-only confirmation, exact warning set,
+wrong owner/key/envelope/token metadata/time, missing/stale catalog revision,
+retired/side constraints, edit/cancel/late preview, expired initial confirm,
+applied-vs-not-applied replay after expiry, immutable legacy rows, v2 codec
+tamper checks, disk close/reopen and blocked token replacement. The disk test
+uses real host SQLite and default controller with a FAKE server gateway; not
+real HTTP/native power-loss or RLS evidence. Existing40 focused controller/store
+tests remain in explicit legacy test mode;16 tests cover the new default flow.
+
+Final mandatory checks and source hashes are in the adjacent receipt. Prior
+receipts retain earlier hashes. Existing UI components, domain calculations,
+dependencies, source repository and Git index are untouched in this slice.
+Next: backend object/privilege preflight and concrete implementation/apply plan,
+plus app-auth/HTTP adapter and session UI assembly under their own scopes.
+
+Final: format/analyze/full test/Web build PASS;531 total,16 new protocol tests.
+Diff check and source/index guards PASS. The adjacent receipt binds exact code.
+This remains client protocol evidence, not real server authorization proof.

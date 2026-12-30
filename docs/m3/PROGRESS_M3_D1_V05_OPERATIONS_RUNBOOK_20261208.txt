@@ -1,0 +1,170 @@
+NOURA M3 — D1v05 OPERATOR RUNBOOK — PREPARED OFFLINE — 08/12/2026
+NOT APPROVED TO START. No current DEV read, real key entry, grant or execution.
+Use implementation checkout only: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Original checkout feat/ai-workflow-v2 is retained, not a launch directory.
+D1package: docs/m3/PROGRESS_M3_D1_V05_TWO_PHASE_PACKAGE_20261208.json
+D1packageSHA256: fd7d292d7420312327fce495f08ac5e7ed9b86551dc391505f3f2d20b07a5fc4
+InputID: e07e6178-60d9-472d-afed-7126b2b76427
+ExecutionID: d84cc9cf-f227-4dd3-929c-8afcbe18d7f0
+Operations manifest: docs/m3/PROGRESS_M3_D1_V05_OPERATIONS_MANIFEST_20261208.json
+Grant template: docs/m3/PROGRESS_M3_D1_V05_OWNER_GRANT_TEMPLATE_20261208.json (deliberately false/null; not executable authority).
+
+DECISIONS VS PROPOSALS
+Approved work so far: implement/test/review OFFLINE. PH01–PH08 design and M3
+no-overlapping-inclusive-phases/one-editable-account-day metric rules stay intact.
+Those decisions and historical D1approvals do not start this new package.
+PROPOSED FOR NEW EXPLICIT APPROVAL: this exact20slot disabled-infrastructure run;
+one new dual-phase owner grant; inputabsolute<=60min; freshREADY<=30sec;
+execution<=30min AND input expiry; PREfreshness<=5min; failure POST-only policy.
+Flutter write/read/config/media remain disabled even if D1passes; M3PARTIAL.
+
+ORDER / METADATA BUDGET — IMPORTANT
+Keep exactly20remote slots. Before terminal: verify repo/Git/sourcepins/receipts/
+planned IDs/paths and static manifest target OFFLINE, then obtain explicit owner
+start plus current M2idle. Expected target is noura-dev/wuhxwgbhioooibquvbrt/
+ap-southeast-1/ACTIVE_HEALTHY; it has NOT been newly observed in this preparation.
+Actual fresh DEV metadata is read AFTER keys/READY/BIND via the first3slots.
+There is NO extra pre-input get_project/probe/list call. If owner requires a DEV
+read before input, stop and prepare a separately approved expanded manifest;
+do not silently add a21strequest or reuse a consumed v04metadata receipt.
+
+PREPARE ONLY AFTER EXPLICIT NEW OWNER APPROVAL
+Owner must approve the exact operations manifest +D1package/timing/failure rules,
+confirm M2idle and the two existing admin keys available. No keys in chat.
+Codex records the approval text and operations-manifest SHA in owner_statement;
+sets the4approval/idle booleans only from that actual approval, and issues fresh
+UTCissued_at/expires_at<=60min in a NEW exclusive grant at the code's grant_path.
+The docs template stays unchanged. Never write a real key into any JSON/file.
+Do not mint grant now. No old grant/claim/root may be edited, extended or reused.
+Verify actual input root/grant/execution root/permit are absent BEFORE start.
+A leftover partial artifact consumes that start; no delete/reprepare/retry here.
+
+LOCAL COMMANDS — REFERENCE ONLY, NOT EXECUTED BY THIS DOCUMENT
+Set current directory to implementation checkout; Python is C:/Python314/python.exe.
+The operator is tools/progress_runtime/d1_deployment_v05.py.
+Run --check and verify hashes/Git again; after valid grant only, --input-prepare.
+This writes input claim +DPAPI control seals only, zero backend requests.
+Start --secret-worker in a SEPARATE visible interactive PowerShell console whose
+parent stays alive while Python runs. Do not start Python directly under a short-
+lived orchestration process: worker watches its actual console parent handle.
+Use Start-Process with explicit -WindowStyle Normal ONLY after owner authorizes
+this interactive step. Prefer a PowerShell -NoExit session invoking Python; record
+owned console/worker PIDs and input-claim hash. Do not redirect/tee/transcript the
+key-entry console, put keys in argv/env/PScommands, or pipe stdin to getpass.
+This turn creates no launcher script, process/window or authorization file.
+
+USER'S TWO FIELDS IN THAT FUTURE PRIVATE CONSOLE
+1.Existing Management PAT starting sbp_. 2.Existing noura-dev Storage server key
+starting sb_secret_. These are NOT the A/B M2 emails/passwords. Input is hidden;
+copy exact existing values, no Bearer prefix, quotes, whitespace or ellipsis.
+Do not paste values, screenshots or terminal input contents into chat.
+The static banner says worker OPENED, not authenticated/READY. Enter both fields,
+then return to chat saying input is complete. Keep console alive. Codex checks
+--ready without any backend request; READY means only local header validity.
+If input fails/expires or console closes, stop: input claim/launch intent remain
+consumed, do not restart worker or re-enter values automatically. Preserve only
+safe diagnostic/metadata; a fresh planned package/start needs new approval.
+
+START EXECUTION AFTER INPUT, NEVER BEFORE
+Codex invokes --begin once. It obtains its own new READY challenge, verifies
+worker kernelPID/HMAC/context/time, records attestation, derives fresh execution
+permit/claim and completes BIND/ACK. No human key wait consumes PREfreshness.
+Missing/lost ACK leaves execution claim in place and blocks normal requests;
+never call --begin again. Stop/preserve/admin-postflight according to dispatches.
+Execution lease starts now, <=30min and no later than inputabsolute expiry.
+For example31min input wait leaves <29min execution; no timer reset/clock edit.
+
+EXACT REMOTE SLOTS
+For MCP slots, --request SLOT reserves a one-shot envelope. Dispatch its EXACT
+returned tool/arguments once through the connected MCP, then pass that bounded
+reply to --accept SLOT. Never reconstruct SQL from this runbook or use raw
+unreviewed commands. The JSONmanifest pins argumentSHA for every slot.
+For private HTTPS slots use --http SLOT once; its worker handles fixed route,
+send-intent-before-TLS and sealed outcome. No external HTTPclient/key argument.
+# | SLOT | TRANSPORT | TOOL | MUTATION | POST
+01 | PROJECT_PRE | MCP | get_project | False | False
+02 | NAMESPACE_PRE | MCP | execute_sql | False | False
+03 | AUDIT_PRE | MCP | execute_sql | False | False
+04 | REST_CONFIG_PRE | PRIVATE_HTTPS_WORKER | private_https_worker | False | False
+05 | STORAGE_CONFIG_PRE | PRIVATE_HTTPS_WORKER | private_https_worker | False | False
+06 | BUCKET_PRE | PRIVATE_HTTPS_WORKER | private_https_worker | False | False
+07 | NAMESPACE_READY | MCP | execute_sql | False | False
+08 | AUDIT_READY | MCP | execute_sql | False | False
+09 | APPLY_DENY | MCP | apply_migration | True | False
+10 | AUDIT_DENY | MCP | execute_sql | False | False
+11 | APPLY_RPC | MCP | apply_migration | True | False
+12 | AUDIT_RPC | MCP | execute_sql | False | False
+13 | BUCKET_CREATE | PRIVATE_HTTPS_WORKER | private_https_worker | True | False
+14 | BUCKET_VERIFY | PRIVATE_HTTPS_WORKER | private_https_worker | False | False
+15 | AUDIT_POST | MCP | execute_sql | False | True
+16 | NAMESPACE_POST | MCP | execute_sql | False | True
+17 | REST_CONFIG_POST | PRIVATE_HTTPS_WORKER | private_https_worker | False | True
+18 | STORAGE_CONFIG_POST | PRIVATE_HTTPS_WORKER | private_https_worker | False | True
+19 | BUCKET_POST | PRIVATE_HTTPS_WORKER | private_https_worker | False | True
+20 | PROJECT_POST | MCP | get_project | False | True
+
+SOURCE REVIEW BETWEEN SLOTS03AND04
+Read the actual complete privileged function/view/trigger/event-trigger/role/
+policy/defaultACL inventory returned by AUDIT_PRE; investigate callable paths and
+confirm no Storage bypass. Do not infer PASS from historical blueprint/native
+flag or copy finding from fixtures. Build exact D1_MANUAL_PRIVILEGED_PATH_REVIEW
+notes (kind,audit_reply_sha256,inventory_sha256,reviewed inventory,finding), and
+submit local --review-audit via bounded JSONstdin. Notes contain no key or raw
+server config. Source review is a gate, not a remote request. If unsafe/unreviewed
+or stale, stop normal flow. No extra query/privilege grant to force it through.
+Slots07/08 give fresh namespace/capability evidence before mutation. Every stage
+must preserve exact34namespace, alias match, catalog/source/config invariants,
+disabled runtime/media and safe client role graph; version/native evidence is
+not invented. No refresh beyond the listed slots when freshness expires.
+
+EXACT MUTATIONS, ONLY AFTER ALL EXISTING GUARDS
+APPLY_DENY: supabase/proposals/progress_media_storage_deny_v01.sql, migration
+noura_m3_d1_v03_storage_deny_20261208. APPLY_RPC: progress_media_grants_v01.sql,
+noura_m3_d1_v03_media_grants_20261208. Bytes/hashes are in pinned D1manifest.
+BUCKET_CREATE: progress-private, publicfalse, STANDARD, JPEG only, limit5242880,
+versioningDISABLED. Bucket must be empty; zero object upload/media test/fixtures.
+Existing rows/data/old idempotency keys are retained. No Auth/session/token change,
+new principal/key, privilege escalation, rollback or compensating cleanup.
+
+STOP / POSTFLIGHT MATRIX
+-Before begin and before any backend dispatch: DEVcalls0; preserve input artifacts,
+ safe code/PIDs, close owned worker. No backend postflight invented or extra read.
+-Claim/BIND loss but no PROJECT_PRE dispatch: preserve claim, no retry; code cannot
+ reserve POST. Record no backend dispatch, close worker and return to Codex.
+-After any backend dispatch or unknown reply: no normal/mutation retry. Record
+ --record-unknown SLOT only for the reserved unresolved slot; no raw failure body.
+ Use still-unused POSTslots15–20, in order, under original authorization. HTTP
+failure keeps keys for only these authorized POST slots until bound expiry.
+-After bound expiry/worker death: MCPPOST may still run via postflight permit;
+ HTTPSPOST is unavailable. Reserve/attempt its allowed slot only through operator
+ so sealed missing/channel markers are retained; do not open a replacement worker,
+ re-enter keys, use another key/client, relabel an old result or spend extra reads.
+-Unknown SQL/bucket commit: persistent send intent is not proof of no mutation.
+ Observe only the actual supported catalog prefix/namespace in POST. Do not replay
+ migration/create or delete anything to restore an expected prefix. Keep evidence.
+
+FINALIZE / CLOSE / REPORT
+Do not finalize before PROJECT_POST has an accepted/rejected record. --finalize
+verifies all sealed outcomes/evaluations/receipts; partial/missing observations
+stay STOPPED_OR_UNRESOLVED. Full20actual receipts plus expected invariants are
+required for D1_DISABLED_INFRASTRUCTURE_VERIFIED, still no M3/app/native acceptance.
+CLI wraps the sealed assessment and its SHA plus separate worker_close_code.
+OWNED_WORKER_EXIT_OBSERVED requires held-handle exit observation; UNCONFIRMED
+stays unknown. Preserve sealed assessment regardless; close only identified owned
+console/worker after verifying identity, never a broad process-name kill.
+Record reserved/dispatched slot intents separately from actual MCPdispatch and
+HTTPS .https-sent intents/responses. Local IPC/status/grant/file actions are not
+DEVrequests. Preserve unknowns; no invented pass/no-mutation/provider diagnosis.
+Sanitized report: run/input IDs, D1/operations SHAs, Git/source hashes, slot counts,
+safe diagnostic codes/stages/status, accepted/rejected/channel/evaluation hashes,
+actual mutation prefix, namespace/config parity, worker closure and limitations.
+No raw key/config/JWT/header/body/exception or captured interactive console.
+No automatic retry; old D1v04/evidence/receipts stay immutable. Flutter gateclosed,
+M3PARTIAL; no Auth, fixtures, objects, Storage upload or native work in this scope.
+
+CURRENT STATUS OF THIS PACKET
+Prepared/reviewed OFFLINE only. No real grant, claim, console, key or DEVaction.
+Existing baseline156Python/1405Flutter+25skip/Web results are referenced through
+immutable prior receipt; no new product/runtime code was changed for this packet.
+This runbook is a bounded operator plan, not proof the live run has happened.

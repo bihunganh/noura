@@ -1,0 +1,224 @@
+{
+  "DEV_executor_permission_proven": false,
+  "Flutter_write_gate": false,
+  "Git": [
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/m3-completion-20261207",
+      "diff_check_exit": 0,
+      "index_empty": true,
+      "path": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura"
+    },
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/ai-workflow-v2",
+      "diff_check_exit": 0,
+      "index_empty": true,
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified"
+    }
+  ],
+  "M3": "PARTIAL",
+  "current_task_operations": {
+    "Auth": 0,
+    "D1v06_retry": 0,
+    "DEV_requests": 0,
+    "SQL_executed": 0,
+    "bucket_create": 0,
+    "fixture_or_object": 0,
+    "real_grant_or_claim": 0,
+    "real_key_input": 0,
+    "token_elevation": 0,
+    "visible_console": 0
+  },
+  "date": "2026-12-09",
+  "evidence_root": "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-d1-v07-prepared-offline",
+  "execution_started": false,
+  "final_package_check": {
+    "CLI_exit": 0,
+    "CLI_result": {
+      "DEV_calls": 0,
+      "Flutter_write_gate": false,
+      "mutations_max": 3,
+      "owner_start_approved": false,
+      "requests_max": 20,
+      "status": "D1V07_SOURCE_CHECK_PASS"
+    },
+    "DEV_calls": 0,
+    "SQL_executed": false,
+    "bucket_created": false,
+    "fixture_kind": "TEMPORARY_SYNTHETIC_FILES_ONLY_NO_DATABASE",
+    "guard_DB_tested": false,
+    "kind": "FINAL_PACKAGE_METADATA_AND_SYNTHETIC_FLOW_VERIFICATION",
+    "manifest_sha256": "8247da41b073655b5816a52b52b72c94d9804b04f20f84e0e354da05e1f89f08",
+    "migration_executor_proven": false,
+    "native_console_tested": false,
+    "package_sha256": "3b525bef2d20784119b751ea6c7c6b22349c53c807ca65937f5e7eeeb52c2dc4",
+    "planned_paths_absent": [
+      "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v07\\425106e8-5e2d-43f3-937a-b2fd7ab7b20c",
+      "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v07-authorizations\\425106e8-5e2d-43f3-937a-b2fd7ab7b20c.json",
+      "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v07-input\\bac39a1c-7bef-48d1-9d2a-2d9d8a8da8ef",
+      "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v07-authorizations\\input-bac39a1c-7bef-48d1-9d2a-2d9d8a8da8ef.json"
+    ],
+    "real_key_input": false,
+    "source14_sha256": {
+      "docs/m3/PROGRESS_M3_D1_V07_CONTRACT_20261209.txt": "be7cb7f118472aaee393d3c335f367109bf9d11ceb056d1416d9ebc222eff954",
+      "docs/m3/PROGRESS_M3_D1_V07_OPERATIONS_MANIFEST_20261209.json": "8247da41b073655b5816a52b52b72c94d9804b04f20f84e0e354da05e1f89f08",
+      "docs/m3/PROGRESS_M3_D1_V07_OWNER_GRANT_TEMPLATE_20261209.json": "7101a03db51e5dbf11325b7b6fd4f51e35f492192965dd032420246721f5364c",
+      "docs/m3/PROGRESS_M3_D1_V07_RUNBOOK_20261209.txt": "7ee1942e2494043b8a1a1f7f1e009efcd2ccecff21917c608d0bf515c0c44cb8",
+      "tools/progress_runtime/d1_console_host_v07.ps1": "227b8983d28f9a67d337614d92c0741e073d109086563e78f8ac14d9452d7988",
+      "tools/progress_runtime/d1_controller_v07.py": "0413a82f8ca2b0c0669f1bbbeedaeb5aa165bbf9003145e9c7f761235501d68c",
+      "tools/progress_runtime/d1_deployment_v07.py": "942089316a1435f15c9c3bbb34f44a8eed79b4c8be831a2268ab95626e6514de",
+      "tools/progress_runtime/d1_https_v07.py": "f8da2cad369aa318d875135766875ad330bb253f1aaefcc8486719475997d3c1",
+      "tools/progress_runtime/d1_launcher_v07.py": "c92e0f197d9a08ab15a1c3108375ca1f09ddf7aaea794495e932eaa3b87e6569",
+      "tools/progress_runtime/d1_private_input_v04.py": "4bcad8473347c745ff00a88d19e14e405648d0544465992d8be62af5337cced9",
+      "tools/progress_runtime/d1_readonly_operating_v07.py": "87eaf7947d645b3946f7caddb2027f4fe76e635b9c1d1281746f04be79fc171e",
+      "tools/progress_runtime/test_d1_v07_controller.py": "02cbc1d3f23ac41b18a1c4e610b822d073329c1a07c6afcf90e1759900857794",
+      "tools/progress_runtime/test_d1_v07_launcher.py": "32487d9684bb0c3a32a017d9f7dbe92c8a7863af4b7e3970ad3c26f23d1a0746",
+      "tools/progress_runtime/test_d1_v07_operating.py": "d29f24f0def63c0e21d04bc7a8036147e1c438a5ac707d1aab9686df36c59cd9"
+    },
+    "source_proof": {
+      "authority_cached": false,
+      "bootstrap_seconds": 1.2176044000079855,
+      "byte_hash_cache_across_passes": false,
+      "files": 1567,
+      "git_repositories": 2,
+      "static_proof_only": true,
+      "trees": 5
+    },
+    "tests": {
+      "failed": 0,
+      "names": [
+        "test_package_manifest_20_exact_arguments_and_no_current_approval",
+        "test_no_grant_or_false_template_can_open_reader_controller_or_TLS",
+        "test_full20_fixed_TLS_stub_receipts_with_honest_readonly_role"
+      ],
+      "pass": 3
+    },
+    "wall_seconds": 29.110105699975975
+  },
+  "guard_DB_tested": false,
+  "guarded_runtime_permission_attempt_approved": false,
+  "guarded_runtime_permission_attempt_proposed": true,
+  "intermediate_failures_preserved": [
+    "v07-tests-first.log",
+    "v07-tests-second.log",
+    "offline-accept-diagnostic.json"
+  ],
+  "kind": "NOURA_D1V07_PREPARATION_RESULTS",
+  "limits": [
+    "AUTHOR_REVIEW_ONLY_NOT_INDEPENDENT",
+    "EXECUTOR_PERMISSION_UNPROVEN",
+    "GUARD_NOT_DB_TESTED",
+    "NO_REAL_INPUT_OR_VISUAL_CONSOLE_PROOF",
+    "SYNTHETIC_PROCESS_OR_TLS_TESTS_ARE_NOT_DEV_PROOF",
+    "NEW_OWNER_START_REQUIRED",
+    "SLOT_INTENT_COUNTER_NOT_NETWORK_DELIVERY_PROOF",
+    "NO_AUTOMATIC_RETRY_OR_ELEVATION"
+  ],
+  "manifest_sha256": "8247da41b073655b5816a52b52b72c94d9804b04f20f84e0e354da05e1f89f08",
+  "owner_start_approved": false,
+  "package_sha256": "3b525bef2d20784119b751ea6c7c6b22349c53c807ca65937f5e7eeeb52c2dc4",
+  "planned_input_id": "bac39a1c-7bef-48d1-9d2a-2d9d8a8da8ef",
+  "planned_run_id": "425106e8-5e2d-43f3-937a-b2fd7ab7b20c",
+  "preservation": {
+    "D1v06_inventories": [
+      {
+        "file_count": 43,
+        "root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v06\\6307c157-7329-48c7-9102-4b720d6dcac0"
+      },
+      {
+        "file_count": 2,
+        "root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v06-authorizations"
+      },
+      {
+        "file_count": 24,
+        "root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v06-input\\c21a3a00-dc39-48ef-91c4-c5dbe6d52633"
+      },
+      {
+        "file_count": 30,
+        "root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-v06-start-admission"
+      },
+      {
+        "file_count": 3,
+        "root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-v06-start-admission\\console-cache-quarantine"
+      }
+    ],
+    "D1v06_receipt_sha256": "2aa40979c8d720bc377b7c191ab261056d23126ad7d041da41401a92dbc18935",
+    "historical_source_match": 892,
+    "original_runtime_match": 341,
+    "protected_external_match": 311,
+    "toolchain_references_match": 7
+  },
+  "proposed_request_budget": {
+    "Auth": 0,
+    "SQL_apply": 2,
+    "bucket_create": 1,
+    "objects": 0,
+    "readonly": 17,
+    "retry": 0,
+    "total": 20
+  },
+  "review_independent": false,
+  "source_inputs14_sha256": {
+    "docs/m3/PROGRESS_M3_D1_V07_CONTRACT_20261209.txt": "be7cb7f118472aaee393d3c335f367109bf9d11ceb056d1416d9ebc222eff954",
+    "docs/m3/PROGRESS_M3_D1_V07_OPERATIONS_MANIFEST_20261209.json": "8247da41b073655b5816a52b52b72c94d9804b04f20f84e0e354da05e1f89f08",
+    "docs/m3/PROGRESS_M3_D1_V07_OWNER_GRANT_TEMPLATE_20261209.json": "7101a03db51e5dbf11325b7b6fd4f51e35f492192965dd032420246721f5364c",
+    "docs/m3/PROGRESS_M3_D1_V07_RUNBOOK_20261209.txt": "7ee1942e2494043b8a1a1f7f1e009efcd2ccecff21917c608d0bf515c0c44cb8",
+    "tools/progress_runtime/d1_console_host_v07.ps1": "227b8983d28f9a67d337614d92c0741e073d109086563e78f8ac14d9452d7988",
+    "tools/progress_runtime/d1_controller_v07.py": "0413a82f8ca2b0c0669f1bbbeedaeb5aa165bbf9003145e9c7f761235501d68c",
+    "tools/progress_runtime/d1_deployment_v07.py": "942089316a1435f15c9c3bbb34f44a8eed79b4c8be831a2268ab95626e6514de",
+    "tools/progress_runtime/d1_https_v07.py": "f8da2cad369aa318d875135766875ad330bb253f1aaefcc8486719475997d3c1",
+    "tools/progress_runtime/d1_launcher_v07.py": "c92e0f197d9a08ab15a1c3108375ca1f09ddf7aaea794495e932eaa3b87e6569",
+    "tools/progress_runtime/d1_private_input_v04.py": "4bcad8473347c745ff00a88d19e14e405648d0544465992d8be62af5337cced9",
+    "tools/progress_runtime/d1_readonly_operating_v07.py": "87eaf7947d645b3946f7caddb2027f4fe76e635b9c1d1281746f04be79fc171e",
+    "tools/progress_runtime/test_d1_v07_controller.py": "02cbc1d3f23ac41b18a1c4e610b822d073329c1a07c6afcf90e1759900857794",
+    "tools/progress_runtime/test_d1_v07_launcher.py": "32487d9684bb0c3a32a017d9f7dbe92c8a7863af4b7e3970ad3c26f23d1a0746",
+    "tools/progress_runtime/test_d1_v07_operating.py": "d29f24f0def63c0e21d04bc7a8036147e1c438a5ac707d1aab9686df36c59cd9"
+  },
+  "status": "PREPARED_PENDING_OWNER_REVIEW_WITH_RUNTIME_LIMITS",
+  "synthetic_full_flow": "v07-synthetic-flow.json (earlier current-draft package; 14 inputs/manifest unchanged and full20 retested against final package)",
+  "tests": {
+    "Flutter": {
+      "failed": 0,
+      "passed": 1405,
+      "skipped": 25
+    },
+    "Web": {
+      "exit": 0,
+      "warning": "Known CupertinoIcons font warning"
+    },
+    "analyze": {
+      "exit": 0,
+      "issues": 0
+    },
+    "excluded": "Old-evidence-writing native tests and PG/local SQL suites not run",
+    "final_package_focused_recheck": {
+      "failed": 0,
+      "names": [
+        "test_package_manifest_20_exact_arguments_and_no_current_approval",
+        "test_no_grant_or_false_template_can_open_reader_controller_or_TLS",
+        "test_full20_fixed_TLS_stub_receipts_with_honest_readonly_role"
+      ],
+      "pass": 3
+    },
+    "format": {
+      "changed": 0,
+      "exit": 0,
+      "files": 290
+    },
+    "frozen_regressions": {
+      "failed": 0,
+      "logs": [
+        "frozen-71-regression.log",
+        "v06-regression.log"
+      ],
+      "passed": 122
+    },
+    "v07": {
+      "failed": 0,
+      "log": "v07-tests-third.log",
+      "passed": 21
+    }
+  },
+  "timezone": "Asia/Saigon"
+}

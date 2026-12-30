@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-10",
+  "status": "BACKEND_OFFLINE_PASS_GLOBAL_UI_VALIDATION_NOT_PASS",
+  "new_backend_source_count": 2,
+  "old_source_changes": 0,
+  "new_backend_tests": 25,
+  "node_combined": {
+    "exit_code": 0,
+    "passed": 271,
+    "failed": 0,
+    "skipped": 0,
+    "includes_new_tests": 25,
+    "network_blocked_in_tests": true,
+    "provider": "RAM/mock HTTP; actual pinned local decoder reused"
+  },
+  "flutter": {
+    "commands_and_exits": [
+      {
+        "name": "format",
+        "command": [
+          "C:/flutter/bin/dart.bat",
+          "--suppress-analytics",
+          "format",
+          "--output=none",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-09T18:24:02.003477+00:00"
+      },
+      {
+        "name": "analyze",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit_code": 1,
+        "completed_utc": "2026-12-09T18:24:07.491501+00:00"
+      },
+      {
+        "name": "full",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "test",
+          "--no-pub",
+          "--reporter",
+          "expanded",
+          "--concurrency=2"
+        ],
+        "exit_code": 1,
+        "completed_utc": "2026-12-09T18:27:36.331576+00:00"
+      },
+      {
+        "name": "web",
+        "command": [
+          "C:/flutter/bin/flutter.bat",
+          "--suppress-analytics",
+          "--no-version-check",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit_code": 0,
+        "completed_utc": "2026-12-09T18:28:55.894478+00:00"
+      }
+    ],
+    "format_files": 338,
+    "format_changed": 0,
+    "analyze_issues": 2,
+    "analyze_locations": [
+      "test/features/progress/progress_photo_deletion_section_test.dart:173",
+      "test/features/progress/progress_photo_deletion_section_test.dart:754"
+    ],
+    "analyze_error": "invocation_of_non_function_expression",
+    "full_passed": 1647,
+    "full_skipped": 25,
+    "full_failed": 1,
+    "full_failure": "UI rebind disposes only obsolete selector popup without closing an unrelated open dialog",
+    "web": "PASS; inspect web.log for existing font warning",
+    "concurrent_UI_changed": [
+      {
+        "path": "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart",
+        "start_sha256": "74235959168ab81bfa2ad9a9abdd46e3dd232e115da5f9585b6343deb1339dbd",
+        "end_sha256": "6e58634da5a7acc923ffbb35f93ef4bcbf39caede97d826b1e31ca56897795e3"
+      },
+      {
+        "path": "test/features/progress/progress_photo_deletion_section_test.dart",
+        "start_sha256": "d59a882df9cb06c1c3cec0a07dc13e0aa8525851084f987e5071d3030e7a5d42",
+        "end_sha256": "9415cb5e74c9302becaecb62cbdbc6dec24d3f7eb93e74e79c4bed9a73acfd7d"
+      }
+    ],
+    "global_final_source_certified": false,
+    "no_UI_or_timeout_test_fix_by_Codex": true
+  },
+  "local_postgres_rerun": false,
+  "Android_APK_device_rerun": false,
+  "gate_opened": false,
+  "DEV_Auth_hostedSQL_Storage_object_calls": 0,
+  "historical_pins_claims_receipts_modified": false,
+  "UI_task_delivery": "Owner explicitly relayed; Antigravity work observed, no completed report received in this slice",
+  "review_independence": "Author review only; no subagent",
+  "M3": "PARTIAL",
+  "target_10_Dec": "HIGH_RISK"
+}

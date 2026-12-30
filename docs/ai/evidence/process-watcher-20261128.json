@@ -1,0 +1,16 @@
+{
+  "source_sha256": "6881b7b3e39926f8228306df970d3fda4c3470f736233578fbec612d43800450",
+  "nested_short_git_checks": 100,
+  "elapsed_seconds": 8.14122029999271,
+  "outer": {
+    "births": 302,
+    "unique_pids": 302,
+    "accounting": {
+      "active": 0,
+      "total": 302
+    },
+    "watcher_error": null
+  },
+  "child_stdout": "INNER100PASS\n",
+  "child_stderr": ""
+}

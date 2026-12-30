@@ -1,0 +1,87 @@
+{
+  "status": "PARTIAL_C5_STORAGE_READ_QA_CALENDAR_BLOCKED",
+  "apk_sha256": "8ffacd9d929b1371ce859432f5cd9ce308124358e7aceb917831b32e2de4e0cc",
+  "device": "Pixel_7/emulator-5554",
+  "project": "noura-dev",
+  "source_receipt": "docs/m3/PROGRESS_M3_C5_QA_BUILD_20261211.receipt.json",
+  "installed_sha_matches": true,
+  "owner_approved_runtime": true,
+  "process_starts": 2,
+  "initial_start": "Expired persisted session could not restore; candidate request scope stopped; SDK local signout observed; Retry returned Welcome without login. Evidence retained; explicit second startup disclosed, no data clear or credential retry.",
+  "second_process_final_budget": {
+    "admitted": 20,
+    "logins": 3,
+    "logouts": 2,
+    "workStopped": false
+  },
+  "Storage_cases": {
+    "A": "PASS_OWNER_CONTROL_HTTP200_ACTUAL_JPEG_SHA_MATCH",
+    "B": "NON_DISCLOSURE_MASKED_HTTP400_NoSuchKey_WITH_FRESH_B_SERVER_ACTOR",
+    "anon": "NON_DISCLOSURE_MASKED_HTTP400_NoSuchKey_NO_USER_JWT",
+    "limitation": "Masked not_found is not an explicit403; joint evidence includes A exact-hash control, retained ready object and server actor projection. B Progress snapshot itself failed calendar validation."
+  },
+  "retained_photo": "9da4e77a-1835-4447-87a5-349de7b9de23",
+  "calendar_failure": {
+    "branch": "now.isBefore(issued)",
+    "observed_ttl_us": 299251044,
+    "observed_remaining_us": 299435706,
+    "observed_monotonic_budget_us": 296958488,
+    "issued_after_gateway_now_us": 184662,
+    "inference": "On this actual gateway invocation, remaining>ttl proves now<issued. No stable host clock-offset or historical cause inference.",
+    "picker": "Native picker was not reached; generic JPEG/PNG error was misleading",
+    "clock_TTL_or_policy_changed": false
+  },
+  "fixture_mutations": 0,
+  "new_end_day_photo_count": 0,
+  "journals_final": {
+    "pending_progress_photos": {
+      "rows": 0,
+      "integrity": "ok"
+    },
+    "pending_progress_photo_deletions": {
+      "rows": 0,
+      "integrity": "ok"
+    }
+  },
+  "fault_state_final": "DISARMED_NO_ACK_OR_INSPECT_FAULT_PENDING",
+  "remaining": {
+    "upload_lost_ACK": "NOT_RUN_CALENDAR_BLOCKED",
+    "delete_lost_ACK": "NOT_RUN_CALENDAR_BLOCKED",
+    "duplicate_confirmation": "NOT_RUN_ANDROID",
+    "simulated_offline_read": "NOT_RUN_ANDROID",
+    "actual_Android_offline": "NOT_RUN"
+  },
+  "input_issue": "A local B form focus error appended input to identifier; client validation prevented dispatch. Incorrect input was cleared, then password focus verified before one actual B login. No credentials copied into evidence files.",
+  "final_actor": "A",
+  "network_changed": false,
+  "debugger_exception_pauses": "DISABLED",
+  "VM_forward": "REMOVED",
+  "final_sdk_gate": false,
+  "final_legacy_gate": false,
+  "backend_DDL": false,
+  "manual_journal_edit": false,
+  "full_M3_acceptance": false,
+  "cost_increment_vnd": 0,
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c5-runtime",
+  "evidence_sha256": {
+    "A-owner-control.png": "786f3ece12b4c17eb886014b88471c54f3ef310b202808632c7eaef001ac9b68",
+    "AB-anon-results.png": "95033d248047d215f35441ad0bb0837018fe7702354cee4cb7e7897d4fb01ec0",
+    "ABanon-wire-logs.json": "43ccffde4b066dfaac91fff19dbcad745bf1d19571e93565e78e23481e10e4bd",
+    "after-noura_pending_progress_photos_v1.db": "a8923e88fd848059ff8496a4da3b3b06b39233c5828953becc1c4310e7fee37f",
+    "after-noura_pending_progress_photo_deletions_v1.db": "e3ef75942ae8df41ac2c86c57a21e36ee8429a7722f05b11458d6919024cecc1",
+    "B-foreign-probe.png": "d341d3c840d3727cbf19db126ff76009e3f9fbb30ef773388509e5a5e56a7262",
+    "backend-final.json": "498126a765de48e52ea624d3fddd671c264cb174cda1dab6c0eb93c44ac4f40c",
+    "backend-preflight.json": "1ac6826ee70f67e62533b76f79c932754671cc30cca5003fcbb399c0169af21e",
+    "before-noura_pending_progress_photos_v1.db": "a8923e88fd848059ff8496a4da3b3b06b39233c5828953becc1c4310e7fee37f",
+    "before-noura_pending_progress_photo_deletions_v1.db": "e3ef75942ae8df41ac2c86c57a21e36ee8429a7722f05b11458d6919024cecc1",
+    "context-duration-diagnostic.json": "4b0b93faaa969dda6d826c5bfcd3861a5338fd708e3c2afee036d118785efb3a",
+    "context-ui.png": "b3ef53b09b4d5b8484e080be09c67f7189d67e26d955daf233b84b073c250cd4",
+    "final-journal-counts.json": "bb3064a1cc7a34066db10f24f882ede975432618568c0a77ca8dbdf4614ec311",
+    "final-safe-runtime.json": "a2a9f55e02ead85be6f47b62feedb0b61e3cf866bba8dd70f955b5388119552f",
+    "native-picker-diagnostic.json": "6f3484c3836e6d99beff2e54e38c5052699921c1ac38d1a95089b3fc9efb5637",
+    "owner-approval.json": "5255a024e0d98b5474e0a4893cc8422b39dc0b14451c5d1d0348fae98a5f69ec",
+    "preinstall-journal-counts.json": "bb3064a1cc7a34066db10f24f882ede975432618568c0a77ca8dbdf4614ec311",
+    "startup-budget.json": "b88a75719367348dfcfe5f85b26e210903f0caf37e59e69b70a658d71bfc80e1"
+  },
+  "next": "Local bounded wait proposal for a slightly future-issued context; preserve strict now>=issued and shrinking TTL/monotonic budgets. Any new APK needs exact-SHA runtime approval."
+}

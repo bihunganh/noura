@@ -1,0 +1,168 @@
+{
+  "Auth": 0,
+  "D1v04_authorization_sha256_unchanged": "43071602950cb19d1e2e6994260f480c77349946a73cfbc5b7dafcf4a05d4622",
+  "D1v04_authorization_unchanged": true,
+  "D1v04_claim_unchanged": true,
+  "D1v04_exact_runtime_files_unchanged": 46,
+  "D1v04_root_cause_identified": false,
+  "D1v04_run_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v04\\740a7399-bb61-4f8c-b933-1d105b7d6d1f",
+  "DEV_calls": 0,
+  "Flutter_checks": [
+    {
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "name": "test"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "web"
+    }
+  ],
+  "Flutter_skipped": 25,
+  "Flutter_tests": 1405,
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "M3": "PARTIAL",
+  "SQL_apply": 0,
+  "Storage_calls": 0,
+  "Web_build": "PASS",
+  "Web_warning": "Existing CupertinoIcons font declaration warning",
+  "actual_Windows_child_and_kernel_pipe_PID_tested": true,
+  "actual_owned_child_expiry_tested": true,
+  "analyze_issues": 0,
+  "both_indexes_empty": true,
+  "branch": "feat/m3-completion-20261207",
+  "date": "2026-12-08",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261208-m3-two-phase-launcher-v01",
+  "evidence_top_level_sha256": {
+    "analyze.log": "3256a5f6eb09a6fd4531438a435a2c8da1f12492a4d5040492263594e4a780fd",
+    "before.json": "1b6c34f7115b9c941ab925396e8b337051b268276ec8cd30058d18de14d3d1f9",
+    "draft-capsule-before-review.json": "26508bf9a32232734c6980c2e448ea707b3897b85398b4627c03b8c56bd48c19",
+    "flutter_checks.py": "7cde4706bdad79c13b8086826565bc54be6d426470da89e598acd9914b5f4054",
+    "flutter_results.json": "7d3c250087f5b7be32978742753fca44374a5206d04384e5bc92903bc519c7e2",
+    "format.log": "69bfddeb1adb7cebb60ccf9a54404aaab5ff8e01b2e8c6a46cc32e74a053773e",
+    "frozen-diagnostic-regression.log": "f3077529d9cf6b53c1aa88a15cda46094b865331157df19fa36e9c0444146adf",
+    "frozen-input-regression.log": "7a60c0b7c478d9bb82cdaeea44783de078df6cb5fa489f95917afd335106ac40",
+    "implementation-git-diff-check-final.txt": "0162782f4745463578a679b193d265dbbb165aed95d4658f8c12257996f82ebc",
+    "implementation-git-diff-check-reviewed.txt": "0162782f4745463578a679b193d265dbbb165aed95d4658f8c12257996f82ebc",
+    "implementation-git-index-before.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "implementation-git-index-final.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "implementation-git-status-before.txt": "16be3637aea9567e60d3e405f3bc6f25609755c8daee33781998079a413cd90a",
+    "implementation-git-status-final.txt": "16be3637aea9567e60d3e405f3bc6f25609755c8daee33781998079a413cd90a",
+    "launcher-first.log": "f426753056e1841e4879e891dbda601a5ad674ee3d42176f8f51b0b25f68d79a",
+    "launcher-reviewed.log": "95815c6fda285f523434e350cebab07b5e79f1c0a960c20cf104cf5e96a772dd",
+    "offline-review-draft.txt": "7581ae5e8bde5e57d5241cb44e6a428a2c954fc750c8421e1910c22ddcaceacc",
+    "original-git-diff-check-final.txt": "0c2c2f5131e73bd680cd1b7e2aa2d93925b37b7f97830308a092e518a1aaf6e0",
+    "original-git-diff-check-reviewed.txt": "0c2c2f5131e73bd680cd1b7e2aa2d93925b37b7f97830308a092e518a1aaf6e0",
+    "original-git-index-before.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original-git-index-final.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original-git-status-before.txt": "b650173723cf2ea3ca829c78192d063cc0a999a2e8e1706deae20101ee639ba2",
+    "original-git-status-final.txt": "b650173723cf2ea3ca829c78192d063cc0a999a2e8e1706deae20101ee639ba2",
+    "test.log": "b59ab6e5585f79b024a1be88aa55a2e3ae7ae1ebdd8f7d515338888ade32600f",
+    "verification-before-receipt.json": "a29f80e2527932f6c06cc4ba06a5170840d2b86a219740dadb94659c2ea64ec8",
+    "web.log": "698965dc377cfd547a7be04bf32df9c98cd95626ec7e5cb495e401c207ae0cf2",
+    "worker-first.log": "4d6ccd8b0c4b38ba091d7b877b40ac9f3495a331d80ca6e7649bce7a7b5e95a4",
+    "worker-reviewed.log": "908fa9f20a174cc44fa33bbcf76d0bd935e79d774f32ab224ee1707b27ed55cd"
+  },
+  "first_launcher_run": {
+    "cause": "SYNTHETIC_STORAGE_PAYLOAD_USED_REST_DEFAULT",
+    "failed": 1,
+    "fixed": true,
+    "passed": 9
+  },
+  "fixture_DEV": 0,
+  "format_changed": 0,
+  "format_files": 290,
+  "frozen_diagnostic_tests": 29,
+  "frozen_input_tests": 42,
+  "git_diff_check_exit": 0,
+  "kind": "NOURA_TWO_PHASE_LAUNCHER_V01_OFFLINE_RECEIPT",
+  "live_activation_implemented": false,
+  "live_execution_started": false,
+  "native": 0,
+  "new_live_claim_created": false,
+  "new_live_permit_created": false,
+  "new_tests": {
+    "Windows_launcher": 12,
+    "failed": 0,
+    "total": 40,
+    "worker": 28
+  },
+  "new_timing_live_approved": false,
+  "numeric_loopback_GET_tested": true,
+  "offline_child_executed": true,
+  "operational_docs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "75b06e51aa15eb305485f37d89f81a3691a0bca6d4de7a62540284c255453023",
+    "docs/DECISIONS.md": "39eaf7dac43692509023b1aa61e58f53dde782a62537ea0a8cc4d048a695fe36",
+    "docs/PLAN.md": "a71abc19d521d692652e14ee7b82c186c0c4608450a12a487380d04944541479",
+    "docs/STATUS.md": "5081022a62e6016d9e17915c3d2aff2ed21c1e399a48523ac5a983acde38be78"
+  },
+  "outputs_sha256": {
+    "docs/m3/CODEX_PROGRESS_M3_D1_TWO_PHASE_LAUNCHER_V01_OFFLINE_REVIEW_20261208.txt": "7581ae5e8bde5e57d5241cb44e6a428a2c954fc750c8421e1910c22ddcaceacc",
+    "docs/m3/PROGRESS_M3_D1_TWO_PHASE_LAUNCHER_V01_CONTRACT_20261208.txt": "1122e087a0eded45314c2542b03bcca90605cdb2f74ac081bdacdc63a031c97d",
+    "docs/m3/PROGRESS_M3_D1_TWO_PHASE_LAUNCHER_V01_OFFLINE_RESULTS_20261208.json": "596f5393ae5946cec2abbb1284d8dccf1d8fba4cc3b3cbf8e2e0ef5cbea5fc79",
+    "docs/m3/PROGRESS_M3_D1_TWO_PHASE_LAUNCHER_V01_SOURCE_CAPSULE_20261208.json": "dbc9e4f09fe6eae5f824c9a75e3ab18676e48f86cf3d6e963e130fb60de80954",
+    "tools/progress_runtime/d1_two_phase_launcher_v01.py": "3750b4e5053a0b0529c97cf3e2153aadbf92478ad92bee8f4b7cb73dac7895dd",
+    "tools/progress_runtime/d1_two_phase_worker_v01.py": "40f48d527e0dc813fad0c3e340976198785bcffe3dec247978eb0564ed3c58ef",
+    "tools/progress_runtime/test_d1_two_phase_launcher_v01.py": "46045e5c3e4bb4c7d413ad1fc96795cb86ad4f3c604d4e8171b619e9dc7f1043",
+    "tools/progress_runtime/test_d1_two_phase_worker_v01.py": "68a42f1e2a0037c6c4db6edc0f779ee0d09f74b0b8cc57865690b3bc2de6d3a8"
+  },
+  "owner_PRE_max_seconds_unchanged": 300,
+  "owner_execution_max_seconds_unchanged": 1800,
+  "parent_exit_codes_tested": [
+    93,
+    259
+  ],
+  "proposed_READY_max_seconds": 30,
+  "proposed_input_max_seconds": 3600,
+  "protected_sources_unchanged": 761,
+  "provider_TLS_or_RLS_tested": false,
+  "real_input_reader_enabled": false,
+  "real_key_prompt": 0,
+  "review": "docs/m3/CODEX_PROGRESS_M3_D1_TWO_PHASE_LAUNCHER_V01_OFFLINE_REVIEW_20261208.txt",
+  "runtime_gate": false,
+  "self_excluded": true,
+  "self_review_only": true,
+  "source_capsule_sha256": "dbc9e4f09fe6eae5f824c9a75e3ab18676e48f86cf3d6e963e130fb60de80954",
+  "source_inputs": 5,
+  "status": "OFFLINE_WINDOWS_INTEGRATION_REVIEWED",
+  "total_Python_tests": 111
+}

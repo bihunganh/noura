@@ -1,0 +1,85 @@
+NOURA M2 COMPLETION DOSSIER — 2026-12-05 Asia/Saigon
+Verdict: PARTIAL_PENDING_FINAL_GATES. This dossier is not owner acceptance.
+Workspace: C:/dev/noura-m2-workout-20261202-151651-verified
+
+1. Re-review intake / F1
+Read full supplied WORKOUT_BRIDGE_CONFIRMATION_RE_REVIEW_20261205.txt and
+receipt;18 hash entries matched:2 candidate sources,5 inputs,10 evidence,1 report.
+PASS_F1_LOCAL_RE_REVIEW closes F1 for native_bridge.py and test_native_bridge.py.
+Reviewer disclosed same-thread original bridge/D2D3 authorship; do not describe
+this as blind or wholly independent third-party review. Reviewer ran11Python,
+3240 synthetic HTTP rejection/absence checks and12 positive writes, not native
+runs. No new P1/P2. Exact candidate hashes are pinned in matrix/receipt.
+N1 correction: historical author prose203 was wrong; actual format log214files.
+N2 PLAN/AC drift came from this completion thread, not bridge-candidate changes.
+Historical reports/receipts remain immutable, including NEEDS_FIX and old pending.
+
+2. Implemented scope and evidence levels
+Matrix maps11 rows to existing source/tests and D1/D2/D3 reports.
+D1 exact5 approved migrations+dev4 catalog applied and postflight reviewed.
+D2 signed-JWT/API55assertions and separate anonymous13 denied.
+D3 harness core19,cold5,edge25,replay6 assertions: core v1=5working/2265,
+v3/v4=4/2150; A total2completed/9working/4415,benchPR85x6.
+Harness4007 and product4008 are distinct binaries; source mapping is recorded
+in historical D3 receipt. Product smoke below does not replace save/replay tests.
+Normal main save gate remains false; isolated DEV4008 enables approved A/B only
+in Android debug/exact noura-dev. UI allowlist is not backend authorization.
+Nutrition, Workout, Progress, AI and Progress Review retain full thesis scope.
+This dossier does not implement or accept later milestones.
+
+3. Fresh product4008 UI diagnosis; no new remote write
+Existing Pixel_7 booted without snapshot load/save, no install/uninstall/clear.
+Existing SDK session restored normally; no credentials/token extraction.
+Software-renderer run: observed system UI/process ANRs and repeated app input
+ANR entering80kg. Android last-anr: waited5015ms for KeyEvent. Host free RAM
+about0.9GB and guest/software rendering pressure observed. Cause is unresolved;
+these observations do not prove a product-code defect or sole renderer cause.
+Gracefully stopped only our emulator and cold booted same AVD with documented
+-gpu host. Logs identify Intel Iris Xe host rendering; host free RAM about3.1GB,
+a confounder. Entered80kg/8reps into one local set, then explicitly discarded
+our own unsaved draft via app dialog. Empty editor observed. Switched history;
+last screenshot was loading, so no final loaded-history claim for that frame.
+Android last-anr: no ANR since this boot. No preview, complete,save-confirm or
+Save Draft pressed. Input/IME coordinate corrections are disclosed in screenshots;
+they are not classified as application defects. No new source workaround.
+Final SELECT at2026-12-05 14:05:21UTC: sessions5,entries8,sets15,previews12,
+receipts9,preferences2,coreversion4; unchanged from pre-smoke counts.
+Both package metadata collected;4003/4008 version/install/update/signing data
+retained. Original4003 never launched during this completion step. Emulator
+stopped gracefully with snapshot saving disabled. Host-GPU smoke is bounded
+mitigation evidence, not proof of a universal root fix or full native acceptance.
+
+4. Checks and preservation
+Fresh checks all exit0: format214files/0changed, analyze0issues, Flutter893PASS
+with2opt-in runtime skips, Web built. Python11 rerun exit0. See external logs.
+Format uses --output=none and does not rewrite source. SQL wire fixture enabled;
+real signed-JWT runtime opt-ins are skipped, not counted as new real API tests.
+No fresh140Postgres, APK build/install, remote DDL/seed/cleanup or native save.
+Original repo398file hashes match intake. Completion baseline517existingfiles:
+only PLAN,ACCEPTANCE_CRITERIA,STATUS,DECISIONS,AI_PROJECT_BOARD changed;
+all other preexisting files unchanged, including product code and old receipts.
+Both Git HEAD/branch/semantic-index match, staged0. No stage/commit/push/PR,
+checkout/reset/stash or apply DB. Semantic index comparison includes -v flags.
+
+5. Remaining gates — do not auto-promote to DONE
+G1 closed for pinned bridge fix, relationship disclosed.
+G2 preservation incident: historical native runner uninstalled normal4003,
+then checkpoint/APK restored. APK/metadata equality is established; full private
+bytes equality before/after is not. Tests cannot fabricate missing historical
+proof. Owner disposition of this limitation is needed before scoped acceptance.
+G3 runtime: host-GPU local input/discard smoke passed without ANR; earlier
+software-renderer failure retained. Root cause and broader environment stability
+remain unproved; final reviewer must assess bounded mitigation and any rerun.
+Coverage not reclassified as PASS: configured auth timebox,inactivity,single-
+session; all native boundary combinations; unapplied challenge expiry; legacy
+receiptv1 runtime; real outage/malformed full matrix; equal-label runtime fixture;
+reference visual fidelity. Some have unit/SQL evidence, not full native proof.
+Proposed acceptance boundary is Android DEV/noura-dev/dev4/Pixel_7/.workoutdev4008
+and approved A/B. It is a proposal requiring final review and owner scope
+confirmation, not an already approved waiver or production release.
+
+6. Next concrete step
+Use WORKOUT_M2_FINAL_REVIEW_REQUEST_20261205.txt with a separate reviewer;
+user relays document/results. This session did not dispatch another chat or
+Antigravity. Address any new source findings before requesting final owner
+acceptance. Owner should decide G2/remaining coverage on this concrete dossier.

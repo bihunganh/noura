@@ -1,0 +1,70 @@
+NOURA M3 — NATIVE PICKER / SDK ENTRY CHECKPOINT — 09/12/2026
+OFFLINE_IMPLEMENTED_TESTED; M3 PARTIAL. No gate/live/device authority added.
+
+DELIVERED
+Native system single-image picker bridge, RAM-only bounded read and cancellation;
+Android33+ Photo Picker, older SAF. No camera/library permissions, new dependency,
+original cache/file, persisted URI or token/owner/path in channel. Native gate is
+independently FALSE; registration alone opens nothing. Pure Java header/stream
+policy + Dart full local decode/single-frame/1024-edge preview. Server normalizer
+remains authoritative. Widgets receive/dispose their own decoded preview clone.
+Photo entry controller/provider API now delegates to existing SDK/durable journal:
+fresh account calendar -> explicit selection/preview -> true confirmation -> same
+SDK staging/upload/recovery. New date/session/snapshot/phase/metrics draft wins
+over stale photo callback. Metrics draft never discarded; no automatic reload.
+Unknown remains pending; explicit recovery uses same ID and no second image send.
+No app Page/route/widget mount or provider opt-in. Both Dart/native gates closed.
+
+CHECKS ACTUALLY RUN
+27new focused Dart tests PASS, including actual local decoder/preview scaling,
+mock native channel/stale callback ownership, date/context/session/recovery and
+actual SDK+real file SQLite unknown/close/reopen/same-ID reconciliation.
+Native Java policy21JVM checks PASS using existing JDK --release17, not Android
+provider/activity execution. No real Auth/JWT/PostgREST/Storage in these tests.
+Complete required Flutter:1546PASS/25SKIP/0FAIL,exit0. Format319files/0changed,
+analyze0issues, WebPASS with existing CupertinoIcons warning. Frozen577-file
+code baseline checked after complete run; no stitching with focused results.
+
+ANDROID COMPILE ONLY
+Existing cached Gradle9.1/JDK/SDK, --offline, isolated source copy. Actual second
+Gradle build PASS; diagnostic APK .progressm3diag/v5001 inspected. Native picker,
+policy and MainActivity present in DEX; no INTERNET or broad media/camera grants.
+APK SHA256 4deedde6ece0a45b08e6b2a8a85fa470336b6035590dfbff2b8b0bc1eec140f0.
+Source of3native files in APK copy matches current workspace exactly. Dart entry
+is OLD offline diagnostic, not new photo UI/controller. This is not a product APK
+or execution/visual/lifecycle/picker/Storage/native acceptance proof.
+No installation, launch, ADB/device operation or old build/APK overwrite.
+The wrapper launch was NOT_EXECUTED (batch absent); shell exit0 was not build
+success. First actual build failed existing relative-target guard; absolute target
+passed without guard/Gradle/dependency change. Both failed/proof logs retained.
+First analyzer16issues and later unused import fixed only in NEW Dart files.
+
+SOURCE / MANUAL UI HANDOFF
+Only prior source edited: MainActivity gated plugin registration; exact old bytes
+archived with before003258f48e0665b94b8aa11f13ee09c9d78385a5b4331f555636a9f136f87336
+and after c0e9c529d576244e75f082d992daf47e324429763a2fc44b101f7bbac6e73e45.
+Do not claim all historical input hashes still match; old pin/receipt FILES remain
+unchanged and this intentional input transition is captured in new baseline.
+Other1242prior inputs unchanged; existing UI/SDK/domain/SQL/manifest/dependencies
+untouched. New source files listed/hashes in SOURCE_SNAPSHOT; rolling4M3docs only
+update after byte backups. Original checkout untouched, HEADs/indexes preserved;
+no reset/stash/stage/commit/push. SDK/native code source review is author review,
+not independent non-author acceptance. Earlier UI fix remains separate.
+
+ANTIGRAVITY TASK READY FOR OWNER MANUAL RELAY
+ANTIGRAVITY_PROGRESS_PHOTO_ENTRY_UI_TASK_20261209.txt +
+PROGRESS_M3_PHOTO_ENTRY_UI_SOURCE_PINS_20261209.json:42readonly source pins,
+4NEW output files only. Standalone ProgressPhotoEntrySection; no service/native/
+Page/gate edits. Controller owns busy/outcome; widget owns only date editing and
+preview clone, no SDK/DB/file/cache calls or stale success. Codex reviews/mounts
+after delivery. Task/pins checked absent outputs/current source before release.
+
+REMAINING
+No real provider/activity/session/photo permission flow or Android process-kill
+proof; non-cooperative provider can retain1blocked worker until read settles.
+Need widget delivery/review/mount + existing confirmation fix re-review, safe
+refresh coordination, hosted endpoint/admission/codec/SQL deployment, native gate
+activation/device tests, unclaimed-job disposition, physical delete/absence/
+retention and exact APK save/reopen/compare/A-B-anon/TTL/delete. M3 PARTIAL;
+10/12 remains high risk. 0DEV/Auth/key input/Supabase SQL/Storage/real fixture or
+object/device actions. Business decisions retained; no implicit deployment grant.

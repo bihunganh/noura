@@ -1,0 +1,77 @@
+NOURA M2 — complete session-editor BODY component — 03/12/2026
+User-relayed task. Antigravity UI; Codex business/data/integration/review. No dispatch.
+Workspace ONLY C:\dev\noura-m2-workout-20261202-151651-verified.
+Read AGENTS.md, WORKOUT_EDITOR_ACTIONS_20261203.txt, workspace/session/draft editor,
+set-input/catalog contracts and existing ExerciseCard/ReviewWarningDialog/Frame.
+All existing files read-only. Create ONLY:
+lib/features/workout/presentation/widgets/workout_session_editor_panel.dart
+test/features/workout/workout_session_editor_panel_test.dart
+
+WorkoutSessionEditorPanel required named parameters:
+controller: WorkoutWorkspaceController
+catalog: List<WorkoutCatalogOption> (caller-supplied authorized read results)
+chooseDate: Future<WorkoutDate?> Function(WorkoutDate currentDate)
+Optional Key. Caller owns controller; never dispose/sign in/out/query backend.
+This is the editorBuilder body for existing frame, not a route/provider/session
+factory. No ID/date/timezone invention. When no draft, explain opening/creating
+via frame. When global locked/restoring/unavailable, hide all prior inputs.
+Busy/pending/conflict/loading/reviewing must lock fields/actions, also standalone.
+
+Session fields: title -> controller.setTitle(raw); date shown from draft.date,
+chosen via chooseDate then controller.setDate after fresh-context guard. Never
+compute the365-day window, timezone or today's date in UI. Show zone/audit as
+supplied context only. Preserve title cursor/raw text on field-only rebuilds;
+clear/sync editor state on controller/draft/auth changes, even same session ID.
+
+Catalog selector: non-retired provided options only, identity includes exercise/
+basis/revision/mode, never name-as-ID. Choose only allowed sides, then call
+addExercise(option,side). No personal exercises/seeding. Empty catalog explains
+unavailability without faking entries. Do not merge equal names with distinct IDs.
+For each draft exercise, reuse WorkoutExerciseCard, stable entry key, validations
+from state.editorFields.validations[entryId]. Never call validate/parse/summary
+inside build. Missing field snapshot shows disabled recoverable state.
+Basis label may use catalog ONLY with exact exercise/basis/mode/catalogVersion
+match; otherwise show historical basis ID/fallback, not a new label for old data.
+
+Row callbacks -> controller.updateSet(entryId,setId,...raw field/kind/performed),
+duplicateSet/removeSet/addSet. Add/duplicate gating uses editorFields.canAddSets;
+add exercise uses canAddExercise. Do not recalculate caps/PR/volume. Removing
+nonempty exercise requires explicit guarded confirmation before
+removeExercise(entryId,discardSets:true). All are buffered edits, never "deleted
+from server" success. Offer guarded discardEditorChanges for unsaved edits.
+Render state.actionMessage and validation.errors safely; no raw errors/tokens.
+
+Save draft / Complete: prepareSave(target) first, show errors when it returns null.
+Only a returned preview with non-null confirmation that is STILL identical to
+state.editor.preview may be presented for NEW explicit confirmation. Use returned
+preview.warnings (server-reviewed), not local-only warnings. Show scope/status
+and supplied validation summary fields where available, never compute totals.
+Use existing WorkoutReviewWarningDialog for nonempty warnings; no-warning save
+still requires an explicit confirmation dialog. No automatic confirm in build,
+after network or on opening dialog. Cancel calls cancelPreview if still current.
+Converting a saved completed session to draft requires a separate guarded demotion
+approval BEFORE prepareSave(target:draft,confirmDemotion:true). Removing last
+performed row must not silently convert status or bypass completion validation.
+
+Async guards are mandatory for date chooser, discard/remove/demotion and save
+confirmation dialogs: capture observed controller; temporary listener invalidates
+on ANY controller notification while waiting; require mounted/current controller,
+unchanged context and explicit reply before action. After prepareSave, attach a
+fresh observer for the returned preview, not one invalidated by its own reviewing
+notifications. If context changes while a preview dialog is visible, dismiss only
+that OWNED route safely and show no previous owner's private preview after logout.
+Do not blindly Navigator.pop a different route. Clean up observers/owned routes
+on cancel/unmount/controller replacement. Close confirmation dialog before sending;
+controller/frame show pending state. Only confirm(capturedExactPreview) sends.
+
+Tests: raw fields/callback IDs/cursor rebuilds; catalog equal labels/allowed sides/
+retirement/empty list and basis revision fallback; add/remove/duplicate/cap flags;
+invalid/blank rows and completion intent; title/date guards including stale chooser;
+draft/complete preview -> explicit confirm, cancel0writes, double-click1write;
+nonempty remove/demotion/discard approvals, context change invalidation; pending/
+auth masks inputs and closes owned preview route without popping unrelated route;
+320/390 widths/text1/1.8, keyboard/touch>=48 and real semantics enabled/disabled.
+Use synthetic gateways only in tests; fixture catalogs are not import approval.
+Run format/analyze/full test/Web build; return logs/hashes and limits for Codex.
+No existing source edits, Git stage/commit/push/PR, dependency changes, DB apply,
+catalog import, native tool install, route/provider or M2 acceptance claim.

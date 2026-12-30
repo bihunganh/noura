@@ -1,0 +1,81 @@
+{
+  "kind": "M3_ANDROID_PHOTO_CANDIDATE_OFFLINE_PREPARATION",
+  "date": "2026-12-10",
+  "status": "PREPARED_BINDINGS_NOT_LAUNCHABLE_NOT_LIVE_AUTHORIZED",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "backend_origin": "https://wuhxwgbhioooibquvbrt.supabase.co",
+  "SDK_session_rule": "One caller-owned SDK, fixed config/rest origin checked, existing SDK session source; no synthetic principal in app",
+  "prepared_bindings": "lib/features/progress/application/progress_android_photo_providers.dart",
+  "existing_ports": [
+    "phase/metrics: progress_host_providers + progress_submission_providers",
+    "picker/upload: progress_photo_entry_providers",
+    "grant/read/compare: private media runtime + comparison binding",
+    "delete: progress_photo_deletion_providers",
+    "Review: progress_review_projection.dart"
+  ],
+  "new_code_sha256": {
+    "supabase/proposals/progress_media_private_rpc.mjs": "9252676d89245a50edce06bce3564ea749e05e62910e0544fe2559f6ff55d029",
+    "supabase/proposals/progress_photo_service.mjs": "1789f9878038b4e5e9fed288f3c859132c5d6c5e2e16adafb8892128a1e44e5c",
+    "tools/progress_runtime/test_progress_media_private_rpc.mjs": "c419d19fe124b3a819ee3938807caaddbaa8415a30bfb250b13f3100fccd4714",
+    "tools/progress_runtime/test_progress_photo_service.mjs": "70a3813a0cdb599f116b1f783b221530722b309cf6a582fc3be49a5c5bf44583",
+    "tools/progress_runtime/test_photo_service_postgres.py": "683b58fbd6ed7a7a2046965f08c587bbc6af901ad590bafe99c7e728df76ff3e",
+    "tools/progress_runtime/test_photo_service_postgres_flow.mjs": "297f6120d65ef81e35e8bab7fa81931435cb8042fe97ff34075eba6e1de5c6e5",
+    "tools/progress_runtime/test_progress_private_rpc_delete_status_review.mjs": "e4ddc7cda85e5e70edc66c600e0f8fc45d62fcdf26bf39916f31ec5627260c9c",
+    "lib/features/progress/application/progress_android_photo_providers.dart": "f2b54c3918f41460eab14eb85b136fe5732a845f3d605477d0d1582da42066d7",
+    "test/features/progress/progress_android_photo_providers_test.dart": "2872023ceb072c8fe96c76040ce52ac026a903c2559c30ef886b0859c4fa57a5",
+    "test/features/progress/progress_photo_entry_deadline_review_test.dart": "e8af31db30dbaed55211fe2f7a40c3b7fef5fe29350ad749c73476412f9bca3e"
+  },
+  "gates": {
+    "progressReadEnabled": false,
+    "progressWritesEnabled": false,
+    "nativeGateOpen": false,
+    "media_host_default": false,
+    "backend_enabled_last_D2_observation": false
+  },
+  "gate_observation_note": "Source gates checked locally; DEV backend not re-read in this slice",
+  "candidate_APK": {
+    "built": false,
+    "sha256": null,
+    "package": null,
+    "version_code": null,
+    "entrypoint": null,
+    "reason": "Existing5001/.progressm3diag is headless only and cannot serve product UI. Need an isolated UI debug package/entry/config activation policy; no reuse of old APK proof."
+  },
+  "runtime_permissions_granted": {
+    "DEV_metadata_read": false,
+    "deploy_host_or_functions": false,
+    "server_secrets_or_DB_connection": false,
+    "enable_backend_or_candidate_gate": false,
+    "Auth_AB_anon": false,
+    "write_fixture_or_object": false,
+    "install_run_restart_device": false
+  },
+  "D2_replay_allowed": false,
+  "required_before_live": [
+    "Owner-reviewed host/OS and fixed public routing, DB TLS connector authority, shared ingress/admission, actual provider contract and internal worker job source",
+    "New post-D2 baseline + bounded deployment/configuration manifest; no bundle/bucket replay",
+    "Isolated UI debug package/version/entry/SDK config/gate policy; no changes to normal/Food/Workout installs or preserved data",
+    "Exact source/config/APK SHA and identified device/retention before any install/start",
+    "Bounded A/B M2 Auth/anon and synthetic fixture/object disposition approved separately"
+  ],
+  "same_APK_acceptance_not_yet_run": [
+    "AC-P1 phase inclusive boundaries/no-overlap/save/restart",
+    "AC-P2 same-day edit same ID/reopen/+1kg,-1cm/draft cancel/double tap/lost network/restart lookup",
+    "AC-P3 two distinct dated photo IDs/versions/restart/compare; A allow B-anon deny read-list-write-delete",
+    "TTL <=60s/no renewal/no-store/logout/switch frame invalidation; pending photos never read",
+    "Confirmed tombstone -> fenced worker -> strong exact NoSuchKey witness -> completion/quota; lost ACK and unsettled writer remain pending",
+    "Late callback during picker/upload/read/delete/session switch; offline before/after dispatch",
+    "Review projection matches saved owner/range/revision/delta/photo IDs/date/version on same artifact"
+  ],
+  "AC_verdicts": {
+    "AC-P1": "NOT_ACCEPTED_ANDROID",
+    "AC-P2": "NOT_ACCEPTED_ANDROID",
+    "AC-P3": "NOT_ACCEPTED_ANDROID",
+    "AC-S": "NOT_ACCEPTED_ANDROID"
+  },
+  "old_business_decisions_preserved": true,
+  "no_server_secret_in_Flutter": true,
+  "not_a_start_approval": true
+}

@@ -1,0 +1,93 @@
+NOURA backend protocol v0.2 — proposed server implementation, 02/12/2026
+
+Extends WORKOUT_BACKEND_CONTRACT_V01.txt. Q5-W1..W5 domain rules unchanged.
+The client-side two gaps now have typed v2 contracts and tests. Server behavior
+below is STILL A PROPOSAL until implementation, review and runtime evidence.
+No remote metadata/access check or DB apply in this slice. Earlier v0.1 remains
+historical design; this document governs the new client adapter interface.
+
+1. Catalog freshness
+Authenticated read returns WorkoutCatalogOption: stable exercise ID, catalog
+revision, display name, basis ID/label, mode, allowed sides and retired state.
+Revision changes whenever the permitted name/basis/mode/side interpretation
+changes. Client creates an entry only from a permitted non-retired option and
+includes catalog_version in every entry; it never publishes or edits catalog.
+Server validates revision AND all derived labels/mode/basis/side during preview
+and again when executing a not-yet-applied command. Stale versions reject before
+mutation. Do not silently normalize a user's confirmed payload to a new name.
+Replay of an already-applied receipt returns the original snapshot even if a
+catalog entry later retires. Historical labels/IDs remain traceable.
+
+Actual catalog members and bases are not approved/imported by the presence of
+this class. The four candidates in the domain report remain proposals pending
+data review. No SQL seed may be run until exact member scope is approved.
+
+2. Server preview/confirmation API
+WorkoutConfirmedSessionGateway adds preview(identity,command) and
+saveConfirmed(identity,command,confirmation). Legacy save MUST reject in a real
+adapter. Bind the authenticated session for the entire HTTP lifecycle and SDK
+retry; do not resolve owner from Flutter caller-selected values.
+
+preview: authorizes caller, validates schema/date/catalog/expected version,
+computes deterministic warnings, returns a protected short-lived opaque token
+with owner, command UUID, exact canonical envelope, warning signature, UTC
+issued_at/expires_at. Preview does not mutate session/exercise/set data. If a
+server keeps challenge records rather than a stateless signature, operational
+challenge metadata writes must be disclosed and kept separate from business CRUD.
+Choose the protected signing/verification mechanism after actual backend survey;
+no secret is added to Flutter, SQL files, task logs or repository configuration.
+
+The client v2 supports TTL<=5minutes, positive duration and<=30seconds future
+issued-time tolerance. Server is authoritative and verifies expiry at execution.
+UI presents the server-reviewed warnings and requires a separate explicit user
+confirmation. Edits invalidate the local preview; no token refresh/rebinding to
+new payload is permitted. cancel has0 workout mutations.
+
+Canonical binding includes operation/save protocol version, expected version,
+target draft/completed, ordered session/exercise/set payload and catalog revision.
+The envelope format is WorkoutSaveCommand.canonicalJson; output decimal kg is a
+fixed-two-place STRING, reps integer/null, modes explicit enum wire mapping.
+The real adapter must validate server payload equivalence before representing
+it as the client's canonical envelope. It may not replace a mismatched response
+with the expected string to make binding checks pass.
+Warning signature sorts JSON tuples(scope,resourceId,stableCode), encodes the
+sorted list deterministically; localized message is display text, not authority.
+The client's expected warning identifiers must exactly match server output for
+the same contract. Changed rule sets require a new contract, not silent drift.
+
+saveConfirmed: validate current authenticated caller and token proof, reject
+owner/envelope/operation/key/warnings mismatch. Query scoped receipt before
+dynamic date/catalog/expiry checks for already-applied command reconciliation.
+Never allow a tampered token to authorize a different command or foreign owner.
+No receipt => enforce current constraints, permissions, catalog and expiry,
+atomic expected-version update and receipt. Existing exact receipt => original
+immutable result/replayed=true, no mutation even if preview has since expired.
+Different whole envelope under same key => conflict with no mutation. Old receipt
+and private request material never become publicly readable or leaked in errors.
+
+When not applied and expired/stale/denied, return a typed KNOWN-NOT-APPLIED error;
+client may then clear pending and require new preview/key. Timeout/malformed
+response remains unknown: preserve command/key/token and reconcile explicitly.
+SDKs must not auto-retry mutations or exchange the token under an existing key.
+Server endpoint/function ACL must enforce confirmation; protecting only an edge
+wrapper while leaving a directly executable bypass RPC is unacceptable.
+
+3. Legacy and storage compatibility
+Client now decodes storage1+2, emits2; SQLite physical schema stays1. Existing v1
+rows are preserved byte-for-byte on load. Default controller blocks blind replay
+of no-confirmation commands (legacyPending). Define a read-only owner-scoped
+receipt lookup for legacy keys before any migration/enablement. Applied legacy
+key returns scoped original receipt; absent result requires an explicit reviewed
+resolution preserving input, never silent delete/reset or fabricated v2 token.
+No legacy reconciliation endpoint is implemented yet. No actual deployed v1
+write path is assumed absent merely because the current task never wired one.
+
+4. Work still required before remote apply
+- Fresh target/project/privilege/object collision preflight on noura-dev.
+- Concrete schema/RPC/preview-proof implementation and SQL/HTTP adapter review.
+- Catalog member/basis provisioning review and permission scope.
+- Legacy receipt lookup, app-auth session binding, native queue path lifecycle.
+- Exact migration/seed hashes plus rollback/test/cleanup plan for owner approval.
+Then execute A/B/anon REAL permission and replay tests and source-bound Android
+AC-W1..W3. Source mocks, metadata equality and test-issued tokens do not prove
+signatures, real authorization, production durability or M2 acceptance.

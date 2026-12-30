@@ -1,0 +1,35 @@
+{
+  "Auth": 0,
+  "DEV_calls": 0,
+  "SQL_apply": 0,
+  "Storage_calls": 0,
+  "close_ack": true,
+  "console_retired": true,
+  "execution_permit_absent": true,
+  "execution_root_absent": true,
+  "fixture": 0,
+  "input_file_sha256": {
+    "control-caps.dpapi": "692ee241e68bec7580cb495c651c26f2a6f7f782d1d97c34851bb10fa5dd2e42",
+    "input-claim.json": "4a4c93cb2d22797504a60d5ca5befa747ecb4b481a34e8480552d3bf644a523f",
+    "worker-endpoint.json": "edd3ac737e9f07d1bac615be3468e62b31c141078bd1a5604393d5a965be6795",
+    "worker-launch-intent.json": "0f04f5a32bbb2b6edff4dd00cd7d39b8a9d4ea7e138bbb5b50e3231bc80f8761"
+  },
+  "input_id": "3c6de4e4-7241-4d76-8459-68688f477977",
+  "kind": "NOURA_D1V05_RETRY1_PAT_REPLACEMENT_CANCEL",
+  "manual_retry_requested": true,
+  "objects": 0,
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_D1_V05_RETRY1_PAT_CANCEL_20261208.txt": "8ff002c376de4f711d06fe158d2b333c289a8bea699103e1148aabc5c08dd84c"
+  },
+  "owned_worker_exit_observed": true,
+  "owner_grant_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v05-retry1-authorizations\\input-3c6de4e4-7241-4d76-8459-68688f477977.json",
+  "owner_grant_sha256": "a1cdb024f37fcdf146c7fce51d1da0cac63c4bd2bcbce05db85fc9337cf2d81c",
+  "root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v05-retry1-input\\3c6de4e4-7241-4d76-8459-68688f477977",
+  "run_id": "bc8d6668-8cf9-4b01-8412-c1caebe5bd24",
+  "runtime_gate": false,
+  "self_excluded": true,
+  "status": "OWNER_CANCELLED_FOR_LEAST_PRIVILEGE_REPLACEMENT",
+  "token_revoked_by_agent": false,
+  "token_value_accessed": false,
+  "worker_pid": 31792
+}

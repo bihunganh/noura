@@ -1,0 +1,46 @@
+{
+  "Auth": 0,
+  "DEV_calls": 0,
+  "SQL_apply": 0,
+  "Storage_calls": 0,
+  "execution_permit_absent": true,
+  "execution_root_absent": true,
+  "fixture": 0,
+  "input_claim_sha256": "ee145a9df8ecf2189caf0a9b0d0bdd44d26d578616bb4042a6eb2c0e88169b19",
+  "input_file_sha256": {
+    "control-caps.dpapi": "16a646b0f7b1fae9186bf79b338dd65fc13db9de557479fa7422d1963226d4c4",
+    "input-claim.json": "ee145a9df8ecf2189caf0a9b0d0bdd44d26d578616bb4042a6eb2c0e88169b19",
+    "input-diagnostic.json": "e975830a187bf03017b485eac487d049364cf14b1bba1ee2c2614ec0cfd7c621",
+    "worker-endpoint.json": "c20db4dff99e531c729045134efebdd360c23d3688554fb15736f8b5283c5624",
+    "worker-launch-intent.json": "d7a21c6f6993b232198066e950afbd6dde7ebfe063422d3d7598d91ad0ea7d67"
+  },
+  "input_id": "e07e6178-60d9-472d-afed-7126b2b76427",
+  "kind": "NOURA_D1V05_INPUT_CANCEL_RECEIPT",
+  "manual_retry_requested_by_owner": true,
+  "objects": 0,
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_D1_V05_INPUT_CANCEL_20261208.txt": "613fe50527a16676122b272a66b9ac300111234c9567a5212b9e3a36001711c8"
+  },
+  "owner_grant_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v05-authorizations\\input-e07e6178-60d9-472d-afed-7126b2b76427.json",
+  "owner_grant_sha256": "315199f3531cc9970767652bb68d4f57c0147a2f34accee4caf32d370f56e697",
+  "root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v05-input\\e07e6178-60d9-472d-afed-7126b2b76427",
+  "run_id": "d84cc9cf-f227-4dd3-929c-8afcbe18d7f0",
+  "runtime_gate": false,
+  "safe_diagnostic": {
+    "accepted": false,
+    "code": "NON_ASCII",
+    "field": "MANAGEMENT",
+    "kind": "D1_HEADER_INPUT_CHECK_OFFLINE_V01",
+    "live_allowed": false,
+    "mutation_permitted": false,
+    "provider_verified": false,
+    "raw_retained": false,
+    "runtime_gate": false
+  },
+  "same_total20_scope_still_approved": true,
+  "self_excluded": true,
+  "status": "OWNER_CANCELLED_HEADER_INPUT_BEFORE_EXECUTION",
+  "worker_and_console_absent": true,
+  "worker_exit_code": 74,
+  "worker_pid": 16248
+}

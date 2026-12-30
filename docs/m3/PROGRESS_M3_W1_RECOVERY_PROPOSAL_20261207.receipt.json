@@ -1,0 +1,338 @@
+{
+  "status": "RECOVERY_MANIFEST_PROPOSED_PENDING_OWNER_APPROVAL",
+  "manifest_sha256": "aaf6913aab7729f81b2e070f53cc482c711002e707cce9935a784a25da0cdfb4",
+  "source_pins_match": 74,
+  "old_retry_source_pins_match": 68,
+  "baseline_files": 391,
+  "changed_existing_files": [
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/STATUS.md"
+  ],
+  "unchanged_existing_files": 387,
+  "new_files_excluding_receipt": [
+    "docs/m3/PROGRESS_M3_W1_RECOVERY_MANIFEST_20261207.json",
+    "docs/m3/PROGRESS_M3_W1_RECOVERY_PROPOSAL_20261207.txt",
+    "tools/progress_contract/test_w1_recovery_manifest.py",
+    "tools/progress_contract/validate_w1_recovery_manifest.py"
+  ],
+  "original_and_retry_run_file_hashes_preserved": true,
+  "old_retry_wrapper_sha256_preserved": "5c5a0e6d05568a9403f3341b33e2c0d67d9a5608af0e62b9b8e7dd1247ddfba6",
+  "old_run_files_sha256": {
+    "claim.json": "d46d40749fd005e962f9e9fbcdafe1a36908ca6d979dd7b054df22afdaf16f57",
+    "launcher-status.json": "fd36ff029a31f5ebd2163997185ffb1b2cf15617fca95405469a082c0e5ddb13",
+    "result.json": "82d241483865f8bfdb20a22f264a4768e9305127762b86199a5b38e07bef9e89",
+    "started.json": "d3f40a2dadcdb0eed3f5138530122605c2b25465f386c72584a0249a62de2ac9"
+  },
+  "retry_run_files_sha256": {
+    "claim.json": "0907ed196a0aeca223f0b2bb1fc430cd574fd4b4a790f87516316df3a626e4a1",
+    "launcher-status.json": "410b8b5439677413b2bc846fb8e1cfede0c3d910a780437b24cb6fa422a16da7",
+    "progress.json": "9d7feac5c76d0df5072c5c4fef8391e74a91815ff59efefb1886989e42062b29",
+    "resolved-A_PATCH.json": "805d648c776196a1932744376c420d176eded048e1106c927bcf73a94950904a",
+    "result.json": "77d61acc56d3479754634170c00e993b8ff6c4f544617f250197e92eef5e0782",
+    "started.json": "0a7daac581158369f99857cd9a8ac1855648fe81acd03cb8c54c673f81a4fc93"
+  },
+  "recovery_live_run_directory_absent": true,
+  "index_empty": true,
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "83299b36c844b8eebd0922f54a96836b4ea77b29b1b2620d4202290489cc9e03",
+    "docs/DECISIONS.md": "187c123244b75081fffd8c49f55ed4c9f43c10db945f6482570fbaf662496ed2",
+    "docs/PLAN.md": "fddb04e7c9da12e1e5701e8ca25626d63a44921a354ec3d097ea1d100959c787",
+    "docs/STATUS.md": "b84fef71310493154835ffd0810cf8683dd6f3ef972d8e6bd1bd0d69113b446f",
+    "docs/m3/PROGRESS_M3_W1_RECOVERY_MANIFEST_20261207.json": "aaf6913aab7729f81b2e070f53cc482c711002e707cce9935a784a25da0cdfb4",
+    "docs/m3/PROGRESS_M3_W1_RECOVERY_PROPOSAL_20261207.txt": "a444a806cc9daa48fea2a4423c66cf31e9464c6f91e1b719492158556b6c3b23",
+    "tools/progress_contract/test_w1_recovery_manifest.py": "e0ead5fb80a54fcc0ff7178b54e400bf06b6fe927a2da6d68a0ab840fd97ab71",
+    "tools/progress_contract/validate_w1_recovery_manifest.py": "ebc412656f42a6a3df4854865323d5b13411f118fe20123c19274cd409ef76fb"
+  },
+  "date": "2026-12-07",
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "git": {
+    "branch": "feat/ai-workflow-v2",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "index_must_be_empty": true
+  },
+  "proposed_recovery_run_id": "20b17311-ce0a-41fd-a191-d0cf317d15ce",
+  "owner_instruction": "Ok tiếp tục chuẩn bị manifest phục hồi riêng cho W16 và D01/D02 để tôi duyệt. Giữ nguyên bằng chứng, key và dữ liệu hiện tại; gate Flutter đóng, chưa chạy Auth lại, không ghi thêm fixture hay tạo Storage.",
+  "authorization": {
+    "scope_approved": false,
+    "runner_build_approved": false,
+    "auth_start_approved": false,
+    "dispatch_now_approved": false,
+    "live_permitted": false,
+    "flutter_write_gate": false,
+    "storage_allowed": false
+  },
+  "approvals_required": {
+    "same_key_new_preview_once": true,
+    "retained_row_budget_from_33_to_34": true,
+    "continue_after_prior_stop_with_exact25row_preflight": true
+  },
+  "oracle": {
+    "status": "OFFLINE_PROPOSAL_ORACLE_PASS_NOT_EXECUTED",
+    "requests": 31,
+    "Auth": 6,
+    "RPC": 25,
+    "preserved_command_keys": 5,
+    "new_command_keys": 0,
+    "new_RPC_nonces": 25,
+    "new_mutations": 4,
+    "new_preview_rows": 5,
+    "new_receipt_rows": 4,
+    "retained_final_rows": 34
+  },
+  "final_oracle_tests": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\oracle-tests-final-13.log"
+  },
+  "validation": [
+    {
+      "name": "oracle",
+      "command": [
+        "C:/Python314/python.exe",
+        "-B",
+        "tools/progress_contract/validate_w1_recovery_manifest.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.38,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\oracle-release.log"
+    },
+    {
+      "name": "oracle-tests",
+      "command": [
+        "C:/Python314/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/progress_contract",
+        "-p",
+        "test_w1_recovery_manifest.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 1.09,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\oracle-tests-release.log"
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 8.46,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\format-release.log"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 21.49,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\analyze-release.log"
+    },
+    {
+      "name": "flutter-tests",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 201.19,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\flutter-tests-release.log"
+    },
+    {
+      "name": "web",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 165.09,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\web-release.log"
+    },
+    {
+      "name": "old-retry-package",
+      "command": [
+        "C:/Python314/python.exe",
+        "-B",
+        "tools/progress_runtime/w1_retry1_runner.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 1.22,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\old-retry-package-release.log"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.32,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\diff-release.log"
+    }
+  ],
+  "Flutter": {
+    "passed": 1078,
+    "skipped": 20,
+    "failed": 0,
+    "skip_detail": {
+      "optional_local_SQL_fixture": 17,
+      "live_opt_in": 3
+    }
+  },
+  "format": "234files_0changed",
+  "analyze": "0issues",
+  "Web": "PASS_existing_CupertinoIcons_font_warning",
+  "current_state_observation": {
+    "time": "2026-12-06T19:51:45.492465+00:00",
+    "exact25rows_match_prior_postflight": true,
+    "purpose": "Design snapshot only; new fresh preflight required before future Auth",
+    "Storage_buckets": 0
+  },
+  "review": "Author preparation/self-review only; no recovery runner or non-author/live acceptance",
+  "proposal_business_keys_preserved": 5,
+  "new_business_command_keys": 0,
+  "new_business_entity_UUIDs": 0,
+  "future_RPC_nonces_preallocated": 25,
+  "expected_final_rows_proposed": 34,
+  "successful_mutations_proposed": 4,
+  "DEV_Auth_requests": 0,
+  "DEV_fixture_writes": 0,
+  "DEV_Storage_operations": 0,
+  "read_only_MCP_calls": 2,
+  "new_SQL_local_fixture_or_cluster": false,
+  "runtime_source_edits": false,
+  "recovery_runner_built": false,
+  "terminal_opened": false,
+  "M3": "PARTIAL",
+  "current_ledger_unchanged": {
+    "PASS": 22,
+    "FAIL": 1,
+    "NOT_RUN": 5
+  },
+  "evidence_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393",
+  "source_sha256": {
+    "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.receipt.json": "d0999f76a53178ea08e8e38451addbaea1e96614fc7a0fb1f6f7645df5abb440",
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.txt": "a0629e8f6949bbb7639b5e93b2d7af89a67716a40ff874514375a8af2c599d9e",
+    "docs/m3/PROGRESS_M3_JWT_POSTGREST_CASES_20261206.json": "355b7a12b55bbdfce7c9bb1497fcf157004631891101b988a4ca6ad5407f7705",
+    "docs/m3/PROGRESS_M3_JWT_POSTGREST_PLAN_20261206.txt": "f6754f7efc655f48ab81c69f5011dd32a68f79296be1dfebe8b0f8c53e12345a",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.json": "fbf8125a1023a980600f57cdb87c00f5bdcf6cdd98ada120dc138a4c80fe396b",
+    "docs/m3/fixtures/progress_api_schema_v01.json": "7c8cfcf98e9e108f238530c02f7098f34d7d89af69f5ee6b4e319280edd0ea4a",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "lib/features/progress/application/progress_controller.dart": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+    "lib/features/progress/application/progress_pending.dart": "d98ca7e01b846dd51cc7d232ff83235bf696422d262c08e71722ad2c0cdae6df",
+    "lib/features/progress/application/progress_protocol.dart": "ddad7a26c43d694e4331d3cabf729a1371030dc6efa03b48eb2353b60c5a3184",
+    "lib/features/progress/data/sqlite_progress_pending_store.dart": "0c947b4cfe1f4af32825573acc95ee39006aa6149ab22674f7dd61ba113b449e",
+    "lib/features/progress/data/supabase_progress_gateway.dart": "a933ac9e4f63188740703f1e657cb95c4e50b3600185a9f2c24cb6bb678eff7c",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "lib/features/workout/data/supabase_workout_session_source.dart": "62645c6547ba8a49f39d6260a8ff64cc2ece48ee92d4d84de704d2f596fa210e",
+    "pubspec.lock": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+    "pubspec.yaml": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+    "supabase/proposals/progress_api_postflight_v01.sql": "2229d0f643862242e3c359583765932e1fd5eecdf1fdfd0a2976e22e95ca932f",
+    "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+    "test/features/progress/progress_r0_runner_test.dart": "92ad11ab306c92e77f8f420b0180e2ec5047ba8165386ede0d2364768d9c4e54",
+    "test/runtime/progress_r0_live_test.dart": "fd63339f6eedf5c7fe039ffbfb3b3b776b22544b0f259f78f880a31472d459a3",
+    "test/runtime/support/progress_r0_runner.dart": "dfeb52969974bd390e168452c280ada8c0c91490c8e5a0a152528a9f0145e2d5",
+    "tools/progress_runtime/README.md": "351840d466091b3fe3df629b4ff798edc3f48e4f002752ba56fb0cbc6b4faecb",
+    "tools/progress_runtime/r0_metadata.READONLY.sql": "feeb236a8053818397f1724528200a7b550982b7d5602d50ceb161d3e154ce2f",
+    "tools/progress_runtime/r0_runner.py": "cee967e28781e81a3c4876f69621b40540a6b96da9664aa95d662955c0504ee2",
+    "tools/progress_runtime/test_r0_runner.py": "0f185522f221703576f13999e143a7e1f0365f67e80e4954b6c077ad912b25f5",
+    "tools/progress_runtime/validate_r0_metadata_local.py": "c2ea64c180ccbf32309533956c7d06b8edfe50a6bc3683e43f32bece2f53264d",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY1.json": "b9e391ee6da5ab78c9e2839f196ed4403257957db6d2982161186c39f8266015",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY2.json": "bf864d0ccd0f942632e550e5536827dee35a48504d5bd8f8e6708f12d638b328",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY3.json": "b8589df8b1734c9095f5ce5aa1756fde93c1d1aaecfe8137ff192216b3dfa577",
+    "docs/m3/PROGRESS_M3_R0_OFFLINE_DIAGNOSTICS_20261206.receipt.json": "b11c7504f58254a5c0f96d8c802dddec129d52bc62e2b01836c29e92e2611079",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY4.json": "3e13d03435cdb3ad8e82e5501b2d6e1d936f55565e494308aa5eb30a12c24cf0",
+    "docs/m3/PROGRESS_M3_R0_RETRY3_RESULT_20261207.txt": "fce8dadfd1653481262fe57d82f0b5e51dea4bbee9f4954f611e0e9c6dc00e9e",
+    "docs/m3/PROGRESS_M3_R0_RETRY3_RESULT_20261207.receipt.json": "e0cacec3c13a21a334397bb9d5b700668aee36c130f865786c77b1554c7c0dce",
+    "docs/m3/PROGRESS_M3_R0_RUNNER_RETRY4_20261207.json": "3471b5af231cae301ad4d1ea1a8419a4f3ee81b1dd7ae0f6fe0e884fa5ca69e2",
+    "docs/m3/PROGRESS_M3_R0_RETRY4_RESULT_20261207.txt": "27de0fc8c6491bcb9a6f297da5af09762e7875eaae5a1f8b3301a4b62c5198f2",
+    "docs/m3/PROGRESS_M3_R0_RETRY4_RESULT_20261207.receipt.json": "327708e214765eab5ce353f63fb99ead29204a255c9d5ec4b386d57187a58785",
+    "docs/m3/PROGRESS_M3_R0_BASIC_RESULTS_20261207.json": "818dab309ab8175ded8c2d789ca0a3c571631d3d6f93122658fdaeb69cd92c28",
+    "docs/m3/PROGRESS_M3_API_CONTRACT_V01_20261206.md": "05c157b72013d530a04a73162a66d5e43ec056d1281ca1655381112d558f5f91",
+    "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+    "tools/progress_runtime/test_w1_runner.py": "23743a6d3dc1f3022b519a2ad95c473d5e6fa63bf83127c470d4c1ccc8600038",
+    "docs/m3/PROGRESS_M3_W1_OWNER_APPROVAL_20261207.json": "0476f9fabdce1b3f171aecd50b371fbf9e568d01d216d13ef162b977a26a0a7e",
+    "supabase/proposals/progress_extension_v01.sql": "484c69329bc7cdd77f354ac2734bc37e118956767c8ebcb9cd576c9092ff2c57",
+    "tools/progress_runtime/w1_protocol.py": "10e83ad46025954445fef237a0a55b1fe5239a4bacad8bd7cbd3d7e5e366af77",
+    "supabase/proposals/progress_foundation_v01.sql": "c3ca21d620e25c077ee8270f78aa92fbac51fdaa1de5192d77457fd95c19407e",
+    "test/supabase/progress_api_postgres_harness.py": "19d015f85836e9e0e44c17efd4955716abcac9272a111f6aa6e83309ab59382a",
+    "tools/progress_runtime/w1_runner.py": "0424a806c1de85502782a8e04249ad5304428790bf48b0a6b2885789aef435a6",
+    "tools/progress_runtime/README_W1.md": "5c8e6e4fd8b5bf012fb8c46d9a656162d37f8ff44fc1e0e0302e570097e58d92",
+    "tools/progress_runtime/w1_postflight.READONLY.sql": "4fa9a457b19e3a968db45d1d31005ac57c09cbbe5bba171ba149f6634c9f9f4a",
+    "tools/progress_runtime/test_w1_protocol.py": "e827cf4275b8a83f3c683633af80cc58311f750b02a5b0eaa88ce49cf86ad943",
+    "tools/progress_runtime/w1_preflight.READONLY.sql": "674511211bedd1a85869b70974361f9f0751a026fa74157b0cca6eeeddbc0dc4",
+    "tools/progress_runtime/w1_metadata.py": "85dc5702029b2cea8e287fb42254de417e1a93261a286643b1b817038b01c32c",
+    "tools/progress_runtime/validate_w1_postgres_local.py": "154d935d3c5cf951010691f93a348872bb56138240e1e5610b3422c65fae9b52",
+    "docs/m3/PROGRESS_M3_W1_START_20261207.json": "0d8c5bd77234a03cc19b475d8745a027db4bd67f2bcbaec9765972c046f4ad1f",
+    "docs/m3/PROGRESS_M3_W1_RUNNER_20261207.json": "4b931cd341380813ea5d7fd0fa77982739436b3e5687d37b8c5af52db0e8cd9c",
+    "docs/m3/PROGRESS_M3_W1_RESULT_20261207.txt": "3a0b6bebd109f682feaf93d0032eb057a262e6ccc43c06088c81ef066fa1d141",
+    "docs/m3/PROGRESS_M3_W1_RESULT_20261207.receipt.json": "9249abc8b376c86880eb05d45a6fb01ada472e695126a75e4ba7b22ea80f8fa2",
+    "docs/m3/PROGRESS_M3_W1_OFFLINE_AUTH_DIAGNOSTICS_20261207.txt": "4a85c7b8af333dcb42953f141e2f8f7d0248ba326df2d9df7348425d89d337ab",
+    "docs/m3/PROGRESS_M3_W1_OFFLINE_AUTH_DIAGNOSTICS_20261207.receipt.json": "04ef0c8845b29c5f1d1d419b676b2133b391adf6e28bf000b720f91dabc4cd15",
+    "tools/progress_runtime/w1_auth_diagnostics.py": "314f355cbffd7f92e27dde6584f5a83e05d8c899431b0bd719dbaf139fe33b98",
+    "tools/progress_runtime/test_w1_auth_diagnostics.py": "5cafac49e5f90e9e8da371cb1e0b135f2c412a802e5c5f6a0237f20639308907",
+    "tools/progress_runtime/run_w1_offline_checks.py": "a8fd0feb5ea38a81f58b9aa755642dfeb24c9df0089e036d5c6dd812517875cc",
+    "tools/progress_runtime/README_W1_AUTH_DIAGNOSTICS.md": "3cb560de21eb5fc0cb6e6c7727fb6d62b82f7f6c7a58b897abb853c80afb5d06",
+    "tools/progress_runtime/w1_retry1_protocol.py": "1ee38cdbcf1bbf3de0537dbd495d70c80811e483e9edc8fd4bd19e6440834049",
+    "tools/progress_runtime/w1_retry1_runner.py": "f67b0bbb0f03d34c3d5291fc7eb37113ac6297b54c1eba2ea813b3295c3319e1",
+    "tools/progress_runtime/test_w1_retry1.py": "13c02f522c27eb639d7b4d7cd8ba156558eddee2d9e61f0b884f6c062e2d4deb",
+    "tools/progress_runtime/run_w1_retry1_offline_checks.py": "204f92c6b6635399282964680af56c7c9825e51220d5fd5279dd7621c9f36618",
+    "tools/progress_runtime/README_W1_RETRY1.md": "b595662541cd3d37c35c0c89f60650a1e9e2e9883e69cfaa7d6788ae360b4ec5",
+    "docs/m3/PROGRESS_M3_W1_RETRY1_START_20261207.json": "32a6cffb41ffc0421efc6e798b7691fc4af7c166370f373e85e574c322166850",
+    "docs/m3/PROGRESS_M3_W1_RETRY1_RESULT_20261207.txt": "d5c0eba347e3c4d43da8b3ea473925c687774d4d411e00fc01230fd77ff9b268",
+    "docs/m3/PROGRESS_M3_W1_RETRY1_RESULT_20261207.receipt.json": "7676dafabccff662d4a3d4c4252ac92adbce7ede41ccda76582289ab9eec6f23",
+    "docs/m3/PROGRESS_M3_W1_RETRY1_RESULTS_20261207.json": "587969d68b124d666c3e2d879e4b178129e98a4759e91c8d954d3417bd9cf3b6",
+    "docs/m3/PROGRESS_M3_W1_RETRY1_RUNNER_20261207.json": "5c5a0e6d05568a9403f3341b33e2c0d67d9a5608af0e62b9b8e7dd1247ddfba6",
+    "tools/progress_contract/validate_w1_recovery_manifest.py": "ebc412656f42a6a3df4854865323d5b13411f118fe20123c19274cd409ef76fb",
+    "tools/progress_contract/test_w1_recovery_manifest.py": "e0ead5fb80a54fcc0ff7178b54e400bf06b6fe927a2da6d68a0ab840fd97ab71"
+  },
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\analyze-release.log": "3dc2e6a0636cd0faf39fa5a8131ef866da22747ff634f6f902325a2f32520398",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\baseline.json": "8f9d20cd5714abbc8e8474858414feaee0c9bfd933b520c3ffaebba680d97d28",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\create-manifest.py": "24311e489dda8e3d69816a6d7b044087477e1fc425253b67f6ff9b27b9b09a55",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\diff-release.log": "212c380b70c5f86e1546a8b99f86abc018a0016cb4a7cbace62d37d45aebb8df",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\final-source-audit.json": "77d05c2dfa781a06a3d3b9a846cc67a1e5b023fb833ead7a8dbb8d6992055a8e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\flutter-tests-release.log": "4c164cfc44d2a0effbc0278ba0a549b8b01a6fc1fbcf485abef390bfd6953d46",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\format-release.log": "da2f2b8899b6902cb8aff3e60ee43a10456d4d50e19aabb3b8519cb6a7c8714c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\old-retry-package-release.log": "5f1cd97de97c9cfe750173d14c46017cc0da3f389f546ab0cce2fcbca2ddc968",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\oracle-release.log": "4a4f2daaa492d3f0ea9c2e5e0eff2b3305a8604425395715fb8bc76c1c18a77c",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\oracle-tests-final-13.log": "7919c71829329cb1a9be0c36d95b139fdfb48f9bfdccccd2cf20cf1519a75541",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\oracle-tests-final.log": "cca01813d732ff5bd45a90033d30cd8598a1927be6e376c4d90e676624d0f691",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\oracle-tests-first.log": "77d2b6968a49b44c53ffc1cefbc54766f6ebe6715fe55bc1aefe613ecf594e08",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\oracle-tests-release.log": "44c44a6a687589797f6d88df102b68e6dbccb8d6d5bc5f864990f0527ccd8217",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\preparation-metadata.json": "8d231d99133b0dd35d7c3c88376c077bee758c223b1617ee1cf657dbfb90b7d8",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\project-result.json": "6ab14d9c150d6bfdb78a369d48947ed26339711d8e62c1de2205f8187c809e19",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\sql-result.json": "7f94a3c93f80a46e1847dcdba9632629d3ae2e63efa280c81eba7da8ff985f5a",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\validate-preparation.py": "bb720e024f4b8be42873671bd2f288ff00541628edf7b5104ec578bd1b8a1f95",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\validation.json": "34527460cc4dabd71c31968fea6ad896479c8ea9f071ab1c1a432bf34985b901",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-recovery-manifest-1796586703393\\web-release.log": "196a6432c760fdea7bcd516d971f8b035b73858398ae7b0d8918c721f38c577f"
+  },
+  "receipt_self_excluded": true
+}

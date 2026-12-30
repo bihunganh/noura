@@ -1,0 +1,70 @@
+NOURA M3 — LOCAL BACKEND API IMPLEMENTATION — 06/12/2026
+STATUS: LOCAL_API_TESTED / REMOTE_NOT_APPLIED / M3_PARTIAL.
+
+Owner authorized continued implementation. Read actual repo/status and prior
+UI re-review pins; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7 remains
+feat/ai-workflow-v2. Original C:/dev/noura not accessed. Existing accepted app
+sources, M2 SQL and reviewed Progress domain/controller/UI/test files preserved.
+
+Implemented as NON-APPLIED SQL proposal
+- Version-pinned btree_gist1.7 dependency, original foundation unchanged, private
+  API helper schema + one guarded dispatcher +5public invoker wrappers.
+- Progress preference setup/change via preview/confirm/version/receipt, explicit
+  account calendar (no guessed timezone), complete bounded owner read snapshot.
+- Phase/daily-metric create/patch/delete/restore, inclusive overlap, one daily
+  row including tombstone, strict decimal/date/version/shape, owner-only rights.
+- Owner/session/profile/user/JWT deadline checks, including after lock waits and
+  after business/receipt DML; validation failure atomically rolls back effects.
+- Server previews/session-bound proof/expiry/warnings, exact-envelope replay,
+  immutable result receipts, conservative not_found/unknown reconciliation.
+- Stored target readback verifies receipt matches actual persisted row, fails on
+  unexpected trigger drift; receipt failure rolls back business row.
+- Read-only postflight function/ACL/RLS inventory and narrowly scoped capability
+  closure script retaining all data, locally tested. No real remote apply yet.
+
+Validation and evidence layers
+Final isolated PG17.12 suite130PASS; includes two-connection CAS/overlap/replay,
+auth/session revocation/expiry/anonymous/incomplete/banned/deleted, read scope,
+Gregorian bounds/no365rule, exact numeric values, immutable receipt replay,
+late receipt fault, target drift, auth deadline after DML, safe closure retention.
+Claims/users/sessions are synthetic; local DB signatures/grants are not live
+Supabase Auth/JWT/PostgREST/Storage evidence. Every own cluster stopped and kept.
+Calendar timestamp fixtures and forced expiry/fault hooks are disclosed local
+test inputs; no native radio-outage/Auth-policy claims.
+
+First local run reached66checks then failed: expiry test injected issued_at
+6minutes ago with expires_at1second ago, violating the <=5minute table lifetime
+constraint. Corrected issued_at to4minutes ago, kept the failed cluster/result;
+no product constraint weakened. Later112/118/127/130runs reflect added guards/
+tests; final receipt binds source hashes to final130run, not cumulative counts.
+
+Fresh repo regression: format223files/0changed, analyze0issues,1005FlutterPASS
++2runtime opt-inSKIP, Web build exit0, fixture oracle61PASS and diff-check0.
+Retained17M2SQL-wire cases enabled from existing fixture, not fresh M2 SQL runtime.
+No Dart/product/widget tests changed this backend slice; current tests unchanged.
+
+Remote READ-ONLY intake
+noura-dev / wuhxwgbhioooibquvbrt / PG17.11. Metadata10:18:21UTC and10:36:05UTC:
+no Progress schema/RPC/migrations/buckets; btree_gist available1.7, not installed;
+extensions owned by postgres. Read metadata/function bodies only, no credentials
+or actual user/body rows. Current metadata must be refreshed before apply.
+
+Concrete next scope
+PROGRESS_M3_DEV_APPLY_PROPOSAL_20261206.txt and
+PROGRESS_M3_DEV_APPLY_MANIFEST_20261206.json specify3exactSQL
+transactions on DEV only, metadata postflight, optional owned capability closure
+if unsafe. Backend would be available to all authenticated registered users with
+eligible active session/profile, not an A/B allowlist. UI gate remains closed.
+Owner must approve that concrete DB scope before mutation, per handoff section6.
+No write testdata/accounts/Storage provision, device work or app activation in
+that apply. No automatic dispatch, agents, dependency upgrades or commit/push.
+
+Known remaining work
+SDK lease/transport/wire decoder, durable pending and user confirmation controller,
+preference UI, reviewed component composition, real JWT A/B/anon/runtime/native;
+private media byte validation/gateway/TTL/delete/export. No retention scheduler
+or full-account erase/export promise. M3 and AC-P/S are not accepted. M2 scope
+and historical recovery exception stay unchanged. Self-review/local tests here
+are not a separate non-author security review of Codex-authored backend code.
+
+Evidence logs/source hashes/failed and final run locations: sibling receipt.

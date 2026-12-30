@@ -1,0 +1,133 @@
+NOURA M3 — W1 CỤ THỂ ĐỂ OWNER DUYỆT — 07/12/2026
+TRẠNG THÁI: PROPOSED_ONLY / CHƯA DUYỆT GHI / CHƯA CHẠY AUTH.
+Manifest: PROGRESS_M3_W1_MANIFEST_20261207.json
+SHA256: d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af
+Run ID đề xuất: 80347497-532d-49e0-990d-f627a16c1424
+38source pins khớp; R0 BASIC7 PASS là prerequisite, không là quyền ghi W1.
+
+1. Chính xác nội dung đang xin duyệt
+Chỉ API fixture tổng hợp trên noura-dev/wuhxwgbhioooibquvbrt, dùng đúng A/B M2:
+A UID618d36e7-fbef-4ae2-91f4-48f05e3e9a1e.
+B UID5effae06-c2c7-4d3a-b9fe-bec8f25ee050.
+Cặp email↔UID đã đối chiếu trong chat; không lưu credentials vào manifest.
+Giữ Flutter/ordinary SDK mutation gate false. Không tạo Storage/ảnh, không sửa
+Nutrition/Workout/profile/Auth settings, không động app/APK/device/pending cũ.
+Login mới vẫn có rủi ro phiên M2 đã chấp nhận; M2 phải idle khi bắt đầu thực tế.
+Q5 phase không chồng inclusive và một metrics record/owner/day đã duyệt trước.
+UTC/fixture/date/budget/disposition dưới đây là ĐỀ XUẤT của gói W1 này.
+
+2. Ngày và dữ liệu cố định
+Metadata chỉ đọc lúc chuẩn bị: server UTCtoday2026-12-06, local đã07/12.
+Đề xuất tạo preference Progress UTC/version1 cho cả A/B từ null/version0.
+Đây chỉ là preference Progress, không phải default timezone của module khác.
+Metrics A/B cùng ngày2026-12-06UTC. Snapshot range06/12–19/12/2026.
+Phase A1:06/12–12/12, A2:13/12–19/12; probe chồng:12/12–14/12.
+Ngày, UUID, command key, envelope canonical và SHA đã đóng trong JSON;
+không tự retime/regenerate khi metadata thay đổi hoặc có ambiguity.
+Lúc chạy lấy calendar RPC mới sau preference; todayUTC phải >=06/12 và
+timezone/version vẫn UTC1. Calendar chuẩn bị đã hết TTL không dùng lại.
+
+3. Chuỗi18case (16W +2disposition), đều NOT_RUN hiện tại
+W01 A preference null/0 -> UTC/v1 (preview-confirm-execute-lookup).
+W02 B preference null/0 -> UTC/v1.
+W03 A tạo phase1 version1,06/12–12/12.
+W04 A preview phase chồng biên12/12: rejected/stale=true, không business/receipt.
+W05 A tạo phase2 version1,13/12–19/12, liền kề hợp lệ.
+W06 A daily metric version1:70.00kg/80.00cm, ngày06/12.
+W07 A preview metrics ID khác cùng ngày: rejected/stale=true.
+W08 A patch v1->v2:71.00kg và explicit waist_cm=null.
+    Gọi preview thêm đúng1lần để kiểm reuse cùng challenge còn hạn.
+    Ghi journal synthetic command trước execute; bỏ đúng1response execute local
+    trước parse/acceptance, không log rawbody/proof. Lookup đã cấp budget phải
+    trả historical applied/v2 với exact key/envelope/owner, mới được đi tiếp.
+    Đây không là mất sóng thật hoặc SDK/SQLite/native pending E2E.
+W09 A preview patch expected1 khi actual2: rejected/stale=true.
+W10 A delete daily v2->v3, giữ ID/day/zone, clear2values, tombstone=true.
+W11 Execute replay đúng key/envelope/proof W08: trả historical v2,
+    không hồi sinh hay đổi daily tombstone v3. Snapshot kiểm current vẫn v3.
+W12 A restore cùng ID/day v3->v4:72.00kg/82.00cm.
+W13 B daily metric cùng ngày, ID khác/version1:90.00kg/100.00cm.
+W14 B lookup key/envelope W08 của A: not_found/known_not_applied=false,
+    không lộ receipt A; không suy là mọi request chưa commit.
+W15 A/B snapshot có dữ liệu phân biệt; A thấy đúng A, B chỉ B.
+    B preview patch tham chiếu ID metric A: rejected/stale=true, không sửa A.
+    Anon preview và snapshot đều401; không mở schema/grant để probe thành công.
+W16 A preview patch v4 với73.00kg, waist omitted nên target giữ82.00cm.
+    Chờ monotonic >=TTL5phút+2giây từ lúc nhận preview, không poll/đổi clock/TTL.
+    Execute1lần với original proof: rejected/stale=false, no receipt,
+    lookup not_found/known_not_applied=false và A vẫn v4/72.00/82.00.
+D01 Sau tất cả case trước PASS: soft-delete2phase A, mỗi row v1->v2.
+D02 Soft-delete A metric v4->v5 và B metric v1->v2; clear values.
+Đọc kiểm cuối, rồi local logout2phiên mới đã getUser-verified.
+Mọi normal mutation có preview->exact target/warnings check->explicit synthetic
+manifest-approved confirmation->execute1lần->lookup. Proof chỉ ở RAM.
+Chưa có runner thực hiện chuỗi này; approval không biến fake test thành live.
+
+4. Trần request và hàng đề nghị duyệt
+Auth<=6:1password+1getUser+1local logout mỗi tài khoản.
+RPC<=67:20preview +15execute +15lookup +6context +11snapshot.
+Tổng<=73attempts, kể cả negative/replay/reuse có trong danh sách JSON.
+13mutation thành công dự kiến: A10, B3; gồm core A7/B2 và disposition A3/B1.
+14preview rows tối đa: A11/B3 (gồm1expired A),13receipt rows: A10/B3.
+18command keys mới,6entity IDs (2ID chỉ cho probe bị từ chối),67RPC nonces mới.
+Không retry/refresh/re-preview/rekey tự động; explicit replay/reuse là case riêng.
+Timebox20phút,15s/request, chừa60s cleanup; không mở request thường sau19phút.
+Trước ghi cần access token còn>=21phút. Không bảo đảm hoàn thành nếu mạng chậm;
+không tăng budget hoặc bỏ check để chạy cho xong.
+Chỉ test raw HTTP diagnostic riêng, không lách SDK forTesting/loopback ra DEV.
+
+5. Dữ liệu còn lại cần chấp nhận rõ
+Nếu trọn chuỗi PASS, sau soft-delete vẫn còn các hàng sau:
+                  A     B
+account_preferences 1     1   (UTC/v1 giữ lại)
+goal_phases          2     0   (A tombstone/v2, giữ nội dung phase)
+daily_metrics        1     1   (A tombstone/v5,B tombstone/v2,values=null)
+photos               0     0
+previews            11     3   (gồm expired, KHÔNG hard-delete)
+mutation_receipts   10     3   (giữ historical saved values/payload)
+Tổng33hàng across6tables, cùng IDs/keys do JSON chỉ định; không ảnh/Storage.
+Đây KHÔNG là erase hoặc restore baseline rỗng. Receipt vẫn có70/71/72/... tổng
+hợp dù daily table đã clear. Preference không có API delete trong gói này.
+Nếu dừng giữa chừng, có thể còn fixture active/ledger; giữ nguyên để reconcile,
+không tự chạy disposition với version đoán hoặc hard-delete/truncate.
+Không dùng dữ liệu sức khỏe/người dùng thật làm fixture.
+
+6. Điều kiện trước/sau thực thi
+Trước Auth: fresh metadata<=5phút, đúng target/schema7nhóm/history16entries/
+A-B flags/pins/Git; toàn bộ6Progress counts mỗi owner=0, Storage0, namespace
+UUID globally unused/key chưa có trong A/B previews/receipts. Drift thì STOP,
+không xóa baseline. Sau hidden input/build phải kiểm lại freshness.
+Live JWT/getUser mới đúng A/B; local exp chỉ dùng time-budget, không giả signature.
+Mỗi response bind protocol/action/owner/nonce và exact command bytes/saved target.
+Mutation receipt exact key/envelope; cảnh báo expected=[] không tự bỏ check.
+Nếu lỗi/ambiguity ngoài fault W08 đã chốt: STOP mọi mutation/disposition,
+chỉ dùng lookup slot chưa dùng của chính command nếu đã cấp budget; không slot
+thì không thêm request. not_found/unknown/rejected không tự clear/rekey/resend.
+Sau run phải admin postflight mới sau finished: schema/history/ACL/flags không
+đổi; đúng IDs/versions/deleted/values, đúng14preview/13receipt keys và envelope
+hash, receipt historical saved targets khớp, không đọc confirmation_secret.
+R0 validator đòi zero rows không phù hợp cho postflight W1; runner/finalizer W1
+phải kiểm footprint mới, không bỏ check hoặc reuse kết luận R0.
+Cleanup chỉ local phiên mới getUser-verified,204 chỉ accepted, không revoke proof;
+không dọn/global-revoke các phiên cũ chưa xác nhận.
+
+7. Kiểm offline đã làm trong lượt chuẩn bị
+Metadata DEV chỉ đọc + pure UTC calendar helper; không Auth/preview/execute.
+Parser Dart thật:18canonical commands/14expected saved targets và warnings PASS.
+Model Python độc lập:73requests,67nonces,18case,14preview/13receipt và final
+state/version/counts nhất quán; source pins38khớp. Chỉ consistency, không là
+SQL/JWT/Auth/W1 runner proof. JSON/diff/source-preservation hashes ở receipt.
+Không sửa Dart/lib/test/SDK/SQL/runtime runner/dependency; không cần gán kết quả
+Flutter suite cũ thành rerun mới. Chưa tạo launcher/credential prompt/W1claim.
+Một lệnh kiểm Dart ban đầu dùng VM flag suppress_analytics không được hỗ trợ;
+chuyển direct VM --disable-dart-dev, parser chạyPASS; không lỗi manifest.
+
+8. Ranh giới phê duyệt
+File JSON live_permitted=false, fixture_write_approved=false,
+auth_start_approved=false, runner_implemented=false; đây là scope để owner duyệt.
+Sau khi scope được duyệt mới xây/review/source-pin runner raw HTTP riêng, dùng
+execution-wrapper gắn SHA manifest đã duyệt. Không sửa manifest đã duyệt hoặc
+đổi account/date/key/budget âm thầm. Actual Auth/dispatch chỉ theo chỉ đạo start
+và hidden input của owner khi runner/pins/preflight đã sẵn sàng.
+Không production/app write gate, Storage, SDK-writer/native E2E hay M3 acceptance.
+M3 vẫn PARTIAL; ledger hiện tại R0=7PASS/21NOT_RUN giữ nguyên.

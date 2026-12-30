@@ -1,0 +1,74 @@
+NOURA M3 — GÓI BACKEND D2 OFFLINE — 10/12/2026
+Trạng thái: SCOPE/PAYLOAD REVIEW READY; NOT LIVE-START READY. M3 PARTIAL.
+
+Đã làm
+Chuẩn bị gói D2 mới, không sửa hoặc replay D1 đã tiêu thụ. Compiler ghép sáu
+SQL đã pin thành một transaction có executor guard và postguard; giữ nguyên
+body của 27 function. Bổ sung audit chỉ đọc có fingerprint function, kiểm khả
+năng nhìn thấy hàng dưới RLS trước khi coi số đếm bằng 0 là bảng thực sự rỗng.
+Không sửa sáu nguồn SQL, host/SDK/UI/native cũ hoặc pins/receipt lịch sử.
+
+Adapter HTTPS nhỏ tái sử dụng observer và bộ lọc lỗi hiện có. Đầu vào chỉ được
+đi qua khi caller cung cấp admission D2 và ghi intent bền vững trước connect.
+Đích, method, path, body, loại key/header và TLS bị ràng buộc; không collector,
+launcher hay quyền mặc định. Test dùng response mới giả lập, không phục dựng
+body đã loại bỏ của lượt cũ. HTTP400 vẫn là HTTP400; semantic NoSuchBucket404
+chỉ là một điều kiện bucket vắng, không chứng minh key đúng hay cho phép ghi.
+
+Đề xuất để chủ dự án review
+Manifest: PROGRESS_M3_DEV_D2_MANIFEST_20261210.json; runbook và 51 source pins
+mới cùng ngày. Tối đa 14 caller slots: 7 scoped MCP và 7 HTTPS, chỉ hai mutation
+là một migration sáu SQL và tạo một bucket private rỗng. Không Auth, fixture,
+object, endpoint/worker deploy, mở gate, sửa quyền, clock/TTL hoặc thiết bị.
+Không tính HTTP nội bộ provider vào số caller slots này. Chỉ dùng kết nối
+supabase_noura_scoped. Không có quyền bắt đầu hoặc thu key trong gói hiện tại.
+
+Preflight mới phải chứng minh đúng project, M2 idle tới hết postflight, metadata
+còn mới, namespace/config đúng, chưa có schema/policy/bucket/object đích. Không
+dùng quan sát bucket ngày 09/12 làm admission hôm nay. Nếu baseline thay đổi,
+dừng để review; không reuse, upsert, xóa hay rollback dữ liệu để ép gói chạy.
+Postflight phải kiểm catalog/27 body hashes/RLS/ACL, runtime false, sáu bảng
+rỗng có visibility, history thêm đúng một mục, bucket private và rỗng, foundation
+cũ không đổi. Timeout, permission mask hoặc kết quả thiếu đều UNVERIFIED.
+
+Kiểm tra thực sự chạy ở lát này
+- 25 Python offline tests đạt: 16 compiler/package và 9 HTTPS binding.
+- Dart format: 340 file, 0 thay đổi; exit 0.
+- Flutter analyze --no-pub: không lỗi; exit 0.
+- Toàn bộ Flutter test --no-pub --reporter expanded --concurrency=2:
+  1659 PASS, 25 SKIP, 0 FAIL; exit 0.
+- Flutter Web build --no-pub: exit 0. Có cảnh báo font CupertinoIcons thiếu
+  trong log; không đổi dependency/asset để xử lý ngoài phạm vi này.
+- 588 input của validation và 51 pin D2 giữ nguyên sau kiểm tra.
+- 1353 input cũ nguyên hash; receipt UI trước cùng 6 output/50 evidence giữ
+  nguyên. 522 external, 214 reference và 341 original-runtime hashes khớp.
+
+Các lần test boundary ban đầu có FAIL/ERROR đã giữ log; đã sửa trước freeze
+và chạy lại đủ 25 test đạt. Không đổi verdict của lần thất bại thành PASS.
+Git diff --check, branch/HEAD và index được kiểm lại khi seal receipt. Bốn
+rolling docs có raw backup trước khi thêm checkpoint mới; không repin lịch sử.
+
+Giới hạn cần giải quyết trước khi bắt đầu
+Chưa gắn và review private input/admission/claim/recorder của một lượt D2 thật.
+Không được bypass old manifest checks để dùng lại Wire D1. Bước offline kế tiếp
+nhỏ nhất là nối các cơ chế sẵn có cho đúng 14 slot, rồi review trước khi xin key
+hoặc duyệt start; không xây thêm một tầng điều phối mới.
+
+Không parse/apply/chạy SQL trên DB nào trong lát này; guard_DB_tested=false.
+Chưa chứng minh executor có quyền DDL thật, kênh TLS/control thật hoặc quyền
+MCP hiện tại. 53 local PG và 296 Node tests ở checkpoint trước chỉ là bằng
+chứng lịch sử của nguồn/host, không được gắn PASS cho bundle D2 hoặc live.
+Review ở đây do Codex tác giả thực hiện, không có reviewer độc lập/subagent.
+
+Sản phẩm và tiến độ
+UI xóa ảnh đã mount offline ở checkpoint trước; SDK/journal/host đã có và giữ
+nguyên. Không có chức năng mới nào được chứng minh chạy thật trên Android
+hoặc DEV trong lát này. Flutter/native/host gate vẫn đóng. Không nhập key, gọi
+DEV/Auth, apply SQL, tạo Storage/fixture/object hoặc cài/chạy thiết bị/ADB.
+Còn real host/admission, target-OS codec, provider authority/worker, triển khai
+và QA trên APK cụ thể: lưu/mở lại, so sánh, A xem A, B/anon bị chặn, TTL/xóa/
+absence. M3 và AC-P/S chưa accepted; mục tiêu 10/12 HIGH RISK, core 15/12 giữ
+nguyên. Scope review gói D2 không thay thế nghiệm thu hoặc quyền start.
+
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-dev-d2-preparation
+Xem RESULTS JSON, CODEX_PROGRESS_DEV_D2_REVIEW và receipt cùng ngày để đối chiếu.

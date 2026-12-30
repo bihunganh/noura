@@ -1,0 +1,104 @@
+NOURA M3 — POST-D2 SERVICE DEPLOYMENT DESIGN — 10/12/2026
+THIS IS A REVIEW PACKAGE, NOT A LIVE MANIFEST/LAUNCHER.
+
+H0 — Lượt hiện tại:0DEV/Auth/SQL/object/device, gates closed
+Đối chiếu receipt/source1408 sau P2, chụp1417protected inputs gồm artifacts mới;
+đọc source/public docs, so host/OS/TLS/privileges và chuẩn bị gói duyệt.
+Không executable installer, secret prompt, SQL, connector dependency install,
+VM/domain/billing hoặc cloud resource được tạo. Không chạy lại full Flutter
+cho docs/manifest; kết quả1674/25SKIP/334Node/24localPG vẫn là lượt trước.
+
+H1 — Sau duyệt thiết kế: BUILD/REVIEW OFFLINE, vẫn0DEV
+1. Owner đãchọn hướng Linux và xác nhận chưa có host. Chốt vendor/OS/architecture/
+   region/budget; nếu chưa có host thì chỉ
+   materialize Linux artifact offline với exact image/runtime hashes, không
+   mua/provision. Ngân sách/secret policy/host access chưa được mặc nhiên duyệt.
+2. Reuse13private RPC + host/upload/read/grant/tombstone/erasure cores và SDK/UI.
+   Build Node entry + TLS connector; gateway/worker hai identities/pools riêng.
+   Edge relay exact6routes và trusted canonical routing, verify_jwt=true.
+3. Capsule codec target OS MỚI, cùng policy; không ghi đè Windows capsule.
+   Pin Python/Pillow/native libs/Node/driver/transitive locks/build; portable
+   capsule path input được kiểm, không patch đường dẫn trong artifact lịch sử.
+4. Additive role/helper/bridge binding + atomic shared admission và bounded
+   paginated source từ photo_erasure_jobs, không new queue/outbox/audit framework.
+   Worker admission gắn owner tin cậy; worker job không từ HTTP/client.
+5. Local TLS/role/capacity/lostACK/pending/absence/nonce/stream/resource tests;
+   mandatory repo checks cho code changes. Review patch/SQL/source and bindings.
+   Không tuyên bố new role effective/production Linux decoder PASS từ mock.
+
+H2 — Gói disabled-deploy mới, chỉ SAU H1 và owner cấp quyền live riêng
+Không thể đóng request budget/run binding trước khi có host IDs/artifact/SQL
+bytes/driver/CA metadata. Khi chúng có đủ: manifest mới liệt kê exact operation,
+tool/schema, ordered request cap, mutation cap, grant/run IDs mới, freshness,
+stop/reconcile rules và sanitized pre/postflight. Không dùng lại D2 claim/key
+input/run IDs hoặc baseline stage0; không apply lại6SQL hay create bucket.
+
+Mutations cần owner xét riêng ở H2:
+- provision/verify exact host/network/domain/TLS theo budget đãchốt;
+- provision dedicated DB role definitions NOLOGIN theo policy đãduyệt; không
+  nhập mật khẩu runtime trong disabled-install. Không postgres password/
+  Management PAT ở app runtime,không tăng token cũ;
+- apply EXACT addon role/helper/admission/job-source SQL mới đãreview,
+  không bundle D2/RLS downgrade/public media schema;
+- install exact gateway + closed Edge relay,worker disabled; keyless readiness
+  chỉ local/closed mode. Không auto-start authenticated provider runtime;
+- register exact target normalizer build metadata only khi scope cho phép.
+Không đưa runtime_config.enabled=true vào lượt này. Flutter/read/native gates
+vẫnfalse; không Auth A/B/anon, user fixture/object hoặc cài/chạy thiết bị.
+Không schedule infinite worker hoặc tự chạy canary user request để test deploy.
+
+Preflight bắt buộc của H2, chưa được chạy
+Metadata mới chứng minh project/host/DB endpoints/roles/API inventory đúng
+post-D2 baseline; namespace/account/data/history/config/bucket invariant và
+oldpins khớp. Verify previous run CLOSED, all mutation intents unresolved được
+phân xử. Bucket progress-private có đúngpolicy private/Standard/versioning,
+không tạo lại hay suy trạng thái từ generic400. Exact addon deltas khai báo.
+Host service account không admin/root; TLS trust provenance, DNS/egress fixed;
+RAM-only credential flow/session binding và code/capsule/lock exact hashes.
+Disabled-install không cần nhập key để chứng minh readiness. Thiếu ->STOP.
+
+Postflight trong scope mới, chưa được chạy
+Exact source/artifact/config/function/role/ACL delta; gateway10/worker3+new
+narrow ports; anon/authenticated/public/private-schema/table deny; runtimefalse;
+bucket/config/objects/account/M2 invariants unchanged. Readiness probe nội bộ
+không Auth/provider body/secret, không action có userdata. No extra queries để
+"chạy tới PASS". Proof/provider/resource/TLS gap -> UNVERIFIED, giữ gate đóng.
+
+H3 — Activation + Android QA là lượt riêng sau H2
+Scope phải chốt runtime identity/password provisioning và hidden RAM-only input
+session trên VM; SQL thật có credential phải đi kênh kín đãreview, không MCP/
+chat/argv/log. Không tự reset password postgres. Sau restart giữ gates đóng;
+không unattended runtime/secret store. Scope cũng chốt exact candidate package/
+version/source/config/APK SHA, device
+IDs, A/B M2/anon session impact, synthetic images/dates/metrics/retention và
+request/mutation caps. Gate chỉ mở theo phạm vi đượcduyệt, không normal app.
+Cùng APK kiểm AC-P1–P3/S: phase cảhai biên; same-day metric ID/edit/reopen/delta;
+two dated ready photos/compare/restart; A allow,B/anon deny; TTL<=60s/no-store;
+pending photo denied; network/session stale callback; tombstone trước, worker
+settled + strong exact absence mới DELETED/quota. Review saved projection khớp
+owner/range/revision, thiếu mốc null. Không có case nào đạt từ gói H0 này.
+
+Worker/absence
+Đọc bounded metadata hiện có bằng role worker; không service SQL publicroute,
+không implicit userAuth hoặc retry DELETE/UPLOAD. Polling/scheduling disabled
+ở H2; H3 QA nếu duyệt phải hữu hạn tick/job/object cap. Unknown writer/ACK,
+generic400/404/NoSuchBucket, masked read/versioned bucket hoặc provider proof
+chưa đủ: giữ pending. Thời hạn lease/rate không là bằng chứng writer kết thúc.
+Không tự tạo witness/assurance booleans. Hosted never-versioned/private/unmasked
+strong-uncached contract vẫn cần chứng minh; docs/mock không thay actual proof.
+Chưa đủ proof thì complete gate đóng,không giảm chuẩn để kịp deadline.
+
+Dừng/khôi phục an toàn
+Không automatic retry/replay. Nếu mutation đãdispatch chưa rõ: ghi unknown,
+chỉ dùng phầnpostflight/lookup đãduyệt, không tự addcalls. Disable ingress/gates,
+stop worker hoặc giữ installed service inactive; giữ journal/receipts/pending.
+Không DROP/reapply bundle/delete bucket/object/clear app/uninstall/rotate keys
+để rollback. Nếu requestcap/freshness hết, chốt evidence và xin scope mới cụ thể.
+Không cho rằng connectionclose hoặc processstop đảo ngược COMMIT/Storage write.
+
+Quyết định đang mở
+Vendor/OSimage/region/budget; RAM-only runtime session policy; approved narrow-role
+design; target runtime/capsule/driver exact pins; provider contract evidence.
+Vì thế H2 execution_ready=false/request_budget=null,không một approvalcard hay
+script giả là gói14/20request ready. H0 sẵn đểduyệt hướng thiết kế/H1offline.
+M3 PARTIAL;10/12 target chưađạt,15/12 core vẫn rủi ro;không hứa ngày nghiệm thu.

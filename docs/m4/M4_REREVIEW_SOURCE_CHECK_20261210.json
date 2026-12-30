@@ -1,0 +1,129 @@
+{
+  "kind": "M4_REREVIEW_V02_SOURCE_CHECK",
+  "checked_at": "2026-12-10T03:16:17.2530530Z",
+  "branch": "feat/m4-review-20261210",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "prior_slice_record": "docs/m4/M4_FINAL_SOURCE_CHECK_20261210.json",
+  "scope": "Only isolated M4 checkout operated this review; no active M3 checkout calls or mutations",
+  "pinned_copies": [
+    {
+      "path": "docs/ACCEPTANCE_CRITERIA.md",
+      "expected": "448528145e3e64770d9e8691764584804746e71870020e36f6bd07a733eb8747",
+      "copy_now": "448528145e3e64770d9e8691764584804746e71870020e36f6bd07a733eb8747",
+      "matches": true
+    },
+    {
+      "path": "docs/DELIVERY_PLAN_20261215.md",
+      "expected": "988f2584b817b039289ead0502ff8b1960a89a17aebe3f5062db3f24c1213efc",
+      "copy_now": "988f2584b817b039289ead0502ff8b1960a89a17aebe3f5062db3f24c1213efc",
+      "matches": true
+    },
+    {
+      "path": "lib/features/progress/domain/progress.dart",
+      "expected": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "copy_now": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "matches": true
+    },
+    {
+      "path": "lib/features/workout/domain/workout.dart",
+      "expected": "c72d13ba2be1a46c576da124bf4e337bbc2173f5c4ea5acb3e107758718670e5",
+      "copy_now": "c72d13ba2be1a46c576da124bf4e337bbc2173f5c4ea5acb3e107758718670e5",
+      "matches": true
+    },
+    {
+      "path": "lib/features/workout/domain/workout_summary.dart",
+      "expected": "bbf0b4cde5f00be2e6edc118ef92b123484710140bb0e6360377f9d5676be3d2",
+      "copy_now": "bbf0b4cde5f00be2e6edc118ef92b123484710140bb0e6360377f9d5676be3d2",
+      "matches": true
+    },
+    {
+      "path": "lib/features/nutrition_diary/domain/nutrition_diary_read.dart",
+      "expected": "96498c0987ca127a5c1019cc95c3a1b20801a04fab87c458a0a83fdb3bbb7a7a",
+      "copy_now": "96498c0987ca127a5c1019cc95c3a1b20801a04fab87c458a0a83fdb3bbb7a7a",
+      "matches": true
+    },
+    {
+      "path": "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart",
+      "expected": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574",
+      "copy_now": "f747501b99b3ab0192ee9d9fc1e74336fe13077e9e15968404ef68f609c23574",
+      "matches": true
+    },
+    {
+      "path": "lib/features/food_logging/domain/food_diary.dart",
+      "expected": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d",
+      "copy_now": "ed26d33ec283d38dd5fb07ed7944c225ec10f07aaef2bd2963f502606ee76e6d",
+      "matches": true
+    },
+    {
+      "path": "docs/m4/REVIEW_M4_DATA_HANDOFF_V00_20261208.txt",
+      "expected": "d240ab070e713a2bdcac2a8bed3d05997660feae84c0671a0ec9c53b3f171c11",
+      "copy_now": "d240ab070e713a2bdcac2a8bed3d05997660feae84c0671a0ec9c53b3f171c11",
+      "matches": true
+    },
+    {
+      "path": "docs/m4/REVIEW_M4_MOCK_FIXTURES_V00_20261208.json",
+      "expected": "5ffe52cd0f3bffa0b2b6ee390fef5e49ab6bc553f777063ca61f2520aafcf30e",
+      "copy_now": "5ffe52cd0f3bffa0b2b6ee390fef5e49ab6bc553f777063ca61f2520aafcf30e",
+      "matches": true
+    }
+  ],
+  "m4_code_and_tests": [
+    {
+      "path": "test/features/progress_review/review_test_support.dart",
+      "sha256": "03e1ba6e90377c5ab44600d737b437add51f95703f7cf55312c82c281c9dbb03",
+      "prior_sha256": "03e1ba6e90377c5ab44600d737b437add51f95703f7cf55312c82c281c9dbb03",
+      "changed_since_slice1": false
+    },
+    {
+      "path": "test/features/progress_review/progress_review_test.dart",
+      "sha256": "6909a81dccf59dc523c0bae0c1191558a1fd81485c0615e0cf23625199665451",
+      "prior_sha256": "e8d3285d5e7aa9282aed94fbb0cfeea906dc0fd8ada24c1585c142fc561520b5",
+      "changed_since_slice1": true
+    },
+    {
+      "path": "test/features/progress_review/progress_review_regression_test.dart",
+      "sha256": "a8f5091328cf7510b8c9a01b250d8de0fc9ed824153f11564a93c748901445d6",
+      "prior_sha256": null,
+      "changed_since_slice1": true
+    },
+    {
+      "path": "test/features/progress_review/progress_review_page_test.dart",
+      "sha256": "2d547191a4bf5d37964ea003c88a32d0de09f11edd50050098cc1a0e4a8b32bf",
+      "prior_sha256": "2d547191a4bf5d37964ea003c88a32d0de09f11edd50050098cc1a0e4a8b32bf",
+      "changed_since_slice1": false
+    },
+    {
+      "path": "lib/features/progress_review/presentation/progress_review_page.dart",
+      "sha256": "19dde50adf918534e2ce25bd30319a343895c815f3cb22b05c03a748382359bd",
+      "prior_sha256": "2c3b37a1c00f87d0ae6a5d646898c774cdaf827f272878910f123408ca9e0f1f",
+      "changed_since_slice1": true
+    },
+    {
+      "path": "lib/features/progress_review/domain/progress_review.dart",
+      "sha256": "bdbd7160c39256ba3be26810f4106c486ff1d2ade0d942a550ea3323c814a759",
+      "prior_sha256": "bdbd7160c39256ba3be26810f4106c486ff1d2ade0d942a550ea3323c814a759",
+      "changed_since_slice1": false
+    },
+    {
+      "path": "lib/features/progress_review/data/mock_review_source.dart",
+      "sha256": "bbaf15e2a0f7ba9e8506f7cf90e13ec73d3aed7eda8ff8e40bc36c854f0ac7db",
+      "prior_sha256": "10635adb440474bdad234b1f8e978a857f3602e0b4655b99487fc2bc2cff6d7e",
+      "changed_since_slice1": true
+    },
+    {
+      "path": "lib/features/progress_review/application/review_controller.dart",
+      "sha256": "aec7d03175e4d2737a8ea74374be089775a1f55100544a823d3a63172b87ad0b",
+      "prior_sha256": "e54b5477b065a6f519f439d216f4f0b1d4689881c8e0546568d762937b578882",
+      "changed_since_slice1": true
+    }
+  ],
+  "main_app_native_dependency_diff": [],
+  "validation": {
+    "fixture_expected": "6/6 matched independent Decimal audit",
+    "focused_pass": 39,
+    "full_pass": 920,
+    "full_skip": 19,
+    "web": "PASS with existing font warning",
+    "format": "225 files / 0 changed"
+  }
+}

@@ -40,10 +40,10 @@ class NouraSceneBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: RepaintBoundary(
-        child: asset == null
+        child: asset == null || AppColors.of(context).isDark
             ? CustomPaint(
                 key: ValueKey('noura-scene-${variant.name}'),
-                painter: _NouraScenePainter(variant),
+                painter: _NouraScenePainter(variant, AppColors.of(context)),
                 child: const SizedBox.expand(),
               )
             : Image.asset(
@@ -58,21 +58,21 @@ class NouraSceneBackground extends StatelessWidget {
 }
 
 class _NouraScenePainter extends CustomPainter {
-  const _NouraScenePainter(this.variant);
+  const _NouraScenePainter(this.variant, this.c);
+  final NouraPalette c;
 
   final NouraSceneVariant variant;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final background = Paint()..color = AppColors.background;
+    final background = Paint()..color = c.background;
     canvas.drawRect(Offset.zero & size, background);
 
-    final blue = Paint()
-      ..color = AppColors.secondaryContainer.withValues(alpha: 0.72);
-    final mint = Paint()..color = AppColors.paleMint.withValues(alpha: 0.72);
-    final navy = Paint()..color = AppColors.primary.withValues(alpha: 0.055);
+    final blue = Paint()..color = c.secondaryContainer.withValues(alpha: 0.72);
+    final mint = Paint()..color = c.paleMint.withValues(alpha: 0.72);
+    final navy = Paint()..color = c.primary.withValues(alpha: 0.055);
     final accent = Paint()
-      ..color = AppColors.energeticYellow.withValues(alpha: 0.72)
+      ..color = c.energeticYellow.withValues(alpha: c.isDark ? .15 : .72)
       ..strokeWidth = 4
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -129,12 +129,6 @@ class _NouraScenePainter extends CustomPainter {
         _drawEnergyMarks(canvas, Offset(size.width * 0.76, 150), accent);
         break;
       case NouraSceneVariant.application:
-        _drawWave(canvas, size, size.height * 0.18, blue, 48);
-        canvas.drawCircle(
-          Offset(size.width * 0.92, size.height * 0.46),
-          110 * scale,
-          mint,
-        );
         break;
     }
   }
@@ -180,8 +174,7 @@ class _NouraScenePainter extends CustomPainter {
   }
 
   void _drawLeaf(Canvas canvas, Offset anchor) {
-    final paint = Paint()
-      ..color = AppColors.fitnessSuccess.withValues(alpha: 0.22);
+    final paint = Paint()..color = c.fitnessSuccess.withValues(alpha: 0.22);
     final path = Path()
       ..moveTo(anchor.dx, anchor.dy + 24)
       ..cubicTo(
@@ -206,5 +199,5 @@ class _NouraScenePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_NouraScenePainter oldDelegate) =>
-      oldDelegate.variant != variant;
+      oldDelegate.c != c || oldDelegate.variant != variant;
 }

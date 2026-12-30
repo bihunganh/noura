@@ -1,0 +1,150 @@
+NOURA Workout backend contract v0.1 — REVIEW PROPOSAL, 02/12/2026
+
+Authority: Q5-W1..W5 owner approved. This document proposes implementation of
+those rules; it is not schema apply authorization or evidence of remote state.
+No remote schema/session/RLS survey was performed in this slice. All object
+names below require collision checks against the actual development project.
+Existing Nutrition contracts, six approved foods and source history stay intact.
+
+Target for a future separately approved apply: noura-dev,
+reference wuhxwgbhioooibquvbrt. Confirm target and PostgreSQL/schema metadata
+freshly before execution; do not infer access from a local config or past login.
+
+1. Proposed entities and trust boundary
+
+workout_exercises: small curator-controlled identities, Vietnamese name,
+active/retired status and catalog version. Authenticated read only. Actual
+members/bases/sides still require item-level review before provisioning; choosing
+a small catalog approach was not an import approval. No LLM-generated identity
+or name-as-ID. No personal exercise creation in the first core slice.
+workout_exercise_bases: exercise ID, basis ID/label, load mode and allowed sides.
+Never compare machine settings with a different equipment basis.
+workout_sessions: UUID id, owner from auth.uid(), local workout_date, validated
+IANA timezone, title<=160, draft/completed, monotonically increasing version,
+server created_at/updated_at. Owner/audit immutable; no client direct writes.
+workout_session_exercises: stable entry UUID, composite owner/session parent FK,
+stable exercise/basis reference, side, ordered position and label snapshot.
+workout_sets: stable UUID, entry/session owner FK, working/warmup, performed,
+load_kg numeric(6,2) or null, reps integer or null, ordered position.
+workout_mutation_receipts: owner+command UUID key, operation/contract version,
+canonical normalized request and original response snapshot/version. Internal
+only, default-deny client reads. Keep receipt and mutation atomic.
+
+All private tables use RLS owner isolation and explicit least-privilege grants.
+Composite FKs prevent foreign-owner session/entry references. RPCs repeat owner
+checks even if SECURITY DEFINER. auth.uid() only, empty search_path, qualified
+objects, exact authenticated EXECUTE signatures, anon/PUBLIC denied. Do not
+grant table INSERT/UPDATE/DELETE to authenticated clients to speed integration.
+Resource-not-found and foreign-owner failures must be indistinguishable.
+Receipts contain private workout data but no tokens/credentials; never log raw
+payloads, owner IDs or receipt bodies in task evidence. Retention/account-delete
+order requires later review; never call a table cascade a finished deletion UX.
+
+2. Payload and validation rules
+
+Replace a whole session snapshot atomically for the first save API, with stable
+row IDs and explicit expected_version (0=create, >=1=update). A real gateway
+validates UUIDs and uses a secure factory. Test labels such as session/ex-a/set
+are synthetic test identities, not production resource IDs.
+No owner/audit or authoritative client totals in input. Server calculates totals,
+PR, warnings and summary from permitted records. Reject unrecognized fields and
+duplicate IDs/positions; do not accept partial writes within one command.
+
+Draft: allow null load/reps as incomplete fields, but malformed present values,
+wrong mode/identity, negative values and hard caps still reject. Completed:
+required fields valid and at least one performed set (warm-up-only is permitted
+but has no working PR). Two exercises is an AC fixture, not a universal minimum.
+External total: >0..1000kg, max two decimals, reps integer1..1000. Reps-only:
+load=null. Every actual set is one row. No bodyweight inference/e1RM.
+Cap: <=50 exercise entries/session, <=500 sets/session, <=100 sets per stable
+exercise ID/session across repeated entries/sides. Working count thresholds use
+performed working sets. Load/reps input warnings apply even to unperformed sets.
+Warning strict > thresholds: 300kg,30reps,10working/exercise,40working/session,
+50000kg·rep/session. Equality is not warning. Hard rejection cannot be overridden.
+Volume exact fixed-decimal sum of performed external working load*reps; no
+intermediate rounding. Loaded/reps-only coverage explicit; reps-only volume N/A.
+PR grouping = owner+exercise+basis+side+mode, max load then reps (reps-only max
+reps), tie date then session.created_at then set UUID. Session/date-range/all-
+time scopes labelled separately; warm-up/draft/unperformed/deleted excluded.
+
+Wire mapping must be explicit and tested. Current local codec uses enum names
+externalTotal/repsOnly, bilateral/left/right and working/warmup. If SQL uses
+external_total/reps_only, adapter maps them; never persist Dart .name implicitly.
+
+Date: server validates named IANA zone, computes local today there, creates/moves
+only today..today-365 inclusive. Old unchanged date remains editable in place.
+Historical reading/replay never truncates to the creation window. No profile
+timezone change silently shifts saved dates. No dynamic-date table CHECK using
+current_date; enforce creation/move in trusted RPC. Shared phase/date filters
+must preserve inclusive calendar boundaries. No new Nutrition policy implied.
+
+3. Proposed API operations — no SQL implementation in this slice
+
+load_workout_session(session_id): caller-owned session snapshot, version and
+server-created audit context; incomplete result/error distinct from empty data.
+save_workout_session(command_key, contract_version, expected_version,
+target_status, session_payload, warning_confirmation): one atomic snapshot save.
+Session UUID and ordered child IDs remain stable. Validate owner before looking
+up or mutating anything; serialize commands by caller+key and session row/version.
+Same key+whole normalized envelope returns original response, replayed=true.
+Different payload OR target OR expected version OR operation under same key
+rejects; do not create a new receipt or mutate. Concurrent keys with same version
+must yield at most one successful new version; loser gets explicit stale result.
+Receipt replay lookup is after caller/key integrity checks but before changing
+date/catalog eligibility checks so an already-applied old command can reconcile.
+No receipt access across owners. No automatic SDK POST retry with a different key.
+
+Success response: command key, target status, session snapshot, version=N+1,
+replayed. Replay returns original immutable response at N+1, not a later latest
+session. Server audits may differ from client creation context but are excluded
+from canonical mutation equality. The current controller checks owner/key,
+target/version and normalized payload equality before acknowledging success.
+Known validation/denied/stale rejection must guarantee no mutation for this
+command; map to WorkoutSaveRejected only then. Transport timeout, malformed
+receipt, unknown errors remain ambiguous and preserve pending command.
+
+History/summary APIs must return explicit scope and complete pagination/count
+evidence; fail on truncation rather than sum a partial dataset. Completed edit/
+delete, last-performed-set conversion and exercise rename need their own bounded
+API/task and tests; do not quietly implement them as unrestricted client writes.
+
+4. Two contract gaps that MUST close before real gateway/schema apply
+
+A. Warning confirmation: WorkoutSessionPreview is only a local capability. The
+current save command has no server-issued warning challenge field. Define and
+implement server preview/confirmation binding to owner, normalized command,
+expected version and contract version with expiry; persist required confirmation
+metadata in a versioned pending schema before enabling real writes. Dynamic
+revalidation must not silently accept a boolean or a guessed/expired token.
+For already-applied command, receipt replay still succeeds after challenge expiry.
+For not-applied expired preview, reject with no mutation, retain user input and
+require a fresh preview/confirmation. Any pending schema change must preserve v1
+records and fail closed until explicit tested migration exists; never reset.
+
+B. Catalog freshness/name normalization: DTO currently has exercise ID/basis/side
+and display name, but no catalog revision. Decide version binding and implement
+typed adapter changes before real use. Server must validate permitted mode/basis/
+side and derive/check the snapshot label. Do not silently normalize a stale name
+after client preview while controller expects exact confirmed payload. Reject
+stale/no-longer-permitted options without mutation and prompt reload/reconfirm.
+Do not publish proposed initial catalog members merely to make UI tests pass.
+
+5. Future apply gates and evidence
+
+Read-only preflight: exact project/reference, migration history, object names,
+existing grants/RLS/function signatures, PostgreSQL parsing/version, target row
+counts and preservation plan. Static review must inspect every statement/FK/
+constraint/grant/trigger; migrations are forward-only and contain no secret or
+unapproved catalog seed. Any collision stops review instead of overwriting.
+Then present exact migration hash and concrete apply/test/cleanup scope for owner
+approval. No DB execution is authorized by this contract or app implementation.
+
+After separately approved apply: own A/B and anon REST/JWT tests, attempted
+owner spoofing, direct-write denial, cross-owner children/receipts, input bounds,
+partial-draft/completion validity, date/zone edges, duplicate key+changed payload,
+two-key stale races, exact summary fixture2265/PR85x5, edit/delete/rename, replay
+after date/catalog/challenge change, rollback and independent postflight cleanup.
+Never substitute widget fakes/SQL claims for actual JWT REST isolation evidence.
+Android then verifies draft/restart/pending ambiguity and auth transitions on a
+source-bound APK while preserving existing app data. M2 is not accepted until
+AC-W1..W3 and applicable permissions/native gates and review are complete.

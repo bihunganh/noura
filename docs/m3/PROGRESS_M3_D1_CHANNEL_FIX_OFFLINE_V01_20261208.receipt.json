@@ -1,0 +1,112 @@
+{
+  "Auth": 0,
+  "DEV_calls": 0,
+  "Flutter_checks": [
+    {
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "name": "test"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "web"
+    }
+  ],
+  "Flutter_passed": 1405,
+  "Flutter_skipped": 25,
+  "M3": "PARTIAL",
+  "SQL_apply": 0,
+  "Storage_calls": 0,
+  "adapter_tests": 51,
+  "clock_TTL_RPC_timeout_changed": false,
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261208-m3-d1-channel-fix-offline-v01",
+  "evidence_sha256": {
+    "analyze.log": "fb2d9219be354a10285926e5de578e1cea279a7e1deeae17f8d042528ef302b2",
+    "before.json": "fa698ba77838b4e76728497e667529805465f26080656f6fda844020c9975c41",
+    "final-case-assessment.json": "0b7d506624ba2efc925bb73e38182a997aeda1d27b61ac108d23caecb357c01b",
+    "fix-suite-corrected.log": "e57fdee2ddabead24a9086a405e074f0241446695957ff742be9f615f39546f6",
+    "fix-suite-final.log": "66a36a6c82c042fb4d970d1d94a43a55d723950ddf5f193512e439722a922c1f",
+    "fix-suite-reviewed.log": "3395fd4f5eb4d2e6b38cbe4e887878b07abb350a52fff127b9223498e04990d7",
+    "flutter_checks.py": "7cde4706bdad79c13b8086826565bc54be6d426470da89e598acd9914b5f4054",
+    "flutter_results.json": "7d3c250087f5b7be32978742753fca44374a5206d04384e5bc92903bc519c7e2",
+    "format.log": "7f7fd9d4bdbc733c9efbadb0c4ac7fedc7b3eb56c7ca4920161f2c875f296aec",
+    "original-retry2-guards.log": "4a411d1655e560a058f37ce84a2128e28c1fd3dc0f00aa4d584a61438ee6c01a",
+    "package-draft-first.json": "45937193d5471d06dc24850f0835b7fa9da35c6b9d8ffb4da4bc9247c3f4cec3",
+    "package-draft-fourth.json": "dd3af37f29bbd5d0924de83411ef5f25a1c45a486b4285a2e4141bd2c6688c42",
+    "package-draft-second.json": "14baf21acdfcca1478f6e5816a7ee34da9d4c74af644ccd9652f83b7c97d5c7c",
+    "package-draft-third.json": "ff656dea486fb2271392d8e4a3ac4729bef15c38209040ac737f62ce566c4df7",
+    "rpc-unit-final.log": "0a42e4db887e24116db09c560369bc6fafc61e05bf7ddb1df5199e3d707f5f62",
+    "rpc-unit-first.log": "43dfc3f822f5ed78fc39b96e030af5cf22a53e38299f047f686aad61dc50349c",
+    "source-pass-first.json": "eeebca2be842122d855e9a45d15b495c436215ed0b457b260162b35813f55407",
+    "source-unit-final.log": "619d471aad5642f4a532d2956c1a909ae00daf8fa8e68f073e29a6586bf7575b",
+    "source-unit-first.log": "fd10cbb21ec8a9359ae8395406929e571131d05e069ab060fc1c92315da7610d",
+    "structural-review.json": "498623607efbe0c8736c66a61b02db6f9c6392610e6b42a4562a60c4c2532a03",
+    "test.log": "3d1cd5a76a33160439ddf72701bffd2453e5c1acfe5466e907c00188a6911c3b",
+    "web.log": "da5c2b7608b51a955833f5f74f0a8f0ff09b63c074dab579f37c785d7c2fb337"
+  },
+  "external_evidence_unchanged": 100,
+  "fixture_objects_to_DEV": 0,
+  "full_RPC_seconds": 3.2832713999960106,
+  "independent_review": false,
+  "kind": "NOURA_D1_CHANNEL_FIX_OFFLINE_V01_RECEIPT",
+  "live_readiness": false,
+  "original_frozen_tests": 31,
+  "outputs_sha256": {
+    "docs/m3/CODEX_PROGRESS_M3_D1_CHANNEL_FIX_OFFLINE_V01_REVIEW_20261208.txt": "8fe630a268cec61c3f8335f1196b80657e4427fcf0cf5f738c511020882ee044",
+    "docs/m3/PROGRESS_M3_D1_CHANNEL_FIX_OFFLINE_V01_CONTRACT_20261208.txt": "bc2d52dd52764d130a579ee2d307cde3e05c1baee915b4784fdd58e6cfff436e",
+    "docs/m3/PROGRESS_M3_D1_CHANNEL_FIX_OFFLINE_V01_PACKAGE_20261208.json": "6f44edc37c825b6cd60fb952b24389dfaa3d0acce1c6001b400e37daa1d62ab6",
+    "docs/m3/PROGRESS_M3_D1_CHANNEL_FIX_OFFLINE_V01_REPORT_20261208.txt": "0229b83313015a7cec1f0997b3fc9927c61f823fc809009c423857d60e3073d5",
+    "docs/m3/PROGRESS_M3_D1_CHANNEL_FIX_OFFLINE_V01_RESULTS_20261208.json": "941c1cac33a41c3ba01bb881b46feb3c3ba8ebaba71fb36deaddebde7979ecda",
+    "tools/progress_runtime/d1_channel_phase_offline_v01.py": "5940518d6e1704aaa8949d43632ce13faa6085dd51b29c0d40676578b7189c67",
+    "tools/progress_runtime/d1_deployment_channel_fix_offline_v01.py": "0b8d384fd876f434b18caa103ce7ceb7f78910ef4c202e73f094db7ae20033ca",
+    "tools/progress_runtime/d1_https_channel_fix_offline_v01.py": "2cabc9139a49c306823249190dcdf049331b490533b05d7dcf099d05d6f9be65",
+    "tools/progress_runtime/d1_private_input_channel_fix_offline_v01.py": "97421c5b4d6ef1eb128215055f0de1e0a15c5163db0d6d288e1fb698e115baad",
+    "tools/progress_runtime/d1_source_pass_offline_v01.py": "6484378cf1fc5575c76323cff13a33a505c374512c93b90aa038e524c78b2116",
+    "tools/progress_runtime/test_d1_channel_fix_rpc_v01.py": "8e9d199709f68c0727dd65efb16da3a82398c829415eee30b01235b2358f3a89",
+    "tools/progress_runtime/test_d1_channel_fix_sources_v01.py": "81954dc5688463ed9b011d736ef8ca13738d81ac25ab58567bf34469a4fe0ec7"
+  },
+  "real_key_entry": false,
+  "runtime_gate": false,
+  "self_excluded": true,
+  "source_pins_unchanged": 819,
+  "status": "PASS_OFFLINE_AUTHOR_REVIEW"
+}

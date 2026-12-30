@@ -1,0 +1,11 @@
+{
+  "owner_confirmed": true,
+  "APK": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+  "device": "Pixel_7/emulator-5554",
+  "project_ref": "wuhxwgbhioooibquvbrt",
+  "scope": "Run all18 C11 acceptance cases under the published C11 plan, existing A/B, fresh20..26Nov fixtures and both-gate activation/closure. Preserve29Nov,03Dec pending and C10 unknown. No replay of old writer/move.",
+  "owner_message": "Tôi duyệt chạy đúng APK C11 vừa build trên Pixel_7/noura-dev. Cứ chạy đủ 18 ca để nghiệm thu và hoàn tất M3, giữ ảnh 29/11, yêu cầu chờ 03/12 và ca C10 chưa rõ. Xong nhớ đóng cả hai cổng ảnh.",
+  "recorded_utc": "2026-12-12T06:53:17Z",
+  "plan": "PROGRESS_M3_C11_ACCEPTANCE_PLAN_20261212.md",
+  "cost_extra_vnd": 0
+}

@@ -1,0 +1,114 @@
+{
+  "status": "PASS_WORKSPACE_COMPOSITION_LOCAL",
+  "recorded_at": "2026-12-03T16:05:52.601574+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "source_sha256": {
+    "lib/features/workout/presentation/widgets/workout_workspace_view.dart": "f41df49e950677bc3b645cecd5a90c0fb149e495f82ee4f4955a7587e9382dc2",
+    "test/features/workout/workout_workspace_view_test.dart": "444c581fba1b7fe4a0ec9d395380bb1098603cb1a0f3fa0818d815e150e9db5e",
+    "docs/m2/WORKOUT_WORKSPACE_VIEW_20261203.txt": "313483a4ff52fc800935511aa8c5c33efa8f8a76b8c2dd17c39c17114a2fe775",
+    "docs/STATUS.md": "f0b44dd09d44121d6948e6837826e83cb9ad9e926a092d7e7d987cab6defe380",
+    "docs/DECISIONS.md": "77fd0b73119dcf502b41b06a0c2ab6741525dfdbc566c3f0ad815cac6d75e56c",
+    "docs/AI_PROJECT_BOARD.json": "fd3243c932ae7dd16d2b312e0bddd966db1c09db5e8026b06d37b604a7cb2533"
+  },
+  "focused_tests": 8,
+  "full_tests": 668,
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.28
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ],
+      "exit_code": 0,
+      "seconds": 4.86
+    },
+    {
+      "name": "tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 50.7
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ],
+      "exit_code": 0,
+      "seconds": 72.41
+    }
+  ],
+  "guards": {
+    "original_changed_paths": [],
+    "original_file_count": 398,
+    "original_status_matches": true,
+    "original_index_matches": true,
+    "clone_index_matches_before": true,
+    "clone_changed_intake_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "prior_workout_files_checked": 34,
+    "prior_workout_changed_files": [],
+    "clone_staged": [],
+    "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "original_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "branch": "feat/ai-workflow-v2",
+    "original_branch": "feat/ai-workflow-v2",
+    "foundation_sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783"
+  },
+  "logs": {
+    "analyze-initial.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-workspace-view\\analyze-initial.log",
+      "sha256": "c22d3b761ada59ad24ce3f7906abf6cb4da4ee7912ac62563729c72fece0b8d3"
+    },
+    "analyze.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-workspace-view\\analyze.log",
+      "sha256": "79bf763a48b50fe21dadbfba10793cb4c5f25e4d8de2347b8823b6776cc4206a"
+    },
+    "focused.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-workspace-view\\focused.log",
+      "sha256": "17397a40a168e630bb73b5d07c5edb2f9c114fb0b54024c6fdc7f12399f78ff0"
+    },
+    "format.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-workspace-view\\format.log",
+      "sha256": "234b58dd92ce2a04ee5799b2a0c90895cb4818deb6eeed3261bac4d5561c4b8e"
+    },
+    "tests.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-workspace-view\\tests.log",
+      "sha256": "e088fd7846b58189578536c96d599cef0dc28b47995e6e77006ffc0a20b59e53"
+    },
+    "web-build.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-workspace-view\\web-build.log",
+      "sha256": "ba5826cc89419612c7cd185812dc2e176f45fc2b599345ff2278a58ba68390f5"
+    }
+  },
+  "limits": [
+    "Synthetic widget integration tests only",
+    "No production route/provider/profile-SDK bridge or real catalog readiness integration",
+    "No real protected RPC/API/RLS/native proof",
+    "No visual reference acceptance",
+    "No DB apply/catalog seed or Git staging/commit/push/PR",
+    "No independent backend review; M2 PARTIAL",
+    "Caller retains controller ownership and responsibility for application operations after view unmount",
+    "No Antigravity dispatch"
+  ]
+}

@@ -1,0 +1,1169 @@
+{
+  "status": "PASS_FOUNDATION_LOCAL_SIMULATED_AUTH",
+  "recorded_at": "2026-12-02T18:12:25.150304+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "baseline_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "checks": [
+    {
+      "name": "format",
+      "exit_code": 0,
+      "seconds": 2.41,
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ]
+    },
+    {
+      "name": "analyze",
+      "exit_code": 0,
+      "seconds": 4.88,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ]
+    },
+    {
+      "name": "tests",
+      "exit_code": 0,
+      "seconds": 41.02,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ]
+    },
+    {
+      "name": "web-build",
+      "exit_code": 0,
+      "seconds": 73.82,
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ]
+    }
+  ],
+  "flutter_test_count": 538,
+  "postgres_check_count": 209,
+  "runtime_result": {
+    "status": "PASS",
+    "recorded_at": "2026-12-02T18:10:54.497136+00:00",
+    "postgres_version": "postgres (PostgreSQL) 17.12",
+    "port": 53915,
+    "listen": "127.0.0.1",
+    "proposal_sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+    "checks": [
+      {
+        "name": "missing prerequisite aborts",
+        "status": "PASS",
+        "expected_sqlstate": "P0001"
+      },
+      {
+        "name": "non-admin apply rejected",
+        "status": "PASS",
+        "expected_sqlstate": "P0001"
+      },
+      {
+        "name": "relation collision aborts",
+        "status": "PASS",
+        "expected_sqlstate": "P0001"
+      },
+      {
+        "name": "function collision aborts",
+        "status": "PASS",
+        "expected_sqlstate": "P0001"
+      },
+      {
+        "name": "schema collision aborts",
+        "status": "PASS",
+        "expected_sqlstate": "P0001"
+      },
+      {
+        "name": "late failure rolls back entire foundation",
+        "status": "PASS",
+        "expected_sqlstate": "22012"
+      },
+      {
+        "name": "exact proposal applies",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "seven RLS tables",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "five SELECT policies",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "initial empty public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon SELECT public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon INSERT public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon UPDATE public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon DELETE public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRUNCATE public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon REFERENCES public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRIGGER public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon MAINTAIN public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated SELECT public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated INSERT public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated UPDATE public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated DELETE public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRUNCATE public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated REFERENCES public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRIGGER public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated MAINTAIN public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "initial empty public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon SELECT public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon INSERT public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon UPDATE public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon DELETE public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRUNCATE public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon REFERENCES public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRIGGER public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon MAINTAIN public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated SELECT public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated INSERT public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated UPDATE public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated DELETE public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRUNCATE public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated REFERENCES public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRIGGER public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated MAINTAIN public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "initial empty public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon SELECT public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon INSERT public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon UPDATE public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon DELETE public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRUNCATE public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon REFERENCES public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRIGGER public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon MAINTAIN public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated SELECT public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated INSERT public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated UPDATE public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated DELETE public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRUNCATE public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated REFERENCES public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRIGGER public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated MAINTAIN public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "initial empty public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon SELECT public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon INSERT public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon UPDATE public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon DELETE public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRUNCATE public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon REFERENCES public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRIGGER public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon MAINTAIN public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated SELECT public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated INSERT public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated UPDATE public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated DELETE public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRUNCATE public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated REFERENCES public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRIGGER public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated MAINTAIN public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "initial empty public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon SELECT public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon INSERT public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon UPDATE public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon DELETE public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRUNCATE public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon REFERENCES public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRIGGER public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon MAINTAIN public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated SELECT public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated INSERT public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated UPDATE public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated DELETE public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRUNCATE public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated REFERENCES public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRIGGER public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated MAINTAIN public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "initial empty noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon SELECT noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon INSERT noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon UPDATE noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon DELETE noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRUNCATE noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon REFERENCES noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRIGGER noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon MAINTAIN noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated SELECT noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated INSERT noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated UPDATE noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated DELETE noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRUNCATE noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated REFERENCES noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRIGGER noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated MAINTAIN noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "initial empty noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon SELECT noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon INSERT noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon UPDATE noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon DELETE noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRUNCATE noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon REFERENCES noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon TRIGGER noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL anon MAINTAIN noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated SELECT noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated INSERT noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated UPDATE noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated DELETE noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRUNCATE noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated REFERENCES noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated TRIGGER noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "ACL authenticated MAINTAIN noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "no private schema usage",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner 00000000-0000-0000-0000-000000000001 workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner 00000000-0000-0000-0000-000000000001 workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner 00000000-0000-0000-0000-000000000001 workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner 00000000-0000-0000-0000-000000000002 workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner 00000000-0000-0000-0000-000000000002 workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner 00000000-0000-0000-0000-000000000002 workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner 00000000-0000-0000-0000-000000000001 workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner 00000000-0000-0000-0000-000000000001 workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner 00000000-0000-0000-0000-000000000001 workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner absent workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner absent workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "RLS owner absent workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "active exercise filter",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "active basis and active parent filter",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "anon denied public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied INSERT public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied UPDATE public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied DELETE public.workout_exercises",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "anon denied public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied INSERT public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied UPDATE public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied DELETE public.workout_exercise_bases",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "anon denied public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied INSERT public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied UPDATE public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied DELETE public.workout_sessions",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "anon denied public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied INSERT public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied UPDATE public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied DELETE public.workout_session_exercises",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "anon denied public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied INSERT public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied UPDATE public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied DELETE public.workout_sets",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "anon denied noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied INSERT noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied UPDATE noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied DELETE noura_workout_private.workout_previews",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "anon denied noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied INSERT noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied UPDATE noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "authenticated denied DELETE noura_workout_private.workout_mutation_receipts",
+        "status": "PASS",
+        "expected_sqlstate": "42501"
+      },
+      {
+        "name": "cross owner FK rejects",
+        "status": "PASS",
+        "expected_sqlstate": "23503"
+      },
+      {
+        "name": "cross session FK rejects",
+        "status": "PASS",
+        "expected_sqlstate": "23503"
+      },
+      {
+        "name": "entry mode FK rejects",
+        "status": "PASS",
+        "expected_sqlstate": "23503"
+      },
+      {
+        "name": "invalid external load 0",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "invalid external load -1",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "invalid external load 1000.01",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "invalid external load 'NaN'",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "invalid external load 'Infinity'",
+        "status": "PASS",
+        "expected_sqlstate": "22003"
+      },
+      {
+        "name": "invalid reps 0",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "invalid reps -1",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "invalid reps 1001",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "bodyweight rejects external load",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "duplicate set position rejects",
+        "status": "PASS",
+        "expected_sqlstate": "23505"
+      },
+      {
+        "name": "out of bounds position rejects",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "partial external draft accepted",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "raw precision needs future RPC",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "invalid allowed sides ARRAY[]::text[]",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "invalid allowed sides ARRAY['left','left']",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "invalid allowed sides ARRAY['unknown']",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "invalid allowed sides ARRAY['left',NULL]",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "historical snapshot retained",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "catalog deletion restricted",
+        "status": "PASS",
+        "expected_sqlstate": "23503"
+      },
+      {
+        "name": "preview over TTL rejected",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "preview zero TTL rejected",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "preview valid",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "preview key unique",
+        "status": "PASS",
+        "expected_sqlstate": "23505"
+      },
+      {
+        "name": "preview malformed JSON rejected",
+        "status": "PASS",
+        "expected_sqlstate": "22P02"
+      },
+      {
+        "name": "preview scalar envelope rejected",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "receipt valid",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "receipt key unique",
+        "status": "PASS",
+        "expected_sqlstate": "23505"
+      },
+      {
+        "name": "receipt scalar response rejected",
+        "status": "PASS",
+        "expected_sqlstate": "23514"
+      },
+      {
+        "name": "receipt survives preview/session deletion",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "session children cascade owner A only",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "account removal cascades own receipts",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "other account session retained",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "reapply guard rejects",
+        "status": "PASS",
+        "expected_sqlstate": "P0001"
+      },
+      {
+        "name": "Nutrition synthetic sentinel unchanged",
+        "status": "PASS",
+        "expected_sqlstate": null
+      },
+      {
+        "name": "Nutrition RLS unchanged",
+        "status": "PASS",
+        "expected_sqlstate": null
+      }
+    ],
+    "server_stopped": true,
+    "real_supabase_auth": false,
+    "remote_access": false,
+    "synthetic_fixtures_only": true,
+    "retained_cluster": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-postgres-runtime\\cluster-b0109f8796464060850afda504d5bee3"
+  },
+  "runtime_result_sha256": "6fcdc5315ec9b9d03eafcff8e59013e8228c3f3d0b6ab689a2980e9d56e7a9d4",
+  "runtime_download": {
+    "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-2-windows-x64-binaries.zip",
+    "checksum_url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-2-windows-x64-binaries.zip.sha256",
+    "sha256": "520c8c6f19abb3b31fa83ec5e486e2f769eedd7593d94e60a7cda8a5bfb4df91",
+    "size_bytes": 386262342,
+    "extracted_files": 1572,
+    "source": "EDB vendor archive linked by postgresql.org/download/windows",
+    "installation": "Portable external validation directory only; no service or PATH change"
+  },
+  "source_sha256": {
+    "test/supabase/run_workout_foundation_postgres.py": "533ee485b587db8e2acae40a99e4c1a3b60b2ec23f604cfee97eb07b342dba19",
+    "supabase/proposals/20261202000100_workout_foundation.sql": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+    "docs/m2/WORKOUT_FOUNDATION_POSTGRES_20261203.txt": "756715a5aaff294e5d1fd76a34bf61dd64f49332874c4bf9e62b7e4f785b975d",
+    "docs/m2/WORKOUT_FOUNDATION_REVIEW_REQUEST_20261203.txt": "3c2b07ba160f99bdc6c0017e348f8a60752e3f841775c0205bfd647bb82e76e8",
+    "docs/STATUS.md": "6da761be51e59bb6ca4cd7252afd00f15d1a0c54e25bdf1522747fc358d5399f",
+    "docs/DECISIONS.md": "2610d161f9a2d5c3bdf0d9eb1d4b0ef19011c25fe4e4d55c5bfb46d84d3046ad"
+  },
+  "prior_workout_files_unchanged": 20,
+  "guards": {
+    "original_files_checked": 398,
+    "original_files_changed": [],
+    "original_status_matches": true,
+    "original_index_matches": true,
+    "original_head_and_branch_match": true,
+    "clone_baseline_changed": [
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "clone_index_matches_precheck": true,
+    "staged_paths": [],
+    "diff_check_exit_code": 0
+  },
+  "logs_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-postgres-runtime",
+  "log_sha256": {
+    "analyze.log": "37b1d4df48c9509dcf356c45ec0aa8d83ed413cf5adf577fc5a3c878affe1eca",
+    "format.log": "08dbd0baf40bace04d5fc0ea5bf7f0d90c7edadebbda378c1efa1e9417daf8bb",
+    "tests.log": "1da741643da26344d246279f8b026a3c2c9b411cff3816510842663d41910a21",
+    "web-build.log": "9ba34b3382d2d81f1b7c076ed1d8723f43db2cb874c087ef8e3c23644fc657c0"
+  },
+  "first_attempt": {
+    "status": "HARNESS_START_PIPE_TIMEOUT",
+    "cluster": "cluster-fe9da029c92447b4a9f15e965211cc57",
+    "fixed": "File subprocess logs avoid inherited Windows pipe EOF wait; uncertain-start cleanup added",
+    "manually_stopped": true,
+    "postmaster_pid_absent": true
+  },
+  "all_test_clusters_stopped": true,
+  "full_supabase_stack": false,
+  "real_jwt_verified": false,
+  "remote_access_this_slice": false,
+  "database_applied_to_dev": false,
+  "catalog_imported": false,
+  "rpc_implemented": false,
+  "independent_review": "NOT_RUN_PACKET_READY",
+  "native_verified": false,
+  "m2_runtime_acceptance": false,
+  "next_gate": "Separate backend review, migration reconciliation and concrete dev apply scope approval"
+}

@@ -1,0 +1,6 @@
+NOURA M3 D1v05 INPUT CANCEL — 08/12/2026
+Owner reported wrong key and explicitly requested new terminal.
+Local header diagnostic: NON_ASCII / MANAGEMENT. No provider diagnosis.
+Worker16248 exited74, owned console14040 absent. No execution claim/permit;0DEV/Auth/SQL/Storage/fixture/object.
+Input claim/grant and5input files retained immutable. No admin postflight because no backend dispatch.
+Manual replacement must use fresh IDs/version, same approved20request scope; no automatic retry.

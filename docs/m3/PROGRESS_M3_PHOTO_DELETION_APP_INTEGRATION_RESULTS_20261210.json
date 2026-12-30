@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-10",
+  "status": "BOUNDED_DUI_F1_FIX_PASS_CLOSED_GATE_PAGE_INTEGRATED",
+  "review_independence": "Non-author widget/test review; Codex authored underlying SDK/controller and integration. Not independent whole-M3.",
+  "verified_AG_fix_outputs": 4,
+  "verified_fix_readonly_pins_before_mount": 51,
+  "verified_AG_fix_logs": 6,
+  "unchanged_fix_combined_rerun_passed": 46,
+  "unchanged_Codex_DUI_F1_regressions_passed": 5,
+  "new_app_tests_passed": 3,
+  "final_checks": {
+    "format_files": 340,
+    "format_changed": 0,
+    "analyze_issues": 0,
+    "focused_passed": 49,
+    "full_passed": 1659,
+    "full_skipped": 25,
+    "full_failed": 0,
+    "final_format_analyze_focused_exits": [0, 0, 0],
+    "full_final_exit": 0,
+    "web_exit": 0,
+    "final_source_inputs_fixed": 580,
+    "final_commands_and_exits": "validation-final-exits.json",
+    "full_final_command_and_exit": "full-final-exit.json",
+    "web_command_and_exit": "validation-exits.json: web",
+    "web_app_sources_identical_across_test_only_cleanup": true,
+    "web_warning": "CupertinoIcons font and Wasm diagnostics retained; no native/visual acceptance"
+  },
+  "intermediate_results_preserved": {
+    "first_app": {
+      "passed": 1,
+      "failed": 2,
+      "cause": "Reused fixture calendar expired under default real clock; only NEW test injected fixture clock. No system clock/TTL change.",
+      "log": "app-first.log"
+    },
+    "first_analysis": {
+      "exit_code": 1,
+      "issues": 3,
+      "cause": "Unused import and two brace lints in NEW app test",
+      "log": "analyze.log"
+    },
+    "first_full": {
+      "passed": 1659,
+      "skipped": 25,
+      "exit_code": 0,
+      "log": "full.log",
+      "not_substituted_for_final_full": true
+    },
+    "full_rerun_after_test_only_style_cleanup": true
+  },
+  "old_inputs_total": 1347,
+  "old_inputs_unchanged": 1346,
+  "only_old_source_transition": "lib/features/progress/presentation/progress_page.dart",
+  "raw_Page_before_and_after_hashes": "source-transition.json",
+  "old_fix_readonly_pins_unchanged_after_Page_transition": 50,
+  "historical_Page_pin_transition": 1,
+  "AG_fix_outputs_unchanged": true,
+  "historical_pins_receipts_claims_changed": false,
+  "backend_Node296_or_PG53_or_APK_rerun": false,
+  "dashboard_URL": "http://127.0.0.1:8767/",
+  "dashboard_read_only": true,
+  "dashboard_open_in_Codex": "queued",
+  "gates_opened": false,
+  "new_DEV_Auth_SQL_Storage_fixture_object_device_calls": 0,
+  "M3": "PARTIAL",
+  "Android_accepted": false,
+  "target_10_Dec": "HIGH_RISK"
+}

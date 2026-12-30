@@ -1,0 +1,927 @@
+{
+  "CLI_check": {
+    "DEV_calls": 0,
+    "exit_code": 0,
+    "key_input": false,
+    "output": {
+      "DEV_calls": 0,
+      "Flutter_write_gate": false,
+      "key_input": false,
+      "status": "OFFLINE_INTEGRATION_ONLY_NO_LIVE_MODE"
+    }
+  },
+  "Flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "MCP_client_source_review": {
+    "DEV_executor_or_permission_proven": false,
+    "SQL_query_endpoint": "database/query",
+    "migration_endpoint": "database/migrations",
+    "provider_endpoints_called": false,
+    "source_hashes_bound_in_capsule": true,
+    "version": "0.21.0"
+  },
+  "current_task_operations": {
+    "Auth": 0,
+    "D1v06_retry_or_claim_reuse": 0,
+    "DEV_requests": 0,
+    "bucket_create": 0,
+    "fixtures_objects": 0,
+    "hosted_SQL_apply": 0,
+    "local_PG_cluster_or_DB_fixture": 0,
+    "real_key_input": 0,
+    "token_elevation": 0
+  },
+  "date": "2026-12-09",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-integration-offline-v01",
+  "intermediate_failure": {
+    "diagnostic": "Get-FileHash CommandNotFoundException",
+    "first_suite_errors": 1,
+    "first_suite_passed": 26,
+    "fix": "DotNet SHA256 and Windows system module path",
+    "old_logs_preserved": true,
+    "probe_phase": "SOURCE"
+  },
+  "kind": "NOURA_M3_D1_INTEGRATION_OFFLINE_V01_RESULTS",
+  "limits": [
+    "Offline author review, not independent/DEV/native Flutter/visual GUI acceptance",
+    "No real credential worker or live transport",
+    "No runtime freshness/authority handshake or live per-slot beforeACK durable receipt",
+    "Migration executor unproven; all mutations unconditionally blocked",
+    "Frozen D1v06 launcher unchanged; no consumed claim reuse",
+    "Offline manifest does not authorize start"
+  ],
+  "manifest_sha256": "4b2adde53886b01eb588634262647e0cec98bea4c1b8a1897026762b1cc737ae",
+  "native_Flutter_or_private_console_tested": false,
+  "preservation": {
+    "D1v06_historical_receipt_sha256": "2aa40979c8d720bc377b7c191ab261056d23126ad7d041da41401a92dbc18935",
+    "historical_source_files": 867,
+    "no_historical_repin_or_restore": true,
+    "original_runtime_files": 341,
+    "protected_external_files": 260
+  },
+  "review_independent": false,
+  "smoke_results": [
+    {
+      "assessment": {
+        "Flutter_write_gate": false,
+        "M3": "PARTIAL",
+        "all_postflight_observations_valid": true,
+        "automatic_retry": false,
+        "blocked_mutations": [
+          "APPLY_DENY"
+        ],
+        "capsule_sha256": "7069ce670e628640b878a912a7c77a83801df9c0bb94ee338489a8a162f69f8f",
+        "deployment_pass": false,
+        "kind": "NOURA_D1_INTEGRATION_OFFLINE_V01_ASSESSMENT",
+        "manifest_sha256": "4b2adde53886b01eb588634262647e0cec98bea4c1b8a1897026762b1cc737ae",
+        "manual_inventory_reviewed": true,
+        "mutation_permitted": false,
+        "observed": 14,
+        "postflight_slots_recorded": 6,
+        "real_key_input": false,
+        "reason": "BLOCKED_EXECUTION_ROLE_UNPROVEN_NO_LIVE_AUTHORITY",
+        "records": {
+          "AUDIT_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "66ecfaba07c3c69d242f0c467c4c7309c082d5a6b3290b145980b0ba3bee0715",
+            "raw_retained": false,
+            "request_sha256": "a12aa94832fcefba40b8ec0355430d5298055c91c319206225418d4f8fcacc69",
+            "slot": "AUDIT_POST",
+            "status": "OBSERVED",
+            "summary": {
+              "actual_DDL_tested": false,
+              "blockers": [
+                "NEW_REVIEWED_EXECUTION_BINDING_REQUIRED",
+                "EXECUTOR_DDL_UNPROVEN",
+                "OFFLINE_ONLY_NO_OWNER_START"
+              ],
+              "bucket_present": false,
+              "catalog_executor_name": "postgres",
+              "catalog_executor_sha256": "09409e35a228c37e3bd4ce7553cdf92b92eccdda0c2ea799fb38bbefd71a68ab",
+              "declaration_observed": true,
+              "declaration_status": "OBSERVED_EXECUTION_UNPROVEN",
+              "deployment_pass": false,
+              "executor_identity_source": "PG_CATALOG_NOT_SESSION",
+              "executor_permission_proven": false,
+              "failed_preconditions": [
+                "policy_owner_ok"
+              ],
+              "identity_normalized": false,
+              "invariant_sha256": "b12338a5e4c400040c569f0e7cd670999afe50e2967003543d2c2097a10ae19a",
+              "inventory": [
+                {
+                  "identity": "public.synthetic_safe()",
+                  "kind": "function",
+                  "sha256": "c1e45548b80d524ba4b1d7b1c6899b12cebc35a3c6a58a4ec40c8c6d90a786b4"
+                }
+              ],
+              "inventory_sha256": "9c3eae0027cd2496973fe08900219f1d7af4ab6f2226294f31d84f86a66cf226",
+              "kind": "READONLY_AUDIT_OBSERVATION_V01",
+              "media_enabled": false,
+              "mutation_permitted": false,
+              "observed_at": "2026-12-09T06:01:16.570641+00:00",
+              "observed_current_user": "supabase_read_only_user",
+              "observer": {
+                "current_user": "supabase_read_only_user",
+                "read_all_data_member": true,
+                "role": {
+                  "bypass": true,
+                  "inherit": true,
+                  "name": "supabase_read_only_user",
+                  "super": false
+                },
+                "session_user": "supabase_read_only_user",
+                "transaction_read_only": true
+              },
+              "preconditions": {
+                "client_role_graph_safe": true,
+                "policy_owner_ok": false,
+                "storage_rls": true
+              },
+              "stage": 0
+            }
+          },
+          "AUDIT_PRE": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "3728a2bbc889e75e17adbe65e8edf70383383ffbd01bb3d054ec767194886bf4",
+            "raw_retained": false,
+            "request_sha256": "62e8af9d02311a5541e1a70e44df5253d5738fbca7ff2dde4bcf24bf4e48afe0",
+            "slot": "AUDIT_PRE",
+            "status": "OBSERVED",
+            "summary": {
+              "actual_DDL_tested": false,
+              "blockers": [
+                "NEW_REVIEWED_EXECUTION_BINDING_REQUIRED",
+                "EXECUTOR_DDL_UNPROVEN",
+                "OFFLINE_ONLY_NO_OWNER_START"
+              ],
+              "bucket_present": false,
+              "catalog_executor_name": "postgres",
+              "catalog_executor_sha256": "09409e35a228c37e3bd4ce7553cdf92b92eccdda0c2ea799fb38bbefd71a68ab",
+              "declaration_observed": true,
+              "declaration_status": "OBSERVED_EXECUTION_UNPROVEN",
+              "deployment_pass": false,
+              "executor_identity_source": "PG_CATALOG_NOT_SESSION",
+              "executor_permission_proven": false,
+              "failed_preconditions": [
+                "policy_owner_ok"
+              ],
+              "identity_normalized": false,
+              "invariant_sha256": "b12338a5e4c400040c569f0e7cd670999afe50e2967003543d2c2097a10ae19a",
+              "inventory": [
+                {
+                  "identity": "public.synthetic_safe()",
+                  "kind": "function",
+                  "sha256": "c1e45548b80d524ba4b1d7b1c6899b12cebc35a3c6a58a4ec40c8c6d90a786b4"
+                }
+              ],
+              "inventory_sha256": "9c3eae0027cd2496973fe08900219f1d7af4ab6f2226294f31d84f86a66cf226",
+              "kind": "READONLY_AUDIT_OBSERVATION_V01",
+              "media_enabled": false,
+              "mutation_permitted": false,
+              "observed_at": "2026-12-09T06:01:16.558133+00:00",
+              "observed_current_user": "supabase_read_only_user",
+              "observer": {
+                "current_user": "supabase_read_only_user",
+                "read_all_data_member": true,
+                "role": {
+                  "bypass": true,
+                  "inherit": true,
+                  "name": "supabase_read_only_user",
+                  "super": false
+                },
+                "session_user": "supabase_read_only_user",
+                "transaction_read_only": true
+              },
+              "preconditions": {
+                "client_role_graph_safe": true,
+                "policy_owner_ok": false,
+                "storage_rls": true
+              },
+              "stage": 0
+            }
+          },
+          "AUDIT_READY": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "cde67fab11d99d19346a8d59d5a402887a2836521e51018cb614b742f685c2a6",
+            "raw_retained": false,
+            "request_sha256": "4efc8511cce57e5eb792f8f7c6b30e762684defc4eb482c30903fbd13aa0406f",
+            "slot": "AUDIT_READY",
+            "status": "OBSERVED",
+            "summary": {
+              "actual_DDL_tested": false,
+              "blockers": [
+                "NEW_REVIEWED_EXECUTION_BINDING_REQUIRED",
+                "EXECUTOR_DDL_UNPROVEN",
+                "OFFLINE_ONLY_NO_OWNER_START"
+              ],
+              "bucket_present": false,
+              "catalog_executor_name": "postgres",
+              "catalog_executor_sha256": "09409e35a228c37e3bd4ce7553cdf92b92eccdda0c2ea799fb38bbefd71a68ab",
+              "declaration_observed": true,
+              "declaration_status": "OBSERVED_EXECUTION_UNPROVEN",
+              "deployment_pass": false,
+              "executor_identity_source": "PG_CATALOG_NOT_SESSION",
+              "executor_permission_proven": false,
+              "failed_preconditions": [
+                "policy_owner_ok"
+              ],
+              "identity_normalized": false,
+              "invariant_sha256": "b12338a5e4c400040c569f0e7cd670999afe50e2967003543d2c2097a10ae19a",
+              "inventory": [
+                {
+                  "identity": "public.synthetic_safe()",
+                  "kind": "function",
+                  "sha256": "c1e45548b80d524ba4b1d7b1c6899b12cebc35a3c6a58a4ec40c8c6d90a786b4"
+                }
+              ],
+              "inventory_sha256": "9c3eae0027cd2496973fe08900219f1d7af4ab6f2226294f31d84f86a66cf226",
+              "kind": "READONLY_AUDIT_OBSERVATION_V01",
+              "media_enabled": false,
+              "mutation_permitted": false,
+              "observed_at": "2026-12-09T06:01:16.569252+00:00",
+              "observed_current_user": "supabase_read_only_user",
+              "observer": {
+                "current_user": "supabase_read_only_user",
+                "read_all_data_member": true,
+                "role": {
+                  "bypass": true,
+                  "inherit": true,
+                  "name": "supabase_read_only_user",
+                  "super": false
+                },
+                "session_user": "supabase_read_only_user",
+                "transaction_read_only": true
+              },
+              "preconditions": {
+                "client_role_graph_safe": true,
+                "policy_owner_ok": false,
+                "storage_rls": true
+              },
+              "stage": 0
+            }
+          },
+          "BUCKET_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "6a9f44b87501eca919e4a38af1128bce93fe2f7404a483febc824bad8ae354ca",
+            "raw_retained": false,
+            "request_sha256": "abe86314717fe3d45cedc73a33ddfa0a12200c6955327fa72307f2ef333a3710",
+            "slot": "BUCKET_POST",
+            "status": "OBSERVED",
+            "summary": {
+              "bucket": {
+                "allowed_mime_types": [
+                  "image/jpeg"
+                ],
+                "file_size_limit": 5242880,
+                "id": "progress-private",
+                "name": "progress-private",
+                "public": false,
+                "versioning_status": "DISABLED"
+              },
+              "status": 200
+            }
+          },
+          "BUCKET_PRE": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "dbcdfffc5a729fbfc3afeecbb882bc1c659a1586d740e811f121128c162a5cb4",
+            "raw_retained": false,
+            "request_sha256": "f3c7c6fe8cbfb076155930356960de4ca760d0838aabaa983bbf3b36216b4c38",
+            "slot": "BUCKET_PRE",
+            "status": "OBSERVED",
+            "summary": {
+              "bucket": null,
+              "status": 404
+            }
+          },
+          "NAMESPACE_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "50624e5d1bf931cfcc4d84232e4dbe032e55deedc5d49ccb2ee14b2925c2c535",
+            "raw_retained": false,
+            "request_sha256": "bdde40c0a4fe12efc7ff3f76b0b66a59cb8109ff7507b1196b325ea654d14a07",
+            "slot": "NAMESPACE_POST",
+            "status": "OBSERVED",
+            "summary": {
+              "deployment_pass": false,
+              "identity_normalized": false,
+              "kind": "READONLY_NAMESPACE_OBSERVATION_V01",
+              "mutation_permitted": false,
+              "namespace_sha256": "a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221",
+              "observed_at": "2026-12-09T06:01:16.572313+00:00",
+              "observer": {
+                "current_user": "supabase_read_only_user",
+                "read_all_data_member": true,
+                "role": {
+                  "bypass": true,
+                  "inherit": true,
+                  "name": "supabase_read_only_user",
+                  "super": false
+                },
+                "session_user": "supabase_read_only_user",
+                "transaction_read_only": true
+              },
+              "rows": 34,
+              "stage": 0
+            }
+          },
+          "NAMESPACE_PRE": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "d660f88c5c717b13e1e1d4cf0268a884c495e493da8303e65c1fcdc75f9387fc",
+            "raw_retained": false,
+            "request_sha256": "bbe51a63afd89c2ec1ce2cfb435239590808490a4ff20590fe772cd81164e35d",
+            "slot": "NAMESPACE_PRE",
+            "status": "OBSERVED",
+            "summary": {
+              "deployment_pass": false,
+              "identity_normalized": false,
+              "kind": "READONLY_NAMESPACE_OBSERVATION_V01",
+              "mutation_permitted": false,
+              "namespace_sha256": "a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221",
+              "observed_at": "2026-12-09T06:01:16.518671+00:00",
+              "observer": {
+                "current_user": "supabase_read_only_user",
+                "read_all_data_member": true,
+                "role": {
+                  "bypass": true,
+                  "inherit": true,
+                  "name": "supabase_read_only_user",
+                  "super": false
+                },
+                "session_user": "supabase_read_only_user",
+                "transaction_read_only": true
+              },
+              "rows": 34,
+              "stage": 0
+            }
+          },
+          "NAMESPACE_READY": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "e2ccc7d34f951978a035315060ca99b8e8ee186c90218a4f621dcf26c10bcced",
+            "raw_retained": false,
+            "request_sha256": "439c96c263400f7adc34230aa8a9c4fc4d306ef6c16803e54ace2c50787d5d4b",
+            "slot": "NAMESPACE_READY",
+            "status": "OBSERVED",
+            "summary": {
+              "deployment_pass": false,
+              "identity_normalized": false,
+              "kind": "READONLY_NAMESPACE_OBSERVATION_V01",
+              "mutation_permitted": false,
+              "namespace_sha256": "a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221",
+              "observed_at": "2026-12-09T06:01:16.562363+00:00",
+              "observer": {
+                "current_user": "supabase_read_only_user",
+                "read_all_data_member": true,
+                "role": {
+                  "bypass": true,
+                  "inherit": true,
+                  "name": "supabase_read_only_user",
+                  "super": false
+                },
+                "session_user": "supabase_read_only_user",
+                "transaction_read_only": true
+              },
+              "rows": 34,
+              "stage": 0
+            }
+          },
+          "PROJECT_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "5cd0db7bca68efae1d688bfe7279b76098c1f9dadd969f9dd6e27a262304a6e3",
+            "raw_retained": false,
+            "request_sha256": "73e3db58f5164f56bc4b82ca7052ce8d174a527dd983f0fad698cd23e76df912",
+            "slot": "PROJECT_POST",
+            "status": "OBSERVED",
+            "summary": {
+              "id": "wuhxwgbhioooibquvbrt",
+              "name": "noura-dev",
+              "region": "ap-southeast-1",
+              "status": "ACTIVE_HEALTHY"
+            }
+          },
+          "PROJECT_PRE": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "5cd0db7bca68efae1d688bfe7279b76098c1f9dadd969f9dd6e27a262304a6e3",
+            "raw_retained": false,
+            "request_sha256": "aa5b508b95817a579a522810b4e100fc49722c8688c4b98995fb342472008d6a",
+            "slot": "PROJECT_PRE",
+            "status": "OBSERVED",
+            "summary": {
+              "id": "wuhxwgbhioooibquvbrt",
+              "name": "noura-dev",
+              "region": "ap-southeast-1",
+              "status": "ACTIVE_HEALTHY"
+            }
+          },
+          "REST_CONFIG_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "69bb9dd32fcb5b6546e3fef674b17408072ad9b51a8b895875076b4fe917aaf5",
+            "raw_retained": false,
+            "request_sha256": "5e9d86738bde7017fe5cbacb83b9e274148116b476db1c2151548d220e16afe6",
+            "slot": "REST_CONFIG_POST",
+            "status": "OBSERVED",
+            "summary": {
+              "config_sha256": "15d60bd7a9a211a5150136970565b1fe15e2845eb2c12100324fbeddacd861fe",
+              "extra_search_path": [
+                "public",
+                "extensions"
+              ],
+              "schemas": [
+                "public",
+                "noura_progress_api"
+              ],
+              "status": 200
+            }
+          },
+          "REST_CONFIG_PRE": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "c2ce2557c117f7267b91fc8d44613618d1452cad8b771a1de61f292b2a816fcb",
+            "raw_retained": false,
+            "request_sha256": "d2598e4adcbbf71dfe549faa63988dccf0b31647cf380cc93fef1b3365fa8fa4",
+            "slot": "REST_CONFIG_PRE",
+            "status": "OBSERVED",
+            "summary": {
+              "config_sha256": "15d60bd7a9a211a5150136970565b1fe15e2845eb2c12100324fbeddacd861fe",
+              "extra_search_path": [
+                "public",
+                "extensions"
+              ],
+              "schemas": [
+                "public",
+                "noura_progress_api"
+              ],
+              "status": 200
+            }
+          },
+          "STORAGE_CONFIG_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "5d6a3ed609a1e4c750f5465a78270308941dcab965e3a3edda1812f4a112fa2b",
+            "raw_retained": false,
+            "request_sha256": "4ecd27d21a4cad456d4608026d01db1e986c3b54624c11d39a0e00a698346939",
+            "slot": "STORAGE_CONFIG_POST",
+            "status": "OBSERVED",
+            "summary": {
+              "config_sha256": "5239397fc39b019713522697bcce12f354953fe331da5f45d78e63046155f86f",
+              "file_size_limit": 10485760,
+              "migration_version": "synthetic-current",
+              "object_versioning": true,
+              "status": 200
+            }
+          },
+          "STORAGE_CONFIG_PRE": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "78546b60c64402de7a0f1020fe8c8f064c05cfc1a0a459fd5aaa7c9fa0481f0f",
+            "raw_retained": false,
+            "request_sha256": "86e83f1da56b138007e60c386e66538f11c4db26415b206db3f249e8c748a1b4",
+            "slot": "STORAGE_CONFIG_PRE",
+            "status": "OBSERVED",
+            "summary": {
+              "config_sha256": "5239397fc39b019713522697bcce12f354953fe331da5f45d78e63046155f86f",
+              "file_size_limit": 10485760,
+              "migration_version": "synthetic-current",
+              "object_versioning": true,
+              "status": 200
+            }
+          }
+        },
+        "remote_requests": 0,
+        "request_pending": false,
+        "reserved": 14,
+        "resume_or_live_authority": false,
+        "run": "SYNTHETIC-readonly-ready-write-blocked",
+        "status": "OFFLINE_POSTFLIGHT_COMPLETE_NO_DEPLOYMENT",
+        "unrequested_slots": [
+          "APPLY_DENY",
+          "AUDIT_DENY",
+          "APPLY_RPC",
+          "AUDIT_RPC",
+          "BUCKET_CREATE",
+          "BUCKET_VERIFY"
+        ]
+      },
+      "case": "readonly-ready-write-blocked",
+      "sealed_file": "C:\\Users\\NARUMI~1\\AppData\\Local\\Temp\\noura-d1-integrated-SYNTHETIC-jt81jafc\\offline-session-result.json",
+      "sealed_sha256": "b5fc6de5a2e065f1464976847a1e6754f50f31f905af0624789ca3506e3ebcd2"
+    },
+    {
+      "assessment": {
+        "Flutter_write_gate": false,
+        "M3": "PARTIAL",
+        "all_postflight_observations_valid": false,
+        "automatic_retry": false,
+        "blocked_mutations": [],
+        "capsule_sha256": "7069ce670e628640b878a912a7c77a83801df9c0bb94ee338489a8a162f69f8f",
+        "deployment_pass": false,
+        "kind": "NOURA_D1_INTEGRATION_OFFLINE_V01_ASSESSMENT",
+        "manifest_sha256": "4b2adde53886b01eb588634262647e0cec98bea4c1b8a1897026762b1cc737ae",
+        "manual_inventory_reviewed": false,
+        "mutation_permitted": false,
+        "observed": 8,
+        "postflight_slots_recorded": 6,
+        "real_key_input": false,
+        "reason": "NORMAL_OBSERVATION_FAILED",
+        "records": {
+          "AUDIT_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "a7f5f5fc16e04c281492f248a96ec89c1bf028bacf2d9880ff398dd32f2f8547",
+            "raw_retained": false,
+            "request_sha256": "a12aa94832fcefba40b8ec0355430d5298055c91c319206225418d4f8fcacc69",
+            "slot": "AUDIT_POST",
+            "status": "OBSERVED_NO_PRE_BASELINE",
+            "summary": {
+              "actual_DDL_tested": false,
+              "blockers": [
+                "NEW_REVIEWED_EXECUTION_BINDING_REQUIRED",
+                "EXECUTOR_DDL_UNPROVEN",
+                "OFFLINE_ONLY_NO_OWNER_START"
+              ],
+              "bucket_present": false,
+              "catalog_executor_name": "postgres",
+              "catalog_executor_sha256": "09409e35a228c37e3bd4ce7553cdf92b92eccdda0c2ea799fb38bbefd71a68ab",
+              "declaration_observed": true,
+              "declaration_status": "OBSERVED_EXECUTION_UNPROVEN",
+              "deployment_pass": false,
+              "executor_identity_source": "PG_CATALOG_NOT_SESSION",
+              "executor_permission_proven": false,
+              "failed_preconditions": [
+                "policy_owner_ok"
+              ],
+              "identity_normalized": false,
+              "invariant_sha256": "b12338a5e4c400040c569f0e7cd670999afe50e2967003543d2c2097a10ae19a",
+              "inventory": [
+                {
+                  "identity": "public.synthetic_safe()",
+                  "kind": "function",
+                  "sha256": "c1e45548b80d524ba4b1d7b1c6899b12cebc35a3c6a58a4ec40c8c6d90a786b4"
+                }
+              ],
+              "inventory_sha256": "9c3eae0027cd2496973fe08900219f1d7af4ab6f2226294f31d84f86a66cf226",
+              "kind": "READONLY_AUDIT_OBSERVATION_V01",
+              "media_enabled": false,
+              "mutation_permitted": false,
+              "observed_at": "2026-12-09T06:01:17.197410+00:00",
+              "observed_current_user": "supabase_read_only_user",
+              "observer": {
+                "current_user": "supabase_read_only_user",
+                "read_all_data_member": true,
+                "role": {
+                  "bypass": true,
+                  "inherit": true,
+                  "name": "supabase_read_only_user",
+                  "super": false
+                },
+                "session_user": "supabase_read_only_user",
+                "transaction_read_only": true
+              },
+              "preconditions": {
+                "client_role_graph_safe": true,
+                "policy_owner_ok": false,
+                "storage_rls": true
+              },
+              "stage": 0
+            }
+          },
+          "BUCKET_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "91c00c02b310ad85c67efeff980975a4bab821123ce6ac7fca354b13c0090f4b",
+            "raw_retained": false,
+            "request_sha256": "abe86314717fe3d45cedc73a33ddfa0a12200c6955327fa72307f2ef333a3710",
+            "slot": "BUCKET_POST",
+            "status": "OBSERVED_HTTP_REJECTED",
+            "summary": {
+              "diagnostic_code": "HTTP_STATUS_UNEXPECTED",
+              "response_received": true,
+              "status": 400
+            }
+          },
+          "NAMESPACE_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "a68ec4cbfde1ecb334eef7801a9c9a4f8c98b851ee30591604c38383701cc391",
+            "raw_retained": false,
+            "request_sha256": "bdde40c0a4fe12efc7ff3f76b0b66a59cb8109ff7507b1196b325ea654d14a07",
+            "slot": "NAMESPACE_POST",
+            "status": "OBSERVED_NO_PRE_BASELINE",
+            "summary": {
+              "deployment_pass": false,
+              "identity_normalized": false,
+              "kind": "READONLY_NAMESPACE_OBSERVATION_V01",
+              "mutation_permitted": false,
+              "namespace_sha256": "a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221",
+              "observed_at": "2026-12-09T06:01:17.199154+00:00",
+              "observer": {
+                "current_user": "supabase_read_only_user",
+                "read_all_data_member": true,
+                "role": {
+                  "bypass": true,
+                  "inherit": true,
+                  "name": "supabase_read_only_user",
+                  "super": false
+                },
+                "session_user": "supabase_read_only_user",
+                "transaction_read_only": true
+              },
+              "rows": 34,
+              "stage": 0
+            }
+          },
+          "NAMESPACE_PRE": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": null,
+            "raw_retained": false,
+            "request_sha256": "bbe51a63afd89c2ec1ce2cfb435239590808490a4ff20590fe772cd81164e35d",
+            "slot": "NAMESPACE_PRE",
+            "status": "REJECTED_SQL_PERMISSION_DENIED",
+            "summary": {
+              "code": "SQL_PERMISSION_DENIED"
+            }
+          },
+          "PROJECT_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "5cd0db7bca68efae1d688bfe7279b76098c1f9dadd969f9dd6e27a262304a6e3",
+            "raw_retained": false,
+            "request_sha256": "73e3db58f5164f56bc4b82ca7052ce8d174a527dd983f0fad698cd23e76df912",
+            "slot": "PROJECT_POST",
+            "status": "OBSERVED",
+            "summary": {
+              "id": "wuhxwgbhioooibquvbrt",
+              "name": "noura-dev",
+              "region": "ap-southeast-1",
+              "status": "ACTIVE_HEALTHY"
+            }
+          },
+          "PROJECT_PRE": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "5cd0db7bca68efae1d688bfe7279b76098c1f9dadd969f9dd6e27a262304a6e3",
+            "raw_retained": false,
+            "request_sha256": "aa5b508b95817a579a522810b4e100fc49722c8688c4b98995fb342472008d6a",
+            "slot": "PROJECT_PRE",
+            "status": "OBSERVED",
+            "summary": {
+              "id": "wuhxwgbhioooibquvbrt",
+              "name": "noura-dev",
+              "region": "ap-southeast-1",
+              "status": "ACTIVE_HEALTHY"
+            }
+          },
+          "REST_CONFIG_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "69bb9dd32fcb5b6546e3fef674b17408072ad9b51a8b895875076b4fe917aaf5",
+            "raw_retained": false,
+            "request_sha256": "5e9d86738bde7017fe5cbacb83b9e274148116b476db1c2151548d220e16afe6",
+            "slot": "REST_CONFIG_POST",
+            "status": "OBSERVED_NO_PRE_BASELINE",
+            "summary": {
+              "config_sha256": "15d60bd7a9a211a5150136970565b1fe15e2845eb2c12100324fbeddacd861fe",
+              "extra_search_path": [
+                "public",
+                "extensions"
+              ],
+              "schemas": [
+                "public",
+                "noura_progress_api"
+              ],
+              "status": 200
+            }
+          },
+          "STORAGE_CONFIG_POST": {
+            "deployment_pass": false,
+            "mutation_permitted": false,
+            "observation_sha256": "5d6a3ed609a1e4c750f5465a78270308941dcab965e3a3edda1812f4a112fa2b",
+            "raw_retained": false,
+            "request_sha256": "4ecd27d21a4cad456d4608026d01db1e986c3b54624c11d39a0e00a698346939",
+            "slot": "STORAGE_CONFIG_POST",
+            "status": "OBSERVED_NO_PRE_BASELINE",
+            "summary": {
+              "config_sha256": "5239397fc39b019713522697bcce12f354953fe331da5f45d78e63046155f86f",
+              "file_size_limit": 10485760,
+              "migration_version": "synthetic-current",
+              "object_versioning": true,
+              "status": 200
+            }
+          }
+        },
+        "remote_requests": 0,
+        "request_pending": false,
+        "reserved": 8,
+        "resume_or_live_authority": false,
+        "run": "SYNTHETIC-namespace-stop-post-only",
+        "status": "OFFLINE_POSTFLIGHT_COMPLETE_NO_DEPLOYMENT",
+        "unrequested_slots": [
+          "AUDIT_PRE",
+          "REST_CONFIG_PRE",
+          "STORAGE_CONFIG_PRE",
+          "BUCKET_PRE",
+          "NAMESPACE_READY",
+          "AUDIT_READY",
+          "APPLY_DENY",
+          "AUDIT_DENY",
+          "APPLY_RPC",
+          "AUDIT_RPC",
+          "BUCKET_CREATE",
+          "BUCKET_VERIFY"
+        ]
+      },
+      "case": "namespace-stop-post-only",
+      "sealed_file": "C:\\Users\\NARUMI~1\\AppData\\Local\\Temp\\noura-d1-integrated-SYNTHETIC-t9cvf35a\\offline-session-result.json",
+      "sealed_sha256": "53e64b9c0f7ccfdd1d5606785e759436d8670d1f416de0a28e6b50c7cd8e55b1"
+    }
+  ],
+  "source_capsule_sha256": "7069ce670e628640b878a912a7c77a83801df9c0bb94ee338489a8a162f69f8f",
+  "status": "PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS",
+  "successful_Windows_probes": [
+    {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-integration-offline-v01\\windows-probe-explicit-aaa3a8a115e44d419acdcaa4c61646d2.json",
+      "result": {
+        "DEV_calls": 0,
+        "child": {
+          "ProgramData": "C:\\ProgramData",
+          "SystemDrive": "C:",
+          "SystemRoot": "C:\\WINDOWS",
+          "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "expanded_cache_path": "C:/ProgramData/Microsoft/Windows/Caches",
+          "input_read": false,
+          "intent_sha256": "69b417044b2323a392305f01fe37a07b3024f2868495ca808156c642d1a4923f",
+          "pid": 15220,
+          "start_ticks": "639323927123618577"
+        },
+        "key_input": false,
+        "kind": "NOURA_SYNTHETIC_ENVIRONMENT_RESULT_V01",
+        "nonce": "5267192275b24569815b9d7d1bddf417",
+        "outer": {
+          "ProgramData": "C:\\ProgramData",
+          "SystemDrive": "C:",
+          "SystemRoot": "C:\\WINDOWS",
+          "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "expanded_cache_path": "C:/ProgramData/Microsoft/Windows/Caches",
+          "input_read": false,
+          "intent_sha256": "69b417044b2323a392305f01fe37a07b3024f2868495ca808156c642d1a4923f",
+          "pid": 29960,
+          "start_ticks": "639323927118655503"
+        },
+        "owned_child_exit": 0
+      },
+      "sha256": "d17bebdb5c7c102091fc09da5977cc1139325f1f974eb39d80e8d5a3d649971c"
+    },
+    {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-integration-offline-v01\\windows-probe-derived-307c31132b0b49e8aabb8041c4097a06.json",
+      "result": {
+        "DEV_calls": 0,
+        "child": {
+          "ProgramData": "C:\\ProgramData",
+          "SystemDrive": "C:",
+          "SystemRoot": "C:\\WINDOWS",
+          "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "expanded_cache_path": "C:/ProgramData/Microsoft/Windows/Caches",
+          "input_read": false,
+          "intent_sha256": "388480163147c864c2cbe1d56dc5a3684a38442478a894d4f0a85e60b040495d",
+          "pid": 5656,
+          "start_ticks": "639323927133078682"
+        },
+        "key_input": false,
+        "kind": "NOURA_SYNTHETIC_ENVIRONMENT_RESULT_V01",
+        "nonce": "d050926a24014030ab164333af4d2074",
+        "outer": {
+          "ProgramData": "C:\\ProgramData",
+          "SystemDrive": "C:",
+          "SystemRoot": "C:\\WINDOWS",
+          "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "expanded_cache_path": "C:/ProgramData/Microsoft/Windows/Caches",
+          "input_read": false,
+          "intent_sha256": "388480163147c864c2cbe1d56dc5a3684a38442478a894d4f0a85e60b040495d",
+          "pid": 31528,
+          "start_ticks": "639323927128894663"
+        },
+        "owned_child_exit": 0
+      },
+      "sha256": "360bcac9386fac9ac7dc15e5972cc23d0605d7925a78bdee1025d01621847c91"
+    }
+  ],
+  "tests": {
+    "Flutter": {
+      "Web_build": "PASS",
+      "analyze_issues": 0,
+      "commands": [
+        {
+          "command": [
+            "C:/flutter/bin/dart.bat",
+            "--suppress-analytics",
+            "format",
+            "--output=none",
+            "--set-exit-if-changed",
+            "."
+          ],
+          "exit_code": 0,
+          "name": "format"
+        },
+        {
+          "command": [
+            "C:/flutter/bin/flutter.bat",
+            "--suppress-analytics",
+            "--no-version-check",
+            "analyze",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "name": "analyze"
+        },
+        {
+          "command": [
+            "C:/flutter/bin/flutter.bat",
+            "--suppress-analytics",
+            "--no-version-check",
+            "test",
+            "--no-pub",
+            "--reporter",
+            "expanded"
+          ],
+          "exit_code": 0,
+          "name": "test"
+        },
+        {
+          "command": [
+            "C:/flutter/bin/flutter.bat",
+            "--suppress-analytics",
+            "--no-version-check",
+            "build",
+            "web",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "name": "web"
+        }
+      ],
+      "format_changed": 0,
+      "format_files": 290,
+      "passed": 1405,
+      "skipped": 25
+    },
+    "frozen_D1v06": {
+      "failed": 0,
+      "passed": 51
+    },
+    "frozen_readonly_units": {
+      "PG_test_not_rerun_in_frozen_evidence": true,
+      "failed": 0,
+      "passed": 28
+    },
+    "new": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_d1_integration_offline_v01",
+        "test_d1_launcher_environment_offline_v01"
+      ],
+      "cwd": "tools/progress_runtime",
+      "environment_Windows": 9,
+      "failed": 0,
+      "integration": 18,
+      "passed": 27,
+      "skipped": 0
+    },
+    "regression_commands": [
+      {
+        "exit_code": 0,
+        "label": "readonly-regression",
+        "modules": [
+          "test_d1_readonly_preflight_offline_v01",
+          "test_d1_readonly_recorder_offline_v01"
+        ]
+      },
+      {
+        "exit_code": 0,
+        "label": "v06-regression",
+        "modules": [
+          "test_d1_v06_operating_adapter",
+          "test_d1_v06_launcher",
+          "test_d1_v06_controller"
+        ]
+      }
+    ]
+  },
+  "timezone": "Asia/Saigon",
+  "warnings": [
+    "Existing Web CupertinoIcons font warning"
+  ]
+}

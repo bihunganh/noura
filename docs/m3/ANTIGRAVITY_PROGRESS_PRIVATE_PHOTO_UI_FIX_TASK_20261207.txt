@@ -1,0 +1,73 @@
+NOURA M3 — PRIVATE PHOTO UI FIX F1/P2 — 2026-12-07
+MANUAL_USER_RELAY_ONLY / DO NOT INTEGRATE BEFORE RE-REVIEW.
+
+Workspace:C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch:feat/m3-completion-20261207
+HEAD:baa327057527ba9c3648e0a270e02e3f05b132f7
+Original C:/dev checkout and consumed runtime artifacts are NOT this task target.
+Preserve caller-owned dirty changes; no stage/commit/push/reset/clean/stash/checkout.
+
+Before edits
+Read CODEX_PROGRESS_PRIVATE_PHOTO_UI_REVIEW_20261207.txt, original task/API,
+read-only progress_private_photo_panel_review_test.dart and new FIX_SOURCE_PINS.
+Verify repo/branch/HEAD, all readonly hashes and both editable-before hashes.
+Stop/report drift; do not rebase pins or change expected assertions.
+
+Finding F1/P2
+Open first photo DropdownButton popup while session A is idle. Rebind the SAME
+controller to B or same-owner new scope with replacement snapshot, OR replace
+the controller instance. Underlying fields reset but old DropdownRoute remains
+visible with the OLD session's photo dates/IDs. Callback binding checks prevent
+old dispatch, but do not remove the stale metadata overlay. Codex independently
+reproduced all3 cases; unrelated app dialog control passes. Gateway read count0.
+This is a private metadata display leak/stale session route, not demonstrated
+cross-account image-byte access or backend authorization failure.
+
+Required behavior
+Retire ONLY this panel's old dropdown route/State when controller instance or
+opaque bindingIdentity changes (also same-owner, new snapshot/identical metadata).
+Both first and second selectors must obey this rule. Keep existing callback
+identity guards, provider eviction and caller ownership. Do not close another
+app dialog, current-session dropdown, shell route or an unrelated Navigator entry.
+An ordinary parent rebuild with unchanged controller/binding must preserve an
+open current menu and usable selection; no UniqueKey regeneration on every build.
+A minimal keyed subtree tied to binding/controller that disposes the OWNED old
+DropdownButton State may suffice. Implementation is yours; public-API behavior
+and regressions are authority. Do not blindly Navigator.pop/popUntil globally.
+Do not change media labels/ID formatting, business/data API or reference fixtures
+in this fix. No auto-load, fake production gateway, new busy ownership or retries.
+
+EXACT editable allowlist:4 files
+MODIFY only:
+1.lib/features/progress/presentation/widgets/progress_private_photo_panel.dart
+2.test/features/progress/progress_private_photo_panel_test.dart
+CREATE only:
+3.docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_FIX_REPORT_20261207.txt
+4.docs/m3/ANTIGRAVITY_PROGRESS_PRIVATE_PHOTO_UI_FIX_REPORT_20261207.receipt.json
+Old report/receipt/task/API/decision/pins and Codex regression remain READ-ONLY.
+No domain/application/data/fixtures/routes/providers/shell/shared/theme/dependency/
+SQL/Android/operator/project status document changes. No Auth/DEV/Storage/device.
+
+Testing
+Keep all11 original widget tests. Add regressions for SECOND selector popup at
+least A->B, same-owner new binding and controller replacement. Cover unchanged
+binding ordinary rebuild with menu open and subsequent valid selection. Keep
+unrelated app dialogs intact. Existing FOUR Codex review tests must pass unchanged
+(3 stale-overlay regressions +1 unrelated-dialog control). No sleep/backend/user
+photos/credentials; use synthetic fixtures/Completer only. Dispose test controllers
+after unmount in finally. No SDK clock/TTL/gate changes.
+
+Final commands
+Format only2 editable Dart files, then format check0changed; flutter analyze
+--no-pub; flutter test --no-pub --reporter expanded --concurrency1
+test/features/progress; git diff --check. Use --suppress-analytics and
+--no-version-check; no pub update/tool installation. Progress total must include
+all original317 tests +4 Codex tests +your new tests,0failed/0skipped.
+
+Report/receipt
+Exact branch/HEAD, pre61readonly/2editable hash checks; after61readonly hashes
+unchanged; exactly4output paths/new SHA256, commands/exitcodes/test counts/logs,
+intermediate failures and limits. Preserve original report/receipt as historical.
+Receipt outputs_sha256 excludes itself; deliver its own hash separately in chat.
+No visual/native/server cache/TTL/Auth/Storage normalization or M3/AC acceptance
+claim. Codex will verify, re-review and separately integrate after F1 closes.

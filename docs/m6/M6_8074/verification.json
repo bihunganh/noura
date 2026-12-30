@@ -1,0 +1,16 @@
+{
+  "fromVersion": 8073,
+  "toVersion": 8074,
+  "photoMatches": 100,
+  "catalogMatches": true,
+  "sha256": {
+    "build/m6-8073/NOURA-M6-8073-PROFILE-DEV.apk": "e0208088ed0162661052f8989c2319877fefa35b9c170be4190db84091bd5b0c",
+    "build/m6-8074/NOURA-M6-8074-PROFILE-DEV.apk": "476231f6ead87acef9bf762d6574d7f40f805177638034d0046016c60fc5ba85",
+    "lib/features/nutrition_diary/presentation/nutrition_add_screen.dart": "87bcdef991ce13c53ed014586432f21a379615141a923fb8d2d46e75fbf1bcb9",
+    "lib/features/food_logging/presentation/barcode_lookup.dart": "5326371a819a4ed137c42ad4a179a352fcd8fa4832967fd84dcab2fa1f1950f9",
+    "test/features/nutrition_diary/nutrition_add_screen_test.dart": "b4cf4faa9a75a886aca8ce9529d29f86bae3062b481251783cf603147cda615f",
+    "test/features/food_logging/m6_private_food_test.dart": "e23540894bcd7cfe10b03a9fc260b3b6bbb00a40b2eeae705b2ad5b4f32040b3",
+    "android/app/build.gradle.kts": "0c23ef942b3b452bd96ff4105849e61469fc63236875ec546df8667928756c2f",
+    "tool/build_m6_dev.py": "2710722b554f1b15939afc24e14f68925d6b79b5b7609586cc50c61ad9b9efba"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "status": "PARTIAL_C3_UPLOAD_READY_PRIVATE_READ_FAIL",
+  "apk_sha256": "6642df5ac0cfc87f3116f1499a0c243d2dd2f70c8c21362b44264b1348b267af",
+  "api_exposure": {
+    "project": "noura-dev",
+    "added_schema": "noura_progress_api",
+    "before_count": 2,
+    "after_count": 3,
+    "dashboard_save_success": true,
+    "anon_executable_functions": 0,
+    "authenticated_executable_functions": 5
+  },
+  "old_pending": {
+    "photo_id": "b866caa7-97a3-4182-814c-1a49e81cf425",
+    "absence_verified": true,
+    "operator_recovery": "Backed up metadata DB; stopped app; retired only exact synthetic pending row after photo/SDK-intent/object counts all zero; verified replacement hash; reopened same C3",
+    "automatic_recovery_pass": false
+  },
+  "new_photo": {
+    "id": "9da4e77a-1835-4447-87a5-349de7b9de23",
+    "day": "2026-11-29",
+    "state": "ready",
+    "version": 3,
+    "bytes": 5106,
+    "width": 256,
+    "height": 320,
+    "sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c",
+    "storage_object_count": 1,
+    "pending_retained": true
+  },
+  "failure": {
+    "operation": "readback during reconcile",
+    "status": 400,
+    "message": "Object not found",
+    "sdk_route": "/storage/v1/object/progress-private/{owner}/{photo}.jpg",
+    "required_route": "/storage/v1/object/authenticated/progress-private/{owner}/{photo}.jpg"
+  },
+  "remaining": {
+    "second_photo": "NOT_RUN",
+    "android_comparison_photos": "NOT_RUN",
+    "selected_photo_delete": "NOT_RUN",
+    "account_B": "NOT_RUN"
+  },
+  "final_sdk_gate": false,
+  "final_legacy_gate": false,
+  "source_fix": "C4 preparation local; no C4 Android authorization yet",
+  "evidence": {
+    "exact-absence-before-recovery.json": "7f85327542de22da3899e11e5363cb005b1b72b6bd6e1ebeb2d77fd916579d8a",
+    "owner-approval.json": "46796ff2598a738e1183fa63ee1afcfe1ccb1098733348edd9d04a503c9706c2",
+    "pending-after-verified-recovery.db": "b0c2c64e46445bfc7fe1f647414547e952a4a7d082e9954c3c3a3cc118029d7f",
+    "pending-before-verified-recovery.db": "d379c61727c01062e25bafdfefb2b33ffc2cea68a31848575aa139e0950f440e",
+    "pending-ready-photo.db": "94683dbd92df1ebe65d6a1d7131a0956f380fead1ec28afb2f7799e4c9dd7d1e",
+    "pending-ready-photo.json": "f4d988c9e7a40fce62f51df71759173483dbfefa2664c80d96f0b08776e4877b",
+    "post-slice-backend.json": "b3ba22ad36e3b0834ad3a598876a703620ce303eac01e507de2e6bc869b38654",
+    "verified-pending-recovery.json": "fa8c40704a94d2dad546683ce66ce75fc2458525f017f5c48d82e22e069fe647"
+  }
+}

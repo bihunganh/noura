@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "status": "REVIEW_VERIFIED_BOUNDED_FIX_ACCEPTANCE_PENDING",
+  "review_verdict": "PASS_BOUNDED_CONTEXT_LOAD_FIX_REVIEW",
+  "acceptance_granted": false,
+  "new_P1_P2": [],
+  "hash_comparisons": 339,
+  "overlapping_groups_not_unique_files": true,
+  "review_baseline_files_checked": 608,
+  "intentional_progress_updates": [
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/STATUS.md"
+  ],
+  "code_unchanged": true,
+  "review_source_sha256": {
+    "lib/features/workout/data/supabase_workout_host_context_loader.dart": "da640b7b7790906a5995ada04d676cac0c1476e5aabce3004cbd3a39b40792f0",
+    "lib/features/workout/data/supabase_workout_host_controller.dart": "0ae7b1e433a480d8c7063cc7d31b4855e243aa2f012132c0c26f267bf8035a36",
+    "lib/features/workout/data/supabase_workout_timezone_gateway.dart": "df1c00f90a830b5fca6df5dad0f7dd8c3d681887d20236ffd5ceb7a5423bb119",
+    "lib/features/workout/data/workout_calendar_resolver.dart": "af715bc85b196e9274aeaeab59d5481a897923e193d6da55a1f1b2bda32186d6",
+    "test/features/workout/supabase_workout_host_context_loader_test.dart": "2f6adf905d70486c9e4267f6735c9f64e1b62ec89312152301313db01b8215a1",
+    "test/features/workout/supabase_workout_timezone_gateway_test.dart": "4dcb32a5f3f94739efb79bac4dd8914ff63b99ee46d624f0e90157ec58591d4b",
+    "lib/features/workout/data/workout_load_trace.dart": "830ba6a1572caace3fb0d256973571886e27d64bf6acf7b00a4935151b233759",
+    "test/features/workout/workout_load_trace_test.dart": "5c8d2fc06e167bf126d4ea22d5c4061bec5df6f51a1f19ff095d1a41dd73d5af"
+  },
+  "input_sha256": {
+    "WORKOUT_CONTEXT_LOAD_FIX_REVIEW_20261206.txt": "0f640a0c326caeca2352aee75f4108616cc38977221eea95c3ab40d01e58be0d",
+    "WORKOUT_CONTEXT_LOAD_FIX_REVIEW_20261206.receipt.json": "f41a4fa22df27bdd91dab4afade20c76e8b9e1f152f2129bd92ab82b2f9819a2"
+  },
+  "output_sha256": {
+    "docs/m2/WORKOUT_CONTEXT_LOAD_FIX_REVIEW_INTAKE_20261206.txt": "f14b3d29cd8d032a12886b5d599043692de9f8df455c16aa55ea9bd92a613d9c",
+    "docs/STATUS.md": "1ec043054a76d626d1ada4c15e721623f582a781e3db0e93db7aae2ee4b2f530",
+    "docs/DECISIONS.md": "c64942732fd0b481fed6e803191a651c6bae87c142be05839f8b73aa35506b20",
+    "docs/AI_PROJECT_BOARD.json": "ea46d725dac4d67a50967557f681f0918a78d3d9857852c640a02f5ac6029c1e"
+  },
+  "evidence_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m2-context-review-intake",
+  "evidence_sha256": {
+    "diff-check.log": "f3d10e478791105dfe7fb63141955ec70ce5b669ab38d8a8644ab7944ab00910",
+    "preservation-before-progress.json": "62d66692b63d024338b05ee5a7a71a67269c43d43cf3f7e38a3c25a44917efca",
+    "verification.json": "7d9c9e44caf1926531c0b4a4777f7b7cd86817388bb6b13fce0f0aa9fe242030"
+  },
+  "remaining_gates": [
+    "Actual non-author independent review",
+    "Historical D3 private-byte parity absent and owner incident disposition",
+    "Other M2 coverage/scope gates",
+    "ANR root cause unresolved; bounded runtime evidence only"
+  ],
+  "new_runtime_or_database_operations": false,
+  "no_git_mutations": true
+}

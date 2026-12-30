@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "task_file": "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_TASK_20261206.txt",
+  "task_sha256": "dc364334e56dbfee567f98be0791d691f5da6052ff118b96d07aebcdf534d197",
+  "status": "HANDOFF_FOR_CODEX_REVIEW",
+  "integrated": false,
+  "m3_accepted": false,
+  "ac_p_s_accepted": false,
+  "scope_disclosure": "Standalone local ProgressLocalPanel widget and widget tests only; no app routing, provider/shell wiring, persistence, real Auth/DB/Storage/media, or native proof.",
+  "workspace": "C:/dev/noura-m2-workout-20261202-151651-verified",
+  "original_C_dev_noura_accessed_or_mutated": false,
+  "git": {
+    "branch": "feat/ai-workflow-v2",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "commit_or_push": false,
+    "stash_reset_checkout": false,
+    "diff_check_exit_code": 0
+  },
+  "subagents_spawned": false,
+  "source_pins": {
+    "manifest": "docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json",
+    "verified_before_edit": true,
+    "verified_after_edit": true,
+    "total_files": 15,
+    "mismatches": 0
+  },
+  "allowlist_new_files": [
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+    "test/features/progress/progress_local_panel_test.dart",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.receipt.json"
+  ],
+  "modified_existing_files_by_antigravity": [],
+  "outputs_sha256": {
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "694a74b7eccb687822e0dc5c78c4ac06ec0cf2b1aabbdabe63763daf1647f374",
+    "test/features/progress/progress_local_panel_test.dart": "3731ace43e5edcdda6e8c38aeafc869ad592ad9c946eef3fffdf11f30ae1e0fa",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.txt": "3f5a726eda0e668d53a270ac13d0537e5c7c468c3a7f00ca3235ae9ebf087ce6"
+  },
+  "hash_self_excluded": "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.receipt.json",
+  "intermediate_failures_fixed": [
+    {
+      "step": "initial_analyze",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-81.log",
+      "exit_code": 1,
+      "summary": "5 deprecated_member_use infos on tester.binding.pipelineOwner.semanticsOwner in progress_local_panel_test.dart",
+      "resolution": "Replaced with node.owner!.performAction(node.id, SemanticsAction.tap) and explicit SemanticsAction.tap assertions; final analyze exited 0 with 0 issues."
+    },
+    {
+      "step": "initial_progress_tests",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-107.log",
+      "exit_code": 1,
+      "summary": "88 passed, 11 failed: (1) _scheduleDeferredClearIfNeeded triggered infinite post-frame rebuild loop on locked/unavailable phases; (2) addTearDown disposed ProgressController calendar FakeTimer and SemanticsHandle after testWidgets invariant checks; (3) one in-flight loading tap used pumpAndSettle instead of single-frame pump.",
+      "resolution": "Added _hasAnyLocalFormState and _needsClear(state) guard in progress_local_panel.dart so deferred clear stops once cleared; moved controller/semantics disposal into try/finally blocks inside each test and used single-frame pump for pending-loading checks. Final suite exited 0 with 99/99 passed."
+    }
+  ],
+  "final_checks": [
+    {
+      "name": "dart_format_check",
+      "command": [
+        "dart",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+        "test/features/progress/progress_local_panel_test.dart"
+      ],
+      "exit_code": 0,
+      "summary": "Formatted 2 files (0 changed) in 0.07 seconds.",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-124.log",
+      "log_sha256": "34b1a81a6635805e7b82c15d0a132700c07cc78c5e5ce1948a25a32f613e4bfa"
+    },
+    {
+      "name": "flutter_analyze",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "summary": "No issues found! (ran in 4.4s)",
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-125.log",
+      "log_sha256": "a4b3e98ec81292c7a8eb8eb7f1915bbe027c2c3a6f8947e2ef2307635bbcd83a"
+    },
+    {
+      "name": "flutter_test_progress",
+      "command": [
+        "flutter",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress"
+      ],
+      "exit_code": 0,
+      "summary": "00:08 +99: All tests passed!",
+      "passed": 99,
+      "existing_progress_tests": 88,
+      "new_panel_widget_tests": 11,
+      "failed": 0,
+      "skipped": 0,
+      "log": "C:\\Users\\naru miner\\.gemini\\antigravity\\brain\\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\\.system_generated\\tasks\\task-126.log",
+      "log_sha256": "d6a9d82f0e370326bf0e4f1c43ea9b325bf6a9ffca5bb819fa32dc724bc631ed"
+    }
+  ],
+  "product_writes_enabled": false,
+  "can_commit_always_false": true,
+  "api_blocking_gaps": [],
+  "limits": [
+    "Standalone local panel only; no app routing, provider/shell composition, or persistence.",
+    "Write gate remains CLOSED (progressWritesEnabled == false, state.canCommit == false).",
+    "No real Supabase Auth, JWT, PostgreSQL, Storage upload/download/signed URL, delete, or export.",
+    "No Android device/emulator/drive or native proof.",
+    "No visual-fidelity claim against reference boards; M3 and AC-P/S remain unaccepted pending Codex review and integration."
+  ]
+}

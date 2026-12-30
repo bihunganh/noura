@@ -1,0 +1,90 @@
+{
+  "Auth": 0,
+  "DEV_requests": 0,
+  "Flutter_runtime_checks_reused": "Unchanged frozen Dart/runtime; D1v07 preparation receipt binds fresh format/analyze/1405PASS25SKIP/Web results, not rerun for filename/ID-only Python derivative.",
+  "Flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "SQL_apply": 0,
+  "Storage_create": 0,
+  "date": "2026-12-09",
+  "executor_permission_preproven": false,
+  "fixture_object": 0,
+  "guard_DB_tested": false,
+  "manifest_sha256": "b43eb5e27cec9c911b9b8e90e38987a0726081be2c9e7ce002241ccd1cc3bdd2",
+  "package_sha256": "6ff4639ef26acc77dda5cf73433096eeb9c89dc51aa3507b0908677af22812ac",
+  "real_key_input": false,
+  "review_independent": false,
+  "same_scope_review": {
+    "Auth": 0,
+    "DEV_requests": 0,
+    "Flutter_write_gate": false,
+    "SQL_sources_migration_names_bucket_timing_credentials_identical": true,
+    "all_20_slots_identical": true,
+    "combined_v07_plus_retry1_backend_requests_max": 20,
+    "controller_environment_allowlist_revalidated": true,
+    "executor_permission_preproven": false,
+    "external_preserved": 359,
+    "fixture_object": 0,
+    "guard_DB_tested": false,
+    "guarded_arguments_identical": true,
+    "new_authority_basis": "Owner approved original D1v07 full scope and then explicitly requested new terminal after wrong key. No backend call from predecessor; same guarded payloads and combined max20. No automatic retry.",
+    "new_input_id": "5f314b5a-5954-45e7-a30e-25e05bb934b3",
+    "new_run_id": "faa41448-7d96-49bc-b40d-5cf3317b757f",
+    "node_child_dry_check": {
+      "exit": 0,
+      "result": {
+        "DEV_requests": 0,
+        "host_environment_source_check": "PASS",
+        "reader_or_controller_started": false
+      },
+      "stderrBytes": 0
+    },
+    "operator_environment_file_sha256": "18248ebd66978e0693fcea4b0ab584754e35871e365eee74e1c2e2d7aa658fb7",
+    "original_v07_backend_intents": 0,
+    "review": "AUTHOR_ONLY",
+    "source_preserved": 911,
+    "status": "SAME_SCOPE_SEMANTIC_REVIEW_PASS"
+  },
+  "status": "AUTHOR_OFFLINE_REVIEW_PASS_READY_FOR_OWNER_REQUESTED_REINPUT",
+  "tests": {
+    "initial_completed_case_names": [
+      "test_HTTP400_is_rejected_not_bucket_absence_or_channel_missing",
+      "test_POST_order_is_stable_and_failed_audit_does_not_invent_stage",
+      "test_full20_fixed_TLS_stub_receipts_with_honest_readonly_role",
+      "test_guarded_payloads_change_only_added_guard_not_original_DDL",
+      "test_noTTY_echo_warning_and_invalid_header_never_collect",
+      "test_no_grant_or_false_template_can_open_reader_controller_or_TLS",
+      "test_old_grant_wrong_manifest_or_unapproved_guarded_attempt_rejected",
+      "test_package_manifest_20_exact_arguments_and_no_current_approval",
+      "test_source_review_and_fresh_namespace_are_needed_before_write",
+      "test_stop_before_metadata_and_POST_missing_PRE_are_observations",
+      "test_two_phase_ready_binds_without_backend_and_keys_stay_private",
+      "test_environment_fix_keeps_drive_and_filters_injection",
+      "test_mocked_launch_metadata_only_and_one_shot",
+      "test_no_owner_grant_cannot_launch_process",
+      "test_powershell_AST_and_exact_tick_comparison_no_key_input",
+      "test_wrong_instance_ticks_or_parent_rejected_before_reader"
+    ],
+    "initial_stdin_harness_stopped_before_process_case": true,
+    "native_module": {
+      "DEV_requests": 0,
+      "cases": 1,
+      "exit": 0,
+      "invocation": "python -B -m unittest (module runner, not stdin)",
+      "real_key_input": false
+    },
+    "remaining_controller": {
+      "DEV_requests": 0,
+      "cases": 4,
+      "exit": 0,
+      "names": [
+        "test_bad_chunk_consumes_rejection_and_clears_RAM",
+        "test_controller_requires_grant_and_no_default_begin",
+        "test_large_chunked_audit_in_RAM_no_raw_file_and_no_replay",
+        "test_strict_framing_unknown_commands_and_no_credentials"
+      ]
+    },
+    "unique_passed": 21
+  },
+  "timezone": "Asia/Saigon"
+}

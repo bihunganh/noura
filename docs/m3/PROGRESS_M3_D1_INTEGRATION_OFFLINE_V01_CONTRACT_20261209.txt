@@ -1,0 +1,77 @@
+NOURA M3 — GÓI TÍCH HỢP OFFLINE V01 — 09/12/2026
+
+ĐÃ DUYỆT / KHÔNG THAY ĐỔI AUTHORITY
+Owner duyệt chuẩn bị tích hợp offline, sửa launcher/SystemDrive, kiểm tra và
+review. Bảo toàn 867 source lịch sử, 260 external evidence và 341 original
+runtime files. Giữ nguyên D1v06 pins/claim/receipt; không restore hoặc repin.
+Không DEV/Auth, key input, token elevation, hosted SQL/Storage/fixture/object.
+Không cấp start từ duyệt cũ. Flutter gate đóng; M3 PARTIAL.
+
+TÍCH HỢP ĐƯỢC XÂY
+Session key-free nối manifest, request binding, bounded RAM MCP codec, honest
+readonly preflight, audit inventory review và recorder POST. Thứ tự 20 slot của
+thiết kế trước được giữ để đối chiếu; manifest mới ghi live_allowed/start/key
+entry=false và actual DEV budget=0. Mọi response đều do fixture đưa vào, HTTP
+chỉ nhận diagnostic source SIMULATED. Không callback network/MCP/worker nào.
+Descriptor get_project dùng id; execute_sql dùng project_id/query mới; chỉ dùng
+tên supabase_noura_scoped, không broad OAuth. Argument hash mới tách khỏi hash
+cũ, không giả packet mới bằng packet đã duyệt D1v06. SQL/bucket/timing cũ chỉ
+được giữ làm tham chiếu, không là authority để apply/create.
+
+Một response pending mỗi lần, một reserve/record mỗi read slot. Frame phải khớp
+run/slot/request, exact length/digest/sequence/HMAC synthetic; no raw persistence.
+Inventory review phải khớp toàn bộ digest/identity, trước REST_CONFIG_PRE. READY
+phải giữ inventory/invariants/catalog executor và preconditions; role observer
+không bị đổi thành postgres. POST chạy theo thứ tự sau normal stop; failure ở
+một POST không xóa record hay chặn phần quan sát POST còn lại. Namespace POST
+chỉ dùng stage từ AUDIT_POST hợp lệ; thiếu stage không đoán. POST thiếu PRE giữ
+nhãn thiếu baseline; HTTP400 không suy thành bucket absent.
+
+APPLY_DENY/APPLY_RPC/BUCKET_CREATE đều bị chặn vô điều kiện trước reserve/dispatch.
+Catalog grant/declaration không là DDL execution proof. Luồng tổng hợp hợp lệ
+đọc 8 slot PRE/READY, dừng ở write đầu tiên và nhận 6 POST: tối đa14 observation,
+0 backend request/mutation. Có test tái hiện v06 dừng ở namespace rồi6 POST,
+không replay. Sealed readback cuối lượt chỉ trong temp SYNTHETIC root, không
+resume/start và không thể ghi real run roots. Chưa là durable live receipt
+before-ACK hay adapter cho real private worker; không mở mode đó bằng flag.
+
+SỬA LAUNCHER/SYSTEMDRIVE
+Module environment mới dùng allowlist Windows không phân biệt hoa/thường,
+giữ SystemDrive/SystemRoot/WINDIR/ProgramData và các đường dẫn hệ điều hành.
+Chỉ suy SystemDrive từ SystemRoot tuyệt đối nếu thiếu; reject root/drive lệch,
+duplicate casing mâu thuẫn, required path không mở rộng và control character.
+Không sửa os.environ, registry, clock/TTL, biến home hay dependency/toolchain.
+Không chuyển credential/proxy/Python injection variables sang child.
+PSModulePath của child được giới hạn vào module hệ thống Windows PowerShell;
+không kế thừa đường dẫn module PowerShell7 của parent. Hash dùng .NET SHA256,
+không phụ thuộc Get-FileHash/optional module autoload.
+Wrapper probe riêng không input/provider: hai process PowerShell mới, NoProfile,
+NonInteractive, hidden; cwd ở temp SYNTHETIC, không repo. Child kế thừa environment
+đã lọc, có bounded wait và cleanup qua owned Process handle, không broad PID kill.
+Giữ start ticks nguyên chuỗi, không parse vòng qua chuỗi mất phần giây.
+Đối chiếu root/nonce/wrapper hash/actual executable và expansion của cache path.
+Không capture raw private-worker output: probe chỉ có metadata OS tổng hợp,
+không reader/keys. Test này không thay thế visual GUI/private key-input test.
+Frozen launcher D1v06 vẫn nguyên hash; không dùng để chạy tiếp claim tiêu thụ.
+
+KIỂM TRA / REVIEW CẦN HOÀN TẤT
+New integration/state-machine tests; env casing/fallback/conflict/injection,
+actual two-hop Windows hidden probe (explicit và missing SystemDrive), PS AST;
+frozen readonly suite và D1v06 regressions; AGENTS format/analyze/Flutter/Web.
+Kiểm tra hash/inventory/Git trước/sau và chỉ ghi thêm gói mới +4 rolling docs.
+Không sửa frozen suite để ép PASS khi guard từ chối replan.
+
+GIỚI HẠN / ĐỀ XUẤT SAU
+Review tác giả offline, không độc lập/native app/DEV acceptance. Module mới sửa
+đường truyền environment đã tái hiện trong hidden probe; chưa mở private console,
+nhập key hoặc kiểm GUI thật. Chưa tích hợp real credential worker, freshness/
+authority handshakes, live durable per-slot before-ACK và migration executor.
+Các phần đó cần version operational và review riêng; không coi manifest offline
+này là D1v07 start packet. Deadline không cấp thêm quyền runtime.
+
+Nguồn công khai đã kiểm (không phải metadata DEV):
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/mcp-scoped-access
+Code MCP0.21.0 đang cài được đọc offline: executeSql gọi endpoint database/query,
+applyMigration gọi database/migrations. Hai endpoint khác nhau không chứng minh
+database executor của mutation từ readonly observer. Không nâng scope để thử.

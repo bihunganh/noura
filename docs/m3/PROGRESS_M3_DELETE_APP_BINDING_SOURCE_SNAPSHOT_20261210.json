@@ -1,0 +1,62 @@
+{
+  "kind": "NEW_BASELINE_NOT_HISTORICAL_REPIN",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "intentional_source_transitions": {
+    "lib/features/progress/application/progress_controller.dart": {
+      "before": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+      "after": "cddf6bebd64f7a3ebfbbd733d0386d5281654a9f2fff9f5721d68eca78f637b5",
+      "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-delete-app-confirmation-offline\\source-before\\lib\\features\\progress\\application\\progress_controller.dart"
+    },
+    "lib/features/progress/application/progress_photo_deletion.dart": {
+      "before": "f81a2b3b02421f27e16495191fa09eb52eba1b0c6821ce9e91fb33f461f569bb",
+      "after": "c8904b6ca6c68b0b74689164e81b19e44da296a378e79a325934260817e6c4df",
+      "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-delete-app-confirmation-offline\\source-before\\lib\\features\\progress\\application\\progress_photo_deletion.dart"
+    },
+    "lib/features/progress/data/progress_photo_delete_runtime.dart": {
+      "before": "4d3dbc863e44bc0fd3d5bbae50aacf8d5e8f640a72a9ce14b6d089a157918abd",
+      "after": "7eebcce6835e3dee0707dc4d63382d45bcd4223376b46d77ee72e7abe1d682c5",
+      "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-delete-app-confirmation-offline\\source-before\\lib\\features\\progress\\data\\progress_photo_delete_runtime.dart"
+    },
+    "lib/features/progress/presentation/progress_page.dart": {
+      "before": "86bbb3dc7e80a1dbef524401915d9638b961da98d74c011fafd026895295ad73",
+      "after": "44ce81b4569afe037799c824c6839a15cd4e4548e0cc21d4a32ee2932428a412",
+      "backup": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-delete-app-confirmation-offline\\source-before\\lib\\features\\progress\\presentation\\progress_page.dart"
+    }
+  },
+  "source_sha256": {
+    "lib/features/progress/application/progress_controller.dart": "cddf6bebd64f7a3ebfbbd733d0386d5281654a9f2fff9f5721d68eca78f637b5",
+    "lib/features/progress/application/progress_photo_deletion.dart": "c8904b6ca6c68b0b74689164e81b19e44da296a378e79a325934260817e6c4df",
+    "lib/features/progress/data/progress_photo_delete_runtime.dart": "7eebcce6835e3dee0707dc4d63382d45bcd4223376b46d77ee72e7abe1d682c5",
+    "lib/features/progress/presentation/progress_page.dart": "44ce81b4569afe037799c824c6839a15cd4e4548e0cc21d4a32ee2932428a412",
+    "lib/features/progress/application/progress_photo_deletion_controller.dart": "ed14aec3d381938f7991e4229c5ecb9847db3ab94eea88da36b897fc6fcc06ab",
+    "lib/features/progress/application/progress_photo_deletion_providers.dart": "768ab7f306ba94ebc2b796d8d035a5ec7ad5c9f87f87939fefd688b13ff0b9a8",
+    "test/features/progress/progress_photo_deletion_controller_test.dart": "353c7ce86f6e908a6b0c9c36946bb7022d678e2dee72e4c6a7ec76cdfa182fbf",
+    "test/features/progress/progress_delete_app_binding_test.dart": "3a1927587c2f94a0440f5e86fb705744e7d5699fbe6373e0d551781cd55f224e"
+  },
+  "validation_source_manifest": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-delete-app-confirmation-offline\\validation-source.json",
+  "validation_source_manifest_sha256": "1d3607020e06b6562be1034c7e61d0e9a68c4ec1c395fda47f14f74933209b9d",
+  "old_input_count": 1305,
+  "old_inputs_unchanged": 1301,
+  "old_receipts_unchanged": [
+    {
+      "file": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\docs\\m3\\PROGRESS_M3_PHOTO_DELETE_SDK_20261210.receipt.json",
+      "sha256": "3cc5c6714c64b11b32a070d1afc31e36fa5fc4608508ea8b71d7cd9966a1635b"
+    },
+    {
+      "file": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\docs\\m3\\PROGRESS_M3_PHOTO_ENTRY_APP_INTEGRATION_20261210.receipt.json",
+      "sha256": "c6fb6e011c1cb4d6600d835df6a26b88d6179c3da0f4db3fef91bf5c5f47a9af"
+    }
+  ],
+  "historical_output_transitions": {
+    "SDK_receipt": [
+      "lib/features/progress/application/progress_photo_deletion.dart",
+      "lib/features/progress/data/progress_photo_delete_runtime.dart"
+    ],
+    "entry_integration_receipt": [
+      "lib/features/progress/presentation/progress_page.dart"
+    ]
+  },
+  "historical_output_before_bytes_retained": true
+}

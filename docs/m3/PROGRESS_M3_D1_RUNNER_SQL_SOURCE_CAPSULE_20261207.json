@@ -1,0 +1,53 @@
+{
+  "kind": "NOURA_M3_D1_RUNNER_SQL_OFFLINE_CAPSULE_V1",
+  "workspace": "C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "owner_PH01_PH08_and_D1_design_approved": true,
+  "owner_live_start_approved": false,
+  "execution_surface": "SYNTHETIC_LOOPBACK_ONLY",
+  "Flutter_write_gate": false,
+  "old_sources_preserved": 634,
+  "old_pin_files_sha256": {
+    "docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_FIX_SOURCE_PINS_20261207.json": "5b3f35ee937f86a297e8a20aefd8a4ec1bc7405ac9acd6393c3959ed1c144596",
+    "docs/m3/PROGRESS_M3_PRIVATE_PHOTO_UI_SOURCE_PINS_20261207.json": "c65b05731d4b8f929c35df239a7eded3cbd348b624283407c08002ba0aace025",
+    "docs/m3/PROGRESS_M3_SDK_NATIVE_SOURCE_PINS_20261207.json": "d9fe894a3d6e53913f891d8f24a17e1905d92ac2d17f3b42c9cd16d865f78293",
+    "docs/m3/PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json": "5e8ea3a75ca8aa2b6e0d3fcf29929b374b42f88bfe052ee3dbfa09005dff1024",
+    "docs/m3/PROGRESS_M3_UI_SOURCE_PINS_20261206.json": "4cb677a4236b120076384dfa70d7d4a5c8e9b7ea5d891bc35937e4591aa11ca3"
+  },
+  "before_snapshot_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-d1-runner-offline-v1\\before.json",
+  "before_snapshot_sha256": "77a6f7e55ec82684ee21b99fc6248ea2aee54ddc66370c7e6af607a953f9bfc2",
+  "source_sha256": {
+    "tools/progress_runtime/d1_offline_v01.py": "ffa16a743804eb765033aa724b3fa225b5e972d444f0e29d1e5e0a6c23153985",
+    "tools/progress_runtime/test_d1_offline_v01.py": "ace61d16ab124ff1d63c83182faf8c7c02aaa01ae736cde7ffac41dfa15d72e6",
+    "tools/progress_runtime/test_d1_postgres_v01.py": "b18baddca8013579204840f94f128c39ede6a5aafad53c77455bb8380197805c",
+    "supabase/proposals/progress_media_d1_catalog_v01.sql": "f5f414bbe93a2ec6c080d5939cadb1067fa7db7e643fbae5c0734dbbb804bdd5",
+    "docs/m3/PROGRESS_M3_PHOTO_D1_OWNER_APPROVAL_20261207.txt": "cd96bbe4a7ad2f28348f5e23af8aa42e5be29b339e31e173a4272171eb1205dd",
+    "docs/m3/PROGRESS_M3_D1_OFFLINE_RUNNER_CONTRACT_20261207.txt": "2b8378675f4e8f8a5b4efe7acd2259c8014388016aca64af9766304c4231d8d3",
+    "docs/m3/PROGRESS_M3_D1_OFFLINE_PACKAGE_20261207.json": "6c09de6b52d606310c5b9162f3ee574e204b986aa894613b629cfcd986dd2142",
+    "docs/m3/CODEX_PROGRESS_M3_D1_RUNNER_SQL_OFFLINE_REVIEW_20261207.txt": "4ac8f723718327ab173c7989e580dfa485d347cc1e00d0249af69370cb24de0b"
+  },
+  "new_files": [
+    "tools/progress_runtime/d1_offline_v01.py",
+    "tools/progress_runtime/test_d1_offline_v01.py",
+    "tools/progress_runtime/test_d1_postgres_v01.py",
+    "supabase/proposals/progress_media_d1_catalog_v01.sql",
+    "docs/m3/PROGRESS_M3_PHOTO_D1_OWNER_APPROVAL_20261207.txt",
+    "docs/m3/PROGRESS_M3_D1_OFFLINE_RUNNER_CONTRACT_20261207.txt",
+    "docs/m3/PROGRESS_M3_D1_OFFLINE_PACKAGE_20261207.json",
+    "docs/m3/CODEX_PROGRESS_M3_D1_RUNNER_SQL_OFFLINE_REVIEW_20261207.txt",
+    "docs/m3/PROGRESS_M3_D1_RUNNER_SQL_SOURCE_CAPSULE_20261207.json",
+    "docs/m3/CODEX_PROGRESS_M3_D1_RUNNER_SQL_OFFLINE_REVIEW_20261207.receipt.json"
+  ],
+  "operational_docs_after_sha256": {
+    "docs/STATUS.md": "538e4e61efd18c17aaeb90475f44d272750a9803cf6acadad8ddf152d0a7293f",
+    "docs/PLAN.md": "7fc8f441c430ea4ec52f412039d788da2df91df06d93e32a4629e4a0f8a9bb79",
+    "docs/DECISIONS.md": "8ac3dbe3908eb5e8473685c17bc21f3ecd28fb41e308e4b02d1e1ba5437505b4",
+    "docs/AI_PROJECT_BOARD.json": "1a8a21fa661ee46abf9bad591d95eb4291fdbe0a422f7a87ac8047c7cb762cae"
+  },
+  "validation_script_sha256": "6ead99850a40f8ecbae0f3e27bb6a92bbd34304389362bda59d4076a8b0f835d",
+  "validation_result_sha256": "5a0da8772a7cf53f5d03c34647cb6b4b0de7eae65eaab0ac409ac6eec889eda5",
+  "local_PG_result_sha256": "aafa05c3f8109c374f5b015a63922894596831fcd543303dd06c76676d453bd4",
+  "prior_capsule_sha256": "64dc5283c0996f04d4167979e57d95511d3d5986e3bc95a52fd471fb7fffad31",
+  "M3": "PARTIAL"
+}

@@ -1,0 +1,108 @@
+NOURA M3 — Separate SDK context diagnostic runner — 2026-12-07
+Verdict: OFFLINE_INTEGRATED_SELF_REVIEW_PASS / AUTH_START_LOCKED / M3 PARTIAL.
+This is an author self-review; no independent, live, native or milestone acceptance.
+
+Authorization / repository
+Owner approved separate runner integration and offline review only. No Auth start,
+DEV fixture/Storage or Flutter gate opening. No DEV RPC/admin SQL/device operations.
+Workspace C:/dev/noura-m2-workout-20261202-151651-verified; branch feat/ai-workflow-v2;
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7. Inherited dirty work retained;
+index empty; no commit, push, stash or reset. 820 protected baseline files unchanged.
+Nine new implementation/contract/manifest files plus this report/receipt; four project docs updated.
+
+Separate scope and immutable historical evidence
+Prepared run_id 14e530f5-6151-4982-979e-0ca895a08b65; NO runtime directory, claim or marker exists.
+New source capsule261pins MATCH; old consumed source246pins MATCH.
+New live_permitted=false/auth_start_approved=false/start_authorization_file empty.
+Old SR wrapper SHA256 18942af9d94fbce7a72bfced0901858302731e35b2c2f19e80ae541959fe9034.
+Old SR claim/started/result/launcher-status SHA256 unchanged; no finalized.json created.
+Nested W1 recovery package validates. Prior reports, receipts, ledgers and pure diagnostic
+module/tests stay byte-identical. Historical receipts describe their own project-doc
+hashes at that time; the four mutable status/planning docs are updated without rewriting receipts.
+Same A/B M2, case IDs, date ranges, commands, saved oracle and exact18 schedule; only
+new scope version/run identity differ. Budget remains6Auth+12read/lookupRPC, zero extra diagnostics.
+
+Integration review
+New Dart runner imports frozen SrScope/SrGuard and pure classifier/enums. It does not
+reuse or relabel the old loopback probe/report. Ordinary SDK, captured lease, owner/nonce
+bindings, UTC/version1/expiry policy and zero preview/execute dispatch remain unchanged.
+A bounded stream observer reads only the two existing context responses in RAM and
+forwards bytes unchanged. Cap4259840bytes; completion/error/overflow/end clears its buffer.
+Eleven observation fields: version,evidence_kind,request_id,actor,candidate,sdk_outcome,
+runner_policy,scope_before,scope_after,dispose_failed,http_status. No response body/prefix/
+hash/length, owner, nonce, server timestamps, credentials, raw error/type/stack is serialized.
+Ordinary run started/finished metadata remains separate from those observation fields.
+Live and synthetic producer kinds are distinct. No observer candidate grants SDK acceptance.
+Gateway/wire/domain/controller/store, product UI, dependencies, SQL and Android files unchanged.
+
+Parent and one-shot controls
+New Python package verifies scope equality, parent hash, source pins and Git boundary.
+--live with prepared flags fails DIAG_AUTH_START_NOT_APPROVED BEFORE prompts, root/claim
+allocation or child. Child precheck repeats permit/pins/fresh metadata/claim before marker
+creation and credential reads; marker PID then rechecked. Old SR start record is rejected.
+Future live execution would still need separate explicit owner start approval, M2 idle,
+fresh exact34 preflight, hidden local credentials and a pinned new start record.
+No automatic retry, approval synthesis, raw child logging, pending retirement or old-run reuse.
+Parent inspector validates exact result/observation schema, source-wrapper binding,
+enums/types, context actor/order/count/HTTP binding and ordered trace before emitting a
+fixed sanitized subset. Unknown/error-bearing fields are rejected before echo.
+Success finalizer additionally requires unchanged original exact18/all-case/cleanup checks,
+two SDK-accepted/current-scope context records, source/claim/PID/child-exit/preflight bindings
+and fresh unchanged exact34 admin postflight. Stopped or synthetic results never finalize PASS.
+Local logout accepted remains distinct from revocation proof.
+
+Review findings closed in new files only
+F1: inspector must bind the actual prepared wrapper hash, not only a well-shaped digest.
+Added exact binding check and positive/negative regression.
+F2: final transport close could throw out an already collected diagnostic result.
+Added catch preserving trace/observations and DISPOSE_FAILED; injected-close regression
+retains18requests/two observations and never awards success. This synthetic finding is
+NOT a diagnosis of the original SR failure. No transport or SDK validation was relaxed.
+Intermediate synthetic unconfigured fixture map null typing and three analyzer infos fixed.
+
+Verification (offline only)
+24 new Dart integration cases PASS in full suite using genuine pinned SDK and local HTTP peer.
+Synthetic loopback sign-in/user/logout messages do not contact DEV or prove JWT signatures.
+Cases cover full18/tombstones/ranges/receipts/gate, failure stop/cleanup/no retry, binding,
+preference2/unconfigured, future/expired context, HTTP500/invalidJSON, RAM cap, observer
+clock failure, runner deadline, output redaction, one-shot reuse and final close failure.
+19 new Python contract tests PASS. All193Python checks PASS=180runtime+13scope under
+the inherited literal-loopback DNS/socket fence; no Auth/DEV/device discovery.
+18 actual Dart synthetic exports PASS exact Python schema/bindings; every export rejected
+by live validator. Mocked finalizer success models write only under TEMP and are not evidence.
+Prepared parent negative activation expected exit2; child negative activation expected exit1;
+both tests PASS as blocked-before-Auth, not failed real runs. New runtime root remains absent.
+dart --suppress-analytics format --output=none --set-exit-if-changed .:245files/0changed,exit0.
+flutter --suppress-analytics --no-version-check analyze --no-pub:0issues,exit0.
+flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded:
+1154PASS/22SKIP,exit0 (optional SQL/live cases remain SKIP).
+flutter --suppress-analytics --no-version-check build web --no-pub:PASS,exit0;
+existing CupertinoIcons font warning retained. git diff --check:exit0.
+No tooling or dependencies installed/upgraded. Final logs supersede earlier validation logs.
+Python code19-test/193-test results remain applicable: the final source-only change was
+the new Dart close-error catch/test; capsule pins are verified again after all checks.
+
+Limits and remaining scope
+Observer stopwatch/clock boundaries differ from SDK private checks; public scope hints
+do not expose private lease. dispose_failed sees wrapped HttpClient.close only; outer
+transport teardown failure has separate DISPOSE_FAILED. An observation is not acceptance.
+Original SR body/exception was discarded, so its cause remains NOT_ESTABLISHED.
+Historical SR01PASS/SR02incompleteFAIL/6NOT_RUN and old ledger25PASS/3NOT_RUN unchanged;
+old W16FAIL/ambiguous key retained. No clock/JWT/TTL/Auth/backend changes.
+Flutter/ordinary SDK write gate remains closed; no durable queue/native/SDK writer proof,
+Storage or M3 acceptance. Actual native NP cases remain NOT_RUN; prior APK unchanged.
+Ready for owner review of a possible later real start, not authorization to start now.
+
+Files and SHA256
+docs/m3/PROGRESS_M3_SDK_READ_DIAGNOSTIC_CONTRACT_20261207.json 159a64a43c21fd9d06f849b3edfedb21b2becb3c11f051d208d6573c82ff31c5
+docs/m3/PROGRESS_M3_SDK_READ_DIAGNOSTIC_RUNNER_20261207.json af76db02f63420575f6bc52d2d37ab1099ed868864835e99583de4f5954be02a
+docs/m3/PROGRESS_M3_SDK_READ_DIAGNOSTIC_SCOPE_20261207.json cf30268bbc483407c0a523700b0a7784a60e88304b1f7840e5b69b658d63bfb7
+test/features/progress/progress_sdk_read_diagnostic_runner_test.dart 7cb8570d2046b43fb0a93cbf2fc53e8abedb9b24477f7b7cdee04089fe5c31bf
+test/runtime/progress_sdk_read_diagnostic_live_test.dart 4ce9e171c30bad9edc246fc936f3604d196987ba75804ca1716ba1e5726d47f8
+test/runtime/support/progress_sdk_read_diagnostic_runner.dart 9d28add92a1d104d20f7562ddee94ae85ec6b038e26ac067fbe8a5ced9ce36f2
+tools/progress_runtime/README_SDK_READ_DIAGNOSTIC_RUNNER.md af20112c329a0fb8c05397c02433a3e0bd5afac5ce8b542d4e9013e97c3996a2
+tools/progress_runtime/sdk_read_diagnostic_runner.py 1ae31402fd1a0565a2f17d762a14827275c788c113279a4db17c7e4f2e37fb47
+tools/progress_runtime/test_sdk_read_diagnostic_runner.py 72e3fc74de3a5b1147f598190d2689d79479e352c27c9221ee6f3373aceafa81
+Project-status docs: docs/AI_PROJECT_BOARD.json, docs/DECISIONS.md, docs/PLAN.md, docs/STATUS.md
+Evidence directory: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-read-diagnostic-runner
+Receipt self-excludes and hashes all new outputs, four mutable docs and closed final logs.

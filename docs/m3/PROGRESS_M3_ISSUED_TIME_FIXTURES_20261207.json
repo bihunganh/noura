@@ -1,0 +1,31 @@
+{
+  "kind": "SYNTHETIC_ISSUED_TIME_CONTRACT_ONLY",
+  "origin_utc": "2026-12-07T10:00:00.000000Z",
+  "units": "integer microseconds relative to synthetic origin",
+  "not_live_evidence": true,
+  "cases": [
+    {"id":"IT01","issued":-2000000,"until":240000000,"observer":0,"sdk":0,"candidate":"configuredCandidate","sdk_outcome":"accepted","sdk_clock_calls":1},
+    {"id":"IT02","issued":0,"until":240000000,"observer":0,"sdk":0,"candidate":"configuredCandidate","sdk_outcome":"accepted","sdk_clock_calls":1},
+    {"id":"IT03","issued":1,"until":240000000,"observer":0,"sdk":0,"candidate":"issuedAfterObserverClock","sdk_outcome":"rejected","sdk_clock_calls":1},
+    {"id":"IT04","issued":1,"until":240000000,"observer":0,"sdk":1,"candidate":"issuedAfterObserverClock","sdk_outcome":"accepted","sdk_clock_calls":1},
+    {"id":"IT05","issued":0,"until":240000000,"observer":0,"sdk":-1,"candidate":"configuredCandidate","sdk_outcome":"rejected","sdk_clock_calls":1},
+    {"id":"IT06","issued":4493,"until":240000000,"observer":0,"sdk":0,"candidate":"issuedAfterObserverClock","sdk_outcome":"rejected","sdk_clock_calls":1},
+    {"id":"IT07","issued":0,"until":300000001,"observer":0,"sdk":0,"candidate":"ttlOverLimit","sdk_outcome":"rejected","sdk_clock_calls":1},
+    {"id":"IT08","issued":-60000000,"until":0,"observer":0,"sdk":0,"candidate":"expiredAtObserverClock","sdk_outcome":"rejected","sdk_clock_calls":1},
+    {"id":"IT09","issued":0,"until":0,"observer":0,"sdk":0,"candidate":"ttlNonPositive","sdk_outcome":"rejected","sdk_clock_calls":1},
+    {"id":"IT10","issued":0,"until":240000000,"observer":0,"sdk":0,"invalid_issued_text":"2026-12-07T10:00:00.0000001Z","candidate":"timestampShape","sdk_outcome":"rejected","sdk_clock_calls":0},
+    {"id":"IT11","issued":0,"until":240000000,"observer":0,"sdk":0,"unconfigured":true,"candidate":"unconfigured","sdk_outcome":"nullCalendar","sdk_clock_calls":0},
+    {"id":"IT12","issued":1,"until":240000000,"observer":0,"sdk":0,"invalid_today":"2026-02-30","candidate":"issuedAfterObserverClock","sdk_outcome":"rejected","sdk_clock_calls":1}
+  ],
+  "parser_cases": [
+    {"id":"IT13","text":"2026-12-07T10:00:00.123456Z","expected_fraction_us":123456},
+    {"id":"IT14","text":"2026-12-07T10:00:00.123456+00:00","expected_fraction_us":123456}
+  ],
+  "interpretation": [
+    "IT04 proves observer future-issued candidate does not imply SDK rejection.",
+    "IT05 proves observer configured candidate does not imply SDK acceptance.",
+    "IT06 is synthetic; 4493us is not a live SDK offset or attribution of CP03.",
+    "IT12 proves candidate ordering does not validate later today/date rules.",
+    "IT13/IT14 test the actual pinned parser; no claim about operating-system clock accuracy."
+  ]
+}

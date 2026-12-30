@@ -1,0 +1,11 @@
+{
+  "kind": "OWNER_B1_OFFLINE_BUILD_APPROVAL",
+  "date": "2026-12-07",
+  "B1_build_approved": true,
+  "B2_live_approved": false,
+  "Auth_allowed": false,
+  "DEV_measurement_allowed": false,
+  "Flutter_write_gate": false,
+  "plan_sha256": "6d4fa1c2be987ef40d87fe2f27265e1db0efd4b3539f290cba8d0cf4ac01fc48",
+  "owner_statement": "Duyệt xây và review runner offline theo manifest mới. Giữ nguyên bằng chứng, gate Flutter đóng; chưa Auth hay đo DEV lại, không chỉnh clock/TTL, ghi fixture hoặc tạo Storage."
+}

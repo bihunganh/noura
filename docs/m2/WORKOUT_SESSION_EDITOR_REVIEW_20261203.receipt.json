@@ -1,0 +1,122 @@
+{
+  "status": "PASS_COMPONENT_LOCAL",
+  "recorded_at": "2026-12-03T15:56:43.523387+00:00",
+  "clone": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "incoming_sha256": {
+    "lib/features/workout/presentation/widgets/workout_session_editor_panel.dart": "b66bcbeb0de9f5e9cf60fd29277d5d8caca484296297dd3a4fb85f962feec687",
+    "test/features/workout/workout_session_editor_panel_test.dart": "7af2f021af635ce4b74c08858cede820d1bd0de816a7e00797c2dbaa00f00480"
+  },
+  "source_sha256": {
+    "lib/features/workout/presentation/widgets/workout_session_editor_panel.dart": "b66bcbeb0de9f5e9cf60fd29277d5d8caca484296297dd3a4fb85f962feec687",
+    "test/features/workout/workout_session_editor_panel_test.dart": "5d9116efcd5875f31c1ad77ca1ba74c839b1d8e851fa34f0b6a1b0d422d74ca7",
+    "docs/m2/WORKOUT_SESSION_EDITOR_REVIEW_20261203.txt": "484a433133470123ec0d01cca2385c81367d77988bed9dbe48ef1f763f4a4f4b",
+    "docs/STATUS.md": "6eab26bf11624e9955a38b5f2c6cc039dceff8bca022c43922bda5c6ceebdeab",
+    "docs/DECISIONS.md": "b85204b191f80ed28023c8bdfd38a6a11e26cd6c23ec1b822b51e64d5908fb37",
+    "docs/AI_PROJECT_BOARD.json": "c8f4f6f8be141601ac868aec102e5ed12fd64e11c2e981f29cef3ac1e07eb872"
+  },
+  "focused_tests": 9,
+  "full_tests": 660,
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.08
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze"
+      ],
+      "exit_code": 0,
+      "seconds": 5.16
+    },
+    {
+      "name": "tests",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 51.93
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web"
+      ],
+      "exit_code": 0,
+      "seconds": 73.39
+    }
+  ],
+  "guards": {
+    "original_changed_paths": [],
+    "original_file_count": 398,
+    "original_status_matches": true,
+    "original_index_matches": true,
+    "clone_index_matches_before": true,
+    "clone_changed_intake_files": [
+      "docs/AI_PROJECT_BOARD.json",
+      "docs/DECISIONS.md",
+      "docs/STATUS.md"
+    ],
+    "workout_files_checked": 34,
+    "workout_changed_files": [
+      "test/features/workout/workout_session_editor_panel_test.dart"
+    ],
+    "clone_staged": [],
+    "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "original_head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+    "branch": "feat/ai-workflow-v2",
+    "original_branch": "feat/ai-workflow-v2",
+    "foundation_sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783"
+  },
+  "logs": {
+    "analyze.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-panel-review\\analyze.log",
+      "sha256": "37b1d4df48c9509dcf356c45ec0aa8d83ed413cf5adf577fc5a3c878affe1eca"
+    },
+    "focused.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-panel-review\\focused.log",
+      "sha256": "04749fa560234808e071f0c5d9db60906a983b580517b721cf0b57d7b80f3a96"
+    },
+    "format.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-panel-review\\format.log",
+      "sha256": "f69e3d5a9863388f2229c2b5cdd6a0c34c4c68094f6a45a8a8c13ebc4235f3c9"
+    },
+    "regression-before.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-panel-review\\regression-before.log",
+      "sha256": "37931067e7015f2bb2e32f3776e9e926be6dc5d43568452fc34d2d87b5845310"
+    },
+    "tests.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-panel-review\\tests.log",
+      "sha256": "285d6253aa1d6f61980d03ebac7f63522f5eac6b61a89a1f3135e52620cc087d"
+    },
+    "web-build.log": {
+      "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261203-m2-editor-panel-review\\web-build.log",
+      "sha256": "7a556515da393f7b0713eae2a993ae3d2ba80faf1e88ea8cfa73d8850f35ee0f"
+    }
+  },
+  "review_findings": [],
+  "probe_note": "Initial test expectation required acceptance after draft disposal and failed on accepted=false. Corrected probe passed on original production source; provisional epoch fix withdrawn. No proven lost-edit defect.",
+  "limits": [
+    "Synthetic widget tests only",
+    "No visual reference acceptance",
+    "No production caller/route/provider/profile-SDK integration",
+    "No real protected RPC/API/RLS/native proof",
+    "No DB apply/catalog seed",
+    "No independent backend review",
+    "M2 remains PARTIAL; other core modules remain required",
+    "User relays Antigravity tasks/results manually"
+  ]
+}

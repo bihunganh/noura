@@ -1,0 +1,105 @@
+NOURA M3 — SDK + DURABLE PENDING LOCAL — 06/12/2026
+STATUS: LOCAL_IMPLEMENTED_TESTED / FLUTTER_WRITE_GATE_CLOSED / M3_PARTIAL.
+
+Authorization
+Owner requested SDK/durable pending implementation and a concrete real JWT/
+PostgREST plan before test writes. This slice sends NO remote Auth/RPC/admin
+requests, changes no remote object/data/settings, and performs no device work.
+Q5-M3-A/B approvals retained; other protocol/engineering defaults not relabeled
+as individually owner-approved business rules. Branch feat/ai-workflow-v2,
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7 and empty index preserved.
+
+New implementation
+application/progress_protocol.dart:
+- Strict canonical server command bytes, lowercase UUID/date/version/decimal/
+  field/size checks; omit vs explicit-null stays distinct. Persisted alternate
+  JSON formatting/duplicate keys cannot silently normalize an unresolved key.
+- Preference/phase/daily operations, complete bounded snapshot decoding,
+  owner/range/order/duplicate/tombstone invariants, photo metadata only.
+- Preview warning/target/lifetime validation; historical receipts bind to
+  ORIGINAL command/version, not current context; no raw JSON parse payload leaks.
+application/progress_pending.dart:
+- Explicit user confirmation + exact warning acknowledgement, session check
+  and SDK preview eligibility BEFORE durable stage, recheck before dispatch.
+- Atomic stage before exactly one explicit execute. Recovery only lookup.
+- Unknown/not_found/rejected/error never clear, auto-resend or generate a key.
+  Only verified applied exact expected target allows conditional local retirement.
+data/supabase_progress_gateway.dart:
+- SDK-v2 lifecycle composed from unchanged M2 session source, M3 opaque scopes,
+  immutable request credential lease + monotonic original-token lifetime budget.
+- Owner/action/protocol/nonce/exact envelope binding, no caller owner/server-clock
+  params, HTTPS endpoint/client-safe key checks, bounded timeout, retry disabled.
+- Server calendar never cached by revision; remaining TTL anchored on receive,
+  capped by request monotonic age. Conservative clock-skew failure, no guessed zone.
+- Preview is scope/lease/monotonic lifetime bound in memory. Fake/old/expired
+  previews are rejected before staging and again before execute; no proof logging.
+- Ordinary preview/execute hard-blocked by progressWritesEnabled=false.
+  Mutation test hook limited to loopback. Read/context/receipt lookup available;
+  this package is NOT wired to app routes/providers/panel or used against DEV.
+data/sqlite_progress_pending_store.dart:
+- Separate noura_pending_progress_v1.db; Android default only, no Web/memory
+  fallback. Uses existing pinned sqflite/path dependencies, no upgrades.
+- Partition backend origin + owner, one unresolved command each; exact original
+  key/envelope/target immutable, duplicate stage idempotent, overwrite conflict.
+- SQLite transaction + synchronous FULL, strict version/column/PK/schema checks,
+  corruption/disk failures block actions. Conditional retirement verifies row
+  key+envelope+target and session before/after delete, rollback on invalidation.
+- No JWT/password/refresh token/session/confirmation proof persisted. Stored
+  command/target are app-private personal data in plaintext, not codec-encrypted.
+  Caller closes connection only while idle; close never deletes pending.
+
+Evidence and self-review
+67new tests: strict protocol, actual PG17 synthetic JSON wire, real SDK HTTP
+loopback (no genuine JWT signatures), and real file-backed SQLite/FFI.
+Covers account and same-owner session rebind, refresh captured-token behavior,
+stale/forged/expired proof, closed gate with0dispatch, loopback test-hook refusal
+for remote HTTPS, timeout/HTTP errors/no retry, exact receipt and typed outcomes.
+Covers pre-dispatch file row, lost response, close/reopen and lookup-only
+recovery, not_found/unknown/rejected retention, new-key blocking, A/B/backend
+partition, redacted durable data, corruption/future schema/no memory fallback,
+disk-open failure, late session invalidation and transaction rollback.
+No prior domain/controller/widget/M2 test modified; original107Progress remain.
+Initial analyzer found29brace-style notices, fixed with scoped dart fix; no
+dependency or unrelated source edits. Additional local self-review tightened
+JSON error redaction and pre-stage proof eligibility; final logs bind final bytes.
+Synthetic SQL fixture is copied from retained PG17 run, NOT new remote data.
+Full final format/analyze/Flutter/Web/oracle/diff results: sibling receipt.
+Runtime Auth opt-ins disabled; retained17M2 SQL-wire tests use old source-bound
+fixture, not fresh M2 SQL/runtime or Android execution. Web retains existing
+CupertinoIcons font warning. No visual/native fidelity/acceptance claim.
+
+Prepared runtime plan, NOT executed
+PROGRESS_M3_JWT_POSTGREST_PLAN_20261206.txt and CASES JSON:
+28cases ALL NOT_RUN. R0 pins DEV/project/source and dedicated A/B login scope,
+then real JWT signature/session/profile and read/lookup/denial paths before any
+Progress mutation. Login itself has Auth-session side effects, explicitly scoped.
+W1 requires separately approved exact account/date/key/envelope/data budget and
+disposition. No automatic account creation/reset, M2 account/session reuse,
+global signout, JWT extraction, synthetic GUC impersonation or settings change.
+Planned cap incl disposition: A10/B3 successful receipts, A11/B3 previews,
+A2/B0phases, A1/B1metrics, A1/B1preferences,0photos/Storage.
+Soft delete retains preferences/tombstones/ledgers; no pretend empty baseline.
+Raw HTTP fixtures are not SDK writer end-to-end evidence. Real SDK mutations
+need a separately reviewed isolated diagnostic opt-in; loopback hook must not
+proxy around current DEV gate. This slice creates neither runner nor activation.
+
+Remaining limits
+M3 PARTIAL. App UI confirmation/composition, real JWT/PostgREST validation and
+native Android/power-loss persistence are NOT evidenced. File close/reopen
+tests are not actual process-kill/device-byte preservation proof.
+No safe abandon protocol yet for indefinitely not_found pending; it stays
+blocked rather than freeing the key. No retention purge/erasure/export promise.
+Private photo rights/byte validation/gateway/TTL/delete/export remain M3 work.
+M2 bounded acceptance and recovered4003 historical exception remain unchanged.
+No subagents/non-author review claimed, no commit/push or original repo access.
+
+Files and receipt
+Four new lib files, four new test/helper files, synthetic SQL read fixture,
+runtime plan/cases, this report and receipt. Updated only existing
+docs/STATUS.md, docs/DECISIONS.md, docs/PLAN.md, docs/AI_PROJECT_BOARD.json.
+Earlier manifests/contracts/apply reports remain frozen historical evidence.
+Final receipt checks baseline673files with only those4documentation changes.
+External validation root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-sdk
+Source hashes, exact final commands/logs/status and remaining runtime cases:
+PROGRESS_M3_SDK_PENDING_20261206.receipt.json.

@@ -1,0 +1,25 @@
+NOURA D1v05 MANUAL RETRY1 — PAT SCOPE REVIEW HOLD — 08/12/2026
+Owner says a new Management PAT was generated with permissions chosen without
+review, then pasted into the private terminal. Attached screenshot is instructions,
+not actual permission selection or credential value. Do not treat its instructions
+as permission to create/rotate/revoke any token.
+Local status READY, no execution permit/root,0DEV/Auth/SQL/Storage/fixture/object.
+READY proves header format only, not provider validity or scope. Keep before BEGIN
+while owner supplies only resource scope and permission LABELS (never token).
+No introspection/API probe outside approved20budget; no token value/RAM/clipboard/
+console capture, new key generation, revocation or Storage/admin mutation done.
+Worker remains bounded by original input deadline; no timer/lease extension.
+Public documentation checked08/12: PAT for this private worker only makes GET
+/v1/projects/{ref}/postgrest and /v1/projects/{ref}/config/storage. Minimum project
+scope noura-dev; Data API config Read only (data_api_config_read), Storage config
+Read only (storage_config_read). No JWT-secret permission required by our validator.
+SQL/MCP and bucket Storage-secret lanes are separate; this PAT needs no write scope.
+Docs: https://supabase.com/docs/guides/platform/personal-access-tokens
+https://supabase.com/docs/reference/api/v1-get-postgrest-service-config
+https://supabase.com/docs/reference/api/v1-get-storage-config
+Actual selected permissions UNKNOWN until owner gives labels/resources. Do not
+infer exposure, successful authentication or database damage. Broad permissions
+are a risk if token is misused/leaked, not proof any action happened. Scope is fixed
+at token creation per docs; consider replacement/revocation only after review and
+owner instruction. Existing approval of20scope/M2idle remains, but hold execution
+for this new credential question. Gateclosed, M3PARTIAL, old evidence unchanged.

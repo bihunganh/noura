@@ -1,0 +1,58 @@
+NOURA M3 — R0 BASIC RETRY2 RESULT / ADMIN POSTFLIGHT — 06/12/2026
+STATUS: STOPPED_NOT_PASS_R0_ADMIN_POSTFLIGHT_MATCH. M3 PARTIAL.
+
+Authorization/source
+Owner requested "thử chạy lại terminal 1 lần nữa để tôi nhập" after RETRY1.
+Same seven cases R01-R06/R10, A/B M2, idle/session-impact consent, gate closed,
+no fixture/Storage. Fresh run/LOOKUP-only keys and two RETRY2 documents; no
+changes to existing runner/Dart/SDK/SQL or old evidence. Hidden input local only.
+Verified repo C:/dev/noura-m2-workout-20261202-151651-verified,
+branch feat/ai-workflow-v2, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Index empty;28/28manifest source pins match, previous claims/results unchanged.
+Manifest PROGRESS_M3_R0_RUNNER_RETRY2_20261206.json SHA256:
+ea36fd6b40510de621e33708b72c919aa2e4edadb6db31924d8be60ea5c21238.
+Offline bootstrap PASS: live entry skipped/no credentials. Fresh preflight packed.
+
+Runtime facts
+Run8983ecd0-fef3-4246-9244-6c095ba34cd2. Child exit1.
+started2026-12-06T16:38:31.748863Z; finished16:38:33.575804Z (23:38 local06/12).
+result STOPPED_NOT_PASS_R0; exactly one trace entry auth/password/A/positive,
+HTTP200. No getUser, PostgREST, B login or logout request traced. All7cases
+NOT_RUN, R07-R09 deferred NOT_RUN, original28case file unchanged.
+Cleanup A NOT_CONFIRMED; B never attempted. No raw SDK output retained.
+HTTP200 is not expected-owner/getUser/JWT proof. Same trace pattern as RETRY1
+does not establish same cause or wrong email/password. SDK response parsing,
+session registration/owner/claim validation or another local guard cannot be
+distinguished from this receipt. Exact root cause UNDETERMINED.
+A new Auth session may have been issued; no session/M2 impact guarantee.
+No verified run-owned session available for operator cleanup. No retry/refresh,
+global/others signout, token/cache discovery or account reset attempted.
+
+Admin postflight, independent of runtime success
+Fresh get_project exact noura-dev/wuhxwgbhioooibquvbrt/ap-southeast-1 ACTIVE_HEALTHY.
+Metadata observed2026-12-06T16:39:21.742556+00:00, after finished_at.
+Pinned read-only query/pack matches7schema sections/16migration entries/PG17.11,
+approved A/B user/profile flags, all12owner/table Progress counts0, Storage0.
+No auth.sessions inventory/Auth setting/private row value inspection.
+Finalizer correctly rejects CORE_NOT_PASS; finalized.json absent; R10 NOT_RUN.
+Metadata match is not a JWT/R0/session-revocation/legacy-data-parity proof.
+Gate false, fixture_writes0, storage_operations0. No preview/execute/native action.
+
+Evidence roots (outside Git, no credentials)
+Run:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-r0-live/8983ecd0-fef3-4246-9244-6c095ba34cd2
+Preflight/activation/bootstrap/terminal:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-r0-retry2-start-1796575018711
+Postflight/assessment:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-r0-retry2-postflight-1796575160453
+Preserve old first run and RETRY1 claim/result bytes.
+
+Closeout checks/limits
+Package/source validation, metadata pack/order validation, fail-closed finalizer,
+board JSON and git diff --check. No runtime source modified during closeout;
+no full Flutter regression rerun claimed for this documentation-only task.
+Updated STATUS/PLAN/DECISIONS/board plus this report/receipt. Author self-review.
+No M3/AC-P/S/native acceptance, non-author review, W1/Storage/new Auth approval.
+Do not perform another blind login. Proposed next step is offline synthetic
+stage diagnosis with fixed redacted categories, then separately bound start
+only if another Auth attempt is requested. No RETRY3 created/launched.

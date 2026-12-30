@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-12",
+  "scope": "M4 isolated working tree, post-6002 review",
+  "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "verdict": "READY_FOR_CONTROLLED_INTEGRATION_TESTING",
+  "merged": false,
+  "post_fix_android_verified": false,
+  "reviewer": "Fresh read-only non-author agent. Static inspection and evidence replay, then review of the three-file fix. Flutter and regression runs by primary agent.",
+  "issues": {
+    "P2": "Draft calendar expiry cleared independent Review selection and data. Fixed and retested.",
+    "P3": "Stale phase recovery guidance pointed to a missing refresh action. Fixed and retested."
+  },
+  "evidence_6002": {
+    "sources": 248,
+    "m3_pins": 67,
+    "ui_files": 36,
+    "required": 116,
+    "absent": 30,
+    "additional_ui_files_checked": 10,
+    "android_replayed_live": false
+  },
+  "reruns": {
+    "before": {
+      "review": 375,
+      "full": 1272,
+      "skipped": 19
+    },
+    "repro_before_fix": {
+      "failed_as_expected": 3
+    },
+    "after": {
+      "review": 379,
+      "full": 1276,
+      "skipped": 19,
+      "extra_c11_tests": 72,
+      "analyzer": "clean",
+      "format_files": 308,
+      "web": "pass with CupertinoIcons warning"
+    }
+  },
+  "validation_root": "%LOCALAPPDATA%/NouraAI/validation/20261212-m4-review-independent-1827",
+  "review_changes": {
+    "lib/features/progress/application/progress_controller.dart": {
+      "before": "2a617caf58f997511ef71a86f276af08384cf5be8b121d39ea77d2e633f313d5",
+      "after": "c7ab08e1d383169d07a278a40c7310b4536e27621cd8a92b42d07d140e2c2150"
+    },
+    "lib/features/progress_review/application/review_app_host.dart": {
+      "before": "15d55995c215aa8bce2c98132817c983189923f9e763892dbc6a1070b3edd17c",
+      "after": "283d808c0de8ecef603a8579060bb861401ac67a062a5ffb024d5c9321166dca"
+    },
+    "test/features/progress_review/review_app_host_test.dart": {
+      "before": "0dfea039bfef6eae10afbfdcc8b699a8373a6a708b0d1d680bb47089b9186ccc",
+      "after": "c5779478c09af356dc5c412a1d66b3fb5676fb80491056db3508e75e1e2c8891"
+    }
+  },
+  "test_inputs": {
+    "progress/progress_controller_test.dart": "2077fd41688efced03e2c5e85a2e0d4b796f6b398b7abf05027c18861ec10891",
+    "progress/progress_review_projection_test.dart": "21ac5a186cf459a7c299d27cfafea3d25e73687ba8d89b58b4d862185c2c6388",
+    "progress/progress_host_binding_test.dart": "edda1af2fef73ccf4d85e8d47731814e21e17eacad5e1432bf75f3063480ca79",
+    "progress/progress_host_providers_test.dart": "c3737a4ee8f00f7d9b88ac1384620d9855a71bab51daa3cf70bfb049610d8a77",
+    "progress/supabase_progress_gateway_test.dart": "59c6568956ad1e9c48e7fce8724e211204bfc17fb538363cc827600cedee9843",
+    "progress/progress_sdk_fixtures.dart": "0e4db16e84cce60625c623c4bfb904819cff6f660b65ca58e3d87ce4ca5519de",
+    "workout/supabase_workout_session_source_test.dart": "0dad37a9a74c40acdb12308dcf6cc38652436b50c7911ee707ba8a7ebd483b6f"
+  },
+  "log_sha256": {
+    "all.log": "eaefe270f9e36b908226a0e442271ab6bef114874f8608c7a208c08bb4036d16",
+    "analyze.log": "08271d3c9c1bcda963988bd22cda08ed3efa31c4856a469dca57f660ae572c3b",
+    "c11.log": "5bfbd9101485a5a9b3c8a72187e0f33cf4d2482879249ec87bf87a3f777d798b",
+    "fixed-all.log": "fa7839aad3af114e105723bafb32044686037825cad3f8ba28a656161cf55a62",
+    "fixed-analyze.log": "0b6592fddf7a6ffd7749a889f37cf58dfb949b6f7070ba70c01e7e47155299d5",
+    "fixed-focused.log": "d8c373c0b5e52ebb760e01a156eef9bbe5a78b9c737f6f26ab1ad7dffcb71d7d",
+    "fixed-format.log": "4943a60f545a49cca8b276f9b0845d912c991ef85091f4371dc46e7d2ef1330a",
+    "fixed-web.log": "6e65b56a0262639bd8565dd83dc5cb3abed050bae5458f94569fd53e3447e738",
+    "focused.log": "62038084fc334a614b272a83914a75cbbf0ba0096ca32c888a10af357187762b",
+    "format.log": "a82a5d33af83bab80bba22923a806d183fbba78a64e6f5c0de630c928d03e078",
+    "host-fixed.log": "4b1885c6517aa03348b3f809197adbb319354fb6d8e3b0e899a2bd47b2a66d69",
+    "repro.log": "a035503bad21d5cafe230c222f7eb962002a4a2ac10112a75d29583917cf94ca",
+    "web.log": "15f84979d70949a17a6588c8cbb4b70db00dee94d8831ea0c2f6b6df71eccfd0"
+  },
+  "source_receipt_sha256": "4253f5fa96b154611e5b72697eedd803217bcc1e712ee70d85d772148ee7603c",
+  "comparison_basis": "Changes relative to shared HEAD under android/, lib/, test/, integration_test/ and pubspec.*. M3 C11 and corrected M4 working trees, not Git merge results.",
+  "working_tree_inventory": {
+    "m4_only": {
+      "android/app/src/main/AndroidManifest.xml": "0211beee44c0df4ca87a02882aff83b185437b15440cb8b927d60dd14772c75a",
+      "lib/app/router/app_routes.dart": "d76b3b3f57b058cbaf2cfbd1cd5aea3633622bdf88bb7f2903d48d777d827c89",
+      "lib/features/nutrition_diary/data/supabase_nutrition_diary_source.dart": "946d388e2f755a26ba4ffb23d4a949ac3b80e4bcdab38d070119e6cb34d3b02e",
+      "lib/features/progress_review/application/review_app_host.dart": "283d808c0de8ecef603a8579060bb861401ac67a062a5ffb024d5c9321166dca",
+      "lib/features/progress_review/application/review_controller.dart": "287d56c254fbd17eb044fbb1253028f2649915e8883016b148090efde1f6a3c7",
+      "lib/features/progress_review/application/review_providers.dart": "6a97f396e832ac2f0ef5e94153b81ea1dde971f51ffb9b5802eb8723d81f2d64",
+      "lib/features/progress_review/application/review_session_phase_bridge.dart": "31a42fa0c748dfdf7bf999633055ba1fc77e0bbbff6c19b234dc694656e0c4f8",
+      "lib/features/progress_review/data/mock_review_source.dart": "bbaf15e2a0f7ba9e8506f7cf90e13ec73d3aed7eda8ff8e40bc36c854f0ac7db",
+      "lib/features/progress_review/data/module_review_source.dart": "87267c759d8055875c9a5e776664c1d1acaa2606f694d8976f3b4f38126875e3",
+      "lib/features/progress_review/data/progress_review_capture.dart": "bb631646e728ededae165462d0f43108ab445a045853907e1e472c64d1c2a5e7",
+      "lib/features/progress_review/data/progress_review_completeness_adapter.dart": "4937f66ac9d7b0318f415d56b0a1cc908df2856112d31293df8a43b4124cfa8c",
+      "lib/features/progress_review/data/progress_review_receipt_producer.dart": "92d26a8d8ec214e84f55bf00f083ff39b92575f4813f5ce433dfc65c33614bcd",
+      "lib/features/progress_review/data/progress_review_witness_capture.dart": "63ef535e092ae19a4d5720d3d0238d7f75cacb141b61787e2e9744c688aa9215",
+      "lib/features/progress_review/data/review_progress_gateway.dart": "dc8f4d562be787d975bbbb817cfeb9bf4116507b8928362b04afb517645ea12a",
+      "lib/features/progress_review/data/workout_review_capture.dart": "629b0d3f5006db567d25e2ff990aedb53e905505ecf92b7f5ca140d724829e7a",
+      "lib/features/progress_review/domain/progress_review.dart": "c77f751e3f770929ea8c377d25e3d78310ae66b5cf1db0e190e96efc5a7965c1",
+      "lib/features/progress_review/presentation/progress_review_page.dart": "d46162cf45e412f219b62a9d5782fdb687483de913c8480e8d48ea705337e3b0",
+      "lib/features/progress_review/presentation/review_nutrition_format.dart": "e129c871563ddcb94f69cb714903cb4030afb85e456883fe5518c4a942313c68",
+      "lib/features/progress_review/presentation/review_route.dart": "239eb65a4f2e5b9f371f33d7d8d69fd74b17ea32cea5618e038b2f4f513c663b",
+      "test/features/progress_review/module_adapter_fixtures.dart": "13078d4569537f012e5f832ca4ddf3127ba515569cfb78c1f1014b8dc70e2f20",
+      "test/features/progress_review/module_adapter_review_test.dart": "d5c6948af3413fb6e68e8f0f4564d8117fe8daedc7f414b7d5912402d50934c9",
+      "test/features/progress_review/module_review_source_test.dart": "85bd605c30f52c3eb13c4792ea0d68c25ffa3098bf7e4247062b5d72faa62958",
+      "test/features/progress_review/progress_review_capture_test.dart": "b1b12299c2c8c6831837ff1b95aaea59fe0cb8c74482df86fdd3d5011c77568c",
+      "test/features/progress_review/progress_review_completeness_adapter_test.dart": "66fcba961dece6917cc6d57d86ecf8a6e2adfe39fa36fdfe9c7c9477a1e76857",
+      "test/features/progress_review/progress_review_page_test.dart": "36cf10f2accee6fbbf02b5451a33a253f340b2bc5278b1120522baccb654ff37",
+      "test/features/progress_review/progress_review_receipt_producer_test.dart": "75a703ae5404c758e307e6fe7a265c5d12575929df2e21e205bc1030c30976ac",
+      "test/features/progress_review/progress_review_regression_test.dart": "50b9ea0cce3289b5ad8f88e4ff222a5ebf047a29186fb701c51b9a8243d2248c",
+      "test/features/progress_review/progress_review_test.dart": "6909a81dccf59dc523c0bae0c1191558a1fd81485c0615e0cf23625199665451",
+      "test/features/progress_review/progress_review_witness_capture_test.dart": "0a1556f2baab5b9b1537e599d0f0a45425abbd5d363e9ca8e9918453e50cac3e",
+      "test/features/progress_review/review_app_host_test.dart": "c5779478c09af356dc5c412a1d66b3fb5676fb80491056db3508e75e1e2c8891",
+      "test/features/progress_review/review_approved_contract_test.dart": "5a4636ee496d410fa47cf2e789a0a232455ea6764b76cb739b0afefea3be4ff9",
+      "test/features/progress_review/review_diary_source_test.dart": "a6e9a8310fe66b7eb585e16ec2b483f8605cd78d39d119ae4dfa060a9dd56617",
+      "test/features/progress_review/review_session_phase_bridge_test.dart": "33e99e07bed02e5aec740b13788f8901f3e672e323b1e785881a453666ceb365",
+      "test/features/progress_review/review_test_support.dart": "03e1ba6e90377c5ab44600d737b437add51f95703f7cf55312c82c281c9dbb03",
+      "test/features/progress_review/workout_review_capture_test.dart": "309ff948d09cf77a65602fdc35658c5ef4f651f544e3d189b1c465591ea45708"
+    },
+    "same": {
+      "lib/app/noura_app.dart": "4cb946d2692e7a495e88c335fc77d7382edb027cbcf22a992ebe6c9b4105d578",
+      "lib/core/config/progress_candidate_qa_targets.dart": "268d6f08ea39552d72e20b027238789da8d5cda887a42ac4ed72fcfbb4f64fff",
+      "lib/core/config/progress_dev_origin.dart": "715643124d7eb19cc20416eec4b82386e402bf6018c3f418b6066acccbba0795",
+      "lib/features/progress/application/progress_android_photo_providers.dart": "2900730f1fb614666245fbb794d74c0eb341d5808e84102567c98261a3df6f59",
+      "lib/features/progress/application/progress_comparison_media_binding.dart": "a49a83270a00024cbc0c4d4a49503d09d7dd364a9dfbdd194c54a81fe265fcdc",
+      "lib/features/progress/application/progress_draft_submission.dart": "7c44b5ff1e89955f4d796c4fc5bc1370792354889d39abc91fb3b95fc1edd28f",
+      "lib/features/progress/application/progress_host_binding.dart": "e7cec9b45734eecbd5af3045c062482d0474d09ad984e143da474118974d5aad",
+      "lib/features/progress/application/progress_host_providers.dart": "ae164b31f7b0a932bd33ed53874fa2df763bcf29f983f7c85c2ca4520a44b6ad",
+      "lib/features/progress/application/progress_media_host_binding.dart": "ecf73ab1abdb0e4e8b4fd87bc8cf4941e98388162d501ed29a3c208245be63b1",
+      "lib/features/progress/application/progress_media_providers.dart": "4ec141b988e7598f4d9300a5c02dbeec45696b2cff3f84cafc459df104aa0fb6",
+      "lib/features/progress/application/progress_pending.dart": "9bf79736be20fc28a45a9a5bece2e25d00038489b3ae3a408e851c87d8c3aa10",
+      "lib/features/progress/application/progress_photo_deletion.dart": "2d82ac18c7dc066e5c083e7165c4822ce89379a8a58b6a14c71eb21df767b997",
+      "lib/features/progress/application/progress_photo_deletion_controller.dart": "aae79ceccdc0364d1a4db2a5d64f2a8cd7755b0875da896dbc7d0614406546e9",
+      "lib/features/progress/application/progress_photo_deletion_providers.dart": "0cc3db00cc5ea6a50060b1b18e7b0ae751d5c814e399807106fe3a8f326ebf4f",
+      "lib/features/progress/application/progress_photo_entry_controller.dart": "d7de63e2237b8a000d626e8b1f9d1ff19c0a6bcde592f3c7455ab37d74207745",
+      "lib/features/progress/application/progress_photo_entry_providers.dart": "17c3b91e592865ac8bef1caea2a14709e3b95ccc89862d99ba786666bb89166c",
+      "lib/features/progress/application/progress_photo_submission.dart": "ef360054d963326b13bfa6981fbaea054596ab42669b9a41afd9ceda0bf73cbf",
+      "lib/features/progress/application/progress_private_media_controller.dart": "0726bf3c91322195773e2665bc9c6d1b9706197bbe54c5a96285c4b80a5eb619",
+      "lib/features/progress/application/progress_protocol.dart": "ddad7a26c43d694e4331d3cabf729a1371030dc6efa03b48eb2353b60c5a3184",
+      "lib/features/progress/application/progress_review_projection.dart": "cac4d47bf3f33151bf4cc7b084a6125eade987b89552f741fa1ca9d6c96a299a",
+      "lib/features/progress/application/progress_runtime_policy.dart": "24803e2a676787262d672df436316accb110a8512887891a3ef286b47b1a85a1",
+      "lib/features/progress/application/progress_submission_providers.dart": "81bc3737ad56a14c5ab2de10c5bfd4546dda7caaa86ccb53c919426f9bbbe7ea",
+      "lib/features/progress/data/progress_candidate_faults.dart": "7f720899fea40ed5b1733fbb4a7bb986cb53dc5261d7fcbc4be545e0e3b439fd",
+      "lib/features/progress/data/progress_candidate_http.dart": "3557f8fffb098b236a18207f187a61bffca964d4440677618d156b458316c41b",
+      "lib/features/progress/data/progress_direct_photo_gateway.dart": "53166301507176a962391130aa381ef07a614aac0e2ae22d436af28810a3116c",
+      "lib/features/progress/data/progress_media_grant_http_io_v01.dart": "ebbdf11bfd42e2e105beb0fbbfff69fc505d952c64225dee8d330ac4a9e95c93",
+      "lib/features/progress/data/progress_media_grant_http_v01.dart": "8c68a1d840c194b3e40a1c8594a7e867b93b766c37edc599bdf6ca6b73ef9730",
+      "lib/features/progress/data/progress_media_grant_source_v01.dart": "c9ab2006a86c3de5e088b63a8eb06a843171696f2ac0f0a291238d92cc209d48",
+      "lib/features/progress/data/progress_media_http.dart": "1123816fd96d5f82568b5e3a2dea4a68ea740fe0534b69d55cc2832a676c0c23",
+      "lib/features/progress/data/progress_media_http_io.dart": "f8aed010ddb727dad09e0280f36a0604b0de9f0ea2bd90135ddbf957fd43b5af",
+      "lib/features/progress/data/progress_media_http_unsupported.dart": "e6eaaa48305e127593f2bd3df680c7a11bad5c0424d47c795d3d08911d68e5e3",
+      "lib/features/progress/data/progress_media_transport.dart": "b6815a5f5c101c758fa7b0df15a7a51f2d23c5c8b96537461ca0fa53b567c457",
+      "lib/features/progress/data/progress_native_photo_picker.dart": "e54c2e9266cd69c68eafbe0d716a43cbb655fd688946d8dfcbc03a27d8d70d62",
+      "lib/features/progress/data/progress_normalized_photo_picker.dart": "0f69aa77ada11062f79417745a3cc0091d62535b55cd2a6d6fb7fb37799f205a",
+      "lib/features/progress/data/progress_photo_delete_gateway.dart": "e2bcf007199572e178400148a1246c817991f2c0912da81a204d1d15bce6dc5d",
+      "lib/features/progress/data/progress_photo_delete_http.dart": "7be70ccda247df27deac8c18b607e251e3ecc7544fdfc9b59e1d503a211d5f2d",
+      "lib/features/progress/data/progress_photo_delete_http_io.dart": "3cc6c599cc1cc64c22272571c0927e1702c614031879bcfd831b8af172f1b2cc",
+      "lib/features/progress/data/progress_photo_delete_http_unsupported.dart": "df6c5deb19856357e31bcf595df7024307f4565e2d87986faaad5a07cf1351d0",
+      "lib/features/progress/data/progress_photo_delete_runtime.dart": "8dbd67c292a71672a2c6ada7b06238abffa3450842326c0c6cf6f32a71ba70c6",
+      "lib/features/progress/data/progress_photo_upload_gateway.dart": "16903d18996bc3e09a7fad0370c9ae98df44df6f486eface631c3465214955d1",
+      "lib/features/progress/data/progress_photo_upload_http.dart": "145f15c62c79d9954cde251c1af80cf41206e294c0ebf49d91e7d1221728f948",
+      "lib/features/progress/data/progress_photo_upload_http_io.dart": "54a05262253743f9e871984749c22934b4fa1eb4b9116cbda2cead09af290b3f",
+      "lib/features/progress/data/progress_photo_upload_http_unsupported.dart": "f53146ed2bc015da09477a79c3c891963f14b9fa995e52b0e589b9484eabffa9",
+      "lib/features/progress/data/progress_photo_upload_runtime.dart": "d0443fef72f64bddcfb10ab9b68c3195c075ecd3235a9a3135f7c116365bde73",
+      "lib/features/progress/data/progress_private_media_runtime.dart": "0c459907bbe8c4f50a6966979e283721a386e30138bcb88de962830fb163e621",
+      "lib/features/progress/data/sqlite_progress_pending_store.dart": "0c947b4cfe1f4af32825573acc95ee39006aa6149ab22674f7dd61ba113b449e",
+      "lib/features/progress/data/sqlite_progress_photo_delete_journal.dart": "12942ab915db3f7c0e1c11ad961c65b50c36927a127b892178652bc7d5fe76c2",
+      "lib/features/progress/data/sqlite_progress_photo_journal.dart": "474807d7f3bbc4a97bc18e33e2d125506de66a8ede130b10b9ed03b143b50124",
+      "lib/features/progress/data/supabase_direct_photo_io.dart": "6765952459dba12001f0ad8a5d34ab64d8befa2957988ef90633290258907769",
+      "lib/features/progress/data/supabase_progress_media_credentials.dart": "66696efcfb7cf627a3383f0e8bc18f8783ae30a91fba772fb63f5ee4f28a9897",
+      "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+      "lib/features/progress/presentation/progress_media_section.dart": "afde61bd69cba987082e960a7c91e3e9287d5acd630c9449ea9040a82a576a3e",
+      "lib/features/progress/presentation/widgets/progress_confirmation_section.dart": "43eb07f6fd899626585468a7ffe8647633da395d1550d112ef579817f02dbb47",
+      "lib/features/progress/presentation/widgets/progress_local_panel.dart": "b122e60707f6e6d635305ba6c3a9a74b80dc1b6e7c9f4b6adb281cec660b3353",
+      "lib/features/progress/presentation/widgets/progress_pending_recovery_section.dart": "00e67930cb08b3ac85c1346649df51e320375c70eada13a253dc4c780175ec4f",
+      "lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart": "851c415a59c4828606e0d3f994137bd9b03c56b4f7ea08239554851cabc54d35",
+      "lib/features/progress/presentation/widgets/progress_photo_entry_section.dart": "3d3d03b0f52987c169919664f173e0da7f78fc245df33d349c3ef766af29e754",
+      "lib/features/progress/presentation/widgets/progress_private_photo_panel.dart": "2f71219c90c86a649cd78754eebf511c7155f231256eb4716fe68a26041dc087",
+      "pubspec.lock": "9de4c8bbca6f2a73e0243fb6e9face50605bb56066a3699c38cf07a05e8d40b2",
+      "pubspec.yaml": "3b4de43a5c361fbbbb91458073ad0c593c667bc6aafcfadedb9a1b87237075dd",
+      "test/widget_test.dart": "d798325356bf168514dc9e42a8de8e778559507d3b019621584a1a854abff18d"
+    },
+    "diverged": {
+      "android/app/build.gradle.kts": {
+        "m4": "557d0545163fde0acded69469a28ebd5a5137867ea48f94662460f83e09ad85d",
+        "m3": "b78311206fb80e1825b873765c24b902477b9b822608f45232c14b9f099afad7"
+      },
+      "lib/app/router/app_router.dart": {
+        "m4": "c9749236e63d1d37fd2e19dc41ae451df5cf81cdb06289d0f5bdc59a72b2e05f",
+        "m3": "23c9e52a511717f3ecfa3b111b6f689840606ec9640bb6a39b853309cc998215"
+      },
+      "lib/features/progress/application/progress_controller.dart": {
+        "m4": "c7ab08e1d383169d07a278a40c7310b4536e27621cd8a92b42d07d140e2c2150",
+        "m3": "eba4187232b2cfaa52ac5f595c6c1e8b5f5a5d1e1adb11813caeb26ee39de740"
+      },
+      "lib/features/progress/data/supabase_progress_gateway.dart": {
+        "m4": "aca03a4c23fe22161bfdae0f2b84b78aee04da5dfdcc7dc16085dc20f0663ab4",
+        "m3": "e0ca624c44c9f67b0c78d3ae7a271c0eb2e6bc165302e5a002f182521d4c8c28"
+      },
+      "lib/features/progress/presentation/progress_page.dart": {
+        "m4": "96eaf7515e7fa1e254c79b56ef897df469b6cd35efdbfa1ee6e8b94cce4cada3",
+        "m3": "602475bb79e1c16f8e8d49c4ff338d9a7df06acdb2c29bd69d7a6d27ffb3655d"
+      },
+      "lib/main.dart": {
+        "m4": "342f02d5bf2cdec4033572d12c30b2ae0553605079bb3db62ed2df50a987e581",
+        "m3": "21b7421811b4b196f485e087b38246b92b367b510554c9e97f3837048f5a3c02"
+      },
+      "test/app/router/auth_routing_test.dart": {
+        "m4": "74cae6de70d143feab5892444de7462a4d831c553b7982ff4f5675a2b0eab251",
+        "m3": "ad9e0ecde624d31f4e540bf7d484eca37eead5701bcc2f431c2d0860327cbc31"
+      }
+    },
+    "m3_only_count": 106
+  }
+}

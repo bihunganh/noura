@@ -1,0 +1,54 @@
+{
+  "kind": "NOURA_M3_D1_RUNNER_SQL_OFFLINE_RECEIPT_V1",
+  "status": "PASS_BOUNDED_OFFLINE",
+  "owner_policy_design_approved": true,
+  "live_DEV_start_approved": false,
+  "new_files": [
+    "tools/progress_runtime/d1_offline_v01.py",
+    "tools/progress_runtime/test_d1_offline_v01.py",
+    "tools/progress_runtime/test_d1_postgres_v01.py",
+    "supabase/proposals/progress_media_d1_catalog_v01.sql",
+    "docs/m3/PROGRESS_M3_PHOTO_D1_OWNER_APPROVAL_20261207.txt",
+    "docs/m3/PROGRESS_M3_D1_OFFLINE_RUNNER_CONTRACT_20261207.txt",
+    "docs/m3/PROGRESS_M3_D1_OFFLINE_PACKAGE_20261207.json",
+    "docs/m3/CODEX_PROGRESS_M3_D1_RUNNER_SQL_OFFLINE_REVIEW_20261207.txt",
+    "docs/m3/PROGRESS_M3_D1_RUNNER_SQL_SOURCE_CAPSULE_20261207.json",
+    "docs/m3/CODEX_PROGRESS_M3_D1_RUNNER_SQL_OFFLINE_REVIEW_20261207.receipt.json"
+  ],
+  "outputs_sha256": {
+    "tools/progress_runtime/d1_offline_v01.py": "ffa16a743804eb765033aa724b3fa225b5e972d444f0e29d1e5e0a6c23153985",
+    "tools/progress_runtime/test_d1_offline_v01.py": "ace61d16ab124ff1d63c83182faf8c7c02aaa01ae736cde7ffac41dfa15d72e6",
+    "tools/progress_runtime/test_d1_postgres_v01.py": "b18baddca8013579204840f94f128c39ede6a5aafad53c77455bb8380197805c",
+    "supabase/proposals/progress_media_d1_catalog_v01.sql": "f5f414bbe93a2ec6c080d5939cadb1067fa7db7e643fbae5c0734dbbb804bdd5",
+    "docs/m3/PROGRESS_M3_PHOTO_D1_OWNER_APPROVAL_20261207.txt": "cd96bbe4a7ad2f28348f5e23af8aa42e5be29b339e31e173a4272171eb1205dd",
+    "docs/m3/PROGRESS_M3_D1_OFFLINE_RUNNER_CONTRACT_20261207.txt": "2b8378675f4e8f8a5b4efe7acd2259c8014388016aca64af9766304c4231d8d3",
+    "docs/m3/PROGRESS_M3_D1_OFFLINE_PACKAGE_20261207.json": "6c09de6b52d606310c5b9162f3ee574e204b986aa894613b629cfcd986dd2142",
+    "docs/m3/CODEX_PROGRESS_M3_D1_RUNNER_SQL_OFFLINE_REVIEW_20261207.txt": "4ac8f723718327ab173c7989e580dfa485d347cc1e00d0249af69370cb24de0b",
+    "docs/m3/PROGRESS_M3_D1_RUNNER_SQL_SOURCE_CAPSULE_20261207.json": "b84d784e11f57ddf965ee58561e2b9d7ad44c0449eb28fe34f4ffcb2cbe276f9"
+  },
+  "receipt_excludes_self": true,
+  "runner_tests": 26,
+  "local_PG_checks": 43,
+  "Flutter_tests_passed": 1392,
+  "Flutter_skips": 24,
+  "Flutter_failed": 0,
+  "format_analyze_Web": "PASS",
+  "prior_source_preserved": 634,
+  "hosted_Auth_DEV_SQL_apply_fixture_Storage_actions": 0,
+  "Flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "evidence_dir": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-d1-runner-offline-v1",
+  "operational_docs_sha256": {
+    "docs/STATUS.md": "538e4e61efd18c17aaeb90475f44d272750a9803cf6acadad8ddf152d0a7293f",
+    "docs/PLAN.md": "7fc8f441c430ea4ec52f412039d788da2df91df06d93e32a4629e4a0f8a9bb79",
+    "docs/DECISIONS.md": "8ac3dbe3908eb5e8473685c17bc21f3ecd28fb41e308e4b02d1e1ba5437505b4",
+    "docs/AI_PROJECT_BOARD.json": "1a8a21fa661ee46abf9bad591d95eb4291fdbe0a422f7a87ac8047c7cb762cae"
+  },
+  "live_prerequisites": [
+    "actual SDK SR2 old34/schema",
+    "hosted admin/Storage capability and privileged bypass audit",
+    "trusted admin/credential transport",
+    "exact migration/query/request capsule",
+    "fresh owner start"
+  ]
+}

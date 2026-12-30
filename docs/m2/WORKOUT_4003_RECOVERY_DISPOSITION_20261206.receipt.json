@@ -1,0 +1,17 @@
+{
+  "decision": "ACCEPT_RECOVERED_BASELINE_WITH_EXPLICIT_HISTORICAL_EXCEPTION",
+  "owner_delegated": true,
+  "decided_by": "assistant under explicit owner delegation",
+  "private_byte_parity_proved": false,
+  "historical_incident_erased": false,
+  "backup_recheck": {
+    "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261205-m2-d3-native-r1\\incident-backup\\userdata-qemu.after-runner.qcow2",
+    "bytes": 9189654528,
+    "sha256": "0301341bf9ec04c33dddd2da5d7c751100dbc4fd28c514ade13415316ab40f38",
+    "matches_incident_receipt": true,
+    "content_mounted_or_read_for_credentials": false
+  },
+  "report_sha256": "2ebaf7a01a5a1db662ec152e37b5a07f73257a4dbb3a424dd29f05a7a1e026eb",
+  "incident_input_sha256": "73141c31ab34e5ba86dca77168e2f4aa3b98006a3eae05143d51d3e581a443b6",
+  "final_m2_acceptance_granted": false
+}

@@ -1,0 +1,216 @@
+{
+  "Dart_changed_files": 0,
+  "Dart_formatted_files": 290,
+  "Flutter_conditional_skip": 25,
+  "Flutter_pass": 1405,
+  "Git": [
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/m3-completion-20261207",
+      "diff_check": 0,
+      "index_empty": true,
+      "path": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura"
+    },
+    {
+      "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+      "branch": "feat/ai-workflow-v2",
+      "diff_check": 0,
+      "index_empty": true,
+      "path": "C:\\dev\\noura-m2-workout-20261202-151651-verified"
+    }
+  ],
+  "M3": "PARTIAL",
+  "PowerShell_AST_parse": "PASS",
+  "PowerShell_console_executed": false,
+  "Web_build": "PASS",
+  "Web_existing_warning": "CupertinoIcons font expected but absent; no dependency change",
+  "actual_current_task": {
+    "Auth": 0,
+    "DEV_calls": 0,
+    "SQL_apply": 0,
+    "Storage_create": 0,
+    "actual_owner_grant_created": false,
+    "console_intent_created": false,
+    "execution_permit_created": false,
+    "fixture_or_object_writes": 0,
+    "input_claim_created": false,
+    "real_credentials_entered": false
+  },
+  "analyzer_issues": 0,
+  "date": "2026-12-08",
+  "evidence_directory": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261208-m3-d1-v06-prepared-offline",
+  "flutter_checks": [
+    {
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "name": "test"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "web"
+    }
+  ],
+  "gates": "ALL_PROGRESS_CLOSED",
+  "intermediate_failures_preserved": true,
+  "kind": "NOURA_D1V06_PREPARATION_RESULTS",
+  "known_limits": [
+    "No independent review",
+    "No GUI console launch or real key entry",
+    "No fresh DEV metadata or current permission proof",
+    "No provider or Android/native acceptance",
+    "Historical RETRY2 partial postflight unchanged"
+  ],
+  "manifest_sha256": "e3c96fd8f7b09a0ecaf41b639e741a982566d9fc72ad102822f226bdb96457a5",
+  "mismatches": 0,
+  "modified_existing_files": [
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/PLAN.md",
+    "docs/STATUS.md"
+  ],
+  "negative_CLI": {
+    "DEV_calls": 0,
+    "launcher_and_controller_default_plan_only": true,
+    "normal_transient_CLI_denied": [
+      {
+        "args": [
+          "--begin"
+        ],
+        "exit_code": 2
+      },
+      {
+        "args": [
+          "--review-audit"
+        ],
+        "exit_code": 2
+      },
+      {
+        "args": [
+          "--request",
+          "PROJECT_PRE"
+        ],
+        "exit_code": 2
+      },
+      {
+        "args": [
+          "--accept",
+          "PROJECT_PRE"
+        ],
+        "exit_code": 2
+      },
+      {
+        "args": [
+          "--http",
+          "REST_CONFIG_PRE"
+        ],
+        "exit_code": 2
+      }
+    ],
+    "real_planned_paths_absent": true
+  },
+  "new_source_inputs": 13,
+  "offline_fake_HTTP_wall_seconds": 2.934064600005513,
+  "package_sha256": "379ee7db250c2dfdd8b6bbc7273ba6a50069ce14202d201cdb815f1b7ba79635",
+  "persistent_controller_actual_process": true,
+  "private_worker_actual_process_with_fake_reader_TLS": true,
+  "proposed_request_budget": {
+    "Auth": 0,
+    "SQL_apply": 2,
+    "bucket_create": 1,
+    "fixture": 0,
+    "objects": 0,
+    "readonly": 17,
+    "retry": 0,
+    "total": 20
+  },
+  "protected_external_count": 100,
+  "protected_source_count": 832,
+  "provider_latency_not_proved": true,
+  "python_suites": [
+    {
+      "exit_code": 0,
+      "suite": "v06-tests-final"
+    },
+    {
+      "exit_code": 0,
+      "suite": "frozen-channel-fix-regression"
+    },
+    {
+      "exit_code": 0,
+      "suite": "frozen-private-retry2-regression"
+    }
+  ],
+  "real_planned_paths_absent": true,
+  "real_source_verifier": {
+    "authority_cached": false,
+    "bootstrap_seconds": 15.381186799990246,
+    "byte_hash_cache_across_passes": false,
+    "files": 1687,
+    "git_repositories": 2,
+    "static_proof_only": true,
+    "trees": 7
+  },
+  "review_independent": false,
+  "status": "PASS_OFFLINE_AUTHOR_REVIEW_PENDING_OWNER_START",
+  "structural_review": {
+    "Broker_AST_identical": true,
+    "Wire_only_two_offline_fences_removed_and_two_versioned_imports_changed": true,
+    "bridge_changed_nodes": [
+      "Context",
+      "grant",
+      "grant_path",
+      "input_root",
+      "prepare",
+      "require_current_paths",
+      "worker"
+    ],
+    "public_scope_review": "GET config requires data_api_config_read/storage_config_read; no write scopes",
+    "review_type": "AUTHOR_STRUCTURAL_REVIEW_NOT_INDEPENDENT"
+  },
+  "suite_counts_are_not_distinct_cases": true,
+  "suite_pass_counts": [
+    51,
+    51,
+    31
+  ],
+  "timezone": "Asia/Saigon"
+}

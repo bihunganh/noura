@@ -5,17 +5,18 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/vi_format.dart';
 import '../../../core/widgets/noura_metric_summary.dart';
 import '../../../core/widgets/noura_inline_message.dart';
 import '../../../core/widgets/noura_mascot_stage.dart';
-import '../../../core/widgets/noura_progress_ring.dart';
-import '../../../core/widgets/noura_surface.dart';
-import '../../../core/widgets/noura_scene_background.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/auth_models.dart';
 import '../application/onboarding_controller.dart';
 import '../domain/onboarding_profile.dart';
+import '../domain/fiber_target.dart';
+import 'widgets/onboarding_guide.dart';
 import 'widgets/onboarding_step_scaffold.dart';
+import '../../../core/widgets/noura_wrap_text.dart';
 
 class DailyPlanPage extends ConsumerStatefulWidget {
   const DailyPlanPage({super.key});
@@ -65,26 +66,107 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
 
     return OnboardingStepScaffold(
       step: 4,
-      stepLabel: 'Plan',
-      title: 'Your daily plan',
-      subtitle: 'Estimated starting target based on the details you provided.',
+      stepLabel: 'Kế hoạch',
+      title: 'Kế hoạch hằng ngày',
+      subtitle: '${goal.label} · Mức ước tính cho cả ngày',
       actionLabel: isSignedInIncomplete
-          ? 'Save plan'
-          : 'Create account & save plan',
+          ? 'Lưu kế hoạch'
+          : 'Tạo tài khoản và lưu kế hoạch',
       mascotAsset: NouraMascotAssets.holdingShaker,
-      mascotLabel: 'NOURA presents your daily nutrition plan',
-      mascotPlacement: NouraMascotPlacement.fullBodyLeading,
-      // Mascot: x (-1 left, 0 center, 1 right), y (-1 top, 1 bottom).
-      mascotAlignment: const Alignment(1.5, 1),
-      mascotHeight: 284,
-      compactMascotHeight: 112,
-      mascotMaxWidth: 260,
-      cardOverlap: 144,
-      backgroundAsset: NouraBackgroundAssets.dailyPlan,
+      mascotLabel: 'NOURA giới thiệu kế hoạch dinh dưỡng hằng ngày',
       actionIsLoading: isSignedInIncomplete && auth.isSubmitting,
       onAction: auth.isSubmitting
           ? null
           : () => _complete(context, ref, auth.session.status),
+      afterAction: [
+        const SizedBox(height: AppSpacing.sm),
+        NouraWrapText(
+          'Sau khi lưu · Hôm nay → Ghi món ăn',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        const Divider(height: 24),
+        NouraWrapText(
+          'Hiểu kế hoạch',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        OnboardingGuide(
+          key: const Key('nutrient-guide'),
+          title: 'Những con số này có nghĩa gì?',
+          children: [
+            const NouraWrapText(
+              'kcal là đơn vị đo năng lượng. NOURA cộng năng lượng từ đồ ăn và thức uống bạn ghi trong ngày.',
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            NouraWrapText(
+              '${plan.proteinGrams} g chất đạm không đồng nghĩa với ${plan.proteinGrams} g thịt. Cá, trứng và đậu phụ cũng có đạm.',
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            NouraWrapText(
+              '${plan.carbohydrateGrams} g tinh bột và đường không đồng nghĩa với ${plan.carbohydrateGrams} g cơm. Khoai, bánh mì và trái cây cũng có nhóm chất này.',
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            NouraWrapText(
+              '${plan.fatGrams} g chất béo là tổng lượng chất béo từ các món, kể cả dầu ăn và các loại hạt.',
+            ),
+          ],
+        ),
+        const OnboardingGuide(
+          key: Key('portion-guide'),
+          title: 'Tôi không có cân thực phẩm thì sao?',
+          children: [
+            NouraWrapText(
+              'Thử ghi một món quen thuộc trước. Nếu có bao bì, xem khối lượng ghi trên nhãn và ước lượng phần bạn đã ăn.',
+            ),
+            SizedBox(height: AppSpacing.xs),
+            NouraWrapText(
+              'Một bát cơm có thể đầy hoặc vơi. Nếu chưa biết số gam và món chưa có gợi ý khẩu phần, hãy kiểm tra lại lượng ăn trước khi lưu.',
+            ),
+          ],
+        ),
+        OnboardingGuide(
+          key: const Key('calculation-guide'),
+          title: 'NOURA tính thế nào?',
+          children: [
+            NouraWrapText(
+              'Từ tuổi, chiều cao, cân nặng và cách tính bạn đã chọn, công thức Mifflin–St Jeor ước tính cơ thể dùng khoảng ${viInteger(plan.reeKcal.round())} kcal mỗi ngày khi nghỉ ngơi.',
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            NouraWrapText(
+              'Khi tính cả vận động, mức duy trì cân nặng ước tính là ${viInteger(plan.tdeeKcal.round())} kcal mỗi ngày. NOURA điều chỉnh theo mục tiêu và làm tròn kết quả.',
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _SummaryRow(label: 'Mục tiêu', value: goal.label),
+            const SizedBox(height: AppSpacing.sm),
+            _SummaryRow(label: 'Vận động', value: profile.activityLevel!.label),
+            if (profile.resistanceTrainingFrequency != null) ...[
+              const SizedBox(height: AppSpacing.sm),
+              _SummaryRow(
+                label: 'Tập sức mạnh',
+                value: profile.resistanceTrainingFrequency!.label,
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              const NouraWrapText(
+                'Số ngày tập sức mạnh chỉ để bạn theo dõi, không cộng thêm năng lượng.',
+              ),
+            ],
+            if (profile.targetWeightKg != null) ...[
+              const SizedBox(height: AppSpacing.sm),
+              _SummaryRow(
+                label: 'Cân nặng mục tiêu',
+                value: '${_formatNumber(profile.targetWeightKg!)} kg',
+              ),
+            ],
+            if (goal.weightGoal != null) ...[
+              const SizedBox(height: AppSpacing.sm),
+              _SummaryRow(
+                label: 'Hướng thay đổi cân nặng',
+                value: goal.weightGoal!.directionLabel,
+              ),
+            ],
+          ],
+        ),
+      ],
       children: [
         if (isSignedInIncomplete && pageError != null) ...[
           NouraInlineMessage(
@@ -94,105 +176,85 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        Center(
-          child: NouraProgressRing(
-            value: 1,
-            label: 'Daily calories',
-            valueLabel: '${plan.calorieTarget} kcal',
-            color: const Color.fromARGB(255, 255, 117, 48),
-            size: 144,
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          decoration: BoxDecoration(
+            color: AppColors.of(context).hero,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              NouraWrapText(
+                'Năng lượng mỗi ngày',
+                style: TextStyle(color: AppColors.of(context).onHero),
+              ),
+              const SizedBox(height: 4),
+              NouraWrapText(
+                '${viInteger(plan.calorieTarget)} kcal',
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                  color: AppColors.of(context).lime,
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.sm),
         NouraMetricSummary(
           first: isBodyComposition
               ? NouraMetricItem(
-                  label: 'Daily protein',
+                  label: 'Chất đạm',
                   value: '${plan.proteinGrams} g',
-                  color: AppColors.metricProtein,
-                  iconWidget: const _ChickenDrumstickIcon(
-                    color: AppColors.metricProtein,
+                  color: AppColors.of(context).metricProtein,
+                  iconWidget: _ChickenDrumstickIcon(
+                    color: AppColors.of(context).metricProtein,
                   ),
                 )
               : NouraMetricItem(
-                  label: 'Carbs',
+                  label: 'Tinh bột và đường',
                   value: '${plan.carbohydrateGrams} g',
-                  color: AppColors.metricCarbohydrate,
+                  color: AppColors.of(context).metricCarbohydrate,
                   icon: Icons.bolt_rounded,
                 ),
           second: isBodyComposition
               ? NouraMetricItem(
-                  label: 'Carbs',
+                  label: 'Tinh bột và đường',
                   value: '${plan.carbohydrateGrams} g',
-                  color: AppColors.metricCarbohydrate,
+                  color: AppColors.of(context).metricCarbohydrate,
                   icon: Icons.bolt_rounded,
                 )
               : NouraMetricItem(
-                  label: 'Protein',
+                  label: 'Chất đạm',
                   value: '${plan.proteinGrams} g',
-                  color: AppColors.metricProtein,
-                  iconWidget: const _ChickenDrumstickIcon(
-                    color: AppColors.metricProtein,
+                  color: AppColors.of(context).metricProtein,
+                  iconWidget: _ChickenDrumstickIcon(
+                    color: AppColors.of(context).metricProtein,
                   ),
                 ),
           third: NouraMetricItem(
-            label: 'Fat',
+            label: 'Chất béo',
             value: '${plan.fatGrams} g',
-            color: AppColors.metricFat,
+            color: AppColors.of(context).metricFat,
             icon: Icons.water_drop_outlined,
+          ),
+          fourth: NouraMetricItem(
+            label: 'Chất xơ',
+            value: '${fiberTargetGrams(plan.calorieTarget)} g',
+            color: AppColors.of(context).secondary,
+            icon: Icons.eco_rounded,
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        NouraSurface(
-          color: const Color(0xFFE7F3FC),
-          borderColor: const Color(0xFFB9D9EF),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _SummaryRow(label: 'Focus', value: goal.focus.label),
-              const SizedBox(height: AppSpacing.sm),
-              _SummaryRow(label: 'Goal', value: goal.label),
-              const SizedBox(height: AppSpacing.sm),
-              _SummaryRow(
-                label: 'Activity',
-                value: profile.activityLevel!.label,
-              ),
-              if (profile.resistanceTrainingFrequency != null) ...[
-                const SizedBox(height: AppSpacing.sm),
-                _SummaryRow(
-                  label: 'Resistance training',
-                  value: profile.resistanceTrainingFrequency!.label,
-                ),
-              ],
-              if (profile.targetWeightKg != null) ...[
-                const SizedBox(height: AppSpacing.sm),
-                _SummaryRow(
-                  label: 'Target weight',
-                  value: '${_formatNumber(profile.targetWeightKg!)} kg',
-                ),
-              ],
-              if (goal.weightGoal != null) ...[
-                const SizedBox(height: AppSpacing.sm),
-                _SummaryRow(
-                  label: 'Weight direction',
-                  value: goal.weightGoal!.directionLabel,
-                ),
-              ],
-            ],
-          ),
+        NouraWrapText(
+          'Số gam là tổng lượng mỗi chất trong ngày.',
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
         if (isBodyComposition) ...[
           const SizedBox(height: AppSpacing.md),
-          Text(
+          NouraWrapText(
             goal.bodyCompositionGoal!.planExplanation,
             key: const Key('body-composition-plan-explanation'),
             style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Nutrition is only one part of body-composition progress. '
-            'NOURA does not provide a workout schedule in this version.',
-            style: Theme.of(context).textTheme.labelSmall,
           ),
         ],
         if (profile.resistanceTrainingFrequency ==
@@ -200,17 +262,15 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
           const SizedBox(height: AppSpacing.md),
           const NouraInlineMessage(
             message:
-                'Muscle-focused goals also require a consistent resistance-training '
-                'stimulus. NOURA currently supports the nutrition side of your plan.',
+                'Kế hoạch này tập trung vào ăn uống. Tập sức mạnh đều đặn, chẳng hạn như chống đẩy, cũng giúp phát triển cơ.',
             key: Key('resistance-training-note'),
-            tone: NouraMessageTone.warning,
           ),
         ],
         if (plan.lowerBoundaryApplied) ...[
           const SizedBox(height: AppSpacing.md),
           const NouraInlineMessage(
             message:
-                'A conservative lower calorie boundary was applied to this estimate.',
+                'NOURA đã nâng mức ước tính lên mức năng lượng tối thiểu của kế hoạch.',
             key: Key('lower-boundary-note'),
             tone: NouraMessageTone.warning,
           ),
@@ -218,16 +278,17 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
         if (plan.proteinCapApplied) ...[
           const SizedBox(height: AppSpacing.md),
           const NouraInlineMessage(
-            message: 'The protein target was capped at 30% of daily calories.',
+            message:
+                'Mục tiêu chất đạm được giới hạn ở 30% năng lượng mỗi ngày.',
             key: Key('protein-cap-note'),
             tone: NouraMessageTone.warning,
           ),
         ],
         const SizedBox(height: AppSpacing.md),
-        Text(
-          'Estimated starting target for adults 18+. Not for pregnancy or '
-          'breastfeeding and not medical advice. Individual needs and health '
-          'conditions may require guidance from a qualified professional.',
+        NouraWrapText(
+          'Dành cho người từ 18 tuổi. Không áp dụng khi mang thai hoặc cho con bú. '
+          'Ước tính không thay thế tư vấn y tế. '
+          'Hỏi chuyên gia nếu cần.',
           style: Theme.of(context).textTheme.labelSmall,
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -235,7 +296,7 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
           key: const Key('edit-details'),
           onPressed: () => context.pushNamed(AppRoutes.bodyName),
           icon: const Icon(Icons.edit_rounded),
-          label: const Text('Edit body details'),
+          label: const NouraWrapText('Sửa chỉ số cơ thể'),
         ),
       ],
     );
@@ -265,7 +326,7 @@ class _DailyPlanPageState extends ConsumerState<DailyPlanPage> {
 
 String _formatNumber(double value) => value == value.roundToDouble()
     ? value.toInt().toString()
-    : value.toString();
+    : value.toString().replaceAll('.', ',');
 
 class _SummaryRow extends StatelessWidget {
   const _SummaryRow({required this.label, required this.value});
@@ -275,16 +336,24 @@ class _SummaryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    if (MediaQuery.sizeOf(context).width < 370 ||
+        MediaQuery.textScalerOf(context).scale(1) > 1.2) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          NouraWrapText(label, style: theme.bodyMedium),
+          NouraWrapText(value, style: theme.labelLarge),
+        ],
+      );
+    }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          width: 150,
-          child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
-        ),
+        Expanded(child: NouraWrapText(label, style: theme.bodyMedium)),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
-          child: Text(
+          child: NouraWrapText(
             value,
             textAlign: TextAlign.left,
             style: Theme.of(context).textTheme.labelLarge,

@@ -1,0 +1,71 @@
+NOURA M3 — HEADER / TWO-PHASE INPUT v01 — OFFLINE REVIEW — 08/12/2026
+VERDICT: OFFLINE_COMPONENT_MODEL_REVIEWED; REAL_INPUT_INTEGRATION_NOT_IMPLEMENTED.
+Codex bounded source/self-review, not an independent agent review.
+Implementation feat/m3-completion-20261207, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+
+APPROVED SCOPE / PRESERVATION
+Only offline input/header checks and preparing/reviewing a freshness-safe flow.
+752historical source/doc hashes, exact46D1v04 runtime files and authorization hash
+remain unchanged. Frozen predecessor checks also retain old44RETRY1 files and
+older package evidence. No old pin/claim/receipt repin, restore, amend or rerun.
+D1v04 stays STOP_PREFLIGHT_AND_OWNER_PERMIT_EXPIRED; original REQUEST failures
+remain UNKNOWN. No conclusion that original keys, permissions or network failed.
+
+IMPLEMENTED
+New d1_header_input_offline_v01.py checks exact2fields/types, empty/max4096,
+ASCII/control/whitespace, existing prefixes and literal documentation placeholders.
+No trim/normalization, invented provider grammar/minimum length or key hash/length
+in reports. putrequest/putheader serialize into local HTTPclient buffers only:
+no endheaders/connect/send. Fixed class/phase diagnostics never inspect exception
+text/args/reason. Strict verdict codec excludes raw/arbitrary strings/permission
+flips. Local accepted=true means serializable only, provider_verified=false.
+
+New d1_input_stage_offline_v01.py is a RAM-only state/protocol MODEL: WAITING_INPUT
+-> READY -> BOUND -> CONSUMED or terminal REJECTED/EXPIRED/CANCELLED/CLOCK_FAILED.
+Input and controller seals differ; challenge/PID/metadataSHA/input/run/package/
+source/target bind status and synthetic admission. Old consumed run IDs rejected.
+READY gives zero network/execute/mutation authority. No key export or real permit
+verification/handoff/worker/prompt/entrypoint; SYNTHETIC_OFFLINE-only binding.
+Future actual process must terminate on expiry/cancel/crash/finish; model clears
+references, not proof of immutable RAM zeroization or process termination.
+
+PROPOSED DESIGN / LIMITS — NOT APPROVED LIVE POLICY
+Input-only authorization collects keys before any executable permit or PRE; after
+fresh local READY verification, create a new real execution claim/permit then
+start fresh PRE through existing guards. No permit can predate latest READY in
+the model. Future same-process guarded key handoff and real peer/owner/source
+checks remain separate integration work. No key payload in files/env/argv/IPC.
+Existing backend PRE max5min and owner execution max30min unchanged. Proposed
+input-only absolute max60min and local READY max30sec need owner/manifest review
+before actual collection. READY/status/bind cannot extend input lifetime; execution
+expiry <= input absolute deadline AND <= issued+30min. Example fake31min human
+wait => new READY + max29min execution remaining, PRE fresh; zero backend waiting.
+Near absolute expiry reprepare; never renew old permits/claims or change clock/TTL.
+
+VALIDATION / REVIEW FINDINGS
+42newPython tests PASS (15header +27flow), plus29frozen diagnostic regressions PASS.
+First40tests passed; review added2regressions/hardening: reject otherwise-valid
+permit issued before latestREADY, and clear model refs if READY wall clock fails.
+Status/bind nonce and controller/workerPID, separate seals, stale/expired/backdated/
+future/overlong input/permit, 31min human delay, idle watchdog with fake clocks,
+old-run reuse, wrong-context cancellation, duplicate submission, terminal state,
+no live-authority flags, no provider proof and toxic secret/exception canaries
+covered. Buffer serializer tested with network methods forced to fail if called.
+No actual clock edits; only injected fake clock. Synthetic example is labeled.
+Dart format290files/0changed, flutter analyze --no-pub0issues;
+full flutter test --no-pub1405PASS/25SKIP, flutter build web --no-pubPASS.
+Existing CupertinoIcons font warning persists. No dependency/Android tooling
+change or native/visual/process-termination/provider-RLS proof. No SQL changed;
+no additional disposablePG run needed for this local-only state/header slice.
+Commands/logs: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-input-stage-v01.
+
+REMAINING / NEXT BOUNDARY
+No unresolved P1/P2 found within this component/model review; not production/live
+integration acceptance. Next authorized work would need separate offline adapter/
+worker integration with real permit/source/peerPID guards and recorder contract,
+then tests and a concrete new manifest for owner review before any actual input
+collection/DEV run. Do not reuse D1v04 or assume the proposed60/30local limits
+are approved merely because their model passed. No new live authorization issued.
+Flutter write gatefalse; Progress readfalse/config null/media disabled. M3 PARTIAL;
+15/12deadline, ProgressReview/voice priority and M3target10/12 highrisk preserved.
+This task: DEV/Auth/SQLapply/fixture/Storage/keyprompt/native0; gateclosed.

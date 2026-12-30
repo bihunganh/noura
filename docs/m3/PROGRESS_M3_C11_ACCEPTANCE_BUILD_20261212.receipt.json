@@ -1,0 +1,65 @@
+{
+  "status": "C11_BUILT_NOT_INSTALLED_NOT_RUN_NOT_M3_ACCEPTANCE",
+  "date": "2026-12-12",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "branch": "feat/m3-completion-20261207",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c11-acceptance-build\\noura-progress-C11-5002-x86_64.apk",
+    "apk_sha256": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+    "size_bytes": 132311119,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c11-acceptance-build\\source.json",
+  "source_receipt_sha256": "9c72157a2ca054ec07b5503e4ee02faffa1b67e25a389a3bc82c6b4550a3618e",
+  "input_count": 400,
+  "before_after_inputs_equal": true,
+  "build_count": 1,
+  "method": "One cached offline Gradle build; native/x86_64/debug; no install/launch/backend activation",
+  "preparation_manifest": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura\\docs\\m3\\PROGRESS_M3_C11_PREPARATION_REVIEW_20261212.json",
+  "preparation_manifest_sha256": "f9fef9729f528002e1f9ad5f0590eac3a9bde0ec1f2a506ca781d73d7df8ff2a",
+  "local_tests": {
+    "Flutter": 1846,
+    "skip": 25,
+    "Edge_Node": 29,
+    "SQL_local": 41
+  },
+  "runtime_plan": "docs/m3/PROGRESS_M3_C11_ACCEPTANCE_PLAN_20261212.md",
+  "matrix": "docs/m3/PROGRESS_M3_C11_ACCEPTANCE_MATRIX_20261212.json",
+  "extra_cost_vnd": 0,
+  "get_project_calls": 0,
+  "new_tool_or_dependency": false,
+  "old_data_untouched": true,
+  "exact_new_SHA_runtime_approval_required": true,
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261212-m3-c11-acceptance-build",
+  "evidence_sha256": {
+    "apk.json": "919e25b1f5aaf9203af47d0fc72b39ca5d955b27b1a3817e45d38398f8c3b22a",
+    "gradle.log": "832db9568ae875d9834fe249c4c73dfba41a360cb02e3e0efa01b1ce6316c549",
+    "noura-progress-C11-5002-x86_64.apk": "30702e884fa6d176eac040364becb8d11dcb21560b57b1ba795edd2ba0e857de",
+    "source.json": "9c72157a2ca054ec07b5503e4ee02faffa1b67e25a389a3bc82c6b4550a3618e"
+  }
+}

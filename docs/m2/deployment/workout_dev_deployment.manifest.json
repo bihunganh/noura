@@ -1,0 +1,53 @@
+{
+  "status": "DRAFT_REQUIRES_SEPARATE_OWNER_APPROVAL",
+  "target": {
+    "name": "noura-dev",
+    "project_id": "wuhxwgbhioooibquvbrt"
+  },
+  "production_write_enabled": false,
+  "proposal_order": [
+    {
+      "order": 1,
+      "path": "supabase/proposals/20261202000100_workout_foundation.sql",
+      "sha256": "2003ed406976b1d42c5ff7087f31619926ddde2957a9585510edc1272a14b783",
+      "bytes": 9693,
+      "migration_name": "m2_workout_foundation"
+    },
+    {
+      "order": 2,
+      "path": "supabase/proposals/20261204000100_workout_timezone_preference.sql",
+      "sha256": "4355b753dea8154d6125ee18566b21181a0a7cf36754c965b74978e74fc49b24",
+      "bytes": 6645,
+      "migration_name": "m2_workout_timezone_preference"
+    },
+    {
+      "order": 3,
+      "path": "supabase/proposals/20261204000200_workout_calendar.sql",
+      "sha256": "400e312c0707bed0f3f0ead05c511b9cd2d4c049e30a90120a4db591d191c1d9",
+      "bytes": 4081,
+      "migration_name": "m2_workout_calendar"
+    },
+    {
+      "order": 4,
+      "path": "supabase/proposals/20261204000300_workout_reads.sql",
+      "sha256": "901299575f341893bd685c83ddc24d110bf54ae20f3382b82f912301cec1aae4",
+      "bytes": 5702,
+      "migration_name": "m2_workout_reads"
+    },
+    {
+      "order": 5,
+      "path": "supabase/proposals/20261204000400_workout_writer.sql",
+      "sha256": "f25c4468fa0af38b33a4da835f75d678d1d78a67c03e7b8ac056aabdd17d3c09",
+      "bytes": 26525,
+      "migration_name": "m2_workout_writer"
+    }
+  ],
+  "seed": {
+    "path": "docs/m2/deployment/workout_catalog_dev4.proposed.sql",
+    "sha256": "34f287ff2c6bb9e0baff7676613aead37b9462db0081a67b976fc1ff05722407",
+    "json_path": "docs/m2/deployment/workout_catalog_dev4.proposed.json",
+    "json_sha256": "8f48144c48e2835a731fa5dab8d2aeb76d4717123500228751dd8dc1a7eeeb30",
+    "approved": false
+  },
+  "approved": false
+}

@@ -1,0 +1,19 @@
+{
+  "status": "OWNER_APPROVED_W1_SCOPE_AND_RETENTION_BUILD_REVIEW_ONLY",
+  "date": "2026-12-07",
+  "owner_statement": "Duyệt manifest W1 và phần dữ liệu giữ lại như đề xuất. Tiếp tục xây, kiểm tra và review runner với đúng A/B M2; giữ gate Flutter đóng, chưa chạy Auth, ghi fixture hay tạo Storage.",
+  "approved_manifest": "docs/m3/PROGRESS_M3_W1_MANIFEST_20261207.json",
+  "approved_manifest_sha256": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+  "run_id": "80347497-532d-49e0-990d-f627a16c1424",
+  "account_ids": {
+    "A": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+    "B": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+  },
+  "fixture_scope_approved": true,
+  "retained_data_disposition_approved": true,
+  "runner_build_test_review_approved": true,
+  "auth_start_approved": false,
+  "dispatch_now_approved": false,
+  "flutter_write_gate": false,
+  "storage_allowed": false
+}

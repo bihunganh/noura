@@ -22,14 +22,15 @@ class ConfigurationRequiredPage extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: NouraTheme.light,
       home: NouraPage(
-        title: 'Development setup',
+        title: 'NOURA',
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: NouraEmptyState(
             icon: Icons.settings_suggest_rounded,
-            title: 'Supabase configuration required',
-            message:
-                '${startupError ?? config.validationError}\n\nRun with the local config file described in README.md.',
+            title: 'Chưa thể mở ứng dụng',
+            message: startupError == null
+                ? 'Bản cài đặt chưa có đủ cấu hình kết nối. Hãy liên hệ người cung cấp ứng dụng.'
+                : 'Hãy kiểm tra kết nối và mở lại NOURA. Nếu vẫn không được, hãy liên hệ người cung cấp ứng dụng.',
             tone: NouraFeedbackTone.information,
           ),
         ),

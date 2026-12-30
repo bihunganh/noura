@@ -1,0 +1,135 @@
+NOURA M3 — SDK reader/native harness OFFLINE BUILD REVIEW — 07/12/2026
+VERDICT: BUILT_SELF_REVIEW_OFFLINE_PASS / APK_INSPECTED / NO_LIVE_START.
+M3 PARTIAL; no owner milestone acceptance or independent/non-author review.
+
+1. Authorization, repository and provenance
+Owner authorized building/reviewing offline SDK read/lookup runner and Android
+harness including APK build/inspection. Explicitly no Auth/device install/run,
+DEV fixture or Storage. Flutter/ordinary SDK write gate remains false.
+Branch feat/ai-workflow-v2, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Inherited dirty/untracked work preserved, index empty; no stage/commit/push/reset.
+Proposal/plan/source-pin files immutable; BUILD_APPROVAL records this new grant.
+Before:108/108 plan pins MATCH. After:107MATCH plus only approved Gradle isolation
+change. New source capsule245pins MATCH, includes full local Dart lib tree and
+diagnostic inputs. Existing Progress domain/controller/SDK/store/UI, M2 source,
+SQL/dependencies/lockfiles/old88capsule and raw W1/RETRY1/RECOVERY artifacts unchanged.
+Two prior cached APK outputs SHA d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142
+were preserved outside Git before successful build; no installed app/device touched.
+
+2. SDK reader implementation and bounded self-review
+New scope18ordered requests:6Auth/12RPC (2context/5snapshot/5lookup), only later
+explicit start with A/B M2 and fresh exact34 schema/account/namespace metadata.
+SDK uses matching public auth event and captured lease, Postgrest retry disabled,
+unique nonce, exact method/origin/path/query/header/body binding and typed decoder.
+Buffered bodies checked before send; late unsent core requests blocked afterSTOP;
+HTTP persistent connection disabled, no redirect/proxy/refresh/automatic rerun.
+One run-owned verified local logout attempt per owner only; acceptance not revoke proof.
+No preview/execute transport: ordinary closed gate probes emit0requests. No pending
+SQLite load/stage/retire by SR. Old key/envelope only lookup; not_found does not retire.
+Snapshot tests include ALL phase tombstones outside metrics range, exact owner/
+date/version/null fields, and create v1 receipt distinct from current Ametric v5.
+CLI defaultcheck offline; source-pinned owner START still absent/live/start=false.
+Negative activation test returns AUTH_START_NOT_APPROVED before getpass/claim.
+SR prepared run: 30725eab-cf53-4774-ba5e-ad0cd7cb3afb; actual run directory does not exist.
+One-shot launcher discards raw child output. New child marker/PID guard and
+finalizer bind claim/wrapper/preflight/raw result/launcher/exact18 trace/all8cases,
+fresh ordered exact34 pre/post and unchanged namespace. Synthetic loopback cannot
+finalize as live; unit positive finalizer patches package/root/permit in TEMP only.
+
+3. Native harness and APK inspection
+Headless entrypoint lib/main_progress_native_diag.dart; no Flutter product UI,
+routes/providers/shell or Antigravity task. Codex handled data/integration/harness.
+Explicit Gradle progressDevelopment+exact entrypoint/debug only, separate manifest/
+activity source set; missing/mixed flags, release and generated listener rejected.
+Normal/Food/Workout paths are not substituted for Progress. No install fallback.
+Native startup idle; fixed run/action allowlist only, no arbitrary owner/path/SQL/URL.
+Default Android SqliteProgressPendingStore remains unchanged. Synthetic gateway
+barriers after durable stage and after synthetic applied response permit later
+external force-stop/cold-launch lookup tests. Canonical synthetic row is SHA256
+inside native channel; fsynced exclusive checkpoints include PID/instance/sequence.
+Only applied exact target retires; unknown/not_found/rejected/error retains.
+NP05 partition/overwrite/invalidation rollback, NP06 disposable corrupt/future-schema
+injected Android paths, NP07 orderly dedicated AVD reboot protocol, NP08 closed
+ordinary gate with inactive synthetic SDK object/no sign-in or Auth request.
+No hard power-loss/device/plugin runtime proof. Real disk-full remains NOT_RUN.
+
+APK: C:\Users\naru miner\AppData\Local\NouraAI\validation\20261207-m3-sdk-native-build\noura-progressm3diag-5001-x64-final.apk
+SHA256: d7cf6657d0a4a37790181032fbe81bdd83c82e1c2c4aa47cde820d41570c755c
+Size: 98046849bytes; package com.example.noura.progressm3diag;
+versionCode5001/versionName1.0.0, debug, minSDK24/target36. Flutter engine only x86_64.
+Compiled launcher com.example.noura.ProgressDiagActivity; normal launcher absent.
+INTERNET absent; allowBackup=false/fullBackupContent=false, both cloud-backup and
+device-transfer have five compiled exclude rules. Signature verified v2,1signer.
+Only app-specific AndroidX signature receiver permission. No DEV config/.env in APK.
+Built using installed JDK/SDK/Gradle--offline, no tooling/dependency installation.
+Target serial/API/ABI/image/GPU/fingerprint unresolved; native install/run=false.
+This is APK inspection, not a launched native session. No adb/device query/AVD
+creation/install/run/force-stop/reboot/pm clear/uninstall/private-data access.
+
+4. Validation on final code
+dart format --output=none --set-exit-if-changed .:240files/0changed,exit0.
+flutter analyze --no-pub:No issues/exit0.
+flutter test --no-pub --reporter expanded:1099PASS/21SKIP/0FAIL.21new host Dart tests
+(11SDKloopback+10native-controller SQLiteFFI);17optional localSQL+4live skips.
+flutter build web --no-pub:PASS,existing CupertinoIcons font warning retained.
+Python offline suite162PASS=149runtime (includes8new SDK/operator tests)+13scope.
+Do not double count the separately rerun8tests. Literal-loopback DNS/connect fence;
+consumed preparation capsules copied/locked in TEMP only, all real bytes unchanged.
+Offline Android assembleDebug PASS;5real Gradle negative configurations rejected.
+Compiled APK badging/manifest/backup rules/signature/zip engine ABI verified.
+Source245pins/defaultcheck/preauth activation rejection and git diff check PASS.
+No fresh SQL/PG cluster/remote metadata/Auth/JWT/PostgREST/DEV fixture/Storage/native
+execution. Host FFI writes are disposable synthetic unit files only, not product queues.
+
+Intermediate issues resolved (not hidden as live failures):
+- SDK event race before source scope ready: await listener with bounded timeout.
+- Gradle false positive from workspace name containing workout: exact entrypoint
+  allowlist instead of folder substring; final positive+5negative checks pass.
+- aapt2 outputs literal true/false: parser now accepts current form and legacyhex,
+  still rejects Internet/backuptrue/normal package/wrongversion in negative tests.
+- Preparation test expected recovery live=false after it was consumed; new adapter
+  locks a TEMP copy, never changes consumed wrapper/source pins for green tests.
+- Scoped style/lint fixes; final source has0issues. Final request STOP fence and
+  persistent-connection hardening passed new tests and repeated full suite/Web.
+- Additional default Gradle configuration regression: empty target initially
+  reached file('') in canonical guard. Fixed with nonempty short circuit. Final
+  no-target help and exact diagnostic assembleDebug PASS; lookalike entry rejected.
+  Gradle-only change, Dart/Web test graph unchanged; APK hash above is final.
+Existing Gradle/Kotlin/SDK XML/JDK native-access deprecation warnings left intact;
+no unapproved upgrade. Author self-review only, no independent review claimed.
+
+5. Unchanged runtime verdicts and next boundary
+Historical ledger25PASS/3NOT_RUN unchanged; R07–R09 deferred and old W16 transport
+FAIL/ambiguous key preserved. SR8/NP8 real runtime cases ALL NOT_RUN; NW5 future
+writer proposal remains unimplemented/unapproved. No new backend accepted cases.
+No private media/Storage, app composition, SDK writer E2E, physical power-loss,
+AC-P/S/M3/production acceptance. Do not infer actual current remote34 from old
+10:20:56 observation; eventual SR start needs fresh exact34 metadata/M2idle and
+hidden A/B input. NP start needs authorized target+this APK/hash and device scope.
+No current credentials requested or new terminal/run/claim; no automatic start.
+
+Files added before this report:
+  android/app/src/progressDiag/AndroidManifest.xml
+  android/app/src/progressDiag/kotlin/com/example/noura/ProgressDiagActivity.kt
+  docs/m3/PROGRESS_M3_NATIVE_OFFLINE_SCOPE_20261207.json
+  docs/m3/PROGRESS_M3_SDK_NATIVE_BUILD_APPROVAL_20261207.json
+  docs/m3/PROGRESS_M3_SDK_READ_RUNNER_20261207.json
+  docs/m3/PROGRESS_M3_SDK_READ_SCOPE_20261207.json
+  lib/dev/progress_native_diag.dart
+  lib/main_progress_native_diag.dart
+  test/features/progress/progress_native_diag_test.dart
+  test/features/progress/progress_sdk_read_runner_test.dart
+  test/runtime/progress_sdk_read_live_test.dart
+  test/runtime/support/progress_sdk_read_runner.dart
+  tools/progress_runtime/README_SDK_NATIVE.md
+  tools/progress_runtime/progress_native_apk.py
+  tools/progress_runtime/sdk_read.READONLY.sql
+  tools/progress_runtime/sdk_read_offline_checks.py
+  tools/progress_runtime/sdk_read_runner.py
+  tools/progress_runtime/test_sdk_read_runner.py
+
+Existing edits: android/app/build.gradle.kts plus STATUS/PLAN/DECISIONS/board.
+New report/receipt are added separately. Read README_SDK_NATIVE.md for protocol.
+Validation/evidence outside Git: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-native-build
+SDK capsule SHA256: c4f3f172fc38af685acfa52e9f3e45eba96017460e5f9a7214d752559f69bb73
+Sibling receipt lists source/output/log/APK/prior-artifact hashes; excludes itself.

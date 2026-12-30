@@ -1,0 +1,61 @@
+NOURA M3 — MINIMUM BUCKET OBSERVATION PACKET — 09/12/2026
+Author review,7synthetic tests PASS, --check PASS. NOT STARTED ON DEV.
+Manifest: PROGRESS_M3_BUCKET_READ_ONCE_MANIFEST_20261209.json.
+Historical D1 claims/receipts unchanged; no D1 replay/new deployment controller.
+
+WHY THIS IS NECESSARY
+The old BUCKET_PRE/POST400 body was discarded. Existing evidence cannot recover
+its semantic error or establish a bad key/absence. Fresh observation is necessary
+to distinguish those cases. The existing bounded allowlisted parser is reused.
+No further deployment framework is introduced: one CLI, one direct GET, no IPC/
+worker-control protocol, SQL, bucket/object mutation or Auth/account operations.
+
+EXACT PROPOSED SCOPE, NEEDS SEPARATE OWNER START
+1. One supabase_noura_scoped.get_project for exact noura-dev ref; check returned
+   id/name/ACTIVE_HEALTHY. Host records only these fields and observed time in an
+   admission bound to exact manifest SHA/run ID. No broad OAuth connection.
+2. Only after matching source checks and fresh admission, open local Windows
+   console for ONE noura-dev Storage sb_secret_ input via hidden getpass. No
+   Management PAT. Then one verified TLS GET /storage/v1/bucket/progress-private.
+These are two caller-dispatched slots (one MCP tool invocation +one direct GET),
+not a claim about hidden provider-internal network requests. No extra pre/post
+admin/API reads, automatic retry, login/refresh, SQL or dataset/image read.
+Metadata failure STOPs before key input; the MCP invocation is not repeated.
+
+SECURITY / OPERATION REVIEW
+- Target/method/path/request budget/source files are exact checked constants;
+  no arbitrary URL, HTTP method, proxy, redirect or caller-supplied resource path.
+- Only two small source hashes checked before input and again after input; no
+  repeated large source scan/control-channel round trips or90s input freshness.
+  Metadata max age300s; no host clock/JWT/session TTL modification.
+- Secret never in argv/env/file/log/hash/app or result. No whitespace rewriting.
+  Local malformed input is rejected before claim/HTTP. It can be corrected by a
+  manual reopen while the SAME admission is still fresh and no claim exists;
+  no automatic input/retry loop. Valid key is never used to test an old claim.
+- Exclusive fsynced claim precedes HTTP. Consumed claim collision rejects before
+  network.15s socket timeout, bounded error body4096bytes/16reads/15s parser budget.
+ 30s hard process watchdog begins AFTER private input/admission, not while typing.
+  Hard timeout can retain claim without result: unresolved, do not replay.
+- Error output stores only HTTP status, semantic status/code/parse enums and
+  bounded counters. No raw response/message.200body not read; no configuration or
+  provisioning proof inferred. Every deployment/retry flag remains false.
+- No live credentials, UI prompt, remote request or admission was created by
+  offline review. Actual interactive Windows prompt is not acceptance-tested;
+  only ordinary built-in getpass is used, with non-console/non-Windows denied.
+- Owner start is distinct from manifest construction: live_start_authorized=false
+  remains immutable; separate admission exists only after explicit owner approval
+  and fresh scoped metadata. No key requested before those checks finish.
+
+CHECKS ACTUALLY RUN
+7unit tests with sockets/DNS forbidden: claim-before-GET/exact target;400/404
+separation/redaction; consumed run cannot replay; invalid input0send/0claim;
+200body not read; unknown transport0retry/claim retained; metadata expiry.
+CLI --check matched both source hashes and made0DEV calls. Existing parser's12
+tests remain separate prior evidence; no repeated Auth or D1 execution.
+
+LIMITS / NEXT
+This is error observation, not bucket creation, D1 success, migration permission,
+Storage permission audit or M3 acceptance. Unknown semantic code/parse failures
+remain unknown. Do not infer a key fault from a generic message or all400 absent.
+No ability to proceed to SQL or create bucket from this result. Future deployment
+still needs its own fresh run/scope; new photo job SQL remains outside frozen D1.

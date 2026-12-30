@@ -1,0 +1,117 @@
+NOURA M3 — OFFLINE AFTER-LOGIN DIAGNOSTICS — 06/12/2026
+STATUS: OFFLINE_DIAGNOSTICS_VERIFIED / HISTORICAL_LIVE_CAUSE_UNDETERMINED.
+This is author self-review, not an independent review or R0/M3 acceptance.
+
+Authorized scope and verified baseline
+Owner: "Ok tiếp tục bổ sung chẩn đoán offline để tìm nguyên nhân dừng sau login.
+Giữ gate đóng, chưa chạy Auth lại, không ghi fixture hay tạo Storage."
+Repo C:/dev/noura-m2-workout-20261202-151651-verified,
+branch feat/ai-workflow-v2, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+28/28RETRY2 source pins matched before editing;712source-file hash baseline and
+copies of editable files preserved outside Git. Inherited dirty files retained,
+index empty. Immutable old manifests/claims/results/reports/receipts retained.
+No stage/commit/push, device/app/old-token/pending queue operations.
+
+Historical observation and what offline work can establish
+RETRY1/RETRY2 only traced A password HTTP200, then stopped before getUser, REST,
+B or logout. Cleanup A NOT_CONFIRMED. Raw response/exception was discarded.
+Offline fixtures now reproduce nine distinct pre-getUser failures with that
+same trace. Thus old HTTP200 trace cannot identify which failure occurred or
+prove incorrect email/password. A successful synthetic normal response narrows
+the tested behavior, but does not exclude untested server/SDK/environment cases.
+Exact historical cause remains UNDETERMINED; no actual login repair is claimed.
+No retrospective diagnostic field is added to old result.json or case records.
+
+Changes
+test/runtime/support/progress_r0_runner.dart:
+- Add typed R0Stage/R0Reason/R0Actor and R0Diagnostic. Export exactly four fixed
+  fields: version=noura-r0-diagnostic-v1, actor=A/B, stage, reason.
+- Stages: entry/sdkClient/passwordLogin/currentSession/sessionRegistration/
+  getUser/verifyUser/sessionLease/context/snapshot/lookup/negativeRpc/
+  privateTable/complete. Anonymous table probes map to the A/B scope actor;
+  request_trace remains the authoritative actual actor/operation record.
+- Separate session-user mismatch, malformed JWT parts/claims/sub/expiry/
+  session_id and missing session/user/lease. Timeout, SDK Auth, response-format
+  and unexpected errors use fixed enums; only exact SDK invalid_credentials is
+  mapped to that fixed reason. Never copy arbitrary exception messages/codes,
+  runtimeType, toString, stack, response body, claims, actual UID, email or token.
+- Expiry is relative to the local diagnostic clock. Local JWT parsing does not
+  verify a signature, issuer policy or real server expiration/revocation.
+- Preserve all existing network/owner/verified-session/cleanup/request caps,
+  no refresh/retry/fallback. Cleanup cannot overwrite the core failure diagnosis.
+  No production lib/SDK/gate/domain/UI/SQL/dependency source changes.
+tools/progress_runtime/r0_runner.py:
+- Finalizer additionally requires the exact complete/none/B diagnostic. It still
+  requires live scope,39requests, cleanup accepted and independent fresh admin
+  postflight. Extra fields/arbitrary diagnostics cannot be exported as PASS.
+- No changes to credential prompts, child launch, network budget or live entry.
+Tests, README, STATUS/PLAN/DECISIONS/board updated; new offline-only manifest and
+this report/receipt. No additional run ID, lookup key, RETRY3 or live terminal.
+
+Offline scenarios and results
+Original12loopback tests retained;11new tests,23total PASS:
+  HTTP200 + wrong session owner -> sessionRegistration/sessionUserMismatch
+  HTTP200 + no access-token/session -> currentSession/sessionMissing
+  HTTP200 + invalid user response -> passwordLogin/responseFormat
+  HTTP200 + missing session_id -> sessionRegistration/jwtSessionIdInvalid
+  HTTP200 + wrong sub -> sessionRegistration/jwtSubjectMismatch
+  HTTP200 + invalid exp -> sessionRegistration/jwtExpiryInvalid
+  HTTP200 + expired token -> sessionRegistration/jwtExpired
+  HTTP200 + malformed JWT parts -> sessionRegistration/jwtShapeInvalid
+  HTTP200 + invalid encoded claims -> sessionRegistration/jwtClaimsInvalid
+Every such scenario stops after one password request, before B/REST/logout,
+all cases NOT_RUN and A cleanup NOT_CONFIRMED. Export redaction asserted.
+Additional tests distinguish server invalid_credentials (HTTP400) from HTTP200
+stops; normal synthetic v2 response with ES256 claims completes the39request
+flow (no real signature verification); getUser wrong owner stops before REST/
+cleanup; unprintable exception/format/timeout messages never get serialized.
+Existing later read/probe/cleanup-failure tests assert core stage retention.
+24Python PASS: exact diagnostic completion/extra-field rejection added to prior
+one-shot/pinning/bootstrap/secret-env/finalizer/metadata tests. Synthetic results
+cannot be finalized as live JWT evidence. No actual credentials used.
+
+Intermediate fixture corrections (not real Auth failures)
+First expanded run21PASS/2FAIL: synthetic HTTP400 response lacked the API-version
+header needed by pinned gotrue to expose code, and a raw-Map addAll caused a
+fixture generic-type failure in normal-response variant. Added synthetic
+x-supabase-api-version=2024-01-01 and typed maps. One intermediate rerun22PASS/
+1FAIL exposed another raw receiver cast; fixed the test fixture. Final23PASS.
+No production behavior was weakened to pass these tests; logs preserved.
+
+Package and validation
+New docs/m3/PROGRESS_M3_R0_DIAGNOSTIC_OFFLINE_20261206.json references RETRY2
+only as provenance. live_permitted=false, retry_auth_start_approved=false.
+Its28source pins pass; --live rejects OFFLINE_PACKAGE_ONLY before input/claim.
+After source changes the claimed RETRY2 package correctly rejects
+SOURCE_PIN_MISMATCH. Old manifests are not repinned or reset to bypass checks.
+Offline bootstrap: exact scrubbed Flutter entry reports All tests skipped,
+without credentials/opt-ins. No Auth attempt. Validation subprocess environment
+removes all runtime opt-ins and only adds retained local M2 SQL-wire fixture.
+Fresh format234files/0changed; analyze0issues; full1095FlutterPASS+3liveSKIP;
+Web build,61fixture oracle and diff check are recorded in sibling receipt.
+Web exits0 with the existing missing CupertinoIcons font warning. The external
+check harness initially expected literal PASS from the fixture oracle despite
+its exit0/FIXTURE_COHERENCE_ONLY result. Final audit validates the actual JSON
+(61offline cases, acceptance=false); original log and harness result retained.
+No fresh local PostgreSQL cluster or live metadata/SQL/Auth/REST operation.
+Only public vendor docs/changelog consulted; pinned v2 libraries retained,
+no dependency upgrade. Online v3 guidance does not change pinned-v2 behavior.
+SDK sources inspected: gotrue2.27.2 AuthResponse/Session parsing and save session,
+supabase2.16.1/supabase_flutter2.17.2/http1.6.0 package pins unchanged.
+Public references:
+https://supabase.com/changelog.md
+https://supabase.com/changelog/supabase-flutter-v3
+https://supabase.com/docs/reference/dart/auth-signinwithpassword
+
+Evidence root
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-r0-offline-diagnostics-1796575344446
+Includes source-before/immutable-before hashes, original-sources copies, all
+focused failure/success logs, full regression logs/checks and final audit.
+Sibling receipt binds exact modified files, offline manifest and log hashes.
+
+Limits and next boundary
+Gate remains false, original28runtime cases NOT_RUN, R0 NOT_PASS/M3 PARTIAL.
+Old A session cleanup still NOT_CONFIRMED; no claim that those sessions expired
+or previous M2 sessions were unaffected. No fixture/data writes or Storage.
+Offline diagnosis is ready for a separately authorized, fresh one-shot scope,
+but no new Auth start has been requested or authorized in this task.

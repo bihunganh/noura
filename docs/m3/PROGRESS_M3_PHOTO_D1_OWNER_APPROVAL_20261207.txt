@@ -1,0 +1,22 @@
+NOURA M3 — OWNER POLICY/D1 DESIGN DISPOSITION — 2026-12-07
+OWNER_APPROVED_POLICY_AND_DESIGN / OFFLINE_IMPLEMENTATION_ONLY
+
+Owner instruction: "Duyệt chính sách PH01–PH08 và manifest D1. Tiếp tục xây,
+kiểm tra và review offline runner triển khai cùng SQL mới; giữ pins cũ, gate
+ghi đóng, chưa chạy Auth, apply SQL, ghi fixture hay tạo Storage."
+
+Approved PH01–PH08 exactly in PROGRESS_M3_PHOTO_POLICY_REVIEW_20261207.txt
+SHA256 bb12f51258cea4480c728a25f1934a6cd67afe1f8b4c8b7f24850123be305461.
+Approved D1 design PROGRESS_M3_DEV_RPC_STORAGE_MANIFEST_20261207.json
+SHA256 913760d26517576f98b82555588163fef960dfbabed3a54af7ffdb089ab5ee3e.
+The original pending documents are historical bytes and remain unchanged;
+this disposition records the later decision without rewriting old pins.
+
+This authorizes offline runner construction/testing/review. It does NOT authorize
+a DEV start, SQL apply, bucket creation, Auth/session activity, fixture/media
+write, API exposure/worker deployment or a Flutter gate opening.
+Disposable local PostgreSQL and HTTP loopback tests use synthetic tables/roles
+and bucket responses, never real Supabase users, Storage or retained namespace.
+SDK SR2 old34/schema predecessor and all D1 preflight gates remain required.
+Later live activation requires a separately reviewed exact admin transport,
+trusted fresh receipts and executable capsule, then a fresh owner start.

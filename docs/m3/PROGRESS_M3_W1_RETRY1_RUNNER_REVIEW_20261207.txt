@@ -1,0 +1,127 @@
+NOURA M3 W1 RETRY1 — INTEGRATED RUNNER / OFFLINE REVIEW — 07/12/2026
+Verdict: PASS_OFFLINE_RETRY1_INTEGRATION_READY_OWNER_START_WITHHELD
+Author self-review only, no non-author/external/live acceptance.
+
+Owner authorized separate RETRY1 diagnostic integration/offline checks, explicitly
+keep old W1 evidence/gate closed, no Auth/fixture/Storage execution.
+Scope/retention remain approved; this task does not ask for their approval again.
+Build approval is distinct from future Auth start. No RETRY1 start record/terminal/
+actual run directory/claim exists; live_permitted=false/auth_start_approved=false.
+
+Workspace C:/dev/noura-m2-workout-20261202-151651-verified
+Branch feat/ai-workflow-v2; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7
+Original W1 run80347497-532d-49e0-990d-f627a16c1424 is consumed and immutable.
+Original manifest SHA d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af
+Original wrapper SHA 4b931cd341380813ea5d7fd0fa77982739436b3e5687d37b8c5af52db0e8cd9c
+RETRY1 reserved run6e4a8306-5fba-447a-bd8a-87cf374cd286, parent original W1.
+RETRY1 wrapper SHA 55b09a9625c1c79188c143fddbddba49f2ff87d125f90b4ddf672b317cb096ed
+67RETRY1 source pins MATCH; all53original pins/old wrapper and4old run-file hashes
+unchanged. Baseline378monitored files preserved except4current project documents.
+No original report/receipt/source/test repin, claim reset, key/date change or retry.
+
+1. Scope identity and readiness
+Effective scope copies approved original manifest and changes run_id only.
+18commands/envelopes/keys,6entityUUIDs,67RPCnonces,73request budget,13successful
+mutations/14previews/13receipts if successful, dates/A,B M2 and33row retained
+disposition stay exact. No new entity/key/nonce allocated.
+Previous pinned W1 result proves Q001 A Auth400 only, no B/getUser/PostgREST;
+historical postflight matched empty Progress state/Storage0. RETRY1 wrapper pins
+old4run hashes/postflight path+SHA and binds them to the old immutable result
+receipt/wrapper. This historical observation never replaces fresh preflight<=5min.
+No new remote metadata query/Auth/DB operation was made in this build.
+Real A HTTP400 cause remains unknown: prior raw body was discarded.
+
+2. Integrated behavior and new files
+tools/progress_runtime/w1_retry1_protocol.py:
+- Subclasses frozen Engine; no production global monkeypatches.
+- Transport observer calls existing w1_auth_diagnostics.classify_auth_failure on
+ Auth4xx/5xx and returns original response unchanged.
+- Adds attempt=RETRY1,parent_run_id,auth_error_diagnostics. Summaries bind to exact
+ Auth request/actor/operation/status and fixed allowlisted enums.
+- Supports initial error_code/numeric code,modern code,OAuth error; ambiguous
+ responses remain ambiguous. No message/raw body/unknown returned code/credentials/
+ token/header/exception text persisted. No API-version/header/credential changes.
+- Existing core reason/stop,recovery,cleanup,proof,expiry,timebox,request caps/order
+ unchanged. New run ID flows through progress/pending/resolved journal/result.
+- Synthetic factory refuses real transport, live evidence/nonempty scratch paths.
+ Direct live factory validates RETRY1 wrapper/permit, run root/claim/parent/attempt/
+ PID/result absence and fresh preflight SHA before constructing HTTP client.
+ Live construction token is issued only by this factory.
+
+tools/progress_runtime/w1_retry1_runner.py:
+- Own pinned wrapper/entry/bootstrap, child credential/opt-in environment namespace,
+ claim/result path and finalizer; old runner files unchanged.
+- Default and --check/--check-bootstrap offline. Current --live/--child/direct live/
+ finalize refuse before credentials/client/claim. Typed null start-path guard.
+- Future start needs new pinned PROGRESS_M3_W1_RETRY1_START_YYYYMMDD.json bound to
+ retry/parent/originalscope; old W1 start permission cannot open RETRY1.
+- Future parent rechecks after hidden input; claim pins new wrapper/scope/preflight,
+ exclusive started marker before client, child/factory recheck, Auth dispatch
+ freshness remains mandatory. No automatic retries/refresh/new keys.
+- Child writes sanitized additive Auth diagnostics even on HTTP400 and exit1.
+ Original raw stdout/stderr discarded; one-shot markers/results remain immutable.
+- Strict finalizer checks actual RETRY1/parent/claim/result binding first; then
+ validates unchanged original73request success contract in a local copy carrying
+ original scope ID. Actual raw file is never rewritten. Requires all18PASS,empty
+ Auth errors,302s natural wait,resolved journal,current-owned local cleanup and
+ independent fresh exact33row metadata. Synthetic and old W1 evidence rejected.
+ New success name PASS_W1_RETRY1_RAW_HTTP_18_CASES, not M3/native/SDK acceptance.
+
+tools/progress_runtime/test_w1_retry1.py:
+22new tests: package/pins/default locks; old start/env/run refusal; current owned
+claim exclusivity; direct/factory hash/age/PID guards; synthetic path protection;
+full73 in-memory and actual loopback HTTP; initial/modern/OAuth/unknown/malformed
+Auth400; B and cleanup error binding; no raw credential/error leakage; diagnostic
+schema/tamper rejection; after-commit lookup then stop; child-result integration;
+strict success/finalizer/file binding/exclusive output/raw preservation; old
+evidence/postflight digest binding; quiet unknown args.
+Mocked finalizer/child tests use only temporary synthetic roots/permissions and
+delete them. In-RAM LIVE-shaped contract fixtures are not actual live evidence.
+
+tools/progress_runtime/run_w1_retry1_offline_checks.py:
+Reuses existing temporary locked preparation-wrapper harness and literal loopback
+DNS/connect/connect_ex fence. Source pin checks are real, before/after. No changes
+to old harness/tests/classifier. All non-loopback test connections blocked.
+
+tools/progress_runtime/README_W1_RETRY1.md plus
+docs/m3/PROGRESS_M3_W1_RETRY1_RUNNER_20261207.json document identity/locks/operator
+commands. Original preflight/postflight SQL reused byte-exact (scope unchanged).
+
+3. Validation and limitations
+- Python110PASS =24R0+46W1+18offline classifier+22RETRY1;0failed/skipped.
+ Final release rerun includes binding historical postflight/hash to old receipt.
+- dart --suppress-analytics format --output=none --set-exit-if-changed .:
+ 234files,0changed,exit0.
+- flutter --suppress-analytics --no-version-check analyze --no-pub:0issues/exit0.
+- flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded:
+ 1078PASS,20SKIP,0failed/exit0 (17optional local SQL fixture +3live opt-ins absent).
+ No new local SQL fixture/cluster generated; no coverage claim for those skips.
+- flutter --suppress-analytics --no-version-check build web --no-pub:PASS/exit0;
+ existing CupertinoIcons font warning unchanged.
+- RETRY1 --check/--check-bootstrap and original W1 --check PASS after final review.
+- git diff --check PASS; Git index empty; no commit/push/device/app/queue operation.
+- Full runtime check child environments scrub live flags/credentials/admin inputs.
+- DEV Auth0/DBqueries0/fixture writes0/Storage operations0 this task.
+ Flutter and ordinary SDK gate remain closed. No dependencies/SQL/UI changes.
+
+Initial offline107tests had two test setup errors: empty directory was labeled
+nonempty, and mocked finalizer path was not resolved on Windows. Corrected new
+test setup only; no frozen source/test change.107then110PASS after meaningful
+loopback/recovery/history coverage. Logs preserved. Final pure-Python history
+binding hardening reran110tests/package/bootstrap; unchanged Flutter checks above.
+Review author self-review only. No real JWT/TTL/fixture/native/SDKwriter proof.
+Prior HTTP400 not retroactively reclassified as invalid_credentials.
+
+4. Deliverables/evidence/state
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-w1-retry1-build-1796583598793
+baseline.json, validation.json, python-release.log, *-final.log,
+synthetic-auth400-result.json, final-source-audit.json and report receipt hashes.
+Synthetic Auth400 artifact is explicitly SYNTHETIC_NOT_LIVE_W1, not an actual
+RETRY1 claim/result. Actual fixed run directory remains absent.
+New files: retry1_protocol/runner/test/offline_checks/README, RETRY1 wrapper,
+this report and receipt. Updated STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD only.
+M3 remains PARTIAL; current ledger7PASS/21NOT_RUN unchanged. Original W1 stopped
+and all18W/D cases NOT_RUN; RETRY1 real NOT_RUN. Scope/retention stay approved;
+Auth start withheld per current owner instruction. No Storage/media/native/M3
+acceptance or real login-cause resolution claim.
+

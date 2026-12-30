@@ -1,0 +1,59 @@
+NOURA M2 — Codex review of Antigravity workspace frame — 03/12/2026
+Verdict: PASS_FRAME_AFTER_FIX. Not product-screen/native/backend acceptance.
+
+Intake
+Read delivered report/task and both files. Incoming SHA256 exactly matched:
+frame: 371e608c9b24e9ea01c661bf6226a6eaba7b82782603868565327e0af0ced5f6
+tests: 3d0cb5fb8828193e5f518e473639a5516f198a7d3502c7f894fb3a4580fe8e20
+The previous SDK-session receipt sources matched before review. Incoming report
+631 tests is external evidence, distinct from the final reviewed source hashes.
+
+Resolved finding — editor not locked during session-level queue restoration
+Workspace can be globally ready while begin() re-reads the durable queue and
+the session controller is restoring. Incoming frame only locked selected busy/
+pending phases, so it allowed editor interaction while canNavigate=false and
+the controller would reject edits. This can mislead users about accepted input.
+New widget test with a held queue read reproduced the failure (retained
+restore-before.log). Read-only now also follows !state.canNavigate, and a local
+queue-check progress banner explains why input is temporarily unavailable.
+No application/domain/data or queue semantics changed.
+
+Review coverage
+- Global locked/restoring/unavailable suppress both old bodies. Frame does not
+  own/dispose caller controller and detaches temporary dialog listeners.
+- History callbacks delegate stable session IDs and existing controller methods.
+  Unsaved new-session actions remain disabled; frame creates no drafts/IDs/data.
+- Saving/unknown/queueFailed/cleanupFailed/legacy and conflict restrict actions;
+  cleanup retry does not submit another mutation; legacy has no resend/reset.
+- Discard/reload requires explicit dialog response. Controller notifications,
+  swaps and unmount invalidate it; account-change fixture preserves B's new draft.
+  An additional dialog-completion/new-edit boundary test passed on incoming and
+  final code. It is extra coverage, not a reproduced second finding.
+- Existing semantics actions and 320/390 widths/text1/1.8/touch>=48px tests pass.
+  No reference-image comparison or native visual correctness claim is made.
+
+Evidence
+10 focused frame tests pass after fix (8 incoming +2 Codex tests). Final required
+format/analyze/full suite633/Web build/diff-check all pass with exit0. Detailed
+commands/source/log hashes are in WORKOUT_WORKSPACE_FRAME_REVIEW_20261203.receipt.json.
+The restoration regression failed before and passes after; dialog boundary test
+passed before too. Do not report the latter as a fixed bug.
+
+Scope and next work
+The frame delegates editorBuilder to caller; it is not the complete editor,
+catalog selector, session factory, route/provider or SDK/profile composition.
+Gateways/auth models are synthetic in frame tests; no real SDK/JWT/API/backend/
+Android acceptance is inferred. Actual save warning confirmation remains the
+editor host's responsibility. Independent backend review remains open.
+Original source repo, index and existing application/domain/data sources are
+preserved. No Git stage/commit/push/PR, DB apply or catalog publication.
+Next: full editor/caller composition and lifecycle-fresh profile/SDK/provider/
+route integration, protected gateway/RPC review, then real Android acceptance.
+M2 stays PARTIAL; Nutrition, Progress, AI and Progress Review remain required.
+
+Incidental documentation-path cleanup
+A temporary placeholder was initially written to the mistyped sibling path
+C:\dev\noura-m2-workout-20261203-151651-verified, then its file was removed and the
+report written to the correct verified clone. Automated review rejected removal
+of the now-empty sibling directories with "blocked by policy"; they were left
+alone. No code/data was placed there and no cleanup retry bypassed that rejection.

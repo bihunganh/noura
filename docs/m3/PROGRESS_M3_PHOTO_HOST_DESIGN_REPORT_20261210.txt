@@ -1,0 +1,82 @@
+NOURA M3 — HOST/OS + DB TLS + DEPLOYMENT DESIGN PACKAGE — 10/12/2026
+Status DESIGN_REVIEW_READY_NOT_EXECUTION_READY; M3 PARTIAL.
+
+Owner steering carried forward
+"Chưa có host; dùng phương án đề xuất" -> Linux VM baseline. No actual host,
+vendor/region/budget,SQL/secret/provisioning/live authority inferred. Current
+instruction keeps all gates shut and forbids DEV/Auth/fixtures/objects/devices;
+this slice honored them. No D2 replay,SQL bundle reapply or bucket creation.
+
+Concrete review delivery
+- PHOTO_HOST_DECISION: proposed Ubuntu24.04LTS/x86_64 persistent VM,Node/Python,
+  thin Supabase Edge relay with verify_jwt=true,exact6public protocols; two VM
+  gateway/worker identities. Alternatives and real capsule/role blockers clear.
+- PHOTO_HOST_TLS_CONTRACT: direct endpoint when verifiedIPv6 or explicit session
+  pooler forIPv4,typed pg connection config,CA+hostname validation,no plaintext/
+  SSL-URI override,same-client transaction/no retry/destroy-after-unknown. No
+  installed driver or synthetic test falsely claimed as target TLS validation.
+- PHOTO_HOST_DEPLOYMENT_PLAN: H0current0remote; H1offline code/capsule/SQL build
+  after design review; H2new disabled-deploy manifest only after real artifact/
+  host/SQL bytes; H3separate activation/Auth/fixture/device QA on exactAPK.
+- PHOTO_HOST_RUNTIME_TEMPLATE: intentionally unbound host,CA,password metadata,
+  lock/capsule hashes. All gatesfalse,worker/schedule/absence completionfalse,
+  no admin/service_role membership. Template is NOT runnable configuration.
+- PHOTO_HOST_REVIEW_PACKAGE: immutable current19reference files including
+  transitive13MJS modules; proposed API rolesplit10gateway/3worker. All old
+  files remain unchanged. SQL is a hash reference,not a run instruction.
+- CODEX design review: author review of compatibility,security and scope.
+- Final source snapshot/results/receipt plus review ZIP for manual inspection.
+
+Plan narrowed for bounded Android DEV
+Credentials entered privately into RAM only in a future bound runtime session;
+restart/session loss closes gate. Edge stores no provider/DB/relay secret; VM
+verifies direct and relayed requests alike. Secret manager/IAM/auto-restart is
+optional future work,not a new required platform or persistence permission.
+No new key prompt in this preparation. No Management PAT/postgres password in
+app runtime; Storage secret is still project-privileged,not bucket-only by magic.
+
+Expense reference,not purchase approval
+DigitalOcean Basic Regular2vCPU/4GiB/80GiB currently lists24USD/month,SGP1 region
+exists. Source checked10/12. Vendor/region not selected without project-region
+metadata and owner budget. Taxes/domain/egress/Supabase use may add costs; no
+total-cost guarantee,account purchase or provisioning. No provider console opened.
+https://www.digitalocean.com/pricing/droplets
+https://docs.digitalocean.com/platform/regional-availability/
+
+Verification scope
+JSON parsing/policy checks: fixed origin/sixroutes/verify_jwt,10/3API split,
+CA/hostname TLS,no insecure fallback,allgatesfalse,unbound execution budgets,
+owner approval scope,unchanged source/transitive imports and artifact hashes.
+Final offline-package-checks records exact final invariants; earlier check
+record retained across unsealed design refinement,not a runtime test result.
+ZIP inventory/hash/noSQL/no.env/no binaries checked locally. git diff --check
+and branch/HEAD/index verified. No source changes => no repeated full Flutter/
+Node/PG/Web checks. Last actual1674FlutterPASS+25SKIP/334Node/24localPG/WebPASS
+belong to prior receipt ceda3e7196afd43cb4875f71a84b8ac4ffcaa0bc680bdd202f71c8bdd3dcf836.
+Those do not prove Linux,pgTLS,ingress,role addon,real Storage or Android.
+
+Public sources reviewed,not project observations
+Supabase changelog10/12; database connection/TLS/roles; function limits/auth;
+node-postgres SSL/pool/transaction; Ubuntu lifecycle; provider public pricing.
+In particular,sslmode=require is not full identity verification; pg URL SSL
+parameters can replace ssl object. Do not copy insecure examples. No runtime
+upgrade or new auth wrapper adopted merely because docs are newer.
+Full source URLs live in decision/TLS docs. No DEV metadata or account read.
+
+Preservation and remaining work
+1417protected current sources/artifacts unchanged,including P2fixes and all old
+pins/receipt/claim; prior71evidence files unchanged. Four rolling M3 docs get a
+new checkpoint with before copies; manager docs and original checkout untouched.
+No reset/stash/stage/commit/push,dependency/runtime install,new SQL,realkey,
+VM/domain/billing,DEV/Auth/object or device action. All production gatesfalse.
+ZIP contains review docs/templates and reference source only,no installer,
+new target capsule/driver bundle,credentials or applied SQL. Not deployable.
+
+Next decision requested
+Review the selected Linux direction's details and approve H1OFFLINE build of
+connector/targetcapsule/entrypoint/narrowrole-addon/sharedadmission/job-source,
+with bounded RAM-only session design. No request to approve missing H2run or
+to enter keys now. Vendor/budget and H2/H3execution remain separate decisions.
+No new UIAPK/SHA/AC evidence. M3 PARTIAL;10/12 target unmet,15/12 core high risk.
+External evidence:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261210-m3-photo-host-design-offline

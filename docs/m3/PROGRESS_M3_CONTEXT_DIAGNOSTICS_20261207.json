@@ -1,0 +1,122 @@
+{
+  "status": "OFFLINE_DIAGNOSTICS_IMPLEMENTED_LIVE_INTEGRATION_NOT_STARTED",
+  "date": "2026-12-07",
+  "authorization": {
+    "owner_statement": "ok chốt, tiếp tục triển khai chẩn đoán",
+    "offline_implementation": true,
+    "Auth_retry": false,
+    "DEV_RPC_SQL": false,
+    "device_operations": false,
+    "fixture_writes": false,
+    "Storage": false,
+    "Flutter_write_gate": false
+  },
+  "old_SR": {
+    "run_id": "30725eab-cf53-4774-ba5e-ad0cd7cb3afb",
+    "wrapper_sha256": "18942af9d94fbce7a72bfced0901858302731e35b2c2f19e80ae541959fe9034",
+    "source_pins": 246,
+    "raw_result_sha256": "0057bdb8fd2d311a73e9b365ecaf3db57c05bb8d8c68d1fc0b9405d7e27a2445",
+    "immutable": true,
+    "historical_cause": "NOT_ESTABLISHED_BODY_EXCEPTION_DISCARDED",
+    "assessment": {
+      "PASS": 1,
+      "FAIL": 1,
+      "NOT_RUN": 6
+    }
+  },
+  "implementation": {
+    "module": "test/runtime/support/progress_context_diagnostics.dart",
+    "tests": "test/features/progress/progress_context_diagnostics_test.dart",
+    "offline_test_count": 31,
+    "README": "tools/progress_runtime/README_CONTEXT_DIAGNOSTICS.md",
+    "literal_loopback_only": true,
+    "ordinary_gateway_source_unchanged": true,
+    "live_factory": false,
+    "live_retry_id": null,
+    "response_RAM_cap_bytes": 4259840,
+    "no_body_prefix_hash_length_ID_timestamp_exception_output": true,
+    "observer_never_overrides_SDK_result": true
+  },
+  "output_schema": {
+    "version": {
+      "const": "noura-context-diagnostics-v1"
+    },
+    "evidence_kind": {
+      "const": "SYNTHETIC_LOOPBACK_CONTEXT_DIAGNOSTIC_NOT_LIVE"
+    },
+    "candidate": {
+      "enum": [
+        "notObserved",
+        "httpNon200",
+        "responseIncomplete",
+        "observerLimit",
+        "invalidJson",
+        "envelopeShape",
+        "envelopeFields",
+        "protocolMismatch",
+        "actionMismatch",
+        "ownerMismatch",
+        "nonceMismatch",
+        "contextShape",
+        "contextFields",
+        "preferenceVersion",
+        "unconfigured",
+        "unconfiguredFields",
+        "timezoneShape",
+        "calendarShape",
+        "calendarFields",
+        "timestampShape",
+        "ttlNonPositive",
+        "ttlOverLimit",
+        "issuedAfterObserverClock",
+        "expiredAtObserverClock",
+        "monotonicBudgetExhausted",
+        "dateShape",
+        "configuredCandidate",
+        "observerUnavailable"
+      ]
+    },
+    "sdk_outcome": {
+      "enum": [
+        "accepted",
+        "nullCalendar",
+        "rejected"
+      ]
+    },
+    "runner_policy": {
+      "enum": [
+        "notReached",
+        "missingCalendar",
+        "utcVersionMismatch",
+        "expiredAtRunnerClock",
+        "candidate"
+      ]
+    },
+    "scope_before": "boolean",
+    "scope_after": "boolean",
+    "dispose_failed": "boolean",
+    "route_blocked": "boolean",
+    "http_status": "integer100..599_or_null"
+  },
+  "limitations": [
+    "Observer clock/stopwatch boundary differs from private SDK checks",
+    "Public scope does not expose captured private lease",
+    "dispose_failed observes HttpClient.close only",
+    "candidate is neither PASS nor authorization",
+    "Old SR cause not reconstructed from synthetic tests"
+  ],
+  "future_integration_proposal_not_authorization": [
+    "Separate new runner/capsule, preserve consumed source246 and raw artifacts",
+    "Same reviewed read-only18request budget; no diagnostic extra RPCs",
+    "Attach enum-only observation before child discards raw output",
+    "Parent validates exact report schema; new live evidence kind requires separate reviewed producer",
+    "No clock/JWT/TTL relaxation, mutation hook/proxy, raw errors or pending retirement",
+    "Review integration offline before a new explicit Auth start"
+  ],
+  "historical_W1_R0_ledger": {
+    "PASS": 25,
+    "NOT_RUN": 3
+  },
+  "new_live_PASS": false,
+  "M3": "PARTIAL"
+}

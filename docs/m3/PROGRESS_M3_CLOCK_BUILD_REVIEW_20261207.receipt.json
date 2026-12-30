@@ -1,0 +1,76 @@
+{
+  "status": "OFFLINE_SELF_REVIEW_PASS_DEV_MEASUREMENT_LOCKED",
+  "date": "2026-12-07",
+  "M3": "PARTIAL",
+  "review": "AUTHOR_SELF_REVIEW_NOT_INDEPENDENT",
+  "measurement_start_approved": false,
+  "measurement_run_id": null,
+  "real_DEV_SQL_Auth_clock_fixture_Storage_device_operations": 0,
+  "Flutter_write_gate": false,
+  "source282": "MATCH",
+  "approved271": "MATCH",
+  "consumed262_old246": "MATCH",
+  "protected_baseline842": "UNCHANGED",
+  "tests": {
+    "new_Dart": 11,
+    "new_Python": 20,
+    "Node_bridge": 10,
+    "full_Flutter_PASS": 1165,
+    "full_Flutter_SKIP": 22,
+    "full_Python_PASS": 213,
+    "format_analyze_Web_diff": "PASS",
+    "closed_serve": "PASS_EXPECTED_BLOCK"
+  },
+  "runtime": {
+    "path": "C:/flutter/bin/cache/dart-sdk/bin/dartvm.exe",
+    "sha256": "5e7a227b70acbb97fbec7dcd18d8f8a43948680ee2f1ac239ee1cc47dc5fafd2",
+    "launcher_path": "C:/flutter/bin/cache/dart-sdk/bin/dart.exe",
+    "launcher_sha256": "4daa3455f8844ff2a907dffd68ba511f112ba67f5f6635d69a122e5b60bf91ff"
+  },
+  "historical_run_files_sha256": {
+    "30725eab-cf53-4774-ba5e-ad0cd7cb3afb": {
+      "claim.json": "1255c9876a423b79a36b98d977ce23d38726e50344c340c4effa698afc4332cb",
+      "launcher-status.json": "1c474213e0c33d261cc7b7d0f2c6ce54490bc5fa12a90b962df40d271b1aaa56",
+      "result.json": "0057bdb8fd2d311a73e9b365ecaf3db57c05bb8d8c68d1fc0b9405d7e27a2445",
+      "started.json": "8777346bc3fd0f5bda03c4226976d3b0472b51a930fa4cf6768e00859d4569aa"
+    },
+    "14e530f5-6151-4982-979e-0ca895a08b65": {
+      "claim.json": "9d9d49e1f1b3a0a4f3d0721a476a53e2291f4da66b866fbe05e058d41a7e9117",
+      "started.json": "9b122f0b9d6d8db98ed35a0d555d8345440e82ea9beba74e9ffb5a13ea26721e",
+      "result.json": "4a9c20a86af290b21f79b2d33f7f6ba6ce7518de2689d5a3f7afb050f2bb0725",
+      "launcher-status.json": "84b8f19fed024cb85e28b08f8bd401fe1a07e3dadc3310b39594e4cd4a5ebab3"
+    }
+  },
+  "old_SR_cause": "NOT_ESTABLISHED",
+  "new_clock_offset": "NOT_MEASURED",
+  "outputs_sha256": {
+    "docs/m3/PROGRESS_M3_CLOCK_BUILD_APPROVAL_20261207.json": "7161e7726798eaf325ac67c9e54ef635155c39d0ec86aac6a83f2480cdb16834",
+    "docs/m3/PROGRESS_M3_CLOCK_BUILD_CAPSULE_20261207.json": "2f42f0961d7bf7ad6d11785cccda713e2e0f7bebf9ac506530296a7461b2e9f7",
+    "test/features/progress/progress_clock_capture_helper_test.dart": "fc9d109c9ac0e418c1c30420a02ece1bbf9666550a387bfe2008af8f15a09540",
+    "test/runtime/support/progress_clock_capture_helper.dart": "5eb3e9b33ece223ea95042511f8489d96978816a3f44a041f47e6e464ee5b145",
+    "tools/progress_runtime/README_CLOCK_CAPTURE.md": "8119fe5a634aed49d186b922a2f7ab3794182b06e325abbdd4515d373e01f2a5",
+    "tools/progress_runtime/clock_probe_bridge.cjs": "25936ab186c5f92d055008f1249de255dd5b9daab11963fe3eb16dd156abb936",
+    "tools/progress_runtime/clock_probe_bridge_test.cjs": "abd633fe0695d1d7a4cbb45f854f70b54fee0278cc6245e9add1f878bbad20c1",
+    "tools/progress_runtime/clock_probe_controller.py": "df674ee005d486a73f1b528ebc8d98b43cdfff4851d5b005f9304a3feea2587f",
+    "tools/progress_runtime/clock_probe_offline_checks.py": "8f5b365770c6cbd95140f07890fefceafebf0649a594a00e418a69186d5735b4",
+    "tools/progress_runtime/test_clock_probe_controller.py": "c137c3b6b0aba2aaf869bbd16df28c4b2a9f89dea2f4c24d440243086f6e3051",
+    "docs/m3/PROGRESS_M3_CLOCK_BUILD_REVIEW_20261207.txt": "390baa907ee4f7c174339288e5acc7315851b6e023198169c43c25a00c924e6f",
+    "docs/AI_PROJECT_BOARD.json": "41410f2acba853c737c1f21350a989623835e042ce40bd2735f2f5c235757f54",
+    "docs/DECISIONS.md": "f182aee6c74c512dd64cd419c12d645cadda105d24d7d073a6cbc41f5d834b1b",
+    "docs/PLAN.md": "9b6980627468f2da8724a0888b9388fc1cd46d9ba76901ea897cb2269ed11ba3",
+    "docs/STATUS.md": "04160ad89bd6836b63301759bcc2f4918493825688c430f9bdac19d118034390"
+  },
+  "validation_evidence_sha256": {
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/format.log": "03b7820288fed192764f297d5175ccf7b8effa7a5f6d51ef48b4557faf18ce5c",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/analyze.log": "62af9627100b58dd2e604eb74d0a5543eb496ae2ef00556686d0c20e8820892f",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/flutter-tests.log": "496d7b4a2440fe369037063950f2d91bcb5dde301af6b6b2ad0b079957e1707f",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/web-build.log": "70fd751457d9132608469b4f56eda38f3ba5af2797a4b9d07fd37ddf14ffe8e6",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/checks.json": "35b02f800dccea8424fd90f6b66b658e999e072facababf1a084d178d97ce600",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/python-tests.log": "8310d9e0956fae09d6f629f6647cd2cb578b25a85fd995e148ad2a5d08b5a7ed",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/node-tests-final.log": "ebb8802d99609e875652b73fd0b731e9b9913d93e130c700504a30adfbcd37b2",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/closed-serve.log": "7317c43eaeea48df6c85f20e8361832dabe19ccc9f067ce9f34ae782361b6fd9",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/baseline.json": "e6a680d60ae9db817ce67ce8b573e138a80022f29b3603451f972a67b6e3e172",
+    "C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-build/integrity-final.json": "3931a0f9f451cd4ced344f98d873901d183edb9151a7212142134c47589cd3cb"
+  },
+  "receipt_self_excluded": true
+}

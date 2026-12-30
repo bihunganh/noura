@@ -1,0 +1,45 @@
+NOURA M3 — PHOTO WRITE SERVER — AUTHOR REVIEW — 10/12/2026
+Scope: two NEW backend/test files; no UI/domain/SDK/SQL/old factory edits.
+Reviewer: Codex, also author. No subagent or independent feature acceptance.
+
+Concrete blocker: old upload server factory composes unfenced claim withdrawn
+by erasure SQL. New factory reuses reviewed fenced ports and existing HTTP/core
+rather than extending deployment/credential tooling. Four exact write/status
+routes; no worker exposure or read/grant replacement.
+
+Review conclusions
+- Auth adapter fixed to project Auth/user, validates identity and strict eligible
+  claims; no client-supplied principal/owner/user_metadata. SQL remains independent
+  live authorization/owner lock boundary; secret-only RPC execution unchanged.
+- One set of injected server dependencies, no IO at import/construction, env/key
+  load/persistence, logs or listener. Service key never enters Flutter/response.
+- Mandatory host admission before body/decoder/SQL. Operation label cannot bypass
+  verified identity; must share global/owner capacity across routes/instances.
+  A real distributed admission implementation is STILL required, not proven by
+  the synthetic permit closure in tests. No permissive production default.
+- Upload fenced claim precedes immutable POST, Storage2xx before writerACK before
+  publication. Lost/canceled writer remains unsettled; readback recovery does
+  not retroactively ACK, create another intent/path or resend upload.
+- Delete creates tombstone only. Actor status wrapper is the only client lookup;
+  erasure worker claim/complete/Storage are not routable. Missing/unknown status
+  never claims deletion or releases quota. SDK durable pending protocol unchanged.
+- Existing bounded cancellation, late buffer cleanup, no-store/no-cache/nosniff
+  and typed redacted replies reused, not duplicated. Unknown/foreign routes deny
+  before ports. No SQL/RLS/storage.objects DML or grants changed.
+- Current tests explicitly cover ordered real pinned decoder + actual adapter
+  composition, A/B concurrent identity, revocation after tombstone, cancellation
+  after Storage dispatch and late admission cleanup. 25 NEW tests pass. RAM/mock
+  HTTP provider is not real Auth/DB/Storage/native evidence.
+
+Known limits
+No platform entrypoint/env wiring, server OS decoder capsule, real admission,
+provider authority or physical worker host/schedule. verifyProviderContract has
+no default. Need target platform Request.url/origin and JWT configuration smoke
+before hosting. No relaxation of verify_jwt/RLS, scope/clock/TTL/business rules.
+No new deployment manifest/live approval, automatic retries, fixture/object or
+Android install/run. Source pins/receipts/claims historical stay immutable.
+
+Global Flutter validation overlaps newly authored Antigravity UI files; any
+source changes/errors are preserved separately from these backend test results.
+See backend RESULTS/report for exact commands/exits and observed UI hashes.
+M3 PARTIAL, 10/12 HIGH RISK; no Android/AC-P/S/visual-fidelity/SLA acceptance.

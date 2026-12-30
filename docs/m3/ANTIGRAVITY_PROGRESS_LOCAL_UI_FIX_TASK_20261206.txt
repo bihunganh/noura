@@ -1,0 +1,66 @@
+NOURA M3 — ANTIGRAVITY UI FIX F1/P2 — 06/12/2026
+READY_FOR_OWNER_MANUAL_RELAY. NOT DISPATCHED.
+
+Read AGENTS.md, original task, CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.txt and
+PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json. Workspace ONLY
+C:/dev/noura-m2-workout-20261202-151651-verified; branch feat/ai-workflow-v2,
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, preserve existing dirty work.
+No C:/dev/noura, stash/reset/checkout/commit/push/upgrades/device/cloud actions.
+No subagents. Owner relays task/report manually.
+
+Pre-edit verify ALL fix manifest hashes. Stop and report mismatches; do not
+restore unknown work. Recoverable current candidate copies are in the manifest.
+Original15sourcepins remain read-only. The fix manifest additionally pins your
+current two UI files (expected to change), original reports (must not change),
+Codex regression and review documents (read-only).
+
+EXACT EDITABLE ALLOWLIST:
+lib/features/progress/presentation/widgets/progress_local_panel.dart
+test/features/progress/progress_local_panel_test.dart
+docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.txt
+docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_REPORT_20261206.receipt.json
+No other file edits. Keep original author report/receipt intact. Do not edit
+test/features/progress/progress_local_panel_review_test.dart (Codex regression).
+Do not modify domain/application/gateway/API/provider/routes/theme/dependencies/
+fixtures/business docs or source-pin manifests. Report an API request if needed.
+
+F1/P2 reproduction and expected behavior
+Existing _isReloading/_selectingPhaseId persist on _onControllerChanged because
+only local forms reset. Start UI reload/selectPhase onA, leave read pending,
+bind SAME controller toB or a replacement session forA. Replacement read finishes
+ready/canPrepare=true, but all actions remain disabled behind old _isBusy.
+Two Codex regression tests now reproduce it; no need to wait15s to prove it.
+
+Fix UI operation ownership/invalidation so:
+- Completed replacement state is interactive immediately, independent of an
+  unresolved old read, for both different owner and same-owner new scope.
+- A stale Future/finally cannot clear or otherwise alter a newer UI operation.
+- Lock/loading/unavailable/source replacement still clears old account forms.
+- Rapid double taps cause one read; stale callbacks cannot dispatch again.
+- Caller still owns controller; no controller disposal, implicit bind/reload,
+  network/auth/DB/storage, business parsing, fake save or global reset.
+Do not only compare ownerId: same-owner new-session repro must also pass.
+Do not unlock by starting another automatic read or by resolving old requests.
+If snapshot/lifecycle API truly insufficient, keep scope and report exact gap.
+
+Required tests
+1. Existing99Progress tests stay PASS.
+2. Both read-only Codex regressions pass UNCHANGED.
+3. Add analogous UI selectPhase-pending rebind coverage in your allowed test.
+4. Add A read pending ->B ready ->B starts a new UI read -> oldA completes:
+   B stays loading/busy as appropriate, no extra dispatch; B completion restores
+   controls. Cover same-owner scope replacement too. Preserve duplicate-tap and
+   controller replacement/unmount cases from original tests.
+5. No real wall-clock sleeps to pass lifecycle tests; control completers/frames.
+Do not delete/skip/weaken a test. Do not change expected callbacks to disabled.
+
+Validation
+dart format on two editable Dart files; flutter analyze --no-pub;
+flutter test --no-pub --reporter expanded test/features/progress.
+Include Codex regression file through directory test run. No Android runner or
+installers. Log all failures/fixes honestly. Return exact file list, SHA256,
+diff summary, command/exits/log paths/counts/skips and unresolved limits. Verify
+all non-editable fix inputs still match; provide new hashes for two edited files.
+Receipt excludes itself from outputs hashes; include report hash there.
+Still standalone/local-only, gate closed, M3 not accepted. Codex will rerun and
+review actual source before integration. No automatic report sending/dispatch.

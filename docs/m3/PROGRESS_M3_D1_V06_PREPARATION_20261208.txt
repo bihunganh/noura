@@ -1,0 +1,52 @@
+NOURA D1v06 — GÓI VẬN HÀNH ĐÃ CHUẨN BỊ OFFLINE, CHỜ OWNER DUYỆT — 08/12/2026
+
+Đã xây adapter riêng d1_deployment_v06.py / d1_private_input_v03.py /
+d1_https_v06.py, launcher +PS console helper và persistent key-free controller.
+Không sửa các adapter/guard/claim/receipt frozen. Không dùng gói offline-only để
+chạy provider. Đã có contract/runbook,operationsmanifest,granttemplate đóng và
+preparedpackage bound source/target/IDs; gói chỉ là đề xuất cho start tương lai.
+
+Đã xác minh cả2repo đúngbranch/HEAD baa327057527ba9c3648e0a270e02e3f05b132f7,
+indexrỗng,diffcheck0.832pins và100external evidence files giữ nguyênSHA256.
+Chỉ4rollingdocs STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD cập nhậtcheckpoint; các
+source/doc/receipt lịch sử khác giữ nguyên. Không staging/commit/push/restore.
+
+Gói đề xuất20request:17read+2pinnedSQL+1emptyprivatebucket; Auth/fixture/object0,
+không đổi key/quyền/clock/TTL/runtime. Bucket progress-private private,JPEG-only,
+5242880bytes,STANDARD,versioningDISABLED. Namespace34 và dữ liệu/key cũ giữ nguyên.
+PAT noura-dev chỉ DataAPIconfig Read +Storageconfig Read; existing Storage server
+key. Không đọc/thu key thật hay probe quyền. Permissions phải owner đối chiếu.
+M2 phải idle tới hếtPOST sau khi ownerduyệtstart; hiện chưa bắt đầu/nhờ nhập key.
+
+Đổi chính: static source proof trướcREADY +freshhashes mỗi pass; không quétcold
+cho từnglệnh. Một fullpass trướcTLS,một sauHTTP,authority luônfresh. Framecontroller
+không giữ providerkey và không tự gọiMCP. Signed launch/spawn/parent admission,
+phase diagnostics,durable sanitized sealedoutcome trướcACK vàverifiedreadback
+không replay. Mấtchannel/process giữunknown/postflight; không mởworker/nhậpkeylại.
+
+51v06tests/51frozenchannel-fix/31frozenRETRY2 PASS, có ca kế thừa trùngsuite.
+Actual persistentprocess+privateworker/realhashchecks vớifakeMCP/TLS HTTP2,934s;
+không phải bằng chứng latencyprovider. Guard1687files/7inventories/2Git.
+Format290files0change,analyze0issues,Flutter1405PASS/25SKIP,WebPASS. Known Webfont
+warning giữ nguyên, không nângtoolchain/deps. PowerShell ASTparsePASS, GUI chưa chạy.
+Five transientnormalCLI commands bịchặn, launcher/controllerdefault chỉplan.
+
+Lỗi/draft tronglượt chuẩn bị vẫn lưu: nested static capture bị chặn NULwrite của
+Git ->tái dùng proof frozen và chỉ thêmhashconstraints; testmock os.environ làm
+WindowsGitconfigquoting lỗi ->mockmapping riêng, không đổi realenv/runtimeguard.
+Không sửa frozen source engine. Final tests hết lỗi; tất cả log/draft giữ lại.
+Một lệnhshell dài tạo config từng bị autoreview chặn 'blocked by policy', không
+chạy; đã chuyển sang patchfile rõ ràng +short config edits trong phạm vi offline.
+
+PackageSHA256 379ee7db250c2dfdd8b6bbc7273ba6a50069ce14202d201cdb815f1b7ba79635
+ManifestSHA256 e3c96fd8f7b09a0ecaf41b639e741a982566d9fc72ad102822f226bdb96457a5
+Xem PROGRESS_M3_D1_V06_RUNBOOK_20261208.txt cho quy trình/bảng20slots/failurematrix;
+CODEX_PROGRESS_M3_D1_V06_READINESS_REVIEW_20261208.txt cho review tác giả/giới hạn;
+PROGRESS_M3_D1_V06_RESULTS_20261208.json và receipt cho kết quả/hashes cuối.
+Evidence ngoàirepo: %LOCALAPPDATA%/NouraAI/validation/20261208-m3-d1-v06-prepared-offline.
+
+CHƯA actualgrant/inputclaim/consoleintent/execpermit/runroot,terminal haykey thật;
+0DEV/Auth/applySQL/Storage/fixture/object. Không đổi bằng chứng RETRY2 thànhPASS.
+Gate read/write/config/media đóng, M3PARTIAL; không independent/native acceptance.
+Owner cần duyệt exact D1v06 manifest/package/timing/failure/keypolicy và M2idle
+trước khi mới tạo grant/nhậpkín/chạy20slots. Việc chuẩn bị không tự cấpquyềnstart.

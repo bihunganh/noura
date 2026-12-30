@@ -1,0 +1,101 @@
+NOURA M3 — CHẨN ĐOÁN OFFLINE BUCKET HTTP400 / MCP POST — 09/12/2026
+
+KẾT LUẬN
+Đã xác định điểm mất thông tin và nhãn lỗi không chính xác trong runner/SDK.
+Chưa chứng minh nguyên nhân cụ thể của hai lỗi remote trong lượt cũ.
+D1v07 RETRY1 vẫn D1_STOPPED_OR_UNRESOLVED; không đổi12slot thành20success.
+M3 PARTIAL, gate Flutter đóng. Không đọc DEV/Auth, nhập key, tăng quyền, SQL,
+Storage/fixture/object hoặc retry claim. Chỉ đọc bằng chứng, source và tài liệu
+công khai; thử bằng fake response/fetch bị chặn socket. Không sửa gói lịch sử.
+
+1. BUCKET HTTP400: ĐÃ XÁC MINH
+Hai outcome PRE/POST còn đủ sealed file và HTTP400. TLS connection/response đã
+được quan sát; đây không phải bằng chứng mất kết nối trước khi nhận response.
+Body_bytes=null, content_type=UNKNOWN vì d1_https_diagnostic_v03.py:202–204
+trả sớm trên non-200 trước đọc Content-Type/body ở208. Không thể phục hồi body
+lỗi từ file còn giữ, hay suy chắc key sai/bucket vắng từ400.
+Replay đúng recorder frozen với3 body khác nhau (NoSuchBucket/statusCode404,
+InvalidJWT/statusCode401, InvalidRequest/statusCode400), cùng HTTP400, tạo cùng
+observation;0 lần đọc body/header lỗi. Đây là chứng minh mất thông tin, không
+phải khôi phục response thực tế. Test200 chứng minh fake body reader hoạt động.
+
+Tài liệu hiện hành có cả code semantic trong body. Mã nguồn Storage công khai
+error-handler.ts:65–79 cho thấy nhánh REST legacy có thể dùng HTTP400 nhưng giữ
+statusCode semantic trong body. Route getBucket gọi findBucket. Điều này phù hợp
+với khả năng NoSuchBucket trong lượt cũ và audit catalog bucket_present=false,
+nhưng không chứng minh phiên bản/config Storage DEV hoặc body đã nhận. Lỗi quyền/
+key/request vẫn chưa loại trừ; không được tự chấp nhận mọi400 thành bucket-absent.
+Wire hiện dùng apikey cho sb_secret_, phù hợp hướng dẫn API keys; không có căn cứ
+đổi sang Bearer JWT hoặc bắt owner tạo token mới.
+
+2. OUTCOME_UNAVAILABLE: ĐÃ TÁI HIỆN LỖI PHÂN LOẠI
+Broker đã ghi http-outcome/evaluation TRANSPORT_REJECTED rồi raise policy Stop.
+Bridge http_slot:325–351 gom lỗi này thành OUTCOME_UNAVAILABLE khi envelope đã có,
+dù không mất outcome. Model failure-branch dùng frozen Broker/bridge với verifier/
+RPC giả và thư mục TEMP riêng đã tái hiện đúng nhãn;1 fake RPC, không replay.
+Đây không phải kiểm admission/binding thật hoặc cấp quyền cho model.
+Giả thuyết ban đầu “duplicate evaluation gây FileExistsError” bị test bác bỏ:
+_evaluation là idempotent, bảo toàn first TRANSPORT_REJECTED, Broker raise Stop.
+Giữ log assertion sai và kết quả sửa test; không sửa code frozen theo giả thuyết.
+
+3. MCP PROJECT_POST: ĐIỂM MẤT STATUS ĐÃ XÁC MINH
+Source bản0.21.0: account.getProject gọi GET /v1/projects/{ref}, qua assertSuccess.
+Ở đường lỗi remote thông thường, status được gắn vào Error. mcp-utils0.11.1
+serialize qua enumerateError nhưng chỉ giữ name/message, bỏ status/request_id/
+cause. Compiled whitelist và sourcemap đều được đối chiếu hash.
+Replay API client thực tế bằng fake fetch trên tên miền .invalid, socket/DNS bị
+chặn, cùng serializer trích source: các response403 và500 có thể cho đúng cùng
+{name:Error,message:Failed to check user auth status}. Cả400/429/503 có message
+đó cũng mất status. Control401 đi nhánh Unauthorized khác; không dùng điều này
+để suy HTTP status thực của tool lỗi vì còn lớp trung gian có thể trả lỗi trước
+handler. Control200 và lỗi transport được kiểm riêng. Không dựng MCP connection.
+
+Bằng chứng cũ không có HTTP status, request id hoặc stack của lỗi PROJECT_POST.
+Vì vậy chưa xác định chắc lớp phát lỗi, request đã tới Management API project,
+network lỗi, PAT hết hạn hay quyền token. Không phải bằng chứng mật khẩu A/B sai.
+Token MCP project-scoped nằm ở kết nối riêng; không phải hai key nhập vào worker
+D1. Không đọc Windows credential vault hoặc thực hiện Auth/re-auth để kiểm tra.
+
+ĐỀ XUẤT CHƯA TRIỂN KHAI / CHƯA CẤP QUYỀN LIVE
+A. Component mới đọc lỗi JSON có giới hạn bytes/thời gian, chỉ giữ enum code và
+statusCode allowlist; không raw body/message/header/token/hash provider key.
+Giữ riêng HTTP status và semantic status. NoSuchBucket chỉ là tín hiệu để đối
+chiếu fresh readonly catalog/target/owner grant, không tự cấp quyền tạo bucket.
+Unknown/HTML/duplicate JSON keys/oversize/InvalidJWT/AccessDenied vẫn stop.
+B. Phân biệt OUTCOME_RECORDED_HTTP_REJECTED và outcome thực sự không có/không hợp
+lệ. Giữ seal, first evaluation, stop và no-replay; không biến rejected thành PASS.
+C. Muốn giữ HTTP status/correlation ở MCP phải ghi allowlist trước serializer
+hoặc dùng adapter phiên bản mới được review. Client không thể phục hồi field
+đã bị bỏ. Không patch installed SDK/MCP, thay token/scope hoặc nới quyền gói cũ.
+Mọi manifest/request mới cần gói và duyệt riêng; hiện chưa có lượt DEV mới.
+
+KIỂM CHỨNG / GIỚI HẠN
+10 Python tests PASS +10 Node checks PASS;8 fake fetch,0 network/DEV/Auth thật.
+209 hash reference cho dependencies/replay được ghi riêng, không repin7 ref cũ.
+Format290file/0change và analyze0issues PASS. Full Flutter:1404PASS/25SKIP/1FAIL
+ở progress_context_diagnostics_test.dart:144, test loopback timeout200ms.
+Chạy riêng file:31/31PASS. Không kết luận full suite PASS hoặc khẳng định nguyên
+nhân do tải máy; không sửa test, timeout, clock/TTL hay runtime pinned để ép qua.
+Web build PASS, cảnh báo CupertinoIcons font đã biết. Đây là giới hạn kiểm chứng
+cần giữ, không đổi acceptance M3. Review tác giả, không độc lập hoặc native proof.
+
+BẢO TOÀN / FILE THAY ĐỔI
+934 source lịch sử,500 external evidence,341 original runtime và7 reference cũ
+được đối chiếu trước/sau. Giữ pins/claim/grant/receipt và inventory108+16 của run.
+Ba file mới: d1_bucket_mcp_diagnostic_offline_v01.py,
+test_d1_bucket_mcp_diagnostic_offline_v01.py, d1_mcp_error_replay_offline_v01.mjs.
+Cộng report/review/results/receipt mới và4 rolling docs STATUS/PLAN/DECISIONS/
+AI_PROJECT_BOARD (có snapshot trước sửa). Không stage/commit/reset/restore/repin.
+Lệnh kiểm: python -B -m unittest -v test_d1_bucket_mcp_diagnostic_offline_v01;
+node --disable-warning=ExperimentalWarning tools/progress_runtime/d1_mcp_error_replay_offline_v01.mjs --self-test;
+dart format --output=none --set-exit-if-changed .; flutter analyze --no-pub;
+flutter test --no-pub --reporter expanded (FAIL đã nêu); test file riêng; build web
+--no-pub và git diff --check. Không thêm dependency hoặc gọi Supabase tool.
+
+NGUỒN ĐỐI CHIẾU
+https://supabase.com/docs/guides/storage/debugging/error-codes
+https://raw.githubusercontent.com/supabase/storage/master/src/http/error-handler.ts
+https://raw.githubusercontent.com/supabase/storage/master/src/http/routes/bucket/getBucket.ts
+https://supabase.com/docs/guides/getting-started/api-keys
+Các nguồn public/master quan sát09/12/2026 không xác nhận version DEV. Chi tiết
+source/map anchors, hashes, logs và mô hình có trong evidence/RESULTS/receipt.

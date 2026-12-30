@@ -1,0 +1,104 @@
+NOURA M2 — Backend foundation review package — 03/12/2026
+State: DRAFT_NOT_APPLIED. This is a proposal, not owner approval or runtime acceptance.
+
+Scope and files
+- supabase/proposals/20261202000100_workout_foundation.sql: atomic proposal,
+  deliberately outside automatic migrations. Five public read tables: exercises,
+  bases, sessions, session_exercises, sets. Two protected operational tables:
+  previews and mutation_receipts. No seed, RPC, trigger or client DML grant.
+- supabase/proposals/workout_preflight.READONLY.sql: metadata-only, READ ONLY
+  transaction ending ROLLBACK. No user rows, credentials or function bodies.
+- test/supabase/workout_foundation_proposal_test.dart: seven static scope/security
+  checks. These do not parse SQL, execute PostgreSQL or prove RLS with real JWTs.
+- WORKOUT_BACKEND_FOUNDATION_20261203.receipt.json: final checks/hashes/guards.
+
+Local review
+- Explicitly revoke PUBLIC/anon/authenticated table privileges, then grant only
+  SELECT on five public tables to authenticated. Owner SELECT policies protect
+  session data; catalog policies require active entries. Internal schema has no
+  client grants/policies. Future server access must explicitly authenticate and
+  authorize; administrator bypass is not client authorization proof.
+- Composite foreign keys bind child owner/session/mode. Catalog display/version
+  snapshots preserve historical values. Catalog retirement must replace deletion.
+- Nullable draft set input is intentional. Completed/performed validity, 50 entries,
+  500 sets/session, 100 sets/exercise across entries, allowed side/basis/mode,
+  catalog freshness, real IANA timezone and retained-date rules require the future
+  transactional RPC. Position checks alone do not implement those contracts.
+- numeric(6,2) storage can round administrator input. Future RPC MUST validate raw
+  input precision before conversion, rejecting >2 decimal places. Do not treat
+  this storage type as complete input validation or change approved Q5 rules.
+- A random private preview nonce is a proposed proof mechanism. Issuance must bind
+  owner/key/exact canonical envelope/warning signature and enforce TTL. Save must
+  verify the binding itself, with no public write bypass. No actual issuer exists.
+- Receipt replay must run before preview expiry rejection, compare full command,
+  preserve original response and handle concurrent identical keys atomically.
+  Legacy v1 lookup is read/reconcile only; no blind resend or pending rewrite.
+  These requirements are not implemented by empty tables.
+
+Remote evidence and blockers
+- Expected dev project: noura-dev, ref wuhxwgbhioooibquvbrt. Never infer project
+  identity from database_name=postgres. Verify Dashboard title/ref independently.
+- Dashboard access recovered on recheck. Title, project heading and URL verified
+  noura-dev / wuhxwgbhioooibquvbrt. Two single-SELECT metadata queries succeeded
+  as postgres on PostgreSQL 17.11; exact queries/results are retained separately.
+  The transaction-wrapped READONLY.sql is a prepared survey, not the executed
+  artifact. UI variants return one JSON cell each; neither contains DDL/DML.
+- Survey found no public workout_* relations/functions and no private schema;
+  profiles.id is UUID NOT NULL with primary key(id), auth.uid/builtin UUID exist.
+  All 11 surveyed existing tables have RLS enabled. For profiles/food_log_entries,
+  authenticated has SELECT only, anon no DML/SELECT. food_mutation_receipts has
+  no anon/authenticated SELECT/DML. Two owner SELECT policy hashes were recorded.
+  This is a baseline metadata observation, not a runtime A/B/anon proof.
+- Migration history relation and column shapes exist; applied migration versions
+  were not read. No extension survey, full schema diff or full Nutrition regression
+  against remote was performed. Do not infer those from the successful SELECTs.
+- No local PostgreSQL server is available. An isolated pglast v8.9 parser was
+  installed under the external validation directory without changing project
+  dependencies. Foundation SQL (36 statements), prepared preflight (13 statements),
+  both executed SELECTs and the DO guard PL/pgSQL all parse successfully. Its
+  PostgreSQL parser is 18.6, unlike remote 17.11; matching-version execution,
+  name/type resolution, constraint behavior and runtime RLS remain unverified.
+- The 4 candidate exercises are not imported or assumed individually approved.
+
+Required next gates (not actions already approved/applied)
+1. Basic dev identity/prerequisite/collision/policy preflight is now recorded in
+   WORKOUT_REMOTE_PREFLIGHT_20261203.receipt.json. Recheck metadata immediately
+   before any eventual apply; reconcile the full migration sequence separately.
+2. Validate SQL on a disposable PostgreSQL environment matching server version;
+   test atomic failure/rollback, defaults, constraints and exact privilege matrix.
+   Independently review the foundation and future protected executor design.
+3. Present exact reviewed SQL hash and dev-only scope for apply authorization.
+   Promote to migrations only after reconciliation; do not run the draft by habit.
+4. After authorized apply, verify seven tables, empty expected initial state,
+   five public SELECT grants, no anon/client DML/internal access, owner A/B and
+   anonymous isolation using real sessions. Recheck Nutrition metadata unchanged.
+5. Implement/review preview/save/replay RPC and authenticated adapter, then app
+   wiring and Android persistence/restart/account isolation before M2 acceptance.
+
+Validation result
+dart format --set-exit-if-changed ., flutter analyze, flutter test (538 tests),
+flutter build web and git diff --check all passed. Seven new static SQL tests
+are included. Full suite includes existing Nutrition tests; this is host test/Web
+build evidence, not remote Nutrition or Android acceptance. A Dart RegExp flag
+error in the first focused run was fixed before the final passing suite.
+
+Failure handling
+- Proposal uses BEGIN/COMMIT with prerequisite/collision guards and bounded lock
+  wait. Any failure requires explicit rollback and investigation; do not rerun
+  against partial/unexpected objects or add IF NOT EXISTS to hide divergence.
+- After a successful apply, do not automatically DROP tables to roll back: future
+  user data may exist. Use a reviewed forward corrective migration and backups.
+- No automatic Git stage/commit/push/PR, original-workspace edits, database apply
+  or catalog publication is part of this preparation.
+
+Workflow and remaining scope
+Antigravity specializes in Flutter UI. Codex owns business contracts, data and
+permissions, integration, review and acceptance. Task/result files are relayed by
+the user between independent agents; ChatGPT does not dispatch to Antigravity.
+Nutrition, Workout, Progress, AI and Progress Review all remain in scope. M0/M1
+acceptance remains Android/noura-dev/dev6 only. M2 remains unaccepted at runtime.
+
+Primary reference material
+https://supabase.com/docs/guides/database/postgres/row-level-security
+https://supabase.com/docs/guides/database/functions
+https://supabase.com/docs/guides/api/securing-your-api

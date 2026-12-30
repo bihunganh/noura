@@ -1,0 +1,69 @@
+NOURA D1v07 RETRY1 — KẾT QUẢ LƯỢT CHẠY VÀ POSTFLIGHT — 09/12/2026
+
+KẾT QUẢ
+D1_STOPPED_OR_UNRESOLVED. deployment_pass=false, M3 PARTIAL, gate Flutter đóng.
+Dừng tại BUCKET_PRE; không apply SQL, tạo bucket hoặc ghi fixture/object.
+Không Auth tài khoản app, nâng quyền/token scope, chỉnh clock/TTL hoặc tự retry.
+Duyệt và giới hạn executor/guard được giữ; chưa có bằng chứng executor thực thi
+migration hoặc DB guard vì chưa đến bước apply.
+
+REQUEST THỰC TẾ
+Tiêu thụ 12/20 slot: PROJECT_PRE, NAMESPACE_PRE, AUDIT_PRE, REST_CONFIG_PRE,
+STORAGE_CONFIG_PRE, BUCKET_PRE; rồi AUDIT_POST, NAMESPACE_POST, REST_CONFIG_POST,
+STORAGE_CONFIG_POST, BUCKET_POST, PROJECT_POST.
+Gồm 6 lần gọi MCP tool và 6 HTTPS đã có sent receipt/phản hồi. Năm lần MCP trả
+kết quả dữ liệu; PROJECT_POST lỗi 'Failed to check user auth status', chưa chứng
+minh request metadata project cuối đã tới Management API. Có 11 phản hồi dữ liệu/
+HTTP xác nhận, không gọi lại để đạt đủ 20. Counter slot-intent không là bằng chứng
+mọi request đã tới backend. Tám slot normal còn lại không thực hiện.
+0 apply_migration, 0 bucket-create, 0 object/fixture, 0 Auth app, 0 automatic retry.
+D1v07 trước RETRY1 dùng 0 backend request; tổng hai lượt vẫn 12/20 slot.
+
+PREFLIGHT
+Metadata mới đúng noura-dev/wuhxwgbhioooibquvbrt ACTIVE_HEALTHY.
+Readonly observer thực tế supabase_read_only_user, không đổi thành postgres.
+Namespace 34 bản ghi, hash a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221.
+Audit stage0 được đọc, privileged source review ghi nhận inventory digest và
+NO_STORAGE_BYPASS_AFTER_SOURCE_REVIEW. Catalog eligibility không là permission
+proof. policy_owner_ok=false và executor_permission_preproven=false giữ nguyên.
+REST config và Storage config PRE đều HTTP200. BUCKET_PRE nhận HTTP400;
+connection_established=true, response_received=true, request_completed_locally=true.
+Worker đã sanitize/seal/persist outcome trước ACK. Evaluation TRANSPORT_REJECTED;
+bridge báo OUTCOME_UNAVAILABLE. Không phải mất outcome file hoặc chứng minh
+bucket vắng từ HTTP400. Body lỗi không được giữ nên chưa xác định root cause/key.
+
+POSTFLIGHT TRONG PHẠM VI ĐÃ DUYỆT
+- AUDIT_POST stage0: bucket_present=false, media_enabled=false; inventory,
+  capability và invariants khớp PRE.
+- NAMESPACE_POST đủ34, cùng hash PRE/SR2; không normalize danh tính/dữ liệu.
+- REST_CONFIG_POST và STORAGE_CONFIG_POST HTTP200, hash cấu hình bằng PRE.
+- BUCKET_POST tiếp tục HTTP400/TRANSPORT_REJECTED. Không thử lại.
+- PROJECT_POST lỗi kiểm tra trạng thái Auth của kết nối MCP; không gọi login/
+  refresh/re-auth hoặc coi đây là bằng chứng mật khẩu/key app sai.
+Postflight đã kết thúc với các lỗi nêu trên, không là deploy/whole-M3 acceptance.
+
+ĐÓNG PHIÊN VÀ BẢO TOÀN
+Worker exit0, held-worker exit observed; controller exit0, stderr0. Console owned
+đóng sau khi kiểm signed worker exit/exact start ticks; không kill process theo tên.
+Provider key không được đọc lại, ghi file/argv/env/IPC/log/hash; không lưu raw audit.
+Console exit receipt có DEV_calls=0 kế thừa telemetry input-only; không dùng trường
+này làm counter của lượt chạy. Thực tế có 6 HTTPS sent và 6 MCP tool invocations.
+Giữ nguyên 911 historical source,359 external evidence,341 original runtime và
+18 output/receipt chuẩn bị RETRY1 cùng7 reference/toolchain pins. D1v06, D1v07 cũ
+và RETRY1 claim/grant/receipt giữ nguyên. Chỉ4 rolling docs cập nhật sau snapshot.
+Git HEAD/branch/index hai repo được đối chiếu; không commit/stage/reset/repin.
+
+Input ID: 5f314b5a-5954-45e7-a30e-25e05bb934b3
+Run ID: faa41448-7d96-49bc-b40d-5cf3317b757f
+Package SHA256: 6ff4639ef26acc77dda5cf73433096eeb9c89dc51aa3507b0908677af22812ac
+Manifest SHA256: b43eb5e27cec9c911b9b8e90e38987a0726081be2c9e7ce002241ccd1cc3bdd2
+Assessment SHA256: 1622becdb7abee0e2c8dd3ea2b17234bbf6ac6e9701d2a45c4b3a16141333755
+Result: docs/m3/PROGRESS_M3_D1_V07_RETRY1_RUN_RESULT_20261209.json
+Receipt: docs/m3/PROGRESS_M3_D1_V07_RETRY1_RUN_RESULT_20261209.receipt.json
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-d1-v07-retry1-postflight
+
+BƯỚC ĐỀ XUẤT, CHƯA CHẠY
+Chẩn đoán offline HTTP400 bucket và lỗi MCP metadata cuối; không suy nguyên nhân
+chỉ từ mã lỗi, không chấp nhận mọi HTTP400 thành bucket-absent. Phiên hiện tại
+đã chốt, không dùng lại claim. Gói/manifest mới và duyệt riêng nếu cần request mới.
+Review postflight do tác giả thực hiện, không phản biện độc lập hoặc native proof.

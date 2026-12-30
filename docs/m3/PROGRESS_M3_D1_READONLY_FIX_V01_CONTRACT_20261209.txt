@@ -1,0 +1,68 @@
+NOURA D1 READONLY FIX V01 — HỢP ĐỒNG OFFLINE — 09/12/2026
+
+PHẠM VI ĐÃ DUYỆT
+Owner duyệt xây/review preflight/recorder tương thích quyền chỉ đọc, giữ nguyên
+pins/claim/bằng chứng D1v06 và gate đóng. Không DEV/Auth, token elevation,
+applySQL/Storage/fixture/object trên DEV, key input hay start mới. Dữ liệu tổng
+hợp chỉ trong unit vectors/clusterPG17 mới trên127.0.0.1; không realJWT/session.
+853source lịch sử +229external files (gồm D1v06 run69file và evidence/cache đã
+bảo toàn) phải nguyênhash. Không chỉnh artifact D1v06 để coi lần dừng làPASS.
+
+THIẾT KẾ MỚI, KHÔNG CẤP QUYỀN RUNTIME
+Hai SELECT metadata mới kế thừa đúng phạm vi owners/IDs/keys, columns, schema,
+migrations, namespace và account-count checks. Không đọc dữ liệu người khác,
+credentials/authsessions; không gọi read/preview/execute RPC hoặc privilegedhelper.
+Phase/metric projection được chép tường minh từ helperbody đãpin; giữdeleted,
+nullablevalues, decimal formatting,date/timezone,IDs/owner và duplicatepreviews.
+Schema functionbodyhash trongsnapshot vẫn kiểm giúp phát hiện helpersemantics drift.
+Expected namespace34 vàstableSHA a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221 giữ nguyên.
+
+Observer được giữ đúng current_user/session_user=supabase_read_only_user,
+non-superuser,BYPASSRLS/INHERIT,pg_read_all_data membership vàtransaction_read_only.
+Không thay role thật bằng postgres để gọi lại validator/classifier cũ. Bất kỳ
+identity/visibility/readonly flag thiếu đều bị từ chối; không coi emptyrows làparity.
+PostgreSQLlocal17.x chỉ là môi trường kiểm; namespace validator target vẫn17.11
+theo baseline cũ. Không biến testlocal thành metadataDEV mới.
+
+Audit tách observer facts và catalog_executor postgres được đọc từpg_catalog.
+Giữ native policy_owner_ok củaobserver, client role graph, storageRLS, toàn bộ
+privileged-source inventory, defaultACL, policies/triggers/views, known D1stage và
+disabled runtime/build/artifact/grant-row predicates. Catalog permission/declaration
+không là execution identity hoặc DDLproof. Mọi outputmutation_permitted/deployment_
+pass đều false; có EXECUTOR_DDL_UNPROVEN/NEW_REVIEWED_EXECUTION_BINDING_REQUIRED.
+Chưa có live mutation-admission guard thay thế. Không tăng EXECUTE quyền helper,
+đổi role/scopePAT hoặc giả deployedsupautils/version từ nguồn công khai.
+
+Recorder chỉ dành SYNTHETIC read-observations, không dispatch API. Mutation/auth/
+object slots, realrunIDs vàrealrunroot bịchặn. Một requestchỉreserve/record một lần;
+rejected/unknown không overwrite. POSTcóthểghi observation đãvalidate ngaycảthiếuPRE,
+nhưng ghi OBSERVED_NO_PRE_BASELINE và luônkhông deploymentPASS. HTTP400 không
+được đổi thànhbucketabsent. HTTP200sealed outcome thiếuPRE khácchannelmissing;
+paritymismatch vàinvalidobservation có nhãn riêng, không replaytransport.
+
+MCP large-response dùng boundedRAM envelope <=2MiB UTF-8,chunk<=32KiB,
+strictsequence,total/digest,HMAC+requestbinding vàstrictJSON/duplicatekey checks.
+Synthetic seal không runtimeauthority. Xong/lỗi xóabuffer, không rawfile/log/echo;
+chỉ sanitized identity/digests/status ghi vào tempfixture root riêng. Không đổi
+RPC30s/HTTP15s/clock/TTL để hợp thức hóa lỗi cũ. Original wrappers vẫnfrozen.
+
+KIỂM CHỨNG CẦN HOÀN TẤT
+- Golden34 và businessguards owner/schema/counts/migrations/expiry/dupes/infrastructuredelta;
+  honestreadonly observer, không aliasidentity; inventory/invariant parity với logicfrozen.
+- New disposablePG17: helperEXECUTE vẫn bịdeny42501, querymới thànhcông dưới
+  READONLY+RLSvisibility đúng; namespaceJSON cũ/admin vàmới/readonly khớp; boundary
+  decimal/null/deleted/Unicode; lostvisibility vàwriteattempts bịchặn; cluster dừng.
+- Recorder large/Unicode chunks, crossbinding/order/digest/HMAC/tamper/oversize/
+  duplicateJSON/partial/replay; HTTP200nopre,HTTP400,missingchannel,parity vàredaction.
+- Historical selective regression +AGENTS format/analyze/fullFlutter/Web cho codechange.
+
+GIỚI HẠN / BƯỚC SAU
+Gói này không phải D1v07live manifest/operator, không tích hợp vào frozencontroller,
+không nhập key hay đoDEV. Nối cácobserver mới vào một operational runner/manifest
+và gắn credential/execution semantics củaapply_migration cần gói riêng đượcreview.
+LauncherSystemDrive/GUI sideeffect củaD1v06 còn phải sửa/test trongversionmới;
+không được đánh dấu đãsửa ởlát preflight/recorder này. M3 vẫnPARTIAL/gatesđóng.
+
+Nguồn tham khảo công khai, không bằng chứng deploymentDEV:
+https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/mcp-scoped-access
+https://github.com/supabase/postgres/blob/develop/migrations/db/init-scripts/00000000000000-initial-schema.sql

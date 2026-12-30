@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-06 Asia/Saigon",
+  "verdict": "CHANGES_REQUESTED_P2_NOT_INTEGRATED",
+  "scope": "Returned standalone local Progress panel; no real Auth/Storage/native acceptance",
+  "reviewer_relationship": "Codex authored domain/controller; non-author of returned Antigravity panel, not independent whole-M3 reviewer",
+  "git_head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "git_branch": "feat/ai-workflow-v2",
+  "original_source_pins_verified": 15,
+  "prior_slice_output_hashes_matched_at_intake": 24,
+  "author_output_hashes_verified": {
+    "lib/features/progress/presentation/widgets/progress_local_panel.dart": "694a74b7eccb687822e0dc5c78c4ac06ec0cf2b1aabbdabe63763daf1647f374",
+    "test/features/progress/progress_local_panel_test.dart": "3731ace43e5edcdda6e8c38aeafc869ad592ad9c946eef3fffdf11f30ae1e0fa",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_REPORT_20261206.txt": "3f5a726eda0e668d53a270ac13d0537e5c7c468c3a7f00ca3235ae9ebf087ce6"
+  },
+  "author_receipt_sha256": "a7229fa6cf62bb522fb1d483b4e55aa62d407801d851564303dd8ca838ace203",
+  "author_final_logs_verified": 3,
+  "author_reported_progress_passed": 99,
+  "reviewer_baseline_rerun": [
+    {
+      "name": "author_format_rerun",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+        "test/features/progress/progress_local_panel_test.dart"
+      ],
+      "exit_code": 0,
+      "seconds": 1.37,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\author_format_rerun.log",
+      "sha256": "40f77278b207e7b34e8996c0fe9c582929dad3049f45062297f6b58782fab9b8"
+    },
+    {
+      "name": "author_analyze_rerun",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 6.07,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\author_analyze_rerun.log",
+      "sha256": "6a33e38516a16c8ed5f16f9830248ac931c9881d76e77621c558ac9440b0ff05"
+    },
+    {
+      "name": "author_progress_rerun",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded",
+        "test/features/progress/progress_domain_test.dart",
+        "test/features/progress/progress_controller_test.dart",
+        "test/features/progress/progress_local_panel_test.dart"
+      ],
+      "exit_code": 0,
+      "seconds": 12.49,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\author_progress_rerun.log",
+      "sha256": "ee0a8d9dac12d2f2a2c74593a004dc7ae0934e771158d5409b8ecc93523f826a"
+    }
+  ],
+  "reviewer_original_progress_passed": 99,
+  "reviewer_new_regression_run": {
+    "command": [
+      "C:\\flutter\\bin\\flutter.bat",
+      "test",
+      "--no-pub",
+      "--reporter",
+      "expanded",
+      "test/features/progress/progress_local_panel_review_test.dart"
+    ],
+    "exit_code": 1,
+    "seconds": 6.16,
+    "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\codex_busy_rebind_regression.log",
+    "sha256": "c41710a1f17ce585c75f90eb6cd06d31fa72a350ea17bdaed1f84791b0e2abb5"
+  },
+  "new_tests_failed": 2,
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "P2",
+      "title": "Old busy operation survives same-controller session rebind",
+      "file": "lib/features/progress/presentation/widgets/progress_local_panel.dart",
+      "start_line": 298,
+      "end_line": 307,
+      "reproduced": [
+        "different_owner_B",
+        "same_owner_new_scope"
+      ],
+      "impact": "Replacement ready state remains disabled until oldA read finishes/timeout; not a data-leak/write claim.",
+      "regression_file": "test/features/progress/progress_local_panel_review_test.dart"
+    }
+  ],
+  "checks_with_regressions": [
+    {
+      "name": "format_with_codex_regression",
+      "command": [
+        "C:\\flutter\\bin\\dart.bat",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.78,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\format_with_codex_regression.log",
+      "sha256": "be91adc6c35c1e85ad84482fd71de572dd82ee02ab72aa7aee46d306cc6a3e0d"
+    },
+    {
+      "name": "analyze_with_codex_regression",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 6.23,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\analyze_with_codex_regression.log",
+      "sha256": "1dd310c8095b48461a66743e85aa9376b97bd6fa6f71a2bb589d3a42523154f9"
+    },
+    {
+      "name": "full_with_codex_regression",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 1,
+      "seconds": 61.47,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\full_with_codex_regression.log",
+      "sha256": "bad72759c820990c2816beaa78f538428f690de130e475b3c18ee14c57c8a068"
+    },
+    {
+      "name": "web_review_candidate",
+      "command": [
+        "C:\\flutter\\bin\\flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 44.15,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\web_review_candidate.log",
+      "sha256": "4acda67dc5aee29128501d74d14322a8cafd54319b136ba577ef3ee79625fb1e"
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261206-m3-ui-review\\diff_check.log",
+      "sha256": "e2ce7ee4f2a3d0dede67f51d95e9d9aa3130c0b8997cf8320d64851dc4527344"
+    }
+  ],
+  "full_flutter_result": {
+    "passed": 997,
+    "skipped_runtime_opt_in": 2,
+    "failed": 2,
+    "only_failures": "two new Codex busy-rebind regression cases",
+    "retained17_sql_wire_fixture_enabled": true
+  },
+  "status_current_suite_green": false,
+  "integration_accepted": false,
+  "m3_accepted": false,
+  "m2_acceptance_changed": false,
+  "author_original_four_artifacts_modified_by_codex": false,
+  "codex_regressions_preserved_failing_for_fix": true,
+  "modified_existing_by_codex_review": [
+    "docs/STATUS.md",
+    "docs/DECISIONS.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "created_by_codex_review": [
+    "test/features/progress/progress_local_panel_review_test.dart",
+    "docs/m3/CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.txt",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_TASK_20261206.txt",
+    "docs/m3/PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json",
+    "docs/m3/CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.receipt.json"
+  ],
+  "fix_task": "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_TASK_20261206.txt",
+  "fix_source_manifest": "docs/m3/PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json",
+  "fix_input_copies_verified": 22,
+  "outputs_sha256": {
+    "test/features/progress/progress_local_panel_review_test.dart": "4e818c38c42fab6e1cd18b909a53b9e6dd487d37ed4f3d015d1365f3ccf75f8e",
+    "docs/m3/CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.txt": "c84c8392fa72a0043c6cdfbf632c6f065036f029223d72a51091fd672ba4c03d",
+    "docs/m3/ANTIGRAVITY_PROGRESS_LOCAL_UI_FIX_TASK_20261206.txt": "3a3c97c78258f9c67ed91e40cdf349c4f7a4219d1e1a1684efbf798917769f38",
+    "docs/m3/PROGRESS_M3_UI_FIX_SOURCE_PINS_20261206.json": "5e8ea3a75ca8aa2b6e0d3fcf29929b374b42f88bfe052ee3dbfa09005dff1024",
+    "docs/STATUS.md": "c0ede1b90f0fec57172325f8107edc5ae79ec8d5431fa5511edc6d66e2c14b89",
+    "docs/DECISIONS.md": "e37358b28c4e882388779a943a8e6a6bb5288f368ff2e7277e4b0fcb2bb3476c",
+    "docs/AI_PROJECT_BOARD.json": "dedfd19b285eb8565e75792965efbff70b152c37271f0a2976c5d1ab7283acaa"
+  },
+  "hash_self_excluded": "docs/m3/CODEX_PROGRESS_LOCAL_UI_REVIEW_20261206.receipt.json",
+  "intermediate_review_harness_issue": "Python stdout cp1252 could not print Unicode failure log; command/log already retained, read log with PowerShell; no product edit or changed expectations.",
+  "subagents_spawned": false,
+  "antigravity_fix_dispatched": false,
+  "remote_or_device_work": false,
+  "commit_or_push": false,
+  "known_limits": [
+    "Gate remains closed; no route/provider composition.",
+    "Existing CupertinoIcons font warning on Web build.",
+    "No real reference-fidelity/native/Auth/RLS/Storage proof from widget tests."
+  ]
+}

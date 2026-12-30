@@ -1,0 +1,79 @@
+NOURA M3 — CANDIDATE LOCAL PREVIEW COPY DELIVERY REPORT (2026-12-10)
+Status: HANDOFF_FOR_CODEX_REVIEW (copy-only optional parameter on ProgressLocalPanel; ProgressPage NOT modified; gates CLOSED; M3 remains PARTIAL)
+Date: 2026-12-11 Asia/Saigon (task dated 2026-12-10)
+Role: MANUAL_USER_RELAY_ANTIGRAVITY_UI_COPY_ONLY
+
+1. WORKSPACE & SOURCE PIN IDENTITY
+- Target Worktree: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+- Branch: feat/m3-completion-20261207
+- HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7
+- Git stage / commit / push / reset / stash / clean / checkout performed: NO
+- Pre-existing dirty / untracked work preserved untouched: YES
+- Task File: docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_TASK_20261210.txt
+  SHA-256: c6c73ba58361838623f0b46bc7c1071c852124eb69c98353183246278f9e8f3e
+- Source Pin Manifest: docs/m3/PROGRESS_M3_CANDIDATE_LOCAL_COPY_SOURCE_PINS_20261210.json
+  SHA-256: 97c8183312b0d254ff4c1b37b2ca7c74bed74405703690b6ac6adb52adfd8824
+- Pre-Edit Pin Audit: 10/10 input pins MATCH (0 mismatches); both new report/receipt files absent before edit.
+- Post-Edit Pin Audit: 8/8 read-only pins MATCH (0 mismatches); ONLY the 2 allowlisted existing Dart files were edited and ONLY the 2 allowlisted new report/receipt files were created.
+
+2. ALLOWLISTED OUTPUTS (EXACTLY 4 FILES)
+1) EDIT lib/features/progress/presentation/widgets/progress_local_panel.dart
+   SHA-256: b122e60707f6e6d635305ba6c3a9a74b80dc1b6e7c9f4b6adb281cec660b3353 (81146 bytes)
+2) EDIT test/features/progress/progress_local_panel_test.dart
+   SHA-256: 8f5f923ca5cc428e180c0407a3f4b8597b50eacf494d4401485839cf7834cf8c (81123 bytes)
+3) NEW docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_REPORT_20261210.txt (this report)
+4) NEW docs/m3/ANTIGRAVITY_PROGRESS_CANDIDATE_LOCAL_COPY_REPORT_20261210.receipt.json (receipt; self-excluded from outputs_sha256)
+
+3. DIFF SUMMARY
+- lib/features/progress/presentation/widgets/progress_local_panel.dart:
+  - Added optional constructor parameter `bool serverConfirmationAvailable = false` and constant `serverConfirmationAvailableCopy = 'Bản xem trước cục bộ chưa lưu. Cần xác nhận máy chủ ở mục bên dưới để ghi.'`.
+  - Parameter affects explanatory copy ONLY, covering BOTH closed write-gate text occurrences:
+    1) Main top banner (`ProgressLocalPanel.writeGateKey`): renders `state.writeGateLabel` when `false` (default), or `serverConfirmationAvailableCopy` when `true`.
+    2) Local preview card notice (`_buildPreviewCard`): renders `'Chưa lưu (chỉ xem trước cục bộ). ${state.writeGateLabel}'` when `false` (default), or `serverConfirmationAvailableCopy` when `true`.
+  - Local `state.canCommit` remains `false`; zero new Save/Confirm buttons; zero changes to callbacks, controllers, gates, actions, semantics/keys/layout/theme/validation/focus/async ownership, or F1/P2 rebind fixes.
+- test/features/progress/progress_local_panel_test.dart:
+  - Added optional `bool? serverConfirmationAvailable` passthrough on `_wrapPanel` (omitted in all existing tests so defaults remain directly exercised).
+  - Added narrow regression group (`Candidate local preview copy (serverConfirmationAvailable)` — 2 tests) using existing `_FakeGateway`/`_buildResult`:
+    1) Default mode preserves exact `state.writeGateLabel` in both main banner and preview card; `true` mode removes misleading closed text in both spots, keeps unsaved status, keeps `canCommit == false`, exposes no Save/Confirm button in local panel, performs zero persistence calls, and renders without overflow at 320px/390px and 1.8x textScale.
+    2) Toggling `serverConfirmationAvailable` (`false -> true -> false`) across rebuilds preserves both controller local preview draft and unsaved form input without clearing or submitting.
+
+4. INTERMEDIATE FAILURES & CANCELED RUNS
+- None (0 intermediate failures, 0 canceled runs; all checks passed on the first run).
+
+5. ACTUAL VALIDATION RESULTS (ALL EXIT 0)
+1) Format apply (2 allowed Dart files only):
+   Command: dart --suppress-analytics format lib/features/progress/presentation/widgets/progress_local_panel.dart test/features/progress/progress_local_panel_test.dart
+   Exit: 0 | Output: Formatted 2 files (0 changed) in 0.10 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\candidate_local_copy_format_apply_20261210.log
+   Log SHA-256: 28f3ebedf2301468018000bb36a03c98f0e8613559b8dfaaf2f66b6c9a6c20b6
+2) Non-mutating format check (2 allowed Dart files only):
+   Command: dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_local_panel.dart test/features/progress/progress_local_panel_test.dart
+   Exit: 0 | Output: Formatted 2 files (0 changed) in 0.09 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\candidate_local_copy_format_check_20261210.log
+   Log SHA-256: bff5ffa7d4d95b01b859f12881412ac5c4428e7bf262b6f5855cac207d7d1428
+3) Static analysis:
+   Command: flutter --suppress-analytics --no-version-check analyze --no-pub
+   Exit: 0 | Output: No issues found! (ran in 21.0s)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\candidate_local_copy_analyze_20261210.log
+   Log SHA-256: 637200c1d3e219264f3ea4a2ce3c97d6c91bbd0db76e5424c97c1201b4fbc994
+4) Focused local panel widget test suite:
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_local_panel_test.dart
+   Exit: 0 | Result: 00:40 +19: All tests passed! (19 passed: 17 existing + 2 new regressions; 0 failed; 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\candidate_local_copy_panel_test_20261210.log
+   Log SHA-256: 7b6fe4a6bc0a32df2c90aa3d356b0842d8eabd67705df0db2070f1cb6b523777
+5) Full test/features/progress suite:
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress
+   Exit: 0 | Result: 02:30 +731: All tests passed! (731 passed; 0 failed; 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\candidate_local_copy_full_progress_20261210.log
+   Log SHA-256: 82e7e345305978a8b5175cd0c74f4b31b56ff0d5e2a2104339955de92ae870c0
+6) Git diff check:
+   Command: git -C "C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura" diff --check
+   Exit: 0 (0 errors; only pre-existing LF->CRLF warnings on untouched docs)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\candidate_local_copy_git_diff_check_20261210.log
+   Log SHA-256: 2f3b234cb712ae1bf45183b410f0e2cd31f5446032615dbd037033e9e4357e39
+
+6. LIMITS
+- Copy-only parameter added to ProgressLocalPanel; ProgressPage is NOT wired yet (Codex wires `serverConfirmationAvailable: submission.isEnabled` after review).
+- All default write/native/backend flags remain CLOSED; `state.canCommit` remains `false`.
+- No SDK, Auth, file, network, DEV, SQL, Storage, fixture/object, device/ADB, APK build, web build, or tool/dependency changes.
+- Widget tests do NOT establish Android runtime or visual-reference acceptance; M3 remains PARTIAL.

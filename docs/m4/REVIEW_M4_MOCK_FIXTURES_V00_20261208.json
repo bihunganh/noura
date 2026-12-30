@@ -1,0 +1,840 @@
+{
+  "contract": "noura-review-mock-v00",
+  "status": "PROPOSED_MOCK_ONLY_NOT_RUNTIME",
+  "data_kind": "SYNTHETIC_NO_DEV_IDENTITIES",
+  "cases": [
+    {
+      "id": "R01",
+      "label": "3 domains +2 photos",
+      "inputs": {
+        "owner": "A",
+        "phase": {
+          "id": "phase-A",
+          "owner": "A",
+          "version": 1,
+          "from": "2026-12-01",
+          "to": "2026-12-03"
+        },
+        "from": "2026-12-01",
+        "to": "2026-12-03",
+        "selected_metric_dates": [
+          "2026-12-01",
+          "2026-12-03"
+        ],
+        "selected_photo_ids": [
+          "p1",
+          "p3"
+        ],
+        "all_reads_complete": true,
+        "nutrition_targets": null,
+        "nutrition": [
+          {
+            "id": "n1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "saved_totals": {
+              "kcal": "1000.0000",
+              "protein": "50.0000",
+              "carb": "100.0000",
+              "fat": "20.0000"
+            }
+          },
+          {
+            "id": "n3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "saved_totals": {
+              "kcal": "2000.0000",
+              "protein": "100.0000",
+              "carb": "200.0000",
+              "fat": "40.0000"
+            }
+          }
+        ],
+        "workout": [
+          {
+            "id": "s1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "status": "completed",
+            "key": {
+              "exerciseId": "demo",
+              "basisId": "basis1",
+              "side": "bilateral",
+              "mode": "externalTotal"
+            },
+            "sets": [
+              {
+                "id": "w1",
+                "kind": "working",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 1000
+              },
+              {
+                "id": "w2",
+                "kind": "warmup",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 500
+              }
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "m1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 7000,
+            "waist_hundredths": 8000
+          },
+          {
+            "id": "m3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 6950,
+            "waist_hundredths": 7950
+          }
+        ],
+        "photos": [
+          {
+            "id": "p1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "state": "ready",
+            "version": 1
+          },
+          {
+            "id": "p3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "state": "ready",
+            "version": 1
+          }
+        ]
+      },
+      "expected": {
+        "selected_days": 3,
+        "nutrition_logged_days": 2,
+        "nutrition_totals": {
+          "kcal": "3000.0000",
+          "protein": "150.0000",
+          "carb": "300.0000",
+          "fat": "60.0000"
+        },
+        "nutrition_average_logged_days": {
+          "kcal": "1500.0000",
+          "protein": "75.0000",
+          "carb": "150.0000",
+          "fat": "30.0000"
+        },
+        "adherence": null,
+        "workout_sessions": 1,
+        "working_sets": 1,
+        "external_volume_hundredths": 10000,
+        "range_PR": {
+          "load_hundredths": 1000,
+          "reps": 10
+        },
+        "weight_delta_hundredths": -50,
+        "waist_delta_hundredths": -50,
+        "photo_pair": [
+          "p1",
+          "p3"
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "label": "No nutrition log/target; do not infer no eating",
+      "inputs": {
+        "owner": "A",
+        "phase": {
+          "id": "phase-A",
+          "owner": "A",
+          "version": 1,
+          "from": "2026-12-01",
+          "to": "2026-12-03"
+        },
+        "from": "2026-12-01",
+        "to": "2026-12-03",
+        "selected_metric_dates": [
+          "2026-12-01",
+          "2026-12-03"
+        ],
+        "selected_photo_ids": [
+          "p1",
+          "p3"
+        ],
+        "all_reads_complete": true,
+        "nutrition_targets": null,
+        "nutrition": [],
+        "workout": [
+          {
+            "id": "s1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "status": "completed",
+            "key": {
+              "exerciseId": "demo",
+              "basisId": "basis1",
+              "side": "bilateral",
+              "mode": "externalTotal"
+            },
+            "sets": [
+              {
+                "id": "w1",
+                "kind": "working",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 1000
+              },
+              {
+                "id": "w2",
+                "kind": "warmup",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 500
+              }
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "m1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 7000,
+            "waist_hundredths": 8000
+          },
+          {
+            "id": "m3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 6950,
+            "waist_hundredths": 7950
+          }
+        ],
+        "photos": [
+          {
+            "id": "p1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "state": "ready",
+            "version": 1
+          },
+          {
+            "id": "p3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "state": "ready",
+            "version": 1
+          }
+        ]
+      },
+      "expected": {
+        "selected_days": 3,
+        "nutrition_logged_days": 0,
+        "nutrition_totals": {
+          "kcal": "0.0000",
+          "protein": "0.0000",
+          "carb": "0.0000",
+          "fat": "0.0000"
+        },
+        "nutrition_average_logged_days": null,
+        "adherence": null,
+        "workout_sessions": 1,
+        "working_sets": 1,
+        "external_volume_hundredths": 10000,
+        "range_PR": {
+          "load_hundredths": 1000,
+          "reps": 10
+        },
+        "weight_delta_hundredths": -50,
+        "waist_delta_hundredths": -50,
+        "photo_pair": [
+          "p1",
+          "p3"
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "label": "No workout logs; distinguish no recorded sessions",
+      "inputs": {
+        "owner": "A",
+        "phase": {
+          "id": "phase-A",
+          "owner": "A",
+          "version": 1,
+          "from": "2026-12-01",
+          "to": "2026-12-03"
+        },
+        "from": "2026-12-01",
+        "to": "2026-12-03",
+        "selected_metric_dates": [
+          "2026-12-01",
+          "2026-12-03"
+        ],
+        "selected_photo_ids": [
+          "p1",
+          "p3"
+        ],
+        "all_reads_complete": true,
+        "nutrition_targets": null,
+        "nutrition": [
+          {
+            "id": "n1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "saved_totals": {
+              "kcal": "1000.0000",
+              "protein": "50.0000",
+              "carb": "100.0000",
+              "fat": "20.0000"
+            }
+          },
+          {
+            "id": "n3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "saved_totals": {
+              "kcal": "2000.0000",
+              "protein": "100.0000",
+              "carb": "200.0000",
+              "fat": "40.0000"
+            }
+          }
+        ],
+        "workout": [],
+        "metrics": [
+          {
+            "id": "m1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 7000,
+            "waist_hundredths": 8000
+          },
+          {
+            "id": "m3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 6950,
+            "waist_hundredths": 7950
+          }
+        ],
+        "photos": [
+          {
+            "id": "p1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "state": "ready",
+            "version": 1
+          },
+          {
+            "id": "p3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "state": "ready",
+            "version": 1
+          }
+        ]
+      },
+      "expected": {
+        "selected_days": 3,
+        "nutrition_logged_days": 2,
+        "nutrition_totals": {
+          "kcal": "3000.0000",
+          "protein": "150.0000",
+          "carb": "300.0000",
+          "fat": "60.0000"
+        },
+        "nutrition_average_logged_days": {
+          "kcal": "1500.0000",
+          "protein": "75.0000",
+          "carb": "150.0000",
+          "fat": "30.0000"
+        },
+        "adherence": null,
+        "workout_sessions": 0,
+        "working_sets": 0,
+        "external_volume_hundredths": null,
+        "range_PR": null,
+        "weight_delta_hundredths": -50,
+        "waist_delta_hundredths": -50,
+        "photo_pair": [
+          "p1",
+          "p3"
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "label": "Only one metric/photo endpoint; no nearest fill",
+      "inputs": {
+        "owner": "A",
+        "phase": {
+          "id": "phase-A",
+          "owner": "A",
+          "version": 1,
+          "from": "2026-12-01",
+          "to": "2026-12-03"
+        },
+        "from": "2026-12-01",
+        "to": "2026-12-03",
+        "selected_metric_dates": [
+          "2026-12-01",
+          "2026-12-03"
+        ],
+        "selected_photo_ids": [
+          "p1",
+          "p3"
+        ],
+        "all_reads_complete": true,
+        "nutrition_targets": null,
+        "nutrition": [
+          {
+            "id": "n1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "saved_totals": {
+              "kcal": "1000.0000",
+              "protein": "50.0000",
+              "carb": "100.0000",
+              "fat": "20.0000"
+            }
+          },
+          {
+            "id": "n3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "saved_totals": {
+              "kcal": "2000.0000",
+              "protein": "100.0000",
+              "carb": "200.0000",
+              "fat": "40.0000"
+            }
+          }
+        ],
+        "workout": [
+          {
+            "id": "s1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "status": "completed",
+            "key": {
+              "exerciseId": "demo",
+              "basisId": "basis1",
+              "side": "bilateral",
+              "mode": "externalTotal"
+            },
+            "sets": [
+              {
+                "id": "w1",
+                "kind": "working",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 1000
+              },
+              {
+                "id": "w2",
+                "kind": "warmup",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 500
+              }
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "m1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 7000,
+            "waist_hundredths": 8000
+          }
+        ],
+        "photos": [
+          {
+            "id": "p1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "state": "ready",
+            "version": 1
+          }
+        ]
+      },
+      "expected": {
+        "selected_days": 3,
+        "nutrition_logged_days": 2,
+        "nutrition_totals": {
+          "kcal": "3000.0000",
+          "protein": "150.0000",
+          "carb": "300.0000",
+          "fat": "60.0000"
+        },
+        "nutrition_average_logged_days": {
+          "kcal": "1500.0000",
+          "protein": "75.0000",
+          "carb": "150.0000",
+          "fat": "30.0000"
+        },
+        "adherence": null,
+        "workout_sessions": 1,
+        "working_sets": 1,
+        "external_volume_hundredths": 10000,
+        "range_PR": {
+          "load_hundredths": 1000,
+          "reps": 10
+        },
+        "weight_delta_hundredths": null,
+        "waist_delta_hundredths": null,
+        "photo_pair": []
+      }
+    },
+    {
+      "id": "R05",
+      "label": "Inclusive two boundaries retained, outside rows excluded before model",
+      "inputs": {
+        "owner": "A",
+        "phase": {
+          "id": "phase-A",
+          "owner": "A",
+          "version": 1,
+          "from": "2026-12-01",
+          "to": "2026-12-03"
+        },
+        "from": "2026-12-01",
+        "to": "2026-12-03",
+        "selected_metric_dates": [
+          "2026-12-01",
+          "2026-12-03"
+        ],
+        "selected_photo_ids": [
+          "p1",
+          "p3"
+        ],
+        "all_reads_complete": true,
+        "nutrition_targets": null,
+        "nutrition": [
+          {
+            "id": "n1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "saved_totals": {
+              "kcal": "1000.0000",
+              "protein": "50.0000",
+              "carb": "100.0000",
+              "fat": "20.0000"
+            }
+          },
+          {
+            "id": "n3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "saved_totals": {
+              "kcal": "2000.0000",
+              "protein": "100.0000",
+              "carb": "200.0000",
+              "fat": "40.0000"
+            }
+          },
+          {
+            "id": "outside-nutrition-2026-11-30",
+            "owner": "A",
+            "date": "2026-11-30",
+            "saved_totals": {
+              "kcal": "1000.0000",
+              "protein": "50.0000",
+              "carb": "100.0000",
+              "fat": "20.0000"
+            }
+          },
+          {
+            "id": "outside-nutrition-2026-12-04",
+            "owner": "A",
+            "date": "2026-12-04",
+            "saved_totals": {
+              "kcal": "1000.0000",
+              "protein": "50.0000",
+              "carb": "100.0000",
+              "fat": "20.0000"
+            }
+          }
+        ],
+        "workout": [
+          {
+            "id": "s1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "status": "completed",
+            "key": {
+              "exerciseId": "demo",
+              "basisId": "basis1",
+              "side": "bilateral",
+              "mode": "externalTotal"
+            },
+            "sets": [
+              {
+                "id": "w1",
+                "kind": "working",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 1000
+              },
+              {
+                "id": "w2",
+                "kind": "warmup",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 500
+              }
+            ]
+          },
+          {
+            "id": "outside-workout-2026-11-30",
+            "owner": "A",
+            "date": "2026-11-30",
+            "status": "completed",
+            "key": {
+              "exerciseId": "demo",
+              "basisId": "basis1",
+              "side": "bilateral",
+              "mode": "externalTotal"
+            },
+            "sets": [
+              {
+                "id": "w1",
+                "kind": "working",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 1000
+              },
+              {
+                "id": "w2",
+                "kind": "warmup",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 500
+              }
+            ]
+          },
+          {
+            "id": "outside-workout-2026-12-04",
+            "owner": "A",
+            "date": "2026-12-04",
+            "status": "completed",
+            "key": {
+              "exerciseId": "demo",
+              "basisId": "basis1",
+              "side": "bilateral",
+              "mode": "externalTotal"
+            },
+            "sets": [
+              {
+                "id": "w1",
+                "kind": "working",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 1000
+              },
+              {
+                "id": "w2",
+                "kind": "warmup",
+                "performed": true,
+                "reps": 10,
+                "load_hundredths": 500
+              }
+            ]
+          }
+        ],
+        "metrics": [
+          {
+            "id": "m1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 7000,
+            "waist_hundredths": 8000
+          },
+          {
+            "id": "m3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 6950,
+            "waist_hundredths": 7950
+          },
+          {
+            "id": "outside-metrics-2026-11-30",
+            "owner": "A",
+            "date": "2026-11-30",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 7000,
+            "waist_hundredths": 8000
+          },
+          {
+            "id": "outside-metrics-2026-12-04",
+            "owner": "A",
+            "date": "2026-12-04",
+            "version": 1,
+            "deleted": false,
+            "weight_hundredths": 7000,
+            "waist_hundredths": 8000
+          }
+        ],
+        "photos": [
+          {
+            "id": "p1",
+            "owner": "A",
+            "date": "2026-12-01",
+            "state": "ready",
+            "version": 1
+          },
+          {
+            "id": "p3",
+            "owner": "A",
+            "date": "2026-12-03",
+            "state": "ready",
+            "version": 1
+          },
+          {
+            "id": "outside-photos-2026-11-30",
+            "owner": "A",
+            "date": "2026-11-30",
+            "state": "ready",
+            "version": 1
+          },
+          {
+            "id": "outside-photos-2026-12-04",
+            "owner": "A",
+            "date": "2026-12-04",
+            "state": "ready",
+            "version": 1
+          }
+        ]
+      },
+      "expected": {
+        "selected_days": 3,
+        "nutrition_logged_days": 2,
+        "nutrition_totals": {
+          "kcal": "3000.0000",
+          "protein": "150.0000",
+          "carb": "300.0000",
+          "fat": "60.0000"
+        },
+        "nutrition_average_logged_days": {
+          "kcal": "1500.0000",
+          "protein": "75.0000",
+          "carb": "150.0000",
+          "fat": "30.0000"
+        },
+        "adherence": null,
+        "workout_sessions": 1,
+        "working_sets": 1,
+        "external_volume_hundredths": 10000,
+        "range_PR": {
+          "load_hundredths": 1000,
+          "reps": 10
+        },
+        "weight_delta_hundredths": -50,
+        "waist_delta_hundredths": -50,
+        "photo_pair": [
+          "p1",
+          "p3"
+        ]
+      }
+    },
+    {
+      "id": "R06",
+      "label": "A→B all empty; late A response discarded",
+      "inputs": {
+        "owner": "B",
+        "phase": null,
+        "from": "2026-12-01",
+        "to": "2026-12-03",
+        "selected_metric_dates": [
+          "2026-12-01",
+          "2026-12-03"
+        ],
+        "selected_photo_ids": [
+          null,
+          null
+        ],
+        "all_reads_complete": true,
+        "nutrition_targets": null,
+        "nutrition": [],
+        "workout": [],
+        "metrics": [],
+        "photos": [],
+        "pending_previous_owner_callbacks": {
+          "owner": "A",
+          "rows": [
+            {
+              "id": "n1",
+              "owner": "A",
+              "date": "2026-12-01",
+              "saved_totals": {
+                "kcal": "1000.0000",
+                "protein": "50.0000",
+                "carb": "100.0000",
+                "fat": "20.0000"
+              }
+            },
+            {
+              "id": "n3",
+              "owner": "A",
+              "date": "2026-12-03",
+              "saved_totals": {
+                "kcal": "2000.0000",
+                "protein": "100.0000",
+                "carb": "200.0000",
+                "fat": "40.0000"
+              }
+            }
+          ],
+          "epoch": "old-A"
+        }
+      },
+      "expected": {
+        "selected_days": 3,
+        "nutrition_logged_days": 0,
+        "nutrition_totals": {
+          "kcal": "0.0000",
+          "protein": "0.0000",
+          "carb": "0.0000",
+          "fat": "0.0000"
+        },
+        "nutrition_average_logged_days": null,
+        "adherence": null,
+        "workout_sessions": 0,
+        "working_sets": 0,
+        "external_volume_hundredths": null,
+        "range_PR": null,
+        "weight_delta_hundredths": null,
+        "waist_delta_hundredths": null,
+        "photo_pair": [],
+        "late_A_callback": "DISCARD"
+      }
+    }
+  ]
+}

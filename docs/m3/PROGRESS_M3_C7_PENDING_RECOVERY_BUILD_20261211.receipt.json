@@ -1,0 +1,174 @@
+{
+  "status": "PARTIAL_C7_BUILT_PENDING_EXACT_APK_RUNTIME_BINDING",
+  "date": "2026-12-11",
+  "workspace": "C:\\Users\\naru miner\\.codex\\worktrees\\noura-m3-completion-20261207\\noura",
+  "branch": "feat/m3-completion-20261207",
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "authority": "User authorized remaining local QA and necessary runtime scope expansion; exact APK identity requirement from earlier user request remains explicit",
+  "artifact": {
+    "package": "com.example.noura.progressm3candidate",
+    "version_code": 5002,
+    "min_sdk": 28,
+    "launcher": "com.example.noura.MainActivity",
+    "permissions": [
+      "android.permission.INTERNET",
+      "com.example.noura.progressm3candidate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allow_backup": false,
+    "cleartext": false,
+    "debuggable": true,
+    "certificate_sha256": "c340cab05a24cdbbafd60e7249a34a1c4cdcc8002313d938cbd27071a5c6edb2",
+    "signature_verified": true,
+    "scope": "PACKAGING_ONLY_NOT_DART_GATES_OR_AUTH_STORAGE_ANDROID_ACCEPTANCE",
+    "apk": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c7-pending-recovery-build\\noura-progress-C7-5002-x86_64.apk",
+    "apk_sha256": "2c42b936e88dead80ed0d8c847d595e8dd67529be0193d41bffbab4a1e90036b",
+    "size_bytes": 132241670,
+    "required_abi": "x86_64",
+    "tools_sha256": {
+      "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe": "9612de5cb53a433d576e1237bff07544270183eedcea3981612f620ba821c8ff",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608",
+      "C:\\Android\\Sdk\\build-tools\\36.0.0\\lib\\apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec"
+    },
+    "limitations": [
+      "asset names are not proof that compiled code contains no secret",
+      "bind exact source/command/defines in build receipt; manifest cannot prove Dart gates",
+      "no APK launch/device/network test performed"
+    ]
+  },
+  "source_receipt": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261211-m3-c7-pending-recovery-build\\source.json",
+  "source_receipt_sha256": "d8c30b6bc4e1be9e0a81f29b3cb7211b7424369c8f22a98023a35530281fc0ad",
+  "source_inputs": 113,
+  "source_rechecked_after_build": true,
+  "build_helper": "C:\\Users\\naru miner\\OneDrive\\Documents\\ChatGPT\\Musclub\\NOURA_M3_C7_20261211\\prepare_c7.py",
+  "build_helper_sha256": "0b2b61ba1d3d8fb498bb8a7f68f1d96747db9a86d7b751a044bc86356969b1ac",
+  "build_method": "One cached Gradle9.1 offline/native/debug/x86_64 build from reviewed C0 command template, one worker; no dependency or tooling download/upgrade",
+  "config_validation": "Exactly2 manifest-approved public frontend fields, expected noura-dev origin, publishable/anon shape checked privately; values not printed; get_project0",
+  "candidate_opt_ins": {
+    "START_AUTH": true,
+    "READ": true,
+    "WRITE": true,
+    "NATIVE": true,
+    "QA_PROBES": true,
+    "QA_LAUNCHER": true,
+    "WAIT_FOR_ISSUE": true
+  },
+  "change": "Separate manual renewal of an original pending Progress command after exact lookup and fresh identical server preview. Preserve original durable key/envelope/expectedTarget, current scope/proof, original CAS/idempotency and exact applied-only retirement. No automatic retry, new key, purge or backend change.",
+  "source_changes": [
+    "lib/features/progress/application/progress_pending.dart",
+    "lib/features/progress/application/progress_draft_submission.dart",
+    "lib/features/progress/presentation/progress_page.dart",
+    "lib/features/progress/presentation/widgets/progress_pending_recovery_section.dart",
+    "test/features/progress/progress_pending_renewal_test.dart",
+    "test/features/progress/progress_pending_recovery_section_test.dart"
+  ],
+  "tests": {
+    "focused_pass": 63,
+    "full_flutter_pass": 1789,
+    "skipped": 25,
+    "failed": 0,
+    "analyze": "PASS",
+    "web": "PASS_EXISTING_FONT_ADVISORY",
+    "source_format": "334_FILES_0_CHANGED",
+    "root_format": "FAIL_EXISTING_GENERATED_WINDOWS_PathNotFoundException",
+    "first_analyze": "Stopped on3 local lint issues, corrected before final passing sequence",
+    "commands": [
+      {
+        "name": "format-root",
+        "argv": [
+          "C:\\flutter\\bin\\dart.bat",
+          "format",
+          "--set-exit-if-changed",
+          "."
+        ],
+        "exit": 1
+      },
+      {
+        "name": "format-source",
+        "argv": [
+          "C:\\flutter\\bin\\dart.bat",
+          "format",
+          "--set-exit-if-changed",
+          "lib",
+          "test"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "analyze",
+        "argv": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "tests",
+        "argv": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "test",
+          "--no-pub"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "web",
+        "argv": [
+          "C:\\flutter\\bin\\flutter.bat",
+          "build",
+          "web",
+          "--no-pub"
+        ],
+        "exit": 0
+      }
+    ]
+  },
+  "runtime_plan": "docs/m3/PROGRESS_M3_C7_PENDING_RECOVERY_PLAN_20261211.md",
+  "runtime_approval": "PENDING_EXACT_C7_SHA_BINDING; expanded QA scope itself authorized",
+  "Android_C7": "NOT_INSTALLED_NOT_RUN",
+  "C6_current": "InstalledC6 SHA26a986b2, same original command0cf1b74e-39a3-4f7c-b2cb-96f798358dbd retained, no manual journal edit. End metric11Dec still71.5/79v2; desired71/79v3 NOT VERIFIED. C6_starts3; no new starts this slice.",
+  "C6_runtime_receipt": "docs/m3/PROGRESS_M3_C6_EXTENDED_RUNTIME_20261211.receipt.json",
+  "next_runtime": "Replace C6 in-place on Pixel_7/noura-dev, preserve all app data; A fresh snapshot -> review original pending -> cancel review once keeps row -> fresh review -> explicit confirm SAME key -> exact old metric ID v3, receipt1 and journal0; restart/readback then resume authorized core/photo QA. Retain29Nov, close SDK/legacy gates.",
+  "runtime_budget": {
+    "planned_C7_starts": 3,
+    "hard_C7_starts": 5,
+    "requests_per_process": 120,
+    "minutes_per_process": 45,
+    "max_logins": 3,
+    "max_logouts": 3
+  },
+  "no_new_Auth_Storage_fixture_DDL_or_gate_mutation_during_preparation": true,
+  "get_project": 0,
+  "final_sdk_gate": false,
+  "final_legacy_gate": false,
+  "retained_photo": {
+    "state": "ready",
+    "objects": 1,
+    "version": 3,
+    "content_sha256": "421b1b915e8addee241b9956f703cb7f97093fdaf09d1631826fa8a181e3df8c"
+  },
+  "full_M3_acceptance": false,
+  "full_18_case_matrix": "NOT_COMPLETE",
+  "no_transfer_of_previous_APK_runtime_PASS": true,
+  "cost_increment_vnd": 0,
+  "self_review": "Author review, not independent product/security acceptance",
+  "build_log_sha256": "0f8352656352ac1de93676da2d47c2ee5149717aaf0952736893fc8e1b1cd65d",
+  "validation_evidence_sha256": {
+    "analyze-first-stopped.log": "3657265c719eb978e027e99610393c22fe61c10475091156dd5e08b074c29ee9",
+    "analyze.log": "1f062aaced89df33e3cc03f09ac97055dc943a7b8e636ad9277916e7aac7f97d",
+    "closed-gates-after-build.json": "af8f4f2a56c5f3fed1655ad07420430f337abd3e9dc595ca64a4bfa30729d74f",
+    "focused.log": "d542cfed6b0f1cbff2c2815c5606c66b33e2337bb4ba4e852c8320f69ca9b13f",
+    "format-root.log": "19402e4db2b0caec3bd5d077bd5ffeb254240d0f71af478d52d307193881d1ff",
+    "format-source.log": "96b6a569cd3b532b38c2435c9f7f6a01780f33930da4796c2cd2aa3a3add21e9",
+    "tests.log": "ac007972f507d6efbad8e4d92f958f1582a7b2a6163772bdc32d3e5a14814710",
+    "ui-focused.log": "77948733c837cde98debc84f1fd613166004c14abdf42a414b7d62c4207e3d4b",
+    "validation.json": "3bb10219d6ee37e84d308fb8381a3f0c89eb8525fd480ba0127b90e12e05b746",
+    "web.log": "49deeb185a2ff761a1f6760011f0e4713db63b03149c1b77b48b4edd39c3e15b"
+  },
+  "post_build_documentation_changes": [
+    "docs/STATUS.md",
+    "docs/DECISIONS.md",
+    "docs/AI_PROJECT_BOARD.json"
+  ],
+  "runtime_test_inputs_still_match_build": true
+}

@@ -10,12 +10,15 @@ class NouraResponsiveFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: AppColors.canvas,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final isDesktop = constraints.maxWidth > AppSizes.mobileMaxWidth;
-          return Align(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isDesktop = constraints.maxWidth > AppSizes.mobileMaxWidth;
+        // Only the desktop gutters expose canvas behind the opaque frame.
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: isDesktop ? AppColors.of(context).canvas : null,
+          ),
+          child: Align(
             alignment: Alignment.topCenter,
             child: Container(
               key: const ValueKey('noura-responsive-frame'),
@@ -24,20 +27,22 @@ class NouraResponsiveFrame extends StatelessWidget {
                   .toDouble(),
               height: constraints.maxHeight,
               decoration: BoxDecoration(
-                color: AppColors.background,
+                color: AppColors.of(context).background,
                 boxShadow: isDesktop ? AppShadows.appFrame : null,
                 border: isDesktop
-                    ? const Border.symmetric(
-                        vertical: BorderSide(color: AppColors.divider),
+                    ? Border.symmetric(
+                        vertical: BorderSide(
+                          color: AppColors.of(context).divider,
+                        ),
                       )
                     : null,
               ),
               clipBehavior: Clip.hardEdge,
               child: child,
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

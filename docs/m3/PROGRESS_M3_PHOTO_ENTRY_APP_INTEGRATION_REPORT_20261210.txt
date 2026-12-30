@@ -1,0 +1,90 @@
+NOURA M3 — PHOTO ENTRY UI REVIEW + CLOSED-GATE APP INTEGRATION
+Checkpoint completed early10/12/2026 Asia/Saigon; started09/12. M3 PARTIAL.
+
+Delivered outcome
+Codex reviewed Antigravity's final standalone photo-entry widget and mounted it
+in ProgressPage through the existing gate-closed provider. No revision to the
+delivered UI files was necessary. This exposes the locked photo-entry section
+in the app; it does NOT enable selection, upload, Auth, persistence or Storage.
+Existing metrics panel and private-photo comparison remain in the same Page.
+Backend erasure was separately sealed offline:220Node/39localPG checks PASS.
+
+Identity and ownership
+Workspace C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207
+HEAD baa327057527ba9c3648e0a270e02e3f05b132f7, index empty.
+Review is non-author for the delivered widget/test only: Codex authored the
+underlying controller/SDK and this Page integration; not an independent review
+of the complete feature. No subagents. Owner manually relayed the UI delivery.
+
+Before integration:42/42 read-only pins,3 output hashes, delivered receipt SHA
+and13 intermediate/final log hashes MATCH. Four Antigravity output bytes remain
+unchanged. Original reports/receipts/claims/pins preserved, no automatic repin.
+Codex reran focused38PASS/0FAIL/0SKIP; verified AG's560 Progress PASS log without
+claiming to have rerun that particular command. Full intermediate/canceled logs
+remain in the original receipt, including the earlier test-fake expect() issue.
+
+Changes in this integration slice
+- Existing presentation/progress_page.dart:4 additive lines (2 imports, provider
+  watch and widget). Raw backup and old/new SHA in page-source-transition.json.
+- NEW test/features/progress/progress_photo_entry_app_integration_test.dart:
+ 3 tests: real mounted default Page makes zero native/SDK calls through auth
+ lifecycle; synthetic selected image revoked on A→B and same-owner new scope,
+ with no implicit submit/reconcile. No real account or device interaction.
+- New CODEX review, this report, RESULTS, source snapshot and receipt.
+- Rolling STATUS/PLAN/DECISIONS and only M3 board note/evidence; raw backups.
+No provider/SDK/domain/native/router/shell/theme/dependency edit, gate change or
+Antigravity output edit. No reset/stash/stage/commit/push or original-repo edit.
+
+Historical baseline handling
+The42pin UI manifest remains immutable. After delivery was fully verified and
+reviewed, Page intentionally transitioned to a NEW app-integration baseline;
+the other41 pinned sources remain exact. Current old-UI source check correctly
+reports that one Page transition; do NOT suppress it or repin/replay old D1.
+Of1263 inputs at the preceding backend checkpoint,1262 remain byte-identical;
+Page is the single documented change. The frozen backend's10 outputs/110
+evidence hashes remain verifiable; its receipt was not rewritten for this work.
+
+Validation actually run
+1. Delivered2-file format: EXIT0,0changed.
+2. Delivered widget + native picker/controller/SDK integration focused suite:
+   EXIT0,38PASS,0FAIL,0SKIP; exact final delivered hashes.
+3. New app integration file: EXIT0,3PASS before and after import-only cleanup.
+4. Whole repo format: EXIT0,322files/0changed.
+5. Initial analyze EXIT1: unnecessary dart:typed_data import in NEW Codex test.
+   Source left fixed while full tests ran. Removed only that import and blank
+   line AFTER full tests; flutter/services.dart already exports Uint8List.
+   No production source/test logic change. Final analyze EXIT0,0issues.
+6. FULL flutter test --no-pub --reporter expanded: EXIT0,1560PASS,25SKIP,0FAIL,
+   one complete run on fixed549-source snapshot BEFORE import cleanup. The final
+   app code/UI are the same bytes; only the new test import differs. Final3
+   focused tests/format/analyze rerun; no unnecessary full rerun for import-only
+   change. Exact before/after hashes retained; no stitched full PASS.
+7. flutter build web --no-pub: EXIT0, actual mounted Page compiled. Existing
+   CupertinoIcons font warning, no new build error. This is not Android evidence.
+8. git diff --check: EXIT0, existing LF/CRLF informational warnings preserved.
+Full commands/logs/exits/source identities are in matching RESULTS/receipt.
+
+Earlier failure is not overwritten
+The earlier backend slice ran concurrently with UI edits: format1, full1556PASS/
+25SKIP/1FAIL. Its evidence remains failed/mixed-source in the sealed backend
+receipt. This later COMPLETE1560PASS run is separate, on delivered and integrated
+source. It does not retroactively turn the old run into PASS.
+
+Limits / next bounded product steps
+Flutter and native picker gates remain FALSE, default read gateway disconnected.
+0DEV/Auth/key entry/hosted SQL/Storage bucket/object mutation/device/ADB calls.
+No APK built/installed/run in this integration slice. Earlier diagnostic APK is
+not this app integration's native product proof. No visual-fidelity or M3/AC-P/S
+acceptance claim. Source-only UI integration is not real saved/reopened photos.
+Remaining: reviewed confirmation UI integration; typed delete/pending SDK/client;
+real provider-authority/host/codec enforcement and a newly reviewed backend
+deployment delta; then specifically authorized Android product persistence,
+private A/B/anon, comparison, TTL/delete/absence checks against a concrete APK.
+Do not request keys or replay consumed runs while offline preparation remains.
+M3 target10/12 is HIGH RISK;15/12 core-app deadline unchanged.
+
+Evidence root
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-photo-entry-ui-review
+See CODEX_PROGRESS_PHOTO_ENTRY_UI_REVIEW_20261209.txt for bounded code review;
+PROGRESS_M3_PHOTO_ERASURE_REPORT_20261209.txt for separate backend results.

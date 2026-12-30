@@ -1,0 +1,345 @@
+"""Versioned D1 operator integrating v04 declaration + failure observations.
+Default local-only. No shipped owner authorization or current DEV execution.
+"""
+from copy import deepcopy
+from datetime import timedelta
+import argparse
+import getpass
+import hmac
+import os
+from pathlib import Path
+import socket
+import sys
+
+import d1_policy_guard_offline_v04 as policy
+import d1_https_v03 as wire
+import d1_replan_source_v03 as baseline
+
+old=policy.old;s=old.s;ROOT=old.ROOT
+PACKAGE=ROOT/'docs/m3/PROGRESS_M3_D1_V03_REPLAN_PACKAGE_20261208.json'
+AUDIT_SQL=ROOT/'tools/progress_runtime/d1_audit_capability_v03.READONLY.sql'
+NS_SQL=old.NS_SQL;BLUEPRINT=old.BLUEPRINT
+SLOTS=old.SLOTS;POST=old.POST;MUTATIONS=old.MUTATIONS;SQL_FILES=old.SQL_FILES
+MIGRATIONS=('noura_m3_d1_v03_storage_deny_20261208','noura_m3_d1_v03_media_grants_20261208')
+INPUTS={'tools/progress_runtime/d1_deployment_v03.py','tools/progress_runtime/d1_https_v03.py',
+ 'tools/progress_runtime/d1_audit_capability_v03.READONLY.sql',
+ 'tools/progress_runtime/test_d1_deployment_v03.py','tools/progress_runtime/test_d1_combined_v03_postgres.py',
+ 'docs/m3/PROGRESS_M3_D1_V03_ACTIVATION_REVIEW_PACKET_20261208.txt',
+ 'tools/progress_runtime/d1_replan_source_v03.py',
+ 'docs/m3/PROGRESS_M3_D1_V03_REPLAN_BASELINE_20261208.json'}
+need=old.need;read=old.read;write=old.write;fp=old.fp;digest=old.digest;canonical=old.canonical
+now=s.now;stamp=s.stamp;fresh=old.fresh
+private_keys=old.private_keys;validate_http=old.validate_http
+
+
+def check_package():
+    b=baseline.check();p=read(PACKAGE)
+    need(p['kind']=='NOURA_D1V03_PREPARED_PACKAGE' and p['owner_start_approved'] is False and p['Flutter_write_gate'] is False)
+    need(p['status']=='PREPARED_PENDING_OWNER_REVIEW' and p['target']==s.PROJECT)
+    need(str(s.uuid.UUID(p['planned_run_id']))==p['planned_run_id'] and p['planned_run_id'] not in ('dcf4b7b2-9a2f-436c-b079-e3c29281a02c','25f2b6b2-6bef-4e90-a0a9-358fed76bf05'))
+    need(p['slots']==list(SLOTS) and p['migration_names']==list(MIGRATIONS))
+    need(p['request_budget']=={'total':20,'readonly':17,'SQL_apply':2,'bucket_create':1,'Auth':0,'objects':0,'retry':0})
+    need(set(p['source_sha256'])==INPUTS and p['protected_source_sha256']==b['current_sources_sha256'] and INPUTS.isdisjoint(p['protected_source_sha256']))
+    need(p['historical_source_count']==701 and p['replan_baseline_sha256']==digest(baseline.BASELINE))
+    need(p['protected_external_sha256']==b['protected_external_sha256'])
+    for rel,h in {**p['protected_source_sha256'],**p['source_sha256']}.items():
+        path=(ROOT/rel).resolve();need(path.is_relative_to(ROOT.resolve()) and digest(path)==h)
+    for path,h in p['protected_external_sha256'].items():need(digest(path)==h)
+    need(p['combined_query_sha256']==digest(AUDIT_SQL))
+    for rel,h in p['SQL_sha256'].items():need(rel in SQL_FILES and digest(ROOT/rel)==h)
+    need(set(p['SQL_sha256'])==set(SQL_FILES))
+    need(p['SR2_namespace_stable_sha256']==read(ROOT/'docs/m3/PROGRESS_M3_SR2_V2_RESULTS_20261208.json')['namespace_stable_sha256'])
+    return p
+
+
+def root_for(p):return Path(os.environ['LOCALAPPDATA'])/'NouraAI/validation/m3-d1-v03'/p['planned_run_id']
+
+
+def permit_path(p):return Path(os.environ['LOCALAPPDATA'])/'NouraAI/validation/m3-d1-v03-authorizations'/(p['planned_run_id']+'.json')
+
+
+def permit(p,postflight=False):
+    a=read(permit_path(p))
+    need(set(a)=={'kind','run_id','package_sha256','owner_start_approved','owner_statement','scope','issued_at','expires_at'})
+    need(a['kind']=='NOURA_D1V03_EXPLICIT_OWNER_START' and a['scope']=='DISABLED_INFRASTRUCTURE_ONLY'
+      and a['run_id']==p['planned_run_id'] and a['package_sha256']==digest(PACKAGE)
+      and a['owner_start_approved'] is True and type(a['owner_statement']) is str and bool(a['owner_statement'].strip()))
+    start,end=stamp(a['issued_at']),stamp(a['expires_at'])
+    need(start<=now() and timedelta(0)<end-start<=timedelta(minutes=30) and (postflight or now()<end))
+    return a
+
+
+def audit_observation(value):
+    need(type(value) is dict and set(value)=={'d1_audit','d1_owner_capability'})
+    audit=value['d1_audit'];raw=value['d1_owner_capability']
+    observation=policy.discovery.observer.audit_observation(audit,read(BLUEPRINT))
+    classification=policy.classify_raw(raw)
+    component=policy.guard_component(audit,classification,read(BLUEPRINT))
+    return {**observation,'classification':classification,'guard_component':component,
+      'capability_stable_sha256':fp({k:v for k,v in raw.items() if k!='observed_at'}),
+      'capability_metadata_sha256':fp(raw),'mutation_permitted':False,'deployment_pass':False}
+
+
+def observation_ready(summary,stage):
+    """Stage-aware structural component; owner authorization is NOT implied."""
+    try:
+        need(summary['interpreted'] is True and summary['stage']==stage)
+        need(summary['preconditions']['storage_rls'] is True and summary['preconditions']['client_role_graph_safe'] is True)
+        component=summary['guard_component'];need(component['policy_declaration_supported'] is True and component['native_flag_overridden'] is False)
+        # v04 diagnostics retain these unconditional whole-deployment blockers.
+        # The outer mutation gate proves each through actual package/start,
+        # namespace/config and full manual source-review records, not a flag flip.
+        expected={'NEW_REVIEWED_LIVE_PACKAGE_REQUIRED','FRESH_NAMESPACE_CONFIG_AND_SOURCE_AUDIT_REQUIRED','EXPLICIT_OWNER_START_REQUIRED'}
+        if stage:expected.add('NONEMPTY_OR_PARTIAL_D1_PREFIX')
+        need(set(component['blockers'])==expected)
+        need(summary['classification']['evidence_kind']=='RAW_OBSERVATION')
+        fresh(summary['observed_at']);fresh(summary['classification']['observed_at'])
+        return True
+    except Exception:return False
+
+
+class Broker:
+    def __init__(self,root,p,key):self.root,self.p,self.key=Path(root),p,key
+
+    @classmethod
+    def create(cls,p):
+        permit(p);root=root_for(p);root.mkdir(parents=True,exist_ok=False);key=s.secrets.token_bytes(32)
+        write(root/'claim.json',{'kind':'NOURA_D1V03_ONE_SHOT','run_id':p['planned_run_id'],'package_sha256':digest(PACKAGE),'authorization_sha256':digest(permit_path(p)),'nonce':s.secrets.token_hex(32)})
+        with (root/'seal.dpapi').open('xb') as out:out.write(s.dpapi(key,True));out.flush();os.fsync(out.fileno())
+        return cls(root,p,key)
+
+    @classmethod
+    def open(cls,p,postflight=False):
+        permit(p,postflight);root=root_for(p);claim=read(root/'claim.json')
+        need(claim['kind']=='NOURA_D1V03_ONE_SHOT' and claim['run_id']==p['planned_run_id'] and claim['package_sha256']==digest(PACKAGE)
+          and claim['authorization_sha256']==digest(permit_path(p)))
+        return cls(root,p,s.dpapi((root/'seal.dpapi').read_bytes(),False))
+
+    def seal(self,body):return {'body':body,'seal':hmac.new(self.key,canonical(body),'sha256').hexdigest()}
+
+    def reply(self,slot):
+        obj=read(self.root/(slot+'.reply.json'));body=obj['body']
+        need(hmac.compare_digest(obj['seal'],hmac.new(self.key,canonical(body),'sha256').hexdigest()))
+        need(body['slot']==slot and body['run_id']==self.p['planned_run_id'] and body['package_sha256']==digest(PACKAGE)
+          and body['claim_sha256']==digest(self.root/'claim.json') and body['request_sha256']==self.request_hash(slot))
+        return body['summary']
+
+    def arguments(self,slot):
+        if slot.startswith('PROJECT'):return 'get_project',{'id':s.PROJECT['id']}
+        if slot.startswith('NAMESPACE'):return 'execute_sql',{'project_id':s.PROJECT['id'],'query':NS_SQL.read_bytes().decode('utf8')}
+        if slot.startswith('AUDIT'):return 'execute_sql',{'project_id':s.PROJECT['id'],'query':AUDIT_SQL.read_bytes().decode('utf8')}
+        if slot.startswith('APPLY'):
+            i=0 if slot=='APPLY_DENY' else 1
+            return 'apply_migration',{'project_id':s.PROJECT['id'],'name':MIGRATIONS[i],'query':(ROOT/SQL_FILES[i]).read_bytes().decode('utf8')}
+        method,host,path=wire.ROUTES[slot]
+        return 'private_https_worker',{'method':method,'host':host,'path':path,'body':wire.BUCKET if slot=='BUCKET_CREATE' else None}
+
+    def request_hash(self,slot):
+        need(slot in SLOTS);req=read(self.root/(slot+'.reserved.json'));tool,args=self.arguments(slot)
+        need(req['slot']==slot and req['run_id']==self.p['planned_run_id'] and req['package_sha256']==digest(PACKAGE) and req['tool']==tool and req['arguments']==args)
+        value=fp(req);need(read(self.root/(slot+'.dispatched.json'))=={'slot':slot,'request_sha256':value});return value
+
+    def stopped(self):return (self.root/'stop.json').exists() or (self.root/'unknown.json').exists()
+
+    def stop(self,slot,code):
+        try:write(self.root/'stop.json',self.seal({'slot':slot,'code':code,'run_id':self.p['planned_run_id']}))
+        except FileExistsError:pass
+
+    def reject(self,slot,raw_hash=None,*,input_sha256=None,truncated=False):
+        need(not (self.root/'assessment.json').exists())
+        body={'slot':slot,'run_id':self.p['planned_run_id'],'request_sha256':self.request_hash(slot),
+          'raw_reply_sha256':raw_hash,'input_sha256':input_sha256,'input_hash_basis':('FIRST_2097153_BYTES' if truncated else 'COMPLETE_INVALID_JSON_BYTES') if input_sha256 else None,'code':'UNKNOWN_OR_REJECTED_NO_RETRY'}
+        try:write(self.root/(slot+'.rejected.json'),self.seal(body))
+        except FileExistsError:pass
+        try:write(self.root/'unknown.json',self.seal({'slot':slot,'code':'UNKNOWN_OR_REJECTED_NO_RETRY','run_id':self.p['planned_run_id']}))
+        except FileExistsError:pass
+
+    def usable(self,slot,stage):
+        summary=self.reply(slot);need(observation_ready(summary,stage) and summary['baseline_invariants_match'] is True);return summary
+
+    def review(self,value):
+        need(not self.stopped());self.usable('AUDIT_PRE',0)
+        old.Broker.review(self,value)
+
+    def reviewed(self):old.Broker.reviewed(self)
+
+    def mutation_gate(self,slot):
+        permit(self.p);need(not self.stopped() and not (self.root/'assessment.json').exists());self.reviewed()
+        fresh(self.reply('NAMESPACE_READY')['observed_at']);self.usable('AUDIT_READY',0)
+        for x in ('REST_CONFIG_PRE','STORAGE_CONFIG_PRE'):fresh(self.reply(x)['accepted_at'])
+        source,stage={'APPLY_DENY':('AUDIT_READY',0),'APPLY_RPC':('AUDIT_DENY',1),'BUCKET_CREATE':('AUDIT_RPC',2)}[slot]
+        self.usable(source,stage)
+
+    def request(self,slot):
+        need(slot in SLOTS and not (self.root/'assessment.json').exists() and not (self.root/(slot+'.reserved.json')).exists())
+        if slot in POST:need((self.root/'PROJECT_PRE.dispatched.json').exists())
+        else:
+            need(not self.stopped() and not any((self.root/(x+'.dispatched.json')).exists() for x in POST))
+            for earlier in SLOTS[:SLOTS.index(slot)]:self.reply(earlier)
+        if slot=='REST_CONFIG_PRE':self.reviewed();self.usable('AUDIT_PRE',0)
+        if slot in MUTATIONS:self.mutation_gate(slot)
+        tool,args=self.arguments(slot);req={'slot':slot,'run_id':self.p['planned_run_id'],'package_sha256':digest(PACKAGE),'tool':tool,'arguments':args}
+        write(self.root/(slot+'.reserved.json'),req);write(self.root/(slot+'.dispatched.json'),{'slot':slot,'request_sha256':fp(req)});return req
+
+    def namespace(self,row,slot):
+        need(type(row) is dict and set(row)=={'sdk_read_metadata','aliases_match','media_absent'} and row['aliases_match'] is True)
+        db=deepcopy(row['sdk_read_metadata']);phase='pre'
+        if slot=='NAMESPACE_POST':
+            phase='post';audit=self.reply('AUDIT_POST')
+            if not audit.get('interpreted'):
+                return {'interpreted':False,'code':'AUDIT_PREFIX_UNAVAILABLE','raw_namespace_sha256':fp(row)}
+            stage=audit['stage'];n=min(stage,2);need(row['media_absent'] is (stage==0))
+            migrations=db['base']['migrations'];removed=[x for x in migrations if x['name'] in MIGRATIONS]
+            need(len(removed)==n and {x['name'] for x in removed}==set(MIGRATIONS[:n]))
+            need(db['base']['storage_bucket_count']==int(audit['bucket_present']))
+            db['base']['migrations']=[x for x in migrations if x['name'] not in MIGRATIONS];db['base']['storage_bucket_count']=0
+        else:need(row['media_absent'] is True)
+        meta={'evidence_kind':'MCP_READONLY_M3_SDK_READ_METADATA','stage':phase,'project':s.PROJECT,'database':db}
+        reader=baseline.reader();reader.metadata(meta,phase,fresh=False)
+        stable=s.sha(reader.stable(meta).encode());need(stable==self.p['SR2_namespace_stable_sha256'])
+        return {'interpreted':True,'observed_at':db['observed_at'],'namespace_sha256':stable,'rows':34}
+
+    def accept(self,slot,raw):
+        raw_hash=fp(raw)
+        try:
+            need(slot in SLOTS and not (self.root/'assessment.json').exists());self.request_hash(slot)
+            need(not (self.root/(slot+'.reply.json')).exists() and not (self.root/(slot+'.rejected.json')).exists())
+            need(len(canonical(raw))<=2097152 and not (type(raw) is dict and raw.get('isError') is True))
+            value=baseline.reader().unwrap(raw);blocked=False
+            if slot.startswith('PROJECT'):
+                need(type(value) is dict and {k:value[k] for k in s.PROJECT}==s.PROJECT);summary={'project':s.PROJECT}
+            elif slot.startswith('AUDIT'):
+                need(type(value) is list and len(value)==1 and set(value[0])=={'d1_preflight_observation'})
+                summary=audit_observation(value[0]['d1_preflight_observation'])
+                expected={'AUDIT_PRE':0,'AUDIT_READY':0,'AUDIT_DENY':1,'AUDIT_RPC':2,'AUDIT_POST':3}.get(slot)
+                summary['ready_for_planned_phase']=observation_ready(summary,expected)
+                if slot!='AUDIT_PRE':
+                    prior=self.reply('AUDIT_PRE')
+                    summary['baseline_invariants_match']=(summary.get('inventory_sha256')==prior.get('inventory_sha256') and summary.get('invariant_sha256')==prior.get('invariant_sha256')
+                      and summary['capability_stable_sha256']==prior['capability_stable_sha256'])
+                else:summary['baseline_invariants_match']=True
+                blocked=not (summary['ready_for_planned_phase'] and summary['baseline_invariants_match'])
+            elif slot.startswith('NAMESPACE'):
+                need(type(value) is list and len(value)==1);summary=self.namespace(value[0],slot)
+                if slot not in POST:
+                    try:fresh(summary['observed_at'])
+                    except Exception:blocked=True
+                blocked=blocked or summary.get('interpreted') is not True
+            elif slot in ('APPLY_DENY','APPLY_RPC'):
+                need(type(value) is dict and value.get('success') is True)
+                i=0 if slot=='APPLY_DENY' else 1;summary={'success':True,'migration_name':MIGRATIONS[i],'source_sha256':digest(ROOT/SQL_FILES[i])}
+            else:
+                summary=value;validate_http(slot,summary)
+                if slot.endswith('POST') and slot.startswith(('REST_','STORAGE_')):
+                    prior=self.reply(slot.replace('_POST','_PRE'));need({k:v for k,v in summary.items() if k!='accepted_at'}=={k:v for k,v in prior.items() if k!='accepted_at'})
+            summary={**summary,'accepted_at':now().isoformat()}
+            body={'slot':slot,'run_id':self.p['planned_run_id'],'package_sha256':digest(PACKAGE),'claim_sha256':digest(self.root/'claim.json'),
+              'request_sha256':self.request_hash(slot),'raw_reply_sha256':raw_hash,
+              'reply_hash_basis':'SANITIZED_HTTP_SUMMARY_CANONICAL' if slot in wire.ROUTES else 'MCP_ENVELOPE_CANONICAL','summary':summary}
+            write(self.root/(slot+'.reply.json'),self.seal(body))
+            if blocked:self.stop(slot,'OBSERVED_PRECONDITION_OR_BASELINE_FAILURE')
+            return summary
+        except Exception:
+            try:self.reject(slot,raw_hash)
+            except Exception:pass
+            raise s.Stop() from None
+
+    def finalize(self):
+        need(not (self.root/'assessment.json').exists())
+        need((self.root/'PROJECT_POST.dispatched.json').exists() and any((self.root/('PROJECT_POST.'+x+'.json')).exists() for x in ('reply','rejected')))
+        dispatched=[x for x in SLOTS if (self.root/(x+'.dispatched.json')).exists()]
+        replies={x:self.reply(x) for x in dispatched if (self.root/(x+'.reply.json')).exists()}
+        for slot in dispatched:
+            self.request_hash(slot)
+            if (self.root/(slot+'.rejected.json')).exists():
+                obj=read(self.root/(slot+'.rejected.json'));need(hmac.compare_digest(obj['seal'],hmac.new(self.key,canonical(obj['body']),'sha256').hexdigest()))
+                need(obj['body']['request_sha256']==self.request_hash(slot))
+        complete=len(replies)==20 and not self.stopped()
+        if complete:
+            self.reviewed()
+            for name,stage in [('AUDIT_PRE',0),('AUDIT_READY',0),('AUDIT_DENY',1),('AUDIT_RPC',2),('AUDIT_POST',3)]:
+                need(replies[name]['stage']==stage and replies[name]['ready_for_planned_phase'] and replies[name]['baseline_invariants_match'])
+            for name in ('NAMESPACE_PRE','NAMESPACE_READY','NAMESPACE_POST'):
+                need(replies[name]['interpreted'] and replies[name]['rows']==34 and replies[name]['namespace_sha256']==self.p['SR2_namespace_stable_sha256'])
+            need(replies['AUDIT_POST']['stage']==3 and replies['AUDIT_POST']['ready_for_planned_phase'] and replies['AUDIT_POST']['baseline_invariants_match'])
+            need(replies['NAMESPACE_POST']['interpreted'] and replies['NAMESPACE_POST']['rows']==34)
+            need(stamp(replies['AUDIT_POST']['observed_at'])>stamp(replies['AUDIT_READY']['observed_at']))
+            need(stamp(replies['NAMESPACE_POST']['observed_at'])>stamp(replies['NAMESPACE_READY']['observed_at']))
+        result={'kind':'NOURA_D1V03_ASSESSMENT','status':'D1_DISABLED_INFRASTRUCTURE_VERIFIED' if complete else 'D1_STOPPED_OR_UNRESOLVED',
+          'run_id':self.p['planned_run_id'],'package_sha256':digest(PACKAGE),'claim_sha256':digest(self.root/'claim.json'),
+          'requests':len(dispatched),'request_slots':dispatched,'accepted_reply_sha256':{x:digest(self.root/(x+'.reply.json')) for x in replies},
+          'mutations_dispatched':len(set(dispatched)&MUTATIONS),'deployment_pass':complete,'Flutter_write_gate':False,'M3':'PARTIAL','Auth':0,'objects':0,'retry':0,
+          'policy_version_known':replies.get('AUDIT_POST',{}).get('classification',{}).get('version_known'),
+          'classified_declaration_is_not_execution_proof':True,'actual_success_requires_all20_receipts':True}
+        write(self.root/'assessment.json',result);write(self.root/'assessment.sealed.json',self.seal(result));return result
+
+
+def worker(p):
+    permit(p);b=Broker.open(p);need(not b.stopped());b.reviewed();b.usable('AUDIT_PRE',0)
+    write(b.root/'worker-input-intent.json',{'kind':'ONE_USE_HIDDEN_SERVER_KEYS'})
+    keys=private_keys(getpass.getpass,sys.stdin.isatty());transport=wire.Wire(keys);keys.clear()
+    try:
+        with socket.socket() as listener:
+            listener.bind(('127.0.0.1',0));listener.listen(1);listener.settimeout(3600)
+            write(b.root/'worker-endpoint.json',{'port':listener.getsockname()[1]})
+            print('D1 private worker ready. Keys stay in RAM. No automatic requests/retries.',flush=True)
+            for _ in range(8):
+                conn,peer=listener.accept()
+                with conn:
+                    conn.settimeout(15);msg=s.receive_frame(conn);body=msg['body']
+                    need(peer[0]=='127.0.0.1' and s.peer_pid(peer[1],listener.getsockname()[1])==body['pid'])
+                    need(hmac.compare_digest(msg['seal'],hmac.new(b.key,canonical(body),'sha256').hexdigest()))
+                    slot=body['slot'];need(slot in wire.ROUTES and body['run_id']==p['planned_run_id'])
+                    need(body['request_sha256']==fp(read(b.root/(slot+'.reserved.json'))))
+                    need(body['request_sha256']==read(b.root/(slot+'.dispatched.json'))['request_sha256'])
+                    permit(p,postflight=slot in POST)
+                    if slot=='BUCKET_CREATE':b.mutation_gate(slot)
+                    try:summary=transport.dispatch(slot);response={'slot':slot,'summary':summary}
+                    except Exception:response={'slot':slot,'error':'HTTPS_UNKNOWN_OR_REJECTED_NO_RETRY'}
+                    s.send_frame(conn,{'body':response,'seal':hmac.new(b.key,canonical(response),'sha256').hexdigest()})
+    finally:transport.clear()
+
+def http_slot(p,slot):
+    b=Broker.open(p,postflight=slot in POST);req=b.request(slot)
+    try:
+        endpoint=read(b.root/'worker-endpoint.json');body={'slot':slot,'pid':os.getpid(),'run_id':p['planned_run_id'],'request_sha256':fp(req)}
+        with socket.create_connection(('127.0.0.1',endpoint['port']),timeout=15) as conn:
+            conn.settimeout(45);s.send_frame(conn,{'body':body,'seal':hmac.new(b.key,canonical(body),'sha256').hexdigest()});response=s.receive_frame(conn)
+        need(hmac.compare_digest(response['seal'],hmac.new(b.key,canonical(response['body']),'sha256').hexdigest()))
+        need(response['body']['slot']==slot and 'summary' in response['body'])
+        return b.accept(slot,response['body']['summary'])
+    except Exception:
+        try:b.reject(slot)
+        except Exception:pass
+        raise s.Stop() from None
+
+
+def main(argv=None):
+    class Quiet(argparse.ArgumentParser):
+        def error(self,_):self.exit(2,'D1V03_INPUT_REJECTED_REDACTED\n')
+    parser=Quiet();mode=parser.add_mutually_exclusive_group()
+    for flag in ('check','plan','begin','secret-worker','review-audit','finalize'):mode.add_argument('--'+flag,action='store_true')
+    mode.add_argument('--request',choices=[x for x in SLOTS if x not in wire.ROUTES]);mode.add_argument('--accept',choices=[x for x in SLOTS if x not in wire.ROUTES])
+    mode.add_argument('--http',choices=list(wire.ROUTES));mode.add_argument('--record-unknown',choices=SLOTS);a=parser.parse_args(argv)
+    try:
+        p=check_package()
+        if a.begin:result={'status':'CLAIMED_DO_NOT_RETRY','run_id':Broker.create(p).p['planned_run_id']}
+        elif a.secret_worker:worker(p);result={'status':'WORKER_CLOSED_NO_SECRET_PERSISTED'}
+        elif a.http:result=http_slot(p,a.http)
+        elif a.request:result=Broker.open(p,postflight=a.request in POST).request(a.request)
+        elif a.record_unknown:Broker.open(p,postflight=True).reject(a.record_unknown);result={'status':'UNKNOWN_RECORDED_NO_RETRY'}
+        elif a.accept:
+            b=Broker.open(p,postflight=True);data=sys.stdin.buffer.read(2097153)
+            try:need(len(data)<=2097152);raw=s.decode(data)
+            except Exception:b.reject(a.accept,input_sha256=s.sha(data),truncated=len(data)>2097152);raise s.Stop() from None
+            result=b.accept(a.accept,raw)
+        elif a.review_audit:
+            b=Broker.open(p);data=sys.stdin.buffer.read(2097153);need(len(data)<=2097152);b.review(s.decode(data));result={'status':'SOURCE_REVIEW_RECORDED'}
+        elif a.finalize:result=Broker.open(p,postflight=True).finalize()
+        else:result={'status':'D1V03_SOURCE_CHECK_PASS','requests_max':20,'mutations_max':3,'owner_start_approved':False,'Flutter_write_gate':False,'DEV_calls':0}
+        print(canonical(result).decode());return 0
+    except Exception:
+        print('D1V03_STOP_REDACTED_PRESERVE_NO_RETRY',file=sys.stderr);return 2
+
+
+if __name__=='__main__':raise SystemExit(main())

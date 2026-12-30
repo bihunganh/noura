@@ -1,0 +1,173 @@
+{
+  "DEV_executor_permission_proven": false,
+  "Flutter_write_gate": false,
+  "M3": "PARTIAL",
+  "actual_hidden_CLI_check": {
+    "DEV_calls": 0,
+    "exit_code": 0,
+    "output": {
+      "DEV_calls": 0,
+      "key_input": false,
+      "mutation_permitted": false,
+      "status": "WORKER_LINK_OFFLINE_ONLY"
+    },
+    "real_key_input": false
+  },
+  "capsule_sha256": "3f078af2391266275c282c04374e54f92beb7443e00e2e1b2c6675f281139b67",
+  "current_task_operations": {
+    "Auth": 0,
+    "D1v06_retry_or_claim_reuse": 0,
+    "DEV_requests": 0,
+    "SQL_executed": 0,
+    "bucket_create": 0,
+    "fixtures_objects": 0,
+    "local_PG_cluster": 0,
+    "real_key_input": 0,
+    "token_elevation": 0
+  },
+  "date": "2026-12-09",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01",
+  "guard_DB_tested": false,
+  "intermediate_failure": {
+    "final_passed": 26,
+    "first_log_and_capsule_draft_preserved": true,
+    "first_passed": 25,
+    "first_test_errors": 1,
+    "production_guard_bypassed": false,
+    "reason": "Test Popen spy intercepted Git source checks and assumed kwargs.env"
+  },
+  "kind": "NOURA_M3_D1_WORKER_MIGRATION_OFFLINE_V01_RESULTS",
+  "limits": [
+    "Author review only, not independent/real input/DEV/native Flutter acceptance",
+    "Reader adapter tested with injected fake callbacks; process CLI accepts synthetic collection only",
+    "No owner-granted real reader entrypoint or fresh runtime authority",
+    "Durable protocol synthetic only; not live capability or hardware power-loss proof",
+    "Migration guard unexecuted and not DB verified; executor unproven",
+    "New guarded argument hashes require separate exact manifest/start review",
+    "M3PARTIAL/gatesclosed;D1v06 claim unchanged"
+  ],
+  "migration_dispatch_implemented": false,
+  "permission_matrix_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\migration-permission-synthetic-matrix.json",
+  "preservation": {
+    "D1v06_receipt_sha256": "2aa40979c8d720bc377b7c191ab261056d23126ad7d041da41401a92dbc18935",
+    "historical_repin_or_restore": false,
+    "historical_source_files": 879,
+    "original_runtime_files": 341,
+    "protected_external_files": 288
+  },
+  "process_proof": {
+    "HTTP_simulations": 6,
+    "current_smoke_path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261209-m3-d1-worker-migration-offline-v01\\linked-worker-smoke-ad1c97889e6d4d0fa63352376a707981.json",
+    "current_smoke_sha256": "05d86ca8f49f88596b4812e07fccd0a8571ebd655f785164143fbe70e2e68f13",
+    "dropped_ACKs_recovered_without_replay": 2,
+    "hardware_power_loss_proven": false,
+    "linked_observations": 14,
+    "native_process_tests": 6,
+    "positive_worker_exit": 0,
+    "real_input_or_visual_console_tested": false,
+    "synthetic_workers_in_final_suite": 8
+  },
+  "review_independent": false,
+  "scope_sha256": "bc05e91c0e12d581e2ddf2aabfd6c66d0cd966b74a8d25c00b307a294543de1d",
+  "status": "PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS",
+  "tests": {
+    "Flutter": {
+      "Web": "PASS",
+      "analyze_issues": 0,
+      "commands": [
+        {
+          "command": [
+            "C:/flutter/bin/dart.bat",
+            "--suppress-analytics",
+            "format",
+            "--output=none",
+            "--set-exit-if-changed",
+            "."
+          ],
+          "exit_code": 0,
+          "name": "format"
+        },
+        {
+          "command": [
+            "C:/flutter/bin/flutter.bat",
+            "--suppress-analytics",
+            "--no-version-check",
+            "analyze",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "name": "analyze"
+        },
+        {
+          "command": [
+            "C:/flutter/bin/flutter.bat",
+            "--suppress-analytics",
+            "--no-version-check",
+            "test",
+            "--no-pub",
+            "--reporter",
+            "expanded"
+          ],
+          "exit_code": 0,
+          "name": "test"
+        },
+        {
+          "command": [
+            "C:/flutter/bin/flutter.bat",
+            "--suppress-analytics",
+            "--no-version-check",
+            "build",
+            "web",
+            "--no-pub"
+          ],
+          "exit_code": 0,
+          "name": "web"
+        }
+      ],
+      "format_changed": 0,
+      "format_files": 290,
+      "passed": 1405,
+      "skipped": 25
+    },
+    "frozen": {
+      "D1v06": 51,
+      "failed": 0,
+      "integration_readonly_selected_env": 54,
+      "omitted_rerun": "Old native env probe would write into frozen evidence;8other env tests still run; no PG suite rerun",
+      "selection": [
+        {
+          "excluded_test": "native old env probe would write historical evidence",
+          "exit_code": 0,
+          "label": "integration-readonly-env-regression"
+        },
+        {
+          "exit_code": 0,
+          "label": "v06-regression"
+        }
+      ],
+      "total": 105
+    },
+    "new": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_d1_migration_permission_offline_v01",
+        "test_d1_key_worker_offline_v01",
+        "test_d1_worker_link_offline_v01"
+      ],
+      "cwd": "tools/progress_runtime",
+      "failed": 0,
+      "migration": 8,
+      "passed": 26,
+      "protocol_link_process": 9,
+      "reader_lifecycle": 9,
+      "skipped": 0
+    }
+  },
+  "timezone": "Asia/Saigon",
+  "warnings": [
+    "Existing CupertinoIcons Web font warning"
+  ]
+}

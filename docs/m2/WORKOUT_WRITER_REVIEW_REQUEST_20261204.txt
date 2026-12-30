@@ -1,0 +1,70 @@
+NOURA M2 — GÓI REVIEW BACKEND ĐỘC LẬP, 04/12/2026
+
+Workspace duy nhất: C:\dev\noura-m2-workout-20261202-151651-verified
+Baseline feat/ai-workflow-v2 / cd3d1d0a98e88d2257e62b73ef036f1a9605cb90.
+Đọc AGENTS.md, Q5_OWNER_DECISION_20261202.txt, hợp đồng backend v0.1/v0.2,
+WORKOUT_WRITER_20261204.txt và receipt. Đây là request, KHÔNG phải verdict.
+Tác giả đã tự rà soát; chưa có reviewer độc lập. Chủ dự án chuyển file này và
+kết quả bằng tay sang một phiên Codex khác. Không có task nào tự gửi cho
+Antigravity/agent/chat khác. Antigravity chuyên UI Flutter; Codex phụ trách
+nghiệp vụ, hợp đồng, dữ liệu/quyền, tích hợp, review và nghiệm thu.
+
+Phạm vi và ràng buộc
+- Chỉ đọc/review. Không stage/commit/push/PR, checkout/reset/stash, DB apply,
+  catalog seed, đăng nhập tài khoản thật, cài đè APK hay sửa repo gốc.
+- Toàn bộ5 SQL trong supabase/proposals CHƯA APPLY: foundation20261202000100,
+  preferences20261204000100, calendar20261204000200, reads20261204000300 và
+  writer20261204000400. Hash từng file nằm trong receipt mới, đối chiếu bytes
+  trước khi đọc. Không dùng receipt cũ cho source đã được cập nhật.
+- Tính hợp lệ PostgreSQL17.12 local khác noura-dev17.11; cần preflight thật trước
+  triển khai. Không coi JWT/role giả, metadata hay SDK stub là RLS/Auth thật.
+
+Các điểm phải kiểm tra và thử phản ví dụ
+1. Default PUBLIC EXECUTE được revoke ở mọi wrapper/helper. Public wrappers là
+   INVOKER; chỉ dispatch private là DEFINER. search_path rỗng, không dynamicSQL,
+   không owner argument; chỉ authenticated có capability dispatch; không helper
+   nào khác có thể bỏ qua kiểm tra proof. Không mở table DML/private SELECT.
+2. dispatch lấy auth.uid + session_id từ auth.jwt, kiểm auth.sessions.user_id và
+   hồ sơ đầy đủ; SHARE locks giữ tới cuối transaction. Kiểm lại semantics phiên
+   bị thu hồi/timebox trên schema Supabase thật, không suy từ mô hình fixture.
+3. Advisory transaction lock theo owner: cùng khóa gửi trùng chỉ ghi một lần;
+   khác khóa/same expected_version chỉ một lần thắng. Catalog SHARE/session row
+   locks ngăn TOCTOU. Receipt cũ được xét trước expiry/date/catalog; title/name/
+   revision/owner/audit không bị tự chuẩn hóa sau khi người dùng xác nhận.
+4. Validate schema/type/UUID/date/IANA/catalog snapshot/basis/side và mọi Q5 cap.
+   Draft partial giữ null; completed cần mọi set hợp lệ và ít nhất một performed
+   set; warmup-only được hoàn tất nhưng không tạo working PR. Không suy bodyweight.
+   Ngày ghi theo timezone của draft tại statement timestamp; retained date không
+   đổi được giữ. Chưa có UI đổi timezone buổi đã lưu, SQL cũng chặn việc đó.
+5. Preview chỉ ghi challenge metadata riêng; token UUID opaque, owner/key/exact
+   canonical text/warning signature/TTL<=5min. Lần gọi lại cùng key không gia hạn.
+   Signature so khớp JSON tuple sorted với Dart, không lấy localized message làm
+   quyền. Execute kiểm proof và TTL, rồi ghi session/children/receipt nguyên tử.
+6. Receipt giữ hash SHA256 của JSON proof và saved result bất biến; không lưu
+   bearer/refresh token hoặc raw confirmation token trong receipt. Sau đổi/xóa
+   session/catalog/preview, receipt replay vẫn nguyên snapshot cũ. Hash proof và
+   token challenge không phải thay thế xác minh JWT tại Data API.
+7. Chỉ exact bound JSON known_not_applied được SDK coi là reject an toàn. Generic
+   SQL/timeout/malformed/auth errors giữ pending. Cùng key khác envelope là stale
+   rejection cho envelope mới, không sửa/xóa receipt đã có. Sai proof của command
+   đã applied không được biến thành not-applied. Không SDK auto-retry/token swap.
+8. Legacy lookup chỉ đọc đúng owner/key/envelope; absent/malformed/foreign giữ
+   pending nguyên bytes. Applied exact receipt mới được clear đúng owner/key.
+   Unknown historical receipt format phải bị chặn; không tự migrate/resend/reset.
+   Chưa bổ sung nút UI đối soát tự động. Gate production vẫn false.
+9. Test artifacts: local PostgreSQL + actual generated SQL wire -> SDK decoder,
+   AC-W1 tổng2265/5working/PR85x5, race2connections, rollback mid-child insert,
+   legacy controller account-switch/double-click. Kiểm các khoảng trống: JWT/
+   PostgREST thật, auth schema/ACL thật, catalog exact members, native restart và
+   independent postflight. APK build không phải AC-W1–W3 Android.
+
+Đầu ra cần trả về
+File kết quả chứa hash đã đọc; finding mức độ/file/dòng và cách tái hiện; bằng
+chứng đã chạy/không chạy; verdict PASS_WRITER_LOCAL_ONLY hoặc BLOCKED. Không
+ghi PASS_M2/permission/runtime/apply. Không sửa source để che finding; gửi đề xuất
+để Codex tích hợp, sau đó phải kiểm lại source và tests.
+
+Sau review PASS còn cần kế hoạch apply cụ thể: đích/migration history/collision,
+schema auth/ACL, exact5SQL hashes, thứ tự apply và hậu kiểm/hoàn tác, phạm vi catalog
+được duyệt riêng và tài khoản/test/cleanup. Chủ dự án duyệt kế hoạch đó trước khi
+chạy DB. Giữ nguyên Nutrition, Workout, Progress, AI và Progress Review.

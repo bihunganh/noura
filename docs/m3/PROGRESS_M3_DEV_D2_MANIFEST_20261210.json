@@ -1,0 +1,245 @@
+{
+  "kind": "NOURA_NEW_DEV_D2_CLOSED_MEDIA_PROPOSAL",
+  "date": "2026-12-10",
+  "status": "READY_FOR_SCOPE_REVIEW_NOT_AUTHORIZED_TO_RUN",
+  "project": {
+    "id": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev"
+  },
+  "connection": "supabase_noura_scoped",
+  "execution_authorized": false,
+  "input_collection_authorized": false,
+  "old_D1_replay_allowed": false,
+  "bundle_file": "supabase/proposals/progress_media_dev_d2_bundle.sql",
+  "bundle_sha256": "9d4a111454ff1453c0e472529b6638e9d5570964bb8879e0edfb69a1bc9cb45a",
+  "audit_file": "tools/progress_runtime/media_dev_d2_audit.READONLY.sql",
+  "audit_sha256": "f06267704c08693e60481c027d38073689401ee34c3229822c0066f203b7cc73",
+  "immutable_SQL_sources_sha256": {
+    "supabase/proposals/progress_media_storage_deny_v01.sql": "564fb71f79514acccf60f336141e57a7ec5a793eb3ff81b95aafe9e87a970397",
+    "supabase/proposals/progress_media_grants_v01.sql": "2ca3990cdc6865249e19e931c6a2901ebdf1bd3a299839eff908ffba0311855a",
+    "supabase/proposals/progress_photo_upload_intents.sql": "22349092cb64310a1e53feaa2bde6ce33fc96356f3c06569636badf8aa2f6865",
+    "supabase/proposals/progress_photo_upload_lookup.sql": "fedd690f10e367715e12a5c62d84e9683565241c748b5d8377d5cc5e1013129a",
+    "supabase/proposals/progress_photo_erasure.sql": "b4b5a1ad5d870ba906f1711a5a595e5a8bbc3e7ead9eb1198f9d44dc75aa2914",
+    "supabase/proposals/progress_photo_erasure_client_lookup.sql": "f9003d67958557cbc5db246656f4d38a71cf46cad1650e5bb92a1fbb6c5255e7"
+  },
+  "guard_source_sha256": "a12a492b1b427f82231cdfa1adaff5501426e2f28a483dacf19fb17a100f8e01",
+  "expected_function_body_sha256_lf": {
+    "noura_media_private.require_service": "b4e4ece69fa2bc7c115eb4c87504cb522e9da113a64f71aae12881d9981eae1b",
+    "noura_media_private.actor_current": "b4f03c2fb2e7e249839889c105502299d396a330fbe551beda57427ec354b012",
+    "noura_media_private.lock_actor": "6d00672153f8325ce0086605c8eb7d130f68fc9fc4ad30b7718fc7240722c9ed",
+    "noura_media_private.authorize_read": "5fdd8e00618dea3fdb2891e852e0da1ebec5e6aa681a1acc5df66690efac6bdf",
+    "noura_media_private.mint_grant": "e13a42944225647d3a62abf0d429588e1288791a3896c938641f2900679cd901",
+    "noura_media_private.publish_artifact": "93739340e47703cd3ff9c38cd2f2bb28d6a2d6b3a7d9b7167be4b0c2ddb0b70d",
+    "noura_media_api.authorize_progress_media_read_v01": "877a2f9ff0dc7ca77742fa20f0dab4b9fa2677b37efb4e99f50aec85994145de",
+    "noura_media_api.mint_progress_media_grant_v01": "f529f2f87db3f4d82c753fa04dde15f1ea58cd529af53c061169b061e7baa4f9",
+    "noura_media_api.publish_progress_media_artifact_v01": "100ee33017ca1c8cd3eec6d160766f839f2ce121c42151881188fcb0f71ed55c",
+    "noura_media_private.reserve_photo_upload": "91aefa3946adfe18e1241f9d8d668929d4a41c50a7898110f75e9b841d26d092",
+    "noura_media_private.begin_photo_processing": "5370d36f279c62e24fe9341e47a525e24996f45f39f02bb21f57fd91a4f50d87",
+    "noura_media_private.claim_photo_upload": "a8b64859c631afd0957bfe8bc04eef6d9162620d5cae149b55af5343a41804ae",
+    "noura_media_api.reserve_progress_photo_upload": "6f6f25c36b7faa3c8ea9249a48aa5021ab845a90a1c33074a1a999b77a6240e4",
+    "noura_media_api.begin_progress_photo_processing": "1976d6a75c1c7d59be61a98412501f20cd4826dd9da7cfc49e8cdb61b69354b2",
+    "noura_media_api.claim_progress_photo_upload": "ce020f3b5362ea07ee20aac03ff54a16602e9f0274e30fb0792ce4e4cb569a64",
+    "noura_media_private.publish_photo_job": "dd51b512f9bbf270f1d90546fc3ad20a60f31063baf0f9a01c0be4553b821813",
+    "noura_media_api.publish_progress_photo_job_artifact": "7f1b43bfc1fcd48a3aacbd98152cd181ca8b0892db5c4b94a38b2b15e401a7e1",
+    "noura_media_private.lookup_photo_upload": "3ba97618609f49e57a235b8291d388a4d66be23d62319b320b8f284c6a6da03f",
+    "noura_media_api.lookup_progress_photo_upload": "371a7e2fba5fcc865b49fb5f6dd7a9186177b4b660d8a07ccddd643d185e680f",
+    "noura_media_api.claim_progress_photo_upload_fenced": "0429b00c6064001a352f48aca01a4aec7205614204429116091a558274181667",
+    "noura_media_api.acknowledge_progress_photo_writer": "05f1398e559d3678c8e694cc7d92961016e6ade5d5a69d9ddf69c2e1759d2bcd",
+    "noura_media_api.request_progress_photo_erasure": "cdac9414e94e7ffdfc47640edad669c76e4d84afee41d7462b5f5bac85071040",
+    "noura_media_private.lock_photo_erasure": "90532586e719ea5f9328df8ed97e096207f6944bc8389c98d1558f730574b252",
+    "noura_media_api.lookup_progress_photo_erasure": "0b38a6596a291c90202b33a066e61fdb3ca600e6102ebf96619c1c773bf936dd",
+    "noura_media_api.claim_progress_photo_erasure": "61cbac4c9fcd0dd9473aab9e79346d396a8eea6a718677d8dd1a59c035653e8c",
+    "noura_media_api.complete_progress_photo_erasure": "52d0af791a3ca768bd378540103e9ea972218b66d9d80f3a6d6ba211a4613a1f",
+    "noura_media_api.lookup_progress_photo_erasure_for_actor": "45b9e66f2f5a06290ed028a7f9baf290bc8e647f677a2997c9b190cf94c8f53d"
+  },
+  "slots": [
+    {
+      "slot": "PROJECT_PRE",
+      "phase": "PRE",
+      "mutation": false,
+      "tool": "mcp__supabase_noura_scoped__get_project"
+    },
+    {
+      "slot": "NAMESPACE_PRE",
+      "phase": "PRE",
+      "mutation": false,
+      "tool": "mcp__supabase_noura_scoped__execute_sql"
+    },
+    {
+      "slot": "AUDIT_PRE",
+      "phase": "PRE",
+      "mutation": false,
+      "tool": "mcp__supabase_noura_scoped__execute_sql"
+    },
+    {
+      "slot": "REST_CONFIG_PRE",
+      "phase": "PRE",
+      "mutation": false,
+      "tool": "private_https",
+      "method": "GET",
+      "host": "api.supabase.com",
+      "path": "/v1/projects/wuhxwgbhioooibquvbrt/postgrest"
+    },
+    {
+      "slot": "STORAGE_CONFIG_PRE",
+      "phase": "PRE",
+      "mutation": false,
+      "tool": "private_https",
+      "method": "GET",
+      "host": "api.supabase.com",
+      "path": "/v1/projects/wuhxwgbhioooibquvbrt/config/storage"
+    },
+    {
+      "slot": "BUCKET_PRE",
+      "phase": "PRE",
+      "mutation": false,
+      "tool": "private_https",
+      "method": "GET",
+      "host": "wuhxwgbhioooibquvbrt.supabase.co",
+      "path": "/storage/v1/bucket/progress-private"
+    },
+    {
+      "slot": "APPLY_BUNDLE",
+      "phase": "MUTATION",
+      "mutation": true,
+      "tool": "mcp__supabase_noura_scoped__apply_migration"
+    },
+    {
+      "slot": "BUCKET_CREATE",
+      "phase": "MUTATION",
+      "mutation": true,
+      "tool": "private_https",
+      "method": "POST",
+      "host": "wuhxwgbhioooibquvbrt.supabase.co",
+      "path": "/storage/v1/bucket"
+    },
+    {
+      "slot": "PROJECT_POST",
+      "phase": "POST",
+      "mutation": false,
+      "tool": "mcp__supabase_noura_scoped__get_project"
+    },
+    {
+      "slot": "NAMESPACE_POST",
+      "phase": "POST",
+      "mutation": false,
+      "tool": "mcp__supabase_noura_scoped__execute_sql"
+    },
+    {
+      "slot": "AUDIT_POST",
+      "phase": "POST",
+      "mutation": false,
+      "tool": "mcp__supabase_noura_scoped__execute_sql"
+    },
+    {
+      "slot": "REST_CONFIG_POST",
+      "phase": "POST",
+      "mutation": false,
+      "tool": "private_https",
+      "method": "GET",
+      "host": "api.supabase.com",
+      "path": "/v1/projects/wuhxwgbhioooibquvbrt/postgrest"
+    },
+    {
+      "slot": "STORAGE_CONFIG_POST",
+      "phase": "POST",
+      "mutation": false,
+      "tool": "private_https",
+      "method": "GET",
+      "host": "api.supabase.com",
+      "path": "/v1/projects/wuhxwgbhioooibquvbrt/config/storage"
+    },
+    {
+      "slot": "BUCKET_POST",
+      "phase": "POST",
+      "mutation": false,
+      "tool": "private_https",
+      "method": "GET",
+      "host": "wuhxwgbhioooibquvbrt.supabase.co",
+      "path": "/storage/v1/bucket/progress-private"
+    }
+  ],
+  "max_caller_slots": 14,
+  "max_mutations": 2,
+  "caller_count_not_provider_internal_HTTP_count": true,
+  "automatic_retry": false,
+  "metadata_max_age_seconds": 300,
+  "migration": {
+    "tool": "mcp__supabase_noura_scoped__apply_migration",
+    "name": "noura_m3_media_d2_disabled_20261210",
+    "project_id": "wuhxwgbhioooibquvbrt",
+    "query_file": "supabase/proposals/progress_media_dev_d2_bundle.sql",
+    "query_sha256": "9d4a111454ff1453c0e472529b6638e9d5570964bb8879e0edfb69a1bc9cb45a"
+  },
+  "bucket_create": {
+    "method": "POST",
+    "host": "wuhxwgbhioooibquvbrt.supabase.co",
+    "path": "/storage/v1/bucket",
+    "body": {
+      "id": "progress-private",
+      "name": "progress-private",
+      "public": false,
+      "type": "STANDARD",
+      "versioning_status": "DISABLED",
+      "allowed_mime_types": [
+        "image/jpeg"
+      ],
+      "file_size_limit": 5242880
+    }
+  },
+  "executor_permission_preproven": false,
+  "guard_DB_tested": false,
+  "binding": "Manual declared-step dispatch; no shipped live launcher or owner grant",
+  "private_https_adapter": {
+    "file": "tools/progress_runtime/media_dev_d2_https.py",
+    "sha256": "11e7e2e3467ef6b6a965091039745127423ab365ec8109e6c8cdf1a542b52625",
+    "scope": "Existing observer binding; caller-owned new D2 admission/claim/secret console still required"
+  },
+  "private_bridge_D2_binding_verified": false,
+  "scope_review_is_not_start_approval": true,
+  "start_blockers": [
+    "New D2 owner grant and single-use claim absent",
+    "D2 private HTTPS bridge binding must be reviewed before key input",
+    "Executor permission and composed SQL guard not pre-proven"
+  ],
+  "read_only_sources": {
+    "tools/progress_runtime/d1_readonly_namespace_v01.READONLY.sql": "142501f1e71591d8223deb749e340365e314cf96f4119397957aeccb339cd058",
+    "tools/progress_runtime/d1_readonly_audit_v01.READONLY.sql": "f78acb0f72ab5403e56434ba757bba7a9b36490ddd2bfcc591a078d0e7c7791d"
+  },
+  "historical_namespace": {
+    "count": 34,
+    "stable_sha256": "a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221"
+  },
+  "required_preconditions": [
+    "Fresh exact project ACTIVE_HEALTHY",
+    "M2 idle until postflight; no concurrent deployment/writers",
+    "Original34 foundation namespace stable; no media schemas/target policies",
+    "Fresh REST config excludes both media schemas; API config unchanged",
+    "Storage supports private STANDARD and never-enabled DISABLED versioning",
+    "Fresh exact NoSuchBucket semantic signal; HTTP400 alone is insufficient",
+    "No role/token elevation; DB guard and real privileges may reject safely"
+  ],
+  "required_postconditions": [
+    "All6source function bodies/ACL/RLS match new catalog plan",
+    "Exactly1new declared migration history entry; old migration history unchanged",
+    "Media runtime false; exactly1disabled config row;6application tables empty",
+    "Unfenced service claim grants withdrawn; fenced actor ports service-only",
+    "Private empty bucket matches policy; no Storage objects",
+    "Original34 namespace/data API config unchanged; authoritative count visibility proven"
+  ],
+  "forbidden": [
+    "App Auth",
+    "fixtures/images/objects",
+    "endpoint/worker deploy",
+    "PostgREST schema exposure",
+    "build enable/register",
+    "gate activation",
+    "role/token privilege changes",
+    "clock/Auth TTL changes",
+    "Android install/run",
+    "rollback drops/data deletion"
+  ],
+  "uncertainty_policy": "Stop writes; preserve consumed claim/result; mandatory bounded postflight; no retry/repair/rollback. Incomplete visibility is UNVERIFIED, never PASS.",
+  "not_product_acceptance": true,
+  "M3": "PARTIAL"
+}

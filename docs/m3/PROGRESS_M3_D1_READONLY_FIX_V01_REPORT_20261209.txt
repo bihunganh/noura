@@ -1,0 +1,49 @@
+NOURA M3 — D1 READONLY FIX V01 OFFLINE — 09/12/2026
+
+KẾT QUẢ
+Hoàn tất xây, kiểm tra và review tác giả cho preflight/recorder mới tương thích
+observer chỉ đọc. PASS_OFFLINE_AUTHOR_REVIEW_WITH_OPERATIONAL_LIMITS, không phải
+DEV deployment PASS hay nghiệm thu M3. Gate Flutter vẫn đóng; không chạy DEV/Auth,
+nhập key, nâng quyền token, apply SQL hoặc tạo bucket/fixture/object trên DEV.
+
+THAY ĐỔI CỤ THỂ
+- d1_readonly_preflight_offline_v01.py +2 SELECT metadata: thay đúng 2 helper
+  phase_json/metric_json bằng phép chiếu tương đương để tránh cần EXECUTE.
+  Giữ nguyên scope A/B, ID/key, namespace34, schema/migrations/count/expiry/alias
+  và hash SR2. Không giả identity postgres; observer phải đúng readonly role và
+  đủ visibility, trong transaction READ ONLY. Catalog executor tách biệt, không
+  chứng minh DDL permission hoặc cấp mutation gate.
+- d1_readonly_recorder_offline_v01.py: nhận/kiểm response lớn qua RAM có giới hạn,
+  exact request binding/length/digest/sequence/HMAC synthetic; JSON strict và
+  Unicode. Không lưu raw audit hay secret. Giữ observation POST hợp lệ khi thiếu
+  PRE với nhãn NO_PRE_BASELINE; tách HTTP400, missing packet và parity mismatch.
+  Chỉ synthetic read slots, không dispatch hoặc real run/claim/output root.
+- 3 file test +1 fixture thuần; contract/capsule/review/results/receipt mới.
+  Capsule mới bảo vệ 853 source cũ +229 external files; không sửa pins/receipt cũ.
+  STATUS/PLAN/DECISIONS/AI_PROJECT_BOARD chỉ ghi checkpoint hiện tại.
+
+KIỂM CHỨNG
+29/29 test mới PASS, gồm PostgreSQL17.12 tạm với 24 check PASS; cluster dừng.
+Query legacy tái hiện42501, query mới đọc cùng namespaceJSON/hash với admin,
+helper EXECUTE không được grant. Golden34 giữ đúng hash
+a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221.
+51/51 frozen D1v06 tests PASS;8/8 frozen SDK reader tests PASS.
+Hai historical suite postflight-v03/policy-v04 dừng setUpClass vì baseline trước
+replan chứa3doc owner đã đổi; giữ nguyên guard và log, không tính là PASS.
+Format290/0changed, analyze0issues, Flutter1405PASS/25SKIP, WebPASS.
+Web còn cảnh báo font CupertinoIcons; harness frozen còn ResourceWarning.
+git diff --check PASS;853historical source/229external/341original runtime khớp.
+
+Evidence: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261209-m3-d1-readonly-fix-offline-v01
+Lệnh mới: python -m unittest discover -s . -p test_d1_readonly_*.py -v
+(cwd tools/progress_runtime); các command/hash/log nằm trong results/receipt.
+Log lỗi ban đầu và capsule draft của chính gói mới được giữ; không xoá bằng chứng.
+Các PG fixture được tạo trong cluster loopback mới, không hosted Auth/SQL/Storage;
+không replay dữ liệu DEV, không mở cluster cũ. Không khẳng định native/provider.
+
+BƯỚC SAU CHỈ LÀ ĐỀ XUẤT
+Chuẩn bị version operational riêng để tích hợp observer/recorder, sửa môi trường
+SystemDrive/launcher, gắn rõ role/execution semantics cho apply_migration rồi
+review manifest/authority mới. Lát offline này chưa triển khai phần đó, chưa cấp
+start mới. D1v06 vẫn STOPPED_AT_NAMESPACE_PRE / POSTFLIGHT PARTIAL, claim tiêu thụ
+và receipt nguyên trạng. M3 vẫn PARTIAL; không hạ gate để kịp deadline15/12.

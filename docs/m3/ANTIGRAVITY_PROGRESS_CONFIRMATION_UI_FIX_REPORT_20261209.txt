@@ -1,0 +1,163 @@
+NOURA M3 — SERVER CONFIRMATION UI FIX CUI-F1/P2 REPORT
+Date: 2026-12-09 (Asia/Saigon)
+Status: HANDOFF_FOR_CODEX_REREVIEW
+Role: MANUAL_USER_RELAY_ANTIGRAVITY_UI_FIX_ONLY
+Integrated: false
+M3 Accepted: false
+AC-P/S Accepted: false
+
+1. WORKSPACE, BASELINE & PIN AUDIT
+- Workspace: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+- Branch: feat/m3-completion-20261207
+- HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7
+- Original frozen C:/dev checkout accessed or mutated: false
+- Subagents spawned: false
+- Git mutations (commit/stage/push/reset/stash/checkout): false
+- Fix task specification: docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_TASK_20261209.txt
+  SHA-256: 00980a4fd8e353d2942f43633a3801627e939cb9b5b5db7b68a0b3b83afa0e77
+- Codex review reference: docs/m3/CODEX_PROGRESS_CONFIRMATION_UI_REVIEW_20261209.txt
+  SHA-256: c3941d47f084d170f19b2ea6c86340afad320e6286118eab8c1acc8dfc3eb27d
+- Fix source pin manifest: docs/m3/PROGRESS_M3_CONFIRMATION_UI_FIX_SOURCE_PINS_20261209.json
+  SHA-256: 254f9ef1f46440a49e94676de543e13deccc4307004d7be2092fb998d32f14a6
+- Pin verification:
+  - Total pinned entries checked pre-edit: 28 (26 read-only + 2 editable); 0 mismatches.
+  - Read-only entries re-hashed post-edit: 26/26 MATCH (0 mismatches).
+  - Historical integrated pins, original delivery report/receipt, Codex review
+    report, and read-only Codex regression test remain 100% immutable.
+  - Both new fix report/receipt files were absent before edits.
+
+2. ALLOWLIST & FILE HASHES (EXACT 4-FILE FIX ALLOWLIST)
+- Edited existing files (2):
+  1. lib/features/progress/presentation/widgets/progress_confirmation_section.dart
+     Before SHA-256: a1708b4699d66c9fe3f4e3c967eed1bb35e82538458e93d3a8865439103e7758
+     After  SHA-256: 43eb07f6fd899626585468a7ffe8647633da395d1550d112ef579817f02dbb47
+  2. test/features/progress/progress_confirmation_section_test.dart
+     Before SHA-256: bca165c3e3fae13896e40cc4d089faf88e751cbf6be6d8d4506116ae960718d8
+     After  SHA-256: f7013150bef7c735187633d2c61e39954eb705ac6f980a143bbdd6d43425673b
+- New output files (2):
+  3. docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_REPORT_20261209.txt
+     (SHA-256 recorded in fix receipt.json outputs_sha256)
+  4. docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_FIX_REPORT_20261209.receipt.json
+     (self-excluded from receipt.json; SHA-256 delivered out-of-band in relay)
+- Other files modified by Antigravity: NONE (0).
+- Read-only Codex regression test (unchanged):
+  test/features/progress/progress_confirmation_section_review_test.dart
+  SHA-256: 8cf3fae668a62302ac80dac89e90b2b66d52d0192cf9eb4b550ddc17e7478d42
+
+3. ROOT CAUSE & MINIMAL UI-ONLY FIX (CUI-F1 / P2)
+- Observed bug (reproduced pre-edit on all 3 Codex regression tests):
+  1. `_applyStateSync` cleared `_ticket` on local form/draft changes but left
+     obsolete `_statusBanner` values (such as a prior applied-save or
+     recovered-success banner) visible over a newly prepared local form.
+  2. Applied completion handlers in `_handleConfirmTicket` and `_handleReconcile`
+     only checked `!_isBusy` and ready/empty phase after `controller.reload()`,
+     allowing a stale applied completion to publish old success over a newer
+     form prepared during reload or interfere with newer state.
+- Minimal UI-only correction in `progress_confirmation_section.dart`:
+  1. Track `_trackedDraftPhase` alongside `_trackedDraft`, plus monotonic
+     presentation epochs: `_userActionEpoch` (incremented on prepare/cancel/
+     confirm/reconcile/warning toggle/reset), `_formIntentEpoch` (incremented on
+     any draft/draftPhase change or snapshot change carrying a non-null draft),
+     `_sessionBoundaryEpoch` (incremented on hard session boundaries locked/
+     unavailable/failed/reset), and `_reloadCycleCount` (incremented on entry to
+     loading).
+  2. In `_applyStateSync`, clear `_statusBanner = null` whenever local draft or
+     draftPhase changes so obsolete prior success/status banners never describe
+     a newly prepared or edited local form.
+  3. Gate applied-success publication in `_handleConfirmTicket` and
+     `_handleReconcile` through `_canPublishAppliedSuccess(...)`, which allows a
+     legitimate completion's single own reload (`_reloadCycleCount <=
+     startReloadCycleCount + 1`) while requiring identical target, untouched
+     `_userActionEpoch`/`_formIntentEpoch`/`_sessionBoundaryEpoch`, idle state
+     (`!_isBusy`), no active ticket (`_ticket == null`), no active local draft
+     (`preview == null && draftPhase == ProgressDraftPhase.none`), and matching
+     owner ready/empty snapshot. Stale completions return early without touching
+     any newer ticket, warning acknowledgements, busy state, or status banner.
+  4. Belt-and-suspenders guard in `_buildEnabledBody`: never display a success
+     banner if `state.preview != null || state.draftPhase != none`.
+  5. No business logic, proof inspection, persistence, pending coordinator,
+     provider, SQL, Page, binding, or gate behavior was changed.
+
+4. PREFLIGHT FAILURE & INTERMEDIATE FAILURES PRESERVED
+1. Preflight (before any edits) — read-only Codex review tests (focused):
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_confirmation_section_review_test.dart
+   Exit code: 1 (complete run: 0 passed, 3 failed, 0 skipped — confirmDuringReload,
+   recoveryDuringReload, confirmThenNewForm all failed at line 165 as described
+   in CODEX_PROGRESS_CONFIRMATION_UI_REVIEW_20261209.txt).
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_preflight_review_fail.log
+   Log SHA-256: 766792f7e6504898441d157aac3fdb9fdc6a096b827315d9f98dbbe7d12e982d
+
+2. Intermediate Run 1 (after adding 3 new CUI-F1 regression tests):
+   - Failure: New test `newer server ticket and warning acknowledgement survive
+     a stale old confirm completion without showing old success` searched for
+     `find.byType(Checkbox)`, whereas `_WarningAckTile` renders an `Icon` +
+     `Semantics(toggled: checked)`.
+   - Focused + review (complete run): 16 passed, 1 failed, 0 skipped, exit 1.
+     Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_focused_plus_review_run1.log
+     Log SHA-256: e5283af9994d124321a6cd3304eb58b0af724744e2d4c0b697fcf0b570b27ebe
+   - Full Progress suite (complete run): 470 passed, 1 failed, 0 skipped, exit 1.
+     Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_progress_suite_run1.log
+     Log SHA-256: 886e99eec92ed583ece257dc216c83ebf4b32a1debfe1d629cac00b9828d06bb
+
+3. Intermediate Run 2 (icon matcher name typo in new test):
+   - Failure: Matched `Icons.check_box` instead of `_WarningAckTile`'s actual
+     `Icons.check_box_rounded`.
+   - Focused + review (complete run): 16 passed, 1 failed, 0 skipped, exit 1.
+     Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_focused_plus_review_run2.log
+     Log SHA-256: 9dc49f4362bfc053b49c872b3569c284109f0fb0d25761e590b51564ac789bfd
+   - Full Progress suite (complete run): 470 passed, 1 failed, 0 skipped, exit 1.
+     Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_progress_suite_run2.log
+     Log SHA-256: 864a2ac930a3e0a5975cdf40210af2600c81694eb8dac1b5b2884496f98376dd
+   - Fix: Updated matcher to `Icons.check_box_rounded` and also tapped the
+     remaining `waist_check` toggle afterward to assert `confirmBtn().onPressed`
+     becomes non-null (proving `weight_check` survived intact).
+
+5. FINAL VALIDATION COMMANDS & RESULTS (ALL COMPLETE RUNS, EXIT CODE 0)
+1. Format check (2 editable Dart files only):
+   Command: dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_confirmation_section.dart test/features/progress/progress_confirmation_section_test.dart
+   Exit code: 0 (complete run)
+   Summary: Formatted 2 files (0 changed) in 0.05 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_format_check_final.log
+   Log SHA-256: cee618670d12af8bf6f1494a346c7a7ccff9e0bf2f5894aeb0973083b3bc8d76
+
+2. Static analysis:
+   Command: flutter --suppress-analytics --no-version-check analyze --no-pub
+   Exit code: 0 (complete run)
+   Summary: No issues found! (ran in 2.5s)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_analyze_final.log
+   Log SHA-256: 834c89baf1f2478a5d47656d0acc2782960789ac1cf9e3eababdeeb5eed15617
+
+3. Focused author tests + read-only Codex review tests together:
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_confirmation_section_test.dart test/features/progress/progress_confirmation_section_review_test.dart
+   Exit code: 0 (complete run, focused)
+   Summary: 00:02 +17: All tests passed! (17 passed = 11 original + 3 new CUI-F1
+   regression tests + 3 unchanged read-only Codex review tests; 0 failed, 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_focused_plus_review_final.log
+   Log SHA-256: 0e6f6cf49e0c1e4d4125a4463fabc5c1baac0bf9d0143adbd9b2e6218e6be681
+
+4. Full Progress suite:
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded --concurrency=1 test/features/progress
+   Exit code: 0 (complete run, full Progress suite)
+   Summary: 00:57 +471: All tests passed! (471 passed = 454 pre-existing + 14
+   author confirmation tests + 3 read-only Codex review tests; 0 failed, 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_progress_suite_final.log
+   Log SHA-256: 3bc7b4527ce3055fb46be3d8657942d0e8e08caf4c1528e607bcb1e6fef047ef
+
+5. Git diff check:
+   Command: git -C "C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura" diff --check
+   Exit code: 0 (complete run)
+   Summary: Clean diff check (0 errors; only pre-existing LF->CRLF warnings on untouched docs).
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\cui_f1_git_diff_check_final.log
+   Log SHA-256: f7f3d940a3d05a727b005022b84df66a418f15ae39dc34a942b165bbd7578599
+
+6. EXPLICIT LIMITATIONS & NON-CLAIMS
+- Standalone widget fix only; ProgressConfirmationSection remains unmounted from
+  ProgressPage, routes, and app shell. Codex reviews and owns mounting afterward.
+- Production write gate remains closed (progressWritesEnabled == false),
+  state.canCommit remains false, and media gateway remains null/unwired.
+- Tests use synthetic gateways/stores, deterministic Completers, loopback-only
+  ProgressDraftSubmission.forTesting hook, and a temporary host SQLite file (in
+  original recovery test); no Auth, DEV/live DB, Storage, SQL apply, key entry,
+  fixture/object write, or Android device/emulator execution was performed.
+- No claim of Android runtime, live persistence/RLS/TTL/delete, visual-fidelity,
+  or M3 / AC-P/S acceptance from these offline tests.

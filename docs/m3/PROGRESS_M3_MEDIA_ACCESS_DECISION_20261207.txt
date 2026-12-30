@@ -1,0 +1,50 @@
+NOURA M3 — PRIVATE MEDIA ACCESS DECISION — 2026-12-07
+OWNER_APPROVED_ACCESS_STRATEGY / OFFLINE_BUILD_ONLY / NOT_DEPLOYED.
+
+Owner selected: "Chốt gateway xác thực theo đề xuất" in response to the explicit
+choice:check session/account on every read, capability at most60seconds,
+no-store, no direct Storage URL. The question explicitly limited authorization
+to design/offline build, not Storage creation/upload or new Auth.
+
+This supersedes only the P-ACCESS unresolved choice in the06/12 draft.
+Q5-M3-A/B remain approved. This is not blanket owner approval of every P-PHOTO,
+quota/normalization/retention/deletion/export threshold or deployment detail.
+Those remain implementation proposals unless separately agreed and verified.
+
+Required properties of the chosen design
+- Server authenticates signature/expiry and live session/profile/owner/ready/
+  version on EVERY read. JWT parsing in Flutter is never backend authorization.
+- Any opaque media capability expires within60seconds and remains bound to the
+  requesting session/owner/photo/version; capability alone does not bypass Auth.
+- App receives authorized bytes through gateway only; no public/native signed
+  Storage URL, raw object path, secret/server key or reusable bearer URL in UI.
+- Response no-store; no durable app image cache. RAM frame/decoded-image cache
+  must be invalidated on account/session/snapshot replacement, expiry and dispose.
+- Future server implementation validates and normalizes bytes independently of
+  client MIME, extension or marker checks. Client framing tests are not proof of
+  decoded dimensions, normalization, EXIF removal or authorization.
+- Delete_pending must deny new reads; bytes-deleted state needs Storage outcome
+  proof. No promise to revoke already downloaded/screenshot images or all VM copies.
+
+Fresh documentation review, without project/DEV access
+07/12 public Supabase changelog:Storage versioning is public alpha; do not enable
+it implicitly. Kotlin/Swift breaking SDK items do not change this Flutter slice.
+https://supabase.com/changelog.md
+Storage signed access is checked at signing; direct/authenticated CDN behavior
+does not substitute for the selected per-request live-session gateway.
+https://supabase.com/docs/guides/storage/security/access-control
+Cache lifetime and signed-token expiry differ; deletion propagation and browser
+cache need explicit tests. Server-side live-session checks remain necessary.
+https://supabase.com/docs/guides/storage/cdn/smart-cdn
+User-facing function must verify user Auth, then explicit ownership/authorization.
+Privileged storage access must never become an unfiltered service-role endpoint.
+No SDK/package/config/deployment changes made by reading these docs.
+https://supabase.com/docs/guides/functions/auth
+
+Current implementation boundary
+progress_private_media_controller.dart defines a read-only typed gateway port
+and ephemeral scoped-pair controller. Default transport is absent; no network,
+Auth, Storage, file IO, upload/delete or mutation operation is implemented there.
+The UI task consumes this port with synthetic test fixtures only. Real gateway,
+server grant validation, normalization, Storage policies and real denial/expiry/
+deletion tests are still missing. M3/AC-P3/AC-S remain PARTIAL/NOT_ACCEPTED.

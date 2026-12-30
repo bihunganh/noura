@@ -1,0 +1,64 @@
+NOURA M3 — AUTHOR REVIEW, PHOTO DELETE SDK / DURABLE PENDING, 10/12/2026
+Review is by implementation author Codex; NOT independent/non-author review.
+No subagents or automatic Antigravity messages. Existing UI outputs untouched.
+
+Boundaries verified
+Latest UI integration and erasure receipts verified before work: output/evidence
+hashes match. Workspace feat/m3-completion-20261207 @ baa327057527ba9c3648e0a270e02e3f05b132f7,
+index empty, pre-existing dirty work retained.1284 old inputs protected; all source
+changes in this slice are NEW files. No historical repin/receipt/claim rewrite,
+Git reset/stash/stage/commit/push or original checkout modification.
+No DEV/Auth/hosted SQL/Storage/device/ADB/key entry, TTL/clock or token changes.
+
+Code review findings addressed
+1. Worker lookup has no live user-session check (by design, worker may finish
+   after logout). It MUST NOT be exposed directly as client status. Added a NEW
+   narrow actor-checked SQL wrapper; no old function/SQL grant changes. Public
+   HTTP routes never invoke private physical worker methods. True completion
+   requires consistent journal proof/absence stamp, not photo.state alone.
+2. Tombstone acknowledgement is not deletion. Typed outcomes separately bind
+   pending expected+1/false proof and deleted expected+2/true proof; exact original
+   account/photo/command/version and per-request nonce are mandatory. Null status
+   is unknown; no retire/clear/rekey/recreate/resend fallback.
+3. Crash-before-network and lost responses require commit-before-dispatch and
+   file-backed per-account pending. Separate5field SQLite schema/FULL sync and
+   INSERT-first admission; full CAS retirement, transaction scope rechecks, no
+   images/token/session/URL capability persisted. No change to other databases.
+4. Runtime owns only its flow, cancellation and journal. Close invalidates then
+   cancels/settles before DB close; caller SDK/source remain usable. Constructors
+   stay inert, production gate closes before file/credential/HTTP work.
+5. Rebinding same owner can replace old UI operation ownership, but old finally
+   cannot unlock the replacement. Late positive response never retires on stale
+   scope. Cross-owner pending isolation and body cancellation verified.
+
+Focused verification completed
+50new Dart tests PASS:17 journal/flow,30 gateway/transport,3 runtime (including
+real Dart HTTP -> Node candidate facade -> SQLite close/reopen and recovery).
+Interop sends one request, then status only; synthetic physical completion is
+explicit test metadata, NOT real object absence.26new Node facade tests PASS.
+Local PostgreSQL17:53 checks PASS,39 existing erasure regressions reused unchanged
+plus14 client lookup checks (owner/session/profile/expiry/CAS/null/default gate/
+ACL/read-only status and expiry AFTER actual owner-lock wait). Cluster stopped.
+Combined Node media/photo suite246PASS. Final full Flutter/format/analyze/Web
+commands, counts, source identity and evidence appear in matching REPORT/RESULTS.
+Do not infer final checks from focused counts or splice independent runs.
+
+Intermediate failures retained, not disguised
+First focused Dart run46PASS/2FAIL. One test attached its expected-error matcher
+after stream close, causing an unhandled expected exception; matcher attached
+before delivery. Loopback fixture's blanket DNS denial also blocked Node's
+listen('127.0.0.1'); fixed only test fixture to resolve that literal locally,
+while all outbound connects/other DNS/global fetch remain denied. Cleanup no
+longer masks primary failure if fixture already exited. Second run48PASS.
+Added2 owned-runtime cases, final focused50PASS. Analyzer found8 brace-style
+infos in new tests; added braces, final analyze clean before full source freeze.
+Zero production behavior changes needed for these test/fixture/lint corrections.
+
+Disposition / remaining risks
+Author-reviewed OFFLINE candidate. Does not prove hosted Auth/RLS/Storage,
+physical erasure, provider-contract authority, native app/journal durability,
+SLA24h or M3/AC-P/S acceptance. Status facade and new SQL delta are not deployed;
+runtime not mounted, no deletion UI action. Physical worker/host/rate enforcement
+and real provider authority still mandatory. Crash-before-request/NULL-status
+has no automatic escape: pending requires a reviewed explicit disposition.
+M3 remains PARTIAL, target10/12 HIGH RISK. No need to ask for keys in this slice.

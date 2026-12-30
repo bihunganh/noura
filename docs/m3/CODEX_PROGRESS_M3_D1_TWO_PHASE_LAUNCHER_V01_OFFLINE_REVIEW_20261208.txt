@@ -1,0 +1,80 @@
+NOURA M3 — SEPARATE TWO-PHASE LAUNCHER v01 — OFFLINE REVIEW — 08/12/2026
+VERDICT: OFFLINE_WINDOWS_INTEGRATION_REVIEWED / LIVE_ACTIVATION_NOT_IMPLEMENTED.
+Codex bounded source/self-review, not an independent agent review.
+Implementation feat/m3-completion-20261207, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+
+CHANGES / CONCRETE FLOW
+New launcher/worker integrate the frozen header checker and RAM model with actual
+Windows spawn/AF_PIPE and exclusive fsynced SYNTHETIC metadata artifacts. Random
+input/controller/channel capabilities cross spawn in RAM, not provider key payloads.
+Fixed fixture values are public constants; key-bearing transport objects stay in
+child. No user key reader/getpass/env/argv/clipboard/file input or live CLI exists.
+Default/--check reads sources only. No D1v04 operational code monkey-patching.
+
+Input-only fixture scope is created before child starts. No execution permit,
+claim, PRE or backend read during input wait. Scope expiry stays absolute across
+spawn, status and BIND. Child header-checks fake keys; READY proves serializability
+only. Authenticated pipe, kernel client/server PID, HMAC and exact binding/nonce/
+sequence validate READY. Only then parent writes separate SYNTHETIC permit/claim.
+Child checks actual file hashes/schema/context/window against controller-sealed
+BIND. Input status seal or opaque hashes cannot replace execution files/admission.
+
+Signed SYNTHETIC IPC precondition proof precedes same-process handoff. It is NOT
+D1namespace/config/catalog/source-audit/RLS/deployment evidence. Source/package,
+input/claim/permit/PRE hashes and freshness checked before and after transport.
+Only3GET PRE slots, simulated or explicit numeric127.0.0.1/::1 loopback. No hosted
+target, Auth, SQL, bucket-create/object, redirect or retry path. Provider fixture
+keys are not in control payloads, metadata records/logs/env/argv.
+
+Response HMAC binds request SHA (sequence+new nonce), workerPID, slot, full binding
+and execution/PRE hashes. Parent validates exact context and frozen diagnostic/
+provenance before writing synthetic outcome. Late/expired/tampered replies fail.
+Claim-bound FINISH consumes once and exits child normally. EOF/cancel/failure,
+input/permit expiry or parent death terminate only the owned key-holding worker.
+No external PID kill. Python reference clearing is not immutable RAM wipe proof.
+
+TIME / APPROVAL BOUNDARY
+Existing backend PREmax5min/owner executable permitmax30min unchanged. Proposed
+input-onlymax60min/READYmax30sec remain NOT LIVE APPROVED. Execution expiry <=
+input absolute expiry AND issued+30min. Concrete Windows test waited31min using
+injected offset BEFORE fake-key collection; fresh READY/permit/PRE then succeeded
+with less than29min execution remaining. No OS clock/TTL adjustment or real prompt.
+
+VALIDATION / REVIEW FINDINGS CLOSED
+40newPython PASS:28protocol/artifact/guard +12actual Windows/controller cases.
+71frozen regressions PASS:42input/header and29diagnostic. Total111Python PASS.
+First launcher suite9PASS/1FAIL: synthetic STORAGE_CONFIG_PRE accidentally reused
+REST default payload. Explicit per-slot fixture payloads fix this; unit and actual
+process tests now cover all3PRE slots. Original failing log remains preserved.
+Review hardening: reused nonce denied even with next sequence, max256commands;
+post-receive validation failure closes controller/child; exact package/source and
+predecessor map binding; bounded startup accept; claim-bound FINISH; held parent
+handle uses signaled state, so exit259 is dead instead of STILL_ACTIVE.
+
+Actual local Windows tests: authenticated pipe/kernel PID, full flow/FINISH/exit,
+parent crash93and259, idle input expiry and bound-permit expiry without client
+polling. Numeric-loopback404 was1GET/no create; repeat slot sent no extra GET.
+HTTP403 returned safe typed outcome then child stopped. Unit adversarial tests
+cover missing/tampered files, stale/future PRE/READY, wrong-context seal/PID/claim,
+input seal isolation, key-in-IPC denial, arbitrary endpoint/mutation rejection,
+privacy and late-response discard. Public CLI denies key/live/worker/begin flags.
+Dart format290files/0changed, analyze --no-pub0issues;
+full Flutter tests1405PASS/25SKIP, WebbuildPASS. Existing CupertinoIcons font
+warning remains. No dependency/Android tooling changes. No SQL changes/execution,
+so no extra disposablePG run for this local-only integration. No native/visual or
+actual providerTLS/RLS/storage-deployment acceptance inferred from these checks.
+Commands/logs: C:/Users/naru miner/AppData/Local/NouraAI/validation/20261208-m3-two-phase-launcher-v01.
+
+PRESERVATION / REMAINING
+761historical source/doc hashes, exact46D1v04runtime files and owner permit match;
+predecessor checks also preserve earlier claims/receipts/pins. Branches/HEAD and
+empty indexes retained; original checkout unchanged. No stage/commit/push/repin.
+No unresolved P1/P2 found within this offline fixture integration review.
+This is not a runnable live D1 launcher: real hidden terminal/input-only owner
+scope and actual D1broker/20slot PRE/POST recorder remain a separate versioned
+adapter/manifest integration before any live approval. Synthetic proof cannot
+satisfy those business/authorization gates. No real input collection authorized.
+D1v04 stays consumed/stopped, original REQUEST failure cause UNKNOWN; no rerun.
+M3 PARTIAL; target10/12 highrisk, app15/12 and Review/voice priorities unchanged.
+Flutter writefalse/readfalse/config null/media gatewaynull. Task DEV/Auth/SQL/
+DEVfixture/Storage/native/realkeyprompt0. No actual live permit/claim created.

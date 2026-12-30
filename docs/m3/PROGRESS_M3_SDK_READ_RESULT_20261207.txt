@@ -1,0 +1,55 @@
+NOURA M3 — SDK READ SR stopped / sanitized result + admin postflight — 07/12/2026
+STATUS: STOPPED_NOT_PASS_SDK_READ_ADMIN_POSTFLIGHT_EXACT34_UNCHANGED.
+No automatic rerun. M3 PARTIAL; no new overall SDK/native acceptance.
+
+Owner explicitly approved SR18 (6Auth/12read-lookup) using A/B M2, confirmed M2idle
+and accepted re-login risk. Scope original bytes/hash retained. Separate START
+record pins authorization; wrapper activated once, source245+START=246pins MATCH.
+Repo feat/ai-workflow-v2 / baa327057527ba9c3648e0a270e02e3f05b132f7.
+
+Run 30725eab-cf53-4774-ba5e-ad0cd7cb3afb
+Started 2026-12-07T11:33:33.091502+07:00
+Finished 2026-12-07T11:33:39.272474+07:00; launcher exit1.
+Actual7requests: SRQ01-04 A/B password/getUser HTTP200, all UID bindings verified;
+SRQ05 A context HTTP200 but binding NONE; SRQ17/18 own local logout204 verified.
+The context response did not finish SDK/runner validation. SRQ06–16 not dispatched.
+No snapshot/lookup/preview/execute/Storage/pending DB operation was performed.
+Raw diagnostic stage SRQ05/reason STOPPED_REDACTED. Raw child output discarded;
+raw response body/exception/condition unavailable. Cannot retrospectively identify
+which envelope/calendar/lease/runner check rejected it. HTTP200 alone is not PASS.
+Correct A/B UID/password/getUser succeeded; do not infer wrong email/password.
+A context HTTP response arrived; no evidence classifies this as transport loss.
+Both local logout requests accepted204, not JWT revocation or old-session cleanup.
+
+Fresh admin metadata postflight 2026-12-07T11:34:53.290227+07:00 validates healthy
+noura-dev, expected schema/ACL/migrations/PG17.11/eligible A/B and exact34 namespace.
+Preflight 2026-12-07T11:31:39.433011+07:00 was <=5min before actual child start.
+Pre/post stable namespace exactly unchanged: A26/B8;2UTCpreferencesv1,2Aphase
+v2tombstones,Ametricv5/Bmetricv2tombstones current values null,15previews/13receipts,
+photos0/Storage buckets0. All retained historical receipts/previews kept as approved.
+No old ambiguous key retirement, no new key/fixture/Storage, no hard cleanup.
+No server auth.sessions/proof/private unrelated row queries.
+
+One additional admin SELECT clock_timestamp() probe after completion: observed
+server-vs-client offset interval [-0.294026,+1.175881]seconds includes0. It does
+not establish skew, nor the original rejection cause. No host clock/Auth/JWT/TTL
+setting changed; no Auth/RPC retry or privileged impersonation.
+
+Case assessment: SR01PASS, SR02FAIL(incomplete HTTP200 SDK verification), SR03–08
+NOT_RUN. Raw map keeps SR02NOT_RUN; new ledger explicitly distinguishes assessment
+from unchanged raw flags. Historical25PASS/3NOT_RUN ledger and W16FAIL untouched.
+Strict all18/all8 success verifier rejects this result; not weakened; finalized.json
+not created. Consumed wrapper flags/claim/result/started/launcher kept byte-identical;
+run directory existence prevents relaunch. New retry/start is NOT authorized.
+
+Evidence outside Git:
+ C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-sdk-read-live/30725eab-cf53-4774-ba5e-ad0cd7cb3afb
+ C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-read-start-1796617896936
+ C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-sdk-read-postflight-1796618091182
+WrapperSHA256 18942af9d94fbce7a72bfced0901858302731e35b2c2f19e80ae541959fe9034
+Raw resultSHA256 0057bdb8fd2d311a73e9b365ecaf3db57c05bb8d8c68d1fc0b9405d7e27a2445
+PreflightSHA256 454da35653fee74fd9490e21baa9162f55ffe56214ff753ff5311ae1d25fde85
+PostflightSHA256 aef77a9079a3d786eea946d659e28ee7f1770a0446f44a6260512fa77fbafb4b
+Source246pins/claim/PID/launcher/trace/order/hash/postflight/JSON/diff review only,
+no fresh native or Flutter writer evidence. New SDK cause diagnostics should be
+prepared offline before any proposed retry; preserve this run and stop conditions.

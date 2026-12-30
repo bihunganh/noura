@@ -1,0 +1,61 @@
+{
+  "kind": "M4_INDEPENDENT_V00_FIXTURE_AUDIT",
+  "method": "Python Decimal/calendar arithmetic; no Flutter calculator imported",
+  "limits": "v00 synthetic single PR group only; late callback behavior verified by Dart tests, not this arithmetic audit",
+  "results": [
+    {
+      "case": "R01",
+      "expected_numeric_fields": "PASS",
+      "status_expected": {
+        "nutrition": "ready",
+        "workout": "ready",
+        "progress": "ready"
+      }
+    },
+    {
+      "case": "R02",
+      "expected_numeric_fields": "PASS",
+      "status_expected": {
+        "nutrition": "empty",
+        "workout": "ready",
+        "progress": "ready"
+      }
+    },
+    {
+      "case": "R03",
+      "expected_numeric_fields": "PASS",
+      "status_expected": {
+        "nutrition": "ready",
+        "workout": "empty",
+        "progress": "ready"
+      }
+    },
+    {
+      "case": "R04",
+      "expected_numeric_fields": "PASS",
+      "status_expected": {
+        "nutrition": "ready",
+        "workout": "ready",
+        "progress": "ready"
+      }
+    },
+    {
+      "case": "R05",
+      "expected_numeric_fields": "PASS",
+      "status_expected": {
+        "nutrition": "ready",
+        "workout": "ready",
+        "progress": "ready"
+      }
+    },
+    {
+      "case": "R06",
+      "expected_numeric_fields": "PASS",
+      "status_expected": {
+        "nutrition": "empty",
+        "workout": "empty",
+        "progress": "empty"
+      }
+    }
+  ]
+}

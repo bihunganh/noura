@@ -1,0 +1,20 @@
+NOURA M2 — OWNER ACCEPTANCE — 06/12/2026
+Status: ACCEPTED_BOUNDED_ANDROID_DEV.
+Owner explicitly confirmed: “ok chốt nghiệm thu M2 trong phạm vi Android DEV đã
+nêu, cập nhật dashboard và tiếp tục bước tiếp theo đi”.
+Exact accepted scope/coverage and historical4003 exception are preserved in
+WORKOUT_M2_OWNER_ACCEPTANCE_20261206.json, copied from reviewed acceptance ledger.
+APK d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142,
+.workoutdev4008/Pixel_7 hostGPU/noura-dev/dev4/approvedA,B. No production/Web/
+normal4003 Workout write activation. Not whole-thesis acceptance.
+Non-author same-system review PASS; no external-human review claim. G2 forward
+recovered baseline accepted under delegation; historical private-byte parity
+still unproved and incident preserved. Old ready/partial reports remain history.
+
+M3 decisions explicitly confirmed before handoff:
+1. No overlapping goal phases per account, INCLUDING both end dates.
+2. One metrics record per account/day; optional weight and/or waist, at least
+   one value; later edits update that daily record (not a duplicate reading).
+No inference that remaining M3 date/unit/warning/photo/storage rules are approved.
+Owner then stopped M3 work here and authorized commit/push plus a full handoff.
+No M3 code/schema/backend change has been made in this chat.

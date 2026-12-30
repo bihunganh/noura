@@ -1,0 +1,97 @@
+NOURA M3 — R0 BASIC RUNNER PREPARATION — 06/12/2026
+STATUS: SCOPE_CONFIRMED / RUNNER_OFFLINE_TESTED / REAL_R0_NOT_RUN / M3_PARTIAL.
+
+Owner confirmed seven-case scope, existing M2 A/B, and possible need to log back
+into M2. Current request: prepare runner, keep gate closed, no fixtures/Storage.
+No new permission question for that account/session scope. Original pre-approval
+account manifest remains frozen; runner manifest records current confirmation.
+Future live start is explicit; this slice does not login, call Auth/PostgREST on
+DEV, query real account/session inventory, apply DB or operate any device.
+
+Implemented new files
+- tools/progress_runtime/r0_runner.py:
+  Offline default --check with Git/source/hash/scope validation; --pack-metadata
+  parses raw MCP JSON as data only; --finalize requires fresh admin postflight.
+  Explicit --live requires exact run ID, M2 idle, fresh metadata and interactive
+  hidden input. Client-safe publishable or legacy anon key, no service role.
+  No credential discovery/files/args/chat; isolated child env excludes M2 optins/
+  proxy/admin keys. Discard raw child stdout/stderr; never print SDK exceptions.
+  One-shot exclusive parent claim before fork, no retry after ambiguity. Handles
+  timeout/Ctrl+C only for newly spawned exact PID/tree; keeps claim and does not
+  assume Auth cleanup succeeded. Mocked launcher tests launch no actual process.
+- test/runtime/support/progress_r0_runner.dart:
+  Existing Dart SDKv2 auth/getUser and production Progress read/context/lookup.
+  HttpOverrides denies wrong origin/path/method, write/refresh/admin/Storage;
+  redirects forced off, DIRECT proxy, normal TLS, fail closed on unsupported IO.
+  Attempts counted before sockets, max6Auth+33PostgREST; fixed per-operation caps.
+  New JWT owner/session claims local hint only; getUser+Progress server guards
+  provide actual authority in a future live run. No old M2 token/refresh reuse.
+  A failure stops before B; unexpected owner never receives generic logout.
+  Only local cleanup for new verified current run session. HTTP200/204 is
+  accepted request, NOT revoke-policy proof; errors remain NOT_CONFIRMED.
+  Positive reads expect original null0/empty baseline, no timezone fallback.
+  Negative deny500/network/redirect never counts as expected denial.
+  R10 cannot self-pass from empty snapshots. Driver returns NOT_RUN for R10
+  until independently supplied fresh after-run metadata validates.
+- test/runtime/progress_r0_live_test.dart:
+  Default SKIP, requires explicit live env and launcher/preflight/claim checks.
+  Separate exclusive started.json stops duplicate entry launches using one claim.
+  Immutable result.json; no old evidence overwrite. No live call during imports.
+- tools/progress_runtime/r0_metadata.READONLY.sql:
+  Two approved owner eligibility booleans/counts, Storage count, schema/function/
+  ACL/RLS and migration metadata. No body/email/nickname or auth.sessions data.
+  Admin metadata is separate from real user-JWT/PostgREST evidence.
+- tools/progress_runtime/test_r0_runner.py and
+  test/features/progress/progress_r0_runner_test.dart: offline regression cases.
+- tools/progress_runtime/validate_r0_metadata_local.py:
+  Own loopback PG17.12 synthetic users/profiles and metadata SQL syntax/shape.
+- tools/progress_runtime/README.md: exact check/pack/live/finalize workflow.
+- docs/m3/PROGRESS_M3_R0_RUNNER_MANIFEST_20261206.json:
+  Frozen scope/run and26source pins, expected7metadata sections +16migrations.
+  Scope confirmed, live runtime NOT_RUN. No credentials in manifest.
+
+Validation
+12offline Dart HTTP/marker tests PASS:
+full39request flow, R10 withheld, A-failure/no-B/no retry, mismatched owner,
+500not-deny, private-table unexpected success, redirect blocking, unexpected
+context fail-closed, cleanup503/no global fallback, wrong scope/host/route/budget,
+duplicate Dart entry claim. All network addresses in these tests are loopback.
+20Python tests PASS:
+scope/source pins, metadata shape/freshness/drift, project/account/row bounds,
+untrusted MCP wrapper parsing, finalize only genuine LIVE-labeled result plus
+matching39operation trace and postflight, no synthetic upgrade, extra secret
+fields rejected, child-env redaction, one-shot claim, check-only/no prompt,
+hidden-input preconditions, mocked launcher/cancel-PID and no raw CLI secret echo.
+Six local PG metadata checks PASS, own cluster stopped and retained. SQL returns
+exact7schema sections, two synthetic eligible owners,12zero owner/table counts,
+synthetic migration list,0buckets/created Auth sessions. No remote PG/Auth proof.
+Final full Flutter/format/analyze/Web/oracle/diff results and log SHA in receipt.
+Three live runtime tests now skip by default (two M2 + new R0). Retained17M2
+SQL-wire cases use historical fixture, not fresh M2 DB execution.
+Normal Web build retains existing CupertinoIcons warning; no asset/dependency edit.
+
+Intermediate issues retained
+First offline test wrongly classified GET /previews as a mutation because of a
+substring assertion. Corrected assertion to RPC preview/execute paths; production
+route guard unchanged. Initial live-entry analyzer found invalid FileMode API;
+used actual File.create(exclusive:true) then write-only handle. Brace/unused
+import diagnostics fixed. No tests deleted, no safety rule weakened.
+
+Evidence boundary and remaining work
+No real sign-in/refresh/logout/JWT/REST/Management DB request in this preparation.
+No new fixture/preference/profile/photo/receipt, Storage or Auth-setting change.
+Both Flutter and ordinary SDK mutation gates unchanged; all app/lib/M2/tests/
+SQL/prior receipts preserved apart from four progress documentation updates.
+No APK/device, original repo, dependency install/upgrade, agent or commit/push.
+Original28runtime cases all NOT_RUN. R07-R09 deferred; W1 not authorized.
+Future R0 needs fresh metadata (<5min), M2 idle and local credentials; failures
+keep claim/trace, do not rekey/reset/retry. Scope/account consent already given.
+Operator-supplied metadata/file hashes provide integrity, not a server signature;
+source-bound TLS/Auth observations and actual MCP records remain required.
+Empty A/B data does not prove isolation with distinct nonempty records.
+No R0/M3/AC-P/S/native acceptance from offline results. No non-author review claim.
+
+Modified existing docs only: STATUS.md,DECISIONS.md,PLAN.md,AI_PROJECT_BOARD.json.
+Validation root:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261206-m3-r0-runner
+Final source/hash/check receipt: PROGRESS_M3_R0_RUNNER_20261206.receipt.json.

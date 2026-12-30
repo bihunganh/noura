@@ -1,0 +1,36 @@
+ANTIGRAVITY — M3 FREE PHOTO COPY ONLY — 10/12/2026
+Read docs/m3/PROGRESS_M3_SUPABASE_FREE_CORE_20261210.txt and current DECISIONS/AC-P3.
+Owner chốt Supabase Free; policy/recovery đã được kiểm offline. Không phát URL ký.
+Task qua owner chuyển thủ công, chưa có agent/UI automation. Keep branch/HEAD,
+dirty work, old pins/receipts, P2/DUI-F1 intact. Không git stage/commit/reset/stash.
+
+ALLOWLIST: exactly four Dart files below plus a NEW report
+ docs/m3/ANTIGRAVITY_PROGRESS_FREE_PHOTO_COPY_REPORT_20261210.txt.
+No SDK/domain/controller/provider/theme/dependency/SQL changes; no credentials,
+DEV/Auth/Storage/gate/buildAPK/install/device/Linux/host. If hashes differ, stop
+and report current delta; do not restore from old snapshot or repin history.
+
+Change only user-facing descriptions, no layout/state/recovery rewrites:
+1. Entry preview: Android prepares this exact JPEG before preview; JPEG≤5MiB,
+   max3slots/day; no server normalization guarantee against modified clients.
+   Do not promise original/EXIF secure erase or raw-source deletion.
+2. Deletion confirm/pending/status: remove old “xóa hoàn toàn”. Explain removal
+   from app/private viewer and withdrawal of access, verified absence of app
+   storage entry. No promise about backups/provider bytes/downloaded copies/
+   screenshots. Pending is not success and holds slot; never prompt new upload
+   as workaround or auto retry/delete. Controller message is read-only here;
+   flag its remaining wording for Codex follow-up, don't modify controller.
+3. Keep confirm/cancel/check/reconcile controls, keys, busy/session ownership,
+   local image quarantine, semantics/48px,320/390/1.8 scaling unchanged.
+
+Use existing widget tests; adjust only expectations for copy that changed.
+No tests mirroring implementation/no new screenshot-fidelity claim. Run format
+only allowlist, flutter analyze --no-pub, focused two section widget tests.
+Record exact results/failures/skips and output SHA256 in NEW report. No old
+receipt/pin rewrites; no need for new audit framework or live run package.
+
+INPUT SHA256 (new task bindings, old historical pins untouched):
+2865e38f6ab2546c271754fa970ab1468c272edf7aff2c8c0171dfd506a8a7dc  lib/features/progress/presentation/widgets/progress_photo_entry_section.dart
+804ad0f0c1a1cbd07f8c29417cae2da609b979537173b9d0dd349e9b3467782c  lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart
+77d9a07dc02bd186391e6fc0f80d8ad49473d97b9291b68ac947a8474e18db06  test/features/progress/progress_photo_entry_section_test.dart
+6ce0e7e79a35d2a70eea2c14fb6a57f5a2a4c4e9bb6e98e518477807682b5fdd  test/features/progress/progress_photo_deletion_section_test.dart

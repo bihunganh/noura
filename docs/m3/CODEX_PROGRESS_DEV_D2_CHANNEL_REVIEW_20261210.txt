@@ -1,0 +1,77 @@
+NOURA — D2 CHANNEL — OFFLINE AUTHOR REVIEW — 10/12/2026
+Bounded scope: input/claim/recorder binding. Not deployment or Android acceptance.
+Codex authored and reviewed this change; no independent reviewer/subagent.
+Final executed counts and verdict are in CHANNEL_RESULTS/REPORT/receipt.
+
+What is concretely connected
+The new PrivateWorker supplies the real admission and record_intent callbacks
+to the existing D2 HTTPS seam. No permissive callback defaults or old Wire
+monkeypatch. Journal binds a fresh external owner grant to the frozen D2
+manifest and new source packet, consumes an exclusive run/input claim, reserves
+exact DTOs for 14 slots, and signs/fsyncs metadata before provider dispatch.
+Trusted operator dispatches MCP; worker owns only the seven fixed HTTPS slots.
+No MCP client, console launcher, grant issuer, retry framework or key store.
+
+Hidden input reuses private_keys unchanged: TTY required, GetPassWarning becomes
+failure, no trimming/repair, admission around every read. No provider key moves
+through IPC, argv, environment, file, log, hash or Flutter. No claim/key/input
+is created by import or --check. Synthetic mode accepts only fixed fixture
+strings. Fixed TLS rejects test clocks/factories/root substitution and uses
+the existing exact route/TLS/header observer. Provider input is RAM-only;
+Python reference clearing is not a guarantee of cryptographic memory erasure.
+
+Reviewed boundaries and corrections before final freeze
+1. An input attempt must be durable before its first read. Added INPUT_STARTED
+   and a separate exclusive input-ID registry. Restarting the same claim, or
+   changing run ID while reusing input ID, cannot collect again.
+2. Concurrent journals originally both obtained the same slot because append
+   recalculated the event head. The regression test failed. Added expected-head
+   CAS plus exclusive event file creation, including intent/dispatch/outcome.
+   Reopen checks event sequence/hash/HMAC and duplicate slot use. Fsync failure
+   leaves bytes and the consumed claim; it never means the slot became free.
+3. Bind requires fresh READY and this claim's PROJECT_PRE. Mutation requires
+   all six verified preconditions within 300s; server observation age is also
+   checked. Cancel/expiry after reservation is checked again before HTTPS
+   connect. The input hold never extends for postflight. Test fixture timestamps
+   were aligned with its fake clock; no OS clock or backend TTL was changed.
+4. Reply must bind the exact request hash, claim and kernel-observed worker PID;
+   an old valid ACK for another request/worker is not accepted. Request nonces,
+   control HMAC, bounded JSON frames and actual named-pipe peer PID are checked.
+5. Worker records filtered outcome before ACK. Lost/unknown apply outcome stops
+   bucket creation; only unspent POST reads remain. If PROJECT_PRE fails before
+   BIND, already approved POST reads can still use READY keys under a durable
+   STOP and the original hold; no normal or mutation request is admitted.
+6. Dedicated child may read via daemon thread while server monitors parent and
+   local clocks. The server cannot hold a blocked input child alive after CLOSE.
+   ParentHandle binds the actual parent process instance. Source verification
+   occurs at command/dispatch boundaries; idle watchdog does not repeatedly
+   traverse the entire source lineage. No authority/time/result is cached.
+
+Intermediate implementation/test errors remain in evidence
+An initial synthetic control seal had the wrong length; strict 32-byte check
+was preserved and fixture corrected. The old read-only audit hook rejected an
+O_RDWR open of Windows NUL by subprocess stderr; only the new caller switched
+to PIPE, without relaxing the audit hook. Windows short Temp paths required
+canonicalization. These and the failing race/fake-clock tests are retained,
+not relabeled PASS. A 32-test run passed before the final added hardening.
+
+Acceptance boundary
+Recorded MCP success is CALL_COMPLETED_NOT_ACCEPTED. Postflight catalog/history/
+ACL/namespace comparison is still a trusted operator obligation under the same
+14-slot runbook; recorder retains selected hashes/counters and leaves it
+UNVERIFIED rather than manufacturing a deployment PASS. It cannot recover a
+discarded raw body or reconstruct a lost provider result. Broken channel or
+lost key may leave postflight incomplete; do not reopen input or retry the run.
+
+No owner start grant, input collection permission or execution approval ships
+with this packet. Actual console/window bootstrap is not launched or validated
+here. The console host must be a dedicated child that exits after the server
+returns, preserve raw-output policy, supply the existing RAM/DPAPI control
+capability mechanism, and dispatch exact MCP DTOs only while fresh. That host
+admission remains a required check before any future real input. No automatic
+MCP dispatch or complete live orchestration is claimed by these unit tests.
+
+Composed SQL guard/audit not DB-tested in this slice; executor/MCP rights not
+pre-proven, no real TLS/provider call or terminal UX with real input. Actual
+host/worker/provider authority/target OS codec and APK QA remain. Historical
+pins/receipts/claims unchanged, gates closed; M3 PARTIAL. See final receipt.

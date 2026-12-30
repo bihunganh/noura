@@ -1,0 +1,141 @@
+{
+  "recorded_at": "2026-12-04T12:33:07.743810+00:00",
+  "status": "DRAFT_READY_FOR_OWNER_D1_REVIEW_NOT_APPLIED",
+  "workspace": "C:\\dev\\noura-m2-workout-20261202-151651-verified",
+  "head": "cd3d1d0a98e88d2257e62b73ef036f1a9605cb90",
+  "branch": "feat/ai-workflow-v2",
+  "target_project": "wuhxwgbhioooibquvbrt",
+  "m2_status": "PARTIAL",
+  "owner_approval": false,
+  "production_write_enabled": false,
+  "remote_operations_this_turn": [
+    "list projects metadata",
+    "SELECT catalog preflight",
+    "SELECT migration version/name"
+  ],
+  "remote_mutations": false,
+  "preflight_observed_at": "2026-12-04T12:24:58.908697+00:00",
+  "source_and_historical_reviews_unchanged": true,
+  "original_manifest_entries_verified": 398,
+  "git_head_branch_semantic_index_unchanged_both_repos": true,
+  "staged_paths": 0,
+  "modified_existing_files": [
+    "docs/AI_PROJECT_BOARD.json",
+    "docs/DECISIONS.md",
+    "docs/STATUS.md"
+  ],
+  "created_files": [
+    "docs/m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.txt",
+    "docs/m2/deployment/workout_ac_w1_w3.proposed.json",
+    "docs/m2/deployment/workout_catalog_dev4.proposed.json",
+    "docs/m2/deployment/workout_catalog_dev4.proposed.sql",
+    "docs/m2/deployment/workout_dev_deployment.manifest.json"
+  ],
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 2.76,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\format.log",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    },
+    {
+      "name": "analyze",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 6.01,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\analyze.log",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    },
+    {
+      "name": "full_tests",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 58.38,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\full_tests.log",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    },
+    {
+      "name": "web",
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "seconds": 70.05,
+      "log": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\web.log",
+      "fixture": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json"
+    }
+  ],
+  "postgres": {
+    "path": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\result.json",
+    "sha256": "07cc60c5b8d6f19ea8211acf528930f3d82a8d0113a9478800f97e20e3d50d95",
+    "status": "PASS",
+    "checks_total": 140,
+    "original_writer_checks": 133,
+    "additional_seed_checks": 7,
+    "synthetic_only": true,
+    "server_stopped": true
+  },
+  "fixture_arithmetic": "integer hundredths verified 2265->2350->2150; runtime not executed",
+  "outputs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "ba18134142632a58452799bce60b1b82c1157bd0fcfa2e39210b3ca2f6c836d0",
+    "docs/DECISIONS.md": "4abab27bed4c4126906adfdf6ddcd41a3efcd8e1766074c59f8d8c07ed98a3f4",
+    "docs/STATUS.md": "1d396df02b6504a8fb00a4edadaaf5fdb9bbf9140bbc72641d3bc41aae981001",
+    "docs/m2/WORKOUT_DEV_DEPLOYMENT_PLAN_20261204.txt": "ee64e58289a4c03ffb31b02d26eea70f3bd6f53696a3ccfcbb9b3bd731215275",
+    "docs/m2/deployment/workout_ac_w1_w3.proposed.json": "a7aaa17dd59a565a125d03b9517fea1fa8e230160e0db73ecd1691715768590a",
+    "docs/m2/deployment/workout_catalog_dev4.proposed.json": "8f48144c48e2835a731fa5dab8d2aeb76d4717123500228751dd8dc1a7eeeb30",
+    "docs/m2/deployment/workout_catalog_dev4.proposed.sql": "34f287ff2c6bb9e0baff7676613aead37b9462db0081a67b976fc1ff05722407",
+    "docs/m2/deployment/workout_dev_deployment.manifest.json": "c9bb6a42ac92ece0d8509c3b1f0031c4123b391a176ec8791dfef9054c10c51b"
+  },
+  "evidence_sha256": {
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\analyze.log": "1dd310c8095b48461a66743e85aa9376b97bd6fa6f71a2bb589d3a42523154f9",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\before.json": "4ac7e29482d65bb8e3f2e181f8ca4eddb5ece6662be081b7325593c497983f65",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\checks.json": "ca73db5512fe73b219d98279b24656339dfde634819e2e77437e396f47b7c456",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\expanded_local_seed_runner.py.txt": "86408c75ca5db7c4f7fff4fe93e36192e92919b0c739d34f356ff67f1ea5a17b",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\finalize.py": "d20b5a2c9fe6f0100f30abe0fa57f86b5b52158acf9c15d1f0de12091566bde6",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\format.log": "47a1a5a59b7b290fa01c2a5b5a0a144d2e4c56fb6419ffe4087a297a6d9d2df1",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\full_tests.log": "64679f681a593d5b87efeef87e7067ddc85f03923b5539be88d28031626082d5",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\remote-readonly-preflight.json": "b62650c40951014c2ccb8f4bb865c0b3f015a613fc25a21cfa61d29f6e79e133",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\remote-readonly-preflight.raw.json": "c46f45b5003820aa13f4299b2503a11b1d2b9c3a419cfa525d085135361def85",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\run_checks.py": "cae8f311060b7b37c457061fa2765ee361e9634d71590bbc0b7cf643d253d160",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\validate_seed.py": "137d11c27da03f76cd2f9e813e3a13aaa2d776af0d0ef99e81b261a76e8b8d37",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\web.log": "bbe1bfe67c85c738e45b6ff43b69b22967e54ecd92455cc8c81c8ea553b16aea",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\dart-wire-fixture.json": "e09f1b612e317b2a96d06e5ea20aff5d45bbd64b19362345fc1e37767c9163df",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\initdb-1f24502438a34339a160318e16164bce.log": "856b9358c1c156a4b2d77d819f8e742a8ac74595b889df53eb0b350de1e2d805",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\initdb.log": "856b9358c1c156a4b2d77d819f8e742a8ac74595b889df53eb0b350de1e2d805",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\pg_ctl-553726a19b524ea1bb558c02370fb7fb.log": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\pg_ctl-cd762908e5504bc59f293f0b0e90a281.log": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\postgres-90b994d335f14859ba29f5d9bce4e0a0.log": "143c9bedaaea8a8cd33e47ee7b24f7a3a37ac8f63f9cad4351d8fe9d0124cc02",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\postgres.log": "8064f5ff2961617c549b020230cda99f98874ee462719ce8a69be9f9f25cbc62",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\receipt-format-fixtures.json": "6b528ce4712963740729a39ec309b2e5f3cbcda5796666de905cd074a3e22f0e",
+    "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261204-m2-dev-deployment-plan\\local-seed-check\\cluster-81f6791e8cf8486e83a873b5f41fcbad\\result.json": "07cc60c5b8d6f19ea8211acf528930f3d82a8d0113a9478800f97e20e3d50d95"
+  },
+  "not_performed": [
+    "DB DDL/DML remote",
+    "seed remote",
+    "gate enable",
+    "real user rows/auth tokens query",
+    "Android install",
+    "Git mutations"
+  ]
+}

@@ -1,0 +1,48 @@
+NOURA M2.1d — bounded exercise card UI
+Workspace: C:\dev\noura-m2-workout-20261202-151651-verified, Local mode.
+Read AGENTS.md, docs/m2/WORKOUT_SESSION_CONTROLLER_20261202.txt, approved Q5,
+workout_session_draft.dart, workout_set_input.dart and existing workout_set_row.dart.
+
+Create ONLY:
+lib/features/workout/presentation/widgets/workout_exercise_card.dart
+test/features/workout/workout_exercise_card_test.dart
+Both must be absent initially. Existing application/domain/widgets are read-only.
+Codex will not write these two files while this task is active. User relays task.
+
+Public component: WorkoutExerciseCard with named required parameters:
+input (WorkoutExerciseDraft), basisLabel (String),
+validations (Map<String, WorkoutSetValidation> keyed by set ID),
+onLoadChanged(String setId, String rawText), onRepsChanged(String setId, String rawText),
+onKindChanged(String setId, WorkoutSetKind), onPerformedChanged(String setId, bool),
+onDuplicate(String setId), onDelete(String setId), onAddSet();
+enabled defaults true; optional Key.
+
+Render Vietnamese exercise displayName, passed human-readable basisLabel,
+load mode (Tổng tải ngoài / Tự trọng — chỉ đếm số lần), side (Hai bên/Trái/Phải)
+and brief external-total convention. Show each set using the existing
+WorkoutSetRow with ValueKey(set.id), labels Hiệp 1/2/... and supplied validation.
+Forward exactly one callback with the correct stable set ID and raw value.
+Add Thêm hiệp button. No catalog creation/rename or network/persistence logic.
+Do not parse inputs, validate in build, calculate PR/volume, duplicate rows/IDs
+locally or claim saved state. Caller provides validated map; if a key is missing,
+show a recoverable contract-unavailable state and disable that row instead of
+inventing validation, hiding the set or throwing. Aggregate map correctness may
+be handled by an assertion plus safe disabled rendering, not business fallback.
+
+The existing WorkoutSetValidation has no public empty constructor: use caller-
+provided values; if validation missing, render a localized disabled placeholder
+with set identity rather than constructing a synthetic validation result.
+
+Respect 320/390 widths, text scale 1/1.8, 48px touch targets and keyboard focus.
+Set labels/semantics must distinguish repeated display names using set/card
+context. Keep enabled=false locked across all row actions and add button.
+Hide no errors/warnings supplied by the caller. Empty card shows Thêm hiệp.
+
+Tests: stable callback identity with two rows, one duplicate callback, disabled
+controls, empty list, reps-only mode/basis/side, missing validation recovery,
+rebuild/reorder with stable keys and no data crossover, responsive/large text,
+semantics actions (not labels only). Fakes stay in tests, no production fixtures.
+Run required format/analyze/full test/Web build, report exact commands/exit codes,
+log paths, hashes and diff. No Git writes, dependency changes, database/emulator,
+source repo launcher execution or edits outside these two new files.
+Return for Codex review. Component acceptance does not imply runtime M2 acceptance.

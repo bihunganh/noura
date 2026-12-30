@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_routes.dart';
@@ -8,6 +9,7 @@ import '../../../core/widgets/noura_buttons.dart';
 import '../../../core/widgets/noura_intro_composition.dart';
 import '../../../core/widgets/noura_mascot_stage.dart';
 import '../../../core/widgets/noura_scene_background.dart';
+import 'm6_1c_intro_card.dart';
 
 class IntroCarouselPage extends StatefulWidget {
   const IntroCarouselPage({super.key});
@@ -19,37 +21,62 @@ class IntroCarouselPage extends StatefulWidget {
 class _IntroCarouselPageState extends State<IntroCarouselPage> {
   static const _pages = <_IntroPageData>[
     _IntroPageData(
-      title: 'Welcome to NOURA',
-      description:
-          'Your friendly companion for smarter nutrition and steady progress.',
+      stepBadge: 'Bước 1/3 · Khởi đầu',
+      title: 'Chào bạn đến với NOURA',
+      description: 'Ghi bữa ăn, buổi tập và số đo ngay sau khi đặt mục tiêu.',
+      cues: [
+        M61cIntroCue(icon: Icons.flag_rounded, label: 'Mục tiêu'),
+        M61cIntroCue(icon: Icons.restaurant_rounded, label: 'Bữa ăn'),
+        M61cIntroCue(icon: Icons.fitness_center_rounded, label: 'Tập luyện'),
+      ],
       backgroundAsset: NouraBackgroundAssets.introWelcome,
       mascotAsset: NouraMascotAssets.mainHero,
-      mascotLabel: 'NOURA flexes to welcome you',
-      bubbleLabel: "Let's grow stronger together!",
+      mascotLabel: 'NOURA giơ tay khoe cơ bắp',
+      bubbleLabel: 'Chào bạn!',
       composition: NouraIntroComposition.welcome,
     ),
     _IntroPageData(
-      title: 'Eat smarter, every day',
-      description: 'Track calories and macros with a plan built around you.',
+      stepBadge: 'Bước 2/3 · Dinh dưỡng',
+      title: 'Hiểu rõ bữa ăn',
+      description: 'Xem rõ calo, đạm, tinh bột và chất béo trong từng món ăn.',
+      cues: [
+        M61cIntroCue(
+          icon: Icons.local_fire_department_rounded,
+          label: 'Năng lượng',
+        ),
+        M61cIntroCue(
+          icon: Icons.pie_chart_outline_rounded,
+          label: 'Dinh dưỡng',
+        ),
+        M61cIntroCue(icon: Icons.restaurant_menu_rounded, label: 'Khẩu phần'),
+      ],
       backgroundAsset: NouraBackgroundAssets.introNutrition,
       mascotAsset: NouraMascotAssets.presentingNutrition,
-      mascotLabel: 'NOURA presents a balanced nutrition plan',
-      bubbleLabel: 'Good fuel. Better you.',
+      mascotLabel: 'NOURA giới thiệu bảng dinh dưỡng',
+      bubbleLabel: 'Ăn ngon nhé!',
       composition: NouraIntroComposition.nutrition,
     ),
     _IntroPageData(
-      title: 'Build habits that last',
-      description: 'Small steps, clear goals, and progress you can understand.',
+      stepBadge: 'Bước 3/3 · Giai đoạn',
+      title: 'Nhìn lại tiến trình',
+      description:
+          'Xem lại buổi tập, số đo, ảnh và tổng kết giai đoạn cùng một chỗ.',
+      cues: [
+        M61cIntroCue(icon: Icons.show_chart_rounded, label: 'Số đo'),
+        M61cIntroCue(icon: Icons.photo_library_outlined, label: 'Ảnh tiến độ'),
+        M61cIntroCue(icon: Icons.insights_rounded, label: 'Tổng kết giai đoạn'),
+      ],
       backgroundAsset: NouraBackgroundAssets.introProgress,
       mascotAsset: NouraMascotAssets.celebratingProgress,
-      mascotLabel: 'NOURA celebrates steady progress',
-      bubbleLabel: 'Small steps. Big progress!',
+      mascotLabel: 'NOURA giơ tay ăn mừng',
+      bubbleLabel: 'Từng bước nhé!',
       composition: NouraIntroComposition.progress,
     ),
   ];
 
   final PageController _pageController = PageController();
   int _pageIndex = 0;
+  bool _isAnimatingPage = false;
   bool _isLeaving = false;
 
   @override
@@ -60,6 +87,23 @@ class _IntroCarouselPageState extends State<IntroCarouselPage> {
 
   @override
   Widget build(BuildContext context) {
+    final skipStyle = TextButton.styleFrom(
+      minimumSize: const Size(AppSizes.touchTarget, AppSizes.touchTarget),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xxs,
+      ),
+      foregroundColor: AppColors.of(context).textSecondary,
+      backgroundColor: AppColors.of(
+        context,
+      ).surfacePrimary.withValues(alpha: 0.90),
+      side: BorderSide(color: AppColors.of(context).divider),
+      shape: const StadiumBorder(),
+      textStyle: Theme.of(
+        context,
+      ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+    );
+
     return PopScope<void>(
       canPop: _pageIndex == 0 && context.canPop(),
       onPopInvokedWithResult: (didPop, result) {
@@ -71,13 +115,20 @@ class _IntroCarouselPageState extends State<IntroCarouselPage> {
         key: const Key('intro-page-view'),
         controller: _pageController,
         itemCount: _pages.length,
-        onPageChanged: (index) => setState(() => _pageIndex = index),
+        onPageChanged: (index) {
+          if (_pageIndex == index) return;
+          if (!_isAnimatingPage) {
+            HapticFeedback.selectionClick();
+          }
+          setState(() => _pageIndex = index);
+        },
         itemBuilder: (context, index) {
           final page = _pages[index];
+          final isLastPage = index == _pages.length - 1;
           return Semantics(
             container: true,
             explicitChildNodes: true,
-            label: 'Introduction page ${index + 1} of ${_pages.length}',
+            label: 'Giới thiệu, trang ${index + 1} trên ${_pages.length}',
             child: NouraIntroCompositionScaffold(
               backgroundAsset: page.backgroundAsset,
               composition: page.composition,
@@ -86,40 +137,32 @@ class _IntroCarouselPageState extends State<IntroCarouselPage> {
               bubbleLabel: page.bubbleLabel,
               topAction: TextButton(
                 key: const Key('intro-skip'),
-                onPressed: _isLeaving ? null : _openGateway,
-                child: const Text('Skip'),
+                style: skipStyle,
+                onPressed: _isLeaving ? null : _skipToGateway,
+                child: const FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('Bỏ qua', maxLines: 1, softWrap: false),
+                ),
               ),
               card: NouraIntroContentCard(
                 key: Key('intro-card-$index'),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      page.title,
-                      key: Key('intro-title-$index'),
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      page.description,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _PageIndicator(
-                      currentIndex: _pageIndex,
-                      pageCount: _pages.length,
-                    ),
-                  ],
+                child: M61cIntroCard(
+                  pageIndex: index,
+                  currentIndex: _pageIndex,
+                  pageCount: _pages.length,
+                  stepBadge: page.stepBadge,
+                  title: page.title,
+                  description: page.description,
+                  cues:
+                      MediaQuery.textScalerOf(context).scale(16) > 19 ||
+                          MediaQuery.sizeOf(context).height < 700
+                      ? const []
+                      : page.cues,
                 ),
               ),
               separatePrimaryAction: NouraPrimaryButton(
                 key: const Key('intro-continue'),
-                label: 'Continue',
+                label: isLastPage ? 'Bắt đầu' : 'Tiếp tục',
                 onPressed: _isLeaving ? null : _continue,
               ),
             ),
@@ -130,6 +173,7 @@ class _IntroCarouselPageState extends State<IntroCarouselPage> {
   }
 
   void _continue() {
+    if (_isLeaving || _isAnimatingPage) return;
     if (_pageIndex == _pages.length - 1) {
       _openGateway();
       return;
@@ -137,65 +181,45 @@ class _IntroCarouselPageState extends State<IntroCarouselPage> {
     _showPage(_pageIndex + 1);
   }
 
-  void _showPage(int index) {
+  Future<void> _showPage(int index) async {
+    if (_isLeaving || _isAnimatingPage || !_pageController.hasClients) return;
+    HapticFeedback.selectionClick();
     if (MediaQuery.disableAnimationsOf(context)) {
       _pageController.jumpToPage(index);
       return;
     }
-    _pageController.animateToPage(
-      index,
-      duration: AppDurations.screen,
-      curve: AppMotion.standardCurve,
-    );
+    _isAnimatingPage = true;
+    try {
+      await _pageController.animateToPage(
+        index,
+        duration: AppDurations.screen,
+        curve: AppMotion.emphasizedCurve,
+      );
+    } finally {
+      _isAnimatingPage = false;
+    }
   }
 
-  void _openGateway() {
+  void _skipToGateway() {
+    if (_isLeaving) return;
+    HapticFeedback.selectionClick();
+    _openGateway();
+  }
+
+  Future<void> _openGateway() async {
     if (_isLeaving) return;
     setState(() => _isLeaving = true);
-    context.pushNamed(AppRoutes.welcomeName);
+    await context.pushNamed(AppRoutes.welcomeName);
+    if (mounted) setState(() => _isLeaving = false);
   }
-}
-
-class _PageIndicator extends StatelessWidget {
-  const _PageIndicator({required this.currentIndex, required this.pageCount});
-
-  final int currentIndex;
-  final int pageCount;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: 'Page ${currentIndex + 1} of $pageCount',
-    liveRegion: true,
-    child: ExcludeSemantics(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(
-          pageCount,
-          (index) => AnimatedContainer(
-            key: Key('intro-indicator-$index'),
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : AppDurations.micro,
-            margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
-            width: index == currentIndex ? 24 : 9,
-            height: 9,
-            decoration: BoxDecoration(
-              color: index == currentIndex
-                  ? AppColors.primary
-                  : AppColors.secondaryContainer,
-              borderRadius: BorderRadius.circular(AppRadii.pill),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 class _IntroPageData {
   const _IntroPageData({
+    required this.stepBadge,
     required this.title,
     required this.description,
+    required this.cues,
     required this.backgroundAsset,
     required this.mascotAsset,
     required this.mascotLabel,
@@ -203,8 +227,10 @@ class _IntroPageData {
     required this.composition,
   });
 
+  final String stepBadge;
   final String title;
   final String description;
+  final List<M61cIntroCue> cues;
   final String backgroundAsset;
   final String mascotAsset;
   final String mascotLabel;

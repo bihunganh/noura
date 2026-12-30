@@ -33,7 +33,7 @@ void main() {
     );
     expect(theme.inputDecorationTheme.focusedBorder, isA<OutlineInputBorder>());
     expect(theme.dialogTheme.backgroundColor, AppColors.surfacePrimary);
-    expect(AppColors.primary, const Color(0xFF082B4C));
+    expect(AppColors.primary, const Color(0xFF1648D8));
     final filledBackground = theme.filledButtonTheme.style!.backgroundColor!;
     expect(filledBackground.resolve(<WidgetState>{}), AppColors.primary);
     expect(
@@ -318,22 +318,23 @@ void main() {
       ),
     );
 
-    AnimatedContainer card() => tester.widget<AnimatedContainer>(
+    Material card() => tester.widget<Material>(
       find
           .descendant(
             of: find.byKey(const Key('animated-choice')),
-            matching: find.byType(AnimatedContainer),
+            matching: find.byType(Material),
           )
           .first,
     );
-    expect(card().duration, AppDurations.selection);
-
+    expect(card().animationDuration, AppDurations.selection);
+    expect(card().color, AppColors.surfacePrimary);
+    expect((card().shape! as RoundedRectangleBorder).side.width, 1);
     await tester.tap(find.text('Build muscle'));
     await tester.pump();
-    final selectedDecoration = card().decoration! as BoxDecoration;
-    final selectedBorder = selectedDecoration.border! as Border;
-    expect(selectedDecoration.color, AppColors.surfaceSelected);
-    expect(selectedBorder.top.color, AppColors.fitnessSuccess);
+    final selectedBorder = (card().shape! as RoundedRectangleBorder).side;
+    expect(card().color, AppColors.surfaceSelected);
+    expect(selectedBorder.color, AppColors.primary);
+    expect(selectedBorder.width, 2);
     expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

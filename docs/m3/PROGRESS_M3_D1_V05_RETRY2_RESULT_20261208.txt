@@ -1,0 +1,44 @@
+NOURA M3 — D1v05 RETRY2 RESULT — 08/12/2026
+STOPPED_PRIVATE_CHANNEL_BEFORE_HTTPS_DISPATCH; NOT deployment PASS.
+Run f5454d47-bdcf-4cb6-80d7-42f7f119deb4; input 707bf420-0fa0-4aed-bbfd-eb5fb4d91804.
+PackageSHA af1f13eeb2d01596c700e07119b014f505dc9dceb98f2c7d946d7a47d5d0dc2f; original20scope/M2idle authorization retained.
+User requested a scoped replacement PAT and confirmed private input complete.
+Fresh READY/BIND succeeded; no provider key read/logged/hashed/revoked by agent.
+
+10 one-shot slots reserved:6actual MCP reads accepted,4private channel attempts
+failed with CHANNEL_MISSING_OR_INVALID and no valid HTTP outcome. No .https-sent
+intent exists at finalization; transport requires it before TLS. Do NOT describe
+10slots as10remote HTTP/backend calls.0SQL/0bucketcreate/0Auth/0fixtures/0objects.
+All3mutation slots absent. No automatic retry or compensating cleanup.
+Unknown cause: no HTTP status/result, so do not blame credentials, PAT scopes,
+network or provider. Provider validity/scope not proved by local READY.
+
+ADMIN POSTFLIGHT: actual AUDIT_POST/NAMESPACE_POST/PROJECT_POST accepted. Catalog
+stage0, no media/bucket, namespace34 rows exact stable hash a4d954d1983fd5310be888f37dd23d6732fc54529c281ba2824468a109714221.
+PRE/POST inventory+invariant+capability match.3HTTPSPOST slots failed channel;
+REST/Storage config parity unavailable, so postflight PARTIAL, not full PASS.
+Fresh source audit393entries:392match sealed ACTUAL D1v04review (not fixture);
+only changed normalize_food_search_text is invoker text normalization, inspected
+complete definition and no Storage/dynamicSQL/role escalation. Native ownership
+flags remainfalse, deploymentversionunknown; no DDL tested in this attempt.
+
+Final sealed assessment preserved: fcaa40c4de68de85cb606ffb8ee47bd05b0d8e739b4929bedadee6933e3bf7c0.
+Frozen finalize initially WORKER_CLOSE_UNCONFIRMED. Then verified exact console
+PID11028/path/starttime and workerPID31124/pythonpath/parent/starttime. Closed only
+owned console and OBSERVED held worker handle exit via parent watchdog. CLOSE ACK
+not obtained; do not relabel original close result. No private console captured.
+
+800historical pins and old claims/grants/runtime files match; no old pins repinned.
+31private-input guard/process testsPASS,format290/0,analyze0,Flutter1405PASS+25SKIP,
+WebPASS (existing Cupertino font warning). AST module/path parity; only lineage
+validator differs. Broker calls used reviewed public APIs with source/package/
+external hashes before each operation; all original binding/permit/timing guards
+remained. Large audit envelope transferred in bounded in-memory chunks after a
+64000byte tool limit, no repeated audit, no raw configuration files or shellbody.
+Full frozen source check after settlement PASS; measured 14.228s as offline
+observation only. Possible validation/RPC timing is NOT proven root cause.
+
+Flutter read/write/config/media gates CLOSED; M3PARTIAL. Preserve all evidence;
+no further DEV/Auth/SQL/Storage/key-entry or retry authorized by this result.
+Next: offline process/channel timing diagnosis using synthetic keys/readers only,
+then concrete reviewed new package/start if needed. Do not extend old permit/TTL.

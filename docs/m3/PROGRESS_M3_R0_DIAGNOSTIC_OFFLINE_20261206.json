@@ -1,0 +1,1194 @@
+{
+  "purpose": "R0_BASIC_7_CASES_READ_ONLY_PROGRESS",
+  "status": "OFFLINE_DIAGNOSTIC_ONLY_NO_AUTH_APPROVAL",
+  "account_scope_confirmed": true,
+  "m2_session_impact_accepted": true,
+  "owner_statement": "Ok tiếp tục bổ sung chẩn đoán offline để tìm nguyên nhân dừng sau login. Giữ gate đóng, chưa chạy Auth lại, không ghi fixture hay tạo Storage.",
+  "current_task": "Owner-authorized offline redacted stage diagnosis; no Auth/fixture/Storage/gate activation",
+  "scope_file": "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY2.json",
+  "run_id": "8983ecd0-fef3-4246-9244-6c095ba34cd2",
+  "source_sha256": {
+    "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.receipt.json": "d0999f76a53178ea08e8e38451addbaea1e96614fc7a0fb1f6f7645df5abb440",
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.txt": "a0629e8f6949bbb7639b5e93b2d7af89a67716a40ff874514375a8af2c599d9e",
+    "docs/m3/PROGRESS_M3_JWT_POSTGREST_CASES_20261206.json": "355b7a12b55bbdfce7c9bb1497fcf157004631891101b988a4ca6ad5407f7705",
+    "docs/m3/PROGRESS_M3_JWT_POSTGREST_PLAN_20261206.txt": "f6754f7efc655f48ab81c69f5011dd32a68f79296be1dfebe8b0f8c53e12345a",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.json": "fbf8125a1023a980600f57cdb87c00f5bdcf6cdd98ada120dc138a4c80fe396b",
+    "docs/m3/fixtures/progress_api_schema_v01.json": "7c8cfcf98e9e108f238530c02f7098f34d7d89af69f5ee6b4e319280edd0ea4a",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "lib/features/progress/application/progress_controller.dart": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+    "lib/features/progress/application/progress_pending.dart": "d98ca7e01b846dd51cc7d232ff83235bf696422d262c08e71722ad2c0cdae6df",
+    "lib/features/progress/application/progress_protocol.dart": "ddad7a26c43d694e4331d3cabf729a1371030dc6efa03b48eb2353b60c5a3184",
+    "lib/features/progress/data/sqlite_progress_pending_store.dart": "0c947b4cfe1f4af32825573acc95ee39006aa6149ab22674f7dd61ba113b449e",
+    "lib/features/progress/data/supabase_progress_gateway.dart": "a933ac9e4f63188740703f1e657cb95c4e50b3600185a9f2c24cb6bb678eff7c",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "lib/features/workout/data/supabase_workout_session_source.dart": "62645c6547ba8a49f39d6260a8ff64cc2ece48ee92d4d84de704d2f596fa210e",
+    "pubspec.lock": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+    "pubspec.yaml": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+    "supabase/proposals/progress_api_postflight_v01.sql": "2229d0f643862242e3c359583765932e1fd5eecdf1fdfd0a2976e22e95ca932f",
+    "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+    "test/features/progress/progress_r0_runner_test.dart": "92ad11ab306c92e77f8f420b0180e2ec5047ba8165386ede0d2364768d9c4e54",
+    "test/runtime/progress_r0_live_test.dart": "fd63339f6eedf5c7fe039ffbfb3b3b776b22544b0f259f78f880a31472d459a3",
+    "test/runtime/support/progress_r0_runner.dart": "dfeb52969974bd390e168452c280ada8c0c91490c8e5a0a152528a9f0145e2d5",
+    "tools/progress_runtime/README.md": "351840d466091b3fe3df629b4ff798edc3f48e4f002752ba56fb0cbc6b4faecb",
+    "tools/progress_runtime/r0_metadata.READONLY.sql": "feeb236a8053818397f1724528200a7b550982b7d5602d50ceb161d3e154ce2f",
+    "tools/progress_runtime/r0_runner.py": "cee967e28781e81a3c4876f69621b40540a6b96da9664aa95d662955c0504ee2",
+    "tools/progress_runtime/test_r0_runner.py": "0f185522f221703576f13999e143a7e1f0365f67e80e4954b6c077ad912b25f5",
+    "tools/progress_runtime/validate_r0_metadata_local.py": "c2ea64c180ccbf32309533956c7d06b8edfe50a6bc3683e43f32bece2f53264d",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY1.json": "b9e391ee6da5ab78c9e2839f196ed4403257957db6d2982161186c39f8266015",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY2.json": "bf864d0ccd0f942632e550e5536827dee35a48504d5bd8f8e6708f12d638b328"
+  },
+  "expected_schema": {
+    "columns": [
+      {
+        "type": "uuid",
+        "table": "account_preferences",
+        "column": "owner_id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "account_preferences",
+        "column": "timezone_iana",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "integer",
+        "table": "account_preferences",
+        "column": "version",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "account_preferences",
+        "column": "updated_at",
+        "default": "now()",
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "daily_metrics",
+        "column": "id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "daily_metrics",
+        "column": "owner_id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "date",
+        "table": "daily_metrics",
+        "column": "metric_date",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "daily_metrics",
+        "column": "timezone_snapshot",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "numeric",
+        "table": "daily_metrics",
+        "column": "weight_kg",
+        "default": null,
+        "not_null": false
+      },
+      {
+        "type": "numeric",
+        "table": "daily_metrics",
+        "column": "waist_cm",
+        "default": null,
+        "not_null": false
+      },
+      {
+        "type": "integer",
+        "table": "daily_metrics",
+        "column": "version",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "daily_metrics",
+        "column": "deleted_at",
+        "default": null,
+        "not_null": false
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "daily_metrics",
+        "column": "created_at",
+        "default": "now()",
+        "not_null": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "daily_metrics",
+        "column": "updated_at",
+        "default": "now()",
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "goal_phases",
+        "column": "id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "goal_phases",
+        "column": "owner_id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "date",
+        "table": "goal_phases",
+        "column": "start_date",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "date",
+        "table": "goal_phases",
+        "column": "end_date",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "goal_phases",
+        "column": "name",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "goal_phases",
+        "column": "objective",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "goal_phases",
+        "column": "note",
+        "default": "''::text",
+        "not_null": true
+      },
+      {
+        "type": "integer",
+        "table": "goal_phases",
+        "column": "version",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "goal_phases",
+        "column": "deleted_at",
+        "default": null,
+        "not_null": false
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "goal_phases",
+        "column": "created_at",
+        "default": "now()",
+        "not_null": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "goal_phases",
+        "column": "updated_at",
+        "default": "now()",
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "mutation_receipts",
+        "column": "owner_id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "mutation_receipts",
+        "column": "command_key",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "mutation_receipts",
+        "column": "contract_version",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "mutation_receipts",
+        "column": "operation",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "mutation_receipts",
+        "column": "canonical_envelope",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "jsonb",
+        "table": "mutation_receipts",
+        "column": "result_snapshot",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "mutation_receipts",
+        "column": "applied_at",
+        "default": "now()",
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "photos",
+        "column": "id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "photos",
+        "column": "owner_id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "date",
+        "table": "photos",
+        "column": "photo_date",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "photos",
+        "column": "timezone_snapshot",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "photos",
+        "column": "object_key",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "photos",
+        "column": "state",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "integer",
+        "table": "photos",
+        "column": "version",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "integer",
+        "table": "photos",
+        "column": "stored_bytes",
+        "default": null,
+        "not_null": false
+      },
+      {
+        "type": "integer",
+        "table": "photos",
+        "column": "pixel_width",
+        "default": null,
+        "not_null": false
+      },
+      {
+        "type": "integer",
+        "table": "photos",
+        "column": "pixel_height",
+        "default": null,
+        "not_null": false
+      },
+      {
+        "type": "text",
+        "table": "photos",
+        "column": "content_sha256",
+        "default": null,
+        "not_null": false
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "photos",
+        "column": "created_at",
+        "default": "now()",
+        "not_null": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "photos",
+        "column": "updated_at",
+        "default": "now()",
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "previews",
+        "column": "id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "previews",
+        "column": "owner_id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "previews",
+        "column": "command_key",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "previews",
+        "column": "contract_version",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "previews",
+        "column": "operation",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "text",
+        "table": "previews",
+        "column": "canonical_envelope",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "integer",
+        "table": "previews",
+        "column": "expected_version",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "jsonb",
+        "table": "previews",
+        "column": "warning_set",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "previews",
+        "column": "issued_at",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "timestamp with time zone",
+        "table": "previews",
+        "column": "expires_at",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "previews",
+        "column": "session_id",
+        "default": null,
+        "not_null": true
+      },
+      {
+        "type": "uuid",
+        "table": "previews",
+        "column": "confirmation_secret",
+        "default": "gen_random_uuid()",
+        "not_null": true
+      }
+    ],
+    "indexes": [
+      {
+        "name": "account_preferences_pkey",
+        "table": "account_preferences",
+        "definition": "CREATE UNIQUE INDEX account_preferences_pkey ON noura_progress_private.account_preferences USING btree (owner_id)"
+      },
+      {
+        "name": "daily_metrics_owner_id_id_key",
+        "table": "daily_metrics",
+        "definition": "CREATE UNIQUE INDEX daily_metrics_owner_id_id_key ON noura_progress_private.daily_metrics USING btree (owner_id, id)"
+      },
+      {
+        "name": "daily_metrics_owner_id_metric_date_key",
+        "table": "daily_metrics",
+        "definition": "CREATE UNIQUE INDEX daily_metrics_owner_id_metric_date_key ON noura_progress_private.daily_metrics USING btree (owner_id, metric_date)"
+      },
+      {
+        "name": "daily_metrics_pkey",
+        "table": "daily_metrics",
+        "definition": "CREATE UNIQUE INDEX daily_metrics_pkey ON noura_progress_private.daily_metrics USING btree (id)"
+      },
+      {
+        "name": "goal_phases_owner_id_daterange_excl",
+        "table": "goal_phases",
+        "definition": "CREATE INDEX goal_phases_owner_id_daterange_excl ON noura_progress_private.goal_phases USING gist (owner_id, daterange(start_date, end_date, '[]'::text)) WHERE (deleted_at IS NULL)"
+      },
+      {
+        "name": "goal_phases_owner_id_id_key",
+        "table": "goal_phases",
+        "definition": "CREATE UNIQUE INDEX goal_phases_owner_id_id_key ON noura_progress_private.goal_phases USING btree (owner_id, id)"
+      },
+      {
+        "name": "goal_phases_pkey",
+        "table": "goal_phases",
+        "definition": "CREATE UNIQUE INDEX goal_phases_pkey ON noura_progress_private.goal_phases USING btree (id)"
+      },
+      {
+        "name": "progress_phases_owner_date_idx",
+        "table": "goal_phases",
+        "definition": "CREATE INDEX progress_phases_owner_date_idx ON noura_progress_private.goal_phases USING btree (owner_id, start_date, id)"
+      },
+      {
+        "name": "mutation_receipts_pkey",
+        "table": "mutation_receipts",
+        "definition": "CREATE UNIQUE INDEX mutation_receipts_pkey ON noura_progress_private.mutation_receipts USING btree (owner_id, command_key)"
+      },
+      {
+        "name": "photos_object_key_key",
+        "table": "photos",
+        "definition": "CREATE UNIQUE INDEX photos_object_key_key ON noura_progress_private.photos USING btree (object_key)"
+      },
+      {
+        "name": "photos_owner_id_id_key",
+        "table": "photos",
+        "definition": "CREATE UNIQUE INDEX photos_owner_id_id_key ON noura_progress_private.photos USING btree (owner_id, id)"
+      },
+      {
+        "name": "photos_pkey",
+        "table": "photos",
+        "definition": "CREATE UNIQUE INDEX photos_pkey ON noura_progress_private.photos USING btree (id)"
+      },
+      {
+        "name": "progress_photos_owner_date_idx",
+        "table": "photos",
+        "definition": "CREATE INDEX progress_photos_owner_date_idx ON noura_progress_private.photos USING btree (owner_id, photo_date, id)"
+      },
+      {
+        "name": "progress_photos_owner_state_idx",
+        "table": "photos",
+        "definition": "CREATE INDEX progress_photos_owner_state_idx ON noura_progress_private.photos USING btree (owner_id, state)"
+      },
+      {
+        "name": "previews_owner_id_id_key",
+        "table": "previews",
+        "definition": "CREATE UNIQUE INDEX previews_owner_id_id_key ON noura_progress_private.previews USING btree (owner_id, id)"
+      },
+      {
+        "name": "previews_pkey",
+        "table": "previews",
+        "definition": "CREATE UNIQUE INDEX previews_pkey ON noura_progress_private.previews USING btree (id)"
+      },
+      {
+        "name": "progress_previews_owner_command_idx",
+        "table": "previews",
+        "definition": "CREATE INDEX progress_previews_owner_command_idx ON noura_progress_private.previews USING btree (owner_id, command_key)"
+      }
+    ],
+    "extension": {
+      "name": "btree_gist",
+      "schema": "extensions",
+      "version": "1.7"
+    },
+    "functions": [
+      {
+        "args": "u uuid, op text, target jsonb, expected integer",
+        "name": "apply_target",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC"
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "57c8c24a74b236ff2c1ec0b7ba46036c5b33c7f9e0c7b795e4b2a42683d8fd21"
+      },
+      {
+        "args": "z text, stamp timestamp with time zone",
+        "name": "calendar_at",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC"
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "1b5a07aace26124b6c94a1f501a5aa67e43e1856bfed5e356d1ac6e223cf0587"
+      },
+      {
+        "args": "u uuid",
+        "name": "context",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC"
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "9c5b57abfd70fd04c826a6a86d4733ad93e17e677b8ca0b94fd5a08fa5f3d68d"
+      },
+      {
+        "args": "j jsonb",
+        "name": "day",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "19e06bbb4c0eb0427ca1faf8361509f7d194c4d753783ce731fbc947a07a4e14"
+      },
+      {
+        "args": "action text, command_key uuid, envelope text, confirmation jsonb, first_day date, last_day date, request_nonce uuid",
+        "name": "dispatch",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC",
+          "lock_timeout=5s"
+        ],
+        "schema": "noura_progress_api",
+        "definer": true,
+        "anon_execute": false,
+        "auth_execute": true,
+        "body_sha256_lf": "42910e68347cc3e4942d5857344e5cad0f3c8f2e60f80d9e9dba658bd233fb9a"
+      },
+      {
+        "args": "j jsonb, min_length integer, max_length integer",
+        "name": "label",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "56dea32cf21df602db23f9e8995bea7d32bc9a136ad72d36d064d0228b521ce9"
+      },
+      {
+        "args": "r noura_progress_private.daily_metrics",
+        "name": "metric_json",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "d42af30459bb62687185ac7f0bbae10e60d1b4a68ff38883b019d79f17e55597"
+      },
+      {
+        "args": "",
+        "name": "owner",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "14f5e38b2a9d3bd0b1dc33556fbc82da60acb7c69372645aa1a2264ae07e828b"
+      },
+      {
+        "args": "r noura_progress_private.goal_phases",
+        "name": "phase_json",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "404736b987f13ef694f61827e7004c1906a317ca3e9cd2ef663e658f0878c01d"
+      },
+      {
+        "args": "u uuid, j jsonb",
+        "name": "prepare",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC"
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "4e70e2c1eca0632c863ec479aaa9173e4d2efb623a315ca5334837bc738b6964"
+      },
+      {
+        "args": "j jsonb, required_keys text[], allowed_keys text[]",
+        "name": "shape",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "790763e81fb6229725327d292a5c053145539636281c3d37594965369c40d9fc"
+      },
+      {
+        "args": "u uuid, first_day date, last_day date",
+        "name": "snapshot",
+        "config": [
+          "search_path=\"\"",
+          "TimeZone=UTC"
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "5efec82e8282b4928de6485679a8e5825885820db8dbd4306edec0f9e49e799e"
+      },
+      {
+        "args": "j jsonb",
+        "name": "uid",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "4b9e3f08c2cc77f4bd21b49b209c0c78df1be399e5f8056a1a53a1a3925ed725"
+      },
+      {
+        "args": "j jsonb",
+        "name": "value",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "763e5e2feb02cd1c1db5cd9cfac8e9831546954f870cee9ccb8ae87a0a4e1c45"
+      },
+      {
+        "args": "j jsonb",
+        "name": "ver",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "e8c853f121d51570e7725151390f0dd63e45d15f6b6813f45383a947f03ad867"
+      },
+      {
+        "args": "z text",
+        "name": "zone",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "noura_progress_api",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": false,
+        "body_sha256_lf": "748574022479d84973137f544a5ad86a77613b8a5b8ebac839762d7679d44b46"
+      },
+      {
+        "args": "p_command_key uuid, p_canonical_envelope text, p_confirmation jsonb, p_request_nonce uuid",
+        "name": "execute_progress_mutation",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "public",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": true,
+        "body_sha256_lf": "8a0f0135ffd10ba109b9af0f6369c5b033f3a66e0da986a0db9817069716b97c"
+      },
+      {
+        "args": "p_command_key uuid, p_canonical_envelope text, p_request_nonce uuid",
+        "name": "lookup_progress_receipt",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "public",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": true,
+        "body_sha256_lf": "f1095d8282c99b03f0fa49b0e72a3326579a74e5bcdb32de4a084b3210aa67ef"
+      },
+      {
+        "args": "p_command_key uuid, p_canonical_envelope text, p_request_nonce uuid",
+        "name": "preview_progress_mutation",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "public",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": true,
+        "body_sha256_lf": "a2a70ba7aaa4384a427dea6d38d2e5ddfa236e1db585af0186e624388633ad06"
+      },
+      {
+        "args": "p_request_nonce uuid",
+        "name": "read_progress_context",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "public",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": true,
+        "body_sha256_lf": "55a353aba20affd51bbf7f952446b0bf7996a0b785325142e419c1186fc6cfa7"
+      },
+      {
+        "args": "p_from date, p_to date, p_request_nonce uuid",
+        "name": "read_progress_snapshot",
+        "config": [
+          "search_path=\"\""
+        ],
+        "schema": "public",
+        "definer": false,
+        "anon_execute": false,
+        "auth_execute": true,
+        "body_sha256_lf": "d57f82487b549266cc63f36ec349f9c5b4efc658156c92aea2fe136489487d62"
+      }
+    ],
+    "constraints": [
+      {
+        "name": "account_preferences_owner_id_fkey",
+        "table": "account_preferences",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "account_preferences_pkey",
+        "table": "account_preferences",
+        "definition": "PRIMARY KEY (owner_id)"
+      },
+      {
+        "name": "account_preferences_timezone_iana_check",
+        "table": "account_preferences",
+        "definition": "CHECK (char_length(timezone_iana) >= 1 AND char_length(timezone_iana) <= 160 AND (timezone_iana = 'UTC'::text OR timezone_iana ~ '^[A-Za-z_]+(/[A-Za-z0-9_+.-]+)+$'::text) AND timezone_iana !~ '^(posix|right)/'::text)"
+      },
+      {
+        "name": "account_preferences_version_check",
+        "table": "account_preferences",
+        "definition": "CHECK (version >= 1)"
+      },
+      {
+        "name": "daily_metrics_check",
+        "table": "daily_metrics",
+        "definition": "CHECK (deleted_at IS NULL AND (weight_kg IS NOT NULL OR waist_cm IS NOT NULL) OR deleted_at IS NOT NULL AND weight_kg IS NULL AND waist_cm IS NULL)"
+      },
+      {
+        "name": "daily_metrics_metric_date_check",
+        "table": "daily_metrics",
+        "definition": "CHECK (metric_date >= '1900-01-01'::date AND metric_date <= '2100-12-31'::date)"
+      },
+      {
+        "name": "daily_metrics_owner_id_fkey",
+        "table": "daily_metrics",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "daily_metrics_owner_id_id_key",
+        "table": "daily_metrics",
+        "definition": "UNIQUE (owner_id, id)"
+      },
+      {
+        "name": "daily_metrics_owner_id_metric_date_key",
+        "table": "daily_metrics",
+        "definition": "UNIQUE (owner_id, metric_date)"
+      },
+      {
+        "name": "daily_metrics_pkey",
+        "table": "daily_metrics",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "daily_metrics_timezone_snapshot_check",
+        "table": "daily_metrics",
+        "definition": "CHECK (char_length(timezone_snapshot) >= 1 AND char_length(timezone_snapshot) <= 160 AND (timezone_snapshot = 'UTC'::text OR timezone_snapshot ~ '^[A-Za-z_]+(/[A-Za-z0-9_+.-]+)+$'::text) AND timezone_snapshot !~ '^(posix|right)/'::text)"
+      },
+      {
+        "name": "daily_metrics_version_check",
+        "table": "daily_metrics",
+        "definition": "CHECK (version >= 1)"
+      },
+      {
+        "name": "daily_metrics_waist_cm_check",
+        "table": "daily_metrics",
+        "definition": "CHECK (waist_cm > 0::numeric AND waist_cm <= 1000::numeric AND waist_cm = trunc(waist_cm, 2))"
+      },
+      {
+        "name": "daily_metrics_weight_kg_check",
+        "table": "daily_metrics",
+        "definition": "CHECK (weight_kg > 0::numeric AND weight_kg <= 1000::numeric AND weight_kg = trunc(weight_kg, 2))"
+      },
+      {
+        "name": "goal_phases_check",
+        "table": "goal_phases",
+        "definition": "CHECK (start_date <= end_date)"
+      },
+      {
+        "name": "goal_phases_end_date_check",
+        "table": "goal_phases",
+        "definition": "CHECK (end_date >= '1900-01-01'::date AND end_date <= '2100-12-31'::date)"
+      },
+      {
+        "name": "goal_phases_name_check",
+        "table": "goal_phases",
+        "definition": "CHECK (name = btrim(name) AND char_length(name) >= 1 AND char_length(name) <= 80)"
+      },
+      {
+        "name": "goal_phases_note_check",
+        "table": "goal_phases",
+        "definition": "CHECK (note = btrim(note) AND char_length(note) <= 1000)"
+      },
+      {
+        "name": "goal_phases_objective_check",
+        "table": "goal_phases",
+        "definition": "CHECK (objective = btrim(objective) AND char_length(objective) >= 1 AND char_length(objective) <= 500)"
+      },
+      {
+        "name": "goal_phases_owner_id_daterange_excl",
+        "table": "goal_phases",
+        "definition": "EXCLUDE USING gist (owner_id WITH =, daterange(start_date, end_date, '[]'::text) WITH &&) WHERE (deleted_at IS NULL)"
+      },
+      {
+        "name": "goal_phases_owner_id_fkey",
+        "table": "goal_phases",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "goal_phases_owner_id_id_key",
+        "table": "goal_phases",
+        "definition": "UNIQUE (owner_id, id)"
+      },
+      {
+        "name": "goal_phases_pkey",
+        "table": "goal_phases",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "goal_phases_start_date_check",
+        "table": "goal_phases",
+        "definition": "CHECK (start_date >= '1900-01-01'::date AND start_date <= '2100-12-31'::date)"
+      },
+      {
+        "name": "goal_phases_version_check",
+        "table": "goal_phases",
+        "definition": "CHECK (version >= 1)"
+      },
+      {
+        "name": "mutation_receipts_canonical_envelope_check",
+        "table": "mutation_receipts",
+        "definition": "CHECK (octet_length(canonical_envelope) >= 2 AND octet_length(canonical_envelope) <= 16384)"
+      },
+      {
+        "name": "mutation_receipts_contract_version_check",
+        "table": "mutation_receipts",
+        "definition": "CHECK (contract_version = 'noura-progress-server-v1'::text)"
+      },
+      {
+        "name": "mutation_receipts_owner_id_fkey",
+        "table": "mutation_receipts",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "mutation_receipts_pkey",
+        "table": "mutation_receipts",
+        "definition": "PRIMARY KEY (owner_id, command_key)"
+      },
+      {
+        "name": "mutation_receipts_result_snapshot_check",
+        "table": "mutation_receipts",
+        "definition": "CHECK (jsonb_typeof(result_snapshot) = 'object'::text)"
+      },
+      {
+        "name": "receipts_operation_v1_check",
+        "table": "mutation_receipts",
+        "definition": "CHECK (operation = ANY (ARRAY['preference_set'::text, 'phase_create'::text, 'phase_patch'::text, 'phase_delete'::text, 'phase_restore'::text, 'metric_create'::text, 'metric_patch'::text, 'metric_delete'::text, 'metric_restore'::text]))"
+      },
+      {
+        "name": "photos_check",
+        "table": "photos",
+        "definition": "CHECK (object_key = (((owner_id::text || '/'::text) || id::text) || '.jpg'::text))"
+      },
+      {
+        "name": "photos_check1",
+        "table": "photos",
+        "definition": "CHECK (state <> 'ready'::text OR stored_bytes IS NOT NULL AND pixel_width IS NOT NULL AND pixel_height IS NOT NULL AND content_sha256 IS NOT NULL)"
+      },
+      {
+        "name": "photos_content_sha256_check",
+        "table": "photos",
+        "definition": "CHECK (content_sha256 ~ '^[0-9a-f]{64}$'::text)"
+      },
+      {
+        "name": "photos_object_key_key",
+        "table": "photos",
+        "definition": "UNIQUE (object_key)"
+      },
+      {
+        "name": "photos_owner_id_fkey",
+        "table": "photos",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "photos_owner_id_id_key",
+        "table": "photos",
+        "definition": "UNIQUE (owner_id, id)"
+      },
+      {
+        "name": "photos_photo_date_check",
+        "table": "photos",
+        "definition": "CHECK (photo_date >= '1900-01-01'::date AND photo_date <= '2100-12-31'::date)"
+      },
+      {
+        "name": "photos_pixel_height_check",
+        "table": "photos",
+        "definition": "CHECK (pixel_height >= 1 AND pixel_height <= 2048)"
+      },
+      {
+        "name": "photos_pixel_width_check",
+        "table": "photos",
+        "definition": "CHECK (pixel_width >= 1 AND pixel_width <= 2048)"
+      },
+      {
+        "name": "photos_pkey",
+        "table": "photos",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "photos_state_check",
+        "table": "photos",
+        "definition": "CHECK (state = ANY (ARRAY['reserved'::text, 'uploading'::text, 'processing'::text, 'ready'::text, 'failed'::text, 'delete_pending'::text, 'deleted'::text]))"
+      },
+      {
+        "name": "photos_stored_bytes_check",
+        "table": "photos",
+        "definition": "CHECK (stored_bytes >= 1 AND stored_bytes <= 5242880)"
+      },
+      {
+        "name": "photos_timezone_snapshot_check",
+        "table": "photos",
+        "definition": "CHECK (char_length(timezone_snapshot) >= 1 AND char_length(timezone_snapshot) <= 160 AND (timezone_snapshot = 'UTC'::text OR timezone_snapshot ~ '^[A-Za-z_]+(/[A-Za-z0-9_+.-]+)+$'::text) AND timezone_snapshot !~ '^(posix|right)/'::text)"
+      },
+      {
+        "name": "photos_version_check",
+        "table": "photos",
+        "definition": "CHECK (version >= 1)"
+      },
+      {
+        "name": "previews_canonical_envelope_check",
+        "table": "previews",
+        "definition": "CHECK (octet_length(canonical_envelope) >= 2 AND octet_length(canonical_envelope) <= 16384)"
+      },
+      {
+        "name": "previews_check",
+        "table": "previews",
+        "definition": "CHECK (expires_at > issued_at AND expires_at <= (issued_at + '00:05:00'::interval))"
+      },
+      {
+        "name": "previews_contract_version_check",
+        "table": "previews",
+        "definition": "CHECK (contract_version = 'noura-progress-server-v1'::text)"
+      },
+      {
+        "name": "previews_expected_version_check",
+        "table": "previews",
+        "definition": "CHECK (expected_version >= 0)"
+      },
+      {
+        "name": "previews_operation_v1_check",
+        "table": "previews",
+        "definition": "CHECK (operation = ANY (ARRAY['preference_set'::text, 'phase_create'::text, 'phase_patch'::text, 'phase_delete'::text, 'phase_restore'::text, 'metric_create'::text, 'metric_patch'::text, 'metric_delete'::text, 'metric_restore'::text]))"
+      },
+      {
+        "name": "previews_owner_id_fkey",
+        "table": "previews",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+      },
+      {
+        "name": "previews_owner_id_id_key",
+        "table": "previews",
+        "definition": "UNIQUE (owner_id, id)"
+      },
+      {
+        "name": "previews_pkey",
+        "table": "previews",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "previews_warning_set_check",
+        "table": "previews",
+        "definition": "CHECK (jsonb_typeof(warning_set) = 'array'::text)"
+      }
+    ],
+    "private_tables": [
+      {
+        "rls": true,
+        "name": "account_preferences",
+        "auth_write": false,
+        "anon_select": false,
+        "auth_select": false
+      },
+      {
+        "rls": true,
+        "name": "daily_metrics",
+        "auth_write": false,
+        "anon_select": false,
+        "auth_select": false
+      },
+      {
+        "rls": true,
+        "name": "goal_phases",
+        "auth_write": false,
+        "anon_select": false,
+        "auth_select": false
+      },
+      {
+        "rls": true,
+        "name": "mutation_receipts",
+        "auth_write": false,
+        "anon_select": false,
+        "auth_select": false
+      },
+      {
+        "rls": true,
+        "name": "photos",
+        "auth_write": false,
+        "anon_select": false,
+        "auth_select": false
+      },
+      {
+        "rls": true,
+        "name": "previews",
+        "auth_write": false,
+        "anon_select": false,
+        "auth_select": false
+      }
+    ],
+    "private_policies": 0
+  },
+  "expected_migrations": [
+    {
+      "version": "20260816000100",
+      "name": "create_core_profiles"
+    },
+    {
+      "version": "20260821000100",
+      "name": "complete_nutrition_onboarding_rpc"
+    },
+    {
+      "version": "20260822000100",
+      "name": "harden_onboarding_rpc_idempotency"
+    },
+    {
+      "version": "20260822000200",
+      "name": "create_food_logging_schema"
+    },
+    {
+      "version": "20260823000100",
+      "name": "create_food_search_and_user_food_rpcs"
+    },
+    {
+      "version": "20260830000100",
+      "name": "use_nonretryable_food_stale_conflicts"
+    },
+    {
+      "version": "20260901000100",
+      "name": "create_food_log_mutation_rpcs"
+    },
+    {
+      "version": "20260912000100",
+      "name": "add_profile_nickname"
+    },
+    {
+      "version": "20261204123734",
+      "name": "m2_workout_foundation"
+    },
+    {
+      "version": "20261204123815",
+      "name": "m2_workout_timezone_preference"
+    },
+    {
+      "version": "20261204123933",
+      "name": "m2_workout_calendar"
+    },
+    {
+      "version": "20261204123956",
+      "name": "m2_workout_reads"
+    },
+    {
+      "version": "20261204124017",
+      "name": "m2_workout_writer"
+    },
+    {
+      "version": "20261206110138",
+      "name": "m3_progress_extension_v1"
+    },
+    {
+      "version": "20261206110230",
+      "name": "m3_progress_foundation_v1"
+    },
+    {
+      "version": "20261206110313",
+      "name": "m3_progress_api_v1"
+    }
+  ],
+  "entrypoint": "test/runtime/progress_r0_live_test.dart",
+  "launcher": "tools/progress_runtime/r0_runner.py",
+  "raw_stdout_stderr_persisted": false,
+  "runtime_opt_in_required": "Explicit --live + matching run ID + --m2-idle + fresh metadata + hidden input; ordinary tests skip",
+  "real_runtime_status": "NO_NEW_LIVE_RUN",
+  "fixture_writes_allowed": false,
+  "storage_allowed": false,
+  "flutter_write_gate": false,
+  "live_permitted": false,
+  "supersedes_source_for_offline_validation_only": "docs\\m3\\PROGRESS_M3_R0_RUNNER_RETRY1_20261206.json",
+  "failed_run_id": "29461d9c-30af-4d41-bebc-f66b2147c2d3",
+  "retry_auth_start_approved": false,
+  "reference_claimed_run_only": "8983ecd0-fef3-4246-9244-6c095ba34cd2",
+  "diagnostic_contract": "noura-r0-diagnostic-v1",
+  "historical_live_manifest": "docs\\m3\\PROGRESS_M3_R0_RUNNER_RETRY2_20261206.json"
+}

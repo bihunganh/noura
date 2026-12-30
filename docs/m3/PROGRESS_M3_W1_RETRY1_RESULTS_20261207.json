@@ -1,0 +1,261 @@
+{
+  "status": "PARTIAL_W1_RETRY1_STOPPED_W16_TRANSPORT_FIXTURES_RETAINED",
+  "date": "2026-12-07",
+  "target": "wuhxwgbhioooibquvbrt",
+  "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286",
+  "parent_run_id": "80347497-532d-49e0-990d-f627a16c1424",
+  "evidence_scope": "PRIOR_R0_BASIC_PLUS_BOUNDED_LIVE_W1_RETRY1_CASES_NOT_OVERALL_W1_PASS",
+  "summary": {
+    "PASS": 22,
+    "NOT_RUN": 5,
+    "FAIL": 1
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "stage": "read_only",
+      "purpose": "URL/RPC/binding/timeout",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R02",
+      "stage": "read_only",
+      "purpose": "No bearer/tampered/malformed JWT denied",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R03",
+      "stage": "read_only",
+      "purpose": "A context/snapshot",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R04",
+      "stage": "read_only",
+      "purpose": "B scope; empty not sufficient isolation proof",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R05",
+      "stage": "read_only",
+      "purpose": "Private table denied/unexposed",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R06",
+      "stage": "read_only",
+      "purpose": "Lookup absent remains ambiguous",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "R07",
+      "stage": "read_only",
+      "purpose": "Account/same-owner session replacement",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "R08",
+      "stage": "read_only",
+      "purpose": "Refresh captured token/new-session lookup",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "R09",
+      "stage": "read_only",
+      "purpose": "Natural expiry/session-only revoke; NOT_RUN if unavailable",
+      "status": "NOT_RUN",
+      "evidence": "Deferred; not executed"
+    },
+    {
+      "id": "R10",
+      "stage": "read_only",
+      "purpose": "No Progress row-count changes",
+      "status": "PASS",
+      "evidence": "R0 RETRY4 finalized and independent admin postflight"
+    },
+    {
+      "id": "W01",
+      "stage": "write_fixture",
+      "purpose": "A preference UTC",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W02",
+      "stage": "write_fixture",
+      "purpose": "B preference UTC",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W03",
+      "stage": "write_fixture",
+      "purpose": "A phase one",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W04",
+      "stage": "write_fixture",
+      "purpose": "A overlap preview denied",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W05",
+      "stage": "write_fixture",
+      "purpose": "A adjacent phase",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W06",
+      "stage": "write_fixture",
+      "purpose": "A daily create",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W07",
+      "stage": "write_fixture",
+      "purpose": "Same-day duplicate rejected",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W08",
+      "stage": "write_fixture",
+      "purpose": "A patch with lost response and receipt lookup",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W09",
+      "stage": "write_fixture",
+      "purpose": "Stale CAS rejected",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W10",
+      "stage": "write_fixture",
+      "purpose": "A delete",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W11",
+      "stage": "write_fixture",
+      "purpose": "Historical replay no resurrection",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W12",
+      "stage": "write_fixture",
+      "purpose": "A restore same ID/day",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W13",
+      "stage": "write_fixture",
+      "purpose": "B same-day distinct owner metric",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W14",
+      "stage": "write_fixture",
+      "purpose": "B lookup A key absent; no A receipt disclosure",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W15",
+      "stage": "write_fixture",
+      "purpose": "B/anon isolation with real distinct records",
+      "status": "PASS",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286"
+    },
+    {
+      "id": "W16",
+      "stage": "write_fixture",
+      "purpose": "A expired preview denied, no additional receipt",
+      "status": "FAIL",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286",
+      "failure_class": "TRANSPORT_EXECUTION_INCOMPLETE_NOT_BACKEND_BEHAVIOR_VERDICT",
+      "detail": "Q052 preview bound;302s natural wait;Q053 execute/Q054 lookup no HTTP; no known_not_applied assertion"
+    },
+    {
+      "id": "D01",
+      "stage": "disposition",
+      "purpose": "A phase deletes x2",
+      "status": "NOT_RUN",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286",
+      "detail": "Not executed: manifest stops all further mutations/disposition after W16 failure"
+    },
+    {
+      "id": "D02",
+      "stage": "disposition",
+      "purpose": "A/B metric delete; no hard cleanup",
+      "status": "NOT_RUN",
+      "evidence": "W1 RETRY1 immutable runtime result and exact partial admin postflight",
+      "run_id": "6e4a8306-5fba-447a-bd8a-87cf374cd286",
+      "detail": "Not executed: manifest stops all further mutations/disposition after W16 failure"
+    }
+  ],
+  "approved_account_ids": {
+    "A": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+    "B": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050"
+  },
+  "original_W1_manifest_sha256": "d0a579492fa472dfcb040248f9675520b3eca235d90216e4b780520d5c2545af",
+  "previous_R0_ledger": {
+    "file": "docs/m3/PROGRESS_M3_R0_BASIC_RESULTS_20261207.json",
+    "sha256": "818dab309ab8175ded8c2d789ca0a3c571631d3d6f93122658fdaeb69cd92c28"
+  },
+  "postflight": {
+    "observed_at": "2026-12-06T19:38:43.56006+00:00",
+    "file": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-retry1-postflight-1796585922833\\postflight-observed.json",
+    "sha256": "b19eac28214fe46f30add334d892bb6cbd0c143d5afd1aa11945a21efb48c542",
+    "exact_partial_match": true,
+    "retained_rows": 25
+  },
+  "current_disposition": "LIVE_SYNTHETIC_FIXTURES_RETAINED_NOT_SOFT_DELETED",
+  "overall_W1": "STOPPED_NOT_PASS",
+  "M3": "PARTIAL",
+  "limits": [
+    "W01-W15 PASS is bounded raw HTTP evidence; not overall W1/native/SDKwriter acceptance",
+    "W16 FAIL denotes incomplete transport execution; backend expiry verdict not established",
+    "D01/D02 not run, current data not restored or soft-deleted; no blind replay/rekey/cleanup",
+    "A/B logout NOT_CONFIRMED; no session revocation proof or older-session cleanup",
+    "R07-R09 remain NOT_RUN; no Storage/media/native evidence"
+  ],
+  "flutter_write_gate": false,
+  "storage_operations": 0
+}

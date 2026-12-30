@@ -1,0 +1,85 @@
+NOURA M3 — Repaired-adapter live clock capture + postflight — 2026-12-07
+Verdict: VALID_LIVE_CAPTURE_AND_NORMAL_POSTFLIGHT / OFFSET_INCONCLUSIVE / M3 PARTIAL.
+Three valid samples collected; this is not a nonzero-skew, zero-skew, SDK-cause or M3 acceptance verdict.
+
+Authorization, identities and pins
+Owner approved new repaired-adapter one-shot, no Auth/settings/data/Storage operations.
+Run cf3e4efe-3888-440f-b256-9df5f4a2fd57 now consumed. New root/claim, no old BEFORE or identity reused.
+Prepared294 capsule snapshotted outside Git; one new owner-start pin added as295.
+Original294 pin values unchanged. Old283/ac7e6c17 capsule and all claim/client/stop/raw
+pending result files stay byte-identical, as do approved271 and SDK262/246 roots/sources.
+Branch feat/ai-workflow-v2; HEAD baa327057527ba9c3648e0a270e02e3f05b132f7; index empty.
+No controller/helper/adapter/bridge/SQL/dependency/Android/app source edit or commit/push.
+Only activation/start authorization and separate reports/project-status docs changed.
+
+Actual normal flow
+Pinned .mjs imported by source-SHA cache revision; scope prepared before new claim.
+Raw plan/SQL SHA checked; strict UTF8/BOM and Python-equivalent LF text matched the
+unchanged exact SQL guard. No manual raw-fs scope construction or guard bypass.
+Fresh preflight observed15:58:30.317743local: healthy noura-dev, exact34, expected
+schema/ACL/history/account flags and Storage0. Unchanged freshness oracle checked live.
+Ordered PROJECT_PRE -> EXACT34_PRE -> CP01 -> CP02 -> CP03 -> EXACT34_POST -> PROJECT_POST.
+Actual7connector calls =3tableless clock SELECT +2metadata SELECT +2project reads.
+No retries, extra samples, Auth/PostgREST/SDK RPC, fixture/Storage/device operations.
+All replies received, no unresolved calls or local failure; controller exit0.
+Same capture PID15876/instance6678cfe4-1109-4060-aaf6-4dae3dc4f668/frequency10000000Hz
+across6BEFORE/AFTER events; helper complete seq6 exists, no stop file.
+Raw result CLOCK_OBSERVATIONS_REVIEW_REQUIRED/INCONCLUSIVE/3/postflight_verified=true
+remains immutable. No old raw result or historical pending flag was changed.
+
+Per-sample offset intervals
+Sign: server clock minus client clock; positive would mean server ahead.
+Units seconds. Approved engineering padP=0.100000s widens each endpoint bound.
+Raw intervals are disclosed only for audit; classification uses the preapproved padded bounds.
+Sample | raw interval | approved padded interval | client wall window | verdict
+CP01 | [-0.021370, +0.646392] | [-0.121370, +0.746392] | 0.667762 | INCONCLUSIVE
+CP02 | [-0.032699, +1.739760] | [-0.132699, +1.839760] | 1.772459 | INCONCLUSIVE
+CP03 | [+0.004493, +0.998513] | [-0.095507, +1.098513] | 0.994020 | INCONCLUSIVE
+
+All padded intervals contain0. Therefore no consistent strict positive/negative
+direction is established by this plan; zero offset is possible, not proved.
+Do not select unpadded CP03 as a posthoc verdict or remove/reduce the approved pad.
+No average, RTT/2 midpoint, assumed network symmetry, common intersection or point
+offset estimate is computed. Each interval concerns only its own sample time.
+The pad is an engineering margin, not certified clock accuracy or SDK TTL tolerance.
+
+Independent artifact audit / postflight
+After capture, read-only audit recomputed every server timestamp to integer microseconds,
+matched protocol/sample nonce to plan, verified all header/seq/PID/instance/runtime/helper
+fields and monotonic tick ordering, and reproduced exact integer/Fraction bounds.
+All endpoint/window/wall-versus-monotonic quality checks pass, as does3sample aggregation.
+Controller journal has exactly21causal events: reserve/dispatch/reply for each of7steps.
+Causality is established by this order and ACK flow, not by cross-clock timestamp order
+or filesystem mtime. The helper complete marker and child exit0 are checked.
+Fresh normal postflight observed15:58:35.123531local: exact34 namespace unchanged,
+expected schema/ACL/history/account flags/healthy project, photos0/Storage buckets0.
+This postflight ran inside the normal sequential bridge/controller flow, not manual
+external concurrent reads as in the older failed attempt. No extra DEV audit call.
+Repeated artifact structural oracle checks use fresh=False after the already guarded
+live exchange, so later report-writing age cannot be mistaken for a new fresh snapshot.
+Scope is the approved namespace, not global private-data byte parity.
+
+Limits and unchanged boundaries
+This establishes a valid bounded capture, not exact skew, absolute UTC accuracy or the
+private SDK rejection branch. It cannot retroactively identify the older SR30725eab cause
+or prove that issuedAfterObserverClock was caused by a stable offset at that earlier time.
+No Auth credentials/keys requested; no M2 login/logout/refresh/session operation.
+No clock/timezone/Windows Time/server timestamp generation/JWT/TTL/freshness/SDK guard change.
+Flutter/ordinary SDK progressWritesEnabled=false. No pending-key retirement or new fixture.
+Historical25PASS/3NOT_RUN, old W16FAIL/ambiguous key, both SDK SR assessments, failed-clock
+raw POSTFLIGHT_PENDING/external assessment, nativeNP NOT_RUN and M3 PARTIAL unchanged.
+No automatic rerun or fourth sample because the outcome is inconclusive. Any further
+measurement or corrective action would need its own explicit scope; none is started here.
+
+Artifacts / hashes
+active capsule a9e6c7ffd80340837adfca0b44566da7817dee28954ad9560e93082ea2128a6e
+approved plan 1988729d39ba4080e8677f18437b7928b846bef994fafaa78b43a8053353c0d7
+start record df6c5212a288c3fb4d8badfe5bff5002c69bc5015df213ccb0253692d172f788
+raw result ac8b269196f83e1b967b23227eb9314ddaf9f1765fb1e6659d97ae242b0cbedb
+claim 22a970eec358b2ed1f89b7874f568cdbb241d008c07883fbcc89a9c426439fbb
+preflight 7ee2b493f86ce7d5db4ae9a397fcb27acf97d0a9fa4663b69d83931242816eb0
+normal postflight 510a04febe1ec8276c212802ccab4840d82c6b034bd15dd04349795bfe97b238
+root C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-clock-adapter-live/cf3e4efe-3888-440f-b256-9df5f4a2fd57
+start/audit evidence C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-clock-adapter-start-1796633853334
+Raw C0/C1/S and counter/server frames stay outside Git under the approved measurement record.
+This report and derived ledger do not rewrite the raw capture or award M3 acceptance.

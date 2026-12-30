@@ -1,0 +1,205 @@
+NOURA M3 — SERVER CONFIRMATION UI REPORT (STANDALONE WIDGET)
+Date: 2026-12-09 (Asia/Saigon)
+Status: HANDOFF_FOR_CODEX_REVIEW
+Role: MANUAL_USER_RELAY_ANTIGRAVITY_UI_ONLY
+Integrated: false
+M3 Accepted: false
+AC-P/S Accepted: false
+
+1. WORKSPACE, BASELINE & PIN AUDIT
+- Workspace: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+- Branch: feat/m3-completion-20261207
+- HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7
+- Original frozen C:/dev checkout accessed or mutated: false
+- Subagents spawned: false
+- Git mutations (commit/stage/push/reset/stash/checkout): false
+- Task specification: docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_CURRENT_TASK_20261209.txt
+  SHA-256: c78daea504f7298262296009e96301580bd8c8c88e74a66061a5d3ff8489ce49
+- Source pin manifest: docs/m3/PROGRESS_M3_CONFIRMATION_UI_INTEGRATED_SOURCE_PINS_20261209.json
+  SHA-256: dd1dcd356e7a7e549d0be959097dcd1ebd3321826d4155ed9c0817218a463afa
+- Product data handoff reference: docs/m3/PROGRESS_M3_PRODUCT_DATA_HANDOFF_20261209.txt
+  SHA-256: daac3f6dfd3fb105c2e44fa10fb6b77a131ff0cd97b479464a1ff6e09a6767b9
+- Historical superseded task note: The earlier superseded task
+  (docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_TASK_20261209.txt /
+  PROGRESS_M3_CONFIRMATION_UI_SOURCE_PINS_20261209.json) had a pre-edit pin
+  mismatch on lib/features/progress/presentation/pages/progress_page.dart after
+  Codex integrated comparison media; work was stopped prior to any edits until
+  the owner explicitly redirected to the current integrated task and pin
+  manifest above.
+- Read-only source pin verification:
+  - Total pinned files: 18
+  - Pre-edit mismatches: 0
+  - Post-edit mismatches: 0
+  - All 4 allowlisted output files absent before edit: true
+
+2. ALLOWLIST & NON-ALLOWLIST WORKTREE CHANGES AUDIT
+- New files created by Antigravity (exact 4-file allowlist):
+  1. lib/features/progress/presentation/widgets/progress_confirmation_section.dart
+     SHA-256: a1708b4699d66c9fe3f4e3c967eed1bb35e82538458e93d3a8865439103e7758
+  2. test/features/progress/progress_confirmation_section_test.dart
+     SHA-256: bca165c3e3fae13896e40cc4d089faf88e751cbf6be6d8d4506116ae960718d8
+  3. docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.txt
+     (SHA-256 recorded in receipt.json outputs_sha256)
+  4. docs/m3/ANTIGRAVITY_PROGRESS_CONFIRMATION_UI_REPORT_20261209.receipt.json
+     (self-excluded from receipt.json; SHA-256 delivered out-of-band in relay)
+- Existing files modified by Antigravity: NONE (0).
+- Non-allowlist pre-existing worktree changes observed (UNTOUCHED by Antigravity):
+  - 11 pre-existing modified tracked files on feat/m3-completion-20261207:
+    android/app/build.gradle.kts, docs/ACCEPTANCE_CRITERIA.md,
+    docs/AI_PROJECT_BOARD.json, docs/DECISIONS.md, docs/PLAN.md,
+    docs/PRODUCT_SPEC.md, docs/STATUS.md, docs/THESIS_SCOPE_V2.md,
+    lib/app/router/app_router.dart, test/app/router/auth_routing_test.dart,
+    test/widget_test.dart.
+  - 719 pre-existing untracked files in the Codex worktree (plus the 4 new
+    allowlisted files created in this task). None of those pre-existing files
+    were modified, staged, or deleted.
+
+3. IMPLEMENTATION SUMMARY
+File: lib/features/progress/presentation/widgets/progress_confirmation_section.dart
+- Widget API:
+  ProgressConfirmationSection({
+    required ProgressController controller,
+    required ProgressDraftSubmission submission,
+    Key? key,
+  })
+- Lifecycle & boundaries:
+  - Parent owns both ProgressController and ProgressDraftSubmission; the widget
+    attaches/detaches its controller listener in initState/didUpdateWidget/dispose
+    and never disposes borrowed instances.
+  - Never calls submission.currentScope(), never imports or touches SDK, Auth,
+    SQLite, network, or private confirmation proof/secret fields, and never
+    parses server targets or duplicates comparison-media synchronization.
+- Closed write gate (submission.isEnabled == false):
+  - Displays controller.state.writeGateLabel clearly, keeps any local preview
+    visibly labeled as unsaved, and omits/disables all server-preview, confirm,
+    cancel, and recovery actions without touching callbacks or I/O.
+  - Does not override progressWritesEnabled or mutate state.canCommit (remains false).
+- Enabled business port flow (explicitly enabled via reviewed runtime/test hook):
+  - Explicit prepare() obtains an opaque PreparedProgressSubmission and displays
+    ticket.title, ticket.summary, and ticket.warningCodes (no auto-prepare or
+    auto-confirm on mount, form entry, reload, or rebuild).
+  - Explicit confirmation requires all warningCodes to be acknowledged and sends
+    them in exact server ticket.warningCodes order to
+    submission.confirm(ticket, userConfirmed: true, acknowledgedWarnings: ...).
+  - Explicit cancel calls
+    submission.confirm(ticket, userConfirmed: false, acknowledgedWarnings: [])
+    and discards the ticket locally without staging or executing.
+  - Any local form/draft or snapshot/session change immediately invalidates the
+    active ticket and requires preparing a new ticket.
+  - Unknown or ambiguous execution responses expose lookup-only recovery via
+    submission.reconcile(); never re-executes, never creates a new command key,
+    never deletes pending rows, and never claims notFound means safe retry.
+  - All caught errors render bounded generic Vietnamese banners; raw backend,
+    exception, body, or bearer/token text is never rendered.
+  - F1/P2 busy-ownership protection: monotonic _opToken and _instanceEpoch track
+    active async operations across session replacement (A->B and same-owner new
+    session), draft changes, controller/submission swaps, and unmount. Replacement
+    sessions unlock immediately; late completions or stale finally blocks from
+    superseded operations cannot clear a newer operation's busy state or announce
+    success/errors for old sessions.
+  - Responsive layout with >=48px touch targets and explicit SemanticsAction.tap
+    support on warning acknowledgement rows; verified at 320px and 390px widths
+    with 1.0x and 1.8x text scaling.
+- Stable widget keys:
+  - sectionKey: 'progress-confirmation-section'
+  - closedGateKey: 'progress-confirmation-closed-gate'
+  - unsavedPreviewNoticeKey: 'progress-confirmation-unsaved-preview'
+  - stateNoticeKey: 'progress-confirmation-state-notice'
+  - loadingKey: 'progress-confirmation-loading'
+  - prepareCardKey: 'progress-confirmation-prepare-card'
+  - prepareButtonKey: 'progress-confirmation-prepare'
+  - confirmationCardKey: 'progress-confirmation-ticket-card'
+  - ticketTitleKey: 'progress-confirmation-ticket-title'
+  - ticketSummaryKey: 'progress-confirmation-ticket-summary'
+  - warningsSectionKey: 'progress-confirmation-warnings'
+  - warningToggleKey(code): 'progress-confirmation-warning:$code'
+  - confirmButtonKey: 'progress-confirmation-confirm'
+  - cancelTicketButtonKey: 'progress-confirmation-cancel'
+  - recoverySectionKey: 'progress-confirmation-recovery'
+  - reconcileButtonKey: 'progress-confirmation-reconcile'
+  - statusMessageKey: 'progress-confirmation-status'
+
+4. INTERMEDIATE FAILURES PRESERVED & FIXED
+1. Run 1 (analyze + focused test compile error):
+   - Failure: Missing import `../../domain/progress.dart` for `ProgressSnapshot`
+     in `progress_confirmation_section.dart` (3 undefined_class errors).
+   - Logs:
+     - C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\analyze_confirmation_run1.log
+       SHA-256: ff63c1decc94f9bb1af690535f52f4b6dd30231c439cb76ea302df9c24a7c0e0
+     - C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\focused_confirmation_run1.log
+       SHA-256: 4a6561c220f1291fb142d4c166e0f9af772ef017f9a9e4c8b8699dd8d0fa6091
+   - Fix: Added `import '../../domain/progress.dart';` to
+     `progress_confirmation_section.dart`.
+2. Run 2 (focused widget tests: 9 passed, 2 failed; analyze: 0 issues):
+   - Failure A: Two-warning test tapped `confirmButtonKey` below the default
+     800x600 test viewport without scrolling it into view (`ensureVisible`).
+   - Failure B: Real SQLite recovery test called `prepare()` outside
+     `tester.runAsync` while using real `SqliteProgressPendingStore`, causing
+     `pumpAndSettle` timeout.
+   - Logs:
+     - C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\analyze_confirmation_run2.log
+       SHA-256: 01e89d68283ed304e0d201d5d8fa8eff19f1cb83047a69762043fd8a5350ad3e
+     - C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\focused_confirmation_run2.log
+       SHA-256: 757e9a73fe2af95e7397c48260bd11e3d63792694f90ce17fcfd4242b6aa4581
+   - Fix: Added `tester.ensureVisible` before tapping off-screen action buttons.
+3. Runs 3-7 (real SQLite recovery widget test harness zone interaction):
+   - Failure: Mixing Flutter's `FakeAsync` widget test zone with `sqflite_common_ffi`
+     and `tester.runAsync` caused either a zone deadlock (when `Completer` was
+     allocated in `FakeAsync` and awaited in `Zone.root`) or `prepare()` not
+     completing before `pumpAndSettle` (run 7 log:
+     C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\focused_confirmation_run7.log,
+     SHA-256: c7764c0a5ec74162ba13d177a2bd1ec2a0b70e973be89d9ee43939c5ceabcd2b).
+   - Fix: Used `databaseFactoryFfiNoIsolate` with real file-backed
+     `SqliteProgressPendingStore` bridged cleanly through `_RealZonePendingStore`
+     allocating `expectIo()` `Completer<void>` inside `Zone.root` (0 sleeps, 0
+     timers, deterministic real SQLite file close and reopen).
+
+5. FINAL VALIDATION COMMANDS & RESULTS
+1. Format check (allowlisted Dart files only):
+   Command: dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_confirmation_section.dart test/features/progress/progress_confirmation_section_test.dart
+   Exit code: 0
+   Summary: Formatted 2 files (0 changed) in 0.04 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\format_check_confirmation_final.log
+   Log SHA-256: 22409739bdba3b0a037f5d6faa6b501b20d7995f0d689fdcc6901e7bad6fc390
+
+2. Static analysis:
+   Command: flutter --suppress-analytics --no-version-check analyze --no-pub
+   Exit code: 0
+   Summary: No issues found! (ran in 2.7s)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\analyze_confirmation_final.log
+   Log SHA-256: 343929a3cfa36a5c92b24e91828a481a1c7f27e7698ebf77c88b5e23f92a52be
+
+3. Focused confirmation widget tests:
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_confirmation_section_test.dart
+   Exit code: 0
+   Summary: 00:02 +11: All tests passed! (11 passed, 0 failed, 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\focused_confirmation_final.log
+   Log SHA-256: e6dc538fa7dafaecc51ddd3fbeb498cd678c8200e9ae01807e0eb2d173d913ea
+
+4. Full Progress test suite:
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded --concurrency=1 test/features/progress
+   Exit code: 0
+   Summary: 01:04 +465: All tests passed! (465 passed = 454 existing + 11 new, 0 failed, 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\progress_suite_confirmation_final.log
+   Log SHA-256: eda135bd1dba1ab4e83927c5682d7643f8bbffc2e275df0449da1eedc67c2765
+
+5. Git diff whitespace/conflict check:
+   Command: git -C "C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura" diff --check
+   Exit code: 0
+   Summary: Clean diff check (0 errors; only pre-existing git LF->CRLF warnings on untouched docs).
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\git_diff_check_confirmation_final.log
+   Log SHA-256: 2a4b9a4583cd416fe40872dd15e4f86d0ceecdc599a8fed84a6136678251c82f
+
+6. EXPLICIT LIMITATIONS & NON-CLAIMS
+- Standalone widget only: ProgressConfirmationSection is NOT mounted in
+  ProgressPage, routes, or app shell. Codex owns mounting and integration after
+  independent review.
+- Production write gate remains closed (progressWritesEnabled == false) and
+  media gateway remains null/unwired. Only the existing loopback-only
+  ProgressDraftSubmission.forTesting hook was used inside host widget tests.
+- Tests use synthetic gateways, Completers, and a temporary host SQLite file
+  (deleted in finally); no real Auth, DEV/live database, Storage, real photos,
+  live credentials, or Android device/emulator execution was performed.
+- No claim of Android runtime behavior, live persistence, RLS, TTL, delete,
+  or visual-fidelity acceptance against reference images.
+- M3 and AC-P/S remain unaccepted pending independent Codex review and integration.

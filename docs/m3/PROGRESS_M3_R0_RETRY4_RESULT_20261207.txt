@@ -1,0 +1,72 @@
+NOURA M3 — R0 BASIC RETRY4 FINALIZED / ADMIN POSTFLIGHT — 07/12/2026
+STATUS: PASS_R0_BASIC_7_CASES. M3 remains PARTIAL; no owner milestone acceptance.
+
+Approval/source preservation
+Owner said earlier inputs were B-as-A/A-as-B and requested a new terminal.
+Expected A/B UID scope unchanged; email mapping was read-only owner-authorized.
+New one-shot run7ca88dd5-349a-4cd3-b9c3-95c5b3c29487 with diagnostic v1,
+same BASIC7/fixed read date2026-12-06/M2 idle/closed gate/no fixture/Storage.
+Verified repo C:/dev/noura-m2-workout-20261202-151651-verified,
+branch feat/ai-workflow-v2, HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+33/33source pins match, index empty. Old claimed runs/results remain exact.
+Runtime/Dart/SQL/SDK/dependency source unchanged by RETRY4 preparation/closeout.
+Credential entry remained hidden local memory-only; raw child output discarded.
+
+Runtime and finalization
+started2026-12-06T17:12:30.546906Z, finished17:12:44.121053Z
+(00:12:30-00:12:44local07/12). Child exit0.
+Raw result AWAITING_ADMIN_POSTFLIGHT, R01-R06 PASS/R10 NOT_RUN.
+Fresh independent metadata postflight then finalizer generated separate
+finalized.json PASS_R0_BASIC_7_CASES, R01-R06/R10 all PASS. Raw result not edited.
+Diagnostic complete/none/B. Correct getUser UID verified for approved A/B.
+39requests exact:6Auth (password/getUser each200, local logout each204),
+6positiveRPC200 (context/snapshot/lookup for A/B),9negativeRPC401
+(no bearer/malformed/tampered-signature across3RPC),18private-schema table GET
+limit0 probes406 with runner-required PGRST106/unexposed-schema classification.
+No retry/refresh/global/other-session logout, redirects, preview/execute/Storage.
+A/B null preference0/context and empty bounded snapshots accepted; lookup-only
+fresh keys returned not_found/known_not_applied=false, not noncommit proof.
+R05 demonstrates denial/unexposed schema, not direct private row SELECT or
+nonempty row-level owner isolation. R01 does not imply all outage fault branches.
+
+Fresh admin postflight
+Exact noura-dev/wuhxwgbhioooibquvbrt/ap-southeast-1 ACTIVE_HEALTHY.
+Observed2026-12-06T17:13:29.13776+00:00 (00:13:29local07/12), after finished.
+7schema sections/16migration entries/PG17.11 match pinned manifest; eligible
+A/B user/profile flags unchanged, all12Progress owner/table counts0, Storage0.
+Preflight freshness at run start and postflight order/freshness verified by
+finalizer. Metadata observes scope counts/schema; not legacy body-byte parity.
+No Auth settings/auth.sessions inventory/private body values read.
+
+Cleanup and remaining limitations
+Both new run-owned getUser-verified local logout204 requests accepted.
+This is NOT session-revocation proof, and NOT cleanup/revocation of earlier
+unconfirmed sessions from RETRY1/2/3. Those historical limitations retained.
+R07-R09 NOT_RUN; all18W cases NOT_RUN. W1 requires a concrete manifest plus
+separate write approval. Empty A/B data does not prove distinguishable-data
+owner isolation. No real expiry/revoke matrix/native/photo/Storage/AC-P/S/M3
+or production acceptance. Flutter/ordinary SDK write gates remain false.
+fixture_writes0/storage_operations0, no device/app/pending queue operation.
+
+Current case ledger and historical input
+New PROGRESS_M3_R0_BASIC_RESULTS_20261207.json:28cases,7PASS/21NOT_RUN.
+Original PROGRESS_M3_JWT_POSTGREST_CASES_20261206.json remains untouched as
+pinned historical template; its original NOT_RUN status is not current evidence.
+No fixture budgets/IDs or write approval inherited from that template.
+
+Evidence
+Run:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/m3-r0-live/7ca88dd5-349a-4cd3-b9c3-95c5b3c29487
+Preflight/activation/terminal:
+C:/Users/naru miner/AppData/Local/NouraAI/validation/20261207-m3-r0-retry4-start-1796577062009
+Postflight/assessment:
+C:\Users\naru miner\AppData\Local\NouraAI\validation\20261207-m3-r0-retry4-postflight-1796577208005
+Sibling receipt binds exact hashes, finalized.json and older evidence hashes.
+Checks:33pin/Git package check, raw trace HTTP/status/count matching, fresh
+metadata pack, finalizer PASS, immutable files,28case summary/JSON/diff checks.
+No runtime code edits, so previous1095Flutter/24Python/23loopback checks remain
+historical offline evidence; no fresh suite rerun claimed for docs-only closeout.
+Updated STATUS/PLAN/DECISIONS/board plus new result ledger/report/receipt.
+Author self-review only; no non-author acceptance. No commit/stage/push.
+Next boundary: prepare W1 manifest; do not write fixtures or create Storage
+without concrete separately authorized scope.

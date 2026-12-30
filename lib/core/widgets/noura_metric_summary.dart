@@ -23,19 +23,21 @@ class NouraMetricSummary extends StatelessWidget {
     required this.first,
     required this.second,
     required this.third,
+    this.fourth,
     super.key,
   });
 
   final NouraMetricItem first;
   final NouraMetricItem second;
   final NouraMetricItem third;
+  final NouraMetricItem? fourth;
 
   @override
   Widget build(BuildContext context) {
     final stack =
-        MediaQuery.sizeOf(context).width < 370 ||
-        MediaQuery.textScalerOf(context).scale(1) > 1.35;
-    final metrics = [first, second, third];
+        MediaQuery.sizeOf(context).width < 540 ||
+        MediaQuery.textScalerOf(context).scale(1) > 1.05;
+    final metrics = [first, second, third, ?fourth];
     return stack
         ? Column(
             children: [
@@ -66,6 +68,7 @@ class _MetricBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
+      excludeSemantics: true,
       label: '${item.label}: ${item.value}',
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -74,7 +77,12 @@ class _MetricBox extends StatelessWidget {
           border: Border.all(color: item.color.withValues(alpha: 0.28)),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: horizontal
+              ? const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm,
+                  vertical: AppSpacing.xs,
+                )
+              : const EdgeInsets.all(AppSpacing.md),
           child: horizontal
               ? Row(
                   children: [
@@ -85,15 +93,21 @@ class _MetricBox extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
-                      child: Text(
-                        item.label,
-                        style: Theme.of(context).textTheme.labelMedium,
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: AppSpacing.xs,
+                        children: [
+                          Text(
+                            item.label,
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
+                          Text(
+                            item.value,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Text(
-                      item.value,
-                      style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ],
                 )

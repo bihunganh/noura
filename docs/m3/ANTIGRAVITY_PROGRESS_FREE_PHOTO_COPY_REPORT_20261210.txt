@@ -1,0 +1,94 @@
+NOURA M3 — FREE PHOTO COPY ONLY DELIVERY REPORT (2026-12-10)
+Status: HANDOFF_FOR_CODEX_REVIEW (copy-only update; standalone widgets NOT mounted; gates CLOSED; M3 remains PARTIAL)
+Date: 2026-12-10 Asia/Saigon
+Role: MANUAL_USER_RELAY_ANTIGRAVITY_UI_COPY_ONLY
+
+1. WORKSPACE & INPUT IDENTITY
+- Target Worktree: C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+- Branch: feat/m3-completion-20261207
+- HEAD: baa327057527ba9c3648e0a270e02e3f05b132f7
+- Git stage / commit / reset / stash / clean performed: NO
+- Old pins, receipts, dirty work, P2/DUI-F1 fixes untouched: YES
+- Task File: docs/m3/ANTIGRAVITY_PROGRESS_FREE_PHOTO_COPY_TASK_20261210.txt
+  SHA-256: fc54a5c1a8dd33a41ddb8466f3183c12d5be65d408f1edc8c3167b8a1e733ce5
+- Pre-Edit Input SHA-256 Check (4/4 MATCH, 0 mismatches):
+  - lib/features/progress/presentation/widgets/progress_photo_entry_section.dart:
+    2865e38f6ab2546c271754fa970ab1468c272edf7aff2c8c0171dfd506a8a7dc (MATCH)
+  - lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart:
+    804ad0f0c1a1cbd07f8c29417cae2da609b979537173b9d0dd349e9b3467782c (MATCH)
+  - test/features/progress/progress_photo_entry_section_test.dart:
+    77d9a07dc02bd186391e6fc0f80d8ad49473d97b9291b68ac947a8474e18db06 (MATCH)
+  - test/features/progress/progress_photo_deletion_section_test.dart:
+    6ce0e7e79a35d2a70eea2c14fb6a57f5a2a4c4e9bb6e98e518477807682b5fdd (MATCH)
+
+2. ALLOWLISTED OUTPUTS (4 EDITED DART FILES + 1 NEW REPORT)
+1) EDIT lib/features/progress/presentation/widgets/progress_photo_entry_section.dart
+   Output SHA-256: 3d3d03b0f52987c169919664f173e0da7f78fc245df33d349c3ef766af29e754 (21149 bytes)
+2) EDIT lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart
+   Output SHA-256: 851c415a59c4828606e0d3f994137bd9b03c56b4f7ea08239554851cabc54d35 (28281 bytes)
+3) EDIT test/features/progress/progress_photo_entry_section_test.dart
+   Output SHA-256: d3fbbf0f0370c5149502e6771eb912412e15b51f1abebadcb32ff4e06c933b01 (48642 bytes)
+4) EDIT test/features/progress/progress_photo_deletion_section_test.dart
+   Output SHA-256: 4d6e635b50bd064f6b4cf3b55f468e4ab4c285991f8f3be33311e50c1e0b6024 (62799 bytes)
+5) NEW docs/m3/ANTIGRAVITY_PROGRESS_FREE_PHOTO_COPY_REPORT_20261210.txt (this report)
+
+3. COPY-ONLY CHANGES SUMMARY (NO LAYOUT / STATE / RECOVERY REWRITES)
+- Entry preview (progress_photo_entry_section.dart — normalizationNoticeKey):
+  - Replaced old server-implying normalization/EXIF-stripping copy with:
+    "Android đã chuẩn bị đúng bản JPEG này trước khi xem trước (JPEG ≤ 5 MiB, tối đa 3 ảnh/ngày). Xử lý nằm trên thiết bị nên không bảo đảm chuẩn hóa phía máy chủ với client bị chỉnh sửa và không cam kết xóa vĩnh viễn ảnh gốc hay mọi bản sao EXIF trên máy."
+- Deletion inspection / confirm / pending (progress_photo_deletion_section.dart):
+  - Removed all occurrences of old "xóa hoàn toàn".
+  - needsCheckNoticeKey: tightened wording so empty local journal does not imply app storage entry absence or access revocation.
+  - localHideNoticeKey (confirm card): explains immediate removal/hiding from app, private viewer, and comparison, withdrawal of access, and awaiting verified absence of the app storage entry; explicitly disclaims backups, provider bytes, downloaded copies, and screenshots.
+  - pendingNoticeKey (pending card): explains pending is NOT success and still holds the daily photo slot until verified absence of the app storage entry and withdrawal of access; explicitly forbids auto retry, uploading a new photo as workaround, sending a new request, or restoring display; explicitly disclaims backups, provider bytes, downloaded copies, and screenshots.
+- Unchanged invariants: all confirm/cancel/check/reconcile controls, widget keys, busy/session ownership, DUI-F1 rendered-consent guards, MenuAnchor owned popup, local image quarantine, semantics/48px targets, and 320/390px at 1.0x/1.8x scaling remain unchanged.
+- Tests: adjusted only expectations for the changed copy inside existing tests in progress_photo_entry_section_test.dart and progress_photo_deletion_section_test.dart (zero new tests added; zero implementation-mirroring or screenshot-fidelity claims).
+
+4. READ-ONLY CONTROLLER WORDING FLAGGED FOR CODEX FOLLOW-UP (NOT MODIFIED HERE)
+- lib/features/progress/application/progress_photo_deletion_controller.dart (read-only; SHA-256 unchanged: ed14aec3d381938f7991e4229c5ecb9847db3ab94eea88da36b897fc6fcc06ab):
+  - Line 469 (deleted phase): 'Đã xác minh xóa ảnh trên máy chủ.'
+    -> Recommend Codex narrow wording to verified absence of app storage entry + access revocation (avoiding any implication of physical provider/backup erasure).
+  - Line 470 (pending phase): 'Yêu cầu xóa ảnh đang chờ xác minh, chưa xác nhận object đã được xóa.'
+    -> Recommend Codex align "object đã được xóa" to app storage entry absence / access revocation and note that pending holds the daily slot.
+  - Lines 402, 431, 443 (unknown/null/reconcile-error pending messages):
+    - 'Chưa xác nhận kết quả xóa. Giữ yêu cầu và đối soát; không gửi lại.'
+    - 'Chưa có kết quả để xác minh xóa; không gửi lại yêu cầu.'
+    - 'Đối soát chưa xác nhận đã xóa. Yêu cầu vẫn được giữ.'
+    -> Recommend Codex consider noting that pending is not completion and still holds the daily slot when updating controller messages.
+
+5. VALIDATION RESULTS (ALL PASS, 0 FAILURES, 0 SKIPS)
+1) Format apply (4 allowlisted Dart files only):
+   Command: dart --suppress-analytics format lib/features/progress/presentation/widgets/progress_photo_entry_section.dart lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart test/features/progress/progress_photo_entry_section_test.dart test/features/progress/progress_photo_deletion_section_test.dart
+   Exit: 0 | Output: Formatted test/features/progress/progress_photo_deletion_section_test.dart; Formatted 4 files (1 changed) in 0.12 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\free_photo_copy_format_apply_20261210.log
+   Log SHA-256: bb66763eef46826957ba51d7ee51ad485f54bbb4e4b2a8dc3b8106d835cbd350
+2) Non-mutating format check (4 allowlisted Dart files only):
+   Command: dart --suppress-analytics format --output=none --set-exit-if-changed lib/features/progress/presentation/widgets/progress_photo_entry_section.dart lib/features/progress/presentation/widgets/progress_photo_deletion_section.dart test/features/progress/progress_photo_entry_section_test.dart test/features/progress/progress_photo_deletion_section_test.dart
+   Exit: 0 | Output: Formatted 4 files (0 changed) in 0.10 seconds.
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\free_photo_copy_format_check_20261210.log
+   Log SHA-256: 2b1fa34154f192f3cc3f09aca014222efcf6e286f997737fcd0b5d844aedd02e
+3) Static analysis:
+   Command: flutter --suppress-analytics --no-version-check analyze --no-pub
+   Exit: 0 | Output: No issues found! (ran in 5.1s)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\free_photo_copy_analyze_20261210.log
+   Log SHA-256: 17c6a1108388ac92d86752d635dc96e3ee47f4b6bbf144ece61b0edcb71f8ee6
+4) Focused two section widget tests:
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_photo_entry_section_test.dart test/features/progress/progress_photo_deletion_section_test.dart
+   Exit: 0 | Result: 00:06 +31: All tests passed! (31 passed: 11 entry section + 20 deletion section; 0 failed; 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\free_photo_copy_focused_tests_20261210.log
+   Log SHA-256: 26505daa4aaaf51341cec6978ee174f732a97a1f81f996751db6cb65ab29c8e3
+5) Unmodified Codex DUI-F1 regression check:
+   Command: flutter --suppress-analytics --no-version-check test --no-pub --reporter expanded test/features/progress/progress_photo_deletion_section_review_test.dart
+   Exit: 0 | Result: 00:00 +5: All tests passed! (5 passed; 0 failed; 0 skipped)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\free_photo_copy_dui_f1_review_test_20261210.log
+   Log SHA-256: 54c9fff051e68bc4b4e5c5309b309337424fd334352c697188c3f07a00ba8a84
+6) Git diff check:
+   Command: git -C "C:\Users\naru miner\.codex\worktrees\noura-m3-completion-20261207\noura" diff --check
+   Exit: 0 (0 errors; only pre-existing LF->CRLF warnings on untouched rolling docs)
+   Log: C:\Users\naru miner\.gemini\antigravity\brain\9a9b368b-de1e-4e54-808c-bd5dd8bc0011\scratch\free_photo_copy_git_diff_check_20261210.log
+   Log SHA-256: 42526e9f724e03a6c1b4cbda5d978de857ba74f29c18009e8e511a95abad0079
+
+6. LIMITS
+- Copy-only offline change on standalone widgets; no SDK/domain/controller/provider/theme/dependency/SQL changes.
+- No credentials, DEV/Auth/Storage/gate/buildAPK/install/device/Linux/host actions; no signed URL issuance.
+- No screenshot-fidelity, native Android runtime, live Storage, or M3/AC-P3 acceptance claim. M3 remains PARTIAL.

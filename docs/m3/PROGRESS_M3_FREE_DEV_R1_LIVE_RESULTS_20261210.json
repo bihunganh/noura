@@ -1,0 +1,147 @@
+{
+  "kind": "NOURA_M3_FREE_DEV_R1_LIVE_RESULTS",
+  "status": "FREE_CORE_DISABLED_SCHEMA_VERIFIED",
+  "run_id": "0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed",
+  "project_before": {
+    "id": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "status": "ACTIVE_HEALTHY",
+    "region": "ap-southeast-1",
+    "database_version": "17.11.0.003"
+  },
+  "project_after": {
+    "id": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "status": "ACTIVE_HEALTHY",
+    "region": "ap-southeast-1",
+    "database_version": "17.11.0.003"
+  },
+  "manifest": {
+    "path": "docs/m3/PROGRESS_M3_FREE_DEV_DISABLED_DEPLOY_R1_MANIFEST_20261210.json",
+    "sha256": "6decb9688ebc312aebcacf4f42157723fcdbbbd258164ff6a2a03bc8a32a78fe"
+  },
+  "counts": {
+    "requests": 6,
+    "metadata_reads": 5,
+    "migration_intents": 1,
+    "Auth": 0,
+    "Storage_HTTP": 0,
+    "fixture_object_writes": 0,
+    "device": 0
+  },
+  "migration": {
+    "name": "progress_m3_free_core_disabled_v1",
+    "query_utf8_lf_sha256": "6d99725804c2e37ba8cb11599074315c70358d71b37ce244ecab326a9b2caf3d",
+    "structured_ack": true,
+    "actual_guard_passed": "postgres migration guard and successful DDL; observer is not executor proof",
+    "version": "NOT_QUERIED_NO_EXTRA_CALL"
+  },
+  "preflight": {
+    "observer": "supabase_read_only_user",
+    "required_helpers_present": true,
+    "original_sdk_tables": 0,
+    "original_object_count": 0,
+    "source_pins": 21
+  },
+  "postflight": {
+    "checks": {
+      "structured_apply_ack": true,
+      "metadata_postflight": true,
+      "tables_and_closed_runtime": true,
+      "legacy_gate_unchanged": true,
+      "private_bucket_unchanged": true,
+      "app_data_counts_unchanged": true,
+      "admin_policy_unchanged": true,
+      "other_policy_fingerprint_unchanged": true,
+      "old_routines_unchanged": true,
+      "client_roles_unchanged": true,
+      "old_triggers_unchanged": true,
+      "private_routines_body_acl": true,
+      "API_routines_body_acl": true,
+      "new_trigger_definitions": true,
+      "RLS_enabled": true,
+      "restrictive_object_guard": true,
+      "insert_policy": true,
+      "select_policy": true,
+      "delete_policy": true
+    },
+    "passed": 19,
+    "total": 19,
+    "legacy_runtime": {
+      "rows": 1,
+      "closed_singleton": 1
+    },
+    "sdk_runtime": {
+      "rows": 1,
+      "closed_singleton": 1
+    },
+    "sdk_tables": 2,
+    "intent_rows": 0,
+    "bucket": {
+      "mime": [
+        "image/jpeg"
+      ],
+      "limit": 5242880,
+      "private": true,
+      "versioning": "DISABLED"
+    },
+    "object_catalog_count": 0,
+    "phase_rows": 2,
+    "metric_rows": 2,
+    "photo_state_counts": {},
+    "api_rpc_names": [
+      "sdk_photo_begin",
+      "sdk_photo_delete",
+      "sdk_photo_inspect",
+      "sdk_photo_reserve"
+    ],
+    "private_predicate_client_exec_only": [
+      "sdk_photo_allowed"
+    ],
+    "new_triggers": [
+      {
+        "name": "noura_sdk_photo_storage_barrier",
+        "type": 31,
+        "enabled": "O"
+      },
+      {
+        "name": "noura_sdk_photo_storage_published",
+        "type": 5,
+        "enabled": "O"
+      }
+    ],
+    "prior_triggers_preserved": true,
+    "other_storage_policies_preserved": true,
+    "non_delta_routines_preserved": true,
+    "new_table_client_grants": "No client grants in applied pinned SQL; RLS enabled. No new JWT/Data API test in this scope."
+  },
+  "preservation": {
+    "input_pins_matched": 21,
+    "history_files_unchanged": 603,
+    "index_empty": true,
+    "gates": "CLOSED",
+    "branch": "feat/m3-completion-20261207",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "tracked_dirty": 15,
+    "untracked": 1005
+  },
+  "scope_limits": {
+    "gates": "CLOSED",
+    "D2_replayed": false,
+    "old_claim_replayed": false,
+    "permission_escalation": false,
+    "key_input": false,
+    "code_change": false,
+    "Android_acceptance": false,
+    "M3": "PARTIAL"
+  },
+  "evidence_folder": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261210-m3-free-core-dev-disabled-r1\\0bd7a6d9-3bbd-479d-bd01-7b66b0dd38ed",
+  "remaining": [
+    "PostgREST cache/API visibility",
+    "actual user JWT/Storage API A/B/anon behavior",
+    "native JPEG codec/orientation/lifecycle",
+    "upload/delete ACK loss/race via actual API",
+    "exact APK/runtime/restart acceptance",
+    "provider physical erasure not a core guarantee"
+  ]
+}

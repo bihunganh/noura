@@ -1,0 +1,151 @@
+{
+  "Auth": 0,
+  "D1v04_authorization_sha256_unchanged": "43071602950cb19d1e2e6994260f480c77349946a73cfbc5b7dafcf4a05d4622",
+  "D1v04_authorization_unchanged": true,
+  "D1v04_claim_unchanged": true,
+  "D1v04_exact_runtime_files_unchanged": 46,
+  "D1v04_root_cause_identified": false,
+  "D1v04_run_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\m3-d1-v04\\740a7399-bb61-4f8c-b933-1d105b7d6d1f",
+  "DEV_calls": 0,
+  "Flutter_checks": [
+    {
+      "command": [
+        "C:/flutter/bin/dart.bat",
+        "--suppress-analytics",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "."
+      ],
+      "exit_code": 0,
+      "name": "format"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "analyze"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "test",
+        "--no-pub",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "name": "test"
+    },
+    {
+      "command": [
+        "C:/flutter/bin/flutter.bat",
+        "--suppress-analytics",
+        "--no-version-check",
+        "build",
+        "web",
+        "--no-pub"
+      ],
+      "exit_code": 0,
+      "name": "web"
+    }
+  ],
+  "Flutter_skipped": 25,
+  "Flutter_tests": 1405,
+  "HEAD": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+  "M3": "PARTIAL",
+  "SQL_apply": 0,
+  "Storage_calls": 0,
+  "Web_build": "PASS",
+  "Web_font_warning": "Existing CupertinoIcons font declaration warning",
+  "analyze_issues": 0,
+  "both_indexes_empty": true,
+  "branch": "feat/m3-completion-20261207",
+  "date": "2026-12-08",
+  "evidence_root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261208-m3-input-stage-v01",
+  "evidence_top_level_sha256": {
+    "analyze.log": "0a5433becefc3ae6b2ab1b41f0b3109382b3493d65243dccf3257b7d8dd9f6c2",
+    "before.json": "6ee2bebd936ef715bc6f08bd823ca571466b27fb6061fa705eb324b3395cff64",
+    "draft-capsule-before-review.json": "a25317d83130e703390126f220271273806d4da794e03a5b40285f95e67d4610",
+    "flutter_checks.py": "7cde4706bdad79c13b8086826565bc54be6d426470da89e598acd9914b5f4054",
+    "flutter_results.json": "7d3c250087f5b7be32978742753fca44374a5206d04384e5bc92903bc519c7e2",
+    "format.log": "f81e3462bd4d1ca68d499e10df4a1932392599c1bf015f7670e7968ee84d8612",
+    "frozen-diagnostic-regression.log": "dc6e90e50b55bc451128d2c4e41c3d2afa202b3d84c28bd923795725281e84a1",
+    "implementation-git-diff-check-final.txt": "0162782f4745463578a679b193d265dbbb165aed95d4658f8c12257996f82ebc",
+    "implementation-git-index-final.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "implementation-git-index-review.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "implementation-git-status-before.txt": "16be3637aea9567e60d3e405f3bc6f25609755c8daee33781998079a413cd90a",
+    "implementation-git-status-final.txt": "16be3637aea9567e60d3e405f3bc6f25609755c8daee33781998079a413cd90a",
+    "implementation-git-status-review.txt": "16be3637aea9567e60d3e405f3bc6f25609755c8daee33781998079a413cd90a",
+    "original-git-diff-check-final.txt": "0c2c2f5131e73bd680cd1b7e2aa2d93925b37b7f97830308a092e518a1aaf6e0",
+    "original-git-index-final.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original-git-index-review.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original-git-status-before.txt": "b650173723cf2ea3ca829c78192d063cc0a999a2e8e1706deae20101ee639ba2",
+    "original-git-status-final.txt": "b650173723cf2ea3ca829c78192d063cc0a999a2e8e1706deae20101ee639ba2",
+    "original-git-status-review.txt": "b650173723cf2ea3ca829c78192d063cc0a999a2e8e1706deae20101ee639ba2",
+    "synthetic-flow-example.json": "a11377cbf2a878bd35feb6b0d6e5b0333d4264b7c8ecb88cb94d95baec0e0060",
+    "test.log": "c1c1ddb4e97a39313a2654f352b138bd3ab8109848a28fb9c38b199186b8233f",
+    "unit-first.log": "f778e2cb1d12f48d2c8291f5536ece0f49a13820bf8cdda84f5e7b4c7eddd796",
+    "unit-release.log": "09266fa79394bfecdc924a76abd864f5e8fca7a477ee4fe3cf0924092d0e0d03",
+    "unit-reviewed.log": "5712706964dd5ab67e4fdfc3f034ef6cf02c4e26011d5451c499c5e562e74bc8",
+    "verification-before-receipt.json": "0ac9d6cf4bffedff068e1d3bca9f0d6dfcb03f7eb96070bc51a54326f6bd427a",
+    "web.log": "09af95fb06ce873bedbd150948e1e4f1623cf5caa824f62fecdf4ec9cfd4d9ce"
+  },
+  "fixture": 0,
+  "format_changed": 0,
+  "format_files": 290,
+  "frozen_diagnostic_regressions": 29,
+  "git_diff_check_exit": 0,
+  "input_collection_approved": false,
+  "key_prompt": 0,
+  "kind": "NOURA_D1_INPUT_STAGE_V01_OFFLINE_RECEIPT",
+  "native": 0,
+  "new_live_claim_created": false,
+  "new_live_permit_created": false,
+  "new_tests": {
+    "failed": 0,
+    "header": 15,
+    "input_flow": 27,
+    "total": 42
+  },
+  "new_timing_live_approved": false,
+  "operational_docs_sha256": {
+    "docs/AI_PROJECT_BOARD.json": "28c28d1a7f15819f49572d4ee5528545a67a9e07853e5b0eee72ccaf7cfd529d",
+    "docs/DECISIONS.md": "7c1915a93ff9c9601c95925c31adeefd48f1fcaf91fcca2bb180efc643f47021",
+    "docs/PLAN.md": "9a8dec1168a1275172bc86337cfd157d68d158571c60aca16c6b9ecbf056a2d0",
+    "docs/STATUS.md": "df18337bb89a7680c4e99db0b47f8263ae530d5cee4fc0941aada07b2cf64441"
+  },
+  "original_branch": "feat/ai-workflow-v2",
+  "outputs_sha256": {
+    "docs/m3/CODEX_PROGRESS_M3_D1_INPUT_STAGE_V01_OFFLINE_REVIEW_20261208.txt": "66d32dcb0f0331371466a099607565136b33baa3c9ed9764a5a2558f218cb589",
+    "docs/m3/PROGRESS_M3_D1_INPUT_STAGE_V01_CONTRACT_20261208.txt": "939a32672d48bd701f7bf9ee256bc418c71c3783e3c2ce8596b37aaca01c27af",
+    "docs/m3/PROGRESS_M3_D1_INPUT_STAGE_V01_OFFLINE_RESULTS_20261208.json": "ac233667d2dcad60c968e095d9b75272e18be1d88567f3ec56042e642ba9e64a",
+    "docs/m3/PROGRESS_M3_D1_INPUT_STAGE_V01_SOURCE_CAPSULE_20261208.json": "9402bf96da7f687bda504676a37be2c04f6c91f8cf61d8aeae47166369cce794",
+    "tools/progress_runtime/d1_header_input_offline_v01.py": "1ee4b0bc86e96344d82e4b234dae88445396a2521337b2461eff53cc908d38a3",
+    "tools/progress_runtime/d1_input_stage_offline_v01.py": "24bd69642204ff4f92512fdbafe9d22d17046b2d1897219aab37e4e191fd9b63",
+    "tools/progress_runtime/test_d1_header_input_offline_v01.py": "f88b6237ba57a108e9f1f43da06f39daea4be95d6252f493a55d459197d010b7",
+    "tools/progress_runtime/test_d1_input_stage_offline_v01.py": "2ee34eccd5ce97f6b08213e6ed83b70d2b382d3e55ecd87037898addaa291d52"
+  },
+  "owner_PRE_max_seconds_unchanged": 300,
+  "owner_execution_max_seconds_unchanged": 1800,
+  "proposed_input_absolute_max_seconds": 3600,
+  "proposed_local_READY_max_seconds": 30,
+  "protected_sources_unchanged": 752,
+  "provider_verified": false,
+  "real_input_integration_implemented": false,
+  "review": "docs/m3/CODEX_PROGRESS_M3_D1_INPUT_STAGE_V01_OFFLINE_REVIEW_20261208.txt",
+  "runtime_gate": false,
+  "self_excluded": true,
+  "self_review_only": true,
+  "source_capsule_sha256": "9402bf96da7f687bda504676a37be2c04f6c91f8cf61d8aeae47166369cce794",
+  "source_inputs": 5,
+  "status": "OFFLINE_COMPONENT_MODEL_REVIEWED",
+  "total_Python_tests": 71
+}

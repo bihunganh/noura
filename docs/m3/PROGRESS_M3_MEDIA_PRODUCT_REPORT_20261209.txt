@@ -1,0 +1,69 @@
+NOURA M3 — MEDIA / APP INTEGRATION CHECKPOINT — 09/12/2026
+M3 PARTIAL. Core app15/12; M3 target10/12 remains high risk.
+
+IMPLEMENTED
+- Android SDK media runtime composes existing credentials, grant and read ports;
+  dispose cancels both operations. Not installed as an enabled app gateway.
+- Backend service-only reservation, processing CAS, durable upload intent and
+  intent-bound publication.3slots/day, original15minute reservation deadline,
+  replay never grants another upload. No proof-free quota release on failure.
+- Server ports: immutable normalized JPEG upload, full readback/digest/size/
+  metadata-framing checks and opaque single-use publication witness. Unknown
+  responses remain pending; explicit reconciliation never re-uploads.
+- ProgressPage now mounts the comparison-media selection binding. Successful
+  image selection uses the same two exact dates/IDs as metrics and Review; a
+  newer metric/form intent wins over late images. Old images revoke immediately
+  when metric dates change. Existing Antigravity layout/widgets not rewritten.
+
+CHECKS ACTUALLY RUN
+14new SDK/host tests;9new comparison-binding tests. Frozen-source full Flutter:
+1451PASS,25SKIP,0FAIL,exit0. The2new race regressions pass INSIDE that complete
+run. Source baseline296files matched after completion. Format299Dart files,
+0changed; analyze0issues. Current integration Web build passed with existing
+CupertinoIcons warning. No Android device/APK execution or native acceptance.
+Node133PASS/0FAIL, including27new artifact/job cases. Local disposable PG17:
+67checks PASS, including real quota/claim races, lock/write expiry rollback and
+JS transports +actual SQL +actual pinned normalizer +simulated in-RAM Storage.
+Not actual PostgREST/Auth/Storage. All local clusters stopped; evidence retained.
+Earlier Node/fixture/analyze failures and a canceled mixed-timing integration
+batch with2observed failures remain separate; no focused/full result stitching.
+See author review and RESULTS for exact commands/status/logs.
+
+SOURCE / PARALLEL UI
+1206/1207prior source files unchanged. The sole intended existing-source change
+is ProgressPage (two added integration lines); exact prior bytes are archived.
+522external,214reference/toolchain,341original-runtime files preserved. Historical
+pins/receipts/claims unchanged; no reset/stash/stage/commit/push. Original workspace
+not edited. Only4rolling operational docs updated after raw-byte snapshots.
+Current confirmation UI task has18pins and supersedes the older16pin input
+baseline after Page integration. Owner reported forwarding UI work; Antigravity's
+two new widget/test files appeared DURING the Codex run. They are outside the
+frozen Codex baseline above, unreviewed and NOT included in its PASS/acceptance.
+Do not format/overwrite those files or claim the current entire dirty checkout
+including in-flight UI was validated. Await author report/receipt then review it.
+
+NEW OWNER-APPROVED READ-ONLY OBSERVATION
+Separate run92ba5f78-d757-44da-82cb-6934973b885b used exactly1scoped get_project
+invocation and1direct bucket GET. Project matched ACTIVE_HEALTHY. Actual result:
+HTTP400, semantic404, code NoSuchBucket, connection closed. Raw body not retained.
+The API reports a missing target bucket in this new request; not a key-input
+failure proved by this response. Old discarded bodies are NOT reconstructed.
+No app Auth, SQL apply, bucket/object/fixture write, clock/TTL/privilege change.
+Claim consumed, no retry; owned private console settled. See separate READ_ONCE
+result/receipt. It does not authorize D1 continuation or new photo-job deployment.
+
+NEXT / PRODUCT LIMITS
+Read-only observation resolved the missing diagnostic, not infrastructure deploy.
+Frozen D1 validator only admits literal HTTP404; it needs a small truthful
+HTTP/semantic classification change and new source/run baseline before another
+authorized start. Do not synthesize a fake HTTP404 or accept all400 as absent.
+Keep old D1 claims/packages/source evidence; avoid new controller/framework copies.
+New photo job SQL is outside D1 and needs a distinct reviewed deployment delta.
+Still missing: confirmation UI review/mount, enabled reviewed app composition,
+native image input/upload, hosted normalizer build/endpoint integration and actual
+physical-delete/absence/retention path. Windows codec evidence is not a hosted
+Linux/Edge capsule. Current disconnected photoLabel needs neutral copy before
+activation; no active-media visual fidelity claimed.
+Acceptance still requires exact Android APK save/reopen/compare, A own photo vs
+B/anon denial, TTL/no-store and deletion evidence. Existing W1/SR2 evidence is not
+rerun or promoted to that acceptance. No business/security shortcut proposed.

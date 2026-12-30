@@ -1,0 +1,70 @@
+NOURA M3 — WORKER / MIGRATION OFFLINE V01 — 09/12/2026
+
+ĐÃ DUYỆT
+Xây và review offline phần nối worker nhập key và quyền migration. Giữ879source,
+288external evidence và341original runtime. D1v06 pins/claim/receipt nguyênhash.
+Gate Flutter đóng; M3PARTIAL. Không realkey/DEV/Auth/elevation/hostedSQL/Storage/
+fixture/object. Không coi duyệt offline này hoặc D1v06 cũ là duyệt start.
+
+WORKER VÀ NHẬP KÍN
+Reader port nhận callback tường minh, không defaultgetpass, không tìm env/clipboard/
+credentialvault. NoTTY bị chặn trước callback; GetPassWarning là lỗi, không echo
+fallback. Kiểm header không trim/token-normalization. Unit tests chỉ inject reader
+giả. CLI realinput/live không tồn tại. Child process mode chỉ tạo2value SYNTHETIC
+cố định bên trong child; controller không gửi hoặc nhận key qua argv/env/IPC/files.
+RAM state không repr/log/keyhash, clear references khi reject/close/cancel/expiry/
+parent death/clock failure; late reader không làm READY sống lại. Python không
+đảm bảo zeroize immutable string/heap; không tuyên bố secure-memory erasure.
+
+LINK VỚI SESSION
+New hidden Python child dùng environment SystemDrive đã review và owned parent
+handle; stdin/stdout là bounded strict JSON frames, không terminal nhập thật.
+HMAC synthetic +run/PID/sequence/nonce/requesthash ràng buộc control messages,
+không là runtime authority. BIND kiểm status/challenge mới, package/scope/PID,
+metadataSHA/time; input3600s/execution1800s/metadata300s/READY30s giữ nguyên.
+Không gia hạn clock/TTL. HTTPnormal kiểm metadatafresh; POST chỉ đến boundexpiry.
+MCPmetadata vẫn ở key-free Session; worker chỉ tạo HTTP diagnostic SIMULATED,
+không networkport/SDK/provider. Full sourcepass phẳng trước/sau handoff, không
+cache authority/hash và không xếp ba fullscan trước response30s.
+
+DURABLE OBSERVATION
+Reserve synthetic readslot trước handoff; không replay. Result đãsanitized được
+seal vàexclusivewrite+fsync trước ACK. ACK mất: local readback boundrun/slot/
+request/metadata/package/scope, không dispatch lần nữa hoặc renewexpiry.
+Persistence/recovery thất bại giữ failure/unknown, không overwrite; phần POST
+quan sát được vẫn có thể tiếp tục theo Session. File/root chỉ new direct TEMP
+child noura-d1-worker-SYNTHETIC-*; không live run/input/grant/claim roots.
+Seals là test integrity, không bảo đảm secrecy/authenticity trước adversary biết
+synthetic key. Đây là durable SYNTHETIC protocol, chưa live durable authority.
+
+QUYỀN MIGRATION VÀ PAYLOAD ĐỀ XUẤT
+Tách actual readonly observer, catalog executor postgres, token scope declaration,
+global MCP readOnly mode và DEV executorproof. Owner-declared scope không phải
+fresh grant verification; không nhận tokenbytes. Client route database/query khác
+database/migrations; readOnly mode chặn apply_migration trong client. Không suy
+quyền executor từ catalog/supautils declaration hoặc clientsource. Mọi output
+executor_permission_proven/mutation_permitted/live_allowed=false; không SQLfallback,
+không yêu cầu token elevation. Ba mutation trong Session vẫn chặn vô điều kiện.
+
+Builder tạo2payload proposal mới: chèn DO guard ngay sau outerBEGIN của đúng
+2SQL đãpin, giữ nguyên toàn bộ bodyDDL. Guard kiểm current_user postgres,
+transaction không readonly, StorageRLS và clientrolegraph. Không SETROLE/GRANT/
+ownership/RLSbypass. Native ownership hoặc supautils permission chưa được chứng
+minh: PostgreSQL phải tự enforce privilege tại DDL gốc. Guard không tự biến
+declaration thànhproof. Guard chưa được DBtest; chỉ static/payload tests, không
+claim transaction/API migration-history behavior của DEV đã kiểm.
+NewargsSHA khác D1v06, phải reviewmanifest/start mới; không gửi payload này.
+Không tạo migrationfile/schemahistory bằng CLI hoặc apply bất kỳSQL nào.
+
+KIỂM CHỨNG / GIỚI HẠN
+Unit reader/lifecycle/time/crossbinding/header/redaction; actual Windows hidden
+process Sessionreadflow, EOF/close/rejectedcommands; beforeACK/localrecovery/write
+failure; source/hash/inventory; frozen relevant regressions; Flutter/AGENTS.
+Không visual privateconsole/realkey/nativeFlutter/independent review. Chưa real
+credentialworker entrypoint có ownergrant +runtimefresh authority +DEV executor
+proof. Các phần này cần versionoperational và review trước mọistart mới.
+
+Nguồn công khai tham khảo, khôngmetadataDEV:
+https://supabase.com/changelog.md
+https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/mcp-scoped-access
+MCP0.21.0 đangcài được đọc offline/bindsourcehash; khônggọi tool/provider.

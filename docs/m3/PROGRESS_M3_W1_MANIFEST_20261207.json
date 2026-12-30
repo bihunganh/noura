@@ -1,0 +1,5085 @@
+{
+  "status": "PROPOSED_FOR_OWNER_APPROVAL_NOT_EXECUTABLE",
+  "manifest_version": "noura-progress-w1-v1",
+  "date": "2026-12-07",
+  "run_id": "80347497-532d-49e0-990d-f627a16c1424",
+  "namespace_label": "W1 80347497",
+  "authorization": {
+    "preparation_requested": true,
+    "owner_request": "Ok tiếp tục chuẩn bị manifest W1 cụ thể để tôi duyệt, dùng đúng A/B M2. Giữ gate Flutter đóng, chưa ghi fixture hay tạo Storage.",
+    "fixture_write_approved": false,
+    "auth_start_approved": false,
+    "live_permitted": false,
+    "runner_implemented": false,
+    "storage_allowed": false,
+    "flutter_write_gate": false,
+    "approval_boundary": "Exact fixture/mutation/disposition scope only; runner must be built/reviewed/pinned before any explicit live start; no silent source/date/key/account changes"
+  },
+  "target": {
+    "project_ref": "wuhxwgbhioooibquvbrt",
+    "name": "noura-dev",
+    "url": "https://wuhxwgbhioooibquvbrt.supabase.co",
+    "region": "ap-southeast-1",
+    "postgres": "17.11"
+  },
+  "git": {
+    "branch": "feat/ai-workflow-v2",
+    "head": "baa327057527ba9c3648e0a270e02e3f05b132f7",
+    "index_must_be_empty": true
+  },
+  "accounts": {
+    "A": {
+      "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+      "scope": "M2 reused only for listed M3 synthetic fixture",
+      "credential_input": "local hidden, not chat/args/files",
+      "m2_session_impact": "Previously accepted risk; idle must be confirmed at actual start"
+    },
+    "B": {
+      "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+      "scope": "M2 reused only for listed M3 synthetic fixture",
+      "credential_input": "local hidden, not chat/args/files",
+      "m2_session_impact": "Previously accepted risk; idle must be confirmed at actual start"
+    }
+  },
+  "r0_prerequisite": {
+    "status": "PASS_R0_BASIC_7_CASES",
+    "run_id": "7ca88dd5-349a-4cd3-b9c3-95c5b3c29487",
+    "receipt_sha256": "327708e214765eab5ce353f63fb99ead29204a255c9d5ec4b386d57187a58785",
+    "not_extended_to_R07_R08_R09": true
+  },
+  "approved_business_rules": [
+    "No inclusive-date phase overlap per owner",
+    "One editable metrics record per owner/date"
+  ],
+  "proposals_requiring_this_approval": [
+    "Progress-only preference UTC1 for A/B remains after disposition",
+    "Synthetic dates/values/IDs/keys/envelopes and all exact requests",
+    "13successful mutations/14preview rows and retained tombstones/receipts",
+    "Natural expiry5minute wait and one local discarded response",
+    "Raw HTTP fixture testing only; no SDK writer gate activation"
+  ],
+  "date_selection": {
+    "timezone_proposed": "UTC",
+    "server_utc_today_at_preparation": "2026-12-06",
+    "observed_at": "2026-12-06T17:16:54.476433+00:00",
+    "calendar_at_preparation": {
+      "today": "2026-12-06",
+      "issued_at": "2026-12-06T17:16:54.47644+00:00",
+      "valid_until": "2026-12-06T17:21:54+00:00"
+    },
+    "calendar_is_already_preparation_only": "Never reuse calendar TTL for live start",
+    "metric_date": "2026-12-06",
+    "read_range": {
+      "from": "2026-12-06",
+      "to": "2026-12-19"
+    },
+    "phase_one": {
+      "start": "2026-12-06",
+      "end": "2026-12-12"
+    },
+    "phase_two": {
+      "start": "2026-12-13",
+      "end": "2026-12-19"
+    },
+    "overlap_probe": {
+      "start": "2026-12-12",
+      "end": "2026-12-14"
+    },
+    "fixed_dates_do_not_auto_shift": true,
+    "live_condition": "Fresh post-preference RPC UTC calendar.today >= fixed metric_date, same context UTC/version1; any mismatch stops; no fallback timezone"
+  },
+  "entity_ids": {
+    "phase_a_one": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+    "phase_a_two": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+    "phase_overlap_rejected": "f19d76e0-c027-461d-9909-329b8bb94011",
+    "metric_a": "736f9070-50f1-42c4-80ac-59c7781d326b",
+    "metric_b": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+    "metric_duplicate_rejected": "1afd9e14-3940-4e81-9bc2-10d0b6318bb6"
+  },
+  "commands": {
+    "A_PREF": {
+      "actor": "A",
+      "case": "W01",
+      "kind": "apply",
+      "key": "1bf4d6ef-cf03-4872-813f-3ceafc49eea4",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "preference_set",
+        "expected_version": 0,
+        "context": {
+          "timezone": null,
+          "preference_version": 0
+        },
+        "data": {
+          "timezone": "UTC"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}",
+      "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+      "warnings": [],
+      "expected_saved": {
+        "timezone": "UTC",
+        "version": 1
+      }
+    },
+    "B_PREF": {
+      "actor": "B",
+      "case": "W02",
+      "kind": "apply",
+      "key": "dc3b44e4-efc8-4a9c-ad46-55f4d070f95e",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "preference_set",
+        "expected_version": 0,
+        "context": {
+          "timezone": null,
+          "preference_version": 0
+        },
+        "data": {
+          "timezone": "UTC"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}",
+      "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+      "warnings": [],
+      "expected_saved": {
+        "timezone": "UTC",
+        "version": 1
+      }
+    },
+    "A_PHASE1": {
+      "actor": "A",
+      "case": "W03",
+      "kind": "apply",
+      "key": "f40768f2-baad-4b48-9908-27e2a4d8cf56",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "phase_create",
+        "expected_version": 0,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "start_date": "2026-12-06",
+          "end_date": "2026-12-12",
+          "name": "W1 80347497 P1",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-12\",\"id\":\"6225cace-e706-42c8-8bd5-e29dce7da4f1\",\"name\":\"W1 80347497 P1\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-06\"},\"expected_version\":0,\"operation\":\"phase_create\"}",
+      "envelope_sha256": "4f438ff3899bec36fb63ba69434d4ed0d4579ca42656eb9aa1686d5fbccabde9",
+      "warnings": [],
+      "expected_saved": {
+        "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "start_date": "2026-12-06",
+        "end_date": "2026-12-12",
+        "name": "W1 80347497 P1",
+        "objective": "Synthetic W1 fixture only",
+        "note": "W1 80347497",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    "A_OVERLAP": {
+      "actor": "A",
+      "case": "W04",
+      "kind": "reject_stale",
+      "key": "5c5dc0d4-abaf-4c86-a6d2-a9f6a6e6f05e",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "phase_create",
+        "expected_version": 0,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "f19d76e0-c027-461d-9909-329b8bb94011",
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-14",
+          "name": "W1 80347497 overlap",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-14\",\"id\":\"f19d76e0-c027-461d-9909-329b8bb94011\",\"name\":\"W1 80347497 overlap\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-12\"},\"expected_version\":0,\"operation\":\"phase_create\"}",
+      "envelope_sha256": "b6d9e9d79027912ad05a2716c806821998568af05adf5a6fdff3b9e07314e1fa",
+      "warnings": [],
+      "expected_saved": null
+    },
+    "A_PHASE2": {
+      "actor": "A",
+      "case": "W05",
+      "kind": "apply",
+      "key": "d79de78d-0790-4c16-a41a-1fb23b6a1e2c",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "phase_create",
+        "expected_version": 0,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "start_date": "2026-12-13",
+          "end_date": "2026-12-19",
+          "name": "W1 80347497 P2",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-19\",\"id\":\"0fce567a-c932-4f6e-aec3-bc3da2e00132\",\"name\":\"W1 80347497 P2\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-13\"},\"expected_version\":0,\"operation\":\"phase_create\"}",
+      "envelope_sha256": "5c805d5477bc70bc67224ce580fd9521e8f6778acc134075bacb3994d8e9d35b",
+      "warnings": [],
+      "expected_saved": {
+        "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-19",
+        "name": "W1 80347497 P2",
+        "objective": "Synthetic W1 fixture only",
+        "note": "W1 80347497",
+        "version": 1,
+        "deleted": false
+      }
+    },
+    "A_METRIC_CREATE": {
+      "actor": "A",
+      "case": "W06",
+      "kind": "apply",
+      "key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_create",
+        "expected_version": 0,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "weight_kg": "70.00",
+          "waist_cm": "80.00"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":\"80.00\",\"weight_kg\":\"70.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}",
+      "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f",
+      "warnings": [],
+      "expected_saved": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 1,
+        "deleted": false,
+        "weight_kg": "70.00",
+        "waist_cm": "80.00"
+      }
+    },
+    "A_DUPLICATE": {
+      "actor": "A",
+      "case": "W07",
+      "kind": "reject_stale",
+      "key": "c5320d42-36cc-4ab0-b6d1-04398cfe9e35",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_create",
+        "expected_version": 0,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "1afd9e14-3940-4e81-9bc2-10d0b6318bb6",
+          "date": "2026-12-06",
+          "weight_kg": "73.00",
+          "waist_cm": "83.00"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"1afd9e14-3940-4e81-9bc2-10d0b6318bb6\",\"waist_cm\":\"83.00\",\"weight_kg\":\"73.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}",
+      "envelope_sha256": "39387660bc3b5f4982097e291bc0a0beff7488ecff60ff3c0f5d33a4146c7114",
+      "warnings": [],
+      "expected_saved": null
+    },
+    "A_PATCH": {
+      "actor": "A",
+      "case": "W08",
+      "kind": "apply",
+      "key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_patch",
+        "expected_version": 1,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "weight_kg": "71.00",
+          "waist_cm": null
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":null,\"weight_kg\":\"71.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}",
+      "envelope_sha256": "8b241dc8f80a960c4669021089875a9d6e0dc7be438f9219c7d9ad17f3b95d1a",
+      "warnings": [],
+      "expected_saved": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 2,
+        "deleted": false,
+        "weight_kg": "71.00",
+        "waist_cm": null
+      }
+    },
+    "A_STALE": {
+      "actor": "A",
+      "case": "W09",
+      "kind": "reject_stale",
+      "key": "ca1c484d-8ca5-4c11-8149-a81a2b532e9f",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_patch",
+        "expected_version": 1,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "weight_kg": "75.00"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"weight_kg\":\"75.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}",
+      "envelope_sha256": "ab663be0e48c58de63aa8443456b38893fc6f82a42a932fa03da88d4194ed0a0",
+      "warnings": [],
+      "expected_saved": null
+    },
+    "A_DELETE": {
+      "actor": "A",
+      "case": "W10",
+      "kind": "apply",
+      "key": "a439edc8-2f58-4164-a673-178bc5e41f15",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_delete",
+        "expected_version": 2,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\"},\"expected_version\":2,\"operation\":\"metric_delete\"}",
+      "envelope_sha256": "7e90236dd69eb1637947444bc9da32374eb2cf64f56ada341a646f149390fdcd",
+      "warnings": [],
+      "expected_saved": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 3,
+        "deleted": true,
+        "weight_kg": null,
+        "waist_cm": null
+      }
+    },
+    "A_RESTORE": {
+      "actor": "A",
+      "case": "W12",
+      "kind": "apply",
+      "key": "44027067-4f61-4e80-afab-0aa7090a21a5",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_restore",
+        "expected_version": 3,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "weight_kg": "72.00",
+          "waist_cm": "82.00"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":\"82.00\",\"weight_kg\":\"72.00\"},\"expected_version\":3,\"operation\":\"metric_restore\"}",
+      "envelope_sha256": "9084d115e9376940dac55e7426c0664bb3a1ff54b2642c1b2434cc0b2da0a331",
+      "warnings": [],
+      "expected_saved": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 4,
+        "deleted": false,
+        "weight_kg": "72.00",
+        "waist_cm": "82.00"
+      }
+    },
+    "B_METRIC_CREATE": {
+      "actor": "B",
+      "case": "W13",
+      "kind": "apply",
+      "key": "0db17f76-cfb6-4e74-b871-093e97c9fa3d",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_create",
+        "expected_version": 0,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "date": "2026-12-06",
+          "weight_kg": "90.00",
+          "waist_cm": "100.00"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"684131bd-df81-48ab-8cc5-bb0f6d0fbdb2\",\"waist_cm\":\"100.00\",\"weight_kg\":\"90.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}",
+      "envelope_sha256": "e99a880ad233550c76052093ee1a6cb84197076754579b5e7dd17cda028ab37c",
+      "warnings": [],
+      "expected_saved": {
+        "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 1,
+        "deleted": false,
+        "weight_kg": "90.00",
+        "waist_cm": "100.00"
+      }
+    },
+    "B_FOREIGN_PATCH": {
+      "actor": "B",
+      "case": "W15",
+      "kind": "reject_stale",
+      "key": "7584051f-9c52-447a-930b-2759c75e950c",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_patch",
+        "expected_version": 4,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "weight_kg": "99.00"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"weight_kg\":\"99.00\"},\"expected_version\":4,\"operation\":\"metric_patch\"}",
+      "envelope_sha256": "910627851bb6d45f0514a222b3cd47635fe0021c7c0f67ea3c2825a5d0a7df4d",
+      "warnings": [],
+      "expected_saved": null
+    },
+    "A_EXPIRED": {
+      "actor": "A",
+      "case": "W16",
+      "kind": "expired",
+      "key": "97a04647-5e61-4201-ad18-0761264f63bb",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_patch",
+        "expected_version": 4,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06",
+          "weight_kg": "73.00"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"weight_kg\":\"73.00\"},\"expected_version\":4,\"operation\":\"metric_patch\"}",
+      "envelope_sha256": "31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb",
+      "warnings": [],
+      "expected_saved": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 5,
+        "deleted": false,
+        "weight_kg": "73.00",
+        "waist_cm": "82.00"
+      }
+    },
+    "A_PHASE1_DELETE": {
+      "actor": "A",
+      "case": "D01",
+      "kind": "apply",
+      "key": "b6c01e41-1122-42f4-995e-db21360aa263",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "phase_delete",
+        "expected_version": 1,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"id\":\"6225cace-e706-42c8-8bd5-e29dce7da4f1\"},\"expected_version\":1,\"operation\":\"phase_delete\"}",
+      "envelope_sha256": "c672f787197bbe6124694f451cd22d17af3e82f3940867e51928b74d94e72978",
+      "warnings": [],
+      "expected_saved": {
+        "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "start_date": "2026-12-06",
+        "end_date": "2026-12-12",
+        "name": "W1 80347497 P1",
+        "objective": "Synthetic W1 fixture only",
+        "note": "W1 80347497",
+        "version": 2,
+        "deleted": true
+      }
+    },
+    "A_PHASE2_DELETE": {
+      "actor": "A",
+      "case": "D01",
+      "kind": "apply",
+      "key": "b12c33b3-1fab-44a6-b97a-c9fbc8fccf51",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "phase_delete",
+        "expected_version": 1,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"id\":\"0fce567a-c932-4f6e-aec3-bc3da2e00132\"},\"expected_version\":1,\"operation\":\"phase_delete\"}",
+      "envelope_sha256": "adf2fbb11b78abce43cd9c501c9c696c2b1f7018c82d5a2548ba73263333f753",
+      "warnings": [],
+      "expected_saved": {
+        "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-19",
+        "name": "W1 80347497 P2",
+        "objective": "Synthetic W1 fixture only",
+        "note": "W1 80347497",
+        "version": 2,
+        "deleted": true
+      }
+    },
+    "A_FINAL_DELETE": {
+      "actor": "A",
+      "case": "D02",
+      "kind": "apply",
+      "key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_delete",
+        "expected_version": 4,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "date": "2026-12-06"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\"},\"expected_version\":4,\"operation\":\"metric_delete\"}",
+      "envelope_sha256": "460d3300f04d6153e5c65e6801fc44bb2dfada6461bf0811c94e6a81574df08a",
+      "warnings": [],
+      "expected_saved": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 5,
+        "deleted": true,
+        "weight_kg": null,
+        "waist_cm": null
+      }
+    },
+    "B_FINAL_DELETE": {
+      "actor": "B",
+      "case": "D02",
+      "kind": "apply",
+      "key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+      "envelope": {
+        "contract": "noura-progress-server-v1",
+        "operation": "metric_delete",
+        "expected_version": 1,
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1
+        },
+        "data": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "date": "2026-12-06"
+        }
+      },
+      "canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"684131bd-df81-48ab-8cc5-bb0f6d0fbdb2\"},\"expected_version\":1,\"operation\":\"metric_delete\"}",
+      "envelope_sha256": "4f81373a6d7377c2d33f9c0546c7fb010362bf2e568911317958b6be1d92fccb",
+      "warnings": [],
+      "expected_saved": {
+        "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 2,
+        "deleted": true,
+        "weight_kg": null,
+        "waist_cm": null
+      }
+    }
+  },
+  "request_schedule": [
+    {
+      "id": "Q001",
+      "channel": "auth",
+      "actor": "A",
+      "operation": "password",
+      "method": "POST",
+      "path": "/auth/v1/token?grant_type=password",
+      "case": "AUTH_PREFLIGHT",
+      "expected_http": 200,
+      "credential_source": "LOCAL_HIDDEN_RAM_ONLY",
+      "no_retry": true
+    },
+    {
+      "id": "Q002",
+      "channel": "auth",
+      "actor": "A",
+      "operation": "getUser",
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "case": "AUTH_PREFLIGHT",
+      "expected_http": 200,
+      "credential_source": "LOCAL_HIDDEN_RAM_ONLY",
+      "no_retry": true
+    },
+    {
+      "id": "Q003",
+      "channel": "auth",
+      "actor": "B",
+      "operation": "password",
+      "method": "POST",
+      "path": "/auth/v1/token?grant_type=password",
+      "case": "AUTH_PREFLIGHT",
+      "expected_http": 200,
+      "credential_source": "LOCAL_HIDDEN_RAM_ONLY",
+      "no_retry": true
+    },
+    {
+      "id": "Q004",
+      "channel": "auth",
+      "actor": "B",
+      "operation": "getUser",
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "case": "AUTH_PREFLIGHT",
+      "expected_http": 200,
+      "credential_source": "LOCAL_HIDDEN_RAM_ONLY",
+      "no_retry": true
+    },
+    {
+      "id": "Q005",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "context",
+      "case": "PREFLIGHT",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_context",
+      "parameters": {
+        "p_request_nonce": "a1d5232b-3a12-4efc-ba20-e9901a417efc"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "context",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "a1d5232b-3a12-4efc-ba20-e9901a417efc",
+        "context": {
+          "timezone": null,
+          "preference_version": 0,
+          "calendar": "NULL"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q006",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "snapshot",
+      "case": "PREFLIGHT",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "e6238a12-dd3f-4105-a6a3-71bf1cc8cf84",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "e6238a12-dd3f-4105-a6a3-71bf1cc8cf84",
+        "snapshot": {
+          "phases": [],
+          "metrics": [],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q007",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "context",
+      "case": "PREFLIGHT",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_context",
+      "parameters": {
+        "p_request_nonce": "00845d0f-8419-4363-9071-e3c13ce73c51"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "context",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "00845d0f-8419-4363-9071-e3c13ce73c51",
+        "context": {
+          "timezone": null,
+          "preference_version": 0,
+          "calendar": "NULL"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q008",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "snapshot",
+      "case": "PREFLIGHT",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "112b2e2d-2069-4bdd-a3b8-0e8d11f240d3",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "112b2e2d-2069-4bdd-a3b8-0e8d11f240d3",
+        "snapshot": {
+          "phases": [],
+          "metrics": [],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q009",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W01",
+      "command": "A_PREF",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "89b0a5b8-72ee-451d-bc94-4f864bab0248",
+        "p_command_key": "1bf4d6ef-cf03-4872-813f-3ceafc49eea4",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "89b0a5b8-72ee-451d-bc94-4f864bab0248",
+        "command_key": "1bf4d6ef-cf03-4872-813f-3ceafc49eea4",
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+        "outcome": "preview",
+        "target": {
+          "timezone": "UTC",
+          "version": 1
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q010",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "W01",
+      "command": "A_PREF",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "23ee89a2-2d7c-494e-befd-36f97bcbe03a",
+        "p_command_key": "1bf4d6ef-cf03-4872-813f-3ceafc49eea4",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "23ee89a2-2d7c-494e-befd-36f97bcbe03a",
+        "command_key": "1bf4d6ef-cf03-4872-813f-3ceafc49eea4",
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "timezone": "UTC",
+          "version": 1
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_PREF",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q011",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "W01",
+      "command": "A_PREF",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "84bd4a19-b7cb-4ae0-8368-7c316b601bc7",
+        "p_command_key": "1bf4d6ef-cf03-4872-813f-3ceafc49eea4",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "84bd4a19-b7cb-4ae0-8368-7c316b601bc7",
+        "command_key": "1bf4d6ef-cf03-4872-813f-3ceafc49eea4",
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "timezone": "UTC",
+          "version": 1
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q012",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "context",
+      "case": "W01",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_context",
+      "parameters": {
+        "p_request_nonce": "c69ed5d1-f3a1-4ea9-b911-fe6785bfa802"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "context",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "c69ed5d1-f3a1-4ea9-b911-fe6785bfa802",
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1,
+          "calendar": "FRESH_SERVER_UTC_TODAY_GE_FIXED_DATE"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q013",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "preview",
+      "case": "W02",
+      "command": "B_PREF",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "c94aaa43-28a2-4537-b9ce-f4ed7a7c0ca1",
+        "p_command_key": "dc3b44e4-efc8-4a9c-ad46-55f4d070f95e",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "c94aaa43-28a2-4537-b9ce-f4ed7a7c0ca1",
+        "command_key": "dc3b44e4-efc8-4a9c-ad46-55f4d070f95e",
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+        "outcome": "preview",
+        "target": {
+          "timezone": "UTC",
+          "version": 1
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q014",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "execute",
+      "case": "W02",
+      "command": "B_PREF",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "c3bccde7-23aa-401b-8315-734c2f8845b9",
+        "p_command_key": "dc3b44e4-efc8-4a9c-ad46-55f4d070f95e",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "c3bccde7-23aa-401b-8315-734c2f8845b9",
+        "command_key": "dc3b44e4-efc8-4a9c-ad46-55f4d070f95e",
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "timezone": "UTC",
+          "version": 1
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "B_PREF",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q015",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "lookup",
+      "case": "W02",
+      "command": "B_PREF",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "9e7a8a4c-c13c-4b69-896d-ea78d70a992f",
+        "p_command_key": "dc3b44e4-efc8-4a9c-ad46-55f4d070f95e",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":0,\"timezone\":null},\"contract\":\"noura-progress-server-v1\",\"data\":{\"timezone\":\"UTC\"},\"expected_version\":0,\"operation\":\"preference_set\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "9e7a8a4c-c13c-4b69-896d-ea78d70a992f",
+        "command_key": "dc3b44e4-efc8-4a9c-ad46-55f4d070f95e",
+        "envelope_sha256": "3dabdafe1c654c646b58543a4966c7fd58ed415ad8b74c380465bd0665b14bae",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "timezone": "UTC",
+          "version": 1
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q016",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "context",
+      "case": "W02",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_context",
+      "parameters": {
+        "p_request_nonce": "32b2b5c7-f4bd-43fa-9050-3a04e53109d9"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "context",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "32b2b5c7-f4bd-43fa-9050-3a04e53109d9",
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1,
+          "calendar": "FRESH_SERVER_UTC_TODAY_GE_FIXED_DATE"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q017",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W03",
+      "command": "A_PHASE1",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "1f37cbb4-072e-4dcf-a64f-2f2dde40d997",
+        "p_command_key": "f40768f2-baad-4b48-9908-27e2a4d8cf56",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-12\",\"id\":\"6225cace-e706-42c8-8bd5-e29dce7da4f1\",\"name\":\"W1 80347497 P1\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-06\"},\"expected_version\":0,\"operation\":\"phase_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "1f37cbb4-072e-4dcf-a64f-2f2dde40d997",
+        "command_key": "f40768f2-baad-4b48-9908-27e2a4d8cf56",
+        "envelope_sha256": "4f438ff3899bec36fb63ba69434d4ed0d4579ca42656eb9aa1686d5fbccabde9",
+        "outcome": "preview",
+        "target": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-06",
+          "end_date": "2026-12-12",
+          "name": "W1 80347497 P1",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 1,
+          "deleted": false
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q018",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "W03",
+      "command": "A_PHASE1",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "be0f12bb-44e4-4c89-bcf3-e9909c90da0b",
+        "p_command_key": "f40768f2-baad-4b48-9908-27e2a4d8cf56",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-12\",\"id\":\"6225cace-e706-42c8-8bd5-e29dce7da4f1\",\"name\":\"W1 80347497 P1\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-06\"},\"expected_version\":0,\"operation\":\"phase_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "be0f12bb-44e4-4c89-bcf3-e9909c90da0b",
+        "command_key": "f40768f2-baad-4b48-9908-27e2a4d8cf56",
+        "envelope_sha256": "4f438ff3899bec36fb63ba69434d4ed0d4579ca42656eb9aa1686d5fbccabde9",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-06",
+          "end_date": "2026-12-12",
+          "name": "W1 80347497 P1",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 1,
+          "deleted": false
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_PHASE1",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q019",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "W03",
+      "command": "A_PHASE1",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "007e4565-1937-4f76-961a-ce10cf1f6bb1",
+        "p_command_key": "f40768f2-baad-4b48-9908-27e2a4d8cf56",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-12\",\"id\":\"6225cace-e706-42c8-8bd5-e29dce7da4f1\",\"name\":\"W1 80347497 P1\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-06\"},\"expected_version\":0,\"operation\":\"phase_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "007e4565-1937-4f76-961a-ce10cf1f6bb1",
+        "command_key": "f40768f2-baad-4b48-9908-27e2a4d8cf56",
+        "envelope_sha256": "4f438ff3899bec36fb63ba69434d4ed0d4579ca42656eb9aa1686d5fbccabde9",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-06",
+          "end_date": "2026-12-12",
+          "name": "W1 80347497 P1",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 1,
+          "deleted": false
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q020",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W04",
+      "command": "A_OVERLAP",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "225caca5-c20e-40c1-b9aa-44935001650e",
+        "p_command_key": "5c5dc0d4-abaf-4c86-a6d2-a9f6a6e6f05e",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-14\",\"id\":\"f19d76e0-c027-461d-9909-329b8bb94011\",\"name\":\"W1 80347497 overlap\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-12\"},\"expected_version\":0,\"operation\":\"phase_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "225caca5-c20e-40c1-b9aa-44935001650e",
+        "command_key": "5c5dc0d4-abaf-4c86-a6d2-a9f6a6e6f05e",
+        "envelope_sha256": "b6d9e9d79027912ad05a2716c806821998568af05adf5a6fdff3b9e07314e1fa",
+        "outcome": "rejected",
+        "known_not_applied": true,
+        "stale": true
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q021",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W05",
+      "command": "A_PHASE2",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "b86b590e-22ce-4567-880d-5aa73badb653",
+        "p_command_key": "d79de78d-0790-4c16-a41a-1fb23b6a1e2c",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-19\",\"id\":\"0fce567a-c932-4f6e-aec3-bc3da2e00132\",\"name\":\"W1 80347497 P2\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-13\"},\"expected_version\":0,\"operation\":\"phase_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "b86b590e-22ce-4567-880d-5aa73badb653",
+        "command_key": "d79de78d-0790-4c16-a41a-1fb23b6a1e2c",
+        "envelope_sha256": "5c805d5477bc70bc67224ce580fd9521e8f6778acc134075bacb3994d8e9d35b",
+        "outcome": "preview",
+        "target": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-13",
+          "end_date": "2026-12-19",
+          "name": "W1 80347497 P2",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 1,
+          "deleted": false
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q022",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "W05",
+      "command": "A_PHASE2",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "74a77b23-f2c6-4d48-9100-a2ee3c12349e",
+        "p_command_key": "d79de78d-0790-4c16-a41a-1fb23b6a1e2c",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-19\",\"id\":\"0fce567a-c932-4f6e-aec3-bc3da2e00132\",\"name\":\"W1 80347497 P2\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-13\"},\"expected_version\":0,\"operation\":\"phase_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "74a77b23-f2c6-4d48-9100-a2ee3c12349e",
+        "command_key": "d79de78d-0790-4c16-a41a-1fb23b6a1e2c",
+        "envelope_sha256": "5c805d5477bc70bc67224ce580fd9521e8f6778acc134075bacb3994d8e9d35b",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-13",
+          "end_date": "2026-12-19",
+          "name": "W1 80347497 P2",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 1,
+          "deleted": false
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_PHASE2",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q023",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "W05",
+      "command": "A_PHASE2",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "819d67cd-489b-401d-b48f-87b2358a9fdb",
+        "p_command_key": "d79de78d-0790-4c16-a41a-1fb23b6a1e2c",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"end_date\":\"2026-12-19\",\"id\":\"0fce567a-c932-4f6e-aec3-bc3da2e00132\",\"name\":\"W1 80347497 P2\",\"note\":\"W1 80347497\",\"objective\":\"Synthetic W1 fixture only\",\"start_date\":\"2026-12-13\"},\"expected_version\":0,\"operation\":\"phase_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "819d67cd-489b-401d-b48f-87b2358a9fdb",
+        "command_key": "d79de78d-0790-4c16-a41a-1fb23b6a1e2c",
+        "envelope_sha256": "5c805d5477bc70bc67224ce580fd9521e8f6778acc134075bacb3994d8e9d35b",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-13",
+          "end_date": "2026-12-19",
+          "name": "W1 80347497 P2",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 1,
+          "deleted": false
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q024",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W06",
+      "command": "A_METRIC_CREATE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "98387df7-e634-47bd-88d3-1e3ff1e370dc",
+        "p_command_key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":\"80.00\",\"weight_kg\":\"70.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "98387df7-e634-47bd-88d3-1e3ff1e370dc",
+        "command_key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f",
+        "outcome": "preview",
+        "target": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 1,
+          "deleted": false,
+          "weight_kg": "70.00",
+          "waist_cm": "80.00"
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q025",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "W06",
+      "command": "A_METRIC_CREATE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "d0123f20-9251-4fcd-a883-210c5a32eb47",
+        "p_command_key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":\"80.00\",\"weight_kg\":\"70.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "d0123f20-9251-4fcd-a883-210c5a32eb47",
+        "command_key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 1,
+          "deleted": false,
+          "weight_kg": "70.00",
+          "waist_cm": "80.00"
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_METRIC_CREATE",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q026",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "W06",
+      "command": "A_METRIC_CREATE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "b6782625-d8b9-4ccf-9b0f-8d50b7e977b7",
+        "p_command_key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":\"80.00\",\"weight_kg\":\"70.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "b6782625-d8b9-4ccf-9b0f-8d50b7e977b7",
+        "command_key": "414f2d1e-09b1-4047-af2a-3eecf1f2ba2b",
+        "envelope_sha256": "e3b598fff7fcb72587e8aa25647076b8356dc88f1a540d311bc3cdaf76f3747f",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 1,
+          "deleted": false,
+          "weight_kg": "70.00",
+          "waist_cm": "80.00"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q027",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "snapshot",
+      "case": "W06",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "f3dc8f05-0913-4afd-8dc2-2cfb4d595aa7",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "f3dc8f05-0913-4afd-8dc2-2cfb4d595aa7",
+        "snapshot": {
+          "phases": [
+            {
+              "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-06",
+              "end_date": "2026-12-12",
+              "name": "W1 80347497 P1",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            },
+            {
+              "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-13",
+              "end_date": "2026-12-19",
+              "name": "W1 80347497 P2",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            }
+          ],
+          "metrics": [
+            {
+              "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "date": "2026-12-06",
+              "timezone_snapshot": "UTC",
+              "version": 1,
+              "deleted": false,
+              "weight_kg": "70.00",
+              "waist_cm": "80.00"
+            }
+          ],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q028",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W07",
+      "command": "A_DUPLICATE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "8b9285cd-298f-4def-8ac8-21f524ea0c53",
+        "p_command_key": "c5320d42-36cc-4ab0-b6d1-04398cfe9e35",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"1afd9e14-3940-4e81-9bc2-10d0b6318bb6\",\"waist_cm\":\"83.00\",\"weight_kg\":\"73.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "8b9285cd-298f-4def-8ac8-21f524ea0c53",
+        "command_key": "c5320d42-36cc-4ab0-b6d1-04398cfe9e35",
+        "envelope_sha256": "39387660bc3b5f4982097e291bc0a0beff7488ecff60ff3c0f5d33a4146c7114",
+        "outcome": "rejected",
+        "known_not_applied": true,
+        "stale": true
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q029",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W08",
+      "command": "A_PATCH",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "3079f1d7-c7ca-4572-b780-151d7d3a861f",
+        "p_command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":null,\"weight_kg\":\"71.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "3079f1d7-c7ca-4572-b780-151d7d3a861f",
+        "command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "envelope_sha256": "8b241dc8f80a960c4669021089875a9d6e0dc7be438f9219c7d9ad17f3b95d1a",
+        "outcome": "preview",
+        "target": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 2,
+          "deleted": false,
+          "weight_kg": "71.00",
+          "waist_cm": null
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q030",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W08",
+      "command": "A_PATCH",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "e950bd53-7a3c-4b41-9a3e-5ed12e2ae8f0",
+        "p_command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":null,\"weight_kg\":\"71.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "e950bd53-7a3c-4b41-9a3e-5ed12e2ae8f0",
+        "command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "envelope_sha256": "8b241dc8f80a960c4669021089875a9d6e0dc7be438f9219c7d9ad17f3b95d1a",
+        "outcome": "preview",
+        "target": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 2,
+          "deleted": false,
+          "weight_kg": "71.00",
+          "waist_cm": null
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": "A_PATCH"
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q031",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "W08",
+      "command": "A_PATCH",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "10cce066-8ed2-4321-b797-c751bced8c39",
+        "p_command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":null,\"weight_kg\":\"71.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "application_ack": "DISCARDED_NOT_ACCEPTED",
+        "followup_lookup_request": "Q032"
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_PATCH",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      },
+      "fault_injection": "LOCAL_DISCARD_EXECUTE_RESPONSE_BEFORE_ACCEPTANCE_KEEP_COMMAND_PENDING; not a radio outage",
+      "response_handling": "Drain/discard bytes without parsing/logging/acceptance; full binding/saved equality verified by followup lookup"
+    },
+    {
+      "id": "Q032",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "W08",
+      "command": "A_PATCH",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "e0f90f36-bd35-429f-8b21-40a15ac977c6",
+        "p_command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":null,\"weight_kg\":\"71.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "e0f90f36-bd35-429f-8b21-40a15ac977c6",
+        "command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "envelope_sha256": "8b241dc8f80a960c4669021089875a9d6e0dc7be438f9219c7d9ad17f3b95d1a",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 2,
+          "deleted": false,
+          "weight_kg": "71.00",
+          "waist_cm": null
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q033",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "snapshot",
+      "case": "W08",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "e86b2c71-e564-45f2-9d45-ed3bb578874f",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "e86b2c71-e564-45f2-9d45-ed3bb578874f",
+        "snapshot": {
+          "phases": [
+            {
+              "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-06",
+              "end_date": "2026-12-12",
+              "name": "W1 80347497 P1",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            },
+            {
+              "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-13",
+              "end_date": "2026-12-19",
+              "name": "W1 80347497 P2",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            }
+          ],
+          "metrics": [
+            {
+              "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "date": "2026-12-06",
+              "timezone_snapshot": "UTC",
+              "version": 2,
+              "deleted": false,
+              "weight_kg": "71.00",
+              "waist_cm": null
+            }
+          ],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q034",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W09",
+      "command": "A_STALE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "b60def50-c1f0-4692-b8d6-2de2cc65f390",
+        "p_command_key": "ca1c484d-8ca5-4c11-8149-a81a2b532e9f",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"weight_kg\":\"75.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "b60def50-c1f0-4692-b8d6-2de2cc65f390",
+        "command_key": "ca1c484d-8ca5-4c11-8149-a81a2b532e9f",
+        "envelope_sha256": "ab663be0e48c58de63aa8443456b38893fc6f82a42a932fa03da88d4194ed0a0",
+        "outcome": "rejected",
+        "known_not_applied": true,
+        "stale": true
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q035",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W10",
+      "command": "A_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "e3e1c7a9-e024-433e-93f6-68e7de583bed",
+        "p_command_key": "a439edc8-2f58-4164-a673-178bc5e41f15",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\"},\"expected_version\":2,\"operation\":\"metric_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "e3e1c7a9-e024-433e-93f6-68e7de583bed",
+        "command_key": "a439edc8-2f58-4164-a673-178bc5e41f15",
+        "envelope_sha256": "7e90236dd69eb1637947444bc9da32374eb2cf64f56ada341a646f149390fdcd",
+        "outcome": "preview",
+        "target": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 3,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q036",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "W10",
+      "command": "A_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "b23a49bd-3291-4fb4-988c-7b8fde8252bd",
+        "p_command_key": "a439edc8-2f58-4164-a673-178bc5e41f15",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\"},\"expected_version\":2,\"operation\":\"metric_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "b23a49bd-3291-4fb4-988c-7b8fde8252bd",
+        "command_key": "a439edc8-2f58-4164-a673-178bc5e41f15",
+        "envelope_sha256": "7e90236dd69eb1637947444bc9da32374eb2cf64f56ada341a646f149390fdcd",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 3,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_DELETE",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q037",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "W10",
+      "command": "A_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "3fcaf587-8810-40c2-bfb0-8492e32c69e8",
+        "p_command_key": "a439edc8-2f58-4164-a673-178bc5e41f15",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\"},\"expected_version\":2,\"operation\":\"metric_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "3fcaf587-8810-40c2-bfb0-8492e32c69e8",
+        "command_key": "a439edc8-2f58-4164-a673-178bc5e41f15",
+        "envelope_sha256": "7e90236dd69eb1637947444bc9da32374eb2cf64f56ada341a646f149390fdcd",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 3,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q038",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "W11",
+      "command": "A_PATCH",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "8375ee46-1243-48e2-ba13-4fc28df156e9",
+        "p_command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":null,\"weight_kg\":\"71.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "8375ee46-1243-48e2-ba13-4fc28df156e9",
+        "command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "envelope_sha256": "8b241dc8f80a960c4669021089875a9d6e0dc7be438f9219c7d9ad17f3b95d1a",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 2,
+          "deleted": false,
+          "weight_kg": "71.00",
+          "waist_cm": null
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_PATCH",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q039",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "snapshot",
+      "case": "W11",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "4bda45f6-3452-4083-8225-bf46aed501d0",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "4bda45f6-3452-4083-8225-bf46aed501d0",
+        "snapshot": {
+          "phases": [
+            {
+              "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-06",
+              "end_date": "2026-12-12",
+              "name": "W1 80347497 P1",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            },
+            {
+              "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-13",
+              "end_date": "2026-12-19",
+              "name": "W1 80347497 P2",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            }
+          ],
+          "metrics": [
+            {
+              "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "date": "2026-12-06",
+              "timezone_snapshot": "UTC",
+              "version": 3,
+              "deleted": true,
+              "weight_kg": null,
+              "waist_cm": null
+            }
+          ],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q040",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W12",
+      "command": "A_RESTORE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "827f26c4-5e11-47c3-a3f1-ba6d80a43147",
+        "p_command_key": "44027067-4f61-4e80-afab-0aa7090a21a5",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":\"82.00\",\"weight_kg\":\"72.00\"},\"expected_version\":3,\"operation\":\"metric_restore\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "827f26c4-5e11-47c3-a3f1-ba6d80a43147",
+        "command_key": "44027067-4f61-4e80-afab-0aa7090a21a5",
+        "envelope_sha256": "9084d115e9376940dac55e7426c0664bb3a1ff54b2642c1b2434cc0b2da0a331",
+        "outcome": "preview",
+        "target": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 4,
+          "deleted": false,
+          "weight_kg": "72.00",
+          "waist_cm": "82.00"
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q041",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "W12",
+      "command": "A_RESTORE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "56e975ef-0c82-41c8-bcb7-d63ba4cc5514",
+        "p_command_key": "44027067-4f61-4e80-afab-0aa7090a21a5",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":\"82.00\",\"weight_kg\":\"72.00\"},\"expected_version\":3,\"operation\":\"metric_restore\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "56e975ef-0c82-41c8-bcb7-d63ba4cc5514",
+        "command_key": "44027067-4f61-4e80-afab-0aa7090a21a5",
+        "envelope_sha256": "9084d115e9376940dac55e7426c0664bb3a1ff54b2642c1b2434cc0b2da0a331",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 4,
+          "deleted": false,
+          "weight_kg": "72.00",
+          "waist_cm": "82.00"
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_RESTORE",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q042",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "W12",
+      "command": "A_RESTORE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "5c34c6fe-f74e-4653-8ede-9c253aad225e",
+        "p_command_key": "44027067-4f61-4e80-afab-0aa7090a21a5",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":\"82.00\",\"weight_kg\":\"72.00\"},\"expected_version\":3,\"operation\":\"metric_restore\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "5c34c6fe-f74e-4653-8ede-9c253aad225e",
+        "command_key": "44027067-4f61-4e80-afab-0aa7090a21a5",
+        "envelope_sha256": "9084d115e9376940dac55e7426c0664bb3a1ff54b2642c1b2434cc0b2da0a331",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 4,
+          "deleted": false,
+          "weight_kg": "72.00",
+          "waist_cm": "82.00"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q043",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "preview",
+      "case": "W13",
+      "command": "B_METRIC_CREATE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "525d30d1-558a-4599-895e-c91979b29289",
+        "p_command_key": "0db17f76-cfb6-4e74-b871-093e97c9fa3d",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"684131bd-df81-48ab-8cc5-bb0f6d0fbdb2\",\"waist_cm\":\"100.00\",\"weight_kg\":\"90.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "525d30d1-558a-4599-895e-c91979b29289",
+        "command_key": "0db17f76-cfb6-4e74-b871-093e97c9fa3d",
+        "envelope_sha256": "e99a880ad233550c76052093ee1a6cb84197076754579b5e7dd17cda028ab37c",
+        "outcome": "preview",
+        "target": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 1,
+          "deleted": false,
+          "weight_kg": "90.00",
+          "waist_cm": "100.00"
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q044",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "execute",
+      "case": "W13",
+      "command": "B_METRIC_CREATE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "787e723f-5d81-4885-9bdd-0ef1b8816319",
+        "p_command_key": "0db17f76-cfb6-4e74-b871-093e97c9fa3d",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"684131bd-df81-48ab-8cc5-bb0f6d0fbdb2\",\"waist_cm\":\"100.00\",\"weight_kg\":\"90.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "787e723f-5d81-4885-9bdd-0ef1b8816319",
+        "command_key": "0db17f76-cfb6-4e74-b871-093e97c9fa3d",
+        "envelope_sha256": "e99a880ad233550c76052093ee1a6cb84197076754579b5e7dd17cda028ab37c",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 1,
+          "deleted": false,
+          "weight_kg": "90.00",
+          "waist_cm": "100.00"
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "B_METRIC_CREATE",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q045",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "lookup",
+      "case": "W13",
+      "command": "B_METRIC_CREATE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "45cfb460-356d-4b30-9608-965e04a928a0",
+        "p_command_key": "0db17f76-cfb6-4e74-b871-093e97c9fa3d",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"684131bd-df81-48ab-8cc5-bb0f6d0fbdb2\",\"waist_cm\":\"100.00\",\"weight_kg\":\"90.00\"},\"expected_version\":0,\"operation\":\"metric_create\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "45cfb460-356d-4b30-9608-965e04a928a0",
+        "command_key": "0db17f76-cfb6-4e74-b871-093e97c9fa3d",
+        "envelope_sha256": "e99a880ad233550c76052093ee1a6cb84197076754579b5e7dd17cda028ab37c",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 1,
+          "deleted": false,
+          "weight_kg": "90.00",
+          "waist_cm": "100.00"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q046",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "lookup",
+      "case": "W14",
+      "command": "A_PATCH",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "381162f8-2655-44d8-b19b-adf7d4a7b164",
+        "p_command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":null,\"weight_kg\":\"71.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "381162f8-2655-44d8-b19b-adf7d4a7b164",
+        "command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "envelope_sha256": "8b241dc8f80a960c4669021089875a9d6e0dc7be438f9219c7d9ad17f3b95d1a",
+        "outcome": "not_found",
+        "known_not_applied": false
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q047",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "snapshot",
+      "case": "W15",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "e5bd0f67-c2ee-4b63-8b38-49c50ad0d4c1",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "e5bd0f67-c2ee-4b63-8b38-49c50ad0d4c1",
+        "snapshot": {
+          "phases": [
+            {
+              "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-06",
+              "end_date": "2026-12-12",
+              "name": "W1 80347497 P1",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            },
+            {
+              "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-13",
+              "end_date": "2026-12-19",
+              "name": "W1 80347497 P2",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            }
+          ],
+          "metrics": [
+            {
+              "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "date": "2026-12-06",
+              "timezone_snapshot": "UTC",
+              "version": 4,
+              "deleted": false,
+              "weight_kg": "72.00",
+              "waist_cm": "82.00"
+            }
+          ],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q048",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "snapshot",
+      "case": "W15",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "cdce91fa-3aac-430d-91bc-108bfb68eb5c",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "cdce91fa-3aac-430d-91bc-108bfb68eb5c",
+        "snapshot": {
+          "phases": [],
+          "metrics": [
+            {
+              "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+              "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+              "date": "2026-12-06",
+              "timezone_snapshot": "UTC",
+              "version": 1,
+              "deleted": false,
+              "weight_kg": "90.00",
+              "waist_cm": "100.00"
+            }
+          ],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q049",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "preview",
+      "case": "W15",
+      "command": "B_FOREIGN_PATCH",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "6c8962f4-dafc-42bc-82d8-113ebd9908be",
+        "p_command_key": "7584051f-9c52-447a-930b-2759c75e950c",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"weight_kg\":\"99.00\"},\"expected_version\":4,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "6c8962f4-dafc-42bc-82d8-113ebd9908be",
+        "command_key": "7584051f-9c52-447a-930b-2759c75e950c",
+        "envelope_sha256": "910627851bb6d45f0514a222b3cd47635fe0021c7c0f67ea3c2825a5d0a7df4d",
+        "outcome": "rejected",
+        "known_not_applied": true,
+        "stale": true
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q050",
+      "channel": "postgrest",
+      "actor": "anon",
+      "action": "preview",
+      "case": "W15",
+      "command": "A_PATCH",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "4318b93f-f624-4eb0-b664-139854bd4d62",
+        "p_command_key": "7dab4b44-e42d-4580-86b3-3f0c8782dd91",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"waist_cm\":null,\"weight_kg\":\"71.00\"},\"expected_version\":1,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 401
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q051",
+      "channel": "postgrest",
+      "actor": "anon",
+      "action": "snapshot",
+      "case": "W15",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "4a33e6c6-f996-4172-b0d3-2ec0fff4f913",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 401
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q052",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "W16",
+      "command": "A_EXPIRED",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "cd4eb542-9274-460e-a973-008e2a411880",
+        "p_command_key": "97a04647-5e61-4201-ad18-0761264f63bb",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"weight_kg\":\"73.00\"},\"expected_version\":4,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "cd4eb542-9274-460e-a973-008e2a411880",
+        "command_key": "97a04647-5e61-4201-ad18-0761264f63bb",
+        "envelope_sha256": "31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb",
+        "outcome": "preview",
+        "target": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 5,
+          "deleted": false,
+          "weight_kg": "73.00",
+          "waist_cm": "82.00"
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q053",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "W16",
+      "command": "A_EXPIRED",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "5044161c-28f5-4fd5-bd04-642e93bb83ea",
+        "p_command_key": "97a04647-5e61-4201-ad18-0761264f63bb",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"weight_kg\":\"73.00\"},\"expected_version\":4,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "5044161c-28f5-4fd5-bd04-642e93bb83ea",
+        "command_key": "97a04647-5e61-4201-ad18-0761264f63bb",
+        "envelope_sha256": "31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb",
+        "outcome": "rejected",
+        "known_not_applied": true,
+        "stale": false
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_EXPIRED",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q054",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "W16",
+      "command": "A_EXPIRED",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "adf3c522-8d15-4c11-802f-e2543255f50e",
+        "p_command_key": "97a04647-5e61-4201-ad18-0761264f63bb",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\",\"weight_kg\":\"73.00\"},\"expected_version\":4,\"operation\":\"metric_patch\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "adf3c522-8d15-4c11-802f-e2543255f50e",
+        "command_key": "97a04647-5e61-4201-ad18-0761264f63bb",
+        "envelope_sha256": "31fc2200131971d4a775ff1e54a573a6439f9b0403e3bfa2faf88d54bc1808cb",
+        "outcome": "not_found",
+        "known_not_applied": false
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q055",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "snapshot",
+      "case": "W16",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "99960a06-d328-4094-a8b3-c77724e12ca6",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "99960a06-d328-4094-a8b3-c77724e12ca6",
+        "snapshot": {
+          "phases": [
+            {
+              "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-06",
+              "end_date": "2026-12-12",
+              "name": "W1 80347497 P1",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            },
+            {
+              "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-13",
+              "end_date": "2026-12-19",
+              "name": "W1 80347497 P2",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 1,
+              "deleted": false
+            }
+          ],
+          "metrics": [
+            {
+              "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "date": "2026-12-06",
+              "timezone_snapshot": "UTC",
+              "version": 4,
+              "deleted": false,
+              "weight_kg": "72.00",
+              "waist_cm": "82.00"
+            }
+          ],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q056",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "D01",
+      "command": "A_PHASE1_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "81a1f028-9bcd-4d9f-b53f-16d53f499987",
+        "p_command_key": "b6c01e41-1122-42f4-995e-db21360aa263",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"id\":\"6225cace-e706-42c8-8bd5-e29dce7da4f1\"},\"expected_version\":1,\"operation\":\"phase_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "81a1f028-9bcd-4d9f-b53f-16d53f499987",
+        "command_key": "b6c01e41-1122-42f4-995e-db21360aa263",
+        "envelope_sha256": "c672f787197bbe6124694f451cd22d17af3e82f3940867e51928b74d94e72978",
+        "outcome": "preview",
+        "target": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-06",
+          "end_date": "2026-12-12",
+          "name": "W1 80347497 P1",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q057",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "D01",
+      "command": "A_PHASE1_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "a723d0ce-8bfe-4e42-a466-581a8226d0e5",
+        "p_command_key": "b6c01e41-1122-42f4-995e-db21360aa263",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"id\":\"6225cace-e706-42c8-8bd5-e29dce7da4f1\"},\"expected_version\":1,\"operation\":\"phase_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "a723d0ce-8bfe-4e42-a466-581a8226d0e5",
+        "command_key": "b6c01e41-1122-42f4-995e-db21360aa263",
+        "envelope_sha256": "c672f787197bbe6124694f451cd22d17af3e82f3940867e51928b74d94e72978",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-06",
+          "end_date": "2026-12-12",
+          "name": "W1 80347497 P1",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_PHASE1_DELETE",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q058",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "D01",
+      "command": "A_PHASE1_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "41f7b530-9f07-4fa9-ac53-b329e9d82bfb",
+        "p_command_key": "b6c01e41-1122-42f4-995e-db21360aa263",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"id\":\"6225cace-e706-42c8-8bd5-e29dce7da4f1\"},\"expected_version\":1,\"operation\":\"phase_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "41f7b530-9f07-4fa9-ac53-b329e9d82bfb",
+        "command_key": "b6c01e41-1122-42f4-995e-db21360aa263",
+        "envelope_sha256": "c672f787197bbe6124694f451cd22d17af3e82f3940867e51928b74d94e72978",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-06",
+          "end_date": "2026-12-12",
+          "name": "W1 80347497 P1",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q059",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "D01",
+      "command": "A_PHASE2_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "a94712c0-1326-4ddf-9be9-e5ab0f042445",
+        "p_command_key": "b12c33b3-1fab-44a6-b97a-c9fbc8fccf51",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"id\":\"0fce567a-c932-4f6e-aec3-bc3da2e00132\"},\"expected_version\":1,\"operation\":\"phase_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "a94712c0-1326-4ddf-9be9-e5ab0f042445",
+        "command_key": "b12c33b3-1fab-44a6-b97a-c9fbc8fccf51",
+        "envelope_sha256": "adf2fbb11b78abce43cd9c501c9c696c2b1f7018c82d5a2548ba73263333f753",
+        "outcome": "preview",
+        "target": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-13",
+          "end_date": "2026-12-19",
+          "name": "W1 80347497 P2",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q060",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "D01",
+      "command": "A_PHASE2_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "4a7edcd9-dbe9-42cf-a046-8831bbdc9c38",
+        "p_command_key": "b12c33b3-1fab-44a6-b97a-c9fbc8fccf51",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"id\":\"0fce567a-c932-4f6e-aec3-bc3da2e00132\"},\"expected_version\":1,\"operation\":\"phase_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "4a7edcd9-dbe9-42cf-a046-8831bbdc9c38",
+        "command_key": "b12c33b3-1fab-44a6-b97a-c9fbc8fccf51",
+        "envelope_sha256": "adf2fbb11b78abce43cd9c501c9c696c2b1f7018c82d5a2548ba73263333f753",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-13",
+          "end_date": "2026-12-19",
+          "name": "W1 80347497 P2",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_PHASE2_DELETE",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q061",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "D01",
+      "command": "A_PHASE2_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "39ed08a0-d585-4752-a3f1-ba994f660306",
+        "p_command_key": "b12c33b3-1fab-44a6-b97a-c9fbc8fccf51",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"id\":\"0fce567a-c932-4f6e-aec3-bc3da2e00132\"},\"expected_version\":1,\"operation\":\"phase_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "39ed08a0-d585-4752-a3f1-ba994f660306",
+        "command_key": "b12c33b3-1fab-44a6-b97a-c9fbc8fccf51",
+        "envelope_sha256": "adf2fbb11b78abce43cd9c501c9c696c2b1f7018c82d5a2548ba73263333f753",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "start_date": "2026-12-13",
+          "end_date": "2026-12-19",
+          "name": "W1 80347497 P2",
+          "objective": "Synthetic W1 fixture only",
+          "note": "W1 80347497",
+          "version": 2,
+          "deleted": true
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q062",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "preview",
+      "case": "D02",
+      "command": "A_FINAL_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "b8c1cd4e-6bb8-4247-ae1b-2b2721d6b8e6",
+        "p_command_key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\"},\"expected_version\":4,\"operation\":\"metric_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "b8c1cd4e-6bb8-4247-ae1b-2b2721d6b8e6",
+        "command_key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+        "envelope_sha256": "460d3300f04d6153e5c65e6801fc44bb2dfada6461bf0811c94e6a81574df08a",
+        "outcome": "preview",
+        "target": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 5,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q063",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "execute",
+      "case": "D02",
+      "command": "A_FINAL_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "84de6d20-f482-4bf1-8240-f694222e5ce6",
+        "p_command_key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\"},\"expected_version\":4,\"operation\":\"metric_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "84de6d20-f482-4bf1-8240-f694222e5ce6",
+        "command_key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+        "envelope_sha256": "460d3300f04d6153e5c65e6801fc44bb2dfada6461bf0811c94e6a81574df08a",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 5,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "A_FINAL_DELETE",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q064",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "lookup",
+      "case": "D02",
+      "command": "A_FINAL_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "e04b11ca-7e19-4d9f-844e-8d28df2a3c86",
+        "p_command_key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"736f9070-50f1-42c4-80ac-59c7781d326b\"},\"expected_version\":4,\"operation\":\"metric_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "e04b11ca-7e19-4d9f-844e-8d28df2a3c86",
+        "command_key": "727a8ecd-cc2c-44d3-a441-957d19d1011b",
+        "envelope_sha256": "460d3300f04d6153e5c65e6801fc44bb2dfada6461bf0811c94e6a81574df08a",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+          "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 5,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q065",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "preview",
+      "case": "D02",
+      "command": "B_FINAL_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/preview_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "9a4fb5ec-e3fd-47a1-8687-33608c9b58c3",
+        "p_command_key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"684131bd-df81-48ab-8cc5-bb0f6d0fbdb2\"},\"expected_version\":1,\"operation\":\"metric_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "preview",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "9a4fb5ec-e3fd-47a1-8687-33608c9b58c3",
+        "command_key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+        "envelope_sha256": "4f81373a6d7377c2d33f9c0546c7fb010362bf2e568911317958b6be1d92fccb",
+        "outcome": "preview",
+        "target": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 2,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        },
+        "warnings": [],
+        "confirmation": "RAM_ONLY_UUID_PAIR",
+        "ttl_seconds": 300,
+        "reuse_same_challenge_as": null
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q066",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "execute",
+      "case": "D02",
+      "command": "B_FINAL_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/execute_progress_mutation",
+      "parameters": {
+        "p_request_nonce": "ce69df2d-0fc7-4cb1-8ab9-c870d1df17c4",
+        "p_command_key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"684131bd-df81-48ab-8cc5-bb0f6d0fbdb2\"},\"expected_version\":1,\"operation\":\"metric_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "execute",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "ce69df2d-0fc7-4cb1-8ab9-c870d1df17c4",
+        "command_key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+        "envelope_sha256": "4f81373a6d7377c2d33f9c0546c7fb010362bf2e568911317958b6be1d92fccb",
+        "outcome": "applied",
+        "replayed": false,
+        "saved": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 2,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      },
+      "no_retry": true,
+      "runtime_parameters": {
+        "p_confirmation": {
+          "source_preview_command": "B_FINAL_DELETE",
+          "storage": "RAM_ONLY_EXACT_ORIGINAL_PROOF"
+        }
+      }
+    },
+    {
+      "id": "Q067",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "lookup",
+      "case": "D02",
+      "command": "B_FINAL_DELETE",
+      "method": "POST",
+      "path": "/rest/v1/rpc/lookup_progress_receipt",
+      "parameters": {
+        "p_request_nonce": "6d61e216-aa7e-477a-a3f1-b2fb686fbfcc",
+        "p_command_key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+        "p_canonical_envelope": "{\"context\":{\"preference_version\":1,\"timezone\":\"UTC\"},\"contract\":\"noura-progress-server-v1\",\"data\":{\"date\":\"2026-12-06\",\"id\":\"684131bd-df81-48ab-8cc5-bb0f6d0fbdb2\"},\"expected_version\":1,\"operation\":\"metric_delete\"}"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "lookup",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "6d61e216-aa7e-477a-a3f1-b2fb686fbfcc",
+        "command_key": "a0a7f853-dd01-4fc3-915d-bc720ab4b584",
+        "envelope_sha256": "4f81373a6d7377c2d33f9c0546c7fb010362bf2e568911317958b6be1d92fccb",
+        "outcome": "applied",
+        "replayed": true,
+        "saved": {
+          "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+          "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+          "date": "2026-12-06",
+          "timezone_snapshot": "UTC",
+          "version": 2,
+          "deleted": true,
+          "weight_kg": null,
+          "waist_cm": null
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q068",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "context",
+      "case": "FINAL_VERIFY",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_context",
+      "parameters": {
+        "p_request_nonce": "5e18f6ad-c1ba-4787-a8af-5bad4beca8e1"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "context",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "5e18f6ad-c1ba-4787-a8af-5bad4beca8e1",
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1,
+          "calendar": "FRESH_SERVER_UTC_TODAY_GE_FIXED_DATE"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q069",
+      "channel": "postgrest",
+      "actor": "A",
+      "action": "snapshot",
+      "case": "FINAL_VERIFY",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "39a51c68-a544-4876-8300-c9a317211fdf",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "request_nonce": "39a51c68-a544-4876-8300-c9a317211fdf",
+        "snapshot": {
+          "phases": [
+            {
+              "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-06",
+              "end_date": "2026-12-12",
+              "name": "W1 80347497 P1",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 2,
+              "deleted": true
+            },
+            {
+              "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "start_date": "2026-12-13",
+              "end_date": "2026-12-19",
+              "name": "W1 80347497 P2",
+              "objective": "Synthetic W1 fixture only",
+              "note": "W1 80347497",
+              "version": 2,
+              "deleted": true
+            }
+          ],
+          "metrics": [
+            {
+              "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+              "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+              "date": "2026-12-06",
+              "timezone_snapshot": "UTC",
+              "version": 5,
+              "deleted": true,
+              "weight_kg": null,
+              "waist_cm": null
+            }
+          ],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q070",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "context",
+      "case": "FINAL_VERIFY",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_context",
+      "parameters": {
+        "p_request_nonce": "0baacfea-cbf8-4e0a-9365-70d251d41a49"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "context",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "0baacfea-cbf8-4e0a-9365-70d251d41a49",
+        "context": {
+          "timezone": "UTC",
+          "preference_version": 1,
+          "calendar": "FRESH_SERVER_UTC_TODAY_GE_FIXED_DATE"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q071",
+      "channel": "postgrest",
+      "actor": "B",
+      "action": "snapshot",
+      "case": "FINAL_VERIFY",
+      "command": null,
+      "method": "POST",
+      "path": "/rest/v1/rpc/read_progress_snapshot",
+      "parameters": {
+        "p_request_nonce": "4ff17fe0-33ee-423e-950c-284e354518d3",
+        "p_from": "2026-12-06",
+        "p_to": "2026-12-19"
+      },
+      "expected": {
+        "http": 200,
+        "protocol": "noura-progress-api-v1",
+        "action": "read",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "request_nonce": "4ff17fe0-33ee-423e-950c-284e354518d3",
+        "snapshot": {
+          "phases": [],
+          "metrics": [
+            {
+              "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+              "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+              "date": "2026-12-06",
+              "timezone_snapshot": "UTC",
+              "version": 2,
+              "deleted": true,
+              "weight_kg": null,
+              "waist_cm": null
+            }
+          ],
+          "photos": [],
+          "from": "2026-12-06",
+          "to": "2026-12-19",
+          "revision": "SHA256_FORMAT_BINDING_REQUIRED"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "id": "Q072",
+      "channel": "auth",
+      "actor": "A",
+      "operation": "logout_local",
+      "method": "POST",
+      "path": "/auth/v1/logout?scope=local",
+      "case": "AUTH_CLEANUP",
+      "expected_http": 204,
+      "credential_source": "LOCAL_HIDDEN_RAM_ONLY",
+      "no_retry": true
+    },
+    {
+      "id": "Q073",
+      "channel": "auth",
+      "actor": "B",
+      "operation": "logout_local",
+      "method": "POST",
+      "path": "/auth/v1/logout?scope=local",
+      "case": "AUTH_CLEANUP",
+      "expected_http": 204,
+      "credential_source": "LOCAL_HIDDEN_RAM_ONLY",
+      "no_retry": true
+    }
+  ],
+  "waits": [
+    {
+      "after_request": "Q052",
+      "before_next_request": "Q053",
+      "type": "MONOTONIC_WAIT",
+      "duration": ">= returned_preview_TTL + 2seconds measured from receipt",
+      "poll_requests": 0,
+      "max_expected_seconds": 302,
+      "no_server_clock_or_auth_policy_changes": true,
+      "before_wait_guard": "Enough remaining token/timebox for full TTL+2s, allocated verification/disposition and cleanup; otherwise STOP before wait, retain preview/command; no extra re-preview"
+    }
+  ],
+  "cases": [
+    {
+      "id": "W01",
+      "stage": "write_fixture",
+      "purpose": "A preference UTC",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q009",
+        "Q010",
+        "Q011",
+        "Q012"
+      ]
+    },
+    {
+      "id": "W02",
+      "stage": "write_fixture",
+      "purpose": "B preference UTC",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q013",
+        "Q014",
+        "Q015",
+        "Q016"
+      ]
+    },
+    {
+      "id": "W03",
+      "stage": "write_fixture",
+      "purpose": "A phase one",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q017",
+        "Q018",
+        "Q019"
+      ]
+    },
+    {
+      "id": "W04",
+      "stage": "write_fixture",
+      "purpose": "A overlap preview denied",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q020"
+      ]
+    },
+    {
+      "id": "W05",
+      "stage": "write_fixture",
+      "purpose": "A adjacent phase",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q021",
+        "Q022",
+        "Q023"
+      ]
+    },
+    {
+      "id": "W06",
+      "stage": "write_fixture",
+      "purpose": "A daily create",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q024",
+        "Q025",
+        "Q026",
+        "Q027"
+      ]
+    },
+    {
+      "id": "W07",
+      "stage": "write_fixture",
+      "purpose": "Same-day duplicate rejected",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q028"
+      ]
+    },
+    {
+      "id": "W08",
+      "stage": "write_fixture",
+      "purpose": "A patch with lost response and receipt lookup",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q029",
+        "Q030",
+        "Q031",
+        "Q032",
+        "Q033"
+      ]
+    },
+    {
+      "id": "W09",
+      "stage": "write_fixture",
+      "purpose": "Stale CAS rejected",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q034"
+      ]
+    },
+    {
+      "id": "W10",
+      "stage": "write_fixture",
+      "purpose": "A delete",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q035",
+        "Q036",
+        "Q037"
+      ]
+    },
+    {
+      "id": "W11",
+      "stage": "write_fixture",
+      "purpose": "Historical replay no resurrection",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q038",
+        "Q039"
+      ]
+    },
+    {
+      "id": "W12",
+      "stage": "write_fixture",
+      "purpose": "A restore same ID/day",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q040",
+        "Q041",
+        "Q042"
+      ]
+    },
+    {
+      "id": "W13",
+      "stage": "write_fixture",
+      "purpose": "B same-day distinct owner metric",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q043",
+        "Q044",
+        "Q045"
+      ]
+    },
+    {
+      "id": "W14",
+      "stage": "write_fixture",
+      "purpose": "B lookup A key absent; no A receipt disclosure",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q046"
+      ]
+    },
+    {
+      "id": "W15",
+      "stage": "write_fixture",
+      "purpose": "B/anon isolation with real distinct records",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q047",
+        "Q048",
+        "Q049",
+        "Q050",
+        "Q051"
+      ]
+    },
+    {
+      "id": "W16",
+      "stage": "write_fixture",
+      "purpose": "A expired preview denied, no additional receipt",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q052",
+        "Q053",
+        "Q054",
+        "Q055"
+      ]
+    },
+    {
+      "id": "D01",
+      "stage": "disposition",
+      "purpose": "A phase deletes x2",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q056",
+        "Q057",
+        "Q058",
+        "Q059",
+        "Q060",
+        "Q061"
+      ]
+    },
+    {
+      "id": "D02",
+      "stage": "disposition",
+      "purpose": "A/B metric delete; no hard cleanup",
+      "status": "NOT_RUN",
+      "request_ids": [
+        "Q062",
+        "Q063",
+        "Q064",
+        "Q065",
+        "Q066",
+        "Q067"
+      ]
+    }
+  ],
+  "budgets": {
+    "auth_requests_max": 6,
+    "password_per_account": 1,
+    "getUser_per_account": 1,
+    "local_logout_per_account": 1,
+    "postgrest_requests_max": 67,
+    "all_requests_max": 73,
+    "postgrest_by_action": {
+      "preview": 20,
+      "execute": 15,
+      "lookup": 15,
+      "context": 6,
+      "snapshot": 11
+    },
+    "successful_mutations": {
+      "A": 10,
+      "B": 3,
+      "total": 13
+    },
+    "preview_rows_peak_and_final": {
+      "A": 11,
+      "B": 3,
+      "total": 14
+    },
+    "receipt_rows_peak_and_final": {
+      "A": 10,
+      "B": 3,
+      "total": 13
+    },
+    "business_entities_peak": {
+      "A": {
+        "preferences": 1,
+        "phases": 2,
+        "metrics": 1
+      },
+      "B": {
+        "preferences": 1,
+        "phases": 0,
+        "metrics": 1
+      }
+    },
+    "photos": 0,
+    "storage_operations": 0,
+    "timebox_minutes": 20,
+    "request_timeout_seconds": 15,
+    "automatic_retry": false,
+    "explicit_refresh": 0,
+    "minimum_access_token_remaining_before_writes_seconds": 1260,
+    "cleanup_reserve_seconds": 60,
+    "no_new_noncleanup_request_after_seconds": 1140,
+    "completion_not_guaranteed_with_worst_case_timeouts": true
+  },
+  "preflight": {
+    "fresh_metadata_max_age_seconds": 300,
+    "expected_schema": {
+      "columns": [
+        {
+          "type": "uuid",
+          "table": "account_preferences",
+          "column": "owner_id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "account_preferences",
+          "column": "timezone_iana",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "integer",
+          "table": "account_preferences",
+          "column": "version",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "account_preferences",
+          "column": "updated_at",
+          "default": "now()",
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "daily_metrics",
+          "column": "id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "daily_metrics",
+          "column": "owner_id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "date",
+          "table": "daily_metrics",
+          "column": "metric_date",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "daily_metrics",
+          "column": "timezone_snapshot",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "numeric",
+          "table": "daily_metrics",
+          "column": "weight_kg",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "type": "numeric",
+          "table": "daily_metrics",
+          "column": "waist_cm",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "type": "integer",
+          "table": "daily_metrics",
+          "column": "version",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "daily_metrics",
+          "column": "deleted_at",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "daily_metrics",
+          "column": "created_at",
+          "default": "now()",
+          "not_null": true
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "daily_metrics",
+          "column": "updated_at",
+          "default": "now()",
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "goal_phases",
+          "column": "id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "goal_phases",
+          "column": "owner_id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "date",
+          "table": "goal_phases",
+          "column": "start_date",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "date",
+          "table": "goal_phases",
+          "column": "end_date",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "goal_phases",
+          "column": "name",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "goal_phases",
+          "column": "objective",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "goal_phases",
+          "column": "note",
+          "default": "''::text",
+          "not_null": true
+        },
+        {
+          "type": "integer",
+          "table": "goal_phases",
+          "column": "version",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "goal_phases",
+          "column": "deleted_at",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "goal_phases",
+          "column": "created_at",
+          "default": "now()",
+          "not_null": true
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "goal_phases",
+          "column": "updated_at",
+          "default": "now()",
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "mutation_receipts",
+          "column": "owner_id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "mutation_receipts",
+          "column": "command_key",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "mutation_receipts",
+          "column": "contract_version",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "mutation_receipts",
+          "column": "operation",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "mutation_receipts",
+          "column": "canonical_envelope",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "jsonb",
+          "table": "mutation_receipts",
+          "column": "result_snapshot",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "mutation_receipts",
+          "column": "applied_at",
+          "default": "now()",
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "photos",
+          "column": "id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "photos",
+          "column": "owner_id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "date",
+          "table": "photos",
+          "column": "photo_date",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "photos",
+          "column": "timezone_snapshot",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "photos",
+          "column": "object_key",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "photos",
+          "column": "state",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "integer",
+          "table": "photos",
+          "column": "version",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "integer",
+          "table": "photos",
+          "column": "stored_bytes",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "type": "integer",
+          "table": "photos",
+          "column": "pixel_width",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "type": "integer",
+          "table": "photos",
+          "column": "pixel_height",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "type": "text",
+          "table": "photos",
+          "column": "content_sha256",
+          "default": null,
+          "not_null": false
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "photos",
+          "column": "created_at",
+          "default": "now()",
+          "not_null": true
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "photos",
+          "column": "updated_at",
+          "default": "now()",
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "previews",
+          "column": "id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "previews",
+          "column": "owner_id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "previews",
+          "column": "command_key",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "previews",
+          "column": "contract_version",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "previews",
+          "column": "operation",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "text",
+          "table": "previews",
+          "column": "canonical_envelope",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "integer",
+          "table": "previews",
+          "column": "expected_version",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "jsonb",
+          "table": "previews",
+          "column": "warning_set",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "previews",
+          "column": "issued_at",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "previews",
+          "column": "expires_at",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "previews",
+          "column": "session_id",
+          "default": null,
+          "not_null": true
+        },
+        {
+          "type": "uuid",
+          "table": "previews",
+          "column": "confirmation_secret",
+          "default": "gen_random_uuid()",
+          "not_null": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "account_preferences_pkey",
+          "table": "account_preferences",
+          "definition": "CREATE UNIQUE INDEX account_preferences_pkey ON noura_progress_private.account_preferences USING btree (owner_id)"
+        },
+        {
+          "name": "daily_metrics_owner_id_id_key",
+          "table": "daily_metrics",
+          "definition": "CREATE UNIQUE INDEX daily_metrics_owner_id_id_key ON noura_progress_private.daily_metrics USING btree (owner_id, id)"
+        },
+        {
+          "name": "daily_metrics_owner_id_metric_date_key",
+          "table": "daily_metrics",
+          "definition": "CREATE UNIQUE INDEX daily_metrics_owner_id_metric_date_key ON noura_progress_private.daily_metrics USING btree (owner_id, metric_date)"
+        },
+        {
+          "name": "daily_metrics_pkey",
+          "table": "daily_metrics",
+          "definition": "CREATE UNIQUE INDEX daily_metrics_pkey ON noura_progress_private.daily_metrics USING btree (id)"
+        },
+        {
+          "name": "goal_phases_owner_id_daterange_excl",
+          "table": "goal_phases",
+          "definition": "CREATE INDEX goal_phases_owner_id_daterange_excl ON noura_progress_private.goal_phases USING gist (owner_id, daterange(start_date, end_date, '[]'::text)) WHERE (deleted_at IS NULL)"
+        },
+        {
+          "name": "goal_phases_owner_id_id_key",
+          "table": "goal_phases",
+          "definition": "CREATE UNIQUE INDEX goal_phases_owner_id_id_key ON noura_progress_private.goal_phases USING btree (owner_id, id)"
+        },
+        {
+          "name": "goal_phases_pkey",
+          "table": "goal_phases",
+          "definition": "CREATE UNIQUE INDEX goal_phases_pkey ON noura_progress_private.goal_phases USING btree (id)"
+        },
+        {
+          "name": "progress_phases_owner_date_idx",
+          "table": "goal_phases",
+          "definition": "CREATE INDEX progress_phases_owner_date_idx ON noura_progress_private.goal_phases USING btree (owner_id, start_date, id)"
+        },
+        {
+          "name": "mutation_receipts_pkey",
+          "table": "mutation_receipts",
+          "definition": "CREATE UNIQUE INDEX mutation_receipts_pkey ON noura_progress_private.mutation_receipts USING btree (owner_id, command_key)"
+        },
+        {
+          "name": "photos_object_key_key",
+          "table": "photos",
+          "definition": "CREATE UNIQUE INDEX photos_object_key_key ON noura_progress_private.photos USING btree (object_key)"
+        },
+        {
+          "name": "photos_owner_id_id_key",
+          "table": "photos",
+          "definition": "CREATE UNIQUE INDEX photos_owner_id_id_key ON noura_progress_private.photos USING btree (owner_id, id)"
+        },
+        {
+          "name": "photos_pkey",
+          "table": "photos",
+          "definition": "CREATE UNIQUE INDEX photos_pkey ON noura_progress_private.photos USING btree (id)"
+        },
+        {
+          "name": "progress_photos_owner_date_idx",
+          "table": "photos",
+          "definition": "CREATE INDEX progress_photos_owner_date_idx ON noura_progress_private.photos USING btree (owner_id, photo_date, id)"
+        },
+        {
+          "name": "progress_photos_owner_state_idx",
+          "table": "photos",
+          "definition": "CREATE INDEX progress_photos_owner_state_idx ON noura_progress_private.photos USING btree (owner_id, state)"
+        },
+        {
+          "name": "previews_owner_id_id_key",
+          "table": "previews",
+          "definition": "CREATE UNIQUE INDEX previews_owner_id_id_key ON noura_progress_private.previews USING btree (owner_id, id)"
+        },
+        {
+          "name": "previews_pkey",
+          "table": "previews",
+          "definition": "CREATE UNIQUE INDEX previews_pkey ON noura_progress_private.previews USING btree (id)"
+        },
+        {
+          "name": "progress_previews_owner_command_idx",
+          "table": "previews",
+          "definition": "CREATE INDEX progress_previews_owner_command_idx ON noura_progress_private.previews USING btree (owner_id, command_key)"
+        }
+      ],
+      "extension": {
+        "name": "btree_gist",
+        "schema": "extensions",
+        "version": "1.7"
+      },
+      "functions": [
+        {
+          "args": "u uuid, op text, target jsonb, expected integer",
+          "name": "apply_target",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "57c8c24a74b236ff2c1ec0b7ba46036c5b33c7f9e0c7b795e4b2a42683d8fd21"
+        },
+        {
+          "args": "z text, stamp timestamp with time zone",
+          "name": "calendar_at",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "1b5a07aace26124b6c94a1f501a5aa67e43e1856bfed5e356d1ac6e223cf0587"
+        },
+        {
+          "args": "u uuid",
+          "name": "context",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "9c5b57abfd70fd04c826a6a86d4733ad93e17e677b8ca0b94fd5a08fa5f3d68d"
+        },
+        {
+          "args": "j jsonb",
+          "name": "day",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "19e06bbb4c0eb0427ca1faf8361509f7d194c4d753783ce731fbc947a07a4e14"
+        },
+        {
+          "args": "action text, command_key uuid, envelope text, confirmation jsonb, first_day date, last_day date, request_nonce uuid",
+          "name": "dispatch",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC",
+            "lock_timeout=5s"
+          ],
+          "schema": "noura_progress_api",
+          "definer": true,
+          "anon_execute": false,
+          "auth_execute": true,
+          "body_sha256_lf": "42910e68347cc3e4942d5857344e5cad0f3c8f2e60f80d9e9dba658bd233fb9a"
+        },
+        {
+          "args": "j jsonb, min_length integer, max_length integer",
+          "name": "label",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "56dea32cf21df602db23f9e8995bea7d32bc9a136ad72d36d064d0228b521ce9"
+        },
+        {
+          "args": "r noura_progress_private.daily_metrics",
+          "name": "metric_json",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "d42af30459bb62687185ac7f0bbae10e60d1b4a68ff38883b019d79f17e55597"
+        },
+        {
+          "args": "",
+          "name": "owner",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "14f5e38b2a9d3bd0b1dc33556fbc82da60acb7c69372645aa1a2264ae07e828b"
+        },
+        {
+          "args": "r noura_progress_private.goal_phases",
+          "name": "phase_json",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "404736b987f13ef694f61827e7004c1906a317ca3e9cd2ef663e658f0878c01d"
+        },
+        {
+          "args": "u uuid, j jsonb",
+          "name": "prepare",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "4e70e2c1eca0632c863ec479aaa9173e4d2efb623a315ca5334837bc738b6964"
+        },
+        {
+          "args": "j jsonb, required_keys text[], allowed_keys text[]",
+          "name": "shape",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "790763e81fb6229725327d292a5c053145539636281c3d37594965369c40d9fc"
+        },
+        {
+          "args": "u uuid, first_day date, last_day date",
+          "name": "snapshot",
+          "config": [
+            "search_path=\"\"",
+            "TimeZone=UTC"
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "5efec82e8282b4928de6485679a8e5825885820db8dbd4306edec0f9e49e799e"
+        },
+        {
+          "args": "j jsonb",
+          "name": "uid",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "4b9e3f08c2cc77f4bd21b49b209c0c78df1be399e5f8056a1a53a1a3925ed725"
+        },
+        {
+          "args": "j jsonb",
+          "name": "value",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "763e5e2feb02cd1c1db5cd9cfac8e9831546954f870cee9ccb8ae87a0a4e1c45"
+        },
+        {
+          "args": "j jsonb",
+          "name": "ver",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "e8c853f121d51570e7725151390f0dd63e45d15f6b6813f45383a947f03ad867"
+        },
+        {
+          "args": "z text",
+          "name": "zone",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "noura_progress_api",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": false,
+          "body_sha256_lf": "748574022479d84973137f544a5ad86a77613b8a5b8ebac839762d7679d44b46"
+        },
+        {
+          "args": "p_command_key uuid, p_canonical_envelope text, p_confirmation jsonb, p_request_nonce uuid",
+          "name": "execute_progress_mutation",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "public",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": true,
+          "body_sha256_lf": "8a0f0135ffd10ba109b9af0f6369c5b033f3a66e0da986a0db9817069716b97c"
+        },
+        {
+          "args": "p_command_key uuid, p_canonical_envelope text, p_request_nonce uuid",
+          "name": "lookup_progress_receipt",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "public",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": true,
+          "body_sha256_lf": "f1095d8282c99b03f0fa49b0e72a3326579a74e5bcdb32de4a084b3210aa67ef"
+        },
+        {
+          "args": "p_command_key uuid, p_canonical_envelope text, p_request_nonce uuid",
+          "name": "preview_progress_mutation",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "public",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": true,
+          "body_sha256_lf": "a2a70ba7aaa4384a427dea6d38d2e5ddfa236e1db585af0186e624388633ad06"
+        },
+        {
+          "args": "p_request_nonce uuid",
+          "name": "read_progress_context",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "public",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": true,
+          "body_sha256_lf": "55a353aba20affd51bbf7f952446b0bf7996a0b785325142e419c1186fc6cfa7"
+        },
+        {
+          "args": "p_from date, p_to date, p_request_nonce uuid",
+          "name": "read_progress_snapshot",
+          "config": [
+            "search_path=\"\""
+          ],
+          "schema": "public",
+          "definer": false,
+          "anon_execute": false,
+          "auth_execute": true,
+          "body_sha256_lf": "d57f82487b549266cc63f36ec349f9c5b4efc658156c92aea2fe136489487d62"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "account_preferences_owner_id_fkey",
+          "table": "account_preferences",
+          "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+        },
+        {
+          "name": "account_preferences_pkey",
+          "table": "account_preferences",
+          "definition": "PRIMARY KEY (owner_id)"
+        },
+        {
+          "name": "account_preferences_timezone_iana_check",
+          "table": "account_preferences",
+          "definition": "CHECK (char_length(timezone_iana) >= 1 AND char_length(timezone_iana) <= 160 AND (timezone_iana = 'UTC'::text OR timezone_iana ~ '^[A-Za-z_]+(/[A-Za-z0-9_+.-]+)+$'::text) AND timezone_iana !~ '^(posix|right)/'::text)"
+        },
+        {
+          "name": "account_preferences_version_check",
+          "table": "account_preferences",
+          "definition": "CHECK (version >= 1)"
+        },
+        {
+          "name": "daily_metrics_check",
+          "table": "daily_metrics",
+          "definition": "CHECK (deleted_at IS NULL AND (weight_kg IS NOT NULL OR waist_cm IS NOT NULL) OR deleted_at IS NOT NULL AND weight_kg IS NULL AND waist_cm IS NULL)"
+        },
+        {
+          "name": "daily_metrics_metric_date_check",
+          "table": "daily_metrics",
+          "definition": "CHECK (metric_date >= '1900-01-01'::date AND metric_date <= '2100-12-31'::date)"
+        },
+        {
+          "name": "daily_metrics_owner_id_fkey",
+          "table": "daily_metrics",
+          "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+        },
+        {
+          "name": "daily_metrics_owner_id_id_key",
+          "table": "daily_metrics",
+          "definition": "UNIQUE (owner_id, id)"
+        },
+        {
+          "name": "daily_metrics_owner_id_metric_date_key",
+          "table": "daily_metrics",
+          "definition": "UNIQUE (owner_id, metric_date)"
+        },
+        {
+          "name": "daily_metrics_pkey",
+          "table": "daily_metrics",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "daily_metrics_timezone_snapshot_check",
+          "table": "daily_metrics",
+          "definition": "CHECK (char_length(timezone_snapshot) >= 1 AND char_length(timezone_snapshot) <= 160 AND (timezone_snapshot = 'UTC'::text OR timezone_snapshot ~ '^[A-Za-z_]+(/[A-Za-z0-9_+.-]+)+$'::text) AND timezone_snapshot !~ '^(posix|right)/'::text)"
+        },
+        {
+          "name": "daily_metrics_version_check",
+          "table": "daily_metrics",
+          "definition": "CHECK (version >= 1)"
+        },
+        {
+          "name": "daily_metrics_waist_cm_check",
+          "table": "daily_metrics",
+          "definition": "CHECK (waist_cm > 0::numeric AND waist_cm <= 1000::numeric AND waist_cm = trunc(waist_cm, 2))"
+        },
+        {
+          "name": "daily_metrics_weight_kg_check",
+          "table": "daily_metrics",
+          "definition": "CHECK (weight_kg > 0::numeric AND weight_kg <= 1000::numeric AND weight_kg = trunc(weight_kg, 2))"
+        },
+        {
+          "name": "goal_phases_check",
+          "table": "goal_phases",
+          "definition": "CHECK (start_date <= end_date)"
+        },
+        {
+          "name": "goal_phases_end_date_check",
+          "table": "goal_phases",
+          "definition": "CHECK (end_date >= '1900-01-01'::date AND end_date <= '2100-12-31'::date)"
+        },
+        {
+          "name": "goal_phases_name_check",
+          "table": "goal_phases",
+          "definition": "CHECK (name = btrim(name) AND char_length(name) >= 1 AND char_length(name) <= 80)"
+        },
+        {
+          "name": "goal_phases_note_check",
+          "table": "goal_phases",
+          "definition": "CHECK (note = btrim(note) AND char_length(note) <= 1000)"
+        },
+        {
+          "name": "goal_phases_objective_check",
+          "table": "goal_phases",
+          "definition": "CHECK (objective = btrim(objective) AND char_length(objective) >= 1 AND char_length(objective) <= 500)"
+        },
+        {
+          "name": "goal_phases_owner_id_daterange_excl",
+          "table": "goal_phases",
+          "definition": "EXCLUDE USING gist (owner_id WITH =, daterange(start_date, end_date, '[]'::text) WITH &&) WHERE (deleted_at IS NULL)"
+        },
+        {
+          "name": "goal_phases_owner_id_fkey",
+          "table": "goal_phases",
+          "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+        },
+        {
+          "name": "goal_phases_owner_id_id_key",
+          "table": "goal_phases",
+          "definition": "UNIQUE (owner_id, id)"
+        },
+        {
+          "name": "goal_phases_pkey",
+          "table": "goal_phases",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "goal_phases_start_date_check",
+          "table": "goal_phases",
+          "definition": "CHECK (start_date >= '1900-01-01'::date AND start_date <= '2100-12-31'::date)"
+        },
+        {
+          "name": "goal_phases_version_check",
+          "table": "goal_phases",
+          "definition": "CHECK (version >= 1)"
+        },
+        {
+          "name": "mutation_receipts_canonical_envelope_check",
+          "table": "mutation_receipts",
+          "definition": "CHECK (octet_length(canonical_envelope) >= 2 AND octet_length(canonical_envelope) <= 16384)"
+        },
+        {
+          "name": "mutation_receipts_contract_version_check",
+          "table": "mutation_receipts",
+          "definition": "CHECK (contract_version = 'noura-progress-server-v1'::text)"
+        },
+        {
+          "name": "mutation_receipts_owner_id_fkey",
+          "table": "mutation_receipts",
+          "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+        },
+        {
+          "name": "mutation_receipts_pkey",
+          "table": "mutation_receipts",
+          "definition": "PRIMARY KEY (owner_id, command_key)"
+        },
+        {
+          "name": "mutation_receipts_result_snapshot_check",
+          "table": "mutation_receipts",
+          "definition": "CHECK (jsonb_typeof(result_snapshot) = 'object'::text)"
+        },
+        {
+          "name": "receipts_operation_v1_check",
+          "table": "mutation_receipts",
+          "definition": "CHECK (operation = ANY (ARRAY['preference_set'::text, 'phase_create'::text, 'phase_patch'::text, 'phase_delete'::text, 'phase_restore'::text, 'metric_create'::text, 'metric_patch'::text, 'metric_delete'::text, 'metric_restore'::text]))"
+        },
+        {
+          "name": "photos_check",
+          "table": "photos",
+          "definition": "CHECK (object_key = (((owner_id::text || '/'::text) || id::text) || '.jpg'::text))"
+        },
+        {
+          "name": "photos_check1",
+          "table": "photos",
+          "definition": "CHECK (state <> 'ready'::text OR stored_bytes IS NOT NULL AND pixel_width IS NOT NULL AND pixel_height IS NOT NULL AND content_sha256 IS NOT NULL)"
+        },
+        {
+          "name": "photos_content_sha256_check",
+          "table": "photos",
+          "definition": "CHECK (content_sha256 ~ '^[0-9a-f]{64}$'::text)"
+        },
+        {
+          "name": "photos_object_key_key",
+          "table": "photos",
+          "definition": "UNIQUE (object_key)"
+        },
+        {
+          "name": "photos_owner_id_fkey",
+          "table": "photos",
+          "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+        },
+        {
+          "name": "photos_owner_id_id_key",
+          "table": "photos",
+          "definition": "UNIQUE (owner_id, id)"
+        },
+        {
+          "name": "photos_photo_date_check",
+          "table": "photos",
+          "definition": "CHECK (photo_date >= '1900-01-01'::date AND photo_date <= '2100-12-31'::date)"
+        },
+        {
+          "name": "photos_pixel_height_check",
+          "table": "photos",
+          "definition": "CHECK (pixel_height >= 1 AND pixel_height <= 2048)"
+        },
+        {
+          "name": "photos_pixel_width_check",
+          "table": "photos",
+          "definition": "CHECK (pixel_width >= 1 AND pixel_width <= 2048)"
+        },
+        {
+          "name": "photos_pkey",
+          "table": "photos",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "photos_state_check",
+          "table": "photos",
+          "definition": "CHECK (state = ANY (ARRAY['reserved'::text, 'uploading'::text, 'processing'::text, 'ready'::text, 'failed'::text, 'delete_pending'::text, 'deleted'::text]))"
+        },
+        {
+          "name": "photos_stored_bytes_check",
+          "table": "photos",
+          "definition": "CHECK (stored_bytes >= 1 AND stored_bytes <= 5242880)"
+        },
+        {
+          "name": "photos_timezone_snapshot_check",
+          "table": "photos",
+          "definition": "CHECK (char_length(timezone_snapshot) >= 1 AND char_length(timezone_snapshot) <= 160 AND (timezone_snapshot = 'UTC'::text OR timezone_snapshot ~ '^[A-Za-z_]+(/[A-Za-z0-9_+.-]+)+$'::text) AND timezone_snapshot !~ '^(posix|right)/'::text)"
+        },
+        {
+          "name": "photos_version_check",
+          "table": "photos",
+          "definition": "CHECK (version >= 1)"
+        },
+        {
+          "name": "previews_canonical_envelope_check",
+          "table": "previews",
+          "definition": "CHECK (octet_length(canonical_envelope) >= 2 AND octet_length(canonical_envelope) <= 16384)"
+        },
+        {
+          "name": "previews_check",
+          "table": "previews",
+          "definition": "CHECK (expires_at > issued_at AND expires_at <= (issued_at + '00:05:00'::interval))"
+        },
+        {
+          "name": "previews_contract_version_check",
+          "table": "previews",
+          "definition": "CHECK (contract_version = 'noura-progress-server-v1'::text)"
+        },
+        {
+          "name": "previews_expected_version_check",
+          "table": "previews",
+          "definition": "CHECK (expected_version >= 0)"
+        },
+        {
+          "name": "previews_operation_v1_check",
+          "table": "previews",
+          "definition": "CHECK (operation = ANY (ARRAY['preference_set'::text, 'phase_create'::text, 'phase_patch'::text, 'phase_delete'::text, 'phase_restore'::text, 'metric_create'::text, 'metric_patch'::text, 'metric_delete'::text, 'metric_restore'::text]))"
+        },
+        {
+          "name": "previews_owner_id_fkey",
+          "table": "previews",
+          "definition": "FOREIGN KEY (owner_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+        },
+        {
+          "name": "previews_owner_id_id_key",
+          "table": "previews",
+          "definition": "UNIQUE (owner_id, id)"
+        },
+        {
+          "name": "previews_pkey",
+          "table": "previews",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "previews_warning_set_check",
+          "table": "previews",
+          "definition": "CHECK (jsonb_typeof(warning_set) = 'array'::text)"
+        }
+      ],
+      "private_tables": [
+        {
+          "rls": true,
+          "name": "account_preferences",
+          "auth_write": false,
+          "anon_select": false,
+          "auth_select": false
+        },
+        {
+          "rls": true,
+          "name": "daily_metrics",
+          "auth_write": false,
+          "anon_select": false,
+          "auth_select": false
+        },
+        {
+          "rls": true,
+          "name": "goal_phases",
+          "auth_write": false,
+          "anon_select": false,
+          "auth_select": false
+        },
+        {
+          "rls": true,
+          "name": "mutation_receipts",
+          "auth_write": false,
+          "anon_select": false,
+          "auth_select": false
+        },
+        {
+          "rls": true,
+          "name": "photos",
+          "auth_write": false,
+          "anon_select": false,
+          "auth_select": false
+        },
+        {
+          "rls": true,
+          "name": "previews",
+          "auth_write": false,
+          "anon_select": false,
+          "auth_select": false
+        }
+      ],
+      "private_policies": 0
+    },
+    "expected_migrations": [
+      {
+        "version": "20260816000100",
+        "name": "create_core_profiles"
+      },
+      {
+        "version": "20260821000100",
+        "name": "complete_nutrition_onboarding_rpc"
+      },
+      {
+        "version": "20260822000100",
+        "name": "harden_onboarding_rpc_idempotency"
+      },
+      {
+        "version": "20260822000200",
+        "name": "create_food_logging_schema"
+      },
+      {
+        "version": "20260823000100",
+        "name": "create_food_search_and_user_food_rpcs"
+      },
+      {
+        "version": "20260830000100",
+        "name": "use_nonretryable_food_stale_conflicts"
+      },
+      {
+        "version": "20260901000100",
+        "name": "create_food_log_mutation_rpcs"
+      },
+      {
+        "version": "20260912000100",
+        "name": "add_profile_nickname"
+      },
+      {
+        "version": "20261204123734",
+        "name": "m2_workout_foundation"
+      },
+      {
+        "version": "20261204123815",
+        "name": "m2_workout_timezone_preference"
+      },
+      {
+        "version": "20261204123933",
+        "name": "m2_workout_calendar"
+      },
+      {
+        "version": "20261204123956",
+        "name": "m2_workout_reads"
+      },
+      {
+        "version": "20261204124017",
+        "name": "m2_workout_writer"
+      },
+      {
+        "version": "20261206110138",
+        "name": "m3_progress_extension_v1"
+      },
+      {
+        "version": "20261206110230",
+        "name": "m3_progress_foundation_v1"
+      },
+      {
+        "version": "20261206110313",
+        "name": "m3_progress_api_v1"
+      }
+    ],
+    "account_flags": "existing confirmed nonanonymous nondeleted nonbanned profile-complete A/B",
+    "all_six_progress_table_counts_per_owner": 0,
+    "context_timezone": null,
+    "context_preference_version": 0,
+    "storage_buckets": 0,
+    "all_new_entity_ids_globally_absent": true,
+    "all_command_keys_for_A_B_absent_from_receipts_and_previews": true,
+    "stop_on_drift_no_cleanup_existing": true,
+    "m2_idle_required": true,
+    "same_origin_tls_no_proxy_redirect_or_cert_bypass": true
+  },
+  "preview_execute_policy": {
+    "all_apply_commands": "preview->validate exact target/warnings/context/session->explicit manifest-approved synthetic confirmation->execute once->lookup exact receipt",
+    "proof": "server-created preview_id/secret kept only in RAM, original same-session proof for W11; never in journal/log/receipt",
+    "explicit_confirmation_scope": "Owner approval must cover every listed command; raw harness records per-command confirmation only after target equality, no blanket production/UI confirm",
+    "warnings_expected": [],
+    "expiry_rule": "No re-preview/rekey after expired or ambiguous requests; no added budget"
+  },
+  "ambiguity": {
+    "command": "A_PATCH",
+    "response_discard": "Exactly one execute response discarded locally before accepting it; no real outage claim",
+    "journal": "Test-only exact synthetic key/envelope/hash persisted before this execute outside Git; no proof/session/token/email; retain on ambiguity",
+    "resolution": "One preallocated lookup must return applied historical saved v2 exact binding before proceeding; otherwise STOP",
+    "not_claimed": "Not production Flutter SDK writer/SQLite/native durable-pending E2E"
+  },
+  "disposition": {
+    "mode": "SOFT_DELETE_ONLY_AFTER_ALL_PRIOR_EXPECTATIONS_PASS",
+    "expected_final_counts_per_owner": {
+      "A": {
+        "account_preferences": 1,
+        "goal_phases": 2,
+        "daily_metrics": 1,
+        "photos": 0,
+        "previews": 11,
+        "mutation_receipts": 10
+      },
+      "B": {
+        "account_preferences": 1,
+        "goal_phases": 0,
+        "daily_metrics": 1,
+        "photos": 0,
+        "previews": 3,
+        "mutation_receipts": 3
+      }
+    },
+    "expected_final_state": {
+      "A": {
+        "preference": {
+          "timezone": "UTC",
+          "version": 1
+        },
+        "phases": {
+          "6225cace-e706-42c8-8bd5-e29dce7da4f1": {
+            "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+            "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+            "start_date": "2026-12-06",
+            "end_date": "2026-12-12",
+            "name": "W1 80347497 P1",
+            "objective": "Synthetic W1 fixture only",
+            "note": "W1 80347497",
+            "version": 2,
+            "deleted": true
+          },
+          "0fce567a-c932-4f6e-aec3-bc3da2e00132": {
+            "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+            "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+            "start_date": "2026-12-13",
+            "end_date": "2026-12-19",
+            "name": "W1 80347497 P2",
+            "objective": "Synthetic W1 fixture only",
+            "note": "W1 80347497",
+            "version": 2,
+            "deleted": true
+          }
+        },
+        "metrics": {
+          "736f9070-50f1-42c4-80ac-59c7781d326b": {
+            "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+            "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+            "date": "2026-12-06",
+            "timezone_snapshot": "UTC",
+            "version": 5,
+            "deleted": true,
+            "weight_kg": null,
+            "waist_cm": null
+          }
+        }
+      },
+      "B": {
+        "preference": {
+          "timezone": "UTC",
+          "version": 1
+        },
+        "phases": {},
+        "metrics": {
+          "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2": {
+            "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+            "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+            "date": "2026-12-06",
+            "timezone_snapshot": "UTC",
+            "version": 2,
+            "deleted": true,
+            "weight_kg": null,
+            "waist_cm": null
+          }
+        }
+      }
+    },
+    "retained_preferences": {
+      "A": {
+        "timezone": "UTC",
+        "version": 1
+      },
+      "B": {
+        "timezone": "UTC",
+        "version": 1
+      }
+    },
+    "expired_preview_command": "A_EXPIRED",
+    "expired_preview_receipt_absent": true,
+    "retained_receipt_saved_targets": {
+      "A_PREF": {
+        "timezone": "UTC",
+        "version": 1
+      },
+      "B_PREF": {
+        "timezone": "UTC",
+        "version": 1
+      },
+      "A_PHASE1": {
+        "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "start_date": "2026-12-06",
+        "end_date": "2026-12-12",
+        "name": "W1 80347497 P1",
+        "objective": "Synthetic W1 fixture only",
+        "note": "W1 80347497",
+        "version": 1,
+        "deleted": false
+      },
+      "A_PHASE2": {
+        "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-19",
+        "name": "W1 80347497 P2",
+        "objective": "Synthetic W1 fixture only",
+        "note": "W1 80347497",
+        "version": 1,
+        "deleted": false
+      },
+      "A_METRIC_CREATE": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 1,
+        "deleted": false,
+        "weight_kg": "70.00",
+        "waist_cm": "80.00"
+      },
+      "A_PATCH": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 2,
+        "deleted": false,
+        "weight_kg": "71.00",
+        "waist_cm": null
+      },
+      "A_DELETE": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 3,
+        "deleted": true,
+        "weight_kg": null,
+        "waist_cm": null
+      },
+      "A_RESTORE": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 4,
+        "deleted": false,
+        "weight_kg": "72.00",
+        "waist_cm": "82.00"
+      },
+      "B_METRIC_CREATE": {
+        "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 1,
+        "deleted": false,
+        "weight_kg": "90.00",
+        "waist_cm": "100.00"
+      },
+      "A_PHASE1_DELETE": {
+        "id": "6225cace-e706-42c8-8bd5-e29dce7da4f1",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "start_date": "2026-12-06",
+        "end_date": "2026-12-12",
+        "name": "W1 80347497 P1",
+        "objective": "Synthetic W1 fixture only",
+        "note": "W1 80347497",
+        "version": 2,
+        "deleted": true
+      },
+      "A_PHASE2_DELETE": {
+        "id": "0fce567a-c932-4f6e-aec3-bc3da2e00132",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "start_date": "2026-12-13",
+        "end_date": "2026-12-19",
+        "name": "W1 80347497 P2",
+        "objective": "Synthetic W1 fixture only",
+        "note": "W1 80347497",
+        "version": 2,
+        "deleted": true
+      },
+      "A_FINAL_DELETE": {
+        "id": "736f9070-50f1-42c4-80ac-59c7781d326b",
+        "owner_id": "618d36e7-fbef-4ae2-91f4-48f05e3e9a1e",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 5,
+        "deleted": true,
+        "weight_kg": null,
+        "waist_cm": null
+      },
+      "B_FINAL_DELETE": {
+        "id": "684131bd-df81-48ab-8cc5-bb0f6d0fbdb2",
+        "owner_id": "5effae06-c2c7-4d3a-b9fe-bec8f25ee050",
+        "date": "2026-12-06",
+        "timezone_snapshot": "UTC",
+        "version": 2,
+        "deleted": true,
+        "weight_kg": null,
+        "waist_cm": null
+      }
+    },
+    "final_active_phases": 0,
+    "final_active_metrics": 0,
+    "daily_tombstone_version": {
+      "A": 5,
+      "B": 2
+    },
+    "phase_tombstone_version": 2,
+    "not_empty_baseline_restore": true,
+    "hard_delete_or_ledger_cleanup_allowed": false,
+    "on_unexpected_result": "STOP writes, retain all exact keys/evidence/pending; do not blindly run disposition; only preallocated authenticated receipt lookup, then admin postflight"
+  },
+  "postflight": {
+    "fresh_after_finished_required": true,
+    "schema_history_ACL_flags_must_match": true,
+    "all_owner_counts_exact": {
+      "A": {
+        "account_preferences": 1,
+        "goal_phases": 2,
+        "daily_metrics": 1,
+        "photos": 0,
+        "previews": 11,
+        "mutation_receipts": 10
+      },
+      "B": {
+        "account_preferences": 1,
+        "goal_phases": 0,
+        "daily_metrics": 1,
+        "photos": 0,
+        "previews": 3,
+        "mutation_receipts": 3
+      }
+    },
+    "exact_entity_ID_owner_date_version_deleted_values_match": true,
+    "exact_receipt_keys_envelope_hash_historical_saved_targets_match": true,
+    "exact_preview_keys_per_owner_match_no_confirmation_secret_read": true,
+    "unexpected_other_owner_rows_in_scope": 0,
+    "all_rejected_only_entity_IDs_absent": true,
+    "global_namespace_collision_preflight_read_counts_only": true,
+    "R0_empty_state_validator_is_not_valid_W1_postflight": true
+  },
+  "future_runner_requirements": [
+    "Test-only raw HTTP RPC mutation guard with exact request schedule/caps and verified A/B sessions, no ordinary SDK write gate bypass",
+    "Reviewed source-pinned opt-in/one-shot launcher and safe hidden local input before any Auth",
+    "Offline validator plus synthetic/isolated-PG coverage of success/failure/budget/ambiguous/expiry paths; no claim these already implemented",
+    "No embedded admin credential: separate operator read-only metadata pre/postflight",
+    "Finalizer validates all18W/D cases, trace, bounds, exact footprint/disposition and cleanup before PASS"
+  ],
+  "session_cleanup": {
+    "scope": "local current freshly getUser-verified exact run session only",
+    "HTTP204_means": "Request accepted, not revocation proof",
+    "old_unconfirmed_sessions": "Do not revoke/inspect/clean them",
+    "no_global_others_admin_revoke": true
+  },
+  "prohibited": [
+    "Storage/photos/media",
+    "Nutrition/Workout/profile/Auth settings/account reset/new user",
+    "Production Flutter/SDK gate activation or forTesting loopback-to-DEV bypass",
+    "App/device/ADB/APK/backup/pending-queue operations",
+    "Direct SQL mutation/seed/SET ROLE or forged JWT claims instead of live API",
+    "Hard delete/truncate/ledger cleanup/retime/regenerate after ambiguity",
+    "New keys/IDs/dates/budgets/accounts beyond approved manifest",
+    "Capture raw credentials/token/proof/body/health data or legacy private app credentials"
+  ],
+  "source_sha256": {
+    "docs/m2/WORKOUT_D2_RUNTIME_AND_D3_BUILD_20261204.receipt.json": "d0999f76a53178ea08e8e38451addbaea1e96614fc7a0fb1f6f7645df5abb440",
+    "docs/m2/WORKOUT_D3_NATIVE_20261205.txt": "a0629e8f6949bbb7639b5e93b2d7af89a67716a40ff874514375a8af2c599d9e",
+    "docs/m3/PROGRESS_M3_JWT_POSTGREST_CASES_20261206.json": "355b7a12b55bbdfce7c9bb1497fcf157004631891101b988a4ca6ad5407f7705",
+    "docs/m3/PROGRESS_M3_JWT_POSTGREST_PLAN_20261206.txt": "f6754f7efc655f48ab81c69f5011dd32a68f79296be1dfebe8b0f8c53e12345a",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206.json": "fbf8125a1023a980600f57cdb87c00f5bdcf6cdd98ada120dc138a4c80fe396b",
+    "docs/m3/fixtures/progress_api_schema_v01.json": "7c8cfcf98e9e108f238530c02f7098f34d7d89af69f5ee6b4e319280edd0ea4a",
+    "lib/dev/workout_dev_activation.dart": "14ff30870971f4e4402fdd039f19dfe9068439eb88cfa209fdbaefac00b241e9",
+    "lib/features/progress/application/progress_controller.dart": "8972007a74b91d9a7a1b80692c50cfc79c581f93f432d94593857001a52b8380",
+    "lib/features/progress/application/progress_pending.dart": "d98ca7e01b846dd51cc7d232ff83235bf696422d262c08e71722ad2c0cdae6df",
+    "lib/features/progress/application/progress_protocol.dart": "ddad7a26c43d694e4331d3cabf729a1371030dc6efa03b48eb2353b60c5a3184",
+    "lib/features/progress/data/sqlite_progress_pending_store.dart": "0c947b4cfe1f4af32825573acc95ee39006aa6149ab22674f7dd61ba113b449e",
+    "lib/features/progress/data/supabase_progress_gateway.dart": "a933ac9e4f63188740703f1e657cb95c4e50b3600185a9f2c24cb6bb678eff7c",
+    "lib/features/progress/domain/progress.dart": "0c12eb739984d8aa1a1a792b06105fea4040e2ccae38c01f7c4f695ea5e966f2",
+    "lib/features/workout/data/supabase_workout_session_source.dart": "62645c6547ba8a49f39d6260a8ff64cc2ece48ee92d4d84de704d2f596fa210e",
+    "pubspec.lock": "e0d8606e06e37ef1c3aad6a024e5a85c90c99ea3a2bde589da3d8e6f42faff5f",
+    "pubspec.yaml": "69aadfaab1cd879db1d868a601e5d1f52752f204fa103c3b31a2bcddb1c3094e",
+    "supabase/proposals/progress_api_postflight_v01.sql": "2229d0f643862242e3c359583765932e1fd5eecdf1fdfd0a2976e22e95ca932f",
+    "supabase/proposals/progress_api_v01.sql": "62ebc58f541030f4630efaad8cc9f37a75f7746233dba91a89812d49345fd264",
+    "test/features/progress/progress_r0_runner_test.dart": "92ad11ab306c92e77f8f420b0180e2ec5047ba8165386ede0d2364768d9c4e54",
+    "test/runtime/progress_r0_live_test.dart": "fd63339f6eedf5c7fe039ffbfb3b3b776b22544b0f259f78f880a31472d459a3",
+    "test/runtime/support/progress_r0_runner.dart": "dfeb52969974bd390e168452c280ada8c0c91490c8e5a0a152528a9f0145e2d5",
+    "tools/progress_runtime/README.md": "351840d466091b3fe3df629b4ff798edc3f48e4f002752ba56fb0cbc6b4faecb",
+    "tools/progress_runtime/r0_metadata.READONLY.sql": "feeb236a8053818397f1724528200a7b550982b7d5602d50ceb161d3e154ce2f",
+    "tools/progress_runtime/r0_runner.py": "cee967e28781e81a3c4876f69621b40540a6b96da9664aa95d662955c0504ee2",
+    "tools/progress_runtime/test_r0_runner.py": "0f185522f221703576f13999e143a7e1f0365f67e80e4954b6c077ad912b25f5",
+    "tools/progress_runtime/validate_r0_metadata_local.py": "c2ea64c180ccbf32309533956c7d06b8edfe50a6bc3683e43f32bece2f53264d",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY1.json": "b9e391ee6da5ab78c9e2839f196ed4403257957db6d2982161186c39f8266015",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY2.json": "bf864d0ccd0f942632e550e5536827dee35a48504d5bd8f8e6708f12d638b328",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY3.json": "b8589df8b1734c9095f5ce5aa1756fde93c1d1aaecfe8137ff192216b3dfa577",
+    "docs/m3/PROGRESS_M3_R0_OFFLINE_DIAGNOSTICS_20261206.receipt.json": "b11c7504f58254a5c0f96d8c802dddec129d52bc62e2b01836c29e92e2611079",
+    "docs/m3/PROGRESS_M3_R0_ACCOUNT_SCOPE_20261206_RETRY4.json": "3e13d03435cdb3ad8e82e5501b2d6e1d936f55565e494308aa5eb30a12c24cf0",
+    "docs/m3/PROGRESS_M3_R0_RETRY3_RESULT_20261207.txt": "fce8dadfd1653481262fe57d82f0b5e51dea4bbee9f4954f611e0e9c6dc00e9e",
+    "docs/m3/PROGRESS_M3_R0_RETRY3_RESULT_20261207.receipt.json": "e0cacec3c13a21a334397bb9d5b700668aee36c130f865786c77b1554c7c0dce",
+    "docs/m3/PROGRESS_M3_R0_RUNNER_RETRY4_20261207.json": "3471b5af231cae301ad4d1ea1a8419a4f3ee81b1dd7ae0f6fe0e884fa5ca69e2",
+    "docs/m3/PROGRESS_M3_R0_RETRY4_RESULT_20261207.txt": "27de0fc8c6491bcb9a6f297da5af09762e7875eaae5a1f8b3301a4b62c5198f2",
+    "docs/m3/PROGRESS_M3_R0_RETRY4_RESULT_20261207.receipt.json": "327708e214765eab5ce353f63fb99ead29204a255c9d5ec4b386d57187a58785",
+    "docs/m3/PROGRESS_M3_R0_BASIC_RESULTS_20261207.json": "818dab309ab8175ded8c2d789ca0a3c571631d3d6f93122658fdaeb69cd92c28",
+    "docs/m3/PROGRESS_M3_API_CONTRACT_V01_20261206.md": "05c157b72013d530a04a73162a66d5e43ec056d1281ca1655381112d558f5f91"
+  },
+  "preparation_evidence": {
+    "root": "C:\\Users\\naru miner\\AppData\\Local\\NouraAI\\validation\\20261207-m3-w1-manifest-1796577413606",
+    "raw_sha256": {
+      "project-result.json": "6ab14d9c150d6bfdb78a369d48947ed26339711d8e62c1de2205f8187c809e19",
+      "sql-result.json": "5873e29788cc7a308b9ec05b8b9b8fdc5717089322dc9f56a1d404f414fadeb0",
+      "date-result.json": "d43bdb806d98e09248d770964bfddbd443e83aea2377914a78c4d764102cf676",
+      "prepared-metadata.json": "ae6fbce16610228cfbadc2b3773e4f0846ecd26a6b6fe18bc9c02e3e3afef796"
+    },
+    "no_live_auth_or_mutation_during_preparation": true
+  },
+  "execution_results": {
+    "status": "NOT_RUN",
+    "all18_W_D_cases": "NOT_RUN",
+    "W1_PASS": false,
+    "M3": "PARTIAL"
+  },
+  "live_permitted": false,
+  "failure_transition_policy": {
+    "normal_flow": "Exact approved request order; finally local session cleanup within Auth budget",
+    "injected_W08_only": "Accept no execute body; use scheduled exact lookup and require applied binding before continuing",
+    "any_other_ambiguity": "No more mutations/disposition. At most unused preallocated lookup slot for that command, then cleanup/admin postflight and STOP",
+    "no_preallocated_lookup_slot": "No extra request allowance; preserve evidence for operator",
+    "not_found_unknown_rejected": "Do not retire pending, regenerate key or resend",
+    "preview_ambiguity": "May leave challenge ledger row; missing receipt is not proof preview was not written"
+  }
+}

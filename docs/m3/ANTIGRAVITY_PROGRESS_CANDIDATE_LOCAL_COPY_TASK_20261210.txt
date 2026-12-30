@@ -1,0 +1,39 @@
+ANTIGRAVITY — M3 CANDIDATE LOCAL PREVIEW COPY — 10/12/2026
+Task authorized offline by owner continuation; manual owner relay only.
+Workspace C:/Users/naru miner/.codex/worktrees/noura-m3-completion-20261207/noura
+Branch feat/m3-completion-20261207 / HEAD baa327057527ba9c3648e0a270e02e3f05b132f7.
+Read AGENTS.md; verify current branch/HEAD/dirty and all10input pins before edits.
+Preserve dirty/untracked work; no reset/stash/stage/commit/push or history repin.
+
+Problem: ProgressLocalPanel always prints state.writeGateLabel, which says save
+is not open even when a future candidate has a separate enabled server-confirmation
+section. Local canCommit remains false by design; do NOT flip it or enable writes.
+
+Exact allowlist: ONLY2 existing widget/test files and2 new report/receipt listed
+in PROGRESS_M3_CANDIDATE_LOCAL_COPY_SOURCE_PINS_20261210.json. Other8pins read-only.
+1. Add optional constructor bool serverConfirmationAvailable=false to local panel.
+   It affects explanatory COPY ONLY, never callbacks, controllers, gates or actions.
+2. false(default): preserve current closed text exactly via state.writeGateLabel.
+   true: banner/unsaved preview must explain local preview is NOT saved and that
+   server preview/explicit confirmation is a separate step below. Suggested copy:
+   'Bản xem trước cục bộ chưa lưu. Cần xác nhận máy chủ ở mục bên dưới để ghi.'
+   Do not claim a save succeeded, backend is active or canCommit is true.
+3. Cover both occurrences of the closed write-gate text (main banner + preview
+   notice). Keep semantics/keys/layout/theme/validation/focus/async ownership and
+   F1/P2 rebind fixes unchanged. No new Save/Confirm button in local panel.
+4. Narrow regression: default mode unchanged; true mode removes misleading closed
+   message but still shows unsaved status, canCommit false, no persistence action.
+   Toggle parameter/rebuild must not clear or submit local draft. Reuse fakes;
+   no SDK/Auth/file/network or real backend in widget tests.
+
+Codex will wire ProgressPage's argument to submission.isEnabled AFTER review;
+DO NOT edit page/provider/domain/data/App bootstrap or the request-budget source.
+Keep all default flags closed; no DEV/Auth/SQL/Storage/fixture/object/device,
+APK build or tool/dependency changes. No R1/D2/claim replay.
+
+Run format allowed Dart files, analyzer and required appropriate tests per AGENTS.
+Record exact commands/pass/skip/fail and preserve intermediate failures. Do not
+assign Android/visual acceptance from widget tests. Confirm read-only hashes
+unchanged after edits. Receipt includes task/pins hash and final output hashes;
+exclude receipt self hash from inside itself, supply it in handoff response.
+Return file list/diff summary/hashes/actual results/limits, no commit.

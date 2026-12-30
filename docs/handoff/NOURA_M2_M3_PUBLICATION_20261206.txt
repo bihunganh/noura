@@ -1,0 +1,37 @@
+NOURA M2 ACCEPTANCE / M3 HANDOFF PUBLICATION — 06/12/2026
+Owner accepted M2 bounded Android DEV, then explicitly stopped M3 implementation
+in this chat and requested commit/push plus complete handoff. Two M3 business
+choices were recorded, not implemented. Read NOURA_M3_HANDOFF_20261206.txt.
+
+Publishing branch feat/ai-workflow-v2 to https://github.com/bihunganh/noura.git.
+This branch was absent on origin at preflight. Master e0a66c5c5c76d97cab91e16848135ed00b8114f3
+contains week1–10 reports and is not overwritten/merged by this publication.
+Bundle contains accepted M0/M1 local dependencies, full M2 implementation/tests/
+SQL proposals/reports/receipts and current acceptance/handoff documentation.
+Generated android/build report excluded via ignore rule; no deletion performed.
+No .env/config/dev.json, APK/emulator backup/private image or raw credentials
+are being staged. Fifteen scanner hits were inspected test-only synthetic keys/
+refresh strings/password1 with example email, not live credentials. Scanner is
+bounded and is not a universal arbitrary-value DLP guarantee.
+
+Fresh prepublication checks on unchanged Dart candidate:
+format216files/0change; analyze0issues; full898Flutter PASS+2runtime opt-inSKIP;
+Web build exit0.17SQL-wire fixture cases enabled from retained local fixture.
+Dashboard unittest Ran23,1SKIP; exit0. No new APK installation/native/cloud test.
+Previous native and non-author/localSQL evidence remains source-bound history.
+Accepted APK d14821803837c8142aa666d0997eaad003b2fb4b15feecb10536cb43868cb142.
+All accepted source pins were rechecked before recording owner acceptance.
+
+Git blob manifest NOURA_M3_REPOSITORY_PINS_20261206.json records portable staged
+file identities before publication; manifest excludes itself. Use actual final
+commit/tree from GitHub or final chat reply to bind it, not an invented self-hash.
+Historical raw SHA receipts keep original working-byte/newline contexts. Source
+snapshot and check logs retained under local NouraAI/validation/20261206-m2-publication;
+these external files/large native artifacts are not all in GitHub. Resource map
+identifies actual local dependencies; ask if unavailable instead of claiming
+runtime verified. Never reapply cloud migrations merely by cloning source.
+
+No M3 code/schema/storage apply here. User starts M3 in new chat after reading
+handoff and verifying actual repo/evidence. No master merge, force push or PR.
+Final push result/commit id is supplied after GitHub verification, with local
+post-push receipt to avoid a self-referential committed receipt.

@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/onboarding/domain/onboarding_profile.dart';
+import '../../features/nutrition_diary/presentation/nutrition_diary_screen.dart';
+import '../../features/nutrition_diary/presentation/nutrition_add_screen.dart';
 import '../../features/auth/application/auth_controller.dart';
 import '../../features/auth/domain/auth_models.dart';
 import '../../features/auth/presentation/otp_verification_page.dart';
@@ -17,15 +19,29 @@ import '../../features/onboarding/presentation/welcome_page.dart';
 import '../../features/profile/domain/nickname_validator.dart';
 import '../../features/profile/presentation/nickname_setup_page.dart';
 import '../../features/shell/presentation/app_shell.dart';
-import '../../features/shell/presentation/placeholder_page.dart';
+import '../../features/shell/presentation/account_page.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/noura_buttons.dart';
 import '../../core/widgets/noura_empty_state.dart';
 import '../../core/widgets/noura_splash_page.dart';
 import 'app_routes.dart';
+import '../../features/workout/presentation/workout_page.dart';
+import '../../features/progress/presentation/progress_page.dart';
+import '../../features/progress_review/presentation/review_route.dart';
+
+// A route may stay mounted across account changes. Local controllers must
+// leave with their draft, including fields the user has not submitted yet.
+Widget _draftForm(Widget child) => Consumer(
+  builder: (context, ref, child) => KeyedSubtree(
+    key: ObjectKey(ref.watch(onboardingDraftIdentityProvider)),
+    child: child!,
+  ),
+  child: child,
+);
 
 GoRouter createAppRouter({
   String initialLocation = AppRoutes.introPath,
+  bool progressCandidateLanding = false,
   OnboardingProfile Function()? readOnboarding,
   String Function()? readNicknameDraft,
   AuthViewState Function()? readAuth,
@@ -43,7 +59,10 @@ GoRouter createAppRouter({
     AppRoutes.diaryPath,
     AppRoutes.addPath,
     AppRoutes.progressPath,
+    AppRoutes.reviewPath,
     AppRoutes.profilePath,
+    AppRoutes.workoutPath,
+    AppRoutes.workoutSettingsPath,
   };
 
   return GoRouter(
@@ -103,11 +122,21 @@ GoRouter createAppRouter({
         if (path == AppRoutes.bootstrapPath) {
           final destination = intendedProtectedLocation;
           intendedProtectedLocation = null;
-          return destination ?? AppRoutes.todayPath;
+          return progressCandidateLanding
+              ? AppRoutes.progressPath
+              : destination ?? AppRoutes.todayPath;
         }
         intendedProtectedLocation = null;
+        if (progressCandidateLanding &&
+            isProtected &&
+            path != AppRoutes.progressPath &&
+            path != AppRoutes.profilePath) {
+          return AppRoutes.progressPath;
+        }
         return isPublicFlow || isLegacyNicknameSetup
-            ? AppRoutes.todayPath
+            ? (progressCandidateLanding
+                  ? AppRoutes.progressPath
+                  : AppRoutes.todayPath)
             : null;
       }
       if (status == AuthStatus.signedInNeedsNickname) {
@@ -134,6 +163,13 @@ GoRouter createAppRouter({
         if (path == AppRoutes.otpPath && auth.session.pendingEmail != null) {
           return null;
         }
+        // An OAuth signup can return with a prepared plan. Review it
+        // explicitly before saving, never overwrite a completed profile.
+        if (path == AppRoutes.signUpPath &&
+            !needsNickname &&
+            currentProfile().dailyPlan != null) {
+          return AppRoutes.planPath;
+        }
         if (needsNickname && !isDraftNicknameSetup) {
           return AppRoutes.onboardingNicknamePath;
         }
@@ -146,6 +182,31 @@ GoRouter createAppRouter({
       return null;
     },
     routes: [
+      GoRoute(
+        name: AppRoutes.reviewName,
+        path: AppRoutes.reviewPath,
+        builder: (_, state) => ReviewRoute(
+          useSelectedPhase: state.extra == 'selected-progress-phase',
+        ),
+      ),
+      GoRoute(
+        name: AppRoutes.workoutName,
+        path: AppRoutes.workoutPath,
+        builder: (context, state) => WorkoutPage(
+          openExercises: state.uri.queryParameters['view'] == 'exercises',
+          initialTab: switch (state.uri.queryParameters['view']) {
+            'calendar' => 1,
+            'plans' => 2,
+            'history' => 3,
+            _ => 0,
+          },
+        ),
+      ),
+      GoRoute(
+        name: AppRoutes.workoutSettingsName,
+        path: AppRoutes.workoutSettingsPath,
+        builder: (context, state) => const WorkoutSettingsPage(),
+      ),
       GoRoute(
         name: AppRoutes.bootstrapName,
         path: AppRoutes.bootstrapPath,
@@ -171,8 +232,8 @@ GoRouter createAppRouter({
         path: AppRoutes.onboardingNicknamePath,
         pageBuilder: (context, state) => _brandedTransitionPage(
           state: state,
-          child: const NicknameSetupPage(
-            mode: NicknameSetupMode.onboardingDraft,
+          child: _draftForm(
+            const NicknameSetupPage(mode: NicknameSetupMode.onboardingDraft),
           ),
         ),
       ),
@@ -189,7 +250,7 @@ GoRouter createAppRouter({
             !currentProfile().hasValidGoal ? AppRoutes.goalPath : null,
         pageBuilder: (context, state) => _brandedTransitionPage(
           state: state,
-          child: const BodyDetailsPage(),
+          child: _draftForm(const BodyDetailsPage()),
         ),
       ),
       GoRoute(
@@ -253,12 +314,17 @@ GoRouter createAppRouter({
         path: AppRoutes.nicknamePath,
         pageBuilder: (context, state) => _brandedTransitionPage(
           state: state,
-          child: const NicknameSetupPage(mode: NicknameSetupMode.legacyAccount),
+          child: _draftForm(
+            const NicknameSetupPage(mode: NicknameSetupMode.legacyAccount),
+          ),
         ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return AppShell(navigationShell: navigationShell);
+          return AppShell(
+            navigationShell: navigationShell,
+            restricted: progressCandidateLanding,
+          );
         },
         branches: [
           StatefulShellBranch(
@@ -266,9 +332,8 @@ GoRouter createAppRouter({
               GoRoute(
                 name: AppRoutes.todayName,
                 path: AppRoutes.todayPath,
-                pageBuilder: (context, state) => const NoTransitionPage(
-                  child: PlaceholderDestinationPage.today(),
-                ),
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: NutritionDiaryScreen.today()),
               ),
             ],
           ),
@@ -277,9 +342,8 @@ GoRouter createAppRouter({
               GoRoute(
                 name: AppRoutes.diaryName,
                 path: AppRoutes.diaryPath,
-                pageBuilder: (context, state) => const NoTransitionPage(
-                  child: PlaceholderDestinationPage.diary(),
-                ),
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: NutritionDiaryScreen.diary()),
               ),
             ],
           ),
@@ -288,8 +352,12 @@ GoRouter createAppRouter({
               GoRoute(
                 name: AppRoutes.progressName,
                 path: AppRoutes.progressPath,
-                pageBuilder: (context, state) => const NoTransitionPage(
-                  child: PlaceholderDestinationPage.progress(),
+                pageBuilder: (context, state) => NoTransitionPage(
+                  child: ProgressPage(
+                    showReview: !progressCandidateLanding,
+                    sectionName: state.uri.queryParameters['section'],
+                    request: state.extra,
+                  ),
                 ),
               ),
             ],
@@ -299,8 +367,8 @@ GoRouter createAppRouter({
               GoRoute(
                 name: AppRoutes.profileName,
                 path: AppRoutes.profilePath,
-                pageBuilder: (context, state) => const NoTransitionPage(
-                  child: PlaceholderDestinationPage.profile(),
+                pageBuilder: (context, state) => NoTransitionPage(
+                  child: AccountPage(restricted: progressCandidateLanding),
                 ),
               ),
             ],
@@ -311,7 +379,13 @@ GoRouter createAppRouter({
         name: AppRoutes.addName,
         path: AppRoutes.addPath,
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const AddPlaceholderPage(),
+        builder: (context, state) => NutritionAddScreen(
+          entry:
+              FoodEntry.values
+                  .where((e) => e.name == state.extra)
+                  .firstOrNull ??
+              FoodEntry.search,
+        ),
       ),
     ],
   );
@@ -404,14 +478,15 @@ class _BootstrapPage extends ConsumerWidget {
             padding: const EdgeInsets.all(AppSpacing.lg),
             child: NouraEmptyState(
               icon: Icons.cloud_off_rounded,
-              title: 'Unable to restore your session',
-              message: auth.session.message ?? 'Session restoration failed.',
+              title: 'Không thể khôi phục phiên đăng nhập',
+              message:
+                  auth.session.message ?? 'Hãy kiểm tra kết nối rồi thử lại.',
               tone: NouraFeedbackTone.error,
               action: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   NouraPrimaryButton(
-                    label: 'Retry',
+                    label: 'Thử lại',
                     onPressed: () => ref
                         .read(authControllerProvider.notifier)
                         .retryBootstrap(),
@@ -429,7 +504,7 @@ class _BootstrapPage extends ConsumerWidget {
                                 context.goNamed(AppRoutes.welcomeName);
                               }
                             },
-                      child: const Text('Sign out'),
+                      child: const Text('Đăng xuất'),
                     ),
                   ],
                 ],

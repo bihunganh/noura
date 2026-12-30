@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,7 @@ import 'package:noura/app/router/app_router.dart';
 import 'package:noura/app/router/app_routes.dart';
 import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/auth/domain/auth_models.dart';
+import 'package:noura/features/progress/presentation/progress_page.dart';
 
 import '../../helpers/auth_fakes.dart';
 
@@ -15,6 +17,7 @@ void main() {
     required String location,
     required AuthViewState authState,
     String nicknameDraft = 'Noura user',
+    bool progressCandidateLanding = false,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
@@ -24,6 +27,7 @@ void main() {
     addTearDown(gateway.dispose);
     final router = createAppRouter(
       initialLocation: location,
+      progressCandidateLanding: progressCandidateLanding,
       readAuth: () => authState,
       readNicknameDraft: () => nicknameDraft,
     );
@@ -46,11 +50,41 @@ void main() {
     }
   }
 
+  testWidgets('Review deep link requires a completed profile', (tester) async {
+    await pumpRoute(
+      tester,
+      location: AppRoutes.reviewPath,
+      authState: const AuthViewState(
+        session: AuthSessionState(status: AuthStatus.signedOut),
+      ),
+    );
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Tổng kết giai đoạn'), findsNothing);
+  });
+
+  testWidgets('C11 candidate stays confined to Progress on Review links', (
+    tester,
+  ) async {
+    await pumpRoute(
+      tester,
+      location: AppRoutes.reviewPath,
+      progressCandidateLanding: true,
+      authState: const AuthViewState(
+        session: AuthSessionState(
+          status: AuthStatus.signedInComplete,
+          userId: 'user-1',
+        ),
+      ),
+    );
+    expect(find.byType(ProgressPage), findsOneWidget);
+    expect(find.text('Xem tổng kết giai đoạn'), findsNothing);
+  });
+
   Future<void> pumpBootstrapResolution(
     WidgetTester tester, {
     required String location,
     required AuthViewState resolvedState,
-    required String expectedText,
+    required Finder expectedDestination,
     int? selectedIndex,
     String nicknameDraft = 'Noura user',
   }) async {
@@ -83,12 +117,12 @@ void main() {
     );
     await tester.pump();
     expect(find.byKey(const Key('splash-brand')), findsOneWidget);
-    expect(find.text(expectedText), findsNothing);
+    expect(expectedDestination, findsNothing);
 
     authState = resolvedState;
     refresh.value++;
     await tester.pumpAndSettle();
-    expect(find.text(expectedText), findsOneWidget);
+    expect(expectedDestination, findsOneWidget);
     if (selectedIndex != null) {
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
@@ -97,6 +131,148 @@ void main() {
     }
   }
 
+  for (final path in [AppRoutes.workoutPath, AppRoutes.workoutSettingsPath]) {
+    testWidgets(
+      'candidate can reach existing Profile logout and return to Welcome',
+      (tester) async {
+        final gateway = FakeAuthenticationGateway(
+          session: const AuthUserSession(userId: 'user-1'),
+          onboardingComplete: true,
+        );
+        addTearDown(gateway.dispose);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              authenticationGatewayProvider.overrideWithValue(gateway),
+              onboardingPersistenceGatewayProvider.overrideWithValue(
+                FakeOnboardingPersistenceGateway(),
+              ),
+            ],
+            child: const NouraApp(
+              progressCandidateLanding: true,
+              minimumSplashDuration: Duration.zero,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final router = GoRouter.of(tester.element(find.byType(ProgressPage)));
+        router.go(AppRoutes.profilePath);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('profile-sign-out')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('profile-sign-out')));
+        await tester.pumpAndSettle();
+        expect(gateway.signOutCalls, 1);
+        expect(
+          router.routeInformationProvider.value.uri.path,
+          AppRoutes.welcomePath,
+        );
+        expect(find.byType(ProgressPage), findsNothing);
+      },
+    );
+
+    for (final status in [
+      AuthStatus.signedOut,
+      AuthStatus.signedInIncomplete,
+      AuthStatus.signedInNeedsNickname,
+    ]) {
+      testWidgets(
+        'candidate landing preserves Auth/profile guard for $status',
+        (tester) async {
+          await pumpRoute(
+            tester,
+            location: '/progress',
+            progressCandidateLanding: true,
+            authState: AuthViewState(
+              session: AuthSessionState(
+                status: status,
+                userId: status == AuthStatus.signedOut ? null : 'user-1',
+              ),
+            ),
+          );
+          expect(find.byType(ProgressPage), findsNothing);
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+    for (final location in ['/bootstrap', '/today', '/auth/sign-in']) {
+      testWidgets(
+        'candidate complete session lands only on Progress from $location',
+        (tester) async {
+          final gateway = FakeAuthenticationGateway();
+          addTearDown(gateway.dispose);
+          final router = createAppRouter(
+            initialLocation: location,
+            progressCandidateLanding: true,
+            readAuth: () => const AuthViewState(
+              session: AuthSessionState(
+                status: AuthStatus.signedInComplete,
+                userId: 'user-1',
+              ),
+            ),
+          );
+          addTearDown(router.dispose);
+          await tester.pumpWidget(
+            ProviderScope(
+              overrides: [
+                authenticationGatewayProvider.overrideWithValue(gateway),
+                onboardingPersistenceGatewayProvider.overrideWithValue(
+                  FakeOnboardingPersistenceGateway(),
+                ),
+              ],
+              child: MaterialApp.router(routerConfig: router),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(router.routeInformationProvider.value.uri.path, '/progress');
+          expect(find.byType(ProgressPage), findsOneWidget);
+        },
+      );
+    }
+
+    testWidgets('signed out cannot open $path', (tester) async {
+      await pumpRoute(
+        tester,
+        location: path,
+        authState: const AuthViewState(
+          session: AuthSessionState(status: AuthStatus.signedOut),
+        ),
+      );
+      expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    });
+    testWidgets(
+      'complete bootstrap restores $path safely without configured backend',
+      (tester) async {
+        await pumpBootstrapResolution(
+          tester,
+          location: path,
+          resolvedState: const AuthViewState(
+            session: AuthSessionState(
+              status: AuthStatus.signedInComplete,
+              userId: 'user-1',
+              nickname: 'Noura user',
+            ),
+          ),
+          expectedDestination: find.text(
+            path == AppRoutes.workoutPath ? 'Tập luyện' : 'Múi giờ tập luyện',
+          ),
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+    testWidgets('incomplete bootstrap cannot open $path', (tester) async {
+      await pumpBootstrapResolution(
+        tester,
+        location: path,
+        resolvedState: const AuthViewState(
+          session: AuthSessionState(
+            status: AuthStatus.signedInIncomplete,
+            userId: 'user-1',
+          ),
+        ),
+        expectedDestination: find.text('Bạn muốn đạt mục tiêu gì?'),
+      );
+    });
+  }
   testWidgets('bootstrap shows loading without flashing Welcome', (
     tester,
   ) async {
@@ -106,7 +282,7 @@ void main() {
       authState: const AuthViewState(),
     );
     expect(find.byKey(const Key('splash-brand')), findsOneWidget);
-    expect(find.text('Fuel your progress.'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsNothing);
   });
 
   testWidgets('auth-stream failure shows safe retry UI without raw details', (
@@ -138,11 +314,9 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
 
-    expect(find.text('Retry'), findsOneWidget);
+    expect(find.text('Thử lại'), findsOneWidget);
     expect(
-      find.text(
-        "We couldn't complete your request right now. Please try again later.",
-      ),
+      find.text('Chưa thể xử lý yêu cầu. Vui lòng thử lại sau.'),
       findsOneWidget,
     );
     expect(find.textContaining('raw network detail'), findsNothing);
@@ -161,7 +335,7 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedText: 'Diary foundation ready',
+      expectedDestination: find.byKey(const Key('nutrition-diary-page')),
       selectedIndex: 1,
     );
   });
@@ -178,7 +352,7 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedText: 'Progress foundation ready',
+      expectedDestination: find.byType(ProgressPage),
       selectedIndex: 3,
     );
   });
@@ -192,7 +366,7 @@ void main() {
       resolvedState: const AuthViewState(
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
-      expectedText: 'Fuel your progress.',
+      expectedDestination: find.text('Cùng bắt đầu nhé!'),
     );
   });
 
@@ -208,7 +382,7 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedText: 'What should your nutrition plan support?',
+      expectedDestination: find.text('Bạn muốn đạt mục tiêu gì?'),
     );
   });
 
@@ -224,7 +398,7 @@ void main() {
           userId: 'user-1',
         ),
       ),
-      expectedText: 'Today foundation ready',
+      expectedDestination: find.byKey(const Key('nutrition-today-page')),
       selectedIndex: 0,
     );
   });
@@ -239,7 +413,7 @@ void main() {
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
     );
-    expect(find.text('Fuel your progress.'), findsOneWidget);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
   });
 
   testWidgets('signed-out session may enter the public intro route', (
@@ -252,7 +426,7 @@ void main() {
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
     );
-    expect(find.text('Welcome to NOURA'), findsOneWidget);
+    expect(find.text('Chào bạn đến với NOURA'), findsOneWidget);
   });
 
   testWidgets('logged-out launch never redirects Intro to nickname', (
@@ -267,8 +441,8 @@ void main() {
       nicknameDraft: '',
     );
 
-    expect(find.text('Welcome to NOURA'), findsOneWidget);
-    expect(find.text('What should we call you?'), findsNothing);
+    expect(find.text('Chào bạn đến với NOURA'), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsNothing);
   });
 
   testWidgets('completed session skips the intro and opens Today', (
@@ -284,7 +458,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
 
   testWidgets('intro launch intent does not survive a completed session', (
@@ -325,15 +499,15 @@ void main() {
     );
     refresh.value++;
     await tester.pumpAndSettle();
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
 
     authState = const AuthViewState(
       session: AuthSessionState(status: AuthStatus.signedOut),
     );
     refresh.value++;
     await tester.pumpAndSettle();
-    expect(find.text('Fuel your progress.'), findsOneWidget);
-    expect(find.text('Welcome to NOURA'), findsNothing);
+    expect(find.text('Cùng bắt đầu nhé!'), findsOneWidget);
+    expect(find.text('Chào bạn đến với NOURA'), findsNothing);
   });
 
   testWidgets('completed session skips public flow and opens Today', (
@@ -349,7 +523,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Today foundation ready'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
   });
 
   testWidgets('incomplete session cannot enter completed shell', (
@@ -365,10 +539,7 @@ void main() {
         ),
       ),
     );
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
   });
 
   testWidgets('completed legacy profile is gated before Today', (tester) async {
@@ -384,8 +555,8 @@ void main() {
       nicknameDraft: '',
     );
 
-    expect(find.text('What should we call you?'), findsOneWidget);
-    expect(find.text('Today foundation ready'), findsNothing);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsOneWidget);
+    expect(find.byKey(const Key('nutrition-today-page')), findsNothing);
   });
 
   testWidgets('saved nickname bypasses both nickname routes', (tester) async {
@@ -402,8 +573,8 @@ void main() {
       nicknameDraft: '',
     );
 
-    expect(find.text('Today foundation ready'), findsOneWidget);
-    expect(find.text('What should we call you?'), findsNothing);
+    expect(find.byKey(const Key('nutrition-today-page')), findsOneWidget);
+    expect(find.text('Bạn muốn được gọi là gì?'), findsNothing);
   });
 
   testWidgets('OTP route without pending email resumes onboarding safely', (
@@ -416,11 +587,8 @@ void main() {
         session: AuthSessionState(status: AuthStatus.signedOut),
       ),
     );
-    expect(find.text('Save your plan'), findsNothing);
-    expect(
-      find.text('What should your nutrition plan support?'),
-      findsOneWidget,
-    );
-    expect(find.text('Check your email'), findsNothing);
+    expect(find.text('Lưu kế hoạch của bạn'), findsNothing);
+    expect(find.text('Bạn muốn đạt mục tiêu gì?'), findsOneWidget);
+    expect(find.text('Kiểm tra email'), findsNothing);
   });
 }

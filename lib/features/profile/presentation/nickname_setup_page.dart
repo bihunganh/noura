@@ -6,12 +6,14 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/noura_buttons.dart';
-import '../../../core/widgets/noura_intro_composition.dart';
+import '../../../core/widgets/noura_inline_message.dart';
+import '../../../core/widgets/noura_branded_page.dart';
 import '../../../core/widgets/noura_mascot_stage.dart';
 import '../../../core/widgets/noura_scene_background.dart';
 import '../../auth/application/auth_controller.dart';
 import '../application/nickname_draft_controller.dart';
 import '../domain/nickname_validator.dart';
+import '../../../core/widgets/noura_wrap_text.dart';
 
 enum NicknameSetupMode { onboardingDraft, legacyAccount }
 
@@ -68,107 +70,98 @@ class _NicknameSetupPageState extends ConsumerState<NicknameSetupPage> {
     final pageError = owner == null
         ? null
         : auth.errorFor(AuthTransientScope.nickname, owner);
-    final isBusy = !_isDraft && auth.isSubmitting;
+    final isBusy = auth.isSubmitting;
 
     return PopScope<void>(
-      canPop: _isDraft && context.canPop() && !_isLeaving,
+      canPop:
+          _isDraft &&
+          !auth.session.isSignedIn &&
+          context.canPop() &&
+          !isBusy &&
+          !_isLeaving,
       onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && _isDraft && !_isLeaving) _goBack();
+        if (!didPop && !isBusy && !_isLeaving) _goBack();
       },
-      child: NouraIntroCompositionScaffold(
-        backgroundAsset: NouraBackgroundAssets.getStarted,
-        composition: NouraIntroComposition.getStarted,
+      child: NouraBrandedPage(
         mascotAsset: NouraMascotAssets.thumbsUp,
-        mascotLabel: 'NOURA gives you a thumbs up',
-        bubbleLabel: 'Ready when you are!',
-        topActionOnLeading: true,
-        contentLift: AppSpacing.xxl,
-        topAction: _isDraft
-            ? DecoratedBox(
-                decoration: const BoxDecoration(
-                  color: Color(0xD9FFFFFF),
-                  shape: BoxShape.circle,
-                ),
-                child: SizedBox.square(
-                  dimension: AppSizes.touchTarget,
-                  child: IconButton(
-                    key: const Key('nickname-back'),
-                    onPressed: _isLeaving ? null : _goBack,
-                    tooltip: 'Back',
-                    color: AppColors.primary,
-                    icon: const Icon(Icons.arrow_back_rounded),
+        mascotLabel: 'NOURA giơ ngón tay cái khích lệ bạn',
+        title: 'Bạn muốn được gọi là gì?',
+        titleKey: const Key('nickname-title'),
+        sceneVariant: NouraSceneVariant.auth,
+        header: Align(
+          alignment: Alignment.centerLeft,
+          child: _isDraft
+              ? DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppColors.of(context).surfacePrimary.withAlpha(217),
+                    shape: BoxShape.circle,
                   ),
-                ),
-              )
-            : TextButton(
-                key: const Key('nickname-sign-out'),
-                onPressed: isBusy ? null : _signOut,
-                child: const Text('Sign out'),
-              ),
-        card: NouraIntroContentCard(
-          key: const Key('nickname-content-card'),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'What should we call you?',
-                  key: const Key('nickname-title'),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  'This is how NOURA will greet you each day.',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                TextFormField(
-                  key: const Key('nickname-input'),
-                  controller: _nicknameController,
-                  enabled: !isBusy && !_isLeaving,
-                  keyboardType: TextInputType.name,
-                  textCapitalization: TextCapitalization.words,
-                  textInputAction: TextInputAction.done,
-                  autofillHints: const [AutofillHints.nickname],
-                  decoration: const InputDecoration(
-                    labelText: 'Nickname',
-                    hintText: 'Your display name',
-                    helperText: '2–24 characters',
-                  ),
-                  validator: NicknameValidator.validate,
-                  onChanged: _isDraft
-                      ? (value) => ref
-                            .read(nicknameDraftControllerProvider.notifier)
-                            .update(value)
-                      : null,
-                  onFieldSubmitted: (_) => _submit(),
-                ),
-                if (pageError != null) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    pageError,
-                    key: const Key('nickname-save-error'),
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
+                  child: SizedBox.square(
+                    dimension: AppSizes.touchTarget,
+                    child: IconButton(
+                      key: const Key('nickname-back'),
+                      onPressed: isBusy || _isLeaving ? null : _goBack,
+                      tooltip: 'Quay lại',
+                      color: AppColors.of(context).primary,
+                      icon: const Icon(Icons.arrow_back_rounded),
                     ),
                   ),
-                ],
-              ],
-            ),
-          ),
+                )
+              : TextButton(
+                  key: const Key('nickname-sign-out'),
+                  onPressed: isBusy || _isLeaving ? null : _goBack,
+                  child: const NouraWrapText('Đăng xuất'),
+                ),
         ),
-        separatePrimaryAction: NouraPrimaryButton(
-          key: const Key('nickname-continue'),
-          label: 'Continue',
-          isLoading: isBusy,
-          onPressed: isBusy || _isLeaving ? null : _submit,
+        cardKey: const Key('nickname-content-card'),
+        child: Form(
+          key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteractionIfError,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                key: const Key('nickname-input'),
+                controller: _nicknameController,
+                enabled: !isBusy && !_isLeaving,
+                keyboardType: TextInputType.name,
+                textCapitalization: TextCapitalization.words,
+                textInputAction: TextInputAction.done,
+                autofillHints: const [AutofillHints.nickname],
+                decoration: const InputDecoration(
+                  labelText: 'Tên hiển thị',
+                  prefixIcon: Icon(Icons.person_outline_rounded),
+                  hintText: 'Ví dụ: Minh Anh',
+                  helperText: 'Từ 2 đến 24 ký tự',
+                  helperMaxLines: 3,
+                  errorMaxLines: 5,
+                ),
+                validator: NicknameValidator.validate,
+                onChanged: _isDraft
+                    ? (value) => ref
+                          .read(nicknameDraftControllerProvider.notifier)
+                          .update(value)
+                    : null,
+                onFieldSubmitted: (_) => _submit(),
+              ),
+              if (pageError != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                NouraInlineMessage(
+                  key: const Key('nickname-save-error'),
+                  message: pageError,
+                  tone: NouraMessageTone.error,
+                ),
+              ],
+
+              const SizedBox(height: AppSpacing.lg),
+              NouraPrimaryButton(
+                key: const Key('nickname-continue'),
+                label: 'Tiếp tục',
+                isLoading: isBusy,
+                onPressed: isBusy || _isLeaving ? null : _submit,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -193,16 +186,64 @@ class _NicknameSetupPageState extends ConsumerState<NicknameSetupPage> {
     if (mounted && success) context.goNamed(AppRoutes.todayName);
   }
 
-  void _goBack() {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.goNamed(AppRoutes.welcomeName);
+  Future<void> _goBack() async {
+    final auth = ref.read(authControllerProvider);
+    if (_isLeaving || auth.isSubmitting) return;
+    if (!auth.session.isSignedIn) {
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.goNamed(AppRoutes.welcomeName);
+      }
+      return;
     }
-  }
 
-  Future<void> _signOut() async {
-    final success = await _authController!.signOut();
-    if (mounted && success) context.goNamed(AppRoutes.welcomeName);
+    // A signed-in user without a name would be redirected straight back here.
+    // Leave only after explicit confirmation and a successful local sign-out.
+    final session = auth.session;
+    FocusScope.of(context).unfocus();
+    setState(() => _isLeaving = true);
+    try {
+      final leave = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          scrollable: true,
+          title: const NouraWrapText('Quay lại đăng nhập?'),
+          content: const NouraWrapText(
+            'Bạn sẽ đăng xuất khỏi NOURA trên máy này. Thông tin đang nhập sẽ không được lưu.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const NouraWrapText('Ở lại'),
+            ),
+            FilledButton(
+              key: const Key('nickname-confirm-sign-out'),
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const NouraWrapText('Đăng xuất'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted ||
+          leave != true ||
+          !identical(ref.read(authControllerProvider).session, session)) {
+        return;
+      }
+      final success = await ref.read(authControllerProvider.notifier).signOut();
+      if (!mounted) return;
+      final current = ref.read(authControllerProvider).session;
+      if (success && !current.isSignedIn) {
+        context.goNamed(AppRoutes.signInName);
+      } else if (identical(current, session)) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: NouraWrapText('Chưa đăng xuất được. Vui lòng thử lại.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLeaving = false);
+    }
   }
 }
