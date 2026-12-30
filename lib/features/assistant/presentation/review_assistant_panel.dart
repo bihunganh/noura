@@ -276,7 +276,8 @@ class _ReviewAssistantPanelState extends State<ReviewAssistantPanel> {
               maxLines: 4,
               textInputAction: TextInputAction.send,
               onSubmitted: ask,
-              enableSuggestions: false,
+              hintLocales: const [Locale('vi', 'VN')],
+              enableIMEPersonalizedLearning: false,
               autocorrect: false,
               decoration: InputDecoration(
                 hintText: 'Hỏi về khoảng đã chọn',

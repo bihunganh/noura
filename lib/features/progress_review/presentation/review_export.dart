@@ -138,9 +138,15 @@ String reviewJson(AssistantScope scope, {bool details = false}) {
 }
 
 class ReviewExport extends StatefulWidget {
-  const ReviewExport({super.key, required this.host, required this.request});
+  const ReviewExport({
+    super.key,
+    required this.host,
+    required this.request,
+    this.onInterrupted,
+  });
   final ReviewAppHost host;
   final ReviewRequest request;
+  final VoidCallback? onInterrupted;
   @override
   State<ReviewExport> createState() => _ExportState();
 }
@@ -152,6 +158,7 @@ class _ExportState extends State<ReviewExport> {
     if (busy || !widget.host.current) return;
     setState(() => busy = true);
     var picked = false;
+    final onInterrupted = widget.onInterrupted;
     try {
       final scope = AssistantScope(
         widget.host.controller,
@@ -207,6 +214,9 @@ class _ExportState extends State<ReviewExport> {
       picked = await channel.invokeMethod<bool>('choose') == true;
       if (!picked) return;
       if (!mounted || !scope.current) {
+        // ACTION_CREATE_DOCUMENT may already have created an empty file.
+        // The old request must never write to it after a session refresh.
+        onInterrupted?.call();
         return;
       }
       scope.requireCurrent();

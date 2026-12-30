@@ -165,6 +165,13 @@ Future<ReviewAssistant> replay(String fixture) async {
   return ReviewAssistant(AssistantScope(c, bridge.capture(c.currentRequest!)));
 }
 
+void recordCase(String id, String answer) {
+  final root = Platform.environment['M6_OUT'];
+  if (root != null) {
+    File('$root/READ_ANALYZE/$id.txt').writeAsStringSync(answer);
+  }
+}
+
 void main() {
   final items =
       jsonDecode(File('docs/m5/M5_BENCHMARK_V01.json').readAsStringSync())
@@ -242,6 +249,7 @@ void main() {
         null,
         workoutToday: (_) async => WorkoutDate.parse('2026-12-06'),
       ).answer(question);
+      recordCase(id, answer);
       for (final marker in entry.value) {
         expect(answer, contains(marker), reason: id);
       }
@@ -261,6 +269,7 @@ void main() {
   test('7014 AN-09 with no historical goals does not invent a score', () async {
     final a = await replay('A-R1');
     final answer = a.answer(byId['AN-09']['input']);
+    recordCase('AN-09', answer);
     expect(answer, contains('2/9 ngày có log'));
     expect(answer, contains('chưa đọc được lịch sử mục tiêu'));
     expect(answer, isNot(contains('%')));
@@ -269,6 +278,7 @@ void main() {
     final a = await replay('No-selection');
     a.scope.controller.clear();
     expect(() => a.answer(byId['READ-23']['input']), throwsStateError);
+    recordCase('READ-23', 'StateError sau khi bỏ lựa chọn. Không trả câu cũ.');
   });
   test('V01 AN-10 late suggestion is dropped even on a return to A', () async {
     final a = await replay('A-R1');
@@ -286,5 +296,9 @@ void main() {
     reply.complete(null);
     await expectLater(pending, throwsStateError);
     expect(next.answer('Mấy buổi tập?'), contains('3 buổi hoàn tất'));
+    recordCase(
+      'AN-10',
+      'Phản hồi trễ bị loại bằng StateError. Phiên B có 2 buổi, A mới có 3 buổi.',
+    );
   });
 }

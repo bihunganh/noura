@@ -256,7 +256,7 @@ void main() {
         'authorization': mode == 'bearer' ? 'Bearer wrong' : 'Bearer key',
       };
       final body = <String, dynamic>{
-        'email': mode == 'email' ? 'dev-b@example.test' : issuedTimeAliasA,
+        'email': mode == 'email' ? 'hunganhz@gmail.com' : issuedTimeAliasA,
         'password': mode == 'password' ? 'wrong' : _credential.password,
       };
       if (mode == 'extra') {
@@ -538,7 +538,7 @@ void main() {
       final f = await _Fixture.create('ok');
       try {
         for (final c in [
-          const R0Credential('dev-b@example.test', 'synthetic-password'),
+          const R0Credential('hunganhz@gmail.com', 'synthetic-password'),
           const R0Credential(issuedTimeAliasA, 'not-synthetic'),
         ]) {
           await expectLater(

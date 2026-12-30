@@ -4,6 +4,7 @@ import '../../../core/errors/safe_error_mapper.dart';
 import '../../profile/domain/nickname_validator.dart';
 import '../domain/auth_models.dart';
 import '../domain/authentication_gateway.dart';
+import 'session_transition.dart';
 
 class SupabaseAuthenticationGateway implements AuthenticationGateway {
   SupabaseAuthenticationGateway(this._client);
@@ -31,10 +32,9 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
     required String password,
   }) async {
     try {
-      final response = await _client.auth.signUp(
-        email: email,
-        password: password,
-      );
+      final response = await SessionTransition.of(
+        _client.auth,
+      ).enter(() => _client.auth.signUp(email: email, password: password));
       final session = _mapSession(response.session);
       return SignUpOutcome(
         requiresConfirmation: session == null,
@@ -51,10 +51,12 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
     required String token,
   }) async {
     try {
-      final response = await _client.auth.verifyOTP(
-        email: email,
-        token: token,
-        type: OtpType.signup,
+      final response = await SessionTransition.of(_client.auth).enter(
+        () => _client.auth.verifyOTP(
+          email: email,
+          token: token,
+          type: OtpType.signup,
+        ),
       );
       final session = _mapSession(response.session);
       if (session == null) {
@@ -83,9 +85,8 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
     required String password,
   }) async {
     try {
-      final response = await _client.auth.signInWithPassword(
-        email: email,
-        password: password,
+      final response = await SessionTransition.of(_client.auth).enter(
+        () => _client.auth.signInWithPassword(email: email, password: password),
       );
       final session = _mapSession(response.session);
       if (session == null) {
@@ -136,7 +137,7 @@ class SupabaseAuthenticationGateway implements AuthenticationGateway {
   @override
   Future<void> signOut() async {
     try {
-      await _client.auth.signOut();
+      await SessionTransition.of(_client.auth).signOut(_client.auth);
     } catch (error) {
       throw SafeErrorMapper.auth(error);
     }

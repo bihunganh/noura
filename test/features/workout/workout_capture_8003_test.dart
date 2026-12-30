@@ -234,8 +234,37 @@ void main() {
     );
     expect(find.textContaining('kg·lần'), findsNothing);
     expect(rig.gateway.writes, 0);
+    // F13: 10 kg vs a daily median of 55 kg, only one confirmation.
+    final hint = find.textContaining('Trung vị mức tạ');
+    expect(hint, findsOneWidget);
+    expect(find.byType(Dialog), findsOneWidget);
     await tap(WorkoutSessionEditorPanel.guardDialogCancelKey);
     expect(rig.gateway.writes, 0);
+    expect(hint, findsNothing);
+    await tap(WorkoutSessionEditorPanel.completeSessionButtonKey);
+    expect(hint, findsOneWidget);
+    await tap(WorkoutSessionEditorPanel.guardDialogCancelKey);
+    expect(rig.gateway.writes, 0);
+    workspace.updateSet(entry.entryId, row.id, loadText: '55');
+    await tester.pumpAndSettle();
+    await tap(WorkoutSessionEditorPanel.completeSessionButtonKey);
+    expect(hint, findsNothing);
+    expect(
+      find.byKey(WorkoutSessionEditorPanel.saveConfirmDialogKey),
+      findsOneWidget,
+    );
+    await tap(WorkoutSessionEditorPanel.guardDialogCancelKey);
+    expect(rig.gateway.writes, 0);
+    workspace.updateSet(entry.entryId, row.id, loadText: '10');
+    await tester.pumpAndSettle();
+    await tap(WorkoutSessionEditorPanel.completeSessionButtonKey);
+    expect(hint, findsOneWidget);
+    final yes = find.byKey(WorkoutSessionEditorPanel.guardDialogApproveKey);
+    await tester.ensureVisible(yes);
+    await tester.tap(yes);
+    await tester.tap(yes, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(rig.gateway.writes, 1);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });

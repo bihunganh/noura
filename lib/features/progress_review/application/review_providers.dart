@@ -1,5 +1,5 @@
 import 'dart:async';
-import '../domain/nutrition_adherence.dart';
+import '../../nutrition_diary/data/past_targets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/auth_models.dart';
@@ -78,21 +78,15 @@ final reviewAppHostProvider = Provider.autoDispose<ReviewAppHost?>((ref) {
           lease.owner != owner) {
         throw StateError('Goal context expired');
       }
-      // One version per civil day, plus the latest preceding version.
-      final rows = await client
-          .from('noura_daily_goals')
-          .select(
-            'user_id,effective_on,recorded_at,daily_calories,protein_grams,immediate',
-          )
-          .eq('user_id', owner)
-          .lte('effective_on', lease.request.selection.range.end.value)
-          .order('effective_on', ascending: false)
-          .limit(32);
+      final selection = lease.request.selection;
+      final history = await PastTargets(
+        client,
+      ).history(owner, selection.range.end.value, selection.selectedDays);
       lease.requireCurrent(lease.request);
       if (!current() || !identical(client.auth.currentSession, identity)) {
         throw StateError('Goal session replaced');
       }
-      return GoalHistory(owner, DateTime.now().toUtc(), rows);
+      return history;
     },
     day: (lease, date) async {
       lease.requireCurrent(lease.request);

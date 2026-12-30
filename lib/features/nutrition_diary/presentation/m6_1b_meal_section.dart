@@ -6,6 +6,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/vi_format.dart';
 import '../../../core/widgets/bounded_rows.dart';
 import 'food_photo.dart';
+import 'saved_meal_actions.dart';
 import '../../food_logging/domain/food_diary.dart';
 import '../domain/detailed_nutrients.dart';
 import '../domain/nutrition_diary_read.dart';
@@ -301,6 +302,11 @@ class _MealEntryTileState extends State<_MealEntryTile> {
                             ),
                         ],
                       ),
+                      if ((widget.entry.version ?? 0) > 0)
+                        SavedMealActions(
+                          key: ObjectKey(widget.entry),
+                          entry: widget.entry,
+                        ),
                     ],
                   ),
                 ),

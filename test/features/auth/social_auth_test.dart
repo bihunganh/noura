@@ -571,6 +571,39 @@ void main() {
     );
   }
 
+  testWidgets(
+    'resume recovers social buttons without losing email or submitting',
+    (tester) async {
+      social.failed = true;
+      await showPage(tester);
+      expect(find.byKey(const Key('auth-google')), findsNothing);
+      await tester.enterText(
+        find.byKey(const Key('auth-email')),
+        'qa@example.invalid',
+      );
+      await tester.enterText(
+        find.byKey(const Key('auth-password')),
+        'fake-fixture',
+      );
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      social.failed = false;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('auth-google')), findsOneWidget);
+      expect(find.byKey(const Key('auth-facebook')), findsOneWidget);
+      expect(find.text('qa@example.invalid'), findsOneWidget);
+      expect(
+        tester
+            .widget<EditableText>(find.byType(EditableText).last)
+            .controller
+            .text,
+        'fake-fixture',
+      );
+      expect(social.calls, isEmpty);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('settings unavailable keeps email usable', (tester) async {
     social.failed = true;
     await showPage(tester);

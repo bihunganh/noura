@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'calorie_editor.dart';
+import 'past_target_editor.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -246,6 +247,7 @@ class _DayContent extends ConsumerWidget {
               ? 'Chưa có mục tiêu cho hôm nay. Hãy tải lại.'
               : 'Chưa có mục tiêu có hiệu lực cho ngày này.',
         ),
+        if (showEntries) PastTargetButton(date: day.date, goal: goal),
         const SizedBox(height: AppSpacing.md),
         if (!showEntries) ...[
           if (!large) const M61bQuickActions(),

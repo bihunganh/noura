@@ -90,7 +90,8 @@ class _WorkoutSetAssistantState extends State<WorkoutSetAssistant> {
         TextField(
           autofocus: true,
           autocorrect: false,
-          enableSuggestions: false,
+          hintLocales: const [Locale('vi', 'VN')],
+          enableIMEPersonalizedLearning: false,
           maxLength: 160,
           minLines: 1,
           maxLines: 3,

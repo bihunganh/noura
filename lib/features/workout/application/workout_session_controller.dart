@@ -821,8 +821,15 @@ final class WorkoutSessionController extends ChangeNotifier {
         persisted: persisted,
       ),
     );
+    final clock = Stopwatch()..start();
     try {
       await _serialStore(() => store!.save(pending));
+      if (const bool.fromEnvironment('NOURA_M6_PROFILE_DEV')) {
+        debugPrintSynchronously(
+          'NOURA86 stage=queue us=${clock.elapsedMicroseconds} result=ok',
+        );
+      }
+      clock.reset();
     } catch (_) {
       if (_current(generation, identity)) {
         _emit(
@@ -851,6 +858,11 @@ final class WorkoutSessionController extends ChangeNotifier {
                     ))
               .timeout(requestTimeout);
       if (!_current(generation, identity)) return false;
+      if (const bool.fromEnvironment('NOURA_M6_PROFILE_DEV')) {
+        debugPrintSynchronously(
+          'NOURA86 stage=gateway us=${clock.elapsedMicroseconds} result=returned',
+        );
+      }
       final saved = result.saved;
       if (result.commandKey != pending.command.key ||
           saved.ownerId != identity.ownerId ||
@@ -926,10 +938,16 @@ final class WorkoutSessionController extends ChangeNotifier {
         persisted: state.persisted,
       ),
     );
+    final clearing = Stopwatch()..start();
     try {
       await _serialStore(
         () => store!.clear(identity.ownerId, pending.command.key),
       );
+      if (const bool.fromEnvironment('NOURA_M6_PROFILE_DEV')) {
+        debugPrintSynchronously(
+          'NOURA86 stage=clear us=${clearing.elapsedMicroseconds} result=ok',
+        );
+      }
     } catch (_) {
       if (_current(generation, identity)) {
         _emit(

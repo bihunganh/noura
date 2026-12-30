@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../nutrition_diary/domain/nutrition_food.dart'
-    show nutritionId, nutritionText;
+    show nutritionId, nutritionText, nutritionUuid;
 import '../domain/barcode_shortcut.dart';
 import '../domain/food_diary.dart';
 import '../domain/private_food.dart';
 
 final privateFoodPortProvider = Provider<PrivateFoodPort?>((ref) => null);
 
-final class PrivateFoodGateway implements PrivateFoodPort {
+final class PrivateFoodGateway implements PrivateFoodArchivePort {
   PrivateFoodGateway(this.client);
   final SupabaseClient client;
   Session _session(String owner) {
@@ -109,6 +109,34 @@ final class PrivateFoodGateway implements PrivateFoodPort {
   }
 
   @override
+  Future<void> archive(String owner, PrivateFood snapshot) async {
+    final session = _session(owner);
+    final id = nutritionId(snapshot.id);
+    final version = snapshot.version;
+    if (version == null || version < 1) {
+      throw StateError('Món không có phiên bản để xóa.');
+    }
+    final receipt = await client
+        .rpc(
+          'archive_user_food',
+          params: {
+            'p_user_food_id': id,
+            'p_expected_version': version,
+            'p_idempotency_key': nutritionUuid(),
+          },
+        )
+        .setHeader('Authorization', 'Bearer ${session.accessToken}')
+        .retry(enabled: false)
+        .single();
+    if (!identical(session, _session(owner)) ||
+        receipt['resource_id'] != id ||
+        receipt['result_version'] != version + 1 ||
+        receipt['replayed'] is! bool) {
+      throw StateError('Chưa xác minh được kết quả xóa.');
+    }
+  }
+
+  @override
   Future<String> save(String owner, PrivateFood value) async {
     final session = _session(owner);
     final result = await client
@@ -116,11 +144,32 @@ final class PrivateFoodGateway implements PrivateFoodPort {
         .setHeader('Authorization', 'Bearer ${session.accessToken}')
         .single();
     if (!identical(session, _session(owner)) ||
+        result['replayed'] is! bool ||
         result['result_version'] is! int ||
         (result['result_version'] as int) < 1 ||
         (value.id != null && value.id != result['resource_id'])) {
       throw StateError('Chưa xác minh được kết quả lưu.');
     }
-    return nutritionId(result['resource_id']);
+    final id = nutritionId(result['resource_id']);
+    if (result['replayed'] == true) {
+      // An earlier success can outlive an edit or archive. Only acknowledge
+      // the receipt if this session still sees the same active version.
+      final row = await client
+          .from('user_foods')
+          .select('id,user_id,version')
+          .eq('user_id', owner)
+          .eq('id', id)
+          .isFilter('archived_at', null)
+          .setHeader('Authorization', 'Bearer ${session.accessToken}')
+          .maybeSingle();
+      if (!identical(session, _session(owner)) ||
+          row == null ||
+          row['user_id'] != owner ||
+          row['id'] != id ||
+          row['version'] != result['result_version']) {
+        throw StateError('Chưa xác minh được kết quả lưu.');
+      }
+    }
+    return id;
   }
 }

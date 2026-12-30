@@ -10,6 +10,7 @@ import '../../application/progress_draft_submission.dart';
 import '../../application/progress_protocol.dart';
 import '../../domain/progress.dart';
 import 'progress_display.dart';
+import '../../../history_hint.dart';
 
 enum _SubmissionBusyKind { preparing, confirming, cancelling, reconciling }
 
@@ -370,7 +371,9 @@ class ProgressConfirmationSectionState
       _releaseManualFailure(controller, draft);
       return;
     }
-    if (!identical(_ticketDraft, draft) || ticket.warningCodes.isNotEmpty) {
+    if (!identical(_ticketDraft, draft) ||
+        ticket.warningCodes.isNotEmpty ||
+        weightHint(metric, snapshot.metrics) != null) {
       return;
     }
     await _handleConfirmTicket(controller, submission, epoch, ticket, const []);
@@ -419,6 +422,79 @@ class ProgressConfirmationSectionState
         draft.metric?.date != row.date) {
       return;
     }
+    final values = [
+      if (row.weight case final weight?)
+        '${weight.decimal.replaceAll('.', ',')} kg',
+      if (row.waist case final waist?)
+        'Vòng eo ${waist.decimal.replaceAll('.', ',')} cm',
+    ].join(' · ');
+    await _confirmDeletion(
+      controller,
+      submission,
+      epoch,
+      snapshot,
+      draft,
+      title: 'Xóa số đo ngày ${row.date.displayDay}?',
+      values: values,
+      phase: false,
+    );
+  }
+
+  Future<void> deletePhase(ProgressGoalPhase phase) async {
+    final controller = widget.controller;
+    final submission = widget.submission;
+    final epoch = _instanceEpoch;
+    final before = controller.state;
+    final snapshot = before.snapshot;
+    if (_isBusy ||
+        !submission.isEnabled ||
+        !before.canPrepare ||
+        before.preview != null ||
+        phase.deleted ||
+        snapshot == null ||
+        !snapshot.phases.any((p) => identical(p, phase))) {
+      return;
+    }
+    if (!controller.preparePhase(
+      id: phase.id,
+      expectedVersion: phase.version,
+      range: phase.range,
+      name: phase.name,
+      objective: phase.objective,
+      note: phase.note,
+      delete: true,
+    )) {
+      return;
+    }
+    final draft = controller.state.preview;
+    if (draft == null ||
+        draft.operation != ProgressLocalOperation.phaseDelete ||
+        draft.goalPhase?.id != phase.id ||
+        draft.expectedVersion != phase.version) {
+      return;
+    }
+    await _confirmDeletion(
+      controller,
+      submission,
+      epoch,
+      snapshot,
+      draft,
+      title: 'Xóa giai đoạn?',
+      values: draft.summary,
+      phase: true,
+    );
+  }
+
+  Future<void> _confirmDeletion(
+    ProgressController controller,
+    ProgressDraftSubmission submission,
+    int epoch,
+    ProgressSnapshot snapshot,
+    ProgressLocalPreview draft, {
+    required String title,
+    required String values,
+    required bool phase,
+  }) async {
     bool current() =>
         _isCurrentTarget(controller, submission, epoch) &&
         identical(controller.state.snapshot, snapshot) &&
@@ -431,12 +507,6 @@ class ProgressConfirmationSectionState
       snapshot,
       draft,
     );
-    final values = [
-      if (row.weight case final weight?)
-        '${weight.decimal.replaceAll('.', ',')} kg',
-      if (row.waist case final waist?)
-        'Vòng eo ${waist.decimal.replaceAll('.', ',')} cm',
-    ].join(' · ');
     final accepted = await showDialog<PreparedProgressSubmission>(
       context: context,
       builder: (dialog) => ListenableBuilder(
@@ -453,11 +523,7 @@ class ProgressConfirmationSectionState
             final ready = ticket != null && ticket.warningCodes.isEmpty;
             return AlertDialog(
               scrollable: true,
-              title: Text(
-                valid
-                    ? 'Xóa số đo ngày ${row.date.displayDay}?'
-                    : 'Dữ liệu đã thay đổi',
-              ),
+              title: Text(valid ? title : 'Dữ liệu đã thay đổi'),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -469,8 +535,10 @@ class ProgressConfirmationSectionState
                   if (loading)
                     const LinearProgressIndicator()
                   else if (ready)
-                    const Text(
-                      'Bạn có thể nhập lại số đo cho ngày này. Các giá trị cũ sẽ bị xóa.',
+                    Text(
+                      phase
+                          ? 'Các số đo đã ghi vẫn được giữ lại.'
+                          : 'Bạn có thể nhập lại số đo cho ngày này. Các giá trị cũ sẽ bị xóa.',
                     )
                   else
                     Text(
@@ -482,7 +550,9 @@ class ProgressConfirmationSectionState
               ),
               actions: [
                 TextButton(
-                  key: const Key('metric-delete-cancel'),
+                  key: phase
+                      ? const Key('phase-delete-cancel')
+                      : const Key('metric-delete-cancel'),
                   onPressed: () {
                     if (ModalRoute.of(dialog)?.isCurrent == true) {
                       Navigator.pop(dialog);
@@ -492,7 +562,9 @@ class ProgressConfirmationSectionState
                 ),
                 if (ready || loading)
                   FilledButton(
-                    key: const Key('metric-delete-confirm'),
+                    key: phase
+                        ? const Key('phase-delete-confirm')
+                        : const Key('metric-delete-confirm'),
                     style: FilledButton.styleFrom(
                       backgroundColor: Theme.of(dialog).colorScheme.error,
                       foregroundColor: Theme.of(dialog).colorScheme.onError,
@@ -1030,10 +1102,17 @@ class ProgressConfirmationSectionState
     final isEnabled = observedSubmission.isEnabled;
     final textTheme = Theme.of(context).textTheme;
 
+    final deletingPhase =
+        state.preview?.operation == ProgressLocalOperation.phaseDelete;
     if (widget.compact &&
-        state.preview?.operation == ProgressLocalOperation.metricDelete) {
+        (deletingPhase ||
+            state.preview?.operation == ProgressLocalOperation.metricDelete)) {
       return _busyKind == _SubmissionBusyKind.confirming
-          ? const LinearProgressIndicator(semanticsLabel: 'Đang xóa số đo')
+          ? LinearProgressIndicator(
+              semanticsLabel: deletingPhase
+                  ? 'Đang xóa giai đoạn'
+                  : 'Đang xóa số đo',
+            )
           : const SizedBox.shrink();
     }
 
@@ -1339,6 +1418,10 @@ class ProgressConfirmationSectionState
     required PreparedProgressSubmission ticket,
   }) {
     final textTheme = Theme.of(context).textTheme;
+    final historyNote = weightHint(
+      _ticketDraft?.metric,
+      observedController.state.snapshot?.metrics ?? const [],
+    );
     final warningCodes = ticket.warningCodes;
     final allWarningsAcked = warningCodes.every(_acknowledgedWarnings.contains);
     final orderedAckedWarnings = [
@@ -1358,6 +1441,8 @@ class ProgressConfirmationSectionState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (historyNote != null)
+            Text(historyNote, key: const Key('weight-history-note')),
           Text(
             ticket.title,
             key: ProgressConfirmationSection.ticketTitleKey,

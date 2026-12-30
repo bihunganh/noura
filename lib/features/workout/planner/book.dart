@@ -9,6 +9,8 @@ import '../domain/workout.dart';
 import '../application/workout_catalog_option.dart';
 import '../data/supabase_workout_read_gateway.dart';
 import 'calendar.dart' show calendarDays, linkSlot;
+import 'calendar_engine.dart'
+    show calendarDayLabel, calendarTime, calendarUsesTemplate;
 import 'reminder_policy.dart';
 
 class PlanMove {
@@ -63,12 +65,18 @@ class PlanMove {
   );
 }
 
-class PlanTemplate {
+sealed class PlanEntry {
+  String get id;
+  String get name;
+}
+
+class PlanTemplate implements PlanEntry {
   const PlanTemplate({
     required this.id,
     required this.name,
     required this.moves,
   });
+  @override
   final String id, name;
   final List<PlanMove> moves;
   Map<String, dynamic> toJson() => {
@@ -83,8 +91,9 @@ class PlanTemplate {
   );
 }
 
-class PlanProgram {
+class PlanProgram implements PlanEntry {
   const PlanProgram({required this.id, required this.name, required this.days});
+  @override
   final String id, name;
   final List<String?> days;
   Map<String, dynamic> toJson() => {'id': id, 'name': name, 'days': days};
@@ -260,6 +269,10 @@ class PlanBook extends ChangeNotifier {
     settings = d['settings'];
     templates = ts;
     programs = ps;
+    if (currentTemplate != null &&
+        !ts.any((t) => t.id == currentTemplate!.id)) {
+      currentTemplate = null;
+    }
   }
 
   Map<String, dynamic> snapshot() => {
@@ -337,8 +350,55 @@ class PlanBook extends ChangeNotifier {
         notifyListeners();
         await reminders();
       });
-  Future<void> saveCalendar(Map<String, dynamic> value) =>
-      _edit((d) => d['calendar'] = value);
+  Future<void> saveCalendar(Map<String, dynamic> value) {
+    final available = templates;
+    return _edit((d) {
+      if (!identical(available, templates)) {
+        final ids = templates.map((t) => t.id).toSet();
+        if (available.any(
+          (t) => !ids.contains(t.id) && calendarUsesTemplate(value, t.id),
+        )) {
+          throw StateError('Mẫu buổi tập đã thay đổi');
+        }
+      }
+      d['calendar'] = value;
+    });
+  }
+
+  String? deletionProblem(PlanEntry item) {
+    final Iterable<PlanEntry> entries = item is PlanProgram
+        ? programs
+        : templates;
+    final matches = entries.where((e) => e.id == item.id);
+    if (!active ||
+        !ready ||
+        failed ||
+        stale ||
+        item.id.isEmpty ||
+        matches.length != 1 ||
+        !identical(matches.single, item)) {
+      return 'Dữ liệu chưa sẵn sàng hoặc đã thay đổi. Hãy tải lại giáo án.';
+    }
+    if (item is PlanTemplate) {
+      for (final p in programs) {
+        if (p.days.contains(item.id)) {
+          return 'Hãy đổi mẫu trong chương trình “${p.name}” trước khi xóa mẫu này.';
+        }
+      }
+      if (calendarUsesTemplate(calendar, item.id)) {
+        return 'Lịch tập vẫn dùng mẫu này. Hãy kiểm tra các buổi liên quan trong Lịch tập trước khi xóa.';
+      }
+    }
+    return null;
+  }
+
+  Future<void> deleteEntry(PlanEntry item) => _edit((d) {
+    // Check again inside the write queue, after any pending edits.
+    final problem = deletionProblem(item);
+    if (problem != null) throw StateError(problem);
+    final key = item is PlanProgram ? 'programs' : 'templates';
+    (d[key] as List).removeWhere((e) => e['id'] == item.id);
+  });
   Future<void> preferences(Map<String, dynamic> value) => _edit(
     (d) => d['settings'] = <String, dynamic>{...d['settings'], ...value},
   );
@@ -444,18 +504,32 @@ class PlanBook extends ChangeNotifier {
     }
     events.sort((a, b) => (a['time'] as int).compareTo(b['time']));
     if (!active) return;
+    // Keep the same upper bound as TrainingReminder.schedule on Android.
+    const limit = 256;
+    final queued = events.take(limit).toList();
     try {
       final result = await _channel.invokeMethod<bool>('schedule', {
         'scope': scope,
-        'events': events.take(256).toList(),
+        'events': queued,
         'recentKeys': recentKeys,
         'quietStart': settings['quietStart'] ?? 22,
         'quietEnd': settings['quietEnd'] ?? 7,
       });
       if (active) {
-        warning = result != true && events.isNotEmpty
-            ? 'Thông báo đang tắt. Bật nhắc tập để nhận trên máy này.'
-            : null;
+        if (result != true && events.isNotEmpty) {
+          warning = 'Thông báo đang tắt. Bật nhắc tập để nhận trên máy này.';
+        } else if (events.length > limit) {
+          final last = DateTime.fromMillisecondsSinceEpoch(
+            queued.last['time'] as int,
+          );
+          final time = calendarTime(last.hour * 60 + last.minute);
+          warning =
+              'Máy chỉ đặt trước được $limit mốc nhắc. '
+              'Mở lại NOURA trước $time ngày ${calendarDayLabel(last)} '
+              'để đặt các mốc tiếp theo.';
+        } else {
+          warning = null;
+        }
         notifyListeners();
       }
     } catch (_) {

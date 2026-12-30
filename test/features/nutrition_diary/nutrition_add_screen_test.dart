@@ -26,6 +26,7 @@ import 'nutrition_add_controller_test.dart'
 void main() {
   Future<AddGateway> pump(
     WidgetTester tester, {
+    bool pushed = false,
     bool largeText = false,
     bool speechFixture = false,
     DateTime Function()? clock,
@@ -79,7 +80,9 @@ void main() {
                   child: child!,
                 )
               : null,
-          home: const NutritionAddScreen(),
+          home: pushed ? const Scaffold() : const NutritionAddScreen(),
+          initialRoute: pushed ? '/add' : '/',
+          routes: {'/add': (_) => const NutritionAddScreen()},
         ),
       ),
     );
@@ -629,6 +632,42 @@ void main() {
     expect(gateway.writes, isEmpty);
   });
 
+  if (const bool.fromEnvironment('NOURA_LOCAL_TIMING')) {
+    for (var run = 0; run <= 30; run++) {
+      testWidgets('NF04 food $run', (tester) async {
+        final gateway = await pump(tester);
+        await findFood(tester);
+        expect(
+          find.textContaining('Món tự nhập • chưa kiểm chứng'),
+          findsOneWidget,
+        );
+        expect(gateway.writes, isEmpty);
+        await tester.ensureVisible(
+          find.byKey(const Key('nutrition-log-grams')),
+        );
+        await tester.enterText(
+          find.byKey(const Key('nutrition-log-grams')),
+          '125.5',
+        );
+        await tester.pump();
+        expect(find.textContaining('125,6 kcal'), findsOneWidget);
+        await tester.ensureVisible(
+          find.byKey(const Key('nutrition-log-confirm')),
+        );
+
+        final watch = Stopwatch()..start();
+        await tester.tap(find.byKey(const Key('nutrition-log-confirm')));
+        await tester.pumpAndSettle();
+
+        watch.stop();
+        expect(gateway.writes, hasLength(1));
+        expect(gateway.writes.single.command.grams.decimal, '125.5000');
+        expect(find.byKey(const Key('nutrition-save-success')), findsOneWidget);
+
+        debugPrint('NF04,food,$run,${watch.elapsedMicroseconds}');
+      });
+    }
+  }
   testWidgets(
     'search/preview has no write; confirm saves once with exact grams',
     (tester) async {
@@ -1475,6 +1514,173 @@ void main() {
     },
   );
 
+  testWidgets(
+    '8076 Back keeps second choice and asks before dropping both foods',
+    (tester) async {
+      final gateway = await pump(tester, pushed: true);
+      await tapKey(tester, 'nutrition-draft-open');
+      await draftText(
+        tester,
+        'Trưa nay mình ăn cơm trắng 150 gam với 100 gam ức gà',
+      );
+      await tapKey(tester, 'nutrition-draft-choice-1');
+      await tapKey(tester, 'nutrition-draft-use');
+      expect(gateway.searches.single.query, 'Ức gà');
+      await tester.tap(find.text('Món kiểm thử'));
+      await tester.pumpAndSettle();
+      final grams = find.byKey(const Key('nutrition-log-grams'));
+      expect(grams, findsOneWidget);
+      Future<void> back() async {
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+      }
+
+      await back();
+      expect(find.byType(NutritionAddScreen), findsOneWidget);
+      expect(grams, findsNothing);
+      expect(find.text('Món kiểm thử'), findsOneWidget);
+      await back();
+      expect(find.text('Bỏ các món chưa lưu?'), findsOneWidget);
+      await tapKey(tester, 'meal-draft-stay');
+      expect(find.textContaining('Còn 1 món'), findsWidgets);
+      await tester.tap(find.text('Món kiểm thử'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(grams).controller!.text, '100');
+      expect(gateway.searches.single.query, 'Ức gà');
+      expect(gateway.writes, isEmpty);
+      await back();
+      await back();
+      await tapKey(tester, 'meal-draft-leave');
+      expect(find.byType(NutritionAddScreen), findsNothing);
+      expect(gateway.writes, isEmpty);
+    },
+  );
+
+  testWidgets(
+    '8076 Back keeps rice queued after chicken is explicitly logged',
+    (tester) async {
+      final gateway = await pump(tester, pushed: true);
+      await tapKey(tester, 'nutrition-draft-open');
+      await draftText(
+        tester,
+        'Trưa nay mình ăn cơm trắng 150 gam với 100 gam ức gà',
+      );
+      await tapKey(tester, 'nutrition-draft-choice-1');
+      await tapKey(tester, 'nutrition-draft-use');
+      expect(gateway.searches.single.query, 'Ức gà');
+      await tester.tap(find.text('Món kiểm thử'));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'nutrition-log-confirm');
+      expect(gateway.writes.single.command.grams.decimal, '100.0000');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Bỏ các món chưa lưu?'), findsOneWidget);
+      await tapKey(tester, 'meal-draft-stay');
+      await tapKey(tester, 'nutrition-draft-next-0');
+      expect(gateway.searches.last.query, 'Cơm gạo trắng');
+      await tester.tap(find.text('Món kiểm thử'));
+      await tester.pumpAndSettle();
+      final grams = find.byKey(const Key('nutrition-log-grams'));
+      expect(tester.widget<TextField>(grams).controller!.text, '150');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(grams, findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'meal-draft-leave');
+      expect(find.byType(NutritionAddScreen), findsNothing);
+      expect(gateway.writes.single.command.grams.decimal, '100.0000');
+    },
+  );
+  testWidgets(
+    '8077 Back preserves edited grams on reselecting the same draft food',
+    (tester) async {
+      final gateway = await pump(tester, pushed: true);
+      await tapKey(tester, 'nutrition-draft-open');
+      await draftText(
+        tester,
+        'Trưa nay mình ăn cơm trắng 150 gam với 100 gam ức gà',
+      );
+      await tapKey(tester, 'nutrition-draft-choice-1');
+      await tapKey(tester, 'nutrition-draft-use');
+      expect(gateway.searches.single.query, 'Ức gà');
+      final result = find.text('Món kiểm thử');
+      await tester.tap(result);
+      await tester.pumpAndSettle();
+      final grams = find.byKey(const Key('nutrition-log-grams'));
+      String value() => tester.widget<TextField>(grams).controller!.text;
+      expect(value(), '100');
+      await tester.enterText(grams, '102');
+      await tester.pumpAndSettle();
+      expect(value(), '102');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(grams, findsNothing);
+      expect(result, findsOneWidget);
+      expect(gateway.writes, isEmpty);
+      await tester.tap(result);
+      await tester.pumpAndSettle();
+      expect(gateway.searches.single.query, 'Ức gà');
+      expect(gateway.writes, isEmpty);
+      expect(value(), '102');
+    },
+  );
+
+  testWidgets(
+    '8077 Back does not transfer edited grams to another result with the same name',
+    (tester) async {
+      final gateway = await pump(tester, pushed: true);
+      gateway.respond = (_, _) => [
+        testFood(),
+        testFood('30000000-0000-4000-8000-000000000005'),
+      ];
+      await tapKey(tester, 'nutrition-draft-open');
+      await draftText(
+        tester,
+        'Trưa nay mình ăn cơm trắng 150 gam với 100 gam ức gà',
+      );
+      await tapKey(tester, 'nutrition-draft-choice-1');
+      await tapKey(tester, 'nutrition-draft-use');
+      final results = find.text('Món kiểm thử');
+      expect(results, findsNWidgets(2));
+      await tester.tap(results.first);
+      await tester.pumpAndSettle();
+      final grams = find.byKey(const Key('nutrition-log-grams'));
+      await tester.enterText(grams, '102');
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(grams).controller!.text, '102');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(results.last);
+      await tester.pumpAndSettle();
+      await tester.tap(results.last);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(grams).controller!.text, '100');
+      expect(gateway.writes, isEmpty);
+    },
+  );
+
+  testWidgets('8077 Back protects unparsed text when returning to search', (
+    tester,
+  ) async {
+    final gateway = await pump(tester, pushed: true);
+    await tapKey(tester, 'nutrition-draft-open');
+    final sentence = find.byKey(const Key('nutrition-draft-sentence'));
+    const text = 'Trưa nay mình ăn cơm với';
+    await tester.enterText(sentence, text);
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('nutrition-food-search')), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Bỏ các món chưa lưu?'), findsOneWidget);
+    await tapKey(tester, 'meal-draft-stay');
+    await tapKey(tester, 'nutrition-draft-open');
+    expect(tester.widget<TextField>(sentence).controller!.text, text);
+    expect(gateway.searches, isEmpty);
+    expect(gateway.writes, isEmpty);
+  });
   testWidgets('two draft foods go to the same single snack', (tester) async {
     final gateway = await pump(tester);
     await tapKey(tester, 'nutrition-draft-open');

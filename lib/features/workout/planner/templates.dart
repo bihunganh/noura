@@ -217,13 +217,84 @@ class _TemplatesPanelState extends State<TemplatesPanel> {
       );
   }
 
-  Widget _actions({required VoidCallback edit, required VoidCallback copy}) {
-    return PopupMenuButton<bool>(
+  Future<void> _delete(PlanEntry item) async {
+    final owner = book;
+    bool current() => mounted && owner.active && identical(book, owner);
+    final program = item is PlanProgram;
+    final label = program ? 'chương trình' : 'mẫu buổi tập';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => ListenableBuilder(
+        listenable: owner,
+        builder: (ctx, _) {
+          final problem = current()
+              ? owner.deletionProblem(item)
+              : 'Phiên đã kết thúc.';
+          void close(bool result) {
+            if (ModalRoute.of(ctx)?.isCurrent == true) {
+              Navigator.pop(ctx, result);
+            }
+          }
+
+          return AlertDialog(
+            scrollable: true,
+            title: Text(
+              problem == null ? 'Xóa $label?' : 'Chưa thể xóa $label',
+            ),
+            content: Text(
+              problem ??
+                  (program
+                      ? 'Xóa “${item.name}”? Các mẫu buổi tập, lịch đã lên, lời nhắc và lịch sử tập vẫn được giữ lại.'
+                      : 'Xóa “${item.name}”? Lịch sử tập vẫn được giữ lại.'),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => close(false),
+                child: Text(problem == null ? 'Hủy' : 'Đóng'),
+              ),
+              if (problem == null)
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Theme.of(ctx).colorScheme.error,
+                    foregroundColor: Theme.of(ctx).colorScheme.onError,
+                  ),
+                  onPressed: () => close(true),
+                  child: const Text('Xóa'),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+    if (!current() || confirmed != true) return;
+    String message;
+    try {
+      await owner.deleteEntry(item);
+      message = 'Đã xóa $label.';
+    } catch (_) {
+      message = 'Chưa xác minh được việc xóa. Hãy tải lại giáo án để kiểm tra.';
+    }
+    if (!mounted || !current()) return;
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Widget _actions(
+    PlanEntry item, {
+    required VoidCallback edit,
+    required VoidCallback copy,
+  }) {
+    final owner = book;
+    return PopupMenuButton<VoidCallback>(
       tooltip: 'Tùy chọn',
-      onSelected: (duplicate) => duplicate ? copy() : edit(),
-      itemBuilder: (_) => const [
-        PopupMenuItem(value: false, child: Text('Chỉnh sửa')),
-        PopupMenuItem(value: true, child: Text('Nhân bản')),
+      onSelected: (action) {
+        if (mounted && identical(book, owner) && owner.active) action();
+      },
+      itemBuilder: (_) => [
+        PopupMenuItem(value: edit, child: const Text('Chỉnh sửa')),
+        PopupMenuItem(value: copy, child: const Text('Nhân bản')),
+        PopupMenuItem(value: () => _delete(item), child: const Text('Xóa')),
       ],
     );
   }
@@ -242,6 +313,7 @@ class _TemplatesPanelState extends State<TemplatesPanel> {
             child: Text(p.name, style: Theme.of(context).textTheme.titleMedium),
           ),
           _actions(
+            p,
             edit: () => _program(source: p),
             copy: () => _program(source: p, copy: true),
           ),
@@ -292,6 +364,7 @@ class _TemplatesPanelState extends State<TemplatesPanel> {
             ),
           ),
           _actions(
+            template,
             edit: () => _edit(source: template),
             copy: () => _edit(source: template, copy: true),
           ),
@@ -419,7 +492,7 @@ class _TemplatesPanelState extends State<TemplatesPanel> {
               ),
             ], color: AppColors.of(context).paleMint)
           else ...[
-            if (count > 4) ...[
+            if (count > 4 || filter.isNotEmpty) ...[
               TextField(
                 key: ValueKey((book, programs)),
                 decoration: InputDecoration(

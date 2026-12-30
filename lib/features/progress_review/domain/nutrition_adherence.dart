@@ -29,6 +29,23 @@ final class DailyGoal {
       throw const FormatException('Invalid goal version');
     }
   }
+  DailyGoal.past(String owner, Map<String, dynamic> row)
+    : date = ProgressDate.parse(row['effective_on'] as String).value,
+      recorded = DateTime.parse(row['recorded_at'] as String),
+      calories = row['daily_calories'] as int,
+      protein = row['protein_grams'] as int,
+      carbs = null,
+      fat = null,
+      options = null {
+    if (owner.isEmpty ||
+        owner != row['user_id'] ||
+        !recorded.isUtc ||
+        date.compareTo(goalDay(recorded)) >= 0 ||
+        !validPastAmounts(calories, protein)) {
+      throw const FormatException('Invalid past target');
+    }
+  }
+  bool get historical => date.compareTo(goalDay(recorded)) < 0;
   final String date;
   final DateTime recorded;
   final int calories, protein;
@@ -60,13 +77,31 @@ final class CalorieOptions {
   }
 }
 
+bool validPastAmounts(int kcal, int protein) =>
+    kcal > 0 &&
+    kcal <= 10000 &&
+    protein > 0 &&
+    protein <= 1000 &&
+    protein * 4 <= kcal;
+
 final class GoalHistory {
-  GoalHistory(this.owner, this.observed, List<Map<String, dynamic>> rows)
-    : versions = List.unmodifiable(
-        rows.map((r) => DailyGoal.fromRow(owner, r)),
-      ) {
+  GoalHistory(
+    this.owner,
+    this.observed,
+    List<Map<String, dynamic>> rows, {
+    List<Map<String, dynamic>> past = const [],
+  }) : overrides = Map.unmodifiable({
+         for (final row in past)
+           row['effective_on'] as String: DailyGoal.past(owner, row),
+       }),
+       versions = List.unmodifiable(
+         rows.map((r) => DailyGoal.fromRow(owner, r)),
+       ) {
     if (!observed.isUtc ||
         rows.length > 32 ||
+        past.length > 31 ||
+        overrides.length != past.length ||
+        overrides.values.any((g) => g.recorded.isAfter(observed)) ||
         versions.map((v) => v.date).toSet().length != versions.length ||
         versions.any((v) => v.recorded.isAfter(observed))) {
       throw const FormatException('Invalid goal history');
@@ -74,10 +109,15 @@ final class GoalHistory {
   }
   final String owner;
   final DateTime observed;
+  final Map<String, DailyGoal> overrides;
   final List<DailyGoal> versions;
-  String get revision =>
-      versions.map((g) => g.recorded.toIso8601String()).join(',');
+  String get revision => [
+    ...versions.map((g) => g.recorded.toIso8601String()),
+    for (final g in overrides.values)
+      '${g.date}=${g.calories}/${g.protein}@${g.recorded.toIso8601String()}',
+  ].join(',');
   DailyGoal? on(String day) {
+    if (overrides.containsKey(day)) return overrides[day];
     DailyGoal? latest;
     for (final goal in versions) {
       if (goal.date.compareTo(day) <= 0 &&
@@ -150,7 +190,7 @@ final class NutritionAdherence {
         prot = status('protein', goal.protein, () => p++);
       }
       details.add(
-        '$day · Mục tiêu từ ${goal.date}\n'
+        '$day · ${goal.historical ? 'Mục tiêu bổ sung cho' : 'Mục tiêu từ'} ${goal.date}\n'
         '${row.toJson()["kcal"]} / ${goal.calories} kcal · $kcal\n'
         'Protein ${row.toJson()["protein"]} g · ${goal.protein > 0 ? "${goal.protein} g · " : ""}$prot',
       );

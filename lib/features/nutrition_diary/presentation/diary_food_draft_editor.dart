@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/vi_format.dart';
 import '../../assistant/domain/assistant_action.dart';
 import '../../assistant/presentation/natural_input.dart';
+import '../../assistant/data/voice_transcription.dart';
 import '../../food_logging/domain/food_diary.dart';
 import '../application/diary_food_sentence.dart';
 import '../domain/meal_names.dart';
@@ -22,10 +23,11 @@ final class DiaryFoodDraftMemory {
 typedef _Context = ({String text, String day, String today, int meal});
 
 final class _Draft {
-  _Draft(this.source, this.parsed)
+  _Draft(this.source, this.parsed, {required bool speech})
     : meal = parsed.meal,
       rows = [
-        for (final (index, item) in parsed.items.indexed) _Dish(index, item),
+        for (final (index, item) in parsed.items.indexed)
+          _Dish(index, item, speech && parsed.items.length == 1),
       ];
   final _Context source;
   final DiaryFoodSentence parsed;
@@ -56,16 +58,30 @@ final class _Draft {
 }
 
 final class _Dish {
-  _Dish(this.id, DiaryFoodItem food)
-    : item = food,
+  factory _Dish(int id, DiaryFoodItem food, bool speech) => _Dish._(
+    id,
+    food,
+    speech ? food.speechSuggestion : null,
+    speech && food.grams != null && food.portion == null,
+  );
+
+  _Dish._(
+    this.id,
+    DiaryFoodItem food,
+    DiaryFoodItem? suggestion,
+    this.keepSpokenMass,
+  ) : item = suggestion ?? food,
+      suggested = suggestion != null,
       description = [
         if (food.portion != null) food.portion,
-        food.label,
+        (suggestion ?? food).label,
       ].join(' '),
       grams = food.grams == null ? '' : _formatGrams(food.grams!);
 
   final int id;
   DiaryFoodItem? item;
+  bool suggested;
+  bool keepSpokenMass;
   String description;
   String grams;
   String? problem;
@@ -89,12 +105,18 @@ final class _Dish {
   }
 
   void rename(String text) {
+    suggested = false;
     description = text;
     estimate = null;
-    // A previous mass is not evidence for a different count or food.
-    grams = '';
+    // Keep explicit spoken grams across name corrections, even while
+    // the field is temporarily empty. Counts and estimates invalidate them.
+    if (!keepSpokenMass) grams = '';
     try {
       item = DiaryFoodItem.description(text);
+      if (item!.portion != null) {
+        keepSpokenMass = false;
+        grams = '';
+      }
       problem = null;
     } on FormatException catch (error) {
       item = null;
@@ -183,11 +205,12 @@ class _DiaryFoodDraftEditorState extends State<DiaryFoodDraftEditor> {
     editing = null;
   }
 
-  void _analyze(String raw) {
+  void _analyze(String raw, {bool speech = false}) {
     if (!mounted || raw != widget.text.text.trim()) return;
     FocusScope.of(context).unfocus();
     setState(() {
       _reset();
+      final timer = Stopwatch()..start();
       try {
         final parsed = DiaryFoodSentence.parse(
           raw,
@@ -195,8 +218,10 @@ class _DiaryFoodDraftEditorState extends State<DiaryFoodDraftEditor> {
           defaultDay: widget.date,
           defaultMeal: widget.meal,
         );
-        _memory._draft = _Draft(_source, parsed);
+        draftTiming(DraftStage.food, timer, DraftResult.ok);
+        _memory._draft = _Draft(_source, parsed, speech: speech);
       } on FormatException catch (e) {
+        draftTiming(DraftStage.food, timer, DraftResult.rejected);
         error = e.message;
       }
     });
@@ -205,7 +230,9 @@ class _DiaryFoodDraftEditorState extends State<DiaryFoodDraftEditor> {
     // Never discard an incomplete row or infer the cooking method of a
     // generic egg. All entries must have a supported unit or explicit mass.
     for (final row in draft.rows) {
-      if (row.weight == null && row.suggestion == null) return;
+      if (row.suggested || (row.weight == null && row.suggestion == null)) {
+        return;
+      }
       if (PortionReference.forDraft(row.item!.query, row.suggestion) == null) {
         return;
       }
@@ -286,6 +313,7 @@ class _DiaryFoodDraftEditorState extends State<DiaryFoodDraftEditor> {
           showAction: draft == null,
           onChanged: () => setState(_reset),
           onInterpret: _analyze,
+          onSpeechPreview: (raw) => _analyze(raw, speech: true),
         ),
         const SizedBox(height: 12),
         if (error != null)
@@ -511,6 +539,14 @@ class _DiaryFoodDraftEditorState extends State<DiaryFoodDraftEditor> {
       key: Key('nutrition-draft-item-$i'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (dish.suggested)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+            child: Text(
+              'Tên món gợi ý · Chạm tên để sửa',
+              style: theme.bodySmall,
+            ),
+          ),
         Row(
           children: [
             Expanded(
@@ -600,6 +636,7 @@ class _DiaryFoodDraftEditorState extends State<DiaryFoodDraftEditor> {
                 FocusScope.of(context).unfocus();
                 setState(() {
                   dish.estimate = suggested;
+                  dish.keepSpokenMass = false;
                   dish.grams = suggested.grams.replaceAll('.', ',');
                   editing = null;
                 });

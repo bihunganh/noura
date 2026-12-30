@@ -391,6 +391,90 @@ void main() {
     controller = makeController();
   });
 
+  for (final correct in [false, true]) {
+    testWidgets('F13 compact weight · cancel then correct=$correct', (
+      tester,
+    ) async {
+      final submission = makeSubmission(targetController: controller);
+      try {
+        for (var day = 1; day <= 3; day++) {
+          final id = '30000000-0000-0000-0000-00000000001$day';
+          gateway.rows[id] = {
+            ...sdkTarget(weight: '${66 + 2 * day}.00'),
+            'id': id,
+            'date': '2026-12-0$day',
+          };
+        }
+        await controller.bind(activeScope);
+        final key = GlobalKey<ProgressConfirmationSectionState>();
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: NouraTheme.light,
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ProgressConfirmationSection(
+                  key: key,
+                  compact: true,
+                  controller: controller,
+                  submission: submission,
+                ),
+              ),
+            ),
+          ),
+        );
+        Future<void> request(String kg) async {
+          expect(prepareMetricDraft(controller, '2026-12-06', kg), isTrue);
+          await tester.pumpAndSettle();
+          final draft = controller.state.preview!;
+          await Future.wait([
+            key.currentState!.saveManual(draft),
+            key.currentState!.saveManual(draft),
+          ]);
+          await tester.pumpAndSettle();
+        }
+
+        final hint = find.byKey(const Key('weight-history-note'));
+        await request('90');
+        expect(hint, findsOneWidget);
+        expect((gateway.previews, gateway.executes), (1, 0));
+        final cancel = find.byKey(
+          ProgressConfirmationSection.cancelTicketButtonKey,
+        );
+        await tester.ensureVisible(cancel);
+        await tester.tap(cancel);
+        await tester.pumpAndSettle();
+        expect(hint, findsNothing);
+        expect(gateway.executes, 0);
+        expect(store.rows, isEmpty);
+        await request(correct ? '71' : '90');
+        if (!correct) {
+          expect(hint, findsOneWidget);
+          expect(gateway.executes, 0);
+          final confirm = find.byKey(
+            ProgressConfirmationSection.confirmButtonKey,
+          );
+          await tester.ensureVisible(confirm);
+          await tester.tap(confirm);
+          await tester.tap(confirm, warnIfMissed: false);
+          await tester.pumpAndSettle();
+        }
+        expect(hint, findsNothing);
+        expect((gateway.previews, gateway.executes), (2, 1));
+        expect(
+          controller.state.snapshot!
+              .metricOn(ProgressDate.parse('2026-12-06'))!
+              .weight!
+              .decimal,
+          correct ? '71.00' : '90.00',
+        );
+        expect(store.rows, isEmpty);
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        submission.dispose();
+        controller.dispose();
+      }
+    });
+  }
   group('Closed gate and controller read phases', () {
     testWidgets(
       'closed gate displays writeGateLabel, keeps local preview unsaved, omits '

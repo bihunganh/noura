@@ -41,6 +41,42 @@ Uint8List _pcm({int size = 8044, bool silent = false}) {
 
 void main() {
   test(
+    'Trim only quiet edges and preserve internal pauses and quiet sounds',
+    () {
+      final input = _pcm(size: 96044, silent: true);
+      final pcm = ByteData.sublistView(input);
+      pcm.setInt16(32044, -9, Endian.little);
+      pcm.setInt16(48044, 500, Endian.little);
+      pcm.setInt16(64042, -12, Endian.little);
+      final compact = prepareDraftWave(input.asUnmodifiableView());
+      validateDraftWave(compact);
+      expect(compact.length, 51244);
+      expect(compact.sublist(44), input.sublist(22444, 73644));
+      compact.fillRange(0, compact.length, 0);
+      expect(pcm.getInt16(48044, Endian.little), 500);
+    },
+  );
+
+  test(
+    'Silent and malformed WAV rejected, short and continuous clips preserved',
+    () {
+      expect(
+        () => prepareDraftWave(_pcm(silent: true)),
+        throwsA(VoiceIssue.unclear),
+      );
+      expect(
+        () => prepareDraftWave(_pcm()..[4] = 0),
+        throwsA(VoiceIssue.unclear),
+      );
+      for (final input in [_pcm(), _pcm(size: 640044)..[640043] = 1]) {
+        final copy = prepareDraftWave(input);
+        expect(copy, equals(input));
+        expect(identical(copy, input), isFalse);
+      }
+    },
+  );
+
+  test(
     'Voice accepts only short mono PCM WAV without extra metadata or silence',
     () {
       validateDraftWave(_pcm());
@@ -170,6 +206,7 @@ void main() {
         422: VoiceIssue.unclear,
         429: VoiceIssue.quota,
         503: VoiceIssue.unavailable,
+        408: VoiceIssue.timeout,
         504: VoiceIssue.timeout,
       };
       for (final pair in errors.entries) {
@@ -199,6 +236,7 @@ void main() {
     'food',
     'workout',
     'typed',
+    'wav timeout',
     'cancel before send',
     'cancel request',
     'timeout',
@@ -295,6 +333,8 @@ void main() {
         return;
       }
       expect(calls, isEmpty);
+      expect(find.textContaining('đồng ý gửi âm thanh'), findsOneWidget);
+      expect(uploads, 0);
       await tester.tap(mic);
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsNothing);
@@ -314,6 +354,16 @@ void main() {
       );
       await tester.pump();
       expect(find.textContaining('Đang nghe'), findsOneWidget);
+      if (action == 'wav timeout') {
+        await tester.pump(const Duration(seconds: 37));
+        expect(find.textContaining('Micro chưa trả'), findsOneWidget);
+        expect(uploads, 0);
+        wave.complete(_pcm());
+        await tester.pump();
+        expect(uploads, 0);
+        expect(controller.text, isEmpty);
+        return;
+      }
       if (action == 'cancel before send') {
         await tester.tap(find.text('Hủy ghi âm'));
       } else {
@@ -353,7 +403,12 @@ void main() {
           tester.binding.handleAppLifecycleStateChanged(phase);
         }
       }
-      if (action == 'timeout') await tester.pump(const Duration(seconds: 19));
+      if (action == 'timeout') {
+        await tester.pump(const Duration(seconds: 7));
+        expect(find.textContaining('Vẫn đang chờ dịch vụ'), findsOneWidget);
+        expect(uploads, 1);
+        await tester.pump(const Duration(seconds: 12));
+      }
       await tester.pump();
       if (const {
         'cancel request',

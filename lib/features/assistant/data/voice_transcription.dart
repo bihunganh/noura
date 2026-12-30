@@ -1,8 +1,32 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+// DEV diagnostics accept no free text, identifiers, bytes or exception objects.
+enum DraftStage { wav, http, wait, intent, food, workout }
+
+enum DraftResult {
+  ok,
+  http408,
+  http504,
+  localTimeout,
+  transportTimeout,
+  rejected,
+  failed,
+  cancelled,
+  ambiguous,
+}
+
+void draftTiming(DraftStage stage, Stopwatch timer, DraftResult result) {
+  if (const bool.fromEnvironment('NOURA_M6_PROFILE_DEV')) {
+    debugPrintSynchronously(
+      'NOURA86 stage=${stage.name} us=${timer.elapsedMicroseconds} result=${result.name}',
+    );
+  }
+}
 
 /// Closed unless the DEV host has verified this session. A transcript is not
 /// a domain command. Parsing and confirmation stay in the existing editors.
@@ -77,6 +101,36 @@ void validateDraftWave(Uint8List bytes) {
   throw VoiceIssue.unclear;
 }
 
+/// Keep every interior sample, including pauses. Discard only near-zero
+/// edges with a 300 ms safety margin at each end. The result is owned by
+/// the caller and can be cleared even if Android supplied a read-only view.
+Uint8List prepareDraftWave(Uint8List source) {
+  validateDraftWave(source);
+  const header = 44, guard = 9600, minSaving = 6400;
+  final pcm = ByteData.sublistView(source);
+  bool quiet(int index) => pcm.getInt16(index, Endian.little).abs() <= 8;
+  int start = header, end = source.length;
+  while (start < end && quiet(start)) {
+    start += 2;
+  }
+  while (end > start && quiet(end - 2)) {
+    end -= 2;
+  }
+  start = (start - guard).clamp(header, source.length);
+  end = (end + guard).clamp(header, source.length);
+  final length = header + end - start;
+  if (length < 8044 || source.length - length < minSaving) {
+    return Uint8List.fromList(source);
+  }
+  final owned = Uint8List(length)
+    ..setRange(0, header, source)
+    ..setRange(header, length, source, start);
+  ByteData.sublistView(owned)
+    ..setUint32(4, length - 8, Endian.little)
+    ..setUint32(40, length - header, Endian.little);
+  return owned;
+}
+
 DraftTranscription edgeTranscription(
   SupabaseClient client,
   bool Function() current,
@@ -89,6 +143,8 @@ DraftTranscription edgeTranscription(
   return (bytes, {required workout, required abort}) async {
     if (!active()) throw VoiceIssue.session;
     validateDraftWave(bytes);
+    final clock = Stopwatch()..start();
+    var outcome = DraftResult.failed;
     try {
       final response = await client.functions.invoke(
         'noura-assistant',
@@ -102,8 +158,15 @@ DraftTranscription edgeTranscription(
       );
       if (!active()) throw VoiceIssue.session;
       if (response.status != 200) throw VoiceIssue.unavailable;
-      return readVoiceTranscript(response.data);
+      final decoded = readVoiceTranscript(response.data);
+      outcome = DraftResult.ok;
+      return decoded;
     } on FunctionException catch (e) {
+      outcome = switch (e.status) {
+        408 => DraftResult.http408,
+        504 => DraftResult.http504,
+        _ => DraftResult.rejected,
+      };
       throw switch (e.status) {
         0 => VoiceIssue.offline,
         401 => VoiceIssue.session,
@@ -113,10 +176,15 @@ DraftTranscription edgeTranscription(
         408 || 504 => VoiceIssue.timeout,
         _ => VoiceIssue.unavailable,
       };
+    } on TimeoutException {
+      outcome = DraftResult.transportTimeout;
+      throw VoiceIssue.timeout;
     } on VoiceIssue {
       rethrow;
     } catch (_) {
       throw VoiceIssue.unavailable;
+    } finally {
+      draftTiming(DraftStage.http, clock, outcome);
     }
   };
 }

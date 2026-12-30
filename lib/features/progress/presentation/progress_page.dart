@@ -126,6 +126,8 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
                     extra: 'selected-progress-phase',
                   )
                 : null,
+            onDeletePhase: (phase) =>
+                _confirmation.currentState?.deletePhase(phase),
             onDeleteMeasurement: (row) =>
                 _confirmation.currentState?.deleteMeasurement(row),
           ),

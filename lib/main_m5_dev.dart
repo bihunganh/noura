@@ -23,6 +23,8 @@ import 'features/nutrition_diary/application/nutrition_add_controller.dart';
 import 'features/nutrition_diary/data/sqlite_nutrition_pending_store.dart';
 import 'features/progress/application/progress_host_providers.dart';
 import 'features/progress/application/progress_submission_providers.dart';
+import 'features/progress_review/presentation/review_records.dart'
+    show removalOwnerProvider;
 import 'features/progress_review/application/review_providers.dart';
 import 'features/workout/application/workout_host_providers.dart';
 import 'features/progress/application/progress_android_photo_providers.dart';
@@ -33,6 +35,7 @@ import 'main.dart' show startNouraApp;
 import 'features/nutrition_diary/application/daily_goal_provider.dart';
 import 'features/nutrition_diary/application/nutrition_diary_controller.dart';
 import 'features/progress_review/domain/nutrition_adherence.dart';
+import 'features/nutrition_diary/data/past_targets.dart';
 
 const foodDevOrigin = 'https://wuhxwgbhioooibquvbrt.supabase.co';
 
@@ -162,45 +165,31 @@ final class FoodPilotBuild {
               throw StateError('Unconfirmed goal');
             }
           }),
+        if (manual && const bool.fromEnvironment('NOURA_M5_RECORDS'))
+          pastTargetsProvider.overrideWithValue(PastTargets(client)),
         dailyGoalReaderProvider.overrideWithValue((owner, date) async {
           final session = client.auth.currentSession;
           if (session == null || !_eligible(session, owner)) {
             throw StateError('Session');
           }
-          final rows = await client
-              .from('noura_daily_goals')
-              .select(
-                'user_id,effective_on,recorded_at,daily_calories,protein_grams,immediate,carbohydrate_grams,fat_grams,maintenance,suggested,min_kcal,max_kcal',
-              )
-              .eq('user_id', owner)
-              .lte('effective_on', date)
-              .order('effective_on', ascending: false)
-              .limit(1);
+          final history = await PastTargets(client).history(owner, date, 1);
           if (!identical(client.auth.currentSession, session) ||
               !_eligible(session, owner)) {
             throw StateError('Session');
           }
-          return GoalHistory(owner, DateTime.now().toUtc(), rows).on(date);
+          return history.on(date);
         }),
         weeklyGoalReaderProvider.overrideWithValue((owner, sunday) async {
           final session = client.auth.currentSession;
           if (session == null || !_eligible(session, owner)) {
             throw StateError('Session');
           }
-          final rows = await client
-              .from('noura_daily_goals')
-              .select(
-                'user_id,effective_on,recorded_at,daily_calories,protein_grams,immediate',
-              )
-              .eq('user_id', owner)
-              .lte('effective_on', sunday)
-              .order('effective_on', ascending: false)
-              .limit(8);
+          final history = await PastTargets(client).history(owner, sunday, 7);
           if (!identical(client.auth.currentSession, session) ||
               !_eligible(session, owner)) {
             throw StateError('Session');
           }
-          return GoalHistory(owner, DateTime.now().toUtc(), rows);
+          return history;
         }),
       ],
       if (const bool.fromEnvironment('NOURA_M5_RECORDS') &&
@@ -273,6 +262,8 @@ final class FoodPilotBuild {
         assistantSuggestionProvider.overrideWith((ref) => _topics(ref, client)),
       if (enabled && recovery)
         foodProofFactoryProvider.overrideWith((ref) => _factory(ref, client)),
+      if (review && manual && const bool.fromEnvironment('NOURA_M5_RECORDS'))
+        removalOwnerProvider.overrideWith((ref) => _verifiedOwner(ref, client)),
       if (moduleText && review && weight)
         assistantWeightOwnerProvider.overrideWith(
           (ref) => _moduleOwner(ref, client),

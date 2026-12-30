@@ -319,6 +319,32 @@ void main() {
     },
   );
 
+  testWidgets(
+    'V28 requires verified yesterday and sums a simultaneous pair only once',
+    (tester) async {
+      final rig = harness.Rig(), workspace = rig.workspace;
+      addTearDown(workspace.dispose);
+      await _fresh(rig);
+      const phrase =
+          'Hôm qua tập dumbbell bench press hai hiệp, mỗi hiệp mười lần, mỗi bên mười hai phẩy năm ký.';
+      await tester.pumpWidget(_screen(rig, catalog: catalogFixture()));
+      await _preview(tester, phrase);
+      expect(find.textContaining('chọn đúng ngày tập hôm qua'), findsOneWidget);
+      expect(find.byKey(WorkoutSentencePanel.applyKey), findsNothing);
+      expect(workspace.setDate(WorkoutDate.parse('2026-12-02')), isTrue);
+      await tester.pumpAndSettle();
+      await _preview(tester, 'Hôm qua tập hôm nay hít đất 12 lần');
+      expect(find.byKey(WorkoutSentencePanel.applyKey), findsNothing);
+      await _preview(tester, phrase);
+      expect(find.text('Ngày tập • 02/12/2026'), findsOneWidget);
+      expect(find.byKey(WorkoutSentencePanel.applyKey), findsOneWidget);
+      expect(find.textContaining('25'), findsWidgets);
+      expect(workspace.state.editor.draft!.exercises, isEmpty);
+      expect(rig.gateway.writes, 0);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
   testWidgets('A stale apply cannot edit a new account or changed draft', (
     tester,
   ) async {

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/supabase_config.dart';
+import 'session_transition.dart';
 
 enum SocialAccount {
   google('Google', OAuthProvider.google),
@@ -28,12 +30,8 @@ final socialAccountsProvider = FutureProvider.autoDispose<Set<SocialAccount>>((
 ) async {
   final service = ref.watch(socialAuthProvider);
   if (service == null) return const {};
-  try {
-    return await service.available().timeout(const Duration(seconds: 5));
-  } catch (_) {
-    return const {};
-  }
-});
+  return service.available().timeout(const Duration(seconds: 5));
+}, retry: (_, _) => null);
 
 class M6SocialAuth implements SocialAuth {
   M6SocialAuth(this._config, this._client);
@@ -58,10 +56,24 @@ class M6SocialAuth implements SocialAuth {
 
   static final options = FlutterAuthClientOptions(
     authFlowType: AuthFlowType.pkce,
-    detectSessionInUriPredicate: (uri) =>
-        isCodeCallback(uri) &&
-        Supabase.instance.client.auth.currentSession == null,
+    detectSessionInUriPredicate: (uri) {
+      if (!isCodeCallback(uri)) return false;
+      final auth = Supabase.instance.client.auth;
+      if (auth.currentSession == null) unawaited(_exchange(auth, uri));
+      // We dispatch once under the same guard as password and OTP. Returning
+      // true here would start a second, unguarded exchange in supabase_flutter.
+      return false;
+    },
   );
+
+  static Future<void> _exchange(GoTrueClient auth, Uri uri) async {
+    try {
+      await SessionTransition.of(auth).enter(() => auth.getSessionFromUrl(uri));
+    } catch (_) {
+      // No session on cancellation, duplicate delivery or failed verification.
+      // Never log the callback URI or send the raw provider error to the UI.
+    }
+  }
 
   @override
   Future<Set<SocialAccount>> available() async {
@@ -70,6 +82,7 @@ class M6SocialAuth implements SocialAuth {
       return await readSettings(
         _config,
         httpClient,
+        reportFailure: true,
       ).timeout(const Duration(seconds: 4));
     } finally {
       httpClient.close();
@@ -78,8 +91,9 @@ class M6SocialAuth implements SocialAuth {
 
   static Future<Set<SocialAccount>> readSettings(
     SupabaseConfig config,
-    http.Client httpClient,
-  ) async {
+    http.Client httpClient, {
+    bool reportFailure = false,
+  }) async {
     if (!config.isValid) return const {};
     final request =
         http.Request(
@@ -91,10 +105,14 @@ class M6SocialAuth implements SocialAuth {
     final response = await httpClient.send(request);
     if (response.statusCode != 200) {
       await response.stream.drain<void>();
+      if (reportFailure) throw StateError('Không tải được cách đăng nhập.');
       return const {};
     }
     final data = jsonDecode(await response.stream.bytesToString());
-    if (data is! Map || data['external'] is! Map) return const {};
+    if (data is! Map || data['external'] is! Map) {
+      if (reportFailure) throw const FormatException();
+      return const {};
+    }
     final external = data['external'] as Map;
     return {
       for (final account in SocialAccount.values)
@@ -105,11 +123,13 @@ class M6SocialAuth implements SocialAuth {
   @override
   Future<bool> open(SocialAccount account) async {
     if (_client.auth.currentSession != null) return false;
-    return _client.auth.signInWithOAuth(
-      account.provider,
-      redirectTo: redirect,
-      scopes: account == SocialAccount.facebook ? 'email' : null,
-      authScreenLaunchMode: LaunchMode.externalApplication,
+    return SessionTransition.of(_client.auth).enter(
+      () => _client.auth.signInWithOAuth(
+        account.provider,
+        redirectTo: redirect,
+        scopes: account == SocialAccount.facebook ? 'email' : null,
+        authScreenLaunchMode: LaunchMode.externalApplication,
+      ),
     );
   }
 }

@@ -8,6 +8,7 @@ import '../../../../core/widgets/noura_buttons.dart';
 import '../../../../core/widgets/noura_inline_message.dart';
 import '../../../../core/widgets/noura_surface.dart';
 import '../../../assistant/presentation/natural_input.dart';
+import '../../../assistant/data/voice_transcription.dart';
 import '../../application/workout_catalog_option.dart';
 import '../../application/workout_sentence.dart';
 import '../../domain/workout.dart';
@@ -19,6 +20,8 @@ class WorkoutSentencePanel extends StatefulWidget {
     required this.dateLabel,
     required this.isToday,
     this.refreshToday,
+    this.isYesterday,
+    this.refreshYesterday,
     required this.onStage,
     super.key,
   });
@@ -26,6 +29,13 @@ class WorkoutSentencePanel extends StatefulWidget {
   final String dateLabel;
   final bool Function() isToday;
   final Future<bool> Function()? refreshToday;
+  final bool Function()? isYesterday;
+  final Future<bool> Function()? refreshYesterday;
+  // Never discard a relative day before validating the selected session date.
+  static final _yesterday = RegExp(
+    r'^\s*h[ôo]m\s+qua\b[\s,]*',
+    caseSensitive: false,
+  );
   final bool Function(List<WorkoutSentenceGroup>) onStage;
   static const previewKey = Key('workout-draft-preview');
   static const applyKey = Key('workout-draft-apply');
@@ -76,19 +86,33 @@ class _WorkoutSentencePanelState extends State<WorkoutSentencePanel> {
   }
 
   Future<bool> _checkDay(String text) async {
-    if (!mentionsWorkoutToday(text) || widget.isToday()) return true;
+    final yesterday = WorkoutSentencePanel._yesterday.hasMatch(text);
+    if (yesterday && mentionsWorkoutToday(text)) {
+      setState(() {
+        _invalidate();
+        _question = 'Hãy nhập riêng từng ngày tập.';
+      });
+      return false;
+    }
+    if (!yesterday && !mentionsWorkoutToday(text)) return true;
+    bool matches() =>
+        yesterday ? widget.isYesterday?.call() == true : widget.isToday();
+    if (matches()) return true;
     final epoch = _epoch;
     final original = _controller.text;
     setState(() => _checking = true);
-    final current = await widget.refreshToday?.call();
+    final current =
+        await (yesterday ? widget.refreshYesterday : widget.refreshToday)
+            ?.call();
     if (!mounted || epoch != _epoch) return false;
     setState(() => _checking = false);
     if (_controller.text != original) return false;
-    if (current == true && widget.isToday()) return true;
+    if (current == true && matches()) return true;
     setState(() {
       _invalidate();
-      _question =
-          'Bạn nói “hôm nay” nhưng chưa xác nhận được ngày ${widget.dateLabel} là hôm nay. Hãy kiểm tra ngày tập hoặc bỏ “hôm nay” để dùng ngày đã chọn.';
+      _question = yesterday
+          ? 'Bạn nói “hôm qua”. Hãy chọn đúng ngày tập hôm qua rồi xem lại bản nháp.'
+          : 'Bạn nói “hôm nay” nhưng chưa xác nhận được ngày ${widget.dateLabel} là hôm nay. Hãy kiểm tra ngày tập hoặc bỏ “hôm nay” để dùng ngày đã chọn.';
     });
     return false;
   }
@@ -105,12 +129,14 @@ class _WorkoutSentencePanelState extends State<WorkoutSentencePanel> {
         text != _controller.text.trim()) {
       return;
     }
+    final timer = Stopwatch()..start();
     try {
       final parsed = parseWorkoutSentence(
-        text,
+        text.replaceFirst(WorkoutSentencePanel._yesterday, ''),
         widget.catalog,
         selections: _selections,
       );
+      draftTiming(DraftStage.workout, timer, DraftResult.ok);
       setState(() {
         _ambiguity = null;
         _groups = parsed;
@@ -118,12 +144,14 @@ class _WorkoutSentencePanelState extends State<WorkoutSentencePanel> {
         _question = null;
       });
     } on WorkoutNameQuestion catch (error) {
+      draftTiming(DraftStage.workout, timer, DraftResult.ambiguous);
       setState(() {
         _ambiguity = error;
         _source = _controller.text;
         _question = 'Bạn muốn chọn bài nào?';
       });
     } on FormatException catch (error) {
+      draftTiming(DraftStage.workout, timer, DraftResult.rejected);
       setState(() {
         _ambiguity = null;
         _question = error.message;

@@ -1,4 +1,10 @@
 import 'dart:async';
+import 'package:noura/features/workout/application/workout_session_draft.dart';
+import 'workout_server_preview_test.dart' show ConfirmedGateway, versionedDraft;
+import 'package:noura/features/workout/planner/binding.dart';
+import 'package:noura/features/workout/planner/book.dart';
+import 'package:noura/features/workout/presentation/workout_page.dart';
+import 'workout_history_controller_test.dart' as history;
 import 'package:noura/features/workout/application/workout_personal.dart';
 import 'dart:convert';
 
@@ -21,6 +27,27 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'supabase_workout_session_source_test.dart' as sdk;
 import 'workout_workspace_controller_test.dart' as harness;
+
+class _HistoryGateway extends ConfirmedGateway {
+  _HistoryGateway() : super(() => DateTime.utc(2026, 12, 20));
+
+  @override
+  Future<WorkoutSavedSession> load(WorkoutIdentity identity, String id) async {
+    final original = versionedDraft();
+    return WorkoutSavedSession(
+      ownerId: identity.ownerId,
+      draft: WorkoutSessionDraft(
+        id: original.id,
+        date: WorkoutDate.parse('2026-12-16'),
+        timezoneIana: original.timezoneIana,
+        createdAt: DateTime.utc(2026, 12, 16),
+        exercises: original.exercises,
+      ),
+      version: 1,
+      status: WorkoutStatus.completed,
+    );
+  }
+}
 
 class _Request {
   _Request(this.lease);
@@ -574,6 +601,82 @@ void main() {
     },
   );
 
+  testWidgets(
+    '8078 Back returns to the selected training week and day before home',
+    (t) async {
+      today = WorkoutDate.parse('2026-12-20');
+      final book = PlanBook('A', clock: DateTime(2026, 12, 20))..ready = true;
+      addTearDown(book.dispose);
+      await t.runAsync(() async {
+        rig.workspace.dispose();
+        rig = harness.Rig(gateway: _HistoryGateway());
+        rig.reader.rows.add(history.session('session', date: '2026-12-16'));
+        attach();
+        await sdk.drain();
+        final request = loader.requests.single;
+        request.result.complete(_context(request));
+        await sdk.drain();
+      });
+      final nav = GlobalKey<NavigatorState>();
+      await t.pumpWidget(
+        ProviderScope(
+          overrides: [
+            workoutWorkspaceProvider.overrideWithValue(rig.workspace),
+            workoutHostControllerProvider.overrideWithValue(host),
+            planBookProvider.overrideWithValue(book),
+          ],
+          child: MaterialApp(
+            navigatorKey: nav,
+            theme: NouraTheme.light,
+            home: const Scaffold(body: Text('QA home')),
+          ),
+        ),
+      );
+      nav.currentState!.push<void>(
+        MaterialPageRoute<void>(builder: (_) => const WorkoutPage()),
+      );
+      await t.pumpAndSettle();
+      Future<void> select(Finder finder) async {
+        await t.ensureVisible(finder);
+        await t.pumpAndSettle();
+        await t.tap(finder);
+        await t.pumpAndSettle();
+      }
+
+      await select(find.byKey(const Key('training-tab-3')));
+      final week = find.widgetWithText(ChoiceChip, 'Tuần');
+      final day = find.widgetWithText(FilterChip, '16/12');
+      await select(week);
+      await select(day);
+      expect(t.widget<FilterChip>(day).selected, isTrue);
+      await select(
+        find.byWidgetPredicate(
+          (w) => w is ListTile && w.trailing is PopupMenuButton<String>,
+        ),
+      );
+      expect(rig.workspace.state.editor.persisted?.draft.id, 'session');
+      expect(
+        rig.workspace.state.editor.persisted?.draft.date.value,
+        '2026-12-16',
+      );
+      expect(
+        rig.workspace.state.editor.persisted?.status,
+        WorkoutStatus.completed,
+      );
+      expect(rig.workspace.state.requiresDiscardConfirmation, isFalse);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.byType(WorkoutPage), findsOneWidget);
+      expect(find.text('14/12/2026 – 20/12/2026'), findsOneWidget);
+      expect(t.widget<ChoiceChip>(week).selected, isTrue);
+      expect(t.widget<FilterChip>(day).selected, isTrue);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.text('QA home'), findsOneWidget);
+      expect(rig.gateway.writes, 0);
+      await t.pumpWidget(const SizedBox.shrink());
+    },
+  );
   testWidgets('missing preference opens settings and reloads on return', (
     tester,
   ) async {

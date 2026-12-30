@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../history_hint.dart';
 
 import 'package:flutter/material.dart';
 
@@ -645,14 +646,27 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
         return;
       }
 
+      final history = afterPrepare.history;
+      final historyNote =
+          target == WorkoutStatus.completed &&
+              history.phase == WorkoutHistoryPhase.ready
+          ? loadHint(
+              observed.signedOwner,
+              preview.command.draft,
+              history.sessions.where(history.scope.contains),
+            )
+          : null;
+
       // Fresh observer attached ONLY after prepareSave settles so reviewing
       // notifications from prepareSave itself do not invalidate this dialog.
+      final confirmTime = Stopwatch();
       final confirmation = await _awaitOwnedDialog(
         observed: observed,
         builder: (dialogContext, closeWith) {
           if (preview.warnings.isNotEmpty) {
             return WorkoutReviewWarningDialog(
               warnings: preview.warnings,
+              historyNote: historyNote,
               draft: preview.command.draft,
               onEdit: () => closeWith(false),
               onConfirm: () => closeWith(true),
@@ -662,8 +676,12 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
             target: target,
             draft: preview.command.draft,
             summary: preview.validation.summary,
+            historyNote: historyNote,
             onCancel: () => closeWith(false),
-            onConfirm: () => closeWith(true),
+            onConfirm: () {
+              confirmTime.start();
+              closeWith(true);
+            },
           );
         },
       );
@@ -694,7 +712,19 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
 
       // Confirmation dialog is already closed; controller/frame expose saving.
       _trainingKey.currentState?.beforeSave();
-      await observed.confirm(preview);
+      if (const bool.fromEnvironment('NOURA_M6_PROFILE_DEV') &&
+          confirmTime.isRunning) {
+        debugPrint(
+          'NOURA86 stage=dialog us=${confirmTime.elapsedMicroseconds} result=ok',
+        );
+      }
+      final accepted = await observed.confirm(preview);
+      if (const bool.fromEnvironment('NOURA_M6_PROFILE_DEV') &&
+          confirmTime.isRunning) {
+        debugPrint(
+          'NOURA86 stage=confirmTotal us=${confirmTime.elapsedMicroseconds} result=${accepted ? 'ok' : 'unconfirmed'}',
+        );
+      }
     } finally {
       if (mounted &&
           swapEpoch == _controllerSwapEpoch &&
@@ -811,6 +841,10 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
             dateLabel: _formatWorkoutDate(draft.date),
             isToday: () => widget.controller.draftIsToday,
             refreshToday: widget.controller.ensureDraftToday,
+            isYesterday: () =>
+                widget.controller.draftMatchesDay(yesterday: true),
+            refreshYesterday: () =>
+                widget.controller.ensureDraftDay(yesterday: true),
             onStage: (groups) {
               if (!mounted) return false;
               final workspace = widget.controller;
@@ -1124,7 +1158,8 @@ class _WorkoutSessionEditorPanelState extends State<WorkoutSessionEditorPanel> {
                 controller: _search,
                 enabled: enabled,
                 autocorrect: false,
-                enableSuggestions: false,
+                hintLocales: const [Locale('vi', 'VN')],
+                enableIMEPersonalizedLearning: false,
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   labelText: 'Tìm bài tập',
@@ -1991,6 +2026,7 @@ class _SaveConfirmDialog extends StatelessWidget {
     required this.target,
     required this.draft,
     required this.summary,
+    required this.historyNote,
     required this.onCancel,
     required this.onConfirm,
   });
@@ -1998,6 +2034,7 @@ class _SaveConfirmDialog extends StatelessWidget {
   final WorkoutStatus target;
   final WorkoutSessionDraft draft;
   final WorkoutSummary? summary;
+  final String? historyNote;
   final VoidCallback onCancel;
   final VoidCallback onConfirm;
 
@@ -2040,6 +2077,13 @@ class _SaveConfirmDialog extends StatelessWidget {
                   'Múi giờ: ${draft.timezoneIana == 'Asia/Ho_Chi_Minh' ? 'Giờ Việt Nam' : draft.timezoneIana}',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
+                if (historyNote != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  NouraInlineMessage(
+                    message: historyNote!,
+                    tone: NouraMessageTone.warning,
+                  ),
+                ],
                 if (summary != null) ...[
                   const SizedBox(height: AppSpacing.sm),
                   NouraInlineMessage(

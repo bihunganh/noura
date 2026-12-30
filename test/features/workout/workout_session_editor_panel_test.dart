@@ -247,6 +247,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       final search = find.byKey(WorkoutSessionEditorPanel.searchKey);
+      final searchField = tester.widget<TextField>(search);
+      expect(searchField.enableSuggestions, isTrue);
+      expect(searchField.hintLocales, contains(const Locale('vi', 'VN')));
       final push = catalog.singleWhere(
         (o) => o.exerciseId == 'noura-ex-pushup-reps-v1',
       );
@@ -935,6 +938,59 @@ void main() {
     },
   );
 
+  if (const bool.fromEnvironment('NOURA_LOCAL_TIMING')) {
+    for (var run = 0; run <= 30; run++) {
+      testWidgets('NF04 gym $run', (tester) async {
+        final rig = makeRig();
+        addTearDown(rig.workspace.dispose);
+        await rig.workspace.bindAuth(harness.auth('A'), harness.a);
+        await createCleanSession(rig.workspace, title: 'Buổi đẩy');
+        final bench = _barbellBench();
+        rig.workspace.addExercise(bench, WorkoutSide.bilateral);
+        final entryId =
+            rig.workspace.state.editor.draft!.exercises.single.entryId;
+        rig.workspace.addSet(entryId);
+        final setId =
+            rig.workspace.state.editor.draft!.exercises.single.sets.single.id;
+
+        await tester.pumpWidget(
+          wrap(
+            WorkoutSessionEditorPanel(
+              controller: rig.workspace,
+              catalog: [bench, _pushupReps()],
+              chooseDate: (_) async => null,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final completeBtn = find.byKey(
+          WorkoutSessionEditorPanel.completeSessionButtonKey,
+        );
+        rig.workspace.updateSet(
+          entryId,
+          setId,
+          loadText: '80',
+          repsText: '8',
+          performed: true,
+        );
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(completeBtn);
+        await tester.tap(completeBtn);
+        await tester.pumpAndSettle();
+        final watch = Stopwatch()..start();
+        await tester.tap(
+          find.byKey(WorkoutSessionEditorPanel.guardDialogApproveKey),
+        );
+        await tester.pumpAndSettle();
+        watch.stop();
+        expect(rig.gateway.saveConfirmedCalls, 1);
+        expect(rig.workspace.state.editor.phase, WorkoutSessionPhase.saved);
+        expect(find.text('Buổi tập đã hoàn thành'), findsOneWidget);
+        debugPrint('NF04,gym,$run,${watch.elapsedMicroseconds}');
+      });
+    }
+  }
   testWidgets(
     'complete/draft preview requires explicit confirm, cancel writes 0, double-click writes 1, warnings reuse WorkoutReviewWarningDialog',
     (tester) async {

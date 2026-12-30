@@ -135,7 +135,8 @@ class _WorkoutPersonalFormState extends State<WorkoutPersonalForm> {
           maxLines: 2,
           textInputAction: TextInputAction.next,
           autocorrect: false,
-          enableSuggestions: false,
+          hintLocales: const [Locale('vi', 'VN')],
+          enableIMEPersonalizedLearning: false,
           decoration: const InputDecoration(
             labelText: 'Tên bài tập',
             helperText: 'Nên ghi rõ tên bài và dụng cụ để dễ tìm lại.',

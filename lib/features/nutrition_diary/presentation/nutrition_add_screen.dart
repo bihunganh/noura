@@ -6,6 +6,9 @@ import 'nutrient_disclosure.dart';
 import 'package:flutter/services.dart';
 import '../../food_logging/presentation/barcode_lookup.dart';
 import '../../food_logging/presentation/private_food_editor.dart';
+import '../../auth/application/auth_controller.dart';
+import '../../food_logging/domain/private_food.dart';
+import '../../food_logging/presentation/private_food_actions.dart';
 import '../../food_logging/data/private_food_gateway.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -262,7 +265,64 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
     });
   }
 
+  Future<void> _archiveFood(String id) async {
+    final port = ref.read(privateFoodPortProvider);
+    if (port is! PrivateFoodArchivePort ||
+        !canLookup ||
+        openingIdentity != null) {
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    final session = ref.read(authControllerProvider).session;
+    final generation = widget.view.generation;
+    final result = await showDialog<ArchiveOutcome>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) =>
+          PrivateFoodArchiveDialog(id: id, session: session, port: port),
+    );
+    if (result == null ||
+        !mounted ||
+        !identical(session, ref.read(authControllerProvider).session) ||
+        generation != ref.read(nutritionAddControllerProvider).generation) {
+      return;
+    }
+    final removed = result == ArchiveOutcome.removed;
+    setState(() {
+      _cancelLookup();
+      _searchVersion++;
+      selected = null;
+      _previousDetail = null;
+      editing = null;
+      appliedPortion = null;
+      usePortion = false;
+      grams.clear();
+      searched = false;
+      query.clear();
+      tab = _FoodTab.owned;
+      shelfFilter.clear();
+      if (removed) {
+        _shelfVersion++;
+        shelf = shelf.where((item) => item.identity != 'user:$id').toList();
+      }
+    });
+    ref.read(nutritionAddControllerProvider.notifier).changeQuery('');
+    ref.invalidate(ownedFoodListProvider(generation));
+    _showTop();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          removed
+              ? 'Đã xóa khỏi Món của tôi.'
+              : 'Chưa xác nhận được việc xóa. Hãy kiểm tra lại danh sách.',
+        ),
+      ),
+    );
+  }
+
   Widget _owned() {
+    final archiveEnabled =
+        ref.watch(privateFoodPortProvider) is PrivateFoodArchivePort;
     final provider = ownedFoodListProvider(widget.view.generation);
     final library = ref.watch(provider);
     final filter = foldVietnamese(shelfFilter.text);
@@ -329,6 +389,29 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
                       if (row.brand.isNotEmpty) row.brand,
                       '${viNumber(row.kcal.display(1))} kcal / 100 g',
                     ].join(' · '),
+                    actions: PopupMenuButton<String>(
+                      key: Key('owned-actions-${row.id}'),
+                      tooltip: 'Tùy chọn cho ${row.name}',
+                      enabled: openingIdentity == null,
+                      onSelected: (action) {
+                        if (action == 'edit') {
+                          _private(food: (id: row.id, label: '', grams: ''));
+                        } else if (action == 'archive') {
+                          _archiveFood(row.id);
+                        }
+                      },
+                      itemBuilder: (_) => [
+                        const PopupMenuItem(
+                          value: 'edit',
+                          child: Text('Sửa món'),
+                        ),
+                        if (archiveEnabled)
+                          const PopupMenuItem(
+                            value: 'archive',
+                            child: Text('Xóa món'),
+                          ),
+                      ],
+                    ),
                     loading: openingIdentity == 'user:${row.id}',
                     onTap: openingIdentity == null
                         ? () => _openShelf((
@@ -354,6 +437,41 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
     final rows = shelf
         .where((i) => favorites ? i.favorite : i.recent > 0)
         .toList();
+    // An archived definition may still have local favorites or meal history.
+    // Keep historical snapshots, but only offer active definitions for reuse.
+    if (rows.any((item) => item.identity.startsWith('user:')) &&
+        ref.watch(privateFoodPortProvider) is PrivateFoodArchivePort) {
+      final provider = ownedFoodListProvider(widget.view.generation);
+      final owned = ref.watch(provider);
+      if (owned.isLoading) return const LinearProgressIndicator();
+      if (owned.hasError) {
+        return TextButton.icon(
+          onPressed: () => ref.invalidate(provider),
+          icon: const Icon(Icons.refresh_rounded),
+          label: const Text('Tải lại danh sách món'),
+        );
+      }
+      final names = {
+        for (final row in owned.requireValue) 'user:${row.id}': row.name,
+      };
+      rows.removeWhere(
+        (item) =>
+            item.identity.startsWith('user:') &&
+            !names.containsKey(item.identity),
+      );
+      for (var i = 0; i < rows.length; i++) {
+        final item = rows[i];
+        final name = names[item.identity];
+        if (name != null) {
+          rows[i] = (
+            identity: item.identity,
+            name: name,
+            recent: item.recent,
+            favorite: item.favorite,
+          );
+        }
+      }
+    }
     if (!favorites) rows.sort((a, b) => b.recent.compareTo(a.recent));
     final shown = rows.where((i) => foldVietnamese(i.name).contains(filter));
     if (shown.isEmpty) {
@@ -401,6 +519,7 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
     required VoidCallback? onTap,
     bool loading = false,
     String? reference,
+    Widget? actions,
   }) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
     child: Card(
@@ -419,7 +538,7 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
                   semanticsLabel: 'Đang tải món',
                 ),
               )
-            : const Icon(Icons.chevron_right_rounded),
+            : actions ?? const Icon(Icons.chevron_right_rounded),
         onTap: onTap,
       ),
     ),
@@ -466,8 +585,8 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
     _showTop();
   }
 
-  NutritionFood? editing;
-  void _private({NutritionFood? food, String code = ''}) {
+  NutritionFoodSelection? editing;
+  void _private({NutritionFoodSelection? food, String code = ''}) {
     if (!canLookup || ref.read(privateFoodPortProvider) == null) return;
     FocusScope.of(context).unfocus();
     setState(() {
@@ -605,6 +724,7 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
       selected = null;
       quickRef = null;
       quickToday = null;
+      _previousDetail = null;
       estimates.remove(draft);
       if (draft != null || appliedSentence != null) sentence.clear();
       draft = null;
@@ -634,6 +754,7 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
       composing = false;
       tab = _FoodTab.foods;
       shelfFilter.clear();
+      _previousDetail = null;
       draft = input;
       draftMemory.clear();
       remaining = inputs.skip(1).toList();
@@ -683,6 +804,62 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
       _selectFood(matches.single);
     } else {
       setState(() => quickRef = null);
+    }
+  }
+
+  // Only resume the exact draft line and result that Back just closed.
+  // Switching food, submitting another sentence or reloading cannot reuse it.
+  ({
+    FoodInput line,
+    NutritionFood food,
+    String grams,
+    bool portion,
+    PortionEstimate? estimate,
+  })?
+  _previousDetail;
+  bool _askingToLeave = false;
+
+  Future<void> _confirmLeaveDraft() async {
+    if (_askingToLeave || ModalRoute.of(context)?.isCurrent != true) return;
+    _askingToLeave = true;
+    try {
+      final leave = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          scrollable: true,
+          title: const Text('Bỏ các món chưa lưu?'),
+          content: const Text(
+            'Nếu thoát, bạn sẽ phải nhập lại các món chưa lưu. '
+            'Các món đã lưu vẫn còn trong nhật ký.',
+          ),
+          actions: [
+            TextButton(
+              key: const Key('meal-draft-stay'),
+              onPressed: () => Navigator.of(dialog).pop(false),
+              child: const Text('Tiếp tục nhập'),
+            ),
+            TextButton(
+              key: const Key('meal-draft-leave'),
+              onPressed: () => Navigator.of(dialog).pop(true),
+              child: const Text('Bỏ và thoát'),
+            ),
+          ],
+        ),
+      );
+      if (leave != true ||
+          !mounted ||
+          ModalRoute.of(context)?.isCurrent != true) {
+        return;
+      }
+      final live = ref.read(nutritionAddControllerProvider);
+      if (live.generation != widget.view.generation ||
+          live.pending != null ||
+          live.phase == NutritionAddPhase.saving) {
+        return;
+      }
+      Navigator.of(context).pop();
+    } finally {
+      _askingToLeave = false;
     }
   }
 
@@ -741,6 +918,16 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
     FocusScope.of(context).unfocus();
     setState(() {
       selected = food;
+      final previous = _previousDetail;
+      _previousDetail = null;
+      if (previous != null &&
+          identical(previous.line, draft) &&
+          identical(previous.food, food)) {
+        usePortion = previous.portion;
+        appliedPortion = previous.estimate;
+        grams.text = previous.grams;
+        return;
+      }
       usePortion = false;
       final estimate = estimates[draft];
       appliedPortion = estimate != null && estimate.ref.matches(food)
@@ -835,13 +1022,7 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
               : '',
           initialCode: personalCode,
           prefill: phoPrefill,
-          selection: editing == null
-              ? null
-              : (
-                  id: editing!.id,
-                  label: editing!.portionLabel ?? '',
-                  grams: editing!.portionGrams?.decimal ?? '',
-                ),
+          selection: editing,
           onTop: _showTop,
           onClose: () {
             setState(() {
@@ -978,19 +1159,36 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
       );
     }
     final inShelfDetail = tab != _FoodTab.foods && selected != null;
+    final hasDraft =
+        draft != null ||
+        remaining.isNotEmpty ||
+        draftMemory.hasPending ||
+        sentence.text.trim().isNotEmpty;
     final allowTools =
         selected == null &&
         draft == null &&
         remaining.isEmpty &&
         !draftMemory.hasPending;
     return PopScope<void>(
-      canPop: !composing && !inShelfDetail,
+      canPop: !composing && !inShelfDetail && !hasDraft,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop || !mounted) return;
         if (composing) {
           _switchMode(false);
-        } else if (inShelfDetail) {
+        } else if (inShelfDetail || (hasDraft && selected != null)) {
+          if (draft case final line?) {
+            _previousDetail = (
+              line: line,
+              food: selected!,
+              grams: grams.text,
+              portion: usePortion,
+              estimate: appliedPortion,
+            );
+          }
+          quickRef = null;
           _changeFood();
+        } else if (hasDraft) {
+          _confirmLeaveDraft();
         }
       },
       child: Column(
@@ -1436,12 +1634,14 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
                   _searchVersion++;
                   searched = false;
                   selected = null;
-                  draft = null;
-                  if (sentence.text == appliedSentence) {
-                    sentence.clear();
-                    draftMemory.clear();
-                  }
-                  appliedSentence = null;
+                  // A lookup edit refines the current draft. Invalidate the old
+                  // pick, never the meal context or the explicit gram quantity.
+                  _previousDetail = null;
+                  appliedPortion = null;
+                  quickRef = null;
+                  quickToday = null;
+                  usePortion = false;
+                  grams.clear();
                 });
                 controller.changeQuery(value);
               },
@@ -1734,14 +1934,34 @@ class _NutritionAddFormState extends ConsumerState<_NutritionAddForm> {
           if (currentFood.kind == 'user' &&
               canLookup &&
               ref.watch(privateFoodPortProvider) != null)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                key: const Key('private-edit'),
-                onPressed: () => _private(food: currentFood),
-                icon: const Icon(Icons.edit_outlined, size: 18),
-                label: const Text('Sửa món của tôi'),
-              ),
+            Wrap(
+              children: [
+                TextButton.icon(
+                  key: const Key('private-edit'),
+                  onPressed: () => _private(
+                    food: (
+                      id: currentFood.id,
+                      label: currentFood.portionLabel ?? '',
+                      grams: currentFood.portionGrams?.decimal ?? '',
+                    ),
+                  ),
+                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  label: const Text('Sửa món của tôi'),
+                ),
+                if (ref.watch(privateFoodPortProvider)
+                    is PrivateFoodArchivePort)
+                  TextButton.icon(
+                    key: const Key('private-archive'),
+                    onPressed: savingFavorite
+                        ? null
+                        : () => _archiveFood(currentFood.id),
+                    style: TextButton.styleFrom(
+                      foregroundColor: Theme.of(context).colorScheme.error,
+                    ),
+                    icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                    label: const Text('Xóa món'),
+                  ),
+              ],
             ),
           const SizedBox(height: AppSpacing.xs + 2),
           M61fTimingBar(

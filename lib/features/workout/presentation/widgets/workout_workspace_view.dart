@@ -357,6 +357,19 @@ class _WorkoutWorkspaceViewState extends State<WorkoutWorkspaceView> {
     }
   }
 
+  // Only a detail opened from History owns an inner Back destination.
+  // WorkoutPage retains its existing unsaved-change and pending-write guards.
+  bool get _canReturnToHistory {
+    final state = widget.controller.state;
+    return _returnPeriod != null &&
+        state.phase == WorkoutWorkspacePhase.ready &&
+        state.tab == WorkoutWorkspaceTab.editor &&
+        state.editor.persisted != null &&
+        state.canNavigate &&
+        state.editor.pending == null &&
+        !state.requiresDiscardConfirmation;
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = widget.controller.state;
@@ -513,20 +526,28 @@ class _WorkoutWorkspaceViewState extends State<WorkoutWorkspaceView> {
                         _resetPosition();
                       }),
                     )
-                  : WorkoutWorkspaceFrame(
-                      controller: widget.controller,
-                      exerciseLabels: widget.exerciseLabels,
-                      catalog: widget.catalog,
-                      onNewSession: () => unawaited(_createSession()),
-                      editorBuilder: (_, _, controller) =>
-                          WorkoutSessionEditorPanel(
-                            controller: controller,
-                            catalog: widget.catalog,
-                            createPersonal: widget.createPersonal,
-                            checkPersonal: widget.checkPersonal,
-                            chooseDate: widget.chooseDate,
-                            saveAvailable: widget.saveAvailable,
-                          ),
+                  : PopScope(
+                      canPop: !_canReturnToHistory,
+                      onPopInvokedWithResult: (didPop, _) {
+                        if (!didPop && mounted && _canReturnToHistory) {
+                          unawaited(widget.controller.showHistory());
+                        }
+                      },
+                      child: WorkoutWorkspaceFrame(
+                        controller: widget.controller,
+                        exerciseLabels: widget.exerciseLabels,
+                        catalog: widget.catalog,
+                        onNewSession: () => unawaited(_createSession()),
+                        editorBuilder: (_, _, controller) =>
+                            WorkoutSessionEditorPanel(
+                              controller: controller,
+                              catalog: widget.catalog,
+                              createPersonal: widget.createPersonal,
+                              checkPersonal: widget.checkPersonal,
+                              chooseDate: widget.chooseDate,
+                              saveAvailable: widget.saveAvailable,
+                            ),
+                      ),
                     ),
             ),
           ),

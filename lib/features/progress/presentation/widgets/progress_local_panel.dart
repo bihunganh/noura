@@ -30,6 +30,7 @@ class ProgressLocalPanel extends StatefulWidget {
     this.serverConfirmationAvailable = false,
     this.timezoneSetup,
     this.onShowConfirmation,
+    this.onDeletePhase,
     this.onDeleteMeasurement,
     this.onSaveManual,
     this.onReview,
@@ -47,6 +48,7 @@ class ProgressLocalPanel extends StatefulWidget {
   final Widget? Function()? timezoneSetup;
   final VoidCallback? onShowConfirmation;
   final ValueChanged<ProgressDailyMetric>? onDeleteMeasurement;
+  final ValueChanged<ProgressGoalPhase>? onDeletePhase;
   final Future<void> Function(ProgressLocalPreview)? onSaveManual;
   final VoidCallback? onReview;
   final ValueChanged<ProgressSection>? onSelectSection;
@@ -823,6 +825,10 @@ class _ProgressLocalPanelState extends State<ProgressLocalPanel> {
         !_isRendered(observed, rendered, renderedTick)) {
       return;
     }
+    if (widget.onDeletePhase != null) {
+      widget.onDeletePhase!(phase);
+      return;
+    }
     observed.preparePhaseText(
       id: phase.id,
       expectedVersion: phase.version,
@@ -1222,7 +1228,24 @@ class _ProgressLocalPanelState extends State<ProgressLocalPanel> {
         ? restoringMetric
         : null;
 
-    final message = _friendlyError(state.message);
+    final timezoneSetup = state.canPrepare
+        ? null
+        : widget.timezoneSetup?.call();
+    final needsReload = !state.canPrepare && timezoneSetup == null;
+    // The timer and a read just before its callback can report the same expiry.
+    // Merge only calendar messages, preserving unrelated errors and conflicts.
+    final calendarNotice = needsReload
+        ? switch (state.message) {
+            'Lịch đã hết hạn. Hãy tải lại trước khi chuẩn bị thay đổi.' ||
+            'Cần tải lại lịch và múi giờ.' ||
+            'Cần tải lại lịch và múi giờ trước khi chuẩn bị thay đổi.' =>
+              'Thông tin ngày đã hết hạn. Tải lại để tiếp tục chỉnh sửa.',
+            _ => null,
+          }
+        : null;
+    final message = calendarNotice == null
+        ? _friendlyError(state.message)
+        : null;
     final isConflict = state.draftPhase == ProgressDraftPhase.conflict;
     final isInvalid = state.draftPhase == ProgressDraftPhase.invalid;
     final showPreview =
@@ -1234,7 +1257,13 @@ class _ProgressLocalPanelState extends State<ProgressLocalPanel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildHeaderCard(context, observed, state, renderedTick),
+          _buildHeaderCard(
+            context,
+            observed,
+            state,
+            renderedTick,
+            showRefresh: !needsReload,
+          ),
           if (message != null &&
               message.isNotEmpty &&
               !(_direct &&
@@ -1269,19 +1298,33 @@ class _ProgressLocalPanelState extends State<ProgressLocalPanel> {
           ],
           if (!state.canPrepare) ...[
             const SizedBox(height: AppSpacing.md),
-            widget.timezoneSetup?.call() ??
-                const NouraInlineMessage(
+            if (timezoneSetup != null)
+              timezoneSetup
+            else ...[
+              Semantics(
+                liveRegion: true,
+                child: NouraInlineMessage(
                   key: ProgressLocalPanel.readOnlyNoticeKey,
                   tone: NouraMessageTone.warning,
                   message:
-                      'Bạn chỉ có thể xem dữ liệu vì chưa xác định được ngày và múi giờ tài khoản. Hãy chọn “Tải lại”.',
+                      calendarNotice ??
+                      'Chưa xác định được ngày và múi giờ tài khoản. Tải lại để tiếp tục chỉnh sửa.',
                 ),
+              ),
+              if (widget.section != null) ...[
+                const SizedBox(height: AppSpacing.xs),
+                _reloadButton(observed, state, renderedTick),
+              ],
+            ],
           ],
           if (showPreview &&
               !(_direct &&
                   state.preview?.operation !=
                       ProgressLocalOperation.phaseDelete &&
                   !(_editClearWeight || _editClearWaist)) &&
+              !(widget.onDeletePhase != null &&
+                  state.preview?.operation ==
+                      ProgressLocalOperation.phaseDelete) &&
               !(widget.onDeleteMeasurement != null &&
                   state.preview?.operation ==
                       ProgressLocalOperation.metricDelete)) ...[
@@ -1547,12 +1590,27 @@ class _ProgressLocalPanelState extends State<ProgressLocalPanel> {
     );
   }
 
+  Widget _reloadButton(
+    ProgressController observed,
+    ProgressViewState state,
+    int renderedTick,
+  ) => NouraOutlinedButton(
+    key: ProgressLocalPanel.reloadButtonKey,
+    label: 'Tải lại',
+    leadingIcon: Icons.refresh_rounded,
+    isLoading: _isReloading,
+    onPressed: _isBusy || _lockedForSave
+        ? null
+        : () => _handleReload(observed, state, renderedTick),
+  );
+
   Widget _buildHeaderCard(
     BuildContext context,
     ProgressController observed,
     ProgressViewState state,
-    int renderedTick,
-  ) {
+    int renderedTick, {
+    required bool showRefresh,
+  }) {
     final textTheme = Theme.of(context).textTheme;
     final selectedPhase = state.snapshot?.phases
         .where(
@@ -1602,15 +1660,16 @@ class _ProgressLocalPanelState extends State<ProgressLocalPanel> {
               ],
             ),
           ),
-          IconButton(
-            key: ProgressLocalPanel.reloadButtonKey,
-            tooltip: 'Tải lại',
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            icon: const Icon(Icons.refresh_rounded),
-            onPressed: _isBusy || _lockedForSave
-                ? null
-                : () => _handleReload(observed, state, renderedTick),
-          ),
+          if (showRefresh)
+            IconButton(
+              key: ProgressLocalPanel.reloadButtonKey,
+              tooltip: 'Tải lại',
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+              icon: const Icon(Icons.refresh_rounded),
+              onPressed: _isBusy || _lockedForSave
+                  ? null
+                  : () => _handleReload(observed, state, renderedTick),
+            ),
         ],
       );
     }
@@ -1633,15 +1692,7 @@ class _ProgressLocalPanelState extends State<ProgressLocalPanel> {
             ),
           ],
           const SizedBox(height: AppSpacing.sm),
-          NouraOutlinedButton(
-            key: ProgressLocalPanel.reloadButtonKey,
-            label: 'Tải lại',
-            leadingIcon: Icons.refresh_rounded,
-            isLoading: _isReloading,
-            onPressed: _isBusy || _lockedForSave
-                ? null
-                : () => _handleReload(observed, state, renderedTick),
-          ),
+          _reloadButton(observed, state, renderedTick),
         ],
       ),
     );

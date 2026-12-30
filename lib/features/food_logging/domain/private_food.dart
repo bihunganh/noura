@@ -91,4 +91,10 @@ abstract interface class PrivateFoodPort {
   Future<String> save(String owner, PrivateFood value);
 }
 
+/// Only the signed-in owner's active definition is archived.
+/// Previously logged meal snapshots are independent.
+abstract interface class PrivateFoodArchivePort implements PrivateFoodPort {
+  Future<void> archive(String owner, PrivateFood snapshot);
+}
+
 typedef NutritionFoodSelection = ({String id, String label, String grams});

@@ -7,11 +7,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/nutrition_diary_read.dart';
 import 'nutrition_diary_reader.dart';
+import 'saved_meal_writer.dart';
 
 /// One source per controller load. Logical pages share one complete HTTP
 /// response, so concurrent edits cannot mix different remote page versions.
 /// A server row cap or missing exact count fails closed, never a partial total.
-final class SupabaseNutritionDiarySource implements NutritionDiaryPageSource {
+final class SupabaseNutritionDiarySource
+    implements NutritionDiaryPageSource, SavedMealSource {
+  @override
+  SavedMealWriter get mealWriter => SupabaseMealWriter(_client);
   SupabaseNutritionDiarySource(this._client);
 
   static const maxRows =
@@ -315,7 +319,7 @@ final class SupabaseNutritionDiarySource implements NutritionDiaryPageSource {
           _forReview
               ? '$_projection,updated_at'
               : '$_projection,source_kind_snapshot,source_reference_snapshot,'
-                    'source_version_snapshot',
+                    'source_version_snapshot,version',
         )
         .eq('user_id', ownerId)
         .eq('diary_date', date)

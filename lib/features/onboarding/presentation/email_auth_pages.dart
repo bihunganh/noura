@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -45,7 +47,8 @@ class _EmailAuthForm extends ConsumerStatefulWidget {
   ConsumerState<_EmailAuthForm> createState() => _EmailAuthFormState();
 }
 
-class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
+class _EmailAuthFormState extends ConsumerState<_EmailAuthForm>
+    with WidgetsBindingObserver {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -54,6 +57,7 @@ class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
   late final AuthController _authController;
   late final int _operationOwner;
   bool _passwordIsVisible = false;
+  bool _retryAfterLoad = false;
 
   AuthTransientScope get _errorScope =>
       widget.isSignUp ? AuthTransientScope.signUp : AuthTransientScope.signIn;
@@ -61,12 +65,42 @@ class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _authController = ref.read(authControllerProvider.notifier);
     _operationOwner = _authController.openTransientScope(_errorScope);
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _retryAfterLoad = false;
+    if (state != AppLifecycleState.resumed || !_canRefreshSocial) return;
+    if (ref.read(socialAccountsProvider).isLoading) {
+      // A request started offline may fail after we resume. Coalesce resumes.
+      _retryAfterLoad = true;
+    } else {
+      _retrySocial();
+    }
+  }
+
+  bool get _canRefreshSocial {
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return false;
+    final auth = ref.read(authControllerProvider);
+    return !auth.isSubmitting &&
+        !auth.isResending &&
+        ref.read(socialAuthProvider) != null;
+  }
+
+  void _retrySocial() {
+    if (!_canRefreshSocial) return;
+    final accounts = ref.read(socialAccountsProvider);
+    if (!accounts.isLoading && accounts.hasError) {
+      ref.invalidate(socialAccountsProvider);
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _authController.closeTransientScope(_operationOwner),
     );
@@ -81,9 +115,13 @@ class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
   Widget build(BuildContext context) {
     final isSignUp = widget.isSignUp;
     final auth = ref.watch(authControllerProvider);
-    final accounts =
-        ref.watch(socialAccountsProvider).asData?.value ??
-        const <SocialAccount>{};
+    final settings = ref.watch(socialAccountsProvider);
+    ref.listen(socialAccountsProvider, (_, next) {
+      if (!_retryAfterLoad || next.isLoading) return;
+      _retryAfterLoad = false;
+      if (next.hasError) scheduleMicrotask(_retrySocial);
+    });
+    final accounts = settings.asData?.value ?? const <SocialAccount>{};
     final pageError = auth.errorFor(_errorScope, _operationOwner);
     return PopScope<void>(
       canPop: context.canPop(),
@@ -126,6 +164,20 @@ class _EmailAuthFormState extends ConsumerState<_EmailAuthForm> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (settings.hasError && !settings.isLoading) ...[
+                const NouraInlineMessage(
+                  tone: NouraMessageTone.warning,
+                  message:
+                      'Chưa tải được tùy chọn Google và Facebook. Bạn vẫn có thể dùng email.',
+                ),
+                TextButton(
+                  key: const Key('auth-retry-social'),
+                  onPressed: auth.isSubmitting || auth.isResending
+                      ? null
+                      : _retrySocial,
+                  child: const Text('Thử lại', textAlign: TextAlign.center),
+                ),
+              ],
               if (accounts.isNotEmpty) ...[
                 for (final account in accounts) ...[
                   OutlinedButton(

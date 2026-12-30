@@ -87,7 +87,7 @@ void main() {
           'id,user_id,diary_date,meal_kind,meal_number,quantity_grams::text,'
           'food_name_snapshot,calories_snapshot::text,'
           'carbohydrate_snapshot::text,protein_snapshot::text,fat_snapshot::text,'
-          'source_kind_snapshot,source_reference_snapshot,source_version_snapshot',
+          'source_kind_snapshot,source_reference_snapshot,source_version_snapshot,version',
       'user_id': 'eq.$owner',
       'diary_date': 'eq.$day',
       'order': 'id.asc.nullslast',

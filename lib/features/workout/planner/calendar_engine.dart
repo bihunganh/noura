@@ -69,6 +69,26 @@ CalendarJson _exceptions(CalendarJson book) =>
 DateTime? _last(CalendarJson rule) =>
     rule['last'] == null ? null : _date(rule['last']);
 
+/// A moved or completed slot can still be restored. A null override is
+/// deleted and must not keep a one-off template locked forever.
+bool calendarUsesTemplate(CalendarJson calendar, String id) {
+  final edits = _exceptions(calendar);
+  for (final entry in edits.values) {
+    if (entry != null && entry['templateId'] == id) return true;
+  }
+  for (final rule in _rules(calendar)) {
+    if (rule['templateId'] != id) continue;
+    final end = _last(rule);
+    var day = _date(rule['first']);
+    // Even for open-ended rules this takes at most edits.length + 1 checks.
+    while (end == null || !day.isAfter(end)) {
+      if (!edits.containsKey('${rule['id']}@${calendarKey(day)}')) return true;
+      day = shiftDay(day, 7);
+    }
+  }
+  return false;
+}
+
 /// One rule per weekday. Exceptions are keyed by original day, which keeps
 /// moved events unique even across month boundaries.
 List<CalendarSlot> calendarDays(

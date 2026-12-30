@@ -23,7 +23,7 @@ final class DiaryFoodSentence {
     if (raw.trim().isEmpty || raw.length > 500 || raw.contains('[unk]')) {
       throw const FormatException('Hãy nhập lại một câu ngắn, rõ tên món.');
     }
-    final original = raw.toLowerCase().trim().replaceAll(RegExp(r'\s+'), ' ');
+    var original = raw.toLowerCase().trim().replaceAll(RegExp(r'\s+'), ' ');
     // Preserve the pronoun “tôi” and the ingredient “tỏi” before folding.
     // In unaccented text, “toi an” usually means “tôi ăn”, not dinner.
     var text =
@@ -128,6 +128,20 @@ final class DiaryFoodSentence {
     if (text.isEmpty) {
       throw FormatException('${mealName(meal)}, bạn đã ăn món gì?');
     }
+    // Dictation can insert a pause before a standalone cooking method.
+    // Never swallow a following ingredient, quantity or decimal comma.
+    text = text.replaceAll(_preparationPause, ' ');
+    // Keep accents on the display label without editing the input controller.
+    final normalized = foldVietnamese(
+      original,
+    ).replaceFirst(RegExp(r'[.!]$'), '');
+    if (normalized.length ==
+        original.replaceFirst(RegExp(r'[.!]$'), '').length) {
+      for (final pause
+          in _preparationPause.allMatches(normalized).toList().reversed) {
+        original = original.replaceRange(pause.start, pause.end, ' ');
+      }
+    }
     final parts = text.split(
       RegExp(
         r'\s*(?:[;+]|(?<!\d),|,(?!\d)|\b(?:va|voi|(?<!nguyen )kem|cong|roi|cung)\b)\s*',
@@ -179,6 +193,10 @@ final _unsafe = RegExp(
   r'^(?:mai |lieu )|\bkhong$',
 );
 
+final _preparationPause = RegExp(
+  r'(?<=[a-z])\s*,\s*(?=(?:nuong|luoc|hap|chien|nau|rang) chin\s*(?:$|[,;+]|\b(?:va|voi|kem|cong|roi|cung)\b))',
+);
+
 final class DiaryFoodItem {
   const DiaryFoodItem._(this.query, this.label, this.grams, this.portion);
 
@@ -188,6 +206,31 @@ final class DiaryFoodItem {
 
   /// What was said, not an estimate. Never used to construct a FoodAmount.
   final String? portion;
+
+  // Restrict homophone repair to a single spoken item. Keep the precise
+  // preparation, portion and mass. A suggestion never selects a catalog ID.
+  DiaryFoodItem? get speechSuggestion {
+    final suggested = switch (label) {
+      'yến mạch cán dẹp' || 'yen mach can dep' => 'yến mạch cán dẹt',
+      'ức gà bò ra nướng chín' ||
+      'ức gà bỏ ra nướng chín' ||
+      'bức ức gà bò ra nướng chín' ||
+      'bức ức gà bỏ da nướng chín' ||
+      'uc ga bo ra nuong chin' ||
+      'buc uc ga bo ra nuong chin' ||
+      'buc uc ga bo da nuong chin' => 'ức gà bỏ da nướng chín',
+      'khoai lang luộc bò vỏ' => 'khoai lang luộc bỏ vỏ',
+      'cá hổi đại tây dương nuôi sống' => 'cá hồi đại tây dương nuôi sống',
+      _ => null,
+    };
+    if (suggested == null) return null;
+    return DiaryFoodItem._(
+      foldVietnamese(suggested),
+      suggested,
+      grams,
+      portion,
+    );
+  }
 
   /// Editing a single description must not change other dishes, date or meal.
   static DiaryFoodItem description(String raw) {
@@ -324,9 +367,11 @@ final class DiaryFoodItem {
   static final _suffix = RegExp(' $_count *$_unit\$');
 }
 
+const _roastedChickenBreast = 'Ức gà bỏ da, không xương, nướng chín';
+
 /// Only expands typed search terms, never a catalog ID or preparation.
 String? diaryFoodAlias(String query) => switch (foldVietnamese(query)) {
-  'uc ga bo da nuong chin' => 'Ức gà bỏ da, không xương, nướng chín',
+  'uc ga bo da nuong chin' => _roastedChickenBreast,
   'trung luoc' ||
   'trung ga luoc' ||
   'trung luoc chin' => 'Trứng gà nguyên quả, luộc chín',
@@ -354,6 +399,16 @@ String? diaryFoodAlias(String query) => switch (foldVietnamese(query)) {
 String diaryFoodLookup(String query) =>
     diaryFoodAlias(query) ??
     switch (foldVietnamese(query)) {
+      // V18: suggest a candidate only in the draft picker. Keep the transcript.
+      'uc ga bo ra nuong chin' ||
+      'buc uc ga bo ra nuong chin' ||
+      'buc uc ga bo da nuong chin' => _roastedChickenBreast,
+      // Only a proposed search term. Raw and cooked labels remain distinct.
+      'ca hoi dai tay duong nuoi song' => 'Cá hồi Đại Tây Dương nuôi, sống',
+      // Search by the grain name. The user must still choose the product.
+      'com gao trang nau chin' || 'com trang nau chin' => 'Cơm gạo trắng',
+      // Expand only the exact ASR error in the draft picker, never in typed search.
+      'yen mach can dep' => 'Yến mạch cán dẹt',
       'uc ga' => 'Ức gà',
       _ => query,
     };

@@ -30,6 +30,8 @@ class ReviewRoute extends ConsumerStatefulWidget {
 }
 
 class _ReviewRouteState extends ConsumerState<ReviewRoute> {
+  String? _interruptedOwner;
+
   @override
   void initState() {
     super.initState();
@@ -81,7 +83,17 @@ class _ReviewRouteState extends ConsumerState<ReviewRoute> {
           key: ObjectKey(host),
           controller: host.controller,
           onSelect: host.select,
-          controls: _Filters(host: host, state: progress.state),
+          controls: _Filters(
+            host: host,
+            state: progress.state,
+            interrupted: _interruptedOwner == host.session.ownerId,
+            onInterrupted: () {
+              if (mounted) {
+                setState(() => _interruptedOwner = host.session.ownerId);
+              }
+            },
+            dismiss: () => setState(() => _interruptedOwner = null),
+          ),
         );
       },
     );
@@ -116,7 +128,15 @@ ReviewSelection _phaseSelection(
 }
 
 class _Filters extends StatelessWidget {
-  const _Filters({required this.host, required this.state});
+  const _Filters({
+    required this.host,
+    required this.state,
+    required this.interrupted,
+    required this.onInterrupted,
+    required this.dismiss,
+  });
+  final bool interrupted;
+  final VoidCallback onInterrupted, dismiss;
   final ReviewAppHost host;
   final ProgressViewState state;
 
@@ -296,6 +316,24 @@ class _Filters extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (interrupted)
+            Semantics(
+              liveRegion: true,
+              child: Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Chưa lưu được báo cáo vì dữ liệu đã thay đổi. Máy có thể đã tạo tệp trống. Hãy chọn lại kỳ và lưu lại.',
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Đóng thông báo',
+                    onPressed: dismiss,
+                    icon: const Icon(Icons.close),
+                  ),
+                ],
+              ),
+            ),
           if (selected == null) ...[
             Container(
               padding: const EdgeInsets.all(20),
@@ -351,7 +389,12 @@ class _Filters extends StatelessWidget {
             Semantics(liveRegion: true, child: Text(message)),
           if (selected != null) ...[
             if (host.controller.currentRequest case final req?)
-              ReviewExport(key: ObjectKey(req), host: host, request: req),
+              ReviewExport(
+                key: ObjectKey(req),
+                host: host,
+                request: req,
+                onInterrupted: onInterrupted,
+              ),
             if (const bool.fromEnvironment('NOURA_M5_RECORDS'))
               if (host.controller.currentRequest case final req?)
                 ReviewRecords(key: ValueKey(req), host: host, request: req),

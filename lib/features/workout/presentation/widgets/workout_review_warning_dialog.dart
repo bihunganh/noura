@@ -20,6 +20,7 @@ class WorkoutReviewWarningDialog extends StatelessWidget {
     required this.onConfirm,
     this.busy = false,
     this.draft,
+    this.historyNote,
     super.key,
   });
 
@@ -27,6 +28,7 @@ class WorkoutReviewWarningDialog extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback onConfirm;
   final bool busy;
+  final String? historyNote;
   final WorkoutSessionDraft? draft;
 
   static const editButtonKey = Key('workout-warning-edit-button');
@@ -137,6 +139,13 @@ class WorkoutReviewWarningDialog extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (historyNote != null) ...[
+                          NouraInlineMessage(
+                            message: historyNote!,
+                            tone: NouraMessageTone.warning,
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                        ],
                         if (warnings.isEmpty)
                           const NouraInlineMessage(
                             message: 'Không có cảnh báo nào cần rà soát.',

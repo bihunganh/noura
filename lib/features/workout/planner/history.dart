@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../progress_review/presentation/review_records.dart';
 import '../../assistant/application/review_assistant.dart' show foldVietnamese;
 import '../application/workout_guide_data.dart';
 import '../application/workout_history_controller.dart';
@@ -141,7 +142,7 @@ class _TrainingHistoryState extends State<TrainingHistory> {
     super.dispose();
   }
 
-  Future<void> _fetch({DateTimeRange? custom}) async {
+  Future<void> _fetch({DateTimeRange? custom, bool keepDay = false}) async {
     final n = ++generation;
     if (mode == 0) {
       start = calendarMonday(anchor);
@@ -162,7 +163,9 @@ class _TrainingHistoryState extends State<TrainingHistory> {
     bool current() => mounted && n == generation && widget.book.active;
     setState(() {
       loading = true;
-      day = n == 1
+      day = keepDay
+          ? day
+          : n == 1
           ? widget.initialPeriod?.day ??
                 (widget.initialDate == null
                     ? null
@@ -178,7 +181,7 @@ class _TrainingHistoryState extends State<TrainingHistory> {
       if (!current()) return;
       setState(() {
         sessions = result;
-        if (widget.initialPeriod != null &&
+        if ((keepDay || widget.initialPeriod != null) &&
             day != null &&
             !result.any((s) => s.date.value == day)) {
           day = null;
@@ -267,17 +270,22 @@ class _TrainingHistoryState extends State<TrainingHistory> {
         .expand((e) => e.sets)
         .where((v) => v.performed)
         .length;
+    void edit() {
+      if (!mounted || !widget.book.active || widget.book.ownerId != s.ownerId) {
+        return;
+      }
+      widget.rememberPeriod?.call((
+        mode: mode,
+        anchor: anchor,
+        custom: mode == 3 ? DateTimeRange(start: start, end: end) : null,
+        day: day,
+      ));
+      widget.onOpen(s.id);
+    }
+
     return Card(
       child: ListTile(
-        onTap: () {
-          widget.rememberPeriod?.call((
-            mode: mode,
-            anchor: anchor,
-            custom: mode == 3 ? DateTimeRange(start: start, end: end) : null,
-            day: day,
-          ));
-          widget.onOpen(s.id);
-        },
+        onTap: edit,
         title: Text(trainingTitle(s)),
         subtitle: Text(
           [
@@ -290,6 +298,46 @@ class _TrainingHistoryState extends State<TrainingHistory> {
           tooltip: 'Tùy chọn buổi tập',
           onSelected: (value) async {
             if (!widget.book.active) return;
+            if (value == 'edit') {
+              edit();
+              return;
+            }
+            if (value == 'remove') {
+              final book = widget.book;
+              bool active() =>
+                  mounted &&
+                  identical(book, widget.book) &&
+                  book.active &&
+                  book.ownerId == s.ownerId;
+              if (!active() || s.status != WorkoutStatus.completed) return;
+              if (!book.stale && calendarLinks(book.calendar).contains(s.id)) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text(linkedWorkoutMessage)),
+                );
+                return;
+              }
+              final removed = await showDialog<bool>(
+                barrierDismissible: false,
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  scrollable: true,
+                  title: const Text('Xóa buổi tập?'),
+                  content: SizedBox(
+                    width: 340,
+                    child: ReviewRecords.workout(workout: s, isActive: active),
+                  ),
+                ),
+              );
+              if (active() && removed == true) {
+                await _fetch(
+                  keepDay: true,
+                  custom: mode == 3
+                      ? DateTimeRange(start: start, end: end)
+                      : null,
+                );
+              }
+              return;
+            }
             if (value == 'copy') {
               widget.onRepeat(s);
               return;
@@ -305,9 +353,14 @@ class _TrainingHistoryState extends State<TrainingHistory> {
               );
             }
           },
-          itemBuilder: (_) => const [
-            PopupMenuItem(value: 'copy', child: Text('Tập lại')),
-            PopupMenuItem(value: 'save', child: Text('Lưu thành mẫu')),
+          itemBuilder: (_) => [
+            const PopupMenuItem(value: 'edit', child: Text('Sửa buổi tập')),
+            const PopupMenuItem(value: 'copy', child: Text('Tập lại')),
+            const PopupMenuItem(value: 'save', child: Text('Lưu thành mẫu')),
+            if (const bool.fromEnvironment('NOURA_M5_RECORDS') &&
+                s.status == WorkoutStatus.completed &&
+                widget.book.ownerId == s.ownerId)
+              const PopupMenuItem(value: 'remove', child: Text('Xóa buổi tập')),
           ],
         ),
       ),

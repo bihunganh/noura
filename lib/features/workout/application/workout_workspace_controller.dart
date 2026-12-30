@@ -459,12 +459,14 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
 
   /// Interpret "today" against the same owner calendar as manual date edits.
   /// A missing or expired calendar cannot safely resolve relative dates.
-  bool get draftIsToday {
+  bool get draftIsToday => draftMatchesDay();
+  bool draftMatchesDay({bool yesterday = false}) {
     final draft = _editor.state.draft;
     if (!_canEdit || draft == null) return false;
     try {
-      return draft.date.value ==
-          _editor.todayForTimezone(draft.timezoneIana).value;
+      final today = _editor.todayForTimezone(draft.timezoneIana);
+      return today.calendar.difference(draft.date.calendar).inDays ==
+          (yesterday ? 1 : 0);
     } catch (_) {
       return false;
     }
@@ -472,7 +474,8 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
 
   /// Resolve an expired date hint for natural input without rebinding the
   /// workspace, changing the selected date or requesting a save preview.
-  Future<bool> ensureDraftToday() async {
+  Future<bool> ensureDraftToday() => ensureDraftDay();
+  Future<bool> ensureDraftDay({bool yesterday = false}) async {
     final draft = _editor.state.draft;
     if (!_canEdit || draft == null) return false;
     final epoch = _epoch, identity = _identity!;
@@ -482,13 +485,15 @@ final class WorkoutWorkspaceController extends ChangeNotifier {
         identical(draft, _editor.state.draft);
     try {
       final today = _editor.todayForTimezone(draft.timezoneIana);
-      return current() && draft.date.value == today.value;
+      return current() &&
+          today.calendar.difference(draft.date.calendar).inDays ==
+              (yesterday ? 1 : 0);
     } catch (_) {
       final refresh = refreshCalendar;
       if (refresh == null || !current()) return false;
       try {
         await refresh(identity, draft.timezoneIana);
-        return current() && draftIsToday && current();
+        return current() && draftMatchesDay(yesterday: yesterday) && current();
       } catch (_) {
         return false;
       }

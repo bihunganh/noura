@@ -347,6 +347,9 @@ void main() {
         }
         if (branch == 'edit') {
           await press(tester, 'Sửa yêu cầu');
+          final editor = tester.widget<TextField>(find.byType(TextField).last);
+          expect(editor.enableSuggestions, isTrue);
+          expect(editor.hintLocales, contains(const Locale('vi', 'VN')));
           expect(controller.state.preview, isNull);
           await tester.enterText(
             find.byType(TextField).last,

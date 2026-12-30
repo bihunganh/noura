@@ -9,7 +9,6 @@ import 'package:http/testing.dart';
 import 'package:noura/features/auth/application/auth_controller.dart';
 import 'package:noura/features/nutrition_diary/application/nutrition_diary_controller.dart';
 import 'package:noura/features/nutrition_diary/domain/nutrition_food.dart';
-import 'package:noura/features/progress/application/progress_submission_providers.dart';
 import 'package:noura/features/progress_review/presentation/review_records.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -113,7 +112,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           supabaseClientProvider.overrideWithValue(client),
-          assistantWeightOwnerProvider.overrideWithValue(fixture.owner),
+          removalOwnerProvider.overrideWithValue(fixture.owner),
           removalJournalProvider.overrideWithValue(() async => journal),
           nutritionDiaryControllerProvider.overrideWith(() => diary),
         ],

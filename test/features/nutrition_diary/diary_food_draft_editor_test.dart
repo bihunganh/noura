@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noura/core/theme/noura_theme.dart';
 import 'package:noura/features/assistant/domain/assistant_action.dart';
+import 'package:noura/features/assistant/presentation/natural_input.dart';
 import 'package:noura/features/nutrition_diary/presentation/diary_food_draft_editor.dart';
 
 import '../../helpers/m6_capture.dart';
@@ -74,6 +75,93 @@ void main() {
     await tester.tap(key(name));
     await tester.pumpAndSettle();
   }
+
+  for (final (heard, title, query) in [
+    ('yến mạch cán dẹp', 'Yến mạch cán dẹt', 'yen mach can det'),
+    (
+      'ức gà bò ra nướng chín',
+      'Ức gà bỏ da nướng chín',
+      'uc ga bo da nuong chin',
+    ),
+    ('khoai lang luộc bò vỏ', 'Khoai lang luộc bỏ vỏ', 'khoai lang luoc bo vo'),
+    (
+      'cá hổi đại tây dương nuôi sống',
+      'Cá hồi đại tây dương nuôi sống',
+      'ca hoi dai tay duong nuoi song',
+    ),
+  ]) {
+    testWidgets('Speech preview keeps original and asks for choice: $heard', (
+      tester,
+    ) async {
+      final raw = 'Hôm qua bữa tối thêm 120g $heard.';
+      text.text = raw;
+      await pump(tester);
+      tester.widget<NaturalInput>(find.byType(NaturalInput)).onSpeechPreview!(
+        raw,
+      );
+      await tester.pumpAndSettle();
+      expect(text.text, raw);
+      expect(find.text(title), findsOneWidget);
+      expect(find.textContaining('Tên món gợi ý'), findsOneWidget);
+      expect(searches, isEmpty);
+      await tap(tester, 'use');
+      final result = searches.single.single;
+      expect(result.query, query);
+      expect(result.day, '2026-12-14');
+      expect(diaryDraftGrams(result), '120');
+    });
+  }
+
+  testWidgets('Spoken grams survive retyping a name, not a new count', (
+    tester,
+  ) async {
+    text.text = 'Trưa nay thêm 200g ức gà bò ra nướng chín.';
+    await pump(tester);
+    tester.widget<NaturalInput>(find.byType(NaturalInput)).onSpeechPreview!(
+      text.text,
+    );
+    await tester.pumpAndSettle();
+    await tap(tester, 'edit-0');
+    for (final label in ['', 'ức gà nướng']) {
+      await tester.enterText(key('name-0'), label);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('200 g'), findsWidgets);
+    expect(find.textContaining('Tên món gợi ý'), findsNothing);
+    await tester.enterText(key('name-0'), '2 quả trứng');
+    await tester.pumpAndSettle();
+    expect(key('use'), findsNothing);
+    expect(searches, isEmpty);
+  });
+
+  testWidgets(
+    'No speech correction to typed text, extra ingredients or multiple dishes',
+    (tester) async {
+      for (final raw in [
+        'Sáng nay ăn 50g yến mạch cán dẹp có đường',
+        'Sáng nay ăn 50g yến mạch cán dẹp và 100g cơm',
+        'Trưa nay ăn 200g ức gà có da nướng chín',
+        'Trưa nay ăn 200g ức gà bò ra nướng chín sốt cay',
+        'Trưa nay chưa ăn 200g ức gà bò ra nướng chín',
+      ]) {
+        text.text = raw;
+        await pump(tester);
+        tester.widget<NaturalInput>(find.byType(NaturalInput)).onSpeechPreview!(
+          text.text,
+        );
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Tên món gợi ý'), findsNothing);
+      }
+      text.text = 'Sáng nay ăn 50g yến mạch cán dẹp';
+      await pump(tester);
+      tester
+          .widget<NaturalInput>(find.byType(NaturalInput))
+          .onInterpret(text.text);
+      await tester.pumpAndSettle();
+      expect(find.text('Yến mạch cán dẹp'), findsOneWidget);
+      expect(searches, isEmpty);
+    },
+  );
 
   Future<void> parse(WidgetTester tester, String raw) async {
     await tester.enterText(key('sentence'), raw);

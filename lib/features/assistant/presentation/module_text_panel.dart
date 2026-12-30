@@ -94,7 +94,8 @@ class _ModuleTextPanelState extends State<ModuleTextPanel> {
         Text('Ví dụ “$example”'),
         TextField(
           controller: field,
-          enableSuggestions: false,
+          hintLocales: const [Locale('vi', 'VN')],
+          enableIMEPersonalizedLearning: false,
           autocorrect: false,
           maxLength: 160,
           enabled: entries == null || selected != null,

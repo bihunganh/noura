@@ -205,10 +205,10 @@ android {
         buildConfigField("boolean", "M6_PRIVATE_PHOTOS", m6Photos.toString())
         buildConfigField("boolean", "M6_PROFILE_DEV", m6Profile.toString())
         if (m6Profile) ndk.abiFilters.add("arm64-v8a")
-        versionCode = if (recordsDev) 8074 else if (m5Wait) 7015 else if (foodVosk) (if (voiceCheck) 7104 else 7010) else if (voiceCheck) 7101 else if (foodPilotEntry) 7009 else if (assistantDevelopment) 7006 else if (reviewDevelopment) 6003 else if (progressCandidate) 5002 else if (progressDevelopment) 5001 else if (workoutDevelopment) 4007 else flutter.versionCode
+        versionCode = if (recordsDev) 8086 else if (m5Wait) 7015 else if (foodVosk) (if (voiceCheck) 7104 else 7010) else if (voiceCheck) 7101 else if (foodPilotEntry) 7009 else if (assistantDevelopment) 7006 else if (reviewDevelopment) 6003 else if (progressCandidate) 5002 else if (progressDevelopment) 5001 else if (workoutDevelopment) 4007 else flutter.versionCode
         manifestPlaceholders["nouraIcon"] = if (recordsDev) "@mipmap/ic_noura" else "@mipmap/ic_launcher"
         manifestPlaceholders["nouraLabel"] = if (voiceCheck && foodVosk) "NOURA R0 7104" else if (voiceCheck) "NOURA Mic Check" else if (recordsDev) "NOURA" else if (assistantDevelopment) "NOURA M5 DEV" else if (reviewDevelopment) "NOURA M34 DEV" else "noura"
-        versionName = if(recordsDev) "1.0.0-m6.74" else flutter.versionName
+        versionName = if(recordsDev) "1.0.0-m6.86" else flutter.versionName
     }
 
     buildTypes {

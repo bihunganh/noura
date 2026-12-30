@@ -15,7 +15,7 @@ import uuid
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-VALIDATION = Path.home() / "AppData/Local/NouraAI/validation"
+VALIDATION = Path("C:/Users/naru miner/AppData/Local/NouraAI/validation")
 PORTABLE = VALIDATION / "20261203-m2-postgres-runtime"
 ZIP = PORTABLE / "postgresql-17.12-2-windows-x64-binaries.zip"
 M3 = ROOT / "supabase/proposals/progress_api_v01.sql"

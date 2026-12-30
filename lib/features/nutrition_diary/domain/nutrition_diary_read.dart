@@ -30,6 +30,7 @@ final class NutritionDiarySnapshot {
   const NutritionDiarySnapshot._({
     required this.id,
     required this.ownerId,
+    required this.version,
     required this.date,
     required this.meal,
     required this.grams,
@@ -69,6 +70,7 @@ final class NutritionDiarySnapshot {
       sourceVersion: isFdc ? version : null,
       id: _readText(row, 'id', 36),
       ownerId: _readText(row, 'user_id', 36),
+      version: row['version'] is int ? row['version'] as int : null,
       date: date,
       meal: meal,
       grams: FoodAmount.grams(_readDecimal(row, 'quantity_grams', 4)),
@@ -84,6 +86,7 @@ final class NutritionDiarySnapshot {
 
   final String id;
   final String ownerId;
+  final int? version;
   final String date;
   final NutritionDiaryMeal meal;
   final FoodAmount grams;

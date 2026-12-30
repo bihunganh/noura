@@ -10,13 +10,51 @@ import '../../nutrition_diary/application/nutrition_diary_controller.dart';
 import '../../nutrition_diary/domain/nutrition_food.dart';
 import '../../nutrition_diary/application/meal_labels.dart';
 import '../../nutrition_diary/domain/meal_names.dart';
-import '../../progress/application/progress_submission_providers.dart';
 import '../../workout/application/workout_host_providers.dart';
 import '../../workout/domain/workout.dart';
+import '../../workout/planner/binding.dart' show planBookProvider;
+import '../../workout/planner/book.dart' show PlanBook;
+import '../../workout/planner/calendar_engine.dart' show calendarLinks;
 import '../application/review_app_host.dart';
 import '../domain/progress_review.dart';
 import 'review_display.dart';
 import 'review_pages.dart';
+
+/// Removing a record is separate from assistant writes. Closed unless the
+/// host explicitly supplies a verified owner for this client and session.
+final removalOwnerProvider = Provider<String?>((ref) => null);
+
+const linkedWorkoutMessage =
+    'Vào Lịch tập và chọn “Gỡ liên kết lịch sử” trước khi xóa buổi này.';
+
+/// Both entry points refresh the signed-in owner's calendar before preview
+/// and again before confirmation. The removal RPC is a separate transaction.
+Future<String?> workoutCalendarRemovalProblem(
+  PlanBook? book,
+  String owner,
+  String sessionId,
+) async {
+  const unavailable =
+      'Chưa kiểm tra được liên kết. Hãy tải lại Lịch tập trước khi xóa.';
+  if (book == null ||
+      book.ownerId != owner ||
+      !book.active ||
+      !book.ready ||
+      book.failed) {
+    return unavailable;
+  }
+  try {
+    await book.refresh();
+    if (!book.active || !book.ready || book.failed || book.stale) {
+      return unavailable;
+    }
+    return calendarLinks(book.calendar).contains(sessionId)
+        ? linkedWorkoutMessage
+        : null;
+  } catch (_) {
+    return unavailable;
+  }
+}
 
 /// No labels, credentials or confirmation capability on disk.
 class RemovalJournal {
@@ -144,9 +182,22 @@ final removalJournalProvider = Provider<Future<RemovalJournal> Function()>(
 );
 
 class ReviewRecords extends ConsumerStatefulWidget {
-  const ReviewRecords({super.key, required this.host, required this.request});
-  final ReviewAppHost host;
-  final ReviewRequest request;
+  const ReviewRecords({
+    super.key,
+    required ReviewAppHost this.host,
+    required ReviewRequest this.request,
+  }) : workout = null,
+       isActive = null;
+  const ReviewRecords.workout({
+    super.key,
+    required WorkoutSession this.workout,
+    required bool Function() this.isActive,
+  }) : host = null,
+       request = null;
+  final WorkoutSession? workout;
+  final bool Function()? isActive;
+  final ReviewAppHost? host;
+  final ReviewRequest? request;
   @override
   ConsumerState<ReviewRecords> createState() => _RecordsState();
 }
@@ -159,11 +210,37 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
   String? proof;
   String? heading;
   DateTime? expires;
-  bool get current =>
-      mounted &&
-      widget.host.current &&
-      identical(widget.request, widget.host.controller.currentRequest);
-  String get owner => widget.host.session.ownerId;
+  bool get current {
+    if (!mounted) return false;
+    final target = widget.workout;
+    if (target != null) {
+      return target.status == WorkoutStatus.completed && widget.isActive!();
+    }
+    final host = widget.host!;
+    return host.current &&
+        identical(widget.request, host.controller.currentRequest);
+  }
+
+  String get owner => widget.workout?.ownerId ?? widget.host!.session.ownerId;
+
+  @override
+  void initState() {
+    super.initState();
+    final target = widget.workout;
+    if (target == null) return;
+    expanded = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (current) unawaited(choose(_workoutItem(target)));
+    });
+  }
+
+  RemovalItem _workoutItem(WorkoutSession w) => RemovalItem(
+    'workout',
+    w.id,
+    w.date.value,
+    w.exercises.map((e) => e.displayName).join(', '),
+    sets: w.exercises.fold<int>(0, (n, e) => n + e.sets.length),
+  );
   void clearPreview() {
     preview = null;
     selected = null;
@@ -180,7 +257,7 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
     )
     task,
   ) async {
-    if (busy || !current || ref.read(assistantWeightOwnerProvider) != owner) {
+    if (busy || !current || ref.read(removalOwnerProvider) != owner) {
       return;
     }
     final container = ProviderScope.containerOf(context, listen: false);
@@ -193,7 +270,7 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
     bool sameSession() =>
         identical(client.auth.currentSession, session) &&
         identical(container.read(supabaseClientProvider), client) &&
-        container.read(assistantWeightOwnerProvider) == account;
+        container.read(removalOwnerProvider) == account;
     bool valid() => current && sameSession();
     setState(() {
       busy = true;
@@ -243,7 +320,7 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
         clearPreview();
         message = pending != null
             ? 'Chưa rõ kết quả xóa. Hãy kiểm tra trạng thái, đừng gửi lại.'
-            : 'Chưa thể kiểm tra. Tải lại Tổng kết rồi thử lại.';
+            : 'Chưa thể kiểm tra. Hãy tải lại dữ liệu rồi thử lại.';
       }
     } finally {
       if (current) {
@@ -257,7 +334,7 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
   Future<void> choose(RemovalItem item) => work((store, _, send) async {
     if (pending != null) return;
     final r = RemovalRef(item.kind, item.id, nutritionUuid(), 0);
-    if (!await available(item.kind)) return;
+    if (!await available(r)) return;
     final data = await send('preview', r, null);
     if (data['status'] == 'limited') {
       message = 'Chờ 60 giây trước khi xem lại.';
@@ -273,13 +350,23 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
     preview = RemovalRef(item.kind, item.id, r.key, data['version'] as int);
     selected = item;
   });
-  Future<bool> available(String kind) async {
-    if (kind == 'food') {
+  Future<bool> available(RemovalRef target) async {
+    if (target.kind == 'food') {
       if (await ref.read(nutritionPendingStoreProvider).load(owner) != null) {
         message = 'Hãy kiểm tra yêu cầu đang chờ trong Nhật ký trước khi xóa.';
         return false;
       }
     } else {
+      final problem = await workoutCalendarRemovalProblem(
+        ref.read(planBookProvider),
+        owner,
+        target.id,
+      );
+      if (!current) return false;
+      if (problem != null) {
+        message = problem;
+        return false;
+      }
       final queued = await ref.read(workoutCommandStoreProvider).load(owner);
       if (!current) return false;
       final active = ref.exists(workoutHostControllerProvider);
@@ -303,6 +390,12 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
     if (r == null || pending != null) return;
     await send('cancel', r, token);
     message = 'Đã hủy. Không gửi yêu cầu xóa.';
+    if (mounted &&
+        current &&
+        widget.workout != null &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      Navigator.pop(context, false);
+    }
   });
   Future<void> finish(bool lookup) => work((store, scope, send) async {
     final r = lookup ? pending : preview;
@@ -317,7 +410,7 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
         message = 'Bản xem trước hết hiệu lực.';
         return;
       }
-      if (!await available(r.kind)) return;
+      if (!await available(r)) return;
       clearPreview();
       await store.keep(scope.owner, r);
       pending = r;
@@ -357,65 +450,74 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
     if (ModalRoute.of(context)?.isCurrent == true) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(note)));
     }
-    if (removed) await widget.host.select(widget.request.selection);
+    if (widget.workout != null) {
+      if (ModalRoute.of(context)?.isCurrent == true) {
+        Navigator.pop(context, removed);
+      }
+    } else if (removed) {
+      await widget.host!.select(widget.request!.selection);
+    }
   });
   @override
   Widget build(BuildContext context) {
-    if (!current || ref.watch(assistantWeightOwnerProvider) != owner) {
+    final permitted = ref.watch(removalOwnerProvider);
+    if (!current || permitted != owner) {
+      if (widget.workout != null) {
+        return TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Phiên đã thay đổi. Đóng'),
+        );
+      }
+
       return const SizedBox.shrink();
     }
     final options = <RemovalItem>[];
-    try {
-      final rows = widget.host.controller.exportRows(widget.request);
-      final labels =
-          ref.watch(mealLabelsProvider(rows.meals)).asData?.value ??
-          const <String>{};
-      for (final f in rows.meals) {
-        if (f.ownerId != owner) return const SizedBox.shrink();
-        options.add(
-          RemovalItem(
-            'food',
-            f.id,
-            f.date,
-            f.foodName,
-            grams: double.parse(f.grams.decimal),
-            meal: f.slot,
-            mealTitle: f.title(labels),
-          ),
-        );
-      }
-      for (final w in rows.sessions) {
-        if (w.ownerId != owner) return const SizedBox.shrink();
-        if (w.status == WorkoutStatus.completed) {
+    if (widget.workout == null) {
+      try {
+        final rows = widget.host!.controller.exportRows(widget.request!);
+        final labels =
+            ref.watch(mealLabelsProvider(rows.meals)).asData?.value ??
+            const <String>{};
+        for (final f in rows.meals) {
+          if (f.ownerId != owner) return const SizedBox.shrink();
           options.add(
             RemovalItem(
-              'workout',
-              w.id,
-              w.date.value,
-              w.exercises.map((e) => e.displayName).join(', '),
-              sets: w.exercises.fold<int>(0, (n, e) => n + e.sets.length),
+              'food',
+              f.id,
+              f.date,
+              f.foodName,
+              grams: double.parse(f.grams.decimal),
+              meal: f.slot,
+              mealTitle: f.title(labels),
             ),
           );
         }
+        for (final w in rows.sessions) {
+          if (w.ownerId != owner) return const SizedBox.shrink();
+          if (w.status == WorkoutStatus.completed) {
+            options.add(_workoutItem(w));
+          }
+        }
+      } catch (_) {
+        return const SizedBox.shrink();
       }
-    } catch (_) {
-      return const SizedBox.shrink();
     }
-    return Column(
+    final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextButton.icon(
-          icon: Icon(expanded ? Icons.expand_less : Icons.manage_search),
-          label: Text(expanded ? 'Đóng quản lý' : 'Quản lý bản ghi'),
-          onPressed: busy || preview != null
-              ? null
-              : () {
-                  setState(() {
-                    expanded = !expanded;
-                  });
-                  if (expanded) unawaited(work((_, _, _) async {}));
-                },
-        ),
+        if (widget.workout == null)
+          TextButton.icon(
+            icon: Icon(expanded ? Icons.expand_less : Icons.manage_search),
+            label: Text(expanded ? 'Đóng quản lý' : 'Quản lý bản ghi'),
+            onPressed: busy || preview != null
+                ? null
+                : () {
+                    setState(() {
+                      expanded = !expanded;
+                    });
+                    if (expanded) unawaited(work((_, _, _) async {}));
+                  },
+          ),
         if (expanded) ...[
           if (busy) const LinearProgressIndicator(),
           if (message != null) Text(message!),
@@ -447,7 +549,7 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
               onPressed: busy ? null : () => finish(false),
               child: const Text('Xác nhận xóa'),
             ),
-          ] else ...[
+          ] else if (widget.workout == null) ...[
             if (options.isEmpty)
               const Text('Chưa có món hoặc buổi tập đã hoàn tất.'),
             ReviewPages(
@@ -466,7 +568,14 @@ class _RecordsState extends ConsumerState<ReviewRecords> {
             ),
           ],
         ],
+        if (widget.workout != null && preview == null)
+          TextButton(
+            onPressed: busy ? null : () => Navigator.pop(context, false),
+            child: const Text('Đóng'),
+          ),
       ],
     );
+    if (widget.workout == null) return content;
+    return PopScope(canPop: !busy, child: content);
   }
 }

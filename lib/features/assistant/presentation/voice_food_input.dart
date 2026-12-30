@@ -172,7 +172,8 @@ class _VoiceFoodInputState extends State<VoiceFoodInput>
           enabled: !listening,
           maxLength: 500,
           maxLines: 2,
-          enableSuggestions: false,
+          hintLocales: const [Locale('vi', 'VN')],
+          enableIMEPersonalizedLearning: false,
           autocorrect: false,
           onChanged: (_) => setState(() {
             draft = null;

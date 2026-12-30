@@ -64,6 +64,24 @@ void main() {
     );
   }
 
+  if (const bool.fromEnvironment('NOURA_LOCAL_TIMING')) {
+    for (var run = 0; run <= 30; run++) {
+      testWidgets('NF04 review $run', (tester) async {
+        final c = ReviewController(mock(0));
+        addTearDown(c.dispose);
+        await show(tester, c, {'Chọn': mock(0).selection});
+        final watch = Stopwatch()..start();
+        await tester.tap(find.text('Chọn'));
+        await tester.pumpAndSettle();
+        watch.stop();
+        expect(
+          find.text('Trung bình trên 2 ngày có log: 1500.00 kcal'),
+          findsOneWidget,
+        );
+        debugPrint('NF04,review,$run,${watch.elapsedMicroseconds}');
+      });
+    }
+  }
   for (var i = 0; i < 6; i++) {
     testWidgets('R0${i + 1}: mock labels, denominator, missing states', (
       tester,

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +22,7 @@ class NaturalInput extends ConsumerStatefulWidget {
     required this.onInterpret,
     this.showAction = true,
     this.previewSpeech = false,
+    this.onSpeechPreview,
     this.workoutNames = const [],
   });
   final TextEditingController controller;
@@ -31,6 +33,7 @@ class NaturalInput extends ConsumerStatefulWidget {
   final ValueChanged<String> onInterpret;
   final bool showAction;
   final bool previewSpeech;
+  final ValueChanged<String>? onSpeechPreview;
 
   @override
   ConsumerState<NaturalInput> createState() => _NaturalInputState();
@@ -138,7 +141,11 @@ class _NaturalInputState extends ConsumerState<NaturalInput>
     bool Function() current,
   ) async {
     Uint8List? wave;
+    Timer? slow;
     String hint;
+    final clock = Stopwatch()..start();
+    var stage = DraftStage.wav;
+    var outcome = DraftResult.failed;
     try {
       final received = await channel
           .invokeMethod<Uint8List>('captureDraftWav')
@@ -146,32 +153,57 @@ class _NaturalInputState extends ConsumerState<NaturalInput>
       if (!current() || received == null || received.length > 640044) {
         throw VoiceIssue.unclear;
       }
-      // Android may return an unmodifiable channel view. Only wipe memory we own.
-      wave = Uint8List.fromList(received);
+      draftTiming(stage, clock, DraftResult.ok);
+      wave = prepareDraftWave(received);
       _wave = wave;
+      if (const bool.fromEnvironment('NOURA_M6_PROFILE_DEV')) {
+        debugPrintSynchronously(
+          'NOURA86 pcmBytes=${received.length - 44} sentPcmBytes=${wave.length - 44}',
+        );
+      }
+      stage = DraftStage.wait;
+      clock.reset();
       setState(() {
         finishing = true;
         note = 'Đang nhận dạng…';
       });
       final upload = _upload = Completer<void>();
-      final result = await transcribe(
-        wave,
-        workout: widget.workout,
-        abort: upload.future,
-      ).timeout(const Duration(seconds: 18));
+      slow = Timer(const Duration(seconds: 6), () {
+        if (current() && identical(_upload, upload)) {
+          setState(
+            () => note = 'Vẫn đang chờ dịch vụ. Bạn có thể hủy để nhập tay.',
+          );
+        }
+      });
+      // A cancelled transport may never resolve. Release the timer immediately
+      // and ignore its eventual result, even if another turn is already open.
+      final result = await Future.any<VoiceTranscript?>([
+        transcribe(wave, workout: widget.workout, abort: upload.future),
+        upload.future.then<VoiceTranscript?>((_) => null),
+      ]).timeout(const Duration(seconds: 18));
+      if (result == null || !current()) return (text: null, hint: '');
+      outcome = DraftResult.ok;
       return (text: result.transcript, hint: '');
     } on PlatformException catch (e) {
       hint = e.code == 'unsupported'
           ? 'Không mở được micro.'
           : FoodSpeechCapture.errorHint(e.code, freeSpeech: true);
     } on VoiceIssue catch (issue) {
+      outcome = DraftResult.rejected;
       hint = issue.hint;
     } on TimeoutException {
-      if (current()) unawaited(FoodSpeechCapture.cancel());
-      hint = VoiceIssue.timeout.hint;
+      outcome = DraftResult.localTimeout;
+      if (stage == DraftStage.wav && current()) {
+        unawaited(FoodSpeechCapture.cancel());
+      }
+      hint = stage == DraftStage.wav
+          ? 'Micro chưa trả bản ghi. Hãy thử lại hoặc nhập tay.'
+          : VoiceIssue.timeout.hint;
     } catch (_) {
       hint = VoiceIssue.unavailable.hint;
     } finally {
+      slow?.cancel();
+      draftTiming(stage, clock, current() ? outcome : DraftResult.cancelled);
       if (wave != null && identical(wave, _wave)) _clearAudio();
     }
     return (text: null, hint: hint);
@@ -239,7 +271,7 @@ class _NaturalInputState extends ConsumerState<NaturalInput>
         selection: TextSelection.collapsed(offset: text.length),
       );
       widget.onChanged();
-      if (mounted && widget.previewSpeech) _interpret();
+      if (mounted && widget.previewSpeech) _interpret(fromSpeech: true);
     }
   }
 
@@ -257,27 +289,64 @@ class _NaturalInputState extends ConsumerState<NaturalInput>
     }
   }
 
-  void _interpret() {
+  // The speaker must confirm a possible time-of-day error. Never silently
+  // reinterpret a negation as a logged meal or replace the original audio text.
+  static final _lunch = RegExp(
+    r'^chưa nay(?=\s+(?:thêm|ăn)\s+\d)',
+    caseSensitive: false,
+  );
+
+  void _acceptLunch(String source) {
+    if (recording || !widget.enabled || widget.controller.text != source) {
+      return;
+    }
+    final updated = source.replaceFirst(_lunch, 'Trưa nay');
+    widget.controller.value = TextEditingValue(
+      text: updated,
+      selection: TextSelection.collapsed(offset: updated.length),
+    );
+    setState(() {
+      clarification = null;
+      note = null;
+    });
+    widget.onChanged();
+  }
+
+  void _interpret({bool fromSpeech = false}) {
     if (recording || !widget.enabled) return;
     FocusScope.of(context).unfocus();
     final text = widget.controller.text.trim();
-    final reason = draftClarification(
-      text,
-      workout: widget.workout,
-      workoutNames: widget.workoutNames,
+    final clock = Stopwatch()..start();
+    final reason = !widget.workout && _lunch.hasMatch(text)
+        ? "Hãy kiểm tra lại bữa ăn trước khi xem nháp."
+        : draftClarification(
+            text,
+            workout: widget.workout,
+            workoutNames: widget.workoutNames,
+          );
+    draftTiming(
+      DraftStage.intent,
+      clock,
+      reason == null ? DraftResult.ok : DraftResult.rejected,
     );
     setState(() {
       note = null;
       clarification = reason;
     });
-    if (reason == null) widget.onInterpret(text);
+    if (reason == null) {
+      final deliver = fromSpeech
+          ? widget.onSpeechPreview ?? widget.onInterpret
+          : widget.onInterpret;
+      deliver(text);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final prefix = widget.workout ? 'workout' : 'nutrition';
-    final empty = widget.controller.text.trim().isEmpty;
+    final currentText = widget.controller.text;
+    final empty = currentText.trim().isEmpty;
     final mic =
         _speech &&
         ref.watch(draftSpeechSessionProvider) != null &&
@@ -300,7 +369,8 @@ class _NaturalInputState extends ConsumerState<NaturalInput>
           minLines: 3,
           maxLines: 6,
           maxLength: 500,
-          enableSuggestions: false,
+          hintLocales: const [Locale('vi', 'VN')],
+          enableIMEPersonalizedLearning: false,
           autocorrect: false,
           decoration: InputDecoration(
             labelText: widget.workout ? 'Mô tả buổi tập' : 'Mô tả bữa ăn',
@@ -324,6 +394,13 @@ class _NaturalInputState extends ConsumerState<NaturalInput>
             widget.showAction &&
             (widget.controller.text.isEmpty || recording)) ...[
           const SizedBox(height: 10),
+          if (!recording) ...[
+            Text(
+              'Bấm ghi là đồng ý gửi âm thanh để nhận dạng trực tuyến khi bấm Xong hoặc hết 20 giây. Bạn có thể nhập tay.',
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 6),
+          ],
           if (ready && !finishing) ...[
             RepaintBoundary(
               child: ValueListenableBuilder<double>(
@@ -366,6 +443,16 @@ class _NaturalInputState extends ConsumerState<NaturalInput>
         ],
         if (finishing)
           const LinearProgressIndicator(semanticsLabel: 'Đang nhận dạng'),
+        if (widget.enabled &&
+            widget.showAction &&
+            !widget.workout &&
+            !recording &&
+            _lunch.hasMatch(currentText))
+          OutlinedButton(
+            key: const Key('draft-correct-lunch'),
+            onPressed: () => _acceptLunch(currentText),
+            child: const Text('Sửa “Chưa nay” thành “Trưa nay”'),
+          ),
         if (_original != null && !empty && _original != widget.controller.text)
           ExpansionTile(
             tilePadding: EdgeInsets.zero,

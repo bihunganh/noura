@@ -65,6 +65,34 @@ GoRouter createAppRouter({
     AppRoutes.workoutSettingsPath,
   };
 
+  // Rebuild a local location only. Never replay callback codes, fragments
+  // or arbitrary query parameters after the session check.
+  String resumeLocation(Uri uri) {
+    final path = uri.path;
+    final key = path == AppRoutes.workoutPath ? 'view' : 'section';
+    final values = uri.queryParametersAll[key];
+    if (values == null || values.length != 1) return path;
+    final value = values.single;
+    final allowed = switch (path) {
+      AppRoutes.workoutPath => const {
+        'calendar',
+        'plans',
+        'history',
+        'exercises',
+      }.contains(value),
+      AppRoutes.progressPath => const {
+        'daily',
+        'photos',
+        'comparison',
+        'phases',
+      }.contains(value),
+      _ => false,
+    };
+    return allowed
+        ? Uri(path: path, queryParameters: {key: value}).toString()
+        : path;
+  }
+
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: initialLocation,
@@ -78,7 +106,7 @@ GoRouter createAppRouter({
       final isDraftNicknameSetup = path == AppRoutes.onboardingNicknamePath;
       if (status == AuthStatus.bootstrapping) {
         if (protectedLocations.contains(path)) {
-          intendedProtectedLocation = path;
+          intendedProtectedLocation = resumeLocation(routeState.uri);
         }
         if (path == AppRoutes.introPath || path == AppRoutes.welcomePath) {
           intendedPublicLocation = path;
@@ -87,7 +115,7 @@ GoRouter createAppRouter({
       }
       if (status == AuthStatus.failure) {
         if (protectedLocations.contains(path)) {
-          intendedProtectedLocation = path;
+          intendedProtectedLocation = resumeLocation(routeState.uri);
         }
         return path == AppRoutes.bootstrapPath ? null : AppRoutes.bootstrapPath;
       }

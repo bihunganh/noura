@@ -203,3 +203,4 @@ class TrainingReminder : BroadcastReceiver() {
         }catch(_:Exception){ /* Never publish an unverified reminder. */ }
     }
 }
+

@@ -95,9 +95,9 @@ def main():
         if len(value) > 8:
             log = log.replace(value.encode(), b'[redacted]')
     log = re.sub(rb'[A-Za-z0-9+/=]{70,}', b'[redacted]', log)
-    (ROOT / f'build/m6-8074-{mode}-gradle.log').write_bytes(log)
+    (ROOT / f'build/m6-8086-{mode}-gradle.log').write_bytes(log)
     if build.returncode:
-        raise SystemExit(f'Gradle failed ({build.returncode}). See build/m6-8074-{mode}-gradle.log')
+        raise SystemExit(f'Gradle failed ({build.returncode}). See build/m6-8086-{mode}-gradle.log')
     apk = ROOT / f'build/app/outputs/apk/{mode}/app-{mode}.apk'
     with zipfile.ZipFile(apk) as z:
         if args.profile:
@@ -116,7 +116,7 @@ def main():
         if assets or any(b'org/vosk/' in z.read(n) for n in z.namelist() if n.endswith('.dex')):
             raise SystemExit('Offline speech code or model in online-only M6.')
     label = 'PROFILE-DEV' if args.profile else 'DEV'
-    output = ROOT / f'build/m6-8074/NOURA-M6-8074-{label}.apk'
+    output = ROOT / f'build/m6-8086/NOURA-M6-8086-{label}.apk'
     output.parent.mkdir(exist_ok=True)
     if output.exists() and sha(output) != sha(apk):
         raise SystemExit('Archive already exists. Preserve it before rebuilding.')
@@ -126,3 +126,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
