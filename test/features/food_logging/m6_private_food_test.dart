@@ -85,6 +85,28 @@ void main() {
       );
       expect(retailPhotos.values.map((p) => p.asset).toSet(), hasLength(100));
       expect(RetailPhoto.forName('Choco Pie'), isNull);
+      // Public checkout ships only the credited Open Food Facts set.
+      // Internal packages must contain all 100 images, never a partial set.
+      final files = Directory('assets/retail')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.webp'))
+          .map((f) => f.uri.pathSegments.last)
+          .toSet();
+      final publicPhotos = retailPhotos.entries
+          .where(
+            (e) =>
+                Uri.parse(e.value.source.split('\n').first).host ==
+                'world.openfoodfacts.org',
+          )
+          .map((e) => '${e.key}.webp')
+          .toSet();
+      expect(publicPhotos, hasLength(33));
+      final full = files.length == 100;
+      expect(
+        files,
+        full ? retailPhotos.keys.map((k) => '$k.webp').toSet() : publicPhotos,
+      );
       for (final p in catalog.values) {
         final art = retailPhotos[p.code]!;
         expect(art.name, p.name);
@@ -92,6 +114,7 @@ void main() {
         expect(art.credit, isNotEmpty);
         expect(art.source, startsWith('https://'));
         expect(art.asset, 'assets/retail/${p.code}.webp');
+        if (!full && !publicPhotos.contains('${p.code}.webp')) continue;
         final data = await rootBundle.load(art.asset);
         final codec = await ui.instantiateImageCodec(
           data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
