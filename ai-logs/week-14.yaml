@@ -1,0 +1,13 @@
+schema_version: '1.0'
+week: 14
+sessions:
+- id: AI-W14-001
+  date: '2026-12-30'
+  tool: Codex
+  purpose: Chuẩn bị bàn giao NOURA và báo cáo tuần 14
+  task_id: W14-S01
+  affected_files: [README.md, docs/DELIVERY.md, reports/week-14/, evidence/week-14/, experiments/results/week-14.csv, tests/test_week14.py, test/features/food_logging/m6_private_food_test.dart, defense/demo-script.md, lib/, android/, supabase/, tool/, test/, .github/workflows/validate-evidence.yml]
+  assistance_type: [code_generation, testing, documentation]
+  contribution_summary: Codex hỗ trợ tổng hợp khảo sát, chuẩn bị bản thảo và slide, tích hợp mã nguồn đã phát triển, điều chỉnh bài thử ảnh theo phạm vi phân phối, kiểm tra và soạn báo cáo. Dữ liệu demo mô phỏng tách khỏi khảo sát.
+  student_verification:
+  - Sinh viên cung cấp bối cảnh kinh nghiệm và lần thử lại. Chưa ghi nhận sinh viên tự kiểm lại toàn bộ báo cáo tuần 14.

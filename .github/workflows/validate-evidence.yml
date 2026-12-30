@@ -3,6 +3,9 @@ on:
   push:
     branches: [master]
     paths:
+      - 'experiments/**'
+      - 'tests/**'
+      - 'src/**'
       - 'reports/**'
       - 'evidence/**'
       - 'ai-logs/**'
@@ -23,5 +26,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pyyaml jsonschema
-      - run: python scripts/validate_submission.py --reports
+      - run: python scripts/validate_submission.py
       - run: python scripts/reproduce_results.py --check
+      - run: python -m unittest discover -s tests

@@ -1,0 +1,40 @@
+schema_version: '1.0'
+project_id: DATN-K64-SV105
+week: 14
+period:
+  start: '2026-12-28'
+  end: '2027-01-03'
+  phase: DỰ PHÒNG & NỘP CUỐI
+report:
+  summary: Đến 30/12, em đã tổng hợp khảo sát ba người, chuẩn bị mã nguồn 8086, bản thảo và tài liệu tập bảo vệ. Chưa nộp cuối.
+tasks:
+- task_id: W14-S01
+  title: Hoàn thiện hồ sơ kỹ thuật và chuẩn bị bảo vệ G3
+  status: in_progress
+  self_reported_progress: 75
+  result:
+    description: Đã có ba trong bốn đầu việc gồm bảng đánh giá, mã nguồn kèm hướng dẫn và bộ tập bảo vệ. Chờ góp ý và chốt hồ sơ. Trong 31 lượt đã thử, 22 lượt tự hoàn thành và 8 lượt cần trợ giúp. SUS trung bình 59,17 dưới mục tiêu 68.
+    metrics:
+      participants: 3
+      attempts: 31
+      independent: 22
+      assisted: 8
+      incomplete: 1
+      untried: 2
+      sus_mean: 59.17
+  evidence_ids: [E-W14-001, E-W14-002, E-W14-003, E-W14-004]
+learning:
+- topic: Đánh giá mức tự chủ khi sử dụng
+  application: Tách hoàn thành độc lập khỏi hoàn thành có trợ giúp và lưu lần thử lại riêng để tránh đếm trùng.
+blockers:
+- description: Chờ góp ý của GVHD cho quyển và slide. Chưa có video xuyên suốt trên một bản cài.
+  attempted_solution: Giữ bản chỉnh sửa riêng, chuẩn bị kịch bản và các trích đoạn có ghi phiên bản.
+  support_required: true
+ai_usage:
+  log_path: ai-logs/week-14.yaml
+next_week:
+  proposed_tasks:
+  - Trước khi nộp, đối chiếu yêu cầu G3, tập demo trên cùng bản cài và cập nhật hồ sơ theo phản hồi của GVHD.
+declaration:
+  evidence_is_authentic: true
+  ai_usage_disclosed: true

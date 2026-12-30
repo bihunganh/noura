@@ -1,0 +1,23 @@
+schema_version: '1.0'
+week: 14
+evidence:
+- id: E-W14-001
+  task_id: W14-S01
+  type: experiment_result
+  path: experiments/results/week-14.csv
+  description: Tổng hợp SUS và UAT ban đầu của ba người
+- id: E-W14-002
+  task_id: W14-S01
+  type: source_code
+  path: tests/test_week14.py
+  description: Đối chiếu mẫu số, tỷ lệ và điểm SUS trung bình
+- id: E-W14-003
+  task_id: W14-S01
+  type: research_note
+  path: docs/DELIVERY.md
+  description: Các điều kiện chạy bản Android và giới hạn tái tạo
+- id: E-W14-004
+  task_id: W14-S01
+  type: test_report
+  path: evidence/week-14/checks.md
+  description: Kết quả kiểm tra mã nguồn công khai

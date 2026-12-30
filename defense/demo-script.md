@@ -1,3 +1,20 @@
+# Trình diễn Android DEV 8086 · 6 phút
+
+Dùng một tài khoản thử với dữ liệu mô phỏng. Trước khi chiếu, tắt thông báo và chọn một kỳ có nhật ký của cả ba phần. Ghi lại số ban đầu để so sánh.
+
+| Thời gian | Thao tác | Điều cần thấy |
+|---|---|---|
+| 0–1 phút | Mở Tổng kết, chọn giai đoạn | Khoảng ngày và số ngày thiếu dữ liệu |
+| 1–2 phút | Thêm món ăn, đọc một món và lượng, kiểm tra bản nháp | Chỉ ghi khi xác nhận, kiểm tra tổng ngày |
+| 2–3 phút | Mở buổi tập đã ghi | Bài, mức tạ, số lần, số hiệp và lịch sử |
+| 3–4 phút | Xem Tiến trình và hai mốc | Cân nặng, số đo và ảnh mô phỏng |
+| 4–5 phút | Trở lại cùng kỳ, chọn kỳ ngắn hơn | Đối chiếu các nguồn theo ngày, không coi ngày thiếu là ăn 0 kcal |
+| 5–6 phút | Hỏi trợ lý về dinh dưỡng trong kỳ | Kiểm tra số liệu với Tổng kết và nêu giới hạn |
+
+Nếu mất mạng, dùng [trích đoạn tuần 13](../evidence/week-13/demo/noura-note9.mp4) và nói rõ hai phiên bản. Nếu dùng bàn phím thay mic, chỉ ghi nhận nhập bằng chữ. Đây là kịch bản dự kiến.
+
+---
+
 # Kịch bản demo NOURA — bản chuẩn bị ngày 09/12/2026
 
 [Kịch bản tuần 12 · 20/12/2026](../evidence/week-12/results/demo.md)

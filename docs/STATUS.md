@@ -1,3 +1,7 @@
+## 30/12/2026 · Bàn giao Android DEV 8086
+
+Xem [cách chạy](DELIVERY.md), [kết quả tuần 14](../reports/week-14/report.md) và [kiểm tra mã nguồn](../evidence/week-14/checks.md). Hồ sơ đang chờ góp ý. Các mục bên dưới được giữ theo từng mốc kiểm tra.
+
 ## M4 · Chốt luồng đọc Android DEV 6003 · 12/12/2026
 
 R1–R6 đạt trên bản M34 6003. Reviewer độc lập xác nhận đủ bằng chứng và đã kiểm lại bản sửa P3 trong công cụ đối chiếu số đo. Giữ D3 hoãn, ảnh ở mức metadata. Chưa đóng toàn bộ AC-R2, AC-S1/S2 hoặc nghiệm thu toàn app.

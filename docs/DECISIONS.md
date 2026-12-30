@@ -1,3 +1,7 @@
+## 30/12/2026 · Phân phối mã nguồn
+
+Giữ riêng bản dựng DEV, cấu hình, báo cáo toàn văn và slide. Kho công khai kiểm tra đúng bộ 33 ảnh ghi nguồn hoặc bộ 100 ảnh nội bộ. Xem [hướng dẫn bàn giao](DELIVERY.md).
+
 ## 12/12/2026 — Cách ly bản tích hợp M34 khi kiểm tra Progress Review
 
 [M34 6003](m34/M34_ANDROID_6003_20261212.md) dùng entrypoint chính và package debug riêng, loại trừ cờ candidate và các biến thể DEV khác. Controller đọc Review không chuẩn bị nháp, tránh hết hạn lịch ghi làm mất kết quả. Giữ kiểm tra phiên, nguồn, scope và version phase. Màn Tiến trình vẫn dùng cơ chế lịch gốc của C11. Giữ nguyên D1, D2, D4, D5 và hoãn D3.

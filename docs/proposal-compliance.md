@@ -1,3 +1,5 @@
+> Cập nhật 30/12/2026 · [Kết quả UAT và SUS](../reports/week-14/report.md) bổ sung NF05 và NF07. Ba người tự báo cáo, SUS 59,17 dưới mục tiêu 68. Chưa xác nhận đủ hiệu năng, quyền riêng tư hay toàn bộ luồng tích hợp qua khảo sát. Các đánh giá cũ dưới đây giữ theo thời điểm ghi nhận.
+
 # Bảng đối chiếu đề cương — DATN-K64-SV105
 
 [Đối chiếu tuần 12 · 20/12/2026](../evidence/week-12/results/compliance.md)
